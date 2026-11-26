@@ -782,11 +782,11 @@ export class Matrix {
 
   /**
    * Characteristic polynomial det(λI - A) as an expression in `lambda`.
-   * @param lambda - The indeterminate of the characteristic polynomial.
+   * @param lambda - The indeterminate of the characteristic polynomial (default: the symbol `lambda`, as in SymPy).
    * @returns The resulting symbolic expression.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.charpoly`
    */
-  charpoly(lambda: Sym): Expr {
+  charpoly(lambda: Sym = new Sym('lambda')): Expr {
     const cs = this.charpolyCoeffs();
     const n = cs.length - 1;
     return expand(add(...cs.map((c, k) => mul(c, pow(lambda, n - k)))));

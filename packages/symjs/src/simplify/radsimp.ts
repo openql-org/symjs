@@ -172,7 +172,7 @@ function extractPattern(term: Expr, p: Expr, exact: boolean): [Expr, Expr] | und
 const isExprList = (v: readonly Expr[] | Expr): v is readonly Expr[] => Array.isArray(v);
 
 /** Options of {@link collect}. */
-interface CollectOptions {
+export interface CollectOptions {
   exact?: boolean | null;
   func?: (c: Expr) => Expr;
   distributeOrderTerm?: boolean;

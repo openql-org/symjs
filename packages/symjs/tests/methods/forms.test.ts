@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
+
+// Tests of src/methods/forms.ts: the method forms of SymPy methods whose symjs counterpart is a
+// function. Expected values are SymPy 1.14's.
+
+import { describe, expect, it } from 'vitest';
+import { FiniteSet, Interval, Matrix, ex, sstr, symbols } from '../../src';
+
+const [x] = symbols('x');
+const s = (v: unknown): string => sstr(v as never);
+
+describe('Matrix methods', () => {
+  const M = new Matrix([[1, 2, 3, 0, 0], [4, 10, 0, 0, 1]]);
+  const A = new Matrix([[3, -2, 4, -2], [5, 3, -3, -2], [5, -2, 2, -2], [5, -2, -3, 3]]);
+  it('call the linear algebra functions with the matrix first', () => {
+    expect(s(M.nullspace())).toBe(s([new Matrix([-15, 6, 1, 0, 0]), new Matrix([0, 0, 0, 1, 0]), new Matrix([1, ex`-1/2`, 0, 0, 1])]));
+    expect(s(M.columnspace())).toBe(s([new Matrix([1, 4]), new Matrix([2, 10])]));
+    expect(A.rank()).toBe(4);
+    expect(s(A.eigenvects().map(([v, m]) => [v, m]))).toBe('[[-2, 1], [3, 1], [5, 2]]');
+    const [P, D] = A.diagonalize();
+    expect(P.mul(D).mul(P.inv()).equals(A)).toBe(true);
+    expect(s(new Matrix([[1, 2], [3, 4]]).solve(new Matrix([5, 6])))).toBe(s(new Matrix([-4, ex`9/2`])));
+    expect(s(new Matrix([[0, 1], [0, 0]]).exp())).toBe(s(new Matrix([[1, 1], [0, 1]])));
+    const [L, U] = new Matrix([[1, 2], [3, 4]]).LUdecomposition();
+    expect(L.mul(U).equals(new Matrix([[1, 2], [3, 4]]))).toBe(true);
+  });
+  it('defaults the variable of charpoly to lambda (SymPy)', () => {
+    expect(s(new Matrix([[1, 2], [3, 4]]).charpoly())).toBe('lambda**2 - 5*lambda - 2');
+  });
+});
+
+describe('Expr methods', () => {
+  it('call the simplification and inspection functions with the expression first', () => {
+    expect(s(ex`1/(x**2 - 1)`.apart())).toBe('-1/(2*(x + 1)) + 1/(2*(x - 1))');
+    expect(s(ex`1/x + 1/y`.together())).toBe('(x + y)/(x*y)');
+    expect(s(ex`(x + 1)/y`.asNumerDenom())).toBe('[x + 1, y]');
+    expect(s(ex`(x**2 - 1)/(x - 1)`.cancel())).toBe('x + 1');
+    expect(ex`x**2 + 1`.isPolynomial([x])).toBe(true);
+    expect(s(ex`x*y + x`.collect(x))).toBe('x*(y + 1)');
+  });
+});
+
+describe('set methods', () => {
+  it('call the set operations with the set first', () => {
+    expect(s(Interval.of(0, 1).union(FiniteSet.of(3)))).toBe('Union({3}, Interval(0, 1))');
+    expect(s(Interval.of(0, 1).isSubset(Interval.of(0, 2)))).toBe('True');
+    // SymPy Set.complement(universe) is universe - self
+    expect(s(Interval.of(0, 1).complement(Interval.of(0, 2)))).toBe('Interval.Lopen(1, 2)');
+  });
+});

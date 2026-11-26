@@ -65,3 +65,19 @@ it('exposes periodicity, monotonicity and recurrence results through public wrap
     expect(Array.isArray(result) && String(result[0])).toBe('C0 + n');
   }
 });
+
+describe('linsolve forms', () => {
+  it('accepts the augmented matrix, the pair [A, b] and the unknowns as separate arguments (SymPy)', () => {
+    const [x, y, z] = sj.symbols('x y z');
+    const A = new sj.Matrix([[1, 2, 3], [0, 1, 2], [0, 0, 1]]);
+    const b = new sj.Matrix([1, 2, 3]);
+    expect(sj.sstr(sj.linsolve([A, b], x, y, z))).toBe('[0, -4, 3]');
+    expect(sj.sstr(sj.linsolve(A.hstack(b), [x, y, z]))).toBe('[0, -4, 3]');
+    expect(sj.sstr(sj.linsolve([sj.ex`x + y - 3`, sj.ex`x - y - 1`], x, y))).toBe('[2, 1]');
+    expect(sj.linsolve([new sj.Matrix([[1, 1], [2, 2]]), new sj.Matrix([1, 3])], x, y)).toBe(sj.EmptySet);
+    expect(sj.sstr(sj.linsolve([new sj.Matrix([[1, 1], [2, 2]]), new sj.Matrix([1, 2])], x, y))).toBe('[1 - y, y]');
+    expect(() => sj.linsolve(A, x)).toThrow(RangeError);
+    expect(() => sj.linsolve(A)).toThrow(RangeError);
+    expect(() => sj.linsolve([A, b], x, x, z)).toThrow(RangeError);
+  });
+});

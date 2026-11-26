@@ -61,24 +61,46 @@ export function linearEqToMatrix(eqs: readonly ExprLike[], syms: readonly Sym[])
   return [Matrix.fromFunction(rows.length, syms.length, (i, j) => at(at(rows, i), j)), Matrix.fromFunction(rows.length, 1, (i) => mul(-1, at(at(rows, i), syms.length)))];
 }
 
+const isExprList = (s: Expr | readonly Expr[]): s is readonly Expr[] => Array.isArray(s);
+const isMatrixPair = (s: readonly ExprLike[] | readonly [Matrix, Matrix]): s is readonly [Matrix, Matrix] => s.length === 2 && s[0] instanceof Matrix && s[1] instanceof Matrix;
+
 /**
  * The solution of a linear system as values of the symbols
  * (free symbols stand for parameters), or EmptySet when it is inconsistent.
  *
- * @param eqs - The equations to solve simultaneously.
- * @param syms - The unknowns in the desired order.
+ * As in SymPy, the system is a list of equations, an augmented matrix `[A | b]` or the pair
+ * `[A, b]`, and the unknowns are an array or separate arguments.
+ *
+ * @param system - The equations to solve simultaneously, the augmented matrix, or the coefficient matrix and right-hand side.
+ * @param symbols - The unknowns in the desired order, as one array or separate arguments.
  * @returns Solution values in variable order, or `EmptySet` for an inconsistent system.
  * @throws NonlinearError when an equation is nonlinear in the unknowns.
+ * @throws RangeError when the unknowns are missing or repeated, or the matrices do not match them.
  * @see SymPy `sympy.solvers.solveset.linsolve`
  * @example
  * ```ts
- * import { ex, linsolve, symbols } from '@symjs/symjs';
+ * import { ex, linsolve, Matrix, symbols } from '@symjs/symjs';
  *
- * const [x, y] = symbols('x y');
+ * const [x, y, z] = symbols('x y z');
  * linsolve([ex`x + y - 3`, ex`x - y - 1`], [x, y]); // => [2, 1]
+ * linsolve([ex`x + y - 3`, ex`x - y - 1`], x, y); // => [2, 1]
+ * const A = new Matrix([[1, 2, 3], [0, 1, 2], [0, 0, 1]]);
+ * const b = new Matrix([1, 2, 3]);
+ * linsolve([A, b], x, y, z); // => [0, -4, 3]
+ * linsolve(A.hstack(b), [x, y, z]); // => [0, -4, 3]
  * ```
  */
-export function linsolve(eqs: readonly ExprLike[], syms: readonly Expr[]): Expr[] | typeof EmptySet {
+export function linsolve(system: readonly ExprLike[] | Matrix | readonly [Matrix, Matrix], ...symbols: readonly (Expr | readonly Expr[])[]): Expr[] | typeof EmptySet {
+  const syms = symbols.flatMap((s) => (isExprList(s) ? s : [s]));
+  if (system instanceof Matrix || isMatrixPair(system)) {
+    const augmented = system instanceof Matrix ? system : system[0].hstack(system[1]);
+    if (!syms.length) throw new RangeError('linsolve: symbols are required');
+    if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linsolve: duplicate symbols');
+    if (augmented.cols !== syms.length + 1) throw new RangeError('linsolve: the matrix must have one more column than the number of unknowns');
+    const rows = augmented.toArray();
+    return linsolve(rows.map((row) => add(...syms.map((v, j) => mul(at(row, j), v)), mul(-1, at(row, syms.length)))), syms);
+  }
+  const eqs = system;
   if (eqs.length && !syms.length) throw new RangeError('linsolve: symbols are required');
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linsolve: duplicate symbols');
   const result = _linsolve(eqs, syms);

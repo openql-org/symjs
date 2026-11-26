@@ -40,3 +40,6 @@ export type { PermutationLike } from './tensor';
 
 export { SymObject, categoryObject, Morphism, IdentityMorphism, NamedMorphism, CompositeMorphism, Category, CategoryClass, Diagram } from './categories';
 export type { DiagramInput, MorphismProperties } from './categories';
+
+// the method forms of SymPy methods whose counterpart is a function (m.nullspace() is nullspace(m))
+import './methods/forms';

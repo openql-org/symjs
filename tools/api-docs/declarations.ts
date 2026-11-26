@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 
@@ -145,6 +145,32 @@ function membersOf(lines: string[], start: number, end: number, kind: string): M
     i = last;
   }
   return [...members.values()];
+}
+
+/**
+ * Members that `declare module '...' { interface Name { ... } }` blocks of a declaration file add to
+ * the interfaces and classes of other modules: target file -> name -> members.
+ */
+export function parseAugmentations(file: string, into: Map<string, Map<string, Member[]>>): void {
+  const lines = readFileSync(file, 'utf8').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const block = /^declare module ['"]([^'"]+)['"] \{$/.exec(lines[i]!);
+    if (!block) continue;
+    const end = statementEnd(lines, i, /^}$/);
+    const target = moduleSpecifier(file, block[1]!);
+    // the block's lines one level out, so that its interfaces read like top-level declarations
+    const body = lines.slice(i + 1, end).map((l) => l.replace(/^ {4}/, ''));
+    for (let j = 0; j < body.length; j++) {
+      const m = /^interface ([A-Za-z_$][\w$]*)(?:<[^>]*>)? \{$/.exec(body[j]!);
+      if (!m) continue;
+      const close = statementEnd(body, j, /^}$/);
+      const byName = into.get(target) ?? new Map<string, Member[]>();
+      into.set(target, byName);
+      byName.set(m[1]!, [...(byName.get(m[1]!) ?? []), ...membersOf(body, j, close, 'interface')]);
+      j = close;
+    }
+    i = end;
+  }
 }
 
 export function moduleSpecifier(from: string, specifier: string): string {
@@ -309,10 +335,35 @@ export class DeclarationGraph {
   }
 
   private modules = new Map<string, ModuleInfo>();
+  private augmentations?: Map<string, Map<string, Member[]>>;
   moduleInfo(file: string): ModuleInfo {
     let info = this.modules.get(file);
-    if (!info) this.modules.set(file, info = parseModule(file));
+    if (!info) {
+      this.modules.set(file, info = parseModule(file));
+      for (const [name, members] of this.augmentationsOf(file)) {
+        const decl = info.declarations.get(name);
+        if (!decl) continue;
+        const known = new Set(decl.members.map((m) => (m.static ? 'static ' : '') + m.name));
+        decl.members.push(...members.filter((m) => !known.has(m.name)));
+      }
+    }
     return info;
+  }
+
+  /** The members that module augmentations anywhere in the output add to the declarations of a file. */
+  private augmentationsOf(file: string): Map<string, Member[]> {
+    if (!this.augmentations) {
+      this.augmentations = new Map();
+      const walk = (dir: string): void => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+          const path = join(dir, entry.name);
+          if (entry.isDirectory()) walk(path);
+          else if (entry.name.endsWith('.d.ts') && readFileSync(path, 'utf8').includes('\ndeclare module ')) parseAugmentations(path, this.augmentations!);
+        }
+      };
+      walk(this.out);
+    }
+    return this.augmentations.get(file) ?? new Map();
   }
 
   resolveExport(file: string, name: string, seen = new Set<string>()): Resolved | undefined {
