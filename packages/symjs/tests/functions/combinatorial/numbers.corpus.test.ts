@@ -500,7 +500,7 @@ describe("doctests of sympy.ntheory.residue_ntheory", () => {
 });
 
 describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(rf, x, y)
   //   => True
   it.todo("test_rf_eval_apply:33");
@@ -516,11 +516,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_rf_eval_apply:46", () => {
     expect(sympyStr(fn('rf', [Rational.of(-5n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), I])]))).toBe('0');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(rf, -3, k)
   //   => True
   it.todo("test_rf_eval_apply:48");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(rf, x, Symbol('k', integer=False))
   //   => True
   it.todo("test_rf_eval_apply:49");
@@ -969,7 +969,7 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_rf_eval_apply:112 (4)", () => {
     expect(sympyStr(Lt(new Float({ man: 1n, exp: -1587n }, 53), new Float(1e-15)))).toBe('True');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(ff, x, y)
   //   => True
   it.todo("test_ff_eval_apply:123");

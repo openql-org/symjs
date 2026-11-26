@@ -138,7 +138,7 @@ describe("doctests of sympy.tensor.array", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(Array([pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(x, y), z], [3]).rmul(add(Rational.of(1n, 1n, { gcd: 1n }), x)))).toBe('[x**3*(x + 1), x*y*(x + 1), z*(x + 1)]');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   m3.applyfunc(lambda x: x/2)
   //   => [x**3/2, x*y/2, z/2]
   it.todo("m3.applyfunc(lambda x: x/2)");
@@ -1107,7 +1107,7 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(diff(ImmutableSparseNDimArray([x, y, new Mul([x, z]), new Mul([x, y, z])], [2, 2]), x, 1))).toBe('[[1, 0], [z, y*z]]');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert mdn == ImmutableDenseNDimArray([[3*x, 3*y], [3*x*z, 3*x*y*z]])
   //   => [[3*x, 3*y], [3*x*z, 3*x*y*z]]
   it.todo("test_diff_and_applyfunc:368");
@@ -1115,7 +1115,7 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new Array([[x, y], [new Mul([x, z]), new Mul([x, y, z])]]))).not.toBe('[[3*x, 3*y], [3*x*z, 3*x*y*z]]');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert sdn == ImmutableSparseNDimArray([[x/2, y/2], [x*z/2, x*y*z/2]])
   //   => [[x/2, y/2], [x*z/2, x*y*z/2]]
   it.todo("test_diff_and_applyfunc:372");
@@ -1123,7 +1123,7 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new ImmutableSparseNDimArray(Array([x, y, new Mul([x, z]), new Mul([x, y, z])], [2, 2])))).not.toBe('[[x/2, y/2], [x*z/2, x*y*z/2]]');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert sdp == ImmutableSparseNDimArray([[x + 1, y + 1], [x*z + 1, x*y*z + 1]])
   //   => [[x + 1, y + 1], [x*z + 1, x*y*z + 1]]
   it.todo("test_diff_and_applyfunc:376");

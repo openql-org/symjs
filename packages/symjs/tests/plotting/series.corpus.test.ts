@@ -210,7 +210,7 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(() => new List2DSeries([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], undefined, { useCm: true, colorFunc: fn('sin', [x], { evaluate: false }) })).toThrow(TypeError);
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: List2DSeries(lambda t: t, lambda t: t))
   //   => None
   it.todo("test_expr_is_lambda_function:1390");

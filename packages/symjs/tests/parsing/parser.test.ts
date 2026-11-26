@@ -512,3 +512,18 @@ describe('SymPy function names in parsed strings', () => {
     expect(() => parse('hyper((1, 2), 3, x)')).toThrow(TypeError);
   });
 });
+
+describe('ex with interpolated matrices', () => {
+  it('turns a Matrix into an ImmutableMatrix, as SymPy sympify does', () => {
+    const [x, y] = sj.symbols('x y');
+    const m = sj.Matrix.of([[1, x], [y, 1]]);
+    expect(sj.sstr(sj.ex`${m} ** 2`)).toBe('Matrix([[x*y + 1, 2*x], [2*y, x*y + 1]])');
+    expect(sj.ex`${m} ** 2` instanceof sj.ImmutableMatrix).toBe(true);
+    expect(sj.sstr(sj.ex`2*${m} - ${m}`)).toBe(sj.sstr(sj.ImmutableMatrix(m)));
+    // a bare name is a symbol: the template cannot see the variable m
+    expect(sj.sstr(sj.ex`m ** 2`)).toBe('m**2');
+  });
+  it('rejects other objects', () => {
+    expect(() => sj.ex`${{ [sj.sympifyMethod]: () => 'x' }} + 1`).toThrow(sj.SympifyError);
+  });
+});

@@ -145,6 +145,27 @@ export function domainNeg(K: Domain, a: unknown): unknown {
   return domainArith(K, 'sub', 0, a);
 }
 
+/**
+ * A polynomial ring or field of rational functions in generators over a coefficient domain, as
+ * returned by {@link Domain.polyRing} and {@link Domain.fracField}.
+ *
+ * @see SymPy `sympy.polys.domains.polynomialring.PolynomialRing`
+ */
+export interface GeneratorDomain extends Domain {
+  /** The coefficient domain (SymPy domain). */
+  readonly domain: Domain;
+  /** The generators over the coefficient domain (SymPy symbols). */
+  readonly gens: readonly Sym[];
+  /**
+   * Rebuilds the domain over another coefficient domain.
+   *
+   * @param K - The new coefficient domain.
+   * @returns The same kind of domain over `K`.
+   * @see SymPy `sympy.polys.domains.polynomialring.PolynomialRing.set_domain`
+   */
+  setDomain(K: Domain): GeneratorDomain;
+}
+
 /** Hooks set by the modules of the domains that depend on heavier machinery (algebraic fields). @internal */
 export const domainHooks: {
   algebraicField?: (K: Domain, exts: readonly ExprLike[]) => Domain;
@@ -152,8 +173,8 @@ export const domainHooks: {
   freeModule?: (K: Domain, rank: IntLike) => FreeModule;
   ideal?: (K: Domain, gens: readonly ExprLike[]) => ModuleImplementedIdeal;
   quotientRing?: (K: Domain, ideal: ModuleImplementedIdeal | readonly ExprLike[]) => QuotientRing;
-  compositeRing?: (K: Domain, gens: readonly Sym[]) => Domain;
-  compositeField?: (K: Domain, gens: readonly Sym[]) => Domain;
+  compositeRing?: (K: Domain, gens: readonly Sym[]) => GeneratorDomain;
+  compositeField?: (K: Domain, gens: readonly Sym[]) => GeneratorDomain;
   complexField?: (prec: number) => Domain;
 } = {};
 
@@ -664,7 +685,7 @@ export abstract class Domain {
    * @returns The generated polynomial ring.
    * @see SymPy `sympy.polys.domains.domain.Domain.poly_ring`
    */
-  polyRing(...gens: Sym[]): Domain {
+  polyRing(...gens: Sym[]): GeneratorDomain {
     if (isGroundDomain(this) || this instanceof PolynomialRing) return new PolynomialRing(this, gens);
     return defined(domainHooks.compositeRing, 'composite domains')(this, gens);
   }
@@ -675,7 +696,7 @@ export abstract class Domain {
    * @returns The generated fraction field.
    * @see SymPy `sympy.polys.domains.domain.Domain.frac_field`
    */
-  fracField(...gens: Sym[]): Domain {
+  fracField(...gens: Sym[]): GeneratorDomain {
     if (isGroundDomain(this) || this instanceof SymbolicDomain) return new FractionField(this, gens);
     return defined(domainHooks.compositeField, 'composite domains')(this, gens);
   }
@@ -686,7 +707,7 @@ export abstract class Domain {
    * @returns The polynomial with coefficient-domain generators made explicit.
    * @see SymPy `sympy.polys.domains.domain.Domain.inject`
    */
-  inject(...symbols: Sym[]): Domain {
+  inject(...symbols: Sym[]): GeneratorDomain {
     return this.polyRing(...symbols);
   }
   /**
@@ -1707,7 +1728,7 @@ abstract class SymbolicDomain extends Domain {
     return `${this.domain.toString()}${l}${this.gens.map((s) => str(s)).join(',')}${r}`;
   }
   /** The same kind of domain over another coefficient domain (SymPy set_domain). */
-  abstract setDomain(K: Domain): Domain;
+  abstract setDomain(K: Domain): GeneratorDomain;
   override get isExact(): boolean {
     return this.domain.isExact;
   }
@@ -1720,7 +1741,7 @@ abstract class SymbolicDomain extends Domain {
   override characteristic(): bigint {
     return this.domain.characteristic();
   }
-  override inject(...symbols: Sym[]): Domain {
+  override inject(...symbols: Sym[]): GeneratorDomain {
     if (symbols.some((s) => this.symbols.some((t) => t.key === s.key))) throw new GeneratorsError(`common generators in (${this.gens.map((g) => str(g)).join(', ')}) and (${symbols.map((g) => str(g)).join(', ')})`);
     return this.recompose(this.domain, [...this.gens, ...symbols]);
   }
@@ -1733,7 +1754,7 @@ abstract class SymbolicDomain extends Domain {
     return [this.domain, this.gens];
   }
   /** The same kind of domain with other generators over K. */
-  protected abstract override recompose(K: Domain, gens: readonly Sym[]): Domain;
+  protected abstract override recompose(K: Domain, gens: readonly Sym[]): GeneratorDomain;
   override get hasAssocRing(): boolean {
     return true;
   }
@@ -1855,7 +1876,7 @@ export class PolynomialRing extends SymbolicDomain {
    * @returns The resulting domain.
    * @see SymPy `sympy.polys.domains.polynomialring.PolynomialRing.set_domain`
    */
-  setDomain(K: Domain): Domain {
+  setDomain(K: Domain): GeneratorDomain {
     return K.polyRing(...this.gens);
   }
   /**
@@ -1896,7 +1917,7 @@ export class PolynomialRing extends SymbolicDomain {
     const inner = this.domain instanceof PolynomialRing ? this.domain.lexRank() : [];
     return [...this.gens.map((_, i) => inner.length + i), ...inner];
   }
-  protected recompose(K: Domain, gens: readonly Sym[]): Domain {
+  protected recompose(K: Domain, gens: readonly Sym[]): GeneratorDomain {
     return K.polyRing(...gens);
   }
 }
@@ -1948,10 +1969,10 @@ export class FractionField extends SymbolicDomain {
    * @returns The resulting domain.
    * @see SymPy `sympy.polys.domains.fractionfield.FractionField.set_domain`
    */
-  setDomain(K: Domain): Domain {
+  setDomain(K: Domain): GeneratorDomain {
     return K.fracField(...this.gens);
   }
-  protected recompose(K: Domain, gens: readonly Sym[]): Domain {
+  protected recompose(K: Domain, gens: readonly Sym[]): GeneratorDomain {
     return K.fracField(...gens);
   }
 }

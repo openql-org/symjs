@@ -27,7 +27,7 @@ import { compareKeys, sortKey } from '../printing/sortkey';
 import { expandMul } from '../simplify/expand';
 import { cancel } from '../simplify/rational';
 import { exp } from '../core/ops';
-import { Matrix } from './matrix';
+import { Matrix, matrixHooks, type RrefOptions } from './matrix';
 import { uniquelyNamedSymbol } from '../core/symbol';
 import { lcm } from '../core/numbers';
 
@@ -82,7 +82,7 @@ const fromRows = (r: Rows, cols: number): Matrix => (r.length === 0 ? Matrix.zer
  * rref(Matrix.of([[1, 2], [2, 4]]))[1]; // => [0]
  * ```
  */
-export function rref(m: Matrix, opts: { iszerofunc?: (e: Expr) => boolean } = {}): [Matrix, number[]] {
+export function rref(m: Matrix, opts: RrefOptions = {}): [Matrix, number[]] {
   const zero = opts.iszerofunc ?? isZeroE;
   const A = rowsOf(m);
   const pivots: number[] = [];
@@ -117,6 +117,7 @@ export function rref(m: Matrix, opts: { iszerofunc?: (e: Expr) => boolean } = {}
   }
   return [fromRows(A, m.cols), pivots];
 }
+matrixHooks.rref = rref;
 
 /**
  * Tests whether the leading entries move strictly to the right and all zero rows are last.

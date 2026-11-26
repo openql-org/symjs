@@ -835,7 +835,7 @@ describe("sympy/simplify/tests/test_fu.py", () => {
   //               sin(x)/cos(x)
   //   => sin(x)/cos(x)
   it.todo("test_objective:316");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert process_common_addends(Add(*[1, 2, 3, 4], evaluate=False), do,
   //           key2=lambda x: x%2, key1=False) == 1**1 + 3**1 + 2**0 + 4**0
   //   => 6

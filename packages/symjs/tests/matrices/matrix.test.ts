@@ -514,3 +514,30 @@ it('substitutes a symbol given by name (SymPy subs takes a string as that symbol
   const [x] = symbols('x');
   expect(String(Matrix.of([[x, 1], [2, x]]).subs('x', 5))).toBe('Matrix([[5, 1], [2, 5]])');
 });
+
+describe('new Matrix', () => {
+  const [x] = symbols('x');
+  it('builds from rows, a column of entries, or a shape with entries (SymPy Matrix)', () => {
+    expect(new Matrix([[1, x], [0, 1]]).equals(Matrix.of([[1, x], [0, 1]]))).toBe(true);
+    expect(new Matrix([1, 2]).equals(Matrix.of([[1], [2]]))).toBe(true);
+    expect(new Matrix(2, 2, [1, 2, 3, 4]).equals(Matrix.of([[1, 2], [3, 4]]))).toBe(true);
+    expect(new Matrix(2, 2, (i, j) => i + j).equals(Matrix.of([[0, 1], [1, 2]]))).toBe(true);
+    expect(new Matrix([[Matrix.eye(1), 0]]).equals(Matrix.of([[1, 0]]))).toBe(true);
+    expect(new Matrix([]).shape).toEqual([0, 0]);
+  });
+  it('rejects a shape that the entries do not fill', () => {
+    expect(() => new Matrix(2, 2, [1, 2, 3])).toThrow(RangeError);
+    expect(() => new Matrix(-1, 2, [])).toThrow(RangeError);
+    expect(() => new Matrix([[1, 2], [3]])).toThrow(RangeError);
+  });
+});
+
+describe('Matrix.rref', () => {
+  it('is the method form of rref (SymPy MatrixBase.rref)', () => {
+    const [R, pivots] = Matrix.of([[1, 2, 3], [4, 5, 6]]).rref();
+    expect(R.equals(Matrix.of([[1, 0, -1], [0, 1, 2]]))).toBe(true);
+    expect(pivots).toEqual([0, 1]);
+    expect(Matrix.of([[1, 2], [2, 4]]).rref({ pivots: false }).equals(Matrix.of([[1, 2], [0, 0]]))).toBe(true);
+    expect(Matrix.of([[1, 2], [2, 4]]).rref({ iszerofunc: (e) => e.equals(0), pivots: true })[1]).toEqual([0]);
+  });
+});

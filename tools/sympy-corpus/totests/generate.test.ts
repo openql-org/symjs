@@ -505,7 +505,7 @@ function render(file: string, cases: Generated[]): { text: string; lines: [numbe
       if (c.kind === 'todo') {
         lines.push(`  // ${(c.reason ?? '').replace(/[\n\r\u2028\u2029]/g, ' ')}`, ...`${c.src}\n=> ${c.expected}`.split(/\r\n|[\n\r\u2028\u2029]/).map((l) => `  //   ${l}`), `  it.todo(${title});`);
       } else {
-        lines.push(`  it${c.kind === 'fails' ? '.fails' : ''}(${title}, () => {`, ...c.body.map((l) => `    ${l}`), '  });');
+        lines.push(`  it${c.kind === 'fails' ? '.fails' : ''}(${title}, () => {`, ...c.body.flatMap((l) => l.split('\n')).map((l) => `    ${l}`), '  });');
       }
       ranges.push([start, lines.length, c.id]);
     }

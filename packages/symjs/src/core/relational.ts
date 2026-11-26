@@ -35,6 +35,8 @@ import { compareKeys, sortKey } from '../printing/sortkey';
  * Relational(1, ex`x`, '<'); // => 1 < x
  * ```
  */
+export function Relational(lhs: ExprLike, rhs: ExprLike, rop: string, options: { evaluate: false }): Rel;
+export function Relational(lhs: ExprLike, rhs: ExprLike, rop?: string, options?: { evaluate?: boolean }): Expr;
 export function Relational(lhs: ExprLike, rhs: ExprLike, rop = '==', options: { evaluate?: boolean } = {}): Expr {
   const construct = (op: RelOp): Expr => options.evaluate === false ? new Rel(op, sympify(lhs), sympify(rhs)) : rel(op, lhs, rhs);
   switch (rop) {

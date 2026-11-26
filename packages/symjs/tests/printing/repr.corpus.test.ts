@@ -74,7 +74,7 @@ describe("sympy/printing/tests/test_repr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert srepr(expr, **kwargs) == string
   //   => sin
   it.todo("test_Function:49 (4)");
@@ -837,7 +837,7 @@ describe("sympy/printing/tests/test_repr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert srepr(expr, **kwargs) == string
   //   => Q.even
   it.todo("test_Predicate:49");

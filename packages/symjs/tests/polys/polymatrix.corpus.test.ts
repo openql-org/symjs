@@ -170,7 +170,7 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyMatrix(1, 2, [x, y]))).toBe('PolyMatrix([[x, y]], ring=QQ[x,y])');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert PolyMatrix(1, 2, lambda i,j: [x,y][j]) == PolyMatrix([[x, y]], ring=QQ[x,y])
   //   => PolyMatrix([[x, y]], ring=QQ[x,y])
   it.todo("test_polymatrix_constructor:78");
@@ -397,7 +397,7 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).colJoin(PolyMatrix.fromList(2, 2, [5, 6, 7, 8], [], new PolyMatrixRing(QQ, [x]))))).toBe('PolyMatrix([\n[1, 2],\n[3, 4],\n[5, 6],\n[7, 8]], ring=QQ[x])');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert M1.applyfunc(lambda e: 2*e) == PolyMatrix([[2, 4], [6, 8]], x)
   //   => PolyMatrix([
   //   [2, 4],

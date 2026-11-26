@@ -377,7 +377,7 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_vstack:247", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [3, 1], ZZ).vstack(new DDM([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [2, 1], ZZ), new DDM([[ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))]], [1, 1], ZZ)))).toBe('[[1], [2], [3], [4], [5], [6]]');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert A.applyfunc(lambda x: 2*x, ZZ) == B
   //   => [[2, 4, 6]]
   it.todo("test_DDM_applyfunc:253");

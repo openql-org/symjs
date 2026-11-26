@@ -50,6 +50,10 @@ export function sympify(x: ExprLike): Expr {
   if (typeof x === 'bigint') return Rational.of(x);
   if (typeof x === 'number') {
     if (Number.isInteger(x)) return Rational.of(BigInt(x));
+    // SymPy sympify(float('inf')) is oo, float('-inf') is -oo and float('nan') is nan; `-oo` in JS is -Infinity
+    if (x === Infinity) return S.Infinity;
+    if (x === -Infinity) return S.NegativeInfinity;
+    if (Number.isNaN(x)) return S.NaN;
     return new Float(x);
   }
   throw new SympifyError(`Cannot convert ${String(x)} to an expression`, x);

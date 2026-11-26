@@ -6,8 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CosineTransform, CovarianceNode, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Float, FourierTransform, FracField, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerSet, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, symbols, sympifyMatrix, translate, xreplace, yn } from '../../src';
-import { pyStr, text } from '../sympy-str';
+import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Float, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerSet, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rebuild, symbols, sympifyMatrix, translate, xreplace, yn } from '../../src';
+import { at, pyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.latex", () => {
   it("latex((2*tau)**Rational(7,2))", () => {
@@ -284,7 +284,7 @@ describe("doctests of sympy.printing.latex", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   print(latex(int))
   //   => \mathtt{\text{<class 'int'>}}
   it.todo("print(latex(int))");
@@ -1591,115 +1591,201 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a callback parameter outside its callback
-  //   assert latex(Cross(A.i, A.j*A.x*3+A.k)) == \
-  //           r"\mathbf{\hat{i}_{A}} \times \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}} + \mathbf{\hat{k}_{A}}\right)"
-  //   => \mathbf{\hat{i}_{A}} \times \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}} + \mathbf{\hat{k}_{A}}\right)
-  it.todo("test_latex_vector_expressions:358");
-  // a callback parameter outside its callback
-  //   assert latex(Cross(A.i, A.j)) == \
-  //           r"\mathbf{\hat{i}_{A}} \times \mathbf{\hat{j}_{A}}"
-  //   => \mathbf{\hat{i}_{A}} \times \mathbf{\hat{j}_{A}}
-  it.todo("test_latex_vector_expressions:360");
-  // a callback parameter outside its callback
-  //   assert latex(x*Cross(A.i, A.j)) == \
-  //           r"x \left(\mathbf{\hat{i}_{A}} \times \mathbf{\hat{j}_{A}}\right)"
-  //   => x \left(\mathbf{\hat{i}_{A}} \times \mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:362");
-  // a callback parameter outside its callback
-  //   assert latex(Cross(x*A.i, A.j)) == \
-  //           r'- \mathbf{\hat{j}_{A}} \times \left(\left(x\right)\mathbf{\hat{i}_{A}}\right)'
-  //   => - \mathbf{\hat{j}_{A}} \times \left(\left(x\right)\mathbf{\hat{i}_{A}}\right)
-  it.todo("test_latex_vector_expressions:364");
-  // a callback parameter outside its callback
-  //   assert latex(Curl(3*A.x*A.j)) == \
-  //           r"\nabla\times \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)"
-  //   => \nabla\times \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:367");
-  // a callback parameter outside its callback
-  //   assert latex(Curl(3*A.x*A.j+A.i)) == \
-  //           r"\nabla\times \left(\mathbf{\hat{i}_{A}} + \left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)"
-  //   => \nabla\times \left(\mathbf{\hat{i}_{A}} + \left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:369");
-  // a callback parameter outside its callback
-  //   assert latex(Curl(3*x*A.x*A.j)) == \
-  //           r"\nabla\times \left(\left(3 \mathbf{{x}_{A}} x\right)\mathbf{\hat{j}_{A}}\right)"
-  //   => \nabla\times \left(\left(3 \mathbf{{x}_{A}} x\right)\mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:371");
-  // a callback parameter outside its callback
-  //   assert latex(x*Curl(3*A.x*A.j)) == \
-  //           r"x \left(\nabla\times \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)\right)"
-  //   => x \left(\nabla\times \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)\right)
-  it.todo("test_latex_vector_expressions:373");
-  // a callback parameter outside its callback
-  //   assert latex(Divergence(3*A.x*A.j+A.i)) == \
-  //           r"\nabla\cdot \left(\mathbf{\hat{i}_{A}} + \left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)"
-  //   => \nabla\cdot \left(\mathbf{\hat{i}_{A}} + \left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:376");
-  // a callback parameter outside its callback
-  //   assert latex(Divergence(3*A.x*A.j)) == \
-  //           r"\nabla\cdot \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)"
-  //   => \nabla\cdot \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:378");
-  // a callback parameter outside its callback
-  //   assert latex(x*Divergence(3*A.x*A.j)) == \
-  //           r"x \left(\nabla\cdot \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)\right)"
-  //   => x \left(\nabla\cdot \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}}\right)\right)
-  it.todo("test_latex_vector_expressions:380");
-  // a callback parameter outside its callback
-  //   assert latex(Dot(A.i, A.j*A.x*3+A.k)) == \
-  //           r"\mathbf{\hat{i}_{A}} \cdot \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}} + \mathbf{\hat{k}_{A}}\right)"
-  //   => \mathbf{\hat{i}_{A}} \cdot \left(\left(3 \mathbf{{x}_{A}}\right)\mathbf{\hat{j}_{A}} + \mathbf{\hat{k}_{A}}\right)
-  it.todo("test_latex_vector_expressions:383");
-  // a callback parameter outside its callback
-  //   assert latex(Dot(A.i, A.j)) == \
-  //           r"\mathbf{\hat{i}_{A}} \cdot \mathbf{\hat{j}_{A}}"
-  //   => \mathbf{\hat{i}_{A}} \cdot \mathbf{\hat{j}_{A}}
-  it.todo("test_latex_vector_expressions:385");
-  // a callback parameter outside its callback
-  //   assert latex(Dot(x*A.i, A.j)) == \
-  //           r"\mathbf{\hat{j}_{A}} \cdot \left(\left(x\right)\mathbf{\hat{i}_{A}}\right)"
-  //   => \mathbf{\hat{j}_{A}} \cdot \left(\left(x\right)\mathbf{\hat{i}_{A}}\right)
-  it.todo("test_latex_vector_expressions:387");
-  // a callback parameter outside its callback
-  //   assert latex(x*Dot(A.i, A.j)) == \
-  //           r"x \left(\mathbf{\hat{i}_{A}} \cdot \mathbf{\hat{j}_{A}}\right)"
-  //   => x \left(\mathbf{\hat{i}_{A}} \cdot \mathbf{\hat{j}_{A}}\right)
-  it.todo("test_latex_vector_expressions:389");
-  // a callback parameter outside its callback
-  //   assert latex(Gradient(A.x)) == r"\nabla \mathbf{{x}_{A}}"
-  //   => \nabla \mathbf{{x}_{A}}
-  it.todo("test_latex_vector_expressions:392");
-  // a callback parameter outside its callback
-  //   assert latex(Gradient(A.x + 3*A.y)) == \
-  //           r"\nabla \left(\mathbf{{x}_{A}} + 3 \mathbf{{y}_{A}}\right)"
-  //   => \nabla \left(\mathbf{{x}_{A}} + 3 \mathbf{{y}_{A}}\right)
-  it.todo("test_latex_vector_expressions:393");
-  // a callback parameter outside its callback
-  //   assert latex(x*Gradient(A.x)) == r"x \left(\nabla \mathbf{{x}_{A}}\right)"
-  //   => x \left(\nabla \mathbf{{x}_{A}}\right)
-  it.todo("test_latex_vector_expressions:395");
-  // a callback parameter outside its callback
-  //   assert latex(Gradient(x*A.x)) == r"\nabla \left(\mathbf{{x}_{A}} x\right)"
-  //   => \nabla \left(\mathbf{{x}_{A}} x\right)
-  it.todo("test_latex_vector_expressions:396");
-  // a callback parameter outside its callback
-  //   assert latex(Laplacian(A.x)) == r"\Delta \mathbf{{x}_{A}}"
-  //   => \Delta \mathbf{{x}_{A}}
-  it.todo("test_latex_vector_expressions:398");
-  // a callback parameter outside its callback
-  //   assert latex(Laplacian(A.x + 3*A.y)) == \
-  //           r"\Delta \left(\mathbf{{x}_{A}} + 3 \mathbf{{y}_{A}}\right)"
-  //   => \Delta \left(\mathbf{{x}_{A}} + 3 \mathbf{{y}_{A}}\right)
-  it.todo("test_latex_vector_expressions:399");
-  // a callback parameter outside its callback
-  //   assert latex(x*Laplacian(A.x)) == r"x \left(\Delta \mathbf{{x}_{A}}\right)"
-  //   => x \left(\Delta \mathbf{{x}_{A}}\right)
-  it.todo("test_latex_vector_expressions:401");
-  // a callback parameter outside its callback
-  //   assert latex(Laplacian(x*A.x)) == r"\Delta \left(\mathbf{{x}_{A}} x\right)"
-  //   => \Delta \left(\mathbf{{x}_{A}} x\right)
-  it.todo("test_latex_vector_expressions:402");
+  it("test_latex_vector_expressions:358", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 2), VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}} + \\mathbf{\\hat{k}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:360", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\times \\mathbf{\\hat{j}_{A}}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:362", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([x, new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))]), {}))).toBe('x \\left(\\mathbf{\\hat{i}_{A}} \\times \\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:364", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Cross(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), VectorMul(x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)))]), {}))).toBe('- \\mathbf{\\hat{j}_{A}} \\times \\left(\\left(x\\right)\\mathbf{\\hat{i}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:367", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Curl(VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:369", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Curl(VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\nabla\\times \\left(\\mathbf{\\hat{i}_{A}} + \\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:371", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Curl(VectorMul(Rational.of(3n, 1n, { gcd: 1n }), x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}} x\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:373", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([x, Curl(VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))]), {}))).toBe('x \\left(\\nabla\\times \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:376", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Divergence(VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\nabla\\cdot \\left(\\mathbf{\\hat{i}_{A}} + \\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:378", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Divergence(VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))), {}))).toBe('\\nabla\\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:380", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([x, Divergence(VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))]), {}))).toBe('x \\left(\\nabla\\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}}\\right)\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:383", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), VectorAdd(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 2), VectorMul(Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\cdot \\left(\\left(3 \\mathbf{{x}_{A}}\\right)\\mathbf{\\hat{j}_{A}} + \\mathbf{\\hat{k}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:385", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), {}))).toBe('\\mathbf{\\hat{i}_{A}} \\cdot \\mathbf{\\hat{j}_{A}}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:387", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), VectorMul(x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0))), {}))).toBe('\\mathbf{\\hat{j}_{A}} \\cdot \\left(\\left(x\\right)\\mathbf{\\hat{i}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:389", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([x, new Dot(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseVectors(), 1))]), {}))).toBe('x \\left(\\mathbf{\\hat{i}_{A}} \\cdot \\mathbf{\\hat{j}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:392", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Gradient(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)), {}))).toBe('\\nabla \\mathbf{{x}_{A}}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:393", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Gradient(new Add([new Mul([Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\nabla \\left(\\mathbf{{x}_{A}} + 3 \\mathbf{{y}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:395", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([x, Gradient(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0))]), {}))).toBe('x \\left(\\nabla \\mathbf{{x}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:396", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Gradient(new Mul([x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\nabla \\left(\\mathbf{{x}_{A}} x\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:398", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Laplacian(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)), {}))).toBe('\\Delta \\mathbf{{x}_{A}}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:399", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Laplacian(new Add([new Mul([Rational.of(3n, 1n, { gcd: 1n }), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 1)]), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\Delta \\left(\\mathbf{{x}_{A}} + 3 \\mathbf{{y}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:401", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([x, Laplacian(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0))]), {}))).toBe('x \\left(\\Delta \\mathbf{{x}_{A}}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_vector_expressions:402", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(Laplacian(new Mul([x, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).map((p0) => rebuild(p0)) }).baseScalars(), 0)])), {}))).toBe('\\Delta \\left(\\mathbf{{x}_{A}} x\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_latex_symbols:407", () => {
     const tau = new Sym('tau');
     const unicode = pprintUseUnicode(false);

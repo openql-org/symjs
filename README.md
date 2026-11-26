@@ -89,6 +89,8 @@ SymPy code mostly carries over, but JavaScript reads some of it differently, oft
 | `summation(x, (x, 1, 10))` | `(x, 1, 10)` is the comma operator and evaluates to `10` | `summation(x, [x, 1, 10])` or `summation(x, x, [1, 10])`; tuples are arrays |
 | `expand(e, trig=True)` | an assignment to a variable `trig` | `expand(e, { trig: true })` |
 | `x + S(1)/2`, `Rational(1, 2)` | `1/2` is the double `0.5`, so `add(x, 1/2)` is `x + 0.5` | `rational(1, 2)`, or ``ex`${x} + 1/2` `` |
+| `-oo`, `-x` | unary `-` converts to a double: `-oo` is `-Infinity`, and `-x` throws a `TypeError` | `-oo` works as an argument (`integrate(f, [x, -oo, oo])`, `Interval.of(-oo, 0)`) because numbers are converted with `Infinity` as `oo`; for an expression use `oo.neg()`, `x.neg()` or `S.NegativeInfinity` |
+| `parse_expr('m**2', {'m': M})` | a template cannot see JavaScript variables: ``ex`m ** 2` `` is the symbol `m` squared | ``ex`${M} ** 2` ``; an interpolated `Matrix` becomes an `ImmutableMatrix`, so this is the matrix power |
 | `if x.is_positive:` (`None` is falsy) | the undecided answer `'unknown'` is a non-empty string, so it is truthy | `isTrue(isPositive(x))`, `isFalse(...)` |
 | `Symbol`, `Function`, `Set` | the names of JavaScript globals | `Sym`, `SymFunction`, `SetExpr` |
 | `d[1]` on a dict result | `d[1]` reads a property | `d.get(1)` on the `ExprMap` (keys compare structurally) |

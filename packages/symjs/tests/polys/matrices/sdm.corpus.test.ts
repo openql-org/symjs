@@ -2564,7 +2564,7 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   //   assert SDM.vstack(A, B) == AB
   //   => {0: {1: 1}, 3: {1: 1}}
   it.todo("test_SDM_vstack:330");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert A.applyfunc(lambda x: 2*x, ZZ) == B
   //   => {0: {1: 2}}
   it.todo("test_SDM_applyfunc:336");

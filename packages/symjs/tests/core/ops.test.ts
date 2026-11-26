@@ -197,6 +197,17 @@ describe('sympify', () => {
   it('rejects a value that is not a number', () => {
     expect(() => sympify('x' as unknown as number)).toThrow(SympifyError);
   });
+  it('converts the non-finite numbers to oo, -oo and nan (SymPy sympify(float("inf")))', () => {
+    expect(sympify(Infinity)).toBe(S.Infinity);
+    expect(sympify(-Infinity)).toBe(S.NegativeInfinity);
+    expect(sympify(NaN)).toBe(S.NaN);
+    // -oo is the JS number -Infinity, so it can be passed where an expression is expected
+    // oxlint-disable-next-line typescript/no-unsafe-unary-minus -- the unary minus of oo as users write it
+    const minusOo = -sj.oo;
+    expect(sympify(minusOo)).toBe(S.NegativeInfinity);
+    expect(sj.str(sj.integrate(exp(mul(-1, pow(x, 2))), [x, minusOo, sj.oo]))).toBe('sqrt(pi)');
+    expect(sj.str(sj.Interval.of(minusOo, 0))).toBe('Interval(-oo, 0)');
+  });
 });
 
 describe('sums of complex infinities', () => {

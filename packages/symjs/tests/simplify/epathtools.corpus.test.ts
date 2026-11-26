@@ -28,7 +28,7 @@ describe("doctests of sympy.simplify.epathtools", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr([x, y])).toBe('[x, y]');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   epath(path, expr, lambda expr: expr**2)
   //   => [((x**2, 1), 2), ((3, y**2), z)]
   it.todo("epath(path, expr, lambda expr: expr**2)");
@@ -36,7 +36,7 @@ describe("doctests of sympy.simplify.epathtools", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr([x, x, y])).toBe('[x, x, y]');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   epath(path, expr, lambda expr: 2*expr)
   //   => t + sin(2*x + 1) + cos(2*x + 2*y + E)
   it.todo("epath(path, expr, lambda expr: 2*expr)");
@@ -152,46 +152,46 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr([x, x, y])).toBe('[x, x, y]');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert epath("/*", expr, list) == [[(x, 1, t), 2], [(3, y, 4), z]]
   //   => [[(x, 1, t), 2], [(3, y, 4), z]]
   it.todo("test_epath_apply:58");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert epath("/*/[0]", expr, list) == [([x, 1, t], 2), ([3, y, 4], z)]
   //   => [([x, 1, t], 2), ([3, y, 4], z)]
   it.todo("test_epath_apply:60");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[1]", expr, func) == [((x, 1, t), 4), ((3, y, 4), z**2)]
   //   => [((x, 1, t), 4), ((3, y, 4), z**2)]
   it.todo("test_epath_apply:61");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert epath("/*/[2]", expr, list) == expr
   //   => [((x, 1, t), 2), ((3, y, 4), z)]
   it.todo("test_epath_apply:62");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[0]/int", expr, func) == [((x, 1, t), 2), ((9, y, 16), z)]
   //   => [((x, 1, t), 2), ((9, y, 16), z)]
   it.todo("test_epath_apply:64");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[0]/Symbol", expr, func) == [((x**2, 1, t**2), 2),
   //                    ((3, y**2, 4), z)]
   //   => [((x**2, 1, t**2), 2), ((3, y**2, 4), z)]
   it.todo("test_epath_apply:65");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath(
   //           "/*/[0]/int[1:]", expr, func) == [((x, 1, t), 2), ((3, y, 16), z)]
   //   => [((x, 1, t), 2), ((3, y, 16), z)]
   it.todo("test_epath_apply:67");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[0]/Symbol[1:]", expr, func) == [((x, 1, t**2),
   //                    2), ((3, y**2, 4), z)]
   //   => [((x, 1, t**2), 2), ((3, y**2, 4), z)]
   it.todo("test_epath_apply:69");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath("/Symbol", x + y + z + 1, func) == x**2 + y**2 + z**2 + 1
   //   => x**2 + y**2 + z**2 + 1
   it.todo("test_epath_apply:72");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert epath("/*/*/Symbol", t + sin(x + 1) + cos(x + y + E), func) == \
   //           t + sin(x**2 + 1) + cos(x**2 + y**2 + E)
   //   => t + sin(x**2 + 1) + cos(x**2 + y**2 + E)

@@ -715,11 +715,11 @@ describe("sympy/simplify/tests/test_trigsimp.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(trigsimpGroebner(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([fn('tanh', [x], { evaluate: false }), fn('tanh', [y], { evaluate: false })])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([fn('tanh', [x], { evaluate: false }), fn('tanh', [y], { evaluate: false })])]), { hints: [['tanh', x, y]] }))).toBe('tanh(x + y)');
   });
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert trigsimp(M, method='fu', measure=measure1) == ans
   //   => Matrix([[1]])
   it.todo("test_issue_2827_trigsimp_methods:364");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert trigsimp(M, method='fu', measure=measure2) != ans
   //   => Matrix([[1]])
   it.todo("test_issue_2827_trigsimp_methods:365");

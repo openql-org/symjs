@@ -1603,22 +1603,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(QQ.polyRing(x, y).getField())).toBe('QQ(x,y)');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585");
+  it("test_Domain_set_domain:582", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -1627,22 +1627,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (2)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (2)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (2)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (2)");
+  it("test_Domain_set_domain:582 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -1651,22 +1651,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (3)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (3)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (3)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (3)");
+  it("test_Domain_set_domain:582 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (3)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (3)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -1675,22 +1675,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (4)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (4)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (4)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (4)");
+  it("test_Domain_set_domain:582 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (4)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (4)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (4)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -1699,22 +1699,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (5)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (5)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (5)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (5)");
+  it("test_Domain_set_domain:582 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (5)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (5)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (5)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -1723,22 +1723,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (6)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (6)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (6)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (6)");
+  it("test_Domain_set_domain:582 (6)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (6)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (6)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (6)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (6)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -1747,22 +1747,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (7)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (7)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (7)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (7)");
+  it("test_Domain_set_domain:582 (7)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (7)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (7)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (7)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (7)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -1771,22 +1771,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (8)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (8)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (8)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (8)");
+  it("test_Domain_set_domain:582 (8)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (8)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (8)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (8)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (8)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -1795,22 +1795,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (9)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (9)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (9)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (9)");
+  it("test_Domain_set_domain:582 (9)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (9)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (9)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (9)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (9)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -1819,22 +1819,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (10)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (10)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (10)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (10)");
+  it("test_Domain_set_domain:582 (10)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (10)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (10)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (10)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (10)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -1843,22 +1843,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (11)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (11)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (11)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (11)");
+  it("test_Domain_set_domain:582 (11)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (11)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (11)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (11)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (11)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -1867,22 +1867,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (12)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (12)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (12)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (12)");
+  it("test_Domain_set_domain:582 (12)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (12)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (12)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(GF(5, true).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (12)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(GF(5, true).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (12)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -1891,22 +1891,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(GF(5, true), [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (13)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (13)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (13)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (13)");
+  it("test_Domain_set_domain:582 (13)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (13)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (13)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (13)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (13)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -1915,22 +1915,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (14)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (14)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (14)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (14)");
+  it("test_Domain_set_domain:582 (14)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (14)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (14)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (14)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (14)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -1939,22 +1939,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (15)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (15)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (15)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (15)");
+  it("test_Domain_set_domain:582 (15)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (15)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (15)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (15)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (15)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -1963,22 +1963,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (16)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (16)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (16)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (16)");
+  it("test_Domain_set_domain:582 (16)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (16)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (16)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (16)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (16)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -1987,22 +1987,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (17)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (17)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (17)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (17)");
+  it("test_Domain_set_domain:582 (17)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (17)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (17)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (17)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (17)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -2011,22 +2011,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (18)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (18)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (18)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (18)");
+  it("test_Domain_set_domain:582 (18)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (18)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (18)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (18)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (18)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -2035,22 +2035,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (19)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (19)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (19)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (19)");
+  it("test_Domain_set_domain:582 (19)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (19)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (19)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (19)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (19)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -2059,22 +2059,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (20)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (20)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (20)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (20)");
+  it("test_Domain_set_domain:582 (20)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (20)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (20)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (20)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (20)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -2083,22 +2083,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (21)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (21)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (21)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (21)");
+  it("test_Domain_set_domain:582 (21)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (21)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (21)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (21)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (21)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -2107,22 +2107,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (22)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (22)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (22)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (22)");
+  it("test_Domain_set_domain:582 (22)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (22)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (22)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (22)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (22)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -2131,22 +2131,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (23)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (23)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (23)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (23)");
+  it("test_Domain_set_domain:582 (23)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (23)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (23)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (23)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (23)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -2155,22 +2155,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (24)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (24)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (24)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (24)");
+  it("test_Domain_set_domain:582 (24)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (24)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (24)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(ZZ.fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (24)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ZZ.fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (24)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -2179,22 +2179,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(ZZ, [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (25)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (25)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (25)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (25)");
+  it("test_Domain_set_domain:582 (25)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (25)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (25)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (25)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (25)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -2203,22 +2203,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (26)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (26)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (26)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (26)");
+  it("test_Domain_set_domain:582 (26)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (26)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (26)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (26)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (26)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -2227,22 +2227,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (27)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (27)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (27)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (27)");
+  it("test_Domain_set_domain:582 (27)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (27)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (27)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (27)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (27)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -2251,22 +2251,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (28)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (28)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (28)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (28)");
+  it("test_Domain_set_domain:582 (28)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (28)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (28)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (28)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (28)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -2275,22 +2275,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (29)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (29)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (29)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (29)");
+  it("test_Domain_set_domain:582 (29)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (29)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (29)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (29)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (29)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -2299,22 +2299,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (30)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (30)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (30)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (30)");
+  it("test_Domain_set_domain:582 (30)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (30)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (30)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (30)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (30)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -2323,22 +2323,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (31)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (31)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (31)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (31)");
+  it("test_Domain_set_domain:582 (31)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (31)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (31)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (31)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (31)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -2347,22 +2347,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (32)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (32)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (32)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (32)");
+  it("test_Domain_set_domain:582 (32)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (32)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (32)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (32)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (32)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -2371,22 +2371,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (33)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (33)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (33)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (33)");
+  it("test_Domain_set_domain:582 (33)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (33)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (33)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (33)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (33)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -2395,22 +2395,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (34)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (34)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (34)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (34)");
+  it("test_Domain_set_domain:582 (34)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (34)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (34)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (34)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (34)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -2419,22 +2419,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (35)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (35)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (35)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (35)");
+  it("test_Domain_set_domain:582 (35)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (35)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (35)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (35)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (35)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -2443,22 +2443,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (36)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (36)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (36)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (36)");
+  it("test_Domain_set_domain:582 (36)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (36)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (36)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (36)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (36)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -2467,22 +2467,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (37)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (37)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (37)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (37)");
+  it("test_Domain_set_domain:582 (37)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (37)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (37)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (37)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (37)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -2491,22 +2491,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (38)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (38)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (38)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (38)");
+  it("test_Domain_set_domain:582 (38)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (38)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (38)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (38)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (38)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -2515,22 +2515,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (39)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (39)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (39)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (39)");
+  it("test_Domain_set_domain:582 (39)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (39)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (39)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (39)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (39)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -2539,22 +2539,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (40)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (40)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (40)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (40)");
+  it("test_Domain_set_domain:582 (40)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (40)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (40)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (40)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (40)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -2563,22 +2563,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (41)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (41)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (41)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (41)");
+  it("test_Domain_set_domain:582 (41)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (41)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (41)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (41)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (41)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -2587,22 +2587,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (42)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (42)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (42)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (42)");
+  it("test_Domain_set_domain:582 (42)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (42)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (42)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (42)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (42)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -2611,22 +2611,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (43)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (43)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (43)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (43)");
+  it("test_Domain_set_domain:582 (43)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (43)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (43)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (43)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (43)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -2635,22 +2635,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (44)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (44)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (44)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (44)");
+  it("test_Domain_set_domain:582 (44)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (44)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (44)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (44)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (44)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -2659,22 +2659,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (45)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (45)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (45)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (45)");
+  it("test_Domain_set_domain:582 (45)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (45)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (45)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (45)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (45)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -2683,22 +2683,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (46)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (46)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (46)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (46)");
+  it("test_Domain_set_domain:582 (46)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (46)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (46)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (46)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (46)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -2707,22 +2707,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (47)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (47)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (47)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (47)");
+  it("test_Domain_set_domain:582 (47)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (47)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (47)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (47)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (47)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -2731,22 +2731,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (48)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (48)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (48)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (48)");
+  it("test_Domain_set_domain:582 (48)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (48)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (48)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (48)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (48)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -2755,22 +2755,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (49)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (49)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (49)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (49)");
+  it("test_Domain_set_domain:582 (49)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (49)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (49)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (49)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (49)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -2779,22 +2779,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (50)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (50)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (50)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (50)");
+  it("test_Domain_set_domain:582 (50)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (50)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (50)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (50)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (50)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -2803,22 +2803,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (51)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (51)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (51)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (51)");
+  it("test_Domain_set_domain:582 (51)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (51)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (51)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (51)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (51)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -2827,22 +2827,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (52)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (52)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (52)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (52)");
+  it("test_Domain_set_domain:582 (52)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (52)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (52)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (52)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (52)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -2851,22 +2851,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (53)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (53)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (53)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (53)");
+  it("test_Domain_set_domain:582 (53)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (53)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (53)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (53)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (53)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -2875,22 +2875,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (54)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (54)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (54)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (54)");
+  it("test_Domain_set_domain:582 (54)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (54)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (54)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (54)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (54)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -2899,22 +2899,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (55)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (55)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (55)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (55)");
+  it("test_Domain_set_domain:582 (55)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (55)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (55)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(RR.fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (55)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(RR.fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (55)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -2923,22 +2923,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (56)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (56)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (56)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (56)");
+  it("test_Domain_set_domain:582 (56)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (56)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (56)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (56)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (56)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -2947,22 +2947,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (57)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (57)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (57)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (57)");
+  it("test_Domain_set_domain:582 (57)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (57)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (57)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (57)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (57)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -2971,22 +2971,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (58)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (58)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (58)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (58)");
+  it("test_Domain_set_domain:582 (58)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (58)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (58)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (58)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (58)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -2995,22 +2995,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (59)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (59)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (59)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (59)");
+  it("test_Domain_set_domain:582 (59)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (59)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (59)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (59)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (59)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -3019,22 +3019,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (60)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (60)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (60)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (60)");
+  it("test_Domain_set_domain:582 (60)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (60)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (60)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(RR.fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (60)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(RR.fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (60)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(RR, [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -3043,22 +3043,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(RR, [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (61)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (61)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (61)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (61)");
+  it("test_Domain_set_domain:582 (61)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (61)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (61)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (61)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (61)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -3067,22 +3067,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (62)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (62)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (62)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (62)");
+  it("test_Domain_set_domain:582 (62)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (62)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (62)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (62)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (62)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -3091,22 +3091,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (63)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (63)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (63)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (63)");
+  it("test_Domain_set_domain:582 (63)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (63)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (63)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (63)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (63)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -3115,22 +3115,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (64)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (64)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (64)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (64)");
+  it("test_Domain_set_domain:582 (64)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (64)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (64)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (64)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (64)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -3139,22 +3139,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (65)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (65)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (65)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (65)");
+  it("test_Domain_set_domain:582 (65)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (65)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (65)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (65)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (65)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -3163,22 +3163,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (66)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (66)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (66)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (66)");
+  it("test_Domain_set_domain:582 (66)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (66)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (66)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (66)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (66)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -3187,22 +3187,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (67)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (67)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (67)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (67)");
+  it("test_Domain_set_domain:582 (67)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (67)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (67)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(CC.fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (67)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(CC.fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (67)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -3211,22 +3211,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (68)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (68)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (68)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (68)");
+  it("test_Domain_set_domain:582 (68)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (68)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (68)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (68)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (68)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -3235,22 +3235,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (69)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (69)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (69)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (69)");
+  it("test_Domain_set_domain:582 (69)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (69)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (69)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (69)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (69)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -3259,22 +3259,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (70)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (70)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (70)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (70)");
+  it("test_Domain_set_domain:582 (70)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (70)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (70)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (70)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (70)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -3283,22 +3283,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (71)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (71)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (71)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (71)");
+  it("test_Domain_set_domain:582 (71)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (71)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (71)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (71)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (71)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -3307,22 +3307,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (72)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (72)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (72)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (72)");
+  it("test_Domain_set_domain:582 (72)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (72)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (72)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(CC.fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (72)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(CC.fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (72)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(CC, [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -3331,22 +3331,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(CC, [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (73)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (73)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (73)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (73)");
+  it("test_Domain_set_domain:582 (73)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (73)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (73)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (73)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (73)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -3355,22 +3355,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (74)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (74)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (74)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (74)");
+  it("test_Domain_set_domain:582 (74)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (74)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (74)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (74)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (74)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -3379,22 +3379,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (75)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (75)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (75)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (75)");
+  it("test_Domain_set_domain:582 (75)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (75)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (75)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (75)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (75)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -3403,22 +3403,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (76)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (76)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (76)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (76)");
+  it("test_Domain_set_domain:582 (76)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (76)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (76)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (76)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (76)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -3427,22 +3427,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (77)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (77)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (77)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (77)");
+  it("test_Domain_set_domain:582 (77)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (77)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (77)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (77)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (77)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -3451,22 +3451,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (78)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (78)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (78)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (78)");
+  it("test_Domain_set_domain:582 (78)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (78)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (78)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (78)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (78)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -3475,22 +3475,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (79)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (79)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (79)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (79)");
+  it("test_Domain_set_domain:582 (79)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (79)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (79)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(EX.fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (79)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(EX.fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (79)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -3499,22 +3499,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (80)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (80)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (80)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (80)");
+  it("test_Domain_set_domain:582 (80)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (80)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (80)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (80)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (80)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -3523,22 +3523,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (81)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (81)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (81)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (81)");
+  it("test_Domain_set_domain:582 (81)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (81)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (81)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (81)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (81)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -3547,22 +3547,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (82)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (82)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (82)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (82)");
+  it("test_Domain_set_domain:582 (82)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (82)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (82)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (82)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (82)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -3571,22 +3571,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (83)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (83)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (83)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (83)");
+  it("test_Domain_set_domain:582 (83)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (83)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (83)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (83)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (83)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -3595,22 +3595,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (84)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (84)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (84)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (84)");
+  it("test_Domain_set_domain:582 (84)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (84)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (84)", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(EX.fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (84)", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(EX.fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (84)", () => {
     const [x, z] = symbols('x z');
     expect(sympyStr(new PolynomialRingBase(EX, [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -3619,22 +3619,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolynomialRingBase(EX, [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (85)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (85)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (85)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (85)");
+  it("test_Domain_set_domain:582 (85)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (85)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (85)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (85)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (85)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -3643,22 +3643,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (86)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (86)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (86)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (86)");
+  it("test_Domain_set_domain:582 (86)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (86)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (86)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (86)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (86)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -3667,22 +3667,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (87)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (87)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (87)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (87)");
+  it("test_Domain_set_domain:582 (87)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (87)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (87)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (87)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (87)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -3691,22 +3691,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (88)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (88)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (88)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (88)");
+  it("test_Domain_set_domain:582 (88)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (88)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (88)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (88)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (88)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -3715,22 +3715,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (89)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (89)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (89)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (89)");
+  it("test_Domain_set_domain:582 (89)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (89)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (89)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (89)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (89)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -3739,22 +3739,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (90)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (90)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (90)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (90)");
+  it("test_Domain_set_domain:582 (90)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (90)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (90)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (90)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (90)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -3763,22 +3763,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (91)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (91)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (91)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (91)");
+  it("test_Domain_set_domain:582 (91)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (91)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (91)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (91)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (91)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -3787,22 +3787,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (92)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (92)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (92)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (92)");
+  it("test_Domain_set_domain:582 (92)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (92)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (92)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (92)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (92)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -3811,22 +3811,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (93)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (93)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (93)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (93)");
+  it("test_Domain_set_domain:582 (93)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (93)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (93)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (93)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (93)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -3835,22 +3835,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (94)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (94)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (94)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (94)");
+  it("test_Domain_set_domain:582 (94)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (94)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (94)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (94)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (94)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -3859,22 +3859,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (95)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (95)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (95)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (95)");
+  it("test_Domain_set_domain:582 (95)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (95)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (95)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (95)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (95)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -3883,22 +3883,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (96)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (96)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (96)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (96)");
+  it("test_Domain_set_domain:582 (96)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (96)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (96)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (96)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(ZZ.polyRing(z).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (96)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -3907,22 +3907,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(ZZ.polyRing(z), [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (97)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (97)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (97)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (97)");
+  it("test_Domain_set_domain:582 (97)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (97)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (97)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (97)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (97)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -3931,22 +3931,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (98)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (98)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (98)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (98)");
+  it("test_Domain_set_domain:582 (98)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (98)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (98)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (98)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (98)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -3955,22 +3955,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (99)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (99)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (99)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (99)");
+  it("test_Domain_set_domain:582 (99)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (99)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (99)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (99)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (99)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -3979,22 +3979,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (100)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (100)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (100)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (100)");
+  it("test_Domain_set_domain:582 (100)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (100)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (100)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (100)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (100)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -4003,22 +4003,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (101)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (101)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (101)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (101)");
+  it("test_Domain_set_domain:582 (101)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (101)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (101)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (101)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (101)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -4027,22 +4027,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (102)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (102)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (102)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (102)");
+  it("test_Domain_set_domain:582 (102)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (102)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (102)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (102)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (102)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -4051,22 +4051,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (103)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (103)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (103)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (103)");
+  it("test_Domain_set_domain:582 (103)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (103)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (103)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (103)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (103)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -4075,22 +4075,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (104)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (104)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (104)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (104)");
+  it("test_Domain_set_domain:582 (104)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (104)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (104)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (104)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (104)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -4099,22 +4099,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (105)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (105)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (105)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (105)");
+  it("test_Domain_set_domain:582 (105)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (105)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (105)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (105)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (105)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -4123,22 +4123,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (106)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (106)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (106)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (106)");
+  it("test_Domain_set_domain:582 (106)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (106)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (106)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (106)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (106)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -4147,22 +4147,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (107)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (107)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (107)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (107)");
+  it("test_Domain_set_domain:582 (107)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (107)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (107)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (107)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (107)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -4171,22 +4171,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (108)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (108)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (108)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (108)");
+  it("test_Domain_set_domain:582 (108)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (108)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (108)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(QQ.polyRing(z).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (108)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(QQ.polyRing(z).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (108)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -4195,22 +4195,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(QQ.polyRing(z), [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (109)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (109)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (109)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (109)");
+  it("test_Domain_set_domain:582 (109)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (109)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (109)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (109)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (109)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -4219,22 +4219,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (110)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (110)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (110)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (110)");
+  it("test_Domain_set_domain:582 (110)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (110)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (110)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (110)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (110)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -4243,22 +4243,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (111)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (111)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (111)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (111)");
+  it("test_Domain_set_domain:582 (111)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (111)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (111)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (111)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (111)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -4267,22 +4267,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (112)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (112)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (112)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (112)");
+  it("test_Domain_set_domain:582 (112)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (112)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (112)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (112)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (112)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -4291,22 +4291,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (113)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (113)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (113)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (113)");
+  it("test_Domain_set_domain:582 (113)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (113)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (113)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (113)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (113)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -4315,22 +4315,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (114)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (114)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (114)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (114)");
+  it("test_Domain_set_domain:582 (114)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (114)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (114)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (114)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (114)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -4339,22 +4339,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (115)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (115)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (115)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (115)");
+  it("test_Domain_set_domain:582 (115)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (115)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (115)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (115)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (115)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -4363,22 +4363,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (116)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (116)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (116)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (116)");
+  it("test_Domain_set_domain:582 (116)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (116)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (116)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (116)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (116)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -4387,22 +4387,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (117)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (117)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (117)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (117)");
+  it("test_Domain_set_domain:582 (117)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (117)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (117)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (117)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (117)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -4411,22 +4411,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (118)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (118)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (118)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (118)");
+  it("test_Domain_set_domain:582 (118)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (118)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (118)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (118)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (118)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -4435,22 +4435,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (119)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (119)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (119)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (119)");
+  it("test_Domain_set_domain:582 (119)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (119)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (119)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (119)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (119)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -4459,22 +4459,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (120)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (120)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (120)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (120)");
+  it("test_Domain_set_domain:582 (120)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (120)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (120)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(RR.polyRing(z).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (120)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(RR.polyRing(z).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (120)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -4483,22 +4483,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(RR.polyRing(z), [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (121)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (121)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (121)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (121)");
+  it("test_Domain_set_domain:582 (121)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (121)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (121)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (121)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (121)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -4507,22 +4507,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (122)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (122)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (122)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (122)");
+  it("test_Domain_set_domain:582 (122)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (122)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (122)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (122)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (122)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -4531,22 +4531,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (123)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (123)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (123)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (123)");
+  it("test_Domain_set_domain:582 (123)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (123)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (123)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (123)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (123)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -4555,22 +4555,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (124)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (124)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (124)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (124)");
+  it("test_Domain_set_domain:582 (124)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (124)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (124)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (124)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (124)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -4579,22 +4579,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (125)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (125)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (125)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (125)");
+  it("test_Domain_set_domain:582 (125)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (125)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (125)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (125)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (125)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -4603,22 +4603,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (126)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (126)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (126)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (126)");
+  it("test_Domain_set_domain:582 (126)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (126)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (126)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (126)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (126)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -4627,22 +4627,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (127)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (127)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (127)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (127)");
+  it("test_Domain_set_domain:582 (127)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (127)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (127)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (127)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (127)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -4651,22 +4651,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (128)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (128)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (128)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (128)");
+  it("test_Domain_set_domain:582 (128)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (128)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (128)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (128)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (128)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -4675,22 +4675,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (129)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (129)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (129)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (129)");
+  it("test_Domain_set_domain:582 (129)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (129)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (129)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (129)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (129)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -4699,22 +4699,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (130)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (130)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (130)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (130)");
+  it("test_Domain_set_domain:582 (130)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (130)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (130)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (130)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (130)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -4723,22 +4723,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (131)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (131)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (131)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (131)");
+  it("test_Domain_set_domain:582 (131)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (131)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (131)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (131)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (131)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -4747,22 +4747,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (132)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (132)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (132)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (132)");
+  it("test_Domain_set_domain:582 (132)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (132)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (132)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(CC.polyRing(z).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (132)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(CC.polyRing(z).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (132)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
@@ -4771,22 +4771,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(CC.polyRing(z), [x, y], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => GF(5)[x]
-  it.todo("test_Domain_set_domain:582 (133)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => GF(5)[x,y]
-  it.todo("test_Domain_set_domain:583 (133)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => GF(5)(x)
-  it.todo("test_Domain_set_domain:584 (133)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => GF(5)(x,y)
-  it.todo("test_Domain_set_domain:585 (133)");
+  it("test_Domain_set_domain:582 (133)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(GF(5, true)))).toBe('GF(5)[x]');
+  });
+  it("test_Domain_set_domain:583 (133)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
+  });
+  it("test_Domain_set_domain:584 (133)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(GF(5, true)))).toBe('GF(5)(x)');
+  });
+  it("test_Domain_set_domain:585 (133)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(GF(5, true)))).toBe('GF(5)(x,y)');
+  });
   it("test_Domain_set_domain:586 (133)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x]');
@@ -4795,22 +4795,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(GF(5, true)))).toBe('GF(5)[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[x]
-  it.todo("test_Domain_set_domain:582 (134)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[x,y]
-  it.todo("test_Domain_set_domain:583 (134)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ(x)
-  it.todo("test_Domain_set_domain:584 (134)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ(x,y)
-  it.todo("test_Domain_set_domain:585 (134)");
+  it("test_Domain_set_domain:582 (134)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(ZZ))).toBe('ZZ[x]');
+  });
+  it("test_Domain_set_domain:583 (134)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(ZZ))).toBe('ZZ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (134)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(ZZ))).toBe('ZZ(x)');
+  });
+  it("test_Domain_set_domain:585 (134)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(ZZ))).toBe('ZZ(x,y)');
+  });
   it("test_Domain_set_domain:586 (134)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(ZZ))).toBe('ZZ[x]');
@@ -4819,22 +4819,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(ZZ))).toBe('ZZ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[x]
-  it.todo("test_Domain_set_domain:582 (135)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[x,y]
-  it.todo("test_Domain_set_domain:583 (135)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ(x)
-  it.todo("test_Domain_set_domain:584 (135)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ(x,y)
-  it.todo("test_Domain_set_domain:585 (135)");
+  it("test_Domain_set_domain:582 (135)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(QQ))).toBe('QQ[x]');
+  });
+  it("test_Domain_set_domain:583 (135)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(QQ))).toBe('QQ[x,y]');
+  });
+  it("test_Domain_set_domain:584 (135)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(QQ))).toBe('QQ(x)');
+  });
+  it("test_Domain_set_domain:585 (135)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(QQ))).toBe('QQ(x,y)');
+  });
   it("test_Domain_set_domain:586 (135)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(QQ))).toBe('QQ[x]');
@@ -4843,22 +4843,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(QQ))).toBe('QQ[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ<sqrt(2) + sqrt(3)>[x]
-  it.todo("test_Domain_set_domain:582 (136)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ<sqrt(2) + sqrt(3)>[x,y]
-  it.todo("test_Domain_set_domain:583 (136)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ<sqrt(2) + sqrt(3)>(x)
-  it.todo("test_Domain_set_domain:584 (136)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ<sqrt(2) + sqrt(3)>(x,y)
-  it.todo("test_Domain_set_domain:585 (136)");
+  it("test_Domain_set_domain:582 (136)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
+  });
+  it("test_Domain_set_domain:583 (136)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
+  });
+  it("test_Domain_set_domain:584 (136)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x)');
+  });
+  it("test_Domain_set_domain:585 (136)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>(x,y)');
+  });
   it("test_Domain_set_domain:586 (136)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x]');
@@ -4867,22 +4867,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))).toBe('QQ<sqrt(2) + sqrt(3)>[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[x]
-  it.todo("test_Domain_set_domain:582 (137)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[x,y]
-  it.todo("test_Domain_set_domain:583 (137)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR(x)
-  it.todo("test_Domain_set_domain:584 (137)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR(x,y)
-  it.todo("test_Domain_set_domain:585 (137)");
+  it("test_Domain_set_domain:582 (137)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(RR))).toBe('RR[x]');
+  });
+  it("test_Domain_set_domain:583 (137)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(RR))).toBe('RR[x,y]');
+  });
+  it("test_Domain_set_domain:584 (137)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(RR))).toBe('RR(x)');
+  });
+  it("test_Domain_set_domain:585 (137)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(RR))).toBe('RR(x,y)');
+  });
   it("test_Domain_set_domain:586 (137)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(RR))).toBe('RR[x]');
@@ -4891,22 +4891,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(RR))).toBe('RR[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[x]
-  it.todo("test_Domain_set_domain:582 (138)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[x,y]
-  it.todo("test_Domain_set_domain:583 (138)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC(x)
-  it.todo("test_Domain_set_domain:584 (138)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC(x,y)
-  it.todo("test_Domain_set_domain:585 (138)");
+  it("test_Domain_set_domain:582 (138)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(CC))).toBe('CC[x]');
+  });
+  it("test_Domain_set_domain:583 (138)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(CC))).toBe('CC[x,y]');
+  });
+  it("test_Domain_set_domain:584 (138)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(CC))).toBe('CC(x)');
+  });
+  it("test_Domain_set_domain:585 (138)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(CC))).toBe('CC(x,y)');
+  });
   it("test_Domain_set_domain:586 (138)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(CC))).toBe('CC[x]');
@@ -4915,22 +4915,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(CC))).toBe('CC[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[x]
-  it.todo("test_Domain_set_domain:582 (139)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[x,y]
-  it.todo("test_Domain_set_domain:583 (139)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX(x)
-  it.todo("test_Domain_set_domain:584 (139)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX(x,y)
-  it.todo("test_Domain_set_domain:585 (139)");
+  it("test_Domain_set_domain:582 (139)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(EX))).toBe('EX[x]');
+  });
+  it("test_Domain_set_domain:583 (139)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(EX))).toBe('EX[x,y]');
+  });
+  it("test_Domain_set_domain:584 (139)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(EX))).toBe('EX(x)');
+  });
+  it("test_Domain_set_domain:585 (139)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(EX))).toBe('EX(x,y)');
+  });
   it("test_Domain_set_domain:586 (139)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(EX))).toBe('EX[x]');
@@ -4939,22 +4939,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(EX))).toBe('EX[x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => ZZ[z][x]
-  it.todo("test_Domain_set_domain:582 (140)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => ZZ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (140)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => ZZ[z](x)
-  it.todo("test_Domain_set_domain:584 (140)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => ZZ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (140)");
+  it("test_Domain_set_domain:582 (140)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (140)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (140)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (140)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(ZZ.polyRing(z)))).toBe('ZZ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (140)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x]');
@@ -4963,22 +4963,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(ZZ.polyRing(z)))).toBe('ZZ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => QQ[z][x]
-  it.todo("test_Domain_set_domain:582 (141)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => QQ[z][x,y]
-  it.todo("test_Domain_set_domain:583 (141)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => QQ[z](x)
-  it.todo("test_Domain_set_domain:584 (141)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => QQ[z](x,y)
-  it.todo("test_Domain_set_domain:585 (141)");
+  it("test_Domain_set_domain:582 (141)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
+  });
+  it("test_Domain_set_domain:583 (141)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (141)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x)');
+  });
+  it("test_Domain_set_domain:585 (141)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(QQ.polyRing(z)))).toBe('QQ[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (141)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x]');
@@ -4987,22 +4987,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(QQ.polyRing(z)))).toBe('QQ[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => RR[z][x]
-  it.todo("test_Domain_set_domain:582 (142)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => RR[z][x,y]
-  it.todo("test_Domain_set_domain:583 (142)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => RR[z](x)
-  it.todo("test_Domain_set_domain:584 (142)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => RR[z](x,y)
-  it.todo("test_Domain_set_domain:585 (142)");
+  it("test_Domain_set_domain:582 (142)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
+  });
+  it("test_Domain_set_domain:583 (142)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (142)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(RR.polyRing(z)))).toBe('RR[z](x)');
+  });
+  it("test_Domain_set_domain:585 (142)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(RR.polyRing(z)))).toBe('RR[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (142)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x]');
@@ -5011,22 +5011,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(RR.polyRing(z)))).toBe('RR[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => CC[z][x]
-  it.todo("test_Domain_set_domain:582 (143)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => CC[z][x,y]
-  it.todo("test_Domain_set_domain:583 (143)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => CC[z](x)
-  it.todo("test_Domain_set_domain:584 (143)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => CC[z](x,y)
-  it.todo("test_Domain_set_domain:585 (143)");
+  it("test_Domain_set_domain:582 (143)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
+  });
+  it("test_Domain_set_domain:583 (143)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (143)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(CC.polyRing(z)))).toBe('CC[z](x)');
+  });
+  it("test_Domain_set_domain:585 (143)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(CC.polyRing(z)))).toBe('CC[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (143)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x]');
@@ -5035,22 +5035,22 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x, y], 'grevlex').setDomain(CC.polyRing(z)))).toBe('CC[z][x,y]');
   });
-  // the arguments do not type-check against the public API
-  //   assert D1[x].set_domain(D2) == D2[x]
-  //   => EX[z][x]
-  it.todo("test_Domain_set_domain:582 (144)");
-  // the arguments do not type-check against the public API
-  //   assert D1[x, y].set_domain(D2) == D2[x, y]
-  //   => EX[z][x,y]
-  it.todo("test_Domain_set_domain:583 (144)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x).set_domain(D2) == D2.frac_field(x)
-  //   => EX[z](x)
-  it.todo("test_Domain_set_domain:584 (144)");
-  // the arguments do not type-check against the public API
-  //   assert D1.frac_field(x, y).set_domain(D2) == D2.frac_field(x, y)
-  //   => EX[z](x,y)
-  it.todo("test_Domain_set_domain:585 (144)");
+  it("test_Domain_set_domain:582 (144)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).polyRing(x).setDomain(EX.polyRing(z)))).toBe('EX[z][x]');
+  });
+  it("test_Domain_set_domain:583 (144)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).polyRing(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z][x,y]');
+  });
+  it("test_Domain_set_domain:584 (144)", () => {
+    const [z, x] = symbols('z x');
+    expect(sympyStr(EX.polyRing(z).fracField(x).setDomain(EX.polyRing(z)))).toBe('EX[z](x)');
+  });
+  it("test_Domain_set_domain:585 (144)", () => {
+    const [z, x, y] = symbols('z x y');
+    expect(sympyStr(EX.polyRing(z).fracField(x, y).setDomain(EX.polyRing(z)))).toBe('EX[z](x,y)');
+  });
   it("test_Domain_set_domain:586 (144)", () => {
     const [z, x] = symbols('z x');
     expect(sympyStr(new PolynomialRingBase(EX.polyRing(z), [x], 'grevlex').setDomain(EX.polyRing(z)))).toBe('EX[z][x]');

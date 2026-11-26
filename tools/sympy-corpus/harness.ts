@@ -6873,6 +6873,8 @@ function unsupportedOp(op: string): never {
 export const ATTRIBUTE_FUNCTIONS: Readonly<Record<string, string>> = { is_integer: 'isIntegerQ', is_Function: 'isFn', is_Number: 'isNum', canonical: 'canonicalRelation', reversedsign: 'reversedSign' };
 const OPERATOR_METHODS: Readonly<Record<string, string>> = { '.__str__': 'toString', '.__add__': 'add', '.__sub__': 'sub', '.__mul__': 'mul', '.__pow__': 'pow', '.__floordiv__': 'floordiv', '.__mod__': 'mod' };
 /** DomainMatrix functions whose integer arguments are sizes, exponents or indices. */
+/** The dense polynomial tools: levels, degrees and integer coefficients are JS numbers. */
+const DENSE_MODULES = new Set(['sympy.polys.densebasic', 'sympy.polys.densetools', 'sympy.polys.densearith', 'sympy.polys.tests.test_densebasic', 'sympy.polys.tests.test_densetools', 'sympy.polys.tests.test_densearith']);
 const DOMAIN_MATRIX_INT_FUNCTIONS = new Set(['.eye', '.zeros', '.ones', '.pow', '.getitem', '.getitem_sympy', '.setitem', '.from_list_sympy', '.from_dict_sympy', 'sdm_berk']);
 
 /** SymPy names that are JavaScript globals, and the symjs names that do not shadow them. */
@@ -7725,7 +7727,7 @@ function autoAdapter(c: Case): Adapter | undefined {
     return values[normalized];
   };
   const numbers = NUMERIC_CATEGORIES.has(c.category) || NUMERIC_FUNCTIONS.has(c.fn) || c.fn === 'PolyRing' && c.args?.[0]?.['py'] === true
-    || (c.module.startsWith('sympy.polys.matrices.') && DOMAIN_MATRIX_INT_FUNCTIONS.has(c.fn));
+    || (c.module.startsWith('sympy.polys.matrices.') && DOMAIN_MATRIX_INT_FUNCTIONS.has(c.fn)) || DENSE_MODULES.has(c.module);
   const conv = (x: unknown): unknown => {
     // the evaluating constructors of the arithmetic classes (Python calls the class: Pow(b, e))
     const constructors: Readonly<Record<string, unknown>> = {

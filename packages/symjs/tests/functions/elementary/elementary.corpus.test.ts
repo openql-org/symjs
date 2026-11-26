@@ -725,11 +725,11 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x', { positive: true });
     expect(sympyStr(new Pow(x, Rational.of(3n, 1n, { gcd: 1n })).subs(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), y))).toBe('y**(3/2)');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert exp(exp(x + E)).subs(exp, 3) == 3**(3**(x + E))
   //   => 3**(3**(x + E))
   it.todo("test_exp_subs:157");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert exp(exp(x + E)).subs(exp, sin) == sin(sin(x + E))
   //   => sin(sin(x + E))
   it.todo("test_exp_subs:158");
@@ -737,7 +737,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x', { positive: true });
     expect(sympyStr(new Pow(E, new Pow(E, new Add([E, x]))).subs(E, Rational.of(3n, 1n, { gcd: 1n })))).toBe('3**(3**(x + 3))');
   });
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert exp(3).subs(E, sin) == sin(3)
   //   => sin(3)
   it.todo("test_exp_subs:160");
@@ -759,11 +759,11 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(new Pow(E, new Add([Rational.of(7n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])])).subs(new Pow(E, new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])), y))).toBe('y**(2/3)*exp(7)');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert exp(exp(x + E)).subs(exp, 3) == 3**(3**(x + E))
   //   => 3**(3**(x + E))
   it.todo("test_exp_subs:157 (2)");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert exp(exp(x + E)).subs(exp, sin) == sin(sin(x + E))
   //   => sin(sin(x + E))
   it.todo("test_exp_subs:158 (2)");
@@ -771,7 +771,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x', { positive: true });
     expect(sympyStr(new Pow(E, new Pow(E, new Add([E, x]))).subs(E, Rational.of(3n, 1n, { gcd: 1n })))).toBe('3**(3**(x + 3))');
   });
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert exp(3).subs(E, sin) == sin(3)
   //   => sin(3)
   it.todo("test_exp_subs:160 (2)");

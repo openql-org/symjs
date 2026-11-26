@@ -869,7 +869,7 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert str(M) == sstr(M) == "Matrix(0, 1, [])"
   //   => Matrix(0, 1, [])
   it.todo("test_Matrix_str:264");
@@ -3750,10 +3750,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a callback parameter outside its callback
-  //   assert sstr(Q.even) == 'Q.even'
-  //   => Q.even
-  it.todo("test_Predicate:1175");
+  it.fails("test_Predicate:1175", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(() => undefined, {}))).toBe('Q.even');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_AppliedPredicate:1178", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);

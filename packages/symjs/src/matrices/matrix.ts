@@ -32,6 +32,18 @@ import { expandMul as expand } from '../simplify/expand';
  */
 const simplify = (e: Expr): Expr => impl.simplify(e);
 
+const isExprArray = (xs: readonly ExprLike[]): xs is readonly Expr[] => xs.every((e) => e instanceof Expr);
+const isRow = (r: ExprLike | Matrix | readonly (ExprLike | Matrix)[]): r is readonly (ExprLike | Matrix)[] => Array.isArray(r);
+
+/** Options of the row reduction ({@link rref}). */
+export interface RrefOptions {
+  /** Tests whether an entry is zero when choosing the pivots. */
+  iszerofunc?: (e: Expr) => boolean;
+}
+
+/** Matrix operations implemented in the linear algebra module, which imports this one. @internal */
+export const matrixHooks: { rref?: (m: Matrix, opts: RrefOptions) => [Matrix, number[]] } = {};
+
 /** A position (row, column) of a matrix. */
 export type MatrixPosition = readonly [number, number];
 
@@ -94,8 +106,46 @@ export class Matrix {
   /** Row-major entries. */
   readonly data: readonly Expr[];
 
-  protected constructor(rows: number, cols: number, data: readonly Expr[]) {
-    if (!Number.isSafeInteger(rows) || !Number.isSafeInteger(cols) || rows < 0 || cols < 0) throw new RangeError('Matrix dimensions must be nonnegative integers');
+  /**
+   * Builds a dense matrix from rows of entries, like SymPy `Matrix([[1, 2], [3, 4]])`; a flat
+   * array is a column vector, and rows of matrices join as blocks.
+   * @param rows - The rows of entries (or the entries of a column vector).
+   * @throws RangeError when the rows have different lengths.
+   * @see SymPy `sympy.matrices.dense.MutableDenseMatrix`
+   * @example
+   * ```ts
+   * import { Matrix, symbols } from '@symjs/symjs';
+   *
+   * const [x] = symbols('x');
+   * new Matrix([[1, x], [0, 1]]).toArray(); // => [[1, x], [0, 1]]
+   * new Matrix([1, 2]).toArray(); // => [[1], [2]]
+   * new Matrix(2, 2, [1, 2, 3, 4]).toArray(); // => [[1, 2], [3, 4]]
+   * new Matrix(2, 2, (i, j) => i + j).toArray(); // => [[0, 1], [1, 2]]
+   * ```
+   */
+  constructor(rows: readonly (ExprLike | Matrix | readonly (ExprLike | Matrix)[])[]);
+  /**
+   * Builds a matrix of the given shape from row-major entries or from a function of the
+   * position, like SymPy `Matrix(2, 2, [1, 2, 3, 4])`.
+   * @param rows - The number of rows.
+   * @param cols - The number of columns.
+   * @param data - The entries in row-major order, or the entry at row `i` and column `j`.
+   * @throws RangeError when a dimension is negative or the entries do not fill the shape.
+   */
+  constructor(rows: number, cols: number, data: readonly ExprLike[] | ((i: number, j: number) => ExprLike));
+  constructor(rowsIn: number | readonly (ExprLike | Matrix | readonly (ExprLike | Matrix)[])[], colsIn = 0, dataIn: readonly ExprLike[] | ((i: number, j: number) => ExprLike) = []) {
+    let rows: number, cols: number, data: readonly Expr[];
+    if (typeof rowsIn === 'number') {
+      [rows, cols] = [rowsIn, colsIn];
+      if (!Number.isSafeInteger(rows) || !Number.isSafeInteger(cols) || rows < 0 || cols < 0) throw new RangeError('Matrix dimensions must be nonnegative integers');
+      // the entries of a subclass are kept as they are (a mutable matrix changes them in place)
+      data = typeof dataIn === 'function'
+        ? Array.from({ length: rows * cols }, (_, k) => sympify(dataIn(Math.floor(k / cols), k % cols)))
+        : isExprArray(dataIn) ? dataIn : dataIn.map((e) => sympify(e));
+    } else {
+      const m = Matrix.of(rowsIn.map((r) => (isRow(r) ? r : [r])));
+      [rows, cols, data] = [m.rows, m.cols, m.data];
+    }
     if (data.length !== rows * cols) throw new RangeError('Matrix data does not match its dimensions');
     this.#rows = rows;
     this.#cols = cols;
@@ -740,6 +790,27 @@ export class Matrix {
     const cs = this.charpolyCoeffs();
     const n = cs.length - 1;
     return expand(add(...cs.map((c, k) => mul(c, pow(lambda, n - k)))));
+  }
+
+  /**
+   * Reduces the matrix to reduced row echelon form; the method form of {@link rref}.
+   * @param opts - `iszerofunc` chooses the pivots; `pivots: false` returns only the matrix.
+   * @returns The reduced matrix and the zero-based pivot columns.
+   * @see SymPy `sympy.matrices.matrixbase.MatrixBase.rref`
+   * @example
+   * ```ts
+   * import { Matrix } from '@symjs/symjs';
+   *
+   * new Matrix([[1, 2], [3, 4]]).rref()[1]; // => [0, 1]
+   * new Matrix([[1, 2], [2, 4]]).rref({ pivots: false }).toArray(); // => [[1, 2], [0, 0]]
+   * ```
+   */
+  rref(opts: RrefOptions & { pivots: false }): Matrix;
+  rref(opts?: RrefOptions & { pivots?: true }): [Matrix, number[]];
+  rref(opts: RrefOptions & { pivots?: boolean } = {}): Matrix | [Matrix, number[]] {
+    const { pivots, ...rest } = opts;
+    const result = defined(matrixHooks.rref, 'rref (the linear algebra module)')(this, rest);
+    return pivots === false ? result[0] : result;
   }
 
   /**

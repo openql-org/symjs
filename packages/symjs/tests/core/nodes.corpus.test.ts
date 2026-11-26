@@ -2007,7 +2007,7 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(sympyStr(O(new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), x, oo).subs(x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])))).toBe('O(-1/x, (x, -oo))');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(Order, 0)
   //   => True
   it.todo("test_issue_18606:480");

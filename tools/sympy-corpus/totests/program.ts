@@ -119,8 +119,10 @@ export class Program {
     if (bound !== undefined) return bound;
     if (n.k === 'ref') return this.ref(n.module, n.name);
     if (n.k === 'param') {
+      // the callback itself, passed to the library again
+      if (n.index < 0) return this.callback(n.fn);
       const ps = this.params.get(n.fn);
-      if (ps === undefined || n.index < 0) throw new Unprintable('a callback parameter outside its callback');
+      if (ps === undefined) throw new Unprintable('a callback parameter outside its callback');
       return ps[n.index] ?? 'undefined';
     }
     if (this.active.has(n)) throw new Unprintable('a value that depends on itself');

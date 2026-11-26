@@ -17,6 +17,7 @@ import { MatrixKind, type MatrixKindNode } from '../kind';
 import { callableClass } from '../../core/callable';
 import { Concrete, Sum } from '../../core/concrete';
 import { MatrixError, NonInvertibleMatrixError, NonSquareMatrixError, NotImplementedError, ShapeError } from '../../core/errors';
+import { exprHooks } from '../../core/sympify';
 export { ShapeError } from '../../core/errors';
 import { at, cast, last } from '../../core/guard';
 import { LambdaNode } from '../../core/lambda';
@@ -4354,6 +4355,7 @@ export const ImmutableMatrix = /* @__PURE__ */ callableClass(
   },
 );
 export type ImmutableMatrix = ImmutableMatrixNode;
+exprHooks.fromObject = (x) => (x instanceof Matrix ? ImmutableMatrix(x) : undefined);
 
 /**
  * Returns the MatrixSymbols of an expression.

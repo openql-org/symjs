@@ -15,7 +15,7 @@
 import type { Expr, ExprLike, Sym } from '../../core/nodes';
 import { sympify } from '../../core/ops';
 import { str } from '../../printing/str';
-import { CoercionFailed, Domain, domainHooks } from '../domains';
+import { CoercionFailed, Domain, domainHooks, type GeneratorDomain } from '../domains';
 import { FracField } from '../fields';
 import { GeneratorsError } from '../polyerrors';
 import { PolyRing } from '../rings';
@@ -62,7 +62,7 @@ abstract class CompositeDomain extends Domain {
     }
   }
   /** The same kind of domain over another coefficient domain (SymPy set_domain). */
-  abstract setDomain(K: Domain): Domain;
+  abstract setDomain(K: Domain): GeneratorDomain;
   override get isExact(): boolean {
     return this.domain.isExact;
   }
@@ -75,7 +75,7 @@ abstract class CompositeDomain extends Domain {
   override characteristic(): bigint {
     return this.domain.characteristic();
   }
-  override inject(...symbols: Sym[]): Domain {
+  override inject(...symbols: Sym[]): GeneratorDomain {
     if (symbols.some((s) => this.symbols.some((t) => t.key === s.key))) throw new GeneratorsError(`common generators in (${this.symbols.map((g) => str(g)).join(', ')}) and (${symbols.map((g) => str(g)).join(', ')})`);
     return this.recompose(this.domain, [...this.symbols, ...symbols]);
   }
@@ -87,7 +87,7 @@ abstract class CompositeDomain extends Domain {
   protected override get compositeParts(): readonly [Domain, readonly Sym[]] {
     return [this.domain, this.symbols];
   }
-  protected abstract override recompose(K: Domain, symbols: readonly Sym[]): Domain;
+  protected abstract override recompose(K: Domain, symbols: readonly Sym[]): GeneratorDomain;
 }
 
 /** K[x, ...] over a non-ground coefficient domain (SymPy PolynomialRing). */
@@ -105,7 +105,7 @@ export class CompositePolynomialRing extends CompositeDomain {
   getField(): Domain {
     return this.domain.fracField(...this.symbols);
   }
-  setDomain(K: Domain): Domain {
+  setDomain(K: Domain): GeneratorDomain {
     return K.polyRing(...this.symbols);
   }
   /** The units are the units of the coefficient domain (SymPy PolynomialRing.is_unit). */
@@ -118,7 +118,7 @@ export class CompositePolynomialRing extends CompositeDomain {
     const p = this.ring.fromExpr(this.toSympy(this.convert(a)));
     return this.convert(this.domain.toSympy(this.domain.canonicalUnit(this.domain.convert(p.LC))));
   }
-  protected recompose(K: Domain, symbols: readonly Sym[]): Domain {
+  protected recompose(K: Domain, symbols: readonly Sym[]): GeneratorDomain {
     return K.polyRing(...symbols);
   }
 }
@@ -141,10 +141,10 @@ export class CompositeFractionField extends CompositeDomain {
   override getRing(): Domain {
     return this.domain.polyRing(...this.symbols);
   }
-  setDomain(K: Domain): Domain {
+  setDomain(K: Domain): GeneratorDomain {
     return K.fracField(...this.symbols);
   }
-  protected recompose(K: Domain, symbols: readonly Sym[]): Domain {
+  protected recompose(K: Domain, symbols: readonly Sym[]): GeneratorDomain {
     return K.fracField(...symbols);
   }
 }

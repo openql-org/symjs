@@ -8,11 +8,11 @@ import { isUnsolved } from '../../src';
 import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.core.rules", () => {
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   add1[1]
   //   => 2
   it.todo("add1[1]");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   add1[x]
   //   => x + 1
   it.todo("add1[x]");
@@ -23,11 +23,11 @@ describe("doctests of sympy.core.rules", () => {
   //   add1_odd.get(2, 0)
   //   => 0
   it.todo("add1_odd.get(2, 0)");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   3 in add1_odd
   //   => True
   it.todo("3 in add1_odd");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   add1_odd[3]
   //   => 4
   it.todo("add1_odd[3]");
@@ -38,26 +38,26 @@ describe("doctests of sympy.core.rules", () => {
 });
 
 describe("sympy/core/tests/test_rules.py", () => {
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert add1[1] == 2
   //   => 2
   it.todo("test_Transform:8");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert (1 in add1) is True
   //   => True
   it.todo("test_Transform:9");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert add1.get(1) == 2
   //   => 2
   it.todo("test_Transform:10");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   raises(KeyError, lambda: add1[2])
   //   => None
   it.todo("test_Transform:12");
   it("test_Transform:13", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert add1.get(2) is None
   //   => None
   it.todo("test_Transform:14");

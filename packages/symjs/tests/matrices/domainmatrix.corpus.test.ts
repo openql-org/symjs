@@ -1725,7 +1725,7 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_vstack:1224", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).vstack(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }), new DomainMatrix([[ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(10n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' })))).toBe('DomainMatrix([[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12]], (6, 2), ZZ)');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert A.applyfunc(lambda x: 2*x) == B
   //   => DomainMatrix([[2, 4]], (1, 2), ZZ)
   it.todo("test_DomainMatrix_applyfunc:1230");
@@ -4726,11 +4726,11 @@ describe("sympy/polys/matrices/tests/test_xxm.py", () => {
   it("test_XXM_vstack:744 (2)", () => {
     expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))]], [2, 3], ZZ).vstack(SDM.fromList([[ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [1, 3], ZZ), SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ)))).toBe('{0: {0: 1, 1: 2, 2: 3}, 1: {0: 4, 1: 5, 2: 6}, 2: {0: 7, 1: 8, 2: 9}, 3: {0: 1, 1: 2, 2: 3}, 4: {0: 4, 1: 5, 2: 6}, 5: {0: 7, 1: 8, 2: 9}}');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert A.applyfunc(lambda x: 2*x, ZZ) == B
   //   => [[2, 4, 6], [8, 10, 12]]
   it.todo("test_XXM_applyfunc:751");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert A.applyfunc(lambda x: 2*x, ZZ) == B
   //   => {0: {0: 2, 1: 4, 2: 6}, 1: {0: 8, 1: 10, 2: 12}}
   it.todo("test_XXM_applyfunc:751 (2)");

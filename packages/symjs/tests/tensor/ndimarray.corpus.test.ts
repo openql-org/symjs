@@ -52,7 +52,7 @@ describe("doctests of sympy.tensor.array.ndim_array", () => {
   it("a == b (2)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   m.applyfunc(lambda i: 2*i)
   //   => [[0, 2], [4, 6]]
   it.todo("m.applyfunc(lambda i: 2*i)");

@@ -472,11 +472,11 @@ describe("sympy/functions/special/tests/test_beta_functions.py", () => {
   it("test_betainc:73", () => {
     expect(sympyStr(fn('betainc', [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]).evalf(15, {}))).toBe('0');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(betainc_regularized, a, b, x1, x2)
   //   => True
   it.todo("test_betainc_regularized:79");
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(betainc_regularized, a, b, 0, x1)
   //   => True
   it.todo("test_betainc_regularized:80");

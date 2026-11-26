@@ -702,7 +702,7 @@ describe("sympy/functions/special/tests/test_spec_polynomials.py", () => {
     const x = new Sym('x');
     expect(sympyStr(hermiteProb(Rational.of(6n, 1n, { gcd: 1n }), x))).toBe('x**6 - 15*x**4 + 45*x**2 - 15');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(hermite_prob, n, x)
   //   => True
   it.todo("test_hermite_prob:360");
@@ -710,7 +710,7 @@ describe("sympy/functions/special/tests/test_spec_polynomials.py", () => {
     const [n, x] = symbols('n x');
     expect(sympyStr(hermiteProb(n, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])))).toBe('(-1)**n*hermite_prob(n, x)');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(hermite_prob, -n, x)
   //   => True
   it.todo("test_hermite_prob:362");

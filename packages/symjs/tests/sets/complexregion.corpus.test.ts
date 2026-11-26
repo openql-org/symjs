@@ -303,7 +303,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ImageSet.of(Lambda([x], Rational.of(1n, 1n, { gcd: 1n })), EmptySet))).toBe('EmptySet');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert unchanged(ImageSet, Lambda(x, 1), empty)
   //   => True
   it.todo("test_ImageSet:102");
@@ -363,7 +363,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_ImageSet:145", () => {
     expect(sympyStr([Integers, Naturals], 't')).toBe('(Integers, Naturals)');
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert unchanged(ImageSet, Lambda(x, x**2), {1, 2, 3})
   //   => True
   it.todo("test_ImageSet:148");

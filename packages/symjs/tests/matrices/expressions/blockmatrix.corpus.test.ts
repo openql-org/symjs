@@ -244,7 +244,7 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(trace(BlockMatrix(Matrix.of([[ZeroMatrix(n, n)]]))))).toBe('0');
   });
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert det(X) == det(A) * det(X.schur('A'))
   //   => Determinant(-C*A**(-1)*B + D)*Determinant(A)
   it.todo("test_BlockMatrix_Determinant:137");

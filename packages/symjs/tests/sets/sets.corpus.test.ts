@@ -425,7 +425,7 @@ describe("sympy/sets/tests/test_conditionset.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(ConditionSet.of(y, Relational(y, Rational.of(1n, 1n, { gcd: 1n }), '<', { evaluate: false }), new ConditionSet(x, Relational(y, x, '<', { evaluate: false }), Integers)))).toBe('ConditionSet(x, (x < 1) & (y < x), Integers)');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(C, y, x < 1, C(x, y < x, I))
   //   => True
   it.todo("test_CondSet:74");
@@ -698,7 +698,7 @@ describe("sympy/sets/tests/test_contains.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(new Contains(i, Naturals))).toBe('Contains(i, Naturals)');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(Contains, x, Interval(0, 1))
   //   => True
   it.todo("test_issue_6194:22");
@@ -2237,7 +2237,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(contains(ProductSet(Integers, Integers), Tuple(x, y)))).toBe('Contains(x, Integers) & Contains(y, Integers)');
   });
-  // a callback parameter outside its callback
+  // the generated test does not reproduce the replay
   //   assert unchanged(Contains, (x, y), Z2)
   //   => True
   it.todo("test_ProductSet:671");

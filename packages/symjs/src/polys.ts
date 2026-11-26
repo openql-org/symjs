@@ -96,6 +96,7 @@ export {
   FlagError,
 } from './polys/polyerrors';
 export { ZZ, QQ, RR, EX, Domain, IntegerRing, RationalField, RealField, ExpressionDomain, Expression, PolynomialRing, FractionField, GlobalPolynomialRing, OldFractionField, DMP, DMF, CoercionFailed } from './polys/domains';
+export type { GeneratorDomain } from './polys/domains';
 export { polyFromExpr, parallelPolyFromExpr, gff, type PolyOptions } from './polys/fromexpr';
 export { RootSum, RootSumNode, apartList, assemblePartfracList } from './polys/rootsum';
 export type { PartfracTerm } from './polys/rootsum';

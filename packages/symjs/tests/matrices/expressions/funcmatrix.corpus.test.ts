@@ -170,7 +170,7 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     const [i, j] = symbols('i j');
     expect(sympyStr(FunctionMatrix(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Lambda([i, j], new Add([i, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), j])]))).asExplicit())).toBe('Matrix([[0, -1, -2], [1, 0, -1], [2, 1, 0]])');
   });
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert X.replace(lambda x: True, lambda x: x) == X
   //   => FunctionMatrix(3, 3, Lambda((_i, _j), KroneckerDelta(_i, _j)))
   it.todo("test_replace_issue:54");

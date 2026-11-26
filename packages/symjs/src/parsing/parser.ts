@@ -13,9 +13,10 @@
  *   arg     := sum | '(' sum (',' sum)* ')'       (a tuple, for the limits of Integral, Sum, ...)
  */
 
-import type { Assumptions, Expr, ExprLike, FnName, RelOp, SpecialFnName } from '../core/nodes';
-import { Add, BoolAtom, Float, Integral, Limit, Mul, Order, Pow, Rational, Rel, S, Sym, impl } from '../core/nodes';
-import { NotImplementedError } from '../core/errors';
+import type { Assumptions, ExprLike, FnName, RelOp, SpecialFnName } from '../core/nodes';
+import { Add, BoolAtom, Expr, Float, Integral, Limit, Mul, Order, Pow, Rational, Rel, S, Sym, impl } from '../core/nodes';
+import { exprHooks, type Sympifiable } from '../core/sympify';
+import { NotImplementedError, SympifyError } from '../core/errors';
 import { Product, Sum } from '../core/concrete';
 import { Subs } from '../core/subsnode';
 import { float } from '../numeric/floatctor';
@@ -908,12 +909,21 @@ export function parse(src: string, opts: ParseOptions = {}): Expr {
   return new Parser(tokens, opts).parse();
 }
 
+/** The expression form of an interpolated object (a matrix); throws SympifyError for other objects. */
+function interpolated(value: Sympifiable): Expr {
+  const v = exprHooks.fromObject?.(value);
+  if (v === undefined) throw new SympifyError('Cannot convert the interpolated value to an expression', value);
+  return v;
+}
+
 /**
  * Tagged template for writing expressions with ordinary operators
  * (`+ - * / ^ **`, function calls, constants such as `pi`, `E`, `I`, `oo`).
- * Interpolated values may be expressions, numbers or bigints; a bare name in
- * the template refers to an interpolated symbol of the same name, and other
- * names become plain symbols. The grammar is the one of {@link parse}.
+ * Interpolated values may be expressions, numbers, bigints or matrices (a
+ * `Matrix` becomes an `ImmutableMatrix`, as SymPy's sympify makes it); a bare
+ * name in the template refers to an interpolated symbol of the same name, and
+ * other names become plain symbols, so a JavaScript variable is used only
+ * through `${...}`. The grammar is the one of {@link parse}.
  *
  * @param strings - The literal parts of the template.
  * @param values - The interpolated values.
@@ -931,7 +941,7 @@ export function parse(src: string, opts: ParseOptions = {}): Expr {
  * ex`(x + 1)^2/${2n}`; // => (x + 1)**2/2
  * ```
  */
-export function ex(strings: TemplateStringsArray, ...values: ExprLike[]): Expr {
+export function ex(strings: TemplateStringsArray, ...values: (ExprLike | Sympifiable)[]): Expr {
   const tokens: Token[] = [];
   const symbols: Record<string, Expr> = {};
   let offset = 0;
@@ -940,7 +950,7 @@ export function ex(strings: TemplateStringsArray, ...values: ExprLike[]): Expr {
     offset += s.length;
     const value = values[i];
     if (value !== undefined) {
-      const v = sympify(value);
+      const v = value instanceof Expr || typeof value === 'number' || typeof value === 'bigint' ? sympify(value) : interpolated(value);
       // bare names in the template refer to the interpolated symbols of the same name
       if (v instanceof Sym) symbols[v.name] = v;
       tokens.push({ t: 'value', v, pos: offset });

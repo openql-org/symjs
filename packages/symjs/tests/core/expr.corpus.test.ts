@@ -2006,7 +2006,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert e.replace(sin, cos) == log(cos(x)) + tan(cos(x**2))
   //   => log(cos(x)) + tan(cos(x**2))
   it.todo("test_replace:924");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert e.replace(
   //           sin, lambda a: sin(2*a)) == log(sin(2*x)) + tan(sin(2*x**2))
   //   => log(sin(2*x)) + tan(sin(2*x**2))
@@ -2015,7 +2015,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert e.replace(sin(a), cos(a)) == log(cos(x)) + tan(cos(x**2))
   //   => log(cos(x)) + tan(cos(x**2))
   it.todo("test_replace:931");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert e.replace(
   //           sin(a), lambda a: sin(2*a)) == log(sin(2*x)) + tan(sin(2*x**2))
   //   => log(sin(2*x)) + tan(sin(2*x**2))
@@ -2032,19 +2032,19 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert (2*x).replace(a*x + b, b - a, exact=False) == 2/x
   //   => 2/x
   it.todo("test_replace:937");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (2*x).replace(a*x + b, lambda a, b: b - a, exact=True) == 2*x
   //   => 2*x
   it.todo("test_replace:938");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (2*x).replace(a*x + b, lambda a, b: b - a) == 2*x
   //   => 2*x
   it.todo("test_replace:939");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (2*x).replace(a*x + b, lambda a, b: b - a, exact=False) == 2/x
   //   => 2/x
   it.todo("test_replace:940");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert g.replace(
   //           lambda expr: expr.is_Number, lambda expr: expr**2) == 4*sin(x**9)
   //   => 4*sin(x**9)
@@ -2066,32 +2066,32 @@ describe("sympy/core/tests/test_expr.py", () => {
   //           (2*x*(2*x*y + 1), {x*(2*x*y + 1): 2*x*(2*x*y + 1), x*y: 2*x*y})
   //   => (2*x*(2*x*y + 1), {x*(2*x*y + 1): 2*x*(2*x*y + 1), x*y: 2*x*y})
   it.todo("test_replace:952");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (y*sin(x)).replace(sin, lambda expr: sin(expr)/y, map=True) == \
   //           (sin(x), {sin(x): sin(x)/y})
   //   => (sin(x), {sin(x): sin(x)/y})
   it.todo("test_replace:954");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (y*sin(x)).replace(sin, lambda expr: sin(expr)/y,
   //           simultaneous=False) == sin(x)/y
   //   => sin(x)/y
   it.todo("test_replace:957");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (x**2 + O(x**3)).replace(Pow, lambda b, e: b**e/e
   //           ) == x**2/2 + O(x**3)
   //   => x**2/2 + O(x**3)
   it.todo("test_replace:959");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (x**2 + O(x**3)).replace(Pow, lambda b, e: b**e/e,
   //           simultaneous=False) == x**2/2 + O(x**3)
   //   => x**2/2 + O(x**3)
   it.todo("test_replace:961");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (x*(x*y + 3)).replace(lambda x: x.is_Mul, lambda x: 2 + x) == \
   //           x*(x*y + 5) + 2
   //   => x*(x*y + 5) + 2
   it.todo("test_replace:963");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert e.replace(cond, func, map=True) == (
   //           2*((2*x*y + 1)*(4*x*y + 1)) + 1,
   //           {2*x*y: 4*x*y, x*y: 2*x*y, (2*x*y + 1)*(4*x*y + 1):
@@ -2106,11 +2106,11 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert (x + 1).replace(1, 2) == x + 2
   //   => x + 2
   it.todo("test_replace:971");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (n1*f(n2)).replace(f, lambda x: x) == n1*n2
   //   => n1*n2
   it.todo("test_replace:975");
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert (n3*f(n2)).replace(f, lambda x: x) == n3*n2
   //   => n3*n2
   it.todo("test_replace:976");
@@ -2152,7 +2152,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert expr.find(Integer, group=True) == {S(2): 1, S(3): 1}
   //   => {2: 1, 3: 1}
   it.todo("test_find:1005");
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert expr.find(Symbol, group=True) == {x: 2, y: 1}
   //   => {x: 2, y: 1}
   it.todo("test_find:1006");
@@ -2171,7 +2171,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const v1 = fn('sin', [x], { evaluate: false });
     expect(sympyMatches(new Set([v1, fn('sin', [v1], { evaluate: false })]), '{sin(sin(x)), sin(x)}')).toBe(true);
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert expr.find(sin(a), group=True) == {sin(x): 2, sin(sin(x)): 1}
   //   => {sin(x): 2, sin(sin(x)): 1}
   it.todo("test_find:1017");
@@ -2180,7 +2180,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const v1 = fn('sin', [x], { evaluate: false });
     expect(sympyMatches(new Set([v1, fn('sin', [v1], { evaluate: false })]), '{sin(sin(x)), sin(x)}')).toBe(true);
   });
-  // a callback parameter outside its callback
+  // the arguments do not type-check against the public API
   //   assert expr.find(sin, group=True) == {sin(x): 2, sin(sin(x)): 1}
   //   => {sin(x): 2, sin(sin(x)): 1}
   it.todo("test_find:1020");

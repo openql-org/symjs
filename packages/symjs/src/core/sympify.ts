@@ -44,6 +44,13 @@ export interface Sympifiable {
 }
 
 /**
+ * The expression form of an object that is not an expression, set by the modules that define such
+ * objects (a `Matrix` is an `ImmutableMatrix`, SymPy sympify). Used where an expression is required.
+ * @internal
+ */
+export const exprHooks: { fromObject?: (x: Sympifiable) => Expr | undefined } = {};
+
+/**
  * Conversions for classes that cannot define the method themselves (SymPy
  * sympy.core.sympify.converter), looked up along the prototype chain.
  *
