@@ -381,364 +381,364 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(sympyStr(Rational.of(4n, 1n, { gcd: 1n }).pow(Rational.of(1n, 4n, { gcd: 1n })))).toBe('sqrt(2)');
   });
   it("test_pow_im:252", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (2)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1787254696532879n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1787254696532879n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (3)", () => {
-    expect(sympyStr(new Add([new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([new Float({ man: -1n, exp: 1n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (4)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (5)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7149018786131517n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7505999378950827n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7149018786131517n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7505999378950827n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (6)", () => {
-    expect(sympyStr(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([new Float({ man: -1n, exp: 2n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: 1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -1n, exp: 2n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: 1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (7)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5254199565265579n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5254199565265579n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (8)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1787254696532879n, exp: -48n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1787254696532879n, exp: -48n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (9)", () => {
-    expect(sympyStr(new Add([new Mul([Rational.of(8n, 1n, { gcd: 1n }), I]), new Mul([new Float({ man: -1n, exp: 3n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Rational.of(8n, 1n, { gcd: 1n }), I]), new Mul([Float.fromPrec({ man: -1n, exp: 3n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (10)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7505999378950827n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(10n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7505999378950827n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(10n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (11)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1787254696532879n, exp: -47n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 8256599316845909n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1787254696532879n, exp: -47n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 8256599316845909n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (12)", () => {
-    expect(sympyStr(new Add([Rational.of(16n, 1n, { gcd: 1n }), new Mul([new Float({ man: -1n, exp: 4n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: 2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(16n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -1n, exp: 4n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: 2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (13)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (14)", () => {
-    expect(sympyStr(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Mul([new Float({ man: -6369051672525773n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (15)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (16)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (17)", () => {
-    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), Rational.of(3n, 1n, { gcd: 1n })), new Mul([new Float({ man: -6369051672525773n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), Rational.of(3n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (18)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (19)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 9n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 9n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (20)", () => {
-    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), Rational.of(5n, 1n, { gcd: 1n })), new Mul([new Float({ man: -6369051672525773n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), Rational.of(5n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (21)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 11n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 11n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (22)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 13n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 13n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (23)", () => {
-    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), Rational.of(7n, 1n, { gcd: 1n })), new Mul([new Float({ man: -6369051672525773n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), Rational.of(7n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (24)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 15n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(15n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 15n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(15n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (25)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5173277483525749n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5173277483525749n, exp: -52n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (26)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (27)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1706545141033879n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5404319552844595n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1706545141033879n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (28)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -245038199529225n, exp: -47n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -52n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -245038199529225n, exp: -47n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -52n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (29)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1293319370881437n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5404319552844595n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(6n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1293319370881437n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(6n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (30)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3152519739159347n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (31)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -6826180564135517n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -6826180564135517n, exp: -51n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (32)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -245038199529225n, exp: -46n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 8106479329266893n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -245038199529225n, exp: -46n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 8106479329266893n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (33)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5173277483525749n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 2476979795053773n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5173277483525749n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (34)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -48n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5404319552844595n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(12n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -48n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5404319552844595n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(12n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (35)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -6826180564135517n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5854679515581645n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -6826180564135517n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5854679515581645n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (36)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7841222384935199n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3152519739159347n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(14n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7841222384935199n, exp: -50n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3152519739159347n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(14n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (37)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5173277483525749n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(16n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5173277483525749n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(16n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (38)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -47n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7656119366529843n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(17n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -47n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7656119366529843n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(17n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (39)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -6826180564135517n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 8106479329266893n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(18n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -6826180564135517n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 8106479329266893n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(18n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (40)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7841222384935199n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 4278419646001971n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(19n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7841222384935199n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 4278419646001971n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(19n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (41)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -54n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -54n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (42)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -53n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -53n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (43)", () => {
-    expect(sympyStr(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (44)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (45)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7505999378950827n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7505999378950827n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (46)", () => {
-    expect(sympyStr(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: 1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: 1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (47)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5254199565265579n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5254199565265579n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (48)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 6004799503160661n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 6004799503160661n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (49)", () => {
-    expect(sympyStr(new Add([I, new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([I, new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (50)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(10n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7505999378950827n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(10n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7505999378950827n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (51)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 3n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 8256599316845909n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 3n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 8256599316845909n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (52)", () => {
-    expect(sympyStr(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: 2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: 2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (53)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (54)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 2n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 1n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 1n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (55)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (56)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (57)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 2n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 2n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (58)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (59)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 9n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 9n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (60)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 2n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 2n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (61)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 11n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 11n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (62)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 13n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 13n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (63)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 2n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 2n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (64)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(15n, 4n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 15n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(15n, 4n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 15n, exp: -2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (65)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -54n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(1n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (66)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -53n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(2n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (67)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5404319552844595n, exp: -53n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (68)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(4n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (69)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(6n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5404319552844595n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(6n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (70)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3152519739159347n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (71)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(8n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (72)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 8106479329266893n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(9n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 8106479329266893n, exp: -52n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (73)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 2476979795053773n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(11n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (74)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(12n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5404319552844595n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(12n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5404319552844595n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (75)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 5854679515581645n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(13n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 5854679515581645n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (76)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(14n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3152519739159347n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(14n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3152519739159347n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (77)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(16n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 3602879701896397n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(16n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 3602879701896397n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (78)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(17n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 7656119366529843n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(17n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 7656119366529843n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (79)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(18n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 8106479329266893n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(18n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 8106479329266893n, exp: -51n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (80)", () => {
-    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(19n, 5n, { gcd: 1n })), new Mul([new Float({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), new Float({ man: 4278419646001971n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Rational.of(19n, 5n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I]), Float.fromPrec({ man: 4278419646001971n, exp: -50n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (81)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -52n }, 53), new Pow(I, new Float({ man: 6004799503160661n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(I, Rational.of(1n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -52n }, 53), new Pow(I, Float.fromPrec({ man: 6004799503160661n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(I, Rational.of(1n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (82)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1787254696532879n, exp: -50n }, 53), new Pow(I, new Float({ man: 6004799503160661n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(I, Rational.of(2n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1787254696532879n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 6004799503160661n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(I, Rational.of(2n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (83)", () => {
-    expect(sympyStr(new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), I]), new Mul([new Float({ man: -1n, exp: 1n }, 53), new Pow(I, new Float({ man: 1n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), I]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), new Pow(I, Float.fromPrec({ man: 1n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (84)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -51n }, 53), new Pow(I, new Float({ man: 6004799503160661n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(I, Rational.of(4n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -51n }, 53), new Pow(I, Float.fromPrec({ man: 6004799503160661n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Pow(I, Rational.of(4n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (85)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7149018786131517n, exp: -51n }, 53), new Pow(I, new Float({ man: 7505999378950827n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(I, Rational.of(5n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7149018786131517n, exp: -51n }, 53), new Pow(I, Float.fromPrec({ man: 7505999378950827n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(I, Rational.of(5n, 3n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (86)", () => {
-    expect(sympyStr(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([new Float({ man: -1n, exp: 2n }, 53), new Pow(I, new Float({ man: 1n, exp: 1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -1n, exp: 2n }, 53), new Pow(I, Float.fromPrec({ man: 1n, exp: 1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (87)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -50n }, 53), new Pow(I, new Float({ man: 5254199565265579n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(1n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 5254199565265579n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(1n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (88)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1787254696532879n, exp: -48n }, 53), new Pow(I, new Float({ man: 6004799503160661n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(2n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1787254696532879n, exp: -48n }, 53), new Pow(I, Float.fromPrec({ man: 6004799503160661n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(2n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (89)", () => {
-    expect(sympyStr(new Add([new Mul([Rational.of(-8n, 1n, { gcd: 1n }), I]), new Mul([new Float({ man: -1n, exp: 3n }, 53), new Pow(I, new Float({ man: 3n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Rational.of(-8n, 1n, { gcd: 1n }), I]), new Mul([Float.fromPrec({ man: -1n, exp: 3n }, 53), new Pow(I, Float.fromPrec({ man: 3n, exp: 0n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (90)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5674179970822795n, exp: -49n }, 53), new Pow(I, new Float({ man: 7505999378950827n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(4n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5674179970822795n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 7505999378950827n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(4n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (91)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1787254696532879n, exp: -47n }, 53), new Pow(I, new Float({ man: 8256599316845909n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(5n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1787254696532879n, exp: -47n }, 53), new Pow(I, Float.fromPrec({ man: 8256599316845909n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(5n, 3n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (92)", () => {
-    expect(sympyStr(new Add([Rational.of(16n, 1n, { gcd: 1n }), new Mul([new Float({ man: -1n, exp: 4n }, 53), new Pow(I, new Float({ man: 1n, exp: 2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(16n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -1n, exp: 4n }, 53), new Pow(I, Float.fromPrec({ man: 1n, exp: 2n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (93)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -52n }, 53), new Pow(I, new Float({ man: 1n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(I, Rational.of(1n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -52n }, 53), new Pow(I, Float.fromPrec({ man: 1n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(I, Rational.of(1n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (94)", () => {
-    expect(sympyStr(new Add([Rational.of(1n, 1n, { gcd: 1n }), I, new Mul([new Float({ man: -6369051672525773n, exp: -52n }, 53), new Pow(I, new Float({ man: 1n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([Rational.of(1n, 1n, { gcd: 1n }), I, new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -52n }, 53), new Pow(I, Float.fromPrec({ man: 1n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (95)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -52n }, 53), new Pow(I, new Float({ man: 3n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(I, Rational.of(3n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -52n }, 53), new Pow(I, Float.fromPrec({ man: 3n, exp: -2n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(I, Rational.of(3n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (96)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -51n }, 53), new Pow(I, new Float({ man: 5n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(I, Rational.of(5n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -51n }, 53), new Pow(I, Float.fromPrec({ man: 5n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Pow(I, Rational.of(5n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (97)", () => {
-    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 1n, { gcd: 1n })), new Mul([new Float({ man: -6369051672525773n, exp: -51n }, 53), new Pow(I, new Float({ man: 3n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), I]), Rational.of(3n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -51n }, 53), new Pow(I, Float.fromPrec({ man: 3n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (98)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -51n }, 53), new Pow(I, new Float({ man: 7n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(I, Rational.of(7n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -51n }, 53), new Pow(I, Float.fromPrec({ man: 7n, exp: -2n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Pow(I, Rational.of(7n, 4n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (99)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -50n }, 53), new Pow(I, new Float({ man: 9n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(1n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 9n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(1n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (100)", () => {
-    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 1n, { gcd: 1n })), new Mul([new Float({ man: -6369051672525773n, exp: -50n }, 53), new Pow(I, new Float({ man: 5n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), I]), Rational.of(5n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 5n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (101)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -50n }, 53), new Pow(I, new Float({ man: 11n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(3n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 11n, exp: -2n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(3n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (102)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5355712719992597n, exp: -49n }, 53), new Pow(I, new Float({ man: 13n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(5n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5355712719992597n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 13n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(5n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (103)", () => {
-    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 1n, { gcd: 1n })), new Mul([new Float({ man: -6369051672525773n, exp: -49n }, 53), new Pow(I, new Float({ man: 7n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), I]), Rational.of(7n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: -6369051672525773n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 7n, exp: -1n }, 53))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (104)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7574121564787629n, exp: -49n }, 53), new Pow(I, new Float({ man: 15n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(7n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7574121564787629n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 15n, exp: -2n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(7n, 4n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (105)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5173277483525749n, exp: -52n }, 53), new Pow(I, new Float({ man: 3602879701896397n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(I, Rational.of(1n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5173277483525749n, exp: -52n }, 53), new Pow(I, Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(I, Rational.of(1n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (106)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -50n }, 53), new Pow(I, new Float({ man: 3602879701896397n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(I, Rational.of(2n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(I, Rational.of(2n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (107)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1706545141033879n, exp: -50n }, 53), new Pow(I, new Float({ man: 5404319552844595n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(I, Rational.of(3n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1706545141033879n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(I, Rational.of(3n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (108)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -245038199529225n, exp: -47n }, 53), new Pow(I, new Float({ man: 3602879701896397n, exp: -52n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(I, Rational.of(4n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -245038199529225n, exp: -47n }, 53), new Pow(I, Float.fromPrec({ man: 3602879701896397n, exp: -52n }, 53))]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(I, Rational.of(4n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (109)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1293319370881437n, exp: -49n }, 53), new Pow(I, new Float({ man: 5404319552844595n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(I, Rational.of(6n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1293319370881437n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Pow(I, Rational.of(6n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (110)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -49n }, 53), new Pow(I, new Float({ man: 3152519739159347n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(I, Rational.of(7n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Pow(I, Rational.of(7n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (111)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -6826180564135517n, exp: -51n }, 53), new Pow(I, new Float({ man: 3602879701896397n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(I, Rational.of(8n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -6826180564135517n, exp: -51n }, 53), new Pow(I, Float.fromPrec({ man: 3602879701896397n, exp: -51n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Pow(I, Rational.of(8n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (112)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -245038199529225n, exp: -46n }, 53), new Pow(I, new Float({ man: 8106479329266893n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(I, Rational.of(9n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -245038199529225n, exp: -46n }, 53), new Pow(I, Float.fromPrec({ man: 8106479329266893n, exp: -52n }, 53))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Pow(I, Rational.of(9n, 5n, { gcd: 1n }))])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (113)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5173277483525749n, exp: -50n }, 53), new Pow(I, new Float({ man: 2476979795053773n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(1n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5173277483525749n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(1n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (114)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -48n }, 53), new Pow(I, new Float({ man: 5404319552844595n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(2n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -48n }, 53), new Pow(I, Float.fromPrec({ man: 5404319552844595n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(2n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (115)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -6826180564135517n, exp: -50n }, 53), new Pow(I, new Float({ man: 5854679515581645n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(3n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -6826180564135517n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 5854679515581645n, exp: -51n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(3n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (116)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7841222384935199n, exp: -50n }, 53), new Pow(I, new Float({ man: 3152519739159347n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(4n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7841222384935199n, exp: -50n }, 53), new Pow(I, Float.fromPrec({ man: 3152519739159347n, exp: -50n }, 53))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(4n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (117)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -5173277483525749n, exp: -49n }, 53), new Pow(I, new Float({ man: 3602879701896397n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(6n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -5173277483525749n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 3602879701896397n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(6n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (118)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -1485633833817307n, exp: -47n }, 53), new Pow(I, new Float({ man: 7656119366529843n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(7n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -1485633833817307n, exp: -47n }, 53), new Pow(I, Float.fromPrec({ man: 7656119366529843n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(7n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (119)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -6826180564135517n, exp: -49n }, 53), new Pow(I, new Float({ man: 8106479329266893n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(8n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -6826180564135517n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 8106479329266893n, exp: -51n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(8n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:252 (120)", () => {
-    expect(sympyStr(new Add([new Mul([new Float({ man: -7841222384935199n, exp: -49n }, 53), new Pow(I, new Float({ man: 4278419646001971n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(9n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
+    expect(sympyStr(new Add([new Mul([Float.fromPrec({ man: -7841222384935199n, exp: -49n }, 53), new Pow(I, Float.fromPrec({ man: 4278419646001971n, exp: -50n }, 53))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 5n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(I, Rational.of(9n, 5n, { gcd: 1n }))])])]).evalf(2, { chop: 1e-10 }))).toBe('0');
   });
   it("test_pow_im:255", () => {
     const x = new Sym('x');
@@ -1100,7 +1100,7 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(sympyStr(isIntegerValued(new Mul([k, new Pow(k, Rational.of(-1n, 1n, { gcd: 1n }))])))).toBe('None');
   });
   it("test_Mul_is_integer:423", () => {
-    expect(sympyStr(isIntegerValued(new Mul([new Float({ man: 1n, exp: 1n }, 53), Rational.of(1n, 2n, { gcd: 1n })])))).toBe('None');
+    expect(sympyStr(isIntegerValued(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(1n, 2n, { gcd: 1n })])))).toBe('None');
   });
   it("test_Mul_is_integer:424", () => {
     const k = new Sym('k', { integer: true });
@@ -5905,7 +5905,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Add_as_content_primitive:1788", () => {
     const [x, y] = symbols('x y');
-    const v1 = asContentPrimitive(new Add([new Mul([Rational.of(2n, 3n, { gcd: 1n }), x]), new Mul([new Float({ man: 5n, exp: -1n }, 53), y])]), { radical: false });
+    const v1 = asContentPrimitive(new Add([new Mul([Rational.of(2n, 3n, { gcd: 1n }), x]), new Mul([Float.fromPrec({ man: 5n, exp: -1n }, 53), y])]), { radical: false });
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1/3, 2*x + 7.5*y)');
   });
   it("test_Add_as_content_primitive:1793", () => {
@@ -5915,7 +5915,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Add_as_content_primitive:1794", () => {
     const [x, y] = symbols('x y');
-    const v1 = asContentPrimitive(new Add([new Float({ man: 3n, exp: 1n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]), new Mul([new Float({ man: 1n, exp: 1n }, 53), y])]), { radical: false });
+    const v1 = asContentPrimitive(new Add([Float.fromPrec({ man: 3n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y])]), { radical: false });
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 2.0*x + 2.0*y + 6.0)');
   });
   it("test_Add_as_content_primitive:1796", () => {
@@ -6028,7 +6028,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Mod:1859", () => {
     const x = new Sym('x');
-    expect(sympyStr(Mod(new Add([new Float({ man: -3715469692580659n, exp: -50n }, 53), x]), Rational.of(1n, 1n, { gcd: 1n })))).toBe('Mod(1.0*x + 0.7, 1)');
+    expect(sympyStr(Mod(new Add([Float.fromPrec({ man: -3715469692580659n, exp: -50n }, 53), x]), Rational.of(1n, 1n, { gcd: 1n })))).toBe('Mod(1.0*x + 0.7, 1)');
   });
   it("test_Mod:1860", () => {
     expect(sympyStr(Mod(new Float(-3.3), Rational.of(1n, 1n, { gcd: 1n })))).toBe('0.700000000000000');
@@ -6037,28 +6037,28 @@ describe("sympy/core/tests/test_arit.py", () => {
     expect(sympyStr(Mod(new Float(0.7), Rational.of(1n, 1n, { gcd: 1n })))).toBe('0.700000000000000');
   });
   it("test_Mod:1863", () => {
-    expect(sympyStr(comp(new Float({ man: 1351079888211149n, exp: -52n }, 53), 0.3))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 1351079888211149n, exp: -52n }, 53), 0.3))).toBe('True');
   });
   it("test_Mod:1863 (2)", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1351079888211149n, exp: -52n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1351079888211149n, exp: -52n }, 53)))).toBe('True');
   });
   it("test_Mod:1865", () => {
-    expect(sympyStr(comp(new Float({ man: 1351079888211149n, exp: -51n }, 53), 0.6))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 1351079888211149n, exp: -51n }, 53), 0.6))).toBe('True');
   });
   it("test_Mod:1865 (2)", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1351079888211149n, exp: -51n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1351079888211149n, exp: -51n }, 53)))).toBe('True');
   });
   it("test_Mod:1867", () => {
-    expect(sympyStr(comp(new Float({ man: 1351079888211149n, exp: -51n }, 53), 0.6))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 1351079888211149n, exp: -51n }, 53), 0.6))).toBe('True');
   });
   it("test_Mod:1867 (2)", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1351079888211149n, exp: -51n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1351079888211149n, exp: -51n }, 53)))).toBe('True');
   });
   it("test_Mod:1869", () => {
-    expect(sympyStr(comp(new Float({ man: 1351079888211149n, exp: -51n }, 53), 0.6))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 1351079888211149n, exp: -51n }, 53), 0.6))).toBe('True');
   });
   it("test_Mod:1869 (2)", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1351079888211149n, exp: -51n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1351079888211149n, exp: -51n }, 53)))).toBe('True');
   });
   it("test_Mod:1871", () => {
     expect(sympyStr(comp(Rational.of(3n, 5n, { gcd: 1n }), 0.6))).toBe('True');
@@ -6500,14 +6500,14 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Mod:1919", () => {
     const x = new Sym('x');
-    expect(sympyStr(Mod(new Add([new Float({ man: 3n, exp: 0n }, 53), x]), Rational.of(1n, 1n, { gcd: 1n })))).toBe('Mod(1.0*x, 1)');
+    expect(sympyStr(Mod(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x]), Rational.of(1n, 1n, { gcd: 1n })))).toBe('Mod(1.0*x, 1)');
   });
   it("test_Mod:1920", () => {
     const x = new Sym('x');
     expect(sympyStr(Mod(new Add([Rational.of(-33n, 10n, { gcd: 1n }), x]), Rational.of(1n, 1n, { gcd: 1n })))).toBe('Mod(x + 7/10, 1)');
   });
   it("test_Mod:1926", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -55n }, 53), new Float(1e-14)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -55n }, 53), new Float(1e-14)))).toBe('True');
   });
   it("test_Mod:1927", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-14)))).toBe('True');
@@ -6526,7 +6526,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Mod:1932", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Mod(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Mod(new Add([new Mul([new Float({ man: 225179981368525n, exp: -51n }, 53), y]), new Mul([new Float({ man: 5404319552844595n, exp: -53n }, 53), x])]), new Mul([new Float({ man: 5404319552844595n, exp: -54n }, 53), y]))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])))).toBe('Mod(x + Mod(0.6*x + 0.1*y, 0.3*y) + 1, 2*x)');
+    expect(sympyStr(Mod(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Mod(new Add([new Mul([Float.fromPrec({ man: 225179981368525n, exp: -51n }, 53), y]), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), x])]), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), y]))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])))).toBe('Mod(x + Mod(0.6*x + 0.1*y, 0.3*y) + 1, 2*x)');
   });
   it("test_Mod:1933", () => {
     const [x, y] = symbols('x y');
@@ -6538,23 +6538,23 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Mod:1937", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(Mod(new Mul([new Float({ man: 5404319552844595n, exp: -53n }, 53), pi]), new Mul([new Float({ man: 5404319552844595n, exp: -54n }, 53), pi, x]))), '0.3*pi*(Mod(2, x))', [x], { fn: '.__mod__', input: '0.6*pi' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), pi]), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), pi, x]))), '0.3*pi*(Mod(2, x))', [x], { fn: '.__mod__', input: '0.6*pi' })).toBe(true);
   });
   it("test_Mod:1938", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(Mod(new Mul([new Float({ man: 5404319552844595n, exp: -53n }, 53), pi]), new Mul([new Float({ man: 5584463537939415n, exp: -54n }, 53), pi, x]))), 'pi*(Mod(0.6, 0.31*x))', [x], { fn: '.__mod__', input: '0.6*pi' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), pi]), new Mul([Float.fromPrec({ man: 5584463537939415n, exp: -54n }, 53), pi, x]))), 'pi*(Mod(0.6, 0.31*x))', [x], { fn: '.__mod__', input: '0.6*pi' })).toBe(true);
   });
   it("test_Mod:1939", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(Mod(new Mul([Rational.of(6n, 1n, { gcd: 1n }), pi]), new Mul([new Float({ man: 5404319552844595n, exp: -54n }, 53), pi, x]))), '0.3*pi*(Mod(20, x))', [x], { fn: '.__mod__', input: '6*pi' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Rational.of(6n, 1n, { gcd: 1n }), pi]), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), pi, x]))), '0.3*pi*(Mod(20, x))', [x], { fn: '.__mod__', input: '6*pi' })).toBe(true);
   });
   it("test_Mod:1940", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(Mod(new Mul([Rational.of(6n, 1n, { gcd: 1n }), pi]), new Mul([new Float({ man: 5584463537939415n, exp: -54n }, 53), pi, x]))), 'pi*(Mod(6.0, 0.31*x))', [x], { fn: '.__mod__', input: '6*pi' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Rational.of(6n, 1n, { gcd: 1n }), pi]), new Mul([Float.fromPrec({ man: 5584463537939415n, exp: -54n }, 53), pi, x]))), 'pi*(Mod(6.0, 0.31*x))', [x], { fn: '.__mod__', input: '6*pi' })).toBe(true);
   });
   it("test_Mod:1941", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(Mod(new Mul([Rational.of(6n, 1n, { gcd: 1n }), pi]), new Mul([new Float({ man: 7566047373982433n, exp: -54n }, 53), pi, x]))), 'pi*(Mod(6.0, 0.42*x))', [x], { fn: '.__mod__', input: '6*pi' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Rational.of(6n, 1n, { gcd: 1n }), pi]), new Mul([Float.fromPrec({ man: 7566047373982433n, exp: -54n }, 53), pi, x]))), 'pi*(Mod(6.0, 0.42*x))', [x], { fn: '.__mod__', input: '6*pi' })).toBe(true);
   });
   it("test_Mod:1942", () => {
     const [x, y] = symbols('x y');
@@ -6581,7 +6581,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Mod:1948", () => {
     const [x, y] = symbols('x y');
-    expect(equivalent(sympyStr(Mod(new Mul([new Float({ man: 5n, exp: 0n }, 53), x]), new Mul([new Float({ man: 3602879701896397n, exp: -55n }, 53), y]))), '0.1*(Mod(50*x, y))', [x, y], { fn: 'Mod', input: '5.0*x' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Float.fromPrec({ man: 5n, exp: 0n }, 53), x]), new Mul([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), y]))), '0.1*(Mod(50*x, y))', [x, y], { fn: 'Mod', input: '5.0*x' })).toBe(true);
   });
   it("test_Mod:1950", () => {
     const [x, y] = symbols('x y');
@@ -6667,7 +6667,7 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_Mod:2006", () => {
     const phi = new Sym('phi');
-    expect(equivalent(sympyStr(Mod(new Mul([new Float({ man: 1n, exp: 2n }, 53), Mod(phi, Rational.of(1n, 1n, { gcd: 1n }))]), Rational.of(2n, 1n, { gcd: 1n }))), '2.0*(Mod(2*(Mod(phi, 1)), 1))', [phi], { fn: 'Mod', input: '4.0*Mod(phi, 1)' })).toBe(true);
+    expect(equivalent(sympyStr(Mod(new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), Mod(phi, Rational.of(1n, 1n, { gcd: 1n }))]), Rational.of(2n, 1n, { gcd: 1n }))), '2.0*(Mod(2*(Mod(phi, 1)), 1))', [phi], { fn: 'Mod', input: '4.0*Mod(phi, 1)' })).toBe(true);
   });
   it("test_Mod:2009", () => {
     const x = new Sym('x', { integer: true });
@@ -6862,35 +6862,35 @@ describe("sympy/core/tests/test_arit.py", () => {
   it.todo("test_issue_6082:2140");
   it("test_issue_6077:2144", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Pow(x, new Float({ man: 1n, exp: 1n }, 53)).div(x))).toBe('x**1.0');
+    expect(sympyStr(new Pow(x, Float.fromPrec({ man: 1n, exp: 1n }, 53)).div(x))).toBe('x**1.0');
   });
   it("test_issue_6077:2145", () => {
     const x = new Sym('x');
-    expect(sympyStr(x.div(new Pow(x, new Float({ man: 1n, exp: 1n }, 53))))).toBe('x**(-1.0)');
+    expect(sympyStr(x.div(new Pow(x, Float.fromPrec({ man: 1n, exp: 1n }, 53))))).toBe('x**(-1.0)');
   });
   it("test_issue_6077:2146", () => {
     const x = new Sym('x');
-    expect(sympyStr(x.mul(new Pow(x, new Float({ man: 1n, exp: 1n }, 53))))).toBe('x**3.0');
+    expect(sympyStr(x.mul(new Pow(x, Float.fromPrec({ man: 1n, exp: 1n }, 53))))).toBe('x**3.0');
   });
   it("test_issue_6077:2147", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Pow(x, new Float({ man: 3n, exp: -1n }, 53)).mul(new Pow(x, new Float({ man: 5n, exp: -1n }, 53))))).toBe('x**4.0');
+    expect(sympyStr(new Pow(x, Float.fromPrec({ man: 3n, exp: -1n }, 53)).mul(new Pow(x, Float.fromPrec({ man: 5n, exp: -1n }, 53))))).toBe('x**4.0');
   });
   it("test_issue_6077:2149", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: 1n }, 53), x])).div(new Pow(Rational.of(2n, 1n, { gcd: 1n }), x)))).toBe('2**(1.0*x)');
+    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])).div(new Pow(Rational.of(2n, 1n, { gcd: 1n }), x)))).toBe('2**(1.0*x)');
   });
   it("test_issue_6077:2150", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), x).div(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]))))).toBe('2**(-1.0*x)');
+    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), x).div(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]))))).toBe('2**(-1.0*x)');
   });
   it("test_issue_6077:2151", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), x).mul(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]))))).toBe('2**(3.0*x)');
+    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), x).mul(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]))))).toBe('2**(3.0*x)');
   });
   it("test_issue_6077:2152", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 3n, exp: -1n }, 53), x])).mul(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 5n, exp: -1n }, 53), x]))))).toBe('2**(4.0*x)');
+    expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 3n, exp: -1n }, 53), x])).mul(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 5n, exp: -1n }, 53), x]))))).toBe('2**(4.0*x)');
   });
   it("test_mul_flatten_oo:2162", () => {
     const x_im = new Sym('x_im', { imaginary: true });
@@ -6901,17 +6901,17 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_issue_5160_6087_6089_6090:2183", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new Mul([new Float({ man: 5173277483525749n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(y, y)]), new Float({ man: 3602879701896397n, exp: -50n }, 53))]).evalf(2, {}))).toBe('9.2*(-x*y**y)**3.2');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 5173277483525749n, exp: -49n }, 53), new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(y, y)]), Float.fromPrec({ man: 3602879701896397n, exp: -50n }, 53))]).evalf(2, {}))).toBe('9.2*(-x*y**y)**3.2');
   });
   it("test_issue_5160_6087_6089_6090:2186", () => {
     const B = new Sym('B', { commutative: false });
     const C = new Sym('C', { commutative: false });
-    expect(equivalent(sympyStr(new Mul([new Float({ man: 1n, exp: 1n }, 53), B, C]).pow(3)), '8.0*(B*C)**3', [B, C], { fn: '.__pow__', input: '2.0*B*C' })).toBe(true);
+    expect(equivalent(sympyStr(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), B, C]).pow(3)), '8.0*(B*C)**3', [B, C], { fn: '.__pow__', input: '2.0*B*C' })).toBe(true);
   });
   it("test_issue_5160_6087_6089_6090:2187", () => {
     const B = new Sym('B', { commutative: false });
     const C = new Sym('C', { commutative: false });
-    expect(equivalent(sympyStr(new Mul([new Float({ man: -1n, exp: 1n }, 53), B, C]).pow(3)), '-8.0*(B*C)**3', [B, C], { fn: '.__pow__', input: '-2.0*B*C' })).toBe(true);
+    expect(equivalent(sympyStr(new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), B, C]).pow(3)), '-8.0*(B*C)**3', [B, C], { fn: '.__pow__', input: '-2.0*B*C' })).toBe(true);
   });
   it("test_issue_5160_6087_6089_6090:2188", () => {
     const B = new Sym('B', { commutative: false });
@@ -6920,11 +6920,11 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_issue_5160_6087_6089_6090:2190", () => {
     const x = new Sym('x');
-    expect(sympyStr(sqrt(new Mul([new Float({ man: -1n, exp: 0n }, 53), x])))).toBe('1.0*sqrt(-x)');
+    expect(sympyStr(sqrt(new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), x])))).toBe('1.0*sqrt(-x)');
   });
   it("test_issue_5160_6087_6089_6090:2191", () => {
     const x = new Sym('x');
-    expect(sympyStr(sqrt(new Mul([new Float({ man: 1n, exp: 0n }, 53), x])))).toBe('1.0*sqrt(x)');
+    expect(sympyStr(sqrt(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])))).toBe('1.0*sqrt(x)');
   });
   it("test_issue_5160_6087_6089_6090:2193", () => {
     const [x, y] = symbols('x y');
@@ -7197,19 +7197,19 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test__neg__:2416", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Mul([new Float({ man: 1n, exp: 0n }, 53), x]).neg())).toBe('-1.0*x');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x]).neg())).toBe('-1.0*x');
   });
   it("test__neg__:2417", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Mul([new Float({ man: -1n, exp: 0n }, 53), x]).neg())).toBe('1.0*x');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), x]).neg())).toBe('1.0*x');
   });
   it("test__neg__:2418", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Mul([new Float({ man: 1n, exp: 1n }, 53), x]).neg())).toBe('-2.0*x');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]).neg())).toBe('-2.0*x');
   });
   it("test__neg__:2419", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Mul([new Float({ man: -1n, exp: 1n }, 53), x]).neg())).toBe('2.0*x');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), x]).neg())).toBe('2.0*x');
   });
   it("test__neg__:2422", () => {
     const [x, y] = symbols('x y');
@@ -9294,7 +9294,7 @@ describe("sympy/core/tests/test_subs.py", () => {
   it("test_powers:103", () => {
     const [x, y] = symbols('x y');
     const n = new Sym('n', { negative: true });
-    expect(sympyStr(new Pow(x, new Mul([new Float({ man: 1n, exp: 2n }, 53), y])).subs(new Pow(x, new Mul([new Float({ man: 1n, exp: 1n }, 53), y])), n))).toBe('n**2.0');
+    expect(sympyStr(new Pow(x, new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), y])).subs(new Pow(x, new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y])), n))).toBe('n**2.0');
   });
   it("test_powers:104", () => {
     const x = new Sym('x');
@@ -9312,10 +9312,10 @@ describe("sympy/core/tests/test_subs.py", () => {
   });
   it("test_bug:119", () => {
     const [x1, x2] = symbols('x1 x2');
-    expect(sympyStr(new Mul([x1, x2]).subs(x1, new Float({ man: 3n, exp: 0n }, 53)))).toBe('3.0*x2');
+    expect(sympyStr(new Mul([x1, x2]).subs(x1, Float.fromPrec({ man: 3n, exp: 0n }, 53)))).toBe('3.0*x2');
   });
   it("test_subbug2:130", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 8669429282688205n, exp: -50n }, 53), new Float({ man: 8669429282688205n, exp: -50n }, 53), 1e-15))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 8669429282688205n, exp: -50n }, 53), Float.fromPrec({ man: 8669429282688205n, exp: -50n }, 53), 1e-15))).toBe('True');
   });
   it("test_dict_set:138", () => {
     expect(sympyMatches(new Map([[new Wild('b', { exclude: [] }), Rational.of(4n, 1n, { gcd: 1n })], [new Wild('a', { exclude: [] }), Rational.of(3n, 1n, { gcd: 1n })]]), '{a_: 3, b_: 4}')).toBe(true);
@@ -9641,7 +9641,7 @@ describe("sympy/core/tests/test_subs.py", () => {
   });
   it("test_subs_constants:291", () => {
     const [a, b] = symbols('a b');
-    expect(sympyStr(new Mul([new Float({ man: 3n, exp: -1n }, 53), a, b]).subs(a, Rational.of(1n, 1n, { gcd: 1n })))).toBe('1.5*b');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 3n, exp: -1n }, 53), a, b]).subs(a, Rational.of(1n, 1n, { gcd: 1n })))).toBe('1.5*b');
   });
   it("test_subs_constants:292", () => {
     const [a, b] = symbols('a b');
@@ -9659,7 +9659,7 @@ describe("sympy/core/tests/test_subs.py", () => {
   it("test_subs_constants:296", () => {
     const x = new Sym('x', { commutative: false });
     const y = new Sym('y', { commutative: false });
-    expect(sympyStr(new Mul([new Float({ man: 3n, exp: -1n }, 53), x, y]).subs(x, Rational.of(1n, 1n, { gcd: 1n })))).toBe('1.5*y');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 3n, exp: -1n }, 53), x, y]).subs(x, Rational.of(1n, 1n, { gcd: 1n })))).toBe('1.5*y');
   });
   it("test_subs_constants:297", () => {
     const x = new Sym('x', { commutative: false });
@@ -10433,7 +10433,7 @@ describe("sympy/core/tests/test_subs.py", () => {
   });
   it("test_add:476", () => {
     const a = new Sym('a');
-    expect(sympyStr(new Add([new Float({ man: 3602879701896397n, exp: -55n }, 53), a]).subs(new Float(0.1), Rational.of(1n, 10n, { gcd: 1n })))).toBe('a + 1/10');
+    expect(sympyStr(new Add([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), a]).subs(new Float(0.1), Rational.of(1n, 10n, { gcd: 1n })))).toBe('a + 1/10');
   });
   it("test_add:480", () => {
     const [x, y] = symbols('x y');
@@ -10621,19 +10621,19 @@ describe("sympy/core/tests/test_subs.py", () => {
   });
   it("test_no_arith_subs_on_floats:602", () => {
     const [x, a] = symbols('x a');
-    expect(sympyStr(new Add([new Float({ man: 3n, exp: 0n }, 53), x]).subs(new Add([new Float({ man: 3n, exp: 0n }, 53), x]), a))).toBe('a');
+    expect(sympyStr(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x]).subs(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x]), a))).toBe('a');
   });
   it("test_no_arith_subs_on_floats:603", () => {
     const [x, a] = symbols('x a');
-    expect(sympyStr(new Add([new Float({ man: 3n, exp: 0n }, 53), x]).subs(new Add([new Float({ man: 1n, exp: 1n }, 53), x]), a))).toBe('x + 3.0');
+    expect(sympyStr(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x]).subs(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), a))).toBe('x + 3.0');
   });
   it("test_no_arith_subs_on_floats:605", () => {
     const [x, y, a] = symbols('x y a');
-    expect(sympyStr(new Add([new Float({ man: 3n, exp: 0n }, 53), x, y]).subs(new Add([new Float({ man: 3n, exp: 0n }, 53), x]), a))).toBe('a + y');
+    expect(sympyStr(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x, y]).subs(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x]), a))).toBe('a + y');
   });
   it("test_no_arith_subs_on_floats:606", () => {
     const [x, y, a] = symbols('x y a');
-    expect(sympyStr(new Add([new Float({ man: 3n, exp: 0n }, 53), x, y]).subs(new Add([new Float({ man: 1n, exp: 1n }, 53), x]), a))).toBe('x + y + 3.0');
+    expect(sympyStr(new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x, y]).subs(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), a))).toBe('x + y + 3.0');
   });
   it("test_issue_5651:611", () => {
     const [a, b, c, K] = symbols('a b c K');
@@ -10755,11 +10755,11 @@ describe("sympy/core/tests/test_subs.py", () => {
   });
   it("test_issue_2877:720", () => {
     const x = new Sym('x');
-    expect(sympyStr(subs(new Add([new Float({ man: 1n, exp: 1n }, 53), x]), new Map([[new Float({ man: 1n, exp: 1n }, 53), Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('x + 2');
+    expect(sympyStr(subs(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), new Map([[Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('x + 2');
   });
   it("test_issue_2877:725", () => {
     const x = new Sym('x');
-    expect(sympyStr(nsimplify(new Mul([new Float({ man: 5n, exp: 1n }, 53), new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x]), new Mul([new Float({ man: 6004799503160661n, exp: -56n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])])]), { full: false }))).toBe('5*x**2/6 + 10*x + 5');
+    expect(sympyStr(nsimplify(new Mul([Float.fromPrec({ man: 5n, exp: 1n }, 53), new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x]), new Mul([Float.fromPrec({ man: 6004799503160661n, exp: -56n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])])]), { full: false }))).toBe('5*x**2/6 + 10*x + 5');
   });
   it("test_issue_5217:743", () => {
     const [x, s] = symbols('x s');

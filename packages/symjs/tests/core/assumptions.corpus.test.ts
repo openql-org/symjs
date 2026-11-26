@@ -2274,7 +2274,7 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_issue_4149:1092", () => {
-    expect(sympyStr(isImaginary(new Add([new Mul([new Float({ man: 3900231685776983n, exp: -52n }, 53), I]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])))).toBe('True');
+    expect(sympyStr(isImaginary(new Add([new Mul([Float.fromPrec({ man: 3900231685776983n, exp: -52n }, 53), I]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])))).toBe('True');
   });
   it("test_issue_2920:1097", () => {
     const n = new Sym('n', { negative: true });

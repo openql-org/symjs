@@ -166,7 +166,7 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
   });
   it("test_array_comprehension:48", () => {
     const [i, j] = symbols('i j');
-    expect(() => ArrayComprehension(new Mul([i, j]), [i, 0, new Add([new Float({ man: 3n, exp: -1n }, 53), i])], [j, 0, 2])).toThrow(TypeError);
+    expect(() => ArrayComprehension(new Mul([i, j]), [i, 0, new Add([Float.fromPrec({ man: 3n, exp: -1n }, 53), i])], [j, 0, 2])).toThrow(TypeError);
   });
   it("test_array_comprehension:49", () => {
     const [i, j] = symbols('i j');

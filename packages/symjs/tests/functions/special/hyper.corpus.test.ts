@@ -208,7 +208,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   });
   it("test_hyper:54", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(hyper([new Add([new Float({ man: 174275017497929n, exp: -46n }, 53), new Mul([new Float({ man: 751038643638141n, exp: -52n }, 53), I])]), new Add([new Float({ man: 2827443974845153n, exp: -50n }, 53), new Mul([new Float({ man: -428138583153969n, exp: -51n }, 53), I])]), new Add([new Float({ man: 6268557144125757n, exp: -51n }, 53), new Mul([new Float({ man: -885800733539461n, exp: -51n }, 53), I])])], [new Add([new Float({ man: 5138242032879201n, exp: -51n }, 53), new Mul([new Float({ man: 144004964815285n, exp: -48n }, 53), I])]), new Add([new Float({ man: 6548488053058525n, exp: -51n }, 53), new Mul([new Float({ man: 10553861056369n, exp: -50n }, 53), I])])], z, { evaluate: false }), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(hyper([new Add([Float.fromPrec({ man: 174275017497929n, exp: -46n }, 53), new Mul([Float.fromPrec({ man: 751038643638141n, exp: -52n }, 53), I])]), new Add([Float.fromPrec({ man: 2827443974845153n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -428138583153969n, exp: -51n }, 53), I])]), new Add([Float.fromPrec({ man: 6268557144125757n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -885800733539461n, exp: -51n }, 53), I])])], [new Add([Float.fromPrec({ man: 5138242032879201n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 144004964815285n, exp: -48n }, 53), I])]), new Add([Float.fromPrec({ man: 6548488053058525n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 10553861056369n, exp: -50n }, 53), I])])], z, { evaluate: false }), z))).toBe('True');
   });
   it("test_hyper:57", () => {
     const [a1, a2, b1, b2, b3, z] = symbols('a1 a2 b1 b2 b3 z');
@@ -231,7 +231,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
     expect(sympyStr(expandFunc(hyper([a, b], [c], Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('gamma(c)*gamma(-a - b + c)/(gamma(-a + c)*gamma(-b + c))');
   });
   it("test_expand_func:80", () => {
-    expect(sympyStr(Lt(new Float({ man: 7682771705128751n, exp: -101n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7682771705128751n, exp: -101n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_expand_func:84", () => {
     const z = new Sym('z');
@@ -362,15 +362,15 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   });
   it("test_meijer:170", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(meijerg([new Add([new Float({ man: 6268557144125757n, exp: -51n }, 53), new Mul([new Float({ man: -885800733539461n, exp: -51n }, 53), I])])], [new Add([new Float({ man: 174275017497929n, exp: -46n }, 53), new Mul([new Float({ man: 2439559474594783n, exp: -50n }, 53), I])])], [], [new Add([new Float({ man: 5138242032879201n, exp: -51n }, 53), new Mul([new Float({ man: 144004964815285n, exp: -48n }, 53), I])]), new Add([new Float({ man: 6548488053058525n, exp: -51n }, 53), new Mul([new Float({ man: 10553861056369n, exp: -50n }, 53), I])])], z), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([new Add([Float.fromPrec({ man: 6268557144125757n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -885800733539461n, exp: -51n }, 53), I])])], [new Add([Float.fromPrec({ man: 174275017497929n, exp: -46n }, 53), new Mul([Float.fromPrec({ man: 2439559474594783n, exp: -50n }, 53), I])])], [], [new Add([Float.fromPrec({ man: 5138242032879201n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 144004964815285n, exp: -48n }, 53), I])]), new Add([Float.fromPrec({ man: 6548488053058525n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 10553861056369n, exp: -50n }, 53), I])])], z), z))).toBe('True');
   });
   it("test_meijer:174", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(meijerg([], [new Add([new Float({ man: 6552166077060631n, exp: -51n }, 53), new Mul([new Float({ man: 1087136244991531n, exp: -50n }, 53), I])])], [], [new Add([new Float({ man: 2600994933089351n, exp: -50n }, 53), new Mul([new Float({ man: 1035070175822225n, exp: -51n }, 53), I])]), new Add([new Float({ man: 6328046648432193n, exp: -51n }, 53), new Mul([new Float({ man: 905597212270403n, exp: -50n }, 53), I])])], z), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([], [new Add([Float.fromPrec({ man: 6552166077060631n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1087136244991531n, exp: -50n }, 53), I])])], [], [new Add([Float.fromPrec({ man: 2600994933089351n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 1035070175822225n, exp: -51n }, 53), I])]), new Add([Float.fromPrec({ man: 6328046648432193n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 905597212270403n, exp: -50n }, 53), I])])], z), z))).toBe('True');
   });
   it("test_meijer:178", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(meijerg([], [], [new Add([new Float({ man: 5566770506059763n, exp: -51n }, 53), new Mul([new Float({ man: -1798281890552797n, exp: -51n }, 53), I])])], [new Add([new Float({ man: 1370316921388177n, exp: -49n }, 53), new Mul([new Float({ man: 499390532281747n, exp: -51n }, 53), I])]), new Add([new Float({ man: 6559517746944167n, exp: -51n }, 53), new Mul([new Float({ man: 1050704132010545n, exp: -50n }, 53), I])])], z), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([], [], [new Add([Float.fromPrec({ man: 5566770506059763n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -1798281890552797n, exp: -51n }, 53), I])])], [new Add([Float.fromPrec({ man: 1370316921388177n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 499390532281747n, exp: -51n }, 53), I])]), new Add([Float.fromPrec({ man: 6559517746944167n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1050704132010545n, exp: -50n }, 53), I])])], z), z))).toBe('True');
   });
   it("test_meijer:181", () => {
     const [a1, a2, b1, b2, c1, c2, d1, d2, z] = symbols('a1 a2 b1 b2 c1 c2 d1 d2 z');
@@ -395,43 +395,43 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   });
   it("test_meijerg_derivative:206", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([x], [], [], [], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([x], [], [], [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:207", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))], [], [], [], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))], [], [], [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:208", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([], [x], [], [], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([], [x], [], [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:209", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([], [], [x], [], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([], [], [x], [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:210", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([], [], [], [x], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([], [], [], [x], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:211", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([x], [Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(6n, 1n, { gcd: 1n })], [], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([x], [Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(6n, 1n, { gcd: 1n })], [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:212", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([x], [Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n })], [], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([x], [Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n })], [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:213", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([Rational.of(5n, 1n, { gcd: 1n }), x], [], [], [Rational.of(6n, 1n, { gcd: 1n })], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([Rational.of(5n, 1n, { gcd: 1n }), x], [], [], [Rational.of(6n, 1n, { gcd: 1n })], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:214", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([Rational.of(6n, 1n, { gcd: 1n }), x], [], [], [Rational.of(5n, 1n, { gcd: 1n })], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([Rational.of(6n, 1n, { gcd: 1n }), x], [], [], [Rational.of(5n, 1n, { gcd: 1n })], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   it("test_meijerg_derivative:216", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(meijerg([Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(3n, 2n, { gcd: 1n })], [Rational.of(-3n, 2n, { gcd: 1n }), x], [Rational.of(5n, 1n, { gcd: 1n })], new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(meijerg([Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(3n, 2n, { gcd: 1n })], [Rational.of(-3n, 2n, { gcd: 1n }), x], [Rational.of(5n, 1n, { gcd: 1n })], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])), x))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert meijerg([], [1], [0], [], x).get_period() == 2*pi

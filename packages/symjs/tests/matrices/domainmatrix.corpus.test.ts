@@ -452,7 +452,7 @@ describe("doctests of sympy.polys.matrices.domainmatrix", () => {
     expect(sympyStr(at(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).fflu(), 3))).toBe('DomainMatrix([[1, 2], [0, -2]], (2, 2), ZZ)');
   });
   it("A (3)", () => {
-    expect(sympyStr(DomainMatrix.fromMatrix(Matrix.of([[new Float({ man: 1n, exp: 0n }, 53), new Float({ man: 7656119366529843n, exp: -51n }, 53)], [new Float({ man: 5404319552844595n, exp: -51n }, 53), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('DomainMatrix({0: {0: 1.0, 1: 3.4}, 1: {0: 2.4, 1: 1.0}}, (2, 2), RR)');
+    expect(sympyStr(DomainMatrix.fromMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: 0n }, 53), Float.fromPrec({ man: 7656119366529843n, exp: -51n }, 53)], [Float.fromPrec({ man: 5404319552844595n, exp: -51n }, 53), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('DomainMatrix({0: {0: 1.0, 1: 3.4}, 1: {0: 2.4, 1: 1.0}}, (2, 2), RR)');
   });
   it("A (4)", () => {
     const [x, y, z] = symbols('x y z');

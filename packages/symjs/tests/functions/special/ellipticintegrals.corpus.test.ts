@@ -24,20 +24,20 @@ describe("doctests of sympy.functions.special.elliptic_integrals", () => {
     expect(sympyStr(fn('elliptic_e', [Rational.of(0n, 1n, { gcd: 1n })]))).toBe('pi/2');
   });
   it("elliptic_e(2.0 - I)", () => {
-    expect(sympyStr(fn('elliptic_e', [add(new Float({ man: 1n, exp: 1n }, 53), mul(Rational.of(-1n, 1n, { gcd: 1n }), I))]))).toBe('0.991052601328069 + 0.81879421395609*I');
+    expect(sympyStr(fn('elliptic_e', [add(Float.fromPrec({ man: 1n, exp: 1n }, 53), mul(Rational.of(-1n, 1n, { gcd: 1n }), I))]))).toBe('0.991052601328069 + 0.81879421395609*I');
   });
   it("elliptic_f(z, m).series(z)", () => {
     const [z, m] = symbols('z m');
     expect(sympyStr(series(fn('elliptic_f', [z, m]), z, sympify(0), 6, '+', {}))).toBe('z + z**5*(3*m**2/40 - m/30) + m*z**3/6 + O(z**6)');
   });
   it("elliptic_f(3.0 + I/2, 1.0 + I)", () => {
-    expect(sympyStr(fn('elliptic_f', [add(new Float({ man: 3n, exp: 0n }, 53), mul(Rational.of(1n, 2n, { gcd: 1n }), I)), add(new Float({ man: 1n, exp: 0n }, 53), I)]))).toBe('2.909449841483 + 1.74720545502474*I');
+    expect(sympyStr(fn('elliptic_f', [add(Float.fromPrec({ man: 3n, exp: 0n }, 53), mul(Rational.of(1n, 2n, { gcd: 1n }), I)), add(Float.fromPrec({ man: 1n, exp: 0n }, 53), I)]))).toBe('2.909449841483 + 1.74720545502474*I');
   });
   it("elliptic_k(0)", () => {
     expect(sympyStr(fn('elliptic_k', [Rational.of(0n, 1n, { gcd: 1n })]))).toBe('pi/2');
   });
   it("elliptic_k(1.0 + I)", () => {
-    expect(sympyStr(fn('elliptic_k', [add(new Float({ man: 1n, exp: 0n }, 53), I)]))).toBe('1.50923695405127 + 0.625146415202697*I');
+    expect(sympyStr(fn('elliptic_k', [add(Float.fromPrec({ man: 1n, exp: 0n }, 53), I)]))).toBe('1.50923695405127 + 0.625146415202697*I');
   });
   it("elliptic_k(m).series(n=3)", () => {
     const m = new Sym('m');
@@ -48,13 +48,13 @@ describe("doctests of sympy.functions.special.elliptic_integrals", () => {
     expect(sympyStr(series(fn('elliptic_pi', [n, z, m]), z, sympify(0), 4, '+', {}))).toBe('z + z**3*(m/6 + n/3) + O(z**4)');
   });
   it("elliptic_pi(0.5 + I, 1.0 - I, 1.2)", () => {
-    expect(sympyStr(fn('elliptic_pi', [add(new Float({ man: 1n, exp: -1n }, 53), I), add(new Float({ man: 1n, exp: 0n }, 53), mul(Rational.of(-1n, 1n, { gcd: 1n }), I)), new Float(1.2)]))).toBe('2.50232379629182 - 0.760939574180767*I');
+    expect(sympyStr(fn('elliptic_pi', [add(Float.fromPrec({ man: 1n, exp: -1n }, 53), I), add(Float.fromPrec({ man: 1n, exp: 0n }, 53), mul(Rational.of(-1n, 1n, { gcd: 1n }), I)), new Float(1.2)]))).toBe('2.50232379629182 - 0.760939574180767*I');
   });
   it("elliptic_pi(0, 0)", () => {
     expect(sympyStr(fn('elliptic_pi', [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]))).toBe('pi/2');
   });
   it("elliptic_pi(1.0 - I/3, 2.0 + I)", () => {
-    expect(sympyStr(fn('elliptic_pi', [add(new Float({ man: 1n, exp: 0n }, 53), mul(Rational.of(-1n, 3n, { gcd: 1n }), I)), add(new Float({ man: 1n, exp: 1n }, 53), I)]))).toBe('3.29136443417283 + 0.32555634906645*I');
+    expect(sympyStr(fn('elliptic_pi', [add(Float.fromPrec({ man: 1n, exp: 0n }, 53), mul(Rational.of(-1n, 3n, { gcd: 1n }), I)), add(Float.fromPrec({ man: 1n, exp: 1n }, 53), I)]))).toBe('3.29136443417283 + 0.32555634906645*I');
   });
 });
 
@@ -150,11 +150,11 @@ describe("sympy/functions/special/tests/test_elliptic_integrals.py", () => {
   });
   it("test_F:67", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('elliptic_f', [z, new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('elliptic_f', [z, new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])]), z))).toBe('True');
   });
   it("test_F:68", () => {
     const m = new Sym('m');
-    expect(sympyStr(testDerivativeNumerically(fn('elliptic_f', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), m]), m))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('elliptic_f', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), m]), m))).toBe('True');
   });
   it("test_F:71", () => {
     const z = new Sym('z');
@@ -214,11 +214,11 @@ describe("sympy/functions/special/tests/test_elliptic_integrals.py", () => {
   });
   it("test_E:99", () => {
     const m = new Sym('m');
-    expect(sympyStr(testDerivativeNumerically(fn('elliptic_e', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), m]), m))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('elliptic_e', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), m]), m))).toBe('True');
   });
   it("test_E:100", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('elliptic_e', [z, new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])])]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('elliptic_e', [z, new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])])]), z))).toBe('True');
   });
   it("test_E:101", () => {
     const z = new Sym('z');

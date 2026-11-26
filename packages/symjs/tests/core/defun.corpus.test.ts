@@ -1191,10 +1191,10 @@ describe("sympy/core/tests/test_function.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_function_comparable:433", () => {
-    expect(sympyStr(new Float({ man: 1798438952039115n, exp: -54n }, 53).isComparable)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 1798438952039115n, exp: -54n }, 53).isComparable)).toBe('True');
   });
   it("test_function_comparable:434", () => {
-    expect(sympyStr(new Float({ man: 140034387124319n, exp: -47n }, 53).isComparable)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 140034387124319n, exp: -47n }, 53).isComparable)).toBe('True');
   });
   it("test_function_comparable:436", () => {
     expect(sympyStr(fn('sin', [E], { evaluate: false }).isComparable)).toBe('True');

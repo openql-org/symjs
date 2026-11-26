@@ -154,7 +154,7 @@ class Limiter {
       if (!Number.isFinite(b.re) || !Number.isFinite(b.im)) return true;
       // the distance to r must shrink as the point comes closer (a jump across a cut does not)
       const dist = (h: number): number => {
-        const a = subs(f, [[this.z, new Float(this.dir === '+' ? v.re + h : v.re - h, 200)]]).toComplex();
+        const a = subs(f, [[this.z, Float.fromPrec(this.dir === '+' ? v.re + h : v.re - h, 200)]]).toComplex();
         return Math.hypot(a.re - b.re, a.im - b.im);
       };
       const scale = Math.max(1, Math.hypot(b.re, b.im));
@@ -175,7 +175,7 @@ class Limiter {
     try {
       const v = this.z0.toComplex();
       const h = 1e-12 * Math.max(1, Math.abs(v.re));
-      const a = subs(f, [[this.z, new Float(this.dir === '+' ? v.re + h : v.re - h, 200)]]).toComplex();
+      const a = subs(f, [[this.z, Float.fromPrec(this.dir === '+' ? v.re + h : v.re - h, 200)]]).toComplex();
       return a;
     } catch {
       return undefined;

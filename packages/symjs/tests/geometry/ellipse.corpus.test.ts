@@ -692,7 +692,7 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
   //   => 2*pi
   it.todo("test_circumference:551");
   it("test_circumference:554", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -51n }, 56), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -51n }, 56), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_15259:558", () => {
     expect(sympyStr(Circle([1, 2], 0))).toBe('Point2D(1, 2)');
@@ -711,13 +711,13 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     expect(sympyStr(isRational(Rational.of(241271894241307n, 10000000000000000n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_15797_equals:571", () => {
-    expect(sympyStr(isFloat(new Float({ man: 6232484707276301n, exp: -56n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 6232484707276301n, exp: -56n }, 53)))).toBe('True');
   });
   it("test_issue_15797_equals:572", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1476934412374421n, exp: -54n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1476934412374421n, exp: -54n }, 53)))).toBe('True');
   });
   it("test_issue_15797_equals:573", () => {
-    expect(sympyStr(isFloat(new Float({ man: 6954188883200807n, exp: -58n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 6954188883200807n, exp: -58n }, 53)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert e.auxiliary_circle() == Circle((x, y), Max(a, b))

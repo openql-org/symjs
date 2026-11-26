@@ -756,7 +756,7 @@ describe("sympy/series/tests/test_nseries.py", () => {
   });
   it("test_floor:445", () => {
     const x = new Sym('x', { negative: true });
-    expect(sympyStr(series(fn('floor', [new Add([new Float({ man: 3n, exp: -1n }, 53), x])]), x, sympify(0), 6, '+', {}))).toBe('1');
+    expect(sympyStr(series(fn('floor', [new Add([Float.fromPrec({ man: 3n, exp: -1n }, 53), x])]), x, sympify(0), 6, '+', {}))).toBe('1');
   });
   it("test_frac:449", () => {
     const x = new Sym('x');
@@ -876,11 +876,11 @@ describe("sympy/series/tests/test_nseries.py", () => {
   });
   it("test_dir:488", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('floor', [new Add([new Float({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '-', {}))).toBe('2');
+    expect(sympyStr(series(fn('floor', [new Add([Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '-', {}))).toBe('2');
   });
   it("test_dir:489", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('ceiling', [new Add([new Float({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '-', {}))).toBe('3');
+    expect(sympyStr(series(fn('ceiling', [new Add([Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '-', {}))).toBe('3');
   });
   it("test_dir:490", () => {
     const [x, y] = symbols('x y');
@@ -904,11 +904,11 @@ describe("sympy/series/tests/test_nseries.py", () => {
   });
   it("test_cdir:498", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('floor', [new Add([new Float({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '+', {}))).toBe('2');
+    expect(sympyStr(series(fn('floor', [new Add([Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '+', {}))).toBe('2');
   });
   it("test_cdir:499", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('ceiling', [new Add([new Float({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '-', {}))).toBe('3');
+    expect(sympyStr(series(fn('ceiling', [new Add([Float.fromPrec({ man: 2476979795053773n, exp: -50n }, 53), x])]), x, Rational.of(0n, 1n, { gcd: 1n }), 6, '-', {}))).toBe('3');
   });
   it("test_cdir:500", () => {
     const [x, y] = symbols('x y');

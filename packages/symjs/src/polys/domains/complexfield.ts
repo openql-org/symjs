@@ -102,7 +102,7 @@ export class ComplexField extends Domain {
   canon(e: Expr): Expr {
     const [re, im] = asRealImag(evalf(e, this.dps));
     if (!(re instanceof Float || re === S.Zero) || !(im instanceof Float || im === S.Zero)) throw new CoercionFailed(`expected complex number, got ${str(e)}`);
-    const f = (x: Expr): Expr => (x instanceof Float ? new Float(x.mpf, this.precision) : new Float(0, this.precision));
+    const f = (x: Expr): Expr => (x instanceof Float ? Float.fromPrec(x.mpf, this.precision) : Float.fromPrec(0, this.precision));
     return add(f(re), mul(S.I, f(im)));
   }
   /**

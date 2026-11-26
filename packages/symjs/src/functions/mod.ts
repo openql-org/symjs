@@ -40,7 +40,7 @@ function evalMod(p: Expr, q: Expr): Expr | undefined {
     : q instanceof Float && p instanceof Rational ? q : undefined;
   if (exactFloat !== undefined) {
     const r = ratMod(p instanceof Rational ? p : rationalFromFloat(exactFloat), q instanceof Rational ? q : rationalFromFloat(exactFloat));
-    return new Float(fromRational(r.p, r.q, exactFloat.prec), exactFloat.prec);
+    return Float.fromPrec(fromRational(r.p, r.q, exactFloat.prec), exactFloat.prec);
   }
   if ((p instanceof Float || p instanceof Rational) && (q instanceof Float || q instanceof Rational)) {
     const a = p.toNumber();

@@ -413,7 +413,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:338", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 787596080122543n, exp: -50n }, 53), {}))).toBe('0.699525841805253');
+      expect(text(sstr(Float.fromPrec({ man: 787596080122543n, exp: -50n }, 53), {}))).toBe('0.699525841805253');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -421,7 +421,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:350", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 2421370839152767n, exp: -51n }, 53), new Mul([new Float({ man: -3620182096349149n, exp: -57n }, 53), I])]), {}))).toBe('1.07530466271334 - 0.0251200594793912*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 2421370839152767n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -3620182096349149n, exp: -57n }, 53), I])]), {}))).toBe('1.07530466271334 - 0.0251200594793912*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -429,7 +429,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:355", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 4078219024466455n, exp: -52n }, 53), new Mul([new Float({ man: -1n, exp: -57n }, 53), I])]), {}))).toBe('0.905546532085401 - 6.93889390390723e-18*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 4078219024466455n, exp: -52n }, 53), new Mul([Float.fromPrec({ man: -1n, exp: -57n }, 53), I])]), {}))).toBe('0.905546532085401 - 6.93889390390723e-18*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -437,7 +437,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:364", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 4864633269937085n, exp: -52n }, 53), {}))).toBe('1.08016557252834');
+      expect(text(sstr(Float.fromPrec({ man: 4864633269937085n, exp: -52n }, 53), {}))).toBe('1.08016557252834');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -445,7 +445,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:379", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 8798974261645135n, exp: -53n }, 53), new Mul([new Float({ man: -1527n, exp: -63n }, 53), I])]), {}))).toBe('0.976882381836257 - 1.65557671738537e-16*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 8798974261645135n, exp: -53n }, 53), new Mul([Float.fromPrec({ man: -1527n, exp: -63n }, 53), I])]), {}))).toBe('0.976882381836257 - 1.65557671738537e-16*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -453,7 +453,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:390", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: -4870229779089113n, exp: -52n }, 53), {}))).toBe('-1.08140824719196');
+      expect(text(sstr(Float.fromPrec({ man: -4870229779089113n, exp: -52n }, 53), {}))).toBe('-1.08140824719196');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -461,7 +461,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_euler:403", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 2258202368981403n, exp: -52n }, 53), new Mul([new Float({ man: -7n, exp: -54n }, 53), I])]), {}))).toBe('0.501421652861245 - 3.88578058618805e-16*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 2258202368981403n, exp: -52n }, 53), new Mul([Float.fromPrec({ man: -7n, exp: -54n }, 53), I])]), {}))).toBe('0.501421652861245 - 3.88578058618805e-16*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -469,7 +469,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:415", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 1560826851453229n, exp: -51n }, 53), {}))).toBe('0.693146363174626');
+      expect(text(sstr(Float.fromPrec({ man: 1560826851453229n, exp: -51n }, 53), {}))).toBe('0.693146363174626');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -477,7 +477,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:427", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 73726855n, exp: -26n }, 27), new Mul([new Float({ man: 19151975n, exp: -47n }, 27), I])]), {}))).toBe('1.098616 + 1.36083e-7*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 73726855n, exp: -26n }, 27), new Mul([Float.fromPrec({ man: 19151975n, exp: -47n }, 27), I])]), {}))).toBe('1.098616 + 1.36083e-7*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -485,7 +485,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:432", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 4095098980382135n, exp: -52n }, 53), new Mul([new Float({ man: 11n, exp: -56n }, 53), I])]), {}))).toBe('0.90929463522785 + 1.52655665885959e-16*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 4095098980382135n, exp: -52n }, 53), new Mul([Float.fromPrec({ man: 11n, exp: -56n }, 53), I])]), {}))).toBe('0.90929463522785 + 1.52655665885959e-16*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -493,7 +493,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:441", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 4503599154892981n, exp: -52n }, 53), {}))).toBe('0.999999895088917');
+      expect(text(sstr(Float.fromPrec({ man: 4503599154892981n, exp: -52n }, 53), {}))).toBe('0.999999895088917');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -501,7 +501,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:456", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 1125899945293693n, exp: -50n }, 53), new Mul([new Float({ man: 11559229n, exp: -74n }, 53), I])]), {}))).toBe('1.00000003415141 + 6.11940487991086e-16*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 1125899945293693n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 11559229n, exp: -74n }, 53), I])]), {}))).toBe('1.00000003415141 + 6.11940487991086e-16*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -509,7 +509,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:467", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: -4503599596920369n, exp: -52n }, 53), {}))).toBe('-0.999999993238714');
+      expect(text(sstr(Float.fromPrec({ man: -4503599596920369n, exp: -52n }, 53), {}))).toBe('-0.999999993238714');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -517,7 +517,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_evalf_rk4:480", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Add([new Float({ man: 8883850914638429n, exp: -54n }, 53), new Mul([new Float({ man: -51n, exp: -55n }, 53), I])]), {}))).toBe('0.493152791638442 - 1.41553435639707e-15*I');
+      expect(text(sstr(new Add([Float.fromPrec({ man: 8883850914638429n, exp: -54n }, 53), new Mul([Float.fromPrec({ man: -51n, exp: -55n }, 53), I])]), {}))).toBe('0.493152791638442 - 1.41553435639707e-15*I');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -707,20 +707,20 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   });
   it("test_to_expr:635", () => {
     const [x, a] = symbols('x a');
-    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Float({ man: -1n, exp: 1n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])], new DifferentialOperatorAlgebra(RR.fracField(a).oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(2n, 1n, { gcd: 1n }), [new Mul([new Float({ man: 3152519739159347n, exp: -51n }, 53), a])]]])).toExpr())).toBe('1.4*a*x**2');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Float.fromPrec({ man: -1n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])], new DifferentialOperatorAlgebra(RR.fracField(a).oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(2n, 1n, { gcd: 1n }), [new Mul([Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53), a])]]])).toExpr())).toBe('1.4*a*x**2');
   });
   it("test_to_expr:638", () => {
     const [a, x] = symbols('a x');
-    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Mul([new Float({ man: -4503599627370497n, exp: -52n }, 53), a]), new Mul([new Float({ man: 4503599627370497n, exp: -52n }, 53), a, x])], new DifferentialOperatorAlgebra(RR.fracField(a).oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 1n, { gcd: 1n }), [new Add([new Float({ man: 3152519739159347n, exp: -51n }, 53), a])]]])).toExpr())).toBe('x*(a + 1.4)');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Mul([Float.fromPrec({ man: -4503599627370497n, exp: -52n }, 53), a]), new Mul([Float.fromPrec({ man: 4503599627370497n, exp: -52n }, 53), a, x])], new DifferentialOperatorAlgebra(RR.fracField(a).oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 1n, { gcd: 1n }), [new Add([Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53), a])]]])).toExpr())).toBe('x*(a + 1.4)');
   });
   it("test_to_expr:640", () => {
     const x = new Sym('x');
-    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])], new DifferentialOperatorAlgebra(RR.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 1n, { gcd: 1n }), [new Float({ man: 5404319552844595n, exp: -51n }, 53)]]])).toExpr())).toBe('2.4*x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])], new DifferentialOperatorAlgebra(RR.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 1n, { gcd: 1n }), [Float.fromPrec({ man: 5404319552844595n, exp: -51n }, 53)]]])).toExpr())).toBe('2.4*x');
   });
   it("test_integrate:648", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 187203835746117n, exp: -50n }, 53), {}))).toBe('0.166270406994788');
+      expect(text(sstr(Float.fromPrec({ man: 187203835746117n, exp: -50n }, 53), {}))).toBe('0.166270406994788');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -736,7 +736,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_integrate:657", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 5938715904320749n, exp: -53n }, 53), {}))).toBe('0.659329913368450');
+      expect(text(sstr(Float.fromPrec({ man: 5938715904320749n, exp: -53n }, 53), {}))).toBe('0.659329913368450');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -744,7 +744,7 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   it("test_integrate:660", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: -7632529166706573n, exp: -54n }, 53), {}))).toBe('-0.423690480850035');
+      expect(text(sstr(Float.fromPrec({ man: -7632529166706573n, exp: -54n }, 53), {}))).toBe('-0.423690480850035');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -823,29 +823,29 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   });
   it("test_extended_domain_in_expr_to_holonomic:708", () => {
     const x = new Sym('x');
-    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Float({ man: 5409949052378809n, exp: -49n }, 53), Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 0n }, 53)], new DifferentialOperatorAlgebra(RR.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [new Float({ man: 5404319552844595n, exp: -52n }, 53), Rational.of(0n, 1n, { gcd: 1n })]).toExpr())).toBe('1.2*cos(3.1*x)');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Float.fromPrec({ man: 5409949052378809n, exp: -49n }, 53), Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 0n }, 53)], new DifferentialOperatorAlgebra(RR.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), Rational.of(0n, 1n, { gcd: 1n })]).toExpr())).toBe('1.2*cos(3.1*x)');
   });
   it("test_extended_domain_in_expr_to_holonomic:709", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Mul([new Float({ man: 3486657776028771n, exp: -53n }, 53), fn('sin', [new Mul([new Float({ man: 6980579422424269n, exp: -51n }, 53), x])], { evaluate: false })]), {}))).toBe('0.387096774193548*sin(3.1*x)');
+      expect(text(sstr(new Mul([Float.fromPrec({ man: 3486657776028771n, exp: -53n }, 53), fn('sin', [new Mul([Float.fromPrec({ man: 6980579422424269n, exp: -51n }, 53), x])], { evaluate: false })]), {}))).toBe('0.387096774193548*sin(3.1*x)');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
   it("test_extended_domain_in_expr_to_holonomic:713", () => {
     const x = new Sym('x');
-    expect(sympyStr(exprToHolonomic(new Mul([new Float({ man: 5102190263449565n, exp: -52n }, 53), x]), {}))).toBe('HolonomicFunction((-1.13291382130000) + (1.1329138213*x)*Dx, x, 0, {1: [1.1329138213]})');
+    expect(sympyStr(exprToHolonomic(new Mul([Float.fromPrec({ man: 5102190263449565n, exp: -52n }, 53), x]), {}))).toBe('HolonomicFunction((-1.13291382130000) + (1.1329138213*x)*Dx, x, 0, {1: [1.1329138213]})');
   });
   it("test_extended_domain_in_expr_to_holonomic:714", () => {
     const x = new Sym('x');
-    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Float({ man: -5102190263449565n, exp: -52n }, 53), new Mul([new Float({ man: 5102190263449565n, exp: -52n }, 53), x])], new DifferentialOperatorAlgebra(RR.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 1n, { gcd: 1n }), [new Float({ man: 5102190263449565n, exp: -52n }, 53)]]])).toExpr())).toBe('1.1329138213*x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Float.fromPrec({ man: -5102190263449565n, exp: -52n }, 53), new Mul([Float.fromPrec({ man: 5102190263449565n, exp: -52n }, 53), x])], new DifferentialOperatorAlgebra(RR.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 1n, { gcd: 1n }), [Float.fromPrec({ man: 5102190263449565n, exp: -52n }, 53)]]])).toExpr())).toBe('1.1329138213*x');
   });
   it("test_extended_domain_in_expr_to_holonomic:715", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 1913321348793587n, exp: -50n }, 53), {}))).toBe('1.69937073195000');
+      expect(text(sstr(Float.fromPrec({ man: 1913321348793587n, exp: -50n }, 53), {}))).toBe('1.69937073195000');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -872,11 +872,11 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   });
   it("test_extended_domain_in_expr_to_holonomic:730", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), fn('cos', [new Mul([new Float({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })]).sub(new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), fn('cos', [new Mul([new Float({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })])))).toBe('0');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })]).sub(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })])))).toBe('0');
   });
   it("test_extended_domain_in_expr_to_holonomic:733", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), x, fn('cos', [new Mul([new Float({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })]).sub(new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), x, fn('cos', [new Mul([new Float({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })])))).toBe('0');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), x, fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })]).sub(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), x, fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])], { evaluate: false })])))).toBe('0');
   });
   it("test_to_meijerg:738", () => {
     const x = new Sym('x');

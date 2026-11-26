@@ -23,7 +23,7 @@ describe("doctests of sympy.core.expr", () => {
   });
   it("(-2.5*x).args_cnc()", () => {
     const x = new Sym('x');
-    expect(sympyStr(argsCncSplit(mul(new Float({ man: -5n, exp: -1n }, 53), x), true))).toBe('[[-1, 2.50000000000000, x], []]');
+    expect(sympyStr(argsCncSplit(mul(Float.fromPrec({ man: -5n, exp: -1n }, 53), x), true))).toBe('[[-1, 2.50000000000000, x], []]');
   });
   it("(-2*x*A*B*y).args_cnc()", () => {
     const [x, y] = symbols('x y');
@@ -170,7 +170,7 @@ describe("doctests of sympy.core.expr", () => {
   });
   it("((3*(z*(1 + y)) + 2.0*x*(3 + 3*y))).as_content_primitive()", () => {
     const [z, y, x] = symbols('z y x');
-    const v1 = asContentPrimitive(add(mul(Rational.of(3n, 1n, { gcd: 1n }), z, add(Rational.of(1n, 1n, { gcd: 1n }), y)), mul(new Float({ man: 1n, exp: 1n }, 53), x, add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), y)))), { radical: false });
+    const v1 = asContentPrimitive(add(mul(Rational.of(3n, 1n, { gcd: 1n }), z, add(Rational.of(1n, 1n, { gcd: 1n }), y)), mul(Float.fromPrec({ man: 1n, exp: 1n }, 53), x, add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), y)))), { radical: false });
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 6.0*x*(y + 1) + 3*z*(y + 1))');
   });
   it("((5*(x*(1 + y)) + 2*x*(3 + 3*y))**2).as_content_primitive()", () => {
@@ -180,7 +180,7 @@ describe("doctests of sympy.core.expr", () => {
   });
   it("((x*(1 + y) + 0.4*x*(3 + 3*y))**2).as_content_primitive()", () => {
     const [x, y] = symbols('x y');
-    const v1 = asContentPrimitive(pow(add(mul(x, add(Rational.of(1n, 1n, { gcd: 1n }), y)), mul(new Float({ man: 3602879701896397n, exp: -53n }, 53), x, add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), y)))), Rational.of(2n, 1n, { gcd: 1n })), { radical: false });
+    const v1 = asContentPrimitive(pow(add(mul(x, add(Rational.of(1n, 1n, { gcd: 1n }), y)), mul(Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), x, add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), y)))), Rational.of(2n, 1n, { gcd: 1n })), { radical: false });
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 4.84*x**2*(y + 1)**2)');
   });
   it("(2*sqrt(2) + 4*sqrt(10)).as_content_primitive(radical=True)", () => {
@@ -1749,7 +1749,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_as_numer_denom:814", () => {
     const [a, x, b, c] = symbols('a x b c');
-    const v1 = asNumerDenom(new Add([new Mul([a, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), b, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), c, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))])]));
+    const v1 = asNumerDenom(new Add([new Mul([a, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), b, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), c, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))])]));
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(2*a + b + 4.0*c, 2*x)');
   });
   it("test_as_numer_denom:820", () => {
@@ -2580,7 +2580,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr(asPoly(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), { extension: true }))).toBe('None');
   });
   it("test_is_number:1216", () => {
-    expect(sympyStr(new Float({ man: 7070651414971679n, exp: -51n }, 53).isNumber)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 7070651414971679n, exp: -51n }, 53).isNumber)).toBe('True');
   });
   it("test_is_number:1217", () => {
     expect(sympyStr(Rational.of(737n, 1n, { gcd: 1n }).isNumber)).toBe('True');
@@ -2649,11 +2649,11 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), []], 'tt')).toBe('(2, ())');
   });
   it("test_as_coeff_add:1250", () => {
-    const v1 = new Float({ man: 3n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 3n, exp: 0n }, 53);
     expect(sympyStr([at(asCoeffAdd(v1, []), 0), [v1]], 'tt')).toBe('(0, (3.00000000000000,))');
   });
   it("test_as_coeff_add:1251", () => {
-    const v1 = new Float({ man: -3n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: -3n, exp: 0n }, 53);
     expect(sympyStr([at(asCoeffAdd(v1, []), 0), [v1]], 'tt')).toBe('(0, (-3.00000000000000,))');
   });
   it("test_as_coeff_add:1252", () => {
@@ -2690,14 +2690,14 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), []], 'tt')).toBe('(2, ())');
   });
   it("test_as_coeff_mul:1265", () => {
-    const v1 = new Float({ man: 3n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 3n, exp: 0n }, 53);
     expect(sympyStr([at(asCoeffMul(v1, [], true), 0), [v1]], 'tt')).toBe('(1, (3.00000000000000,))');
   });
   it("test_as_coeff_mul:1266", () => {
-    expect(sympyStr(asCoeffMul(new Float({ man: -3n, exp: 0n }, 53), [], true), 'tt')).toBe('(-1, (3.00000000000000,))');
+    expect(sympyStr(asCoeffMul(Float.fromPrec({ man: -3n, exp: 0n }, 53), [], true), 'tt')).toBe('(-1, (3.00000000000000,))');
   });
   it("test_as_coeff_mul:1267", () => {
-    expect(sympyStr([new Float({ man: -3n, exp: 0n }, 53), []], 'tt')).toBe('(-3.00000000000000, ())');
+    expect(sympyStr([Float.fromPrec({ man: -3n, exp: 0n }, 53), []], 'tt')).toBe('(-3.00000000000000, ())');
   });
   it("test_as_coeff_mul:1268", () => {
     const x = new Sym('x');
@@ -3584,7 +3584,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_args_cnc:1598", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(argsCncSplit(new Mul([new Float({ man: -1n, exp: 0n }, 53), x]), true)), '[[-1, 1.0, x], []]', [x], { fn: '.args_cnc', input: '-1.0*x' })).toBe(true);
+    expect(equivalent(sympyStr(argsCncSplit(new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), x]), true)), '[[-1, 1.0, x], []]', [x], { fn: '.args_cnc', input: '-1.0*x' })).toBe(true);
   });
   it("test_new_rawargs:1604", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3748,11 +3748,11 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([v1, at(splitCoeff(v1), 1)], 't')).toBe('(3/4, 1)');
   });
   it("test_as_coeff_Mul:1680", () => {
-    const v1 = new Float({ man: 5n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 5n, exp: 0n }, 53);
     expect(sympyStr([v1, at(splitCoeff(v1), 1)], 't')).toBe('(5.00000000000000, 1)');
   });
   it("test_as_coeff_Mul:1681", () => {
-    const v1 = new Float({ man: 0n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 0n, exp: 0n }, 53);
     expect(sympyStr([v1, at(splitCoeff(v1), 1)], 't')).toBe('(0.0, 1)');
   });
   it("test_as_coeff_Mul:1683", () => {
@@ -3765,7 +3765,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_as_coeff_Mul:1685", () => {
     const x = new Sym('x');
-    expect(sympyStr([new Float({ man: 5n, exp: 0n }, 53), x], 't')).toBe('(5.00000000000000, x)');
+    expect(sympyStr([Float.fromPrec({ man: 5n, exp: 0n }, 53), x], 't')).toBe('(5.00000000000000, x)');
   });
   it("test_as_coeff_Mul:1687", () => {
     const [x, y] = symbols('x y');
@@ -3779,7 +3779,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_as_coeff_Mul:1689", () => {
     const [x, y] = symbols('x y');
-    const v1 = new Float({ man: 5n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 5n, exp: 0n }, 53);
     expect(sympyStr([v1, at(splitCoeff(new Mul([v1, x, y])), 1)], 't')).toBe('(5.00000000000000, x*y)');
   });
   it("test_as_coeff_Mul:1691", () => {
@@ -3804,7 +3804,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([Rational.of(3n, 4n, { gcd: 1n }), S.Zero], 't')).toBe('(3/4, 0)');
   });
   it("test_as_coeff_Add:1699", () => {
-    expect(sympyStr([new Float({ man: 5n, exp: 0n }, 53), S.Zero], 't')).toBe('(5.00000000000000, 0)');
+    expect(sympyStr([Float.fromPrec({ man: 5n, exp: 0n }, 53), S.Zero], 't')).toBe('(5.00000000000000, 0)');
   });
   it("test_as_coeff_Add:1701", () => {
     const x = new Sym('x');
@@ -3818,12 +3818,12 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_as_coeff_Add:1703", () => {
     const x = new Sym('x');
-    const v1 = new Float({ man: 5n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 5n, exp: 0n }, 53);
     expect(sympyStr([v1, add(at(new Add([v1, x]).args, 1))], 't')).toBe('(5.00000000000000, x)');
   });
   it("test_as_coeff_Add:1704", () => {
     const x = new Sym('x');
-    const v1 = new Float({ man: 5n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 5n, exp: 0n }, 53);
     const v2 = x;
     expect(sympyStr([at(asCoeffAdd(new Add([v1, v2])), 0), add(v1, v2)], 't')).toBe('(0, x + 5.0)');
   });
@@ -3839,7 +3839,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_as_coeff_Add:1708", () => {
     const [x, y] = symbols('x y');
-    const v1 = new Float({ man: 5n, exp: 0n }, 53);
+    const v1 = Float.fromPrec({ man: 5n, exp: 0n }, 53);
     expect(sympyStr([v1, add(at(new Add([v1, x, y]).args, 1), at(new Add([v1, x, y]).args, 2))], 't')).toBe('(5.00000000000000, x + y)');
   });
   it("test_as_coeff_Add:1710", () => {
@@ -3952,12 +3952,12 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_primitive:1841", () => {
     const x = new Sym('x');
-    const v1 = new Mul([new Float({ man: 1n, exp: 2n }, 53), x]);
+    const v1 = new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), x]);
     expect(sympyStr([at(primitive(v1), 0), v1], 't')).toBe('(1, 4.0*x)');
   });
   it("test_primitive:1842", () => {
     const [y, x] = symbols('y x');
-    const v1 = primitive(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), y]), new Mul([new Float({ man: 1n, exp: 2n }, 53), x])]));
+    const v1 = primitive(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), x])]));
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1/2, 8.0*x + y)');
   });
   it("test_primitive:1843", () => {
@@ -3967,7 +3967,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_primitive:1844", () => {
     const [z, x, y] = symbols('z x y');
-    const v1 = primitive(new Add([new Mul([Rational.of(5n, 7n, { gcd: 1n }), z]), new Mul([new Float({ man: 1n, exp: -1n }, 53), x]), new Mul([Rational.of(3n, 2n, { gcd: 1n }), y])]));
+    const v1 = primitive(new Add([new Mul([Rational.of(5n, 7n, { gcd: 1n }), z]), new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), x]), new Mul([Rational.of(3n, 2n, { gcd: 1n }), y])]));
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1/14, 7.0*x + 21*y + 10*z)');
   });
   it("test_primitive:1847", () => {
@@ -4140,7 +4140,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:1967", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Float({ man: 2251798012245397n, exp: -54n }, 53), 2))).toBe('0.12');
+      expect(pyStr(round(Float.fromPrec({ man: 2251798012245397n, exp: -54n }, 53), 2))).toBe('0.12');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4176,7 +4176,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:1975", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Float({ man: 4860284717858239n, exp: -55n }, 53), 2))).toBe('0.13');
+      expect(pyStr(round(Float.fromPrec({ man: 4860284717858239n, exp: -55n }, 53), 2))).toBe('0.13');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4224,16 +4224,16 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:1996", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Float({ man: 2589569785738035n, exp: -50n }, 53), 1))).toBe('2.3');
+      expect(pyStr(round(Float.fromPrec({ man: 2589569785738035n, exp: -50n }, 53), 1))).toBe('2.3');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
   it("test_round:2016", () => {
-    expect(sympyStr(round(new Add([new Float({ man: 4915n, exp: -14n }, 13), new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi])])))).toBe('7');
+    expect(sympyStr(round(new Add([Float.fromPrec({ man: 4915n, exp: -14n }, 13), new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi])])))).toBe('7');
   });
   it("test_round:2017", () => {
-    expect(sympyStr(round(new Add([new Float({ man: 4915n, exp: -14n }, 13), new Mul([Rational.of(200n, 1n, { gcd: 1n }), pi])])))).toBe('629');
+    expect(sympyStr(round(new Add([Float.fromPrec({ man: 4915n, exp: -14n }, 13), new Mul([Rational.of(200n, 1n, { gcd: 1n }), pi])])))).toBe('629');
   });
   it("test_round:2018", () => {
     expect(sympyStr(round(new Add([pi, new Mul([Rational.of(2n, 1n, { gcd: 1n }), E, I])])))).toBe('3 + 5*I');
@@ -4241,7 +4241,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:2021", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Add([new Float({ man: 983n, exp: -15n }, 13), new Mul([Rational.of(1n, 50n, { gcd: 1n }), pi])]), 5))).toBe('0.0928');
+      expect(pyStr(round(new Add([Float.fromPrec({ man: 983n, exp: -15n }, 13), new Mul([Rational.of(1n, 50n, { gcd: 1n }), pi])]), 5))).toBe('0.0928');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4249,7 +4249,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:2022", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Add([new Float({ man: 983n, exp: -15n }, 13), new Mul([Rational.of(1n, 50n, { gcd: 1n }), pi])]), 4))).toBe('0.0928');
+      expect(pyStr(round(new Add([Float.fromPrec({ man: 983n, exp: -15n }, 13), new Mul([Rational.of(1n, 50n, { gcd: 1n }), pi])]), 4))).toBe('0.0928');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4258,19 +4258,19 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr(round(Rational.of(0n, 1n, { gcd: 1n })))).toBe('0');
   });
   it("test_round:2027", () => {
-    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 10))).toBe('3.000000000000000000000000000');
+    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 10))).toBe('3.000000000000000000000000000');
   });
   it("test_round:2028", () => {
-    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 25))).toBe('3.000000000000000000000000000');
+    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 25))).toBe('3.000000000000000000000000000');
   });
   it("test_round:2029", () => {
-    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 26))).toBe('3.000000000000000000000000000');
+    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 26))).toBe('3.000000000000000000000000000');
   });
   it("test_round:2030", () => {
-    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 27))).toBe('2.999999999999999999999999999');
+    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 27))).toBe('2.999999999999999999999999999');
   });
   it("test_round:2031", () => {
-    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 30))).toBe('2.999999999999999999999999999');
+    expect(sympyStr(round(new Add([Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 9903520314283042199192993787n, exp: -92n }, 96)]), 30))).toBe('2.999999999999999999999999999');
   });
   it("test_round:2048", () => {
     const x = new Sym('x');
@@ -4312,7 +4312,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:2065", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      const v1 = asRealImag(new Add([new Float({ man: 635n, exp: -11n }, 10), new Mul([new Float({ man: 5571n, exp: -11n }, 13), I])]));
+      const v1 = asRealImag(new Add([Float.fromPrec({ man: 635n, exp: -11n }, 10), new Mul([Float.fromPrec({ man: 5571n, exp: -11n }, 13), I])]));
       expect(pyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(0.31, 2.72)');
     } finally {
       pprintUseUnicode(unicode);
@@ -4330,21 +4330,21 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr(round(new Pow(I, new Add([Rational.of(3n, 1n, { gcd: 1n }), I])), 3))).toBe('-0.208*I');
   });
   it("test_round:2072", () => {
-    expect(sympyStr(round(new Float({ man: -4348788390179635n, exp: -45n }, 53)))).toBe('-124');
+    expect(sympyStr(round(Float.fromPrec({ man: -4348788390179635n, exp: -45n }, 53)))).toBe('-124');
   });
   it("test_round:2073", () => {
-    expect(sympyStr(round(new Float({ man: -3n, exp: -1n }, 53)))).toBe('-2');
+    expect(sympyStr(round(Float.fromPrec({ man: -3n, exp: -1n }, 53)))).toBe('-2');
   });
   it("test_round:2074", () => {
-    expect(sympyStr(round(new Float({ man: -201n, exp: -1n }, 53)))).toBe('-100');
+    expect(sympyStr(round(Float.fromPrec({ man: -201n, exp: -1n }, 53)))).toBe('-100');
   });
   it("test_round:2075", () => {
-    expect(sympyStr(round(new Add([new Float({ man: -3n, exp: -1n }, 53), new Mul([new Float({ man: -21n, exp: -1n }, 53), I])])))).toBe('-2 - 10*I');
+    expect(sympyStr(round(new Add([Float.fromPrec({ man: -3n, exp: -1n }, 53), new Mul([Float.fromPrec({ man: -21n, exp: -1n }, 53), I])])))).toBe('-2 - 10*I');
   });
   it("test_round:2078", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Float({ man: 3458764513820541n, exp: -59n }, 53), 2))).toBe('0.01');
+      expect(pyStr(round(Float.fromPrec({ man: 3458764513820541n, exp: -59n }, 53), 2))).toBe('0.01');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4352,7 +4352,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:2079", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(round(new Float({ man: 4888387179533031n, exp: -62n }, 53), 4))).toBe('0.0011');
+      expect(pyStr(round(Float.fromPrec({ man: 4888387179533031n, exp: -62n }, 53), 4))).toBe('0.0011');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4415,7 +4415,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), new UnevaluatedExpr(2)], 't')).toBe('(2, 2)');
   });
   it("test_extract_branch_factor:2154", () => {
-    const v1 = extractBranchFactor(fn('exp_polar', [new Mul([new Float({ man: 1n, exp: 1n }, 53), pi, I])]), false);
+    const v1 = extractBranchFactor(fn('exp_polar', [new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), pi, I])]), false);
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 1)');
   });
   it("test_identity_removal:2158", () => {
@@ -4427,7 +4427,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([x], 't')).toBe('(x,)');
   });
   it("test_float_0:2163", () => {
-    expect(equivalent(sympyStr(new Float({ man: 0n, exp: 0n }, 53).add(Rational.of(1n, 1n, { gcd: 1n }))), '1.00000000000000', [], { fn: '.__add__', input: '0.0' })).toBe(true);
+    expect(equivalent(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).add(Rational.of(1n, 1n, { gcd: 1n }))), '1.00000000000000', [], { fn: '.__add__', input: '0.0' })).toBe(true);
   });
   it("test_issue_6325:2176", () => {
     const [a, b, t, c, z] = symbols('a b t c z');
@@ -4560,6 +4560,6 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr([Rational.of(-2n, 1n, { gcd: 1n }), x, A, B, A], 't')).toBe('(-2, x, A, B, A)');
   });
   it("test_Float_zero_division_error:2313", () => {
-    expect(sympyStr(round(new Float({ man: 7021775921705359n, exp: -4759n }, 53), 15))).toBe('0.0');
+    expect(sympyStr(round(Float.fromPrec({ man: 7021775921705359n, exp: -4759n }, 53), 15))).toBe('0.0');
   });
 });

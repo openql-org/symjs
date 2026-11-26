@@ -231,7 +231,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   });
   it("test_risch_integrate_float:708", () => {
     const x = new Sym('x');
-    expect(sympyStr(rischIntegrate(new Mul([new Add([new Mul([Rational.of(-60n, 1n, { gcd: 1n }), new Pow(E, x)]), new Mul([new Float({ man: -5404319552844595n, exp: -48n }, 53), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))])]), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))]), x))).toBe('-2.4*exp(8*x) - 12.0*exp(5*x)');
+    expect(sympyStr(rischIntegrate(new Mul([new Add([new Mul([Rational.of(-60n, 1n, { gcd: 1n }), new Pow(E, x)]), new Mul([Float.fromPrec({ man: -5404319552844595n, exp: -48n }, 53), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))])]), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))]), x))).toBe('-2.4*exp(8*x) - 12.0*exp(5*x)');
   });
   it("test_xtothex:720", () => {
     const x = new Sym('x');

@@ -23,7 +23,7 @@ describe("doctests of sympy.functions.elementary.exponential", () => {
     expect(sympyStr(LambertW(new Float(1.2)))).toBe('0.635564016364870');
   });
   it("LambertW(1.2, -1).n()", () => {
-    expect(sympyStr(LambertW(new Float({ man: 5404319552844595n, exp: -52n }, 53), Rational.of(-1n, 1n, { gcd: 1n })).evalf(15, {}))).toBe('-1.34747534407696 - 4.41624341514535*I');
+    expect(sympyStr(LambertW(Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), Rational.of(-1n, 1n, { gcd: 1n })).evalf(15, {}))).toBe('-1.34747534407696 - 4.41624341514535*I');
   });
   it("LambertW(-1).is_real", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1558,7 +1558,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_log_assumptions:448", () => {
-    expect(sympyStr(new Float({ man: -6243314768165359n, exp: -53n }, 53).isNegative)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: -6243314768165359n, exp: -53n }, 53).isNegative)).toBe('True');
   });
   it("test_log_assumptions:449", () => {
     const p = new Sym('p', { positive: true });
@@ -1604,7 +1604,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     expect(sympyStr(expand(new Add([new Mul([pi, I]), fn('log', [new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])], { evaluate: false })]), { complex: true }))).toBe('log(-1 + sqrt(2)) + I*pi');
   });
   it("test_log_apply_evalf:485", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 5268873800547025n, exp: -53n }, 53), new Float({ man: 86325228348162456829n, exp: -67n }, 80), 1e-15))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 5268873800547025n, exp: -53n }, 53), Float.fromPrec({ man: 86325228348162456829n, exp: -67n }, 80), 1e-15))).toBe('True');
   });
   it("test_log_leading_term:492", () => {
     const x = new Sym('x');
@@ -1797,10 +1797,10 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     expect(sympyStr(diff(LambertW(x, k), x, 1))).toBe('LambertW(x, k)/(x*(LambertW(x, k) + 1))');
   });
   it("test_lambertw:623", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 7112416181579408010448311678425n, exp: -103n }, 103), new Float({ man: 889052022697426001306038959803n, exp: -100n }, 103), new Float(1e-29)))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 7112416181579408010448311678425n, exp: -103n }, 103), Float.fromPrec({ man: 889052022697426001306038959803n, exp: -100n }, 103), new Float(1e-29)))).toBe('True');
   });
   it("test_lambertw:625", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: -3757399856271209n, exp: -52n }, 53), new Float({ man: -3757399856271209n, exp: -52n }, 53), 1e-15))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: -3757399856271209n, exp: -52n }, 53), Float.fromPrec({ man: -3757399856271209n, exp: -52n }, 53), 1e-15))).toBe('True');
   });
   it("test_lambertw:627", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -2024,7 +2024,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     expect(sympyStr(Rational.of(3n, 1n, { gcd: 1n }))).toBe('3');
   });
   it("test_polar:711", () => {
-    expect(sympyStr(Ge(new Float({ man: 558499n, exp: -48n }, 20), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Ge(Float.fromPrec({ man: 558499n, exp: -48n }, 20), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_polar:713", () => {
     expect(sympyStr(new AssumptionsWrapper(fn('exp_polar', [Rational.of(0n, 1n, { gcd: 1n })])).isRational)).toBe('True');
@@ -4210,19 +4210,19 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
   });
   it("test_acoth_leading_term:1242", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(fn('acoth', [new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('0.549306144334055 - 1.5707963267949*I');
+    expect(sympyStr(asLeadingTerm(fn('acoth', [new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('0.549306144334055 - 1.5707963267949*I');
   });
   it("test_acoth_leading_term:1243", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acoth', [new Add([new Float({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('0.549306144334055 - 1.5707963267949*I + I*pi');
+    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acoth', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('0.549306144334055 - 1.5707963267949*I + I*pi');
   });
   it("test_acoth_leading_term:1244", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(fn('acoth', [new Add([new Float({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-0.549306144334055 - I*pi + 1.5707963267949*I');
+    expect(sympyStr(asLeadingTerm(fn('acoth', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-0.549306144334055 - I*pi + 1.5707963267949*I');
   });
   it("test_acoth_leading_term:1245", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acoth', [new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-0.549306144334055 + 1.5707963267949*I');
+    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acoth', [new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-0.549306144334055 + 1.5707963267949*I');
   });
   it("test_acoth_leading_term:1247", () => {
     const x = new Sym('x');
@@ -5181,67 +5181,67 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 4967757600021511n, exp: -105n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4967757600021511n, exp: -105n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 4967757600021511n, exp: -104n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4967757600021511n, exp: -104n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (5)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -52n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -52n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (7)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (8)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (9)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (11)", () => {
-    expect(sympyStr(Lt(new Float({ man: 9n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 9n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (12)", () => {
-    expect(sympyStr(Lt(new Float({ man: 13n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 13n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (13)", () => {
-    expect(sympyStr(Lt(new Float({ man: 15n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 15n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (14)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (15)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (16)", () => {
-    expect(sympyStr(Lt(new Float({ man: 13n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 13n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (17)", () => {
-    expect(sympyStr(Lt(new Float({ man: 51n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 51n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (18)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (19)", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (20)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (21)", () => {
-    expect(sympyStr(Lt(new Float({ man: 33n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 33n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:170 (22)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_sin:172", () => {
     expect(sympyStr(isZero(fn('sin', [Rational.of(0n, 1n, { gcd: 1n })], { evaluate: false })))).toBe('True');
@@ -10045,7 +10045,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('sin', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('2*sin(1)*cos(1)');
   });
   it("test_sin_expansion:231", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -429n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -429n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_sin_expansion:226 (2)", () => {
     expect(sympyStr(unchanged(sin, Rational.of(3n, 1n, { gcd: 1n })))).toBe('True');
@@ -10057,7 +10057,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('sin', [new Mul([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('-4*sin(1)**3 + 3*sin(1)');
   });
   it("test_sin_expansion:231 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -428n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -428n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_sin_AccumBounds:250", () => {
     expect(sympyStr(fn('sin', [AccumBounds(S.NegativeInfinity, oo)], { evaluate: true }))).toBe('AccumBounds(-1, 1)');
@@ -10445,139 +10445,139 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 4967757600021511n, exp: -106n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4967757600021511n, exp: -106n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3725818200016133n, exp: -104n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3725818200016133n, exp: -104n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (5)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -52n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -52n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (7)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (8)", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (9)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (11)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (12)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (13)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (14)", () => {
-    expect(sympyStr(Lt(new Float({ man: 13n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 13n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (15)", () => {
-    expect(sympyStr(Lt(new Float({ man: 11n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 11n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (16)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (17)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (18)", () => {
-    expect(sympyStr(Lt(new Float({ man: 29n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 29n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (19)", () => {
-    expect(sympyStr(Lt(new Float({ man: 31n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 31n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (20)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (21)", () => {
-    expect(sympyStr(Lt(new Float({ man: 15n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 15n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (22)", () => {
-    expect(sympyStr(Lt(new Float({ man: 13n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 13n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (23)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (24)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -51n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -51n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (25)", () => {
-    expect(sympyStr(Lt(new Float({ man: 59n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 59n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (26)", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (27)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -58n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -58n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (28)", () => {
-    expect(sympyStr(Lt(new Float({ man: 33n, exp: -58n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 33n, exp: -58n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (29)", () => {
-    expect(sympyStr(Lt(new Float({ man: 11n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 11n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (30)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (31)", () => {
-    expect(sympyStr(Lt(new Float({ man: 19n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 19n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (32)", () => {
-    expect(sympyStr(Lt(new Float({ man: 17n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 17n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (33)", () => {
-    expect(sympyStr(Lt(new Float({ man: 49n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 49n, exp: -57n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_cos:404 (34)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_issue_6190:410", () => {
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true })), 'sqrt(2)/2', [], { fn: 'sin', input: '123456789012345678901234567890.25*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true })), 'sqrt(2)/2', [], { fn: 'sin', input: '123456789012345678901234567890.25*pi' })).toBe(true);
   });
   it("test_issue_6190:411", () => {
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true })), 'sqrt(1/2 - sqrt(2)/4)', [], { fn: 'sin', input: '4.125*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true })), 'sqrt(1/2 - sqrt(2)/4)', [], { fn: 'sin', input: '4.125*pi' })).toBe(true);
   });
   it("test_issue_6190:412", () => {
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'sin(0.7*pi)', [], { fn: 'sin', input: '4.7*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'sin(0.7*pi)', [], { fn: 'sin', input: '4.7*pi' })).toBe(true);
   });
   it("test_issue_6190:410 (2)", () => {
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true })), 'sqrt(2)/2', [], { fn: 'cos', input: '123456789012345678901234567890.25*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true })), 'sqrt(2)/2', [], { fn: 'cos', input: '123456789012345678901234567890.25*pi' })).toBe(true);
   });
   it("test_issue_6190:411 (2)", () => {
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true })), 'sqrt(sqrt(2)/4 + 1/2)', [], { fn: 'cos', input: '4.125*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true })), 'sqrt(sqrt(2)/4 + 1/2)', [], { fn: 'cos', input: '4.125*pi' })).toBe(true);
   });
   it("test_issue_6190:412 (2)", () => {
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'cos(0.7*pi)', [], { fn: 'cos', input: '4.7*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'cos(0.7*pi)', [], { fn: 'cos', input: '4.7*pi' })).toBe(true);
   });
   it("test_issue_6190:410 (3)", () => {
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true })), '1', [], { fn: 'tan', input: '123456789012345678901234567890.25*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true })), '1', [], { fn: 'tan', input: '123456789012345678901234567890.25*pi' })).toBe(true);
   });
   it("test_issue_6190:411 (3)", () => {
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true })), '-1 + sqrt(2)', [], { fn: 'tan', input: '4.125*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true })), '-1 + sqrt(2)', [], { fn: 'tan', input: '4.125*pi' })).toBe(true);
   });
   it("test_issue_6190:412 (3)", () => {
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'tan(0.7*pi)', [], { fn: 'tan', input: '4.7*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'tan(0.7*pi)', [], { fn: 'tan', input: '4.7*pi' })).toBe(true);
   });
   it("test_issue_6190:410 (4)", () => {
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 493827156049382715604938271561n, exp: -2n }, 110), pi])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_6190:411 (4)", () => {
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true }))).toBe('1 + sqrt(2)');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 33n, exp: -3n }, 53), pi])], { evaluate: true }))).toBe('1 + sqrt(2)');
   });
   it("test_issue_6190:412 (4)", () => {
-    expect(equivalent(sympyStr(fn('cot', [new Mul([new Float({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'cot(0.7*pi)', [], { fn: 'cot', input: '4.7*pi' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 5291729562160333n, exp: -50n }, 53), pi])], { evaluate: true })), 'cot(0.7*pi)', [], { fn: 'cot', input: '4.7*pi' })).toBe(true);
   });
   it("test_cos_series:416", () => {
     const x = new Sym('x');
@@ -10688,7 +10688,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('cos', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('-1 + 2*cos(1)**2');
   });
   it("test_cos_expansion:231", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -430n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -430n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_cos_expansion:226 (2)", () => {
     expect(sympyStr(unchanged(cos, Rational.of(3n, 1n, { gcd: 1n })))).toBe('True');
@@ -10700,7 +10700,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('cos', [new Mul([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('-3*cos(1) + 4*cos(1)**3');
   });
   it("test_cos_expansion:231 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -425n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -425n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_cos_AccumBounds:468", () => {
     expect(sympyStr(fn('cos', [AccumBounds(S.NegativeInfinity, oo)], { evaluate: true }))).toBe('AccumBounds(-1, 1)');
@@ -11056,7 +11056,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('tan', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('2*tan(1)/(1 - tan(1)**2)');
   });
   it("test_tan_expansion:231", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -427n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -427n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_tan_expansion:226 (2)", () => {
     expect(sympyStr(unchanged(tan, Rational.of(3n, 1n, { gcd: 1n })))).toBe('True');
@@ -11068,7 +11068,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('tan', [new Mul([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('(-tan(1)**3 + 3*tan(1))/(1 - 3*tan(1)**2)');
   });
   it("test_tan_expansion:231 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -431n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -431n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_tan_AccumBounds:647", () => {
     expect(sympyStr(fn('tan', [AccumBounds(S.NegativeInfinity, oo)], { evaluate: true }))).toBe('AccumBounds(-oo, oo)');
@@ -11278,10 +11278,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(asLeadingTerm(new Mul([Rational.of(1n, 3n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), fn('cot', [new Mul([pi, new Add([Rational.of(4n, 1n, { gcd: 1n }), x])])], { evaluate: false })]), x, {}))).toBe('1/(3*pi*x**2)');
   });
   it("test_tan_cot_sin_cos_evalf:749", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -414n }, 1), new Float(1e-14)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -414n }, 1), new Float(1e-14)))).toBe('True');
   });
   it("test_tan_cot_sin_cos_evalf:750", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -414n }, 1), new Float(1e-14)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -414n }, 1), new Float(1e-14)))).toBe('True');
   });
   it("test_cot_series:759", () => {
     const x = new Sym('x');
@@ -11407,7 +11407,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('cot', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('(-1 + cot(1)**2)/(2*cot(1))');
   });
   it("test_cot_expansion:231", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -430n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -430n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_cot_expansion:226 (2)", () => {
     expect(sympyStr(unchanged(cot, Rational.of(3n, 1n, { gcd: 1n })))).toBe('True');
@@ -11419,7 +11419,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(expandTrig(fn('cot', [new Mul([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], { evaluate: false })))).toBe('(-3*cot(1) + cot(1)**3)/(-1 + 3*cot(1)**2)');
   });
   it("test_cot_expansion:231 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -426n }, 1), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -426n }, 1), new Float(1e-10)))).toBe('True');
   });
   it("test_cot_AccumBounds:836", () => {
     expect(sympyStr(fn('cot', [AccumBounds(S.NegativeInfinity, oo)], { evaluate: true }))).toBe('AccumBounds(-oo, oo)');
@@ -11646,7 +11646,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(diff(fn('asin', [x], { evaluate: false }), x, 1))).toBe('1/sqrt(1 - x**2)');
   });
   it("test_asin:933", () => {
-    expect(sympyStr(isReal(fn('asin', [new Float({ man: 3602879701896397n, exp: -54n }, 53)], { evaluate: false })))).toBe('True');
+    expect(sympyStr(isReal(fn('asin', [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)], { evaluate: false })))).toBe('True');
   });
   it("test_asin:934", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -12164,7 +12164,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(diff(fn('acos', [x], { evaluate: false }), x, 1))).toBe('-1/sqrt(1 - x**2)');
   });
   it("test_acos:1016", () => {
-    expect(sympyStr(isReal(new Float({ man: 6167402294989009n, exp: -52n }, 53)))).toBe('True');
+    expect(sympyStr(isReal(Float.fromPrec({ man: 6167402294989009n, exp: -52n }, 53)))).toBe('True');
   });
   it("test_acos:1017", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -12285,7 +12285,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(rewrite(new Mul([Rational.of(1n, 2n, { gcd: 1n }), pi]), 'atan', { pattern: [], deep: true, hints: {} }))).toBe('pi/2');
   });
   it("test_acos_rewrite:1065", () => {
-    expect(sympyStr(rewrite(new Float({ man: 2358079250676147n, exp: -51n }, 53), 'atan', { pattern: [], deep: true, hints: {} }))).toBe('1.04719755119660');
+    expect(sympyStr(rewrite(Float.fromPrec({ man: 2358079250676147n, exp: -51n }, 53), 'atan', { pattern: [], deep: true, hints: {} }))).toBe('1.04719755119660');
   });
   it("test_acos_rewrite:1066", () => {
     const x = new Sym('x');
@@ -13080,7 +13080,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   //   => None
   it.todo("test_atan2:1239");
   it("test_issue_17461:1250", () => {
-    expect(sympyStr(Le(new Float({ man: 3n, exp: -53n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 3n, exp: -53n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_acot:1255", () => {
     expect(sympyStr(nargs(SymFunction('acot', { nargs: [1] })))).toBe('{1}');
@@ -13365,10 +13365,10 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     expect(sympyStr(jacobian(Matrix.of([[fn('atan2', [y, x])]]), [y, x]))).toBe('Matrix([[x/(x**2 + y**2), -y/(x**2 + y**2)]])');
   });
   it("test_aseries:1402", () => {
-    expect(sympyStr(Lt(new Add([new Float({ man: 3537118907934619n, exp: -51n }, 53), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), pi])]), new Float(0.00001)))).toBe('True');
+    expect(sympyStr(Lt(new Add([Float.fromPrec({ man: 3537118907934619n, exp: -51n }, 53), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), pi])]), new Float(0.00001)))).toBe('True');
   });
   it("test_aseries:1402 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1021452759n, exp: -56n }, 53), new Float(0.00001)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1021452759n, exp: -56n }, 53), new Float(0.00001)))).toBe('True');
   });
   it("test_issue_4420:1416", () => {
     const i = new Sym('i', { integer: true });
@@ -13396,43 +13396,43 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_issue_4420:1426", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('cos', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, i])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, i])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_4420:1427", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('sin', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, i])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, i])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1428", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, i])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, i])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1431", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('cos', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, i])], { evaluate: true }))).toBe('(-1)**i');
+    expect(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, i])], { evaluate: true }))).toBe('(-1)**i');
   });
   it("test_issue_4420:1432", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('sin', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, i])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, i])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1433", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, i])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, i])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1436", () => {
     const i = new Sym('i', { integer: true });
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true })), 'cos(pi*i/2)', [i], { fn: 'cos', input: '4.5*pi*i' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true })), 'cos(pi*i/2)', [i], { fn: 'cos', input: '4.5*pi*i' })).toBe(true);
   });
   it("test_issue_4420:1437", () => {
     const i = new Sym('i', { integer: true });
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true })), 'sin(pi*i/2)', [i], { fn: 'sin', input: '4.5*pi*i' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true })), 'sin(pi*i/2)', [i], { fn: 'sin', input: '4.5*pi*i' })).toBe(true);
   });
   it("test_issue_4420:1438", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true }))).toBe('tan(pi*i/2)');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true }))).toBe('tan(pi*i/2)');
   });
   it("test_issue_4420:1439", () => {
     const i = new Sym('i', { integer: true });
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true }))).toBe('cot(pi*i/2)');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, i])], { evaluate: true }))).toBe('cot(pi*i/2)');
   });
   it("test_issue_4420:1442", () => {
     const e = new Sym('e', { even: true });
@@ -13460,43 +13460,43 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_issue_4420:1452", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('cos', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, e])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, e])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_4420:1453", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('sin', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, e])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, e])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1454", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, e])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, e])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1457", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('cos', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, e])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, e])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_4420:1458", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('sin', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, e])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, e])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1459", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, e])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, e])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1462", () => {
     const e = new Sym('e', { even: true });
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true })), '(-1)**(e/2)', [e], { fn: 'cos', input: '4.5*pi*e' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true })), '(-1)**(e/2)', [e], { fn: 'cos', input: '4.5*pi*e' })).toBe(true);
   });
   it("test_issue_4420:1463", () => {
     const e = new Sym('e', { even: true });
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true })), '0', [e], { fn: 'sin', input: '4.5*pi*e' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true })), '0', [e], { fn: 'sin', input: '4.5*pi*e' })).toBe(true);
   });
   it("test_issue_4420:1464", () => {
     const e = new Sym('e', { even: true });
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true })), '0', [e], { fn: 'tan', input: '4.5*pi*e' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true })), '0', [e], { fn: 'tan', input: '4.5*pi*e' })).toBe(true);
   });
   it("test_issue_4420:1465", () => {
     const e = new Sym('e', { even: true });
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true }))).toBe('zoo');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, e])], { evaluate: true }))).toBe('zoo');
   });
   it("test_issue_4420:1467", () => {
     const o = new Sym('o', { odd: true });
@@ -13524,43 +13524,43 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_issue_4420:1477", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('cos', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, o])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, o])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_4420:1478", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('sin', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, o])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, o])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1479", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, o])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, o])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1482", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('cos', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, o])], { evaluate: true }))).toBe('-1');
+    expect(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, o])], { evaluate: true }))).toBe('-1');
   });
   it("test_issue_4420:1483", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('sin', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, o])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, o])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1484", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, o])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, o])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_4420:1487", () => {
     const o = new Sym('o', { odd: true });
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true })), '0', [o], { fn: 'cos', input: '4.5*pi*o' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true })), '0', [o], { fn: 'cos', input: '4.5*pi*o' })).toBe(true);
   });
   it("test_issue_4420:1488", () => {
     const o = new Sym('o', { odd: true });
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true })), '(-1)**(o/2 - 1/2)', [o], { fn: 'sin', input: '4.5*pi*o' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true })), '(-1)**(o/2 - 1/2)', [o], { fn: 'sin', input: '4.5*pi*o' })).toBe(true);
   });
   it("test_issue_4420:1489", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('tan', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true }))).toBe('tan(pi*o/2)');
+    expect(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true }))).toBe('tan(pi*o/2)');
   });
   it("test_issue_4420:1490", () => {
     const o = new Sym('o', { odd: true });
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true }))).toBe('cot(pi*o/2)');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, o])], { evaluate: true }))).toBe('cot(pi*o/2)');
   });
   it("test_issue_4420:1493", () => {
     const x = new Sym('x');
@@ -13596,51 +13596,51 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_issue_4420:1503", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true })), 'cos(4*pi*x)', [x], { fn: 'cos', input: '4.0*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true })), 'cos(4*pi*x)', [x], { fn: 'cos', input: '4.0*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1504", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true })), 'sin(4*pi*x)', [x], { fn: 'sin', input: '4.0*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true })), 'sin(4*pi*x)', [x], { fn: 'sin', input: '4.0*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1505", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true })), 'tan(4*pi*x)', [x], { fn: 'tan', input: '4.0*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true })), 'tan(4*pi*x)', [x], { fn: 'tan', input: '4.0*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1506", () => {
     const x = new Sym('x');
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true }))).toBe('cot(4*pi*x)');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi, x])], { evaluate: true }))).toBe('cot(4*pi*x)');
   });
   it("test_issue_4420:1508", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true })), 'cos(3*pi*x)', [x], { fn: 'cos', input: '3.0*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true })), 'cos(3*pi*x)', [x], { fn: 'cos', input: '3.0*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1509", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true })), 'sin(3*pi*x)', [x], { fn: 'sin', input: '3.0*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true })), 'sin(3*pi*x)', [x], { fn: 'sin', input: '3.0*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1510", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true })), 'tan(3*pi*x)', [x], { fn: 'tan', input: '3.0*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true })), 'tan(3*pi*x)', [x], { fn: 'tan', input: '3.0*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1511", () => {
     const x = new Sym('x');
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true }))).toBe('cot(3*pi*x)');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi, x])], { evaluate: true }))).toBe('cot(3*pi*x)');
   });
   it("test_issue_4420:1513", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('cos', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true })), 'cos(9*pi*x/2)', [x], { fn: 'cos', input: '4.5*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('cos', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true })), 'cos(9*pi*x/2)', [x], { fn: 'cos', input: '4.5*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1514", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('sin', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true })), 'sin(9*pi*x/2)', [x], { fn: 'sin', input: '4.5*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('sin', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true })), 'sin(9*pi*x/2)', [x], { fn: 'sin', input: '4.5*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1515", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(fn('tan', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true })), 'tan(9*pi*x/2)', [x], { fn: 'tan', input: '4.5*pi*x' })).toBe(true);
+    expect(equivalent(sympyStr(fn('tan', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true })), 'tan(9*pi*x/2)', [x], { fn: 'tan', input: '4.5*pi*x' })).toBe(true);
   });
   it("test_issue_4420:1516", () => {
     const x = new Sym('x');
-    expect(sympyStr(fn('cot', [new Mul([new Float({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true }))).toBe('cot(9*pi*x/2)');
+    expect(sympyStr(fn('cot', [new Mul([Float.fromPrec({ man: 9n, exp: -1n }, 53), pi, x])], { evaluate: true }))).toBe('cot(9*pi*x/2)');
   });
   // cannot format (x) => fn("atan", [x])
   //   assert tan(x).inverse() == atan
@@ -14198,19 +14198,19 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_asec_leading_term:1862", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(fn('asec', [new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('1.31695789692482*I');
+    expect(sympyStr(asLeadingTerm(fn('asec', [new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('1.31695789692482*I');
   });
   it("test_asec_leading_term:1863", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(fn('asec', [new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-1.31695789692482*I');
+    expect(sympyStr(asLeadingTerm(fn('asec', [new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-1.31695789692482*I');
   });
   it("test_asec_leading_term:1864", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(asLeadingTerm(fn('asec', [new Add([new Float({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) })), '-3.14159265358979 + 2*pi + 1.31695789692482*I', [x], { fn: '.as_leading_term', input: 'asec(I*x - 0.5)' })).toBe(true);
+    expect(equivalent(sympyStr(asLeadingTerm(fn('asec', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) })), '-3.14159265358979 + 2*pi + 1.31695789692482*I', [x], { fn: '.as_leading_term', input: 'asec(I*x - 0.5)' })).toBe(true);
   });
   it("test_asec_leading_term:1865", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(asLeadingTerm(fn('asec', [new Add([new Float({ man: -1n, exp: -1n }, 53), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) })), '3.14159265358979 - 1.31695789692482*I', [x], { fn: '.as_leading_term', input: 'asec(-I*x - 0.5)' })).toBe(true);
+    expect(equivalent(sympyStr(asLeadingTerm(fn('asec', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) })), '3.14159265358979 - 1.31695789692482*I', [x], { fn: '.as_leading_term', input: 'asec(-I*x - 0.5)' })).toBe(true);
   });
   it("test_asec_leading_term:1867", () => {
     const x = new Sym('x');
@@ -14384,19 +14384,19 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_acsc_leading_term:1944", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(fn('acsc', [new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('1.5707963267949 - 1.31695789692482*I');
+    expect(sympyStr(asLeadingTerm(fn('acsc', [new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('1.5707963267949 - 1.31695789692482*I');
   });
   it("test_acsc_leading_term:1945", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acsc', [new Add([new Float({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-1.5707963267949 + pi + 1.31695789692482*I');
+    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acsc', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-1.5707963267949 + pi + 1.31695789692482*I');
   });
   it("test_acsc_leading_term:1946", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(fn('acsc', [new Add([new Float({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-pi + 1.5707963267949 - 1.31695789692482*I');
+    expect(sympyStr(asLeadingTerm(fn('acsc', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false }), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-pi + 1.5707963267949 - 1.31695789692482*I');
   });
   it("test_acsc_leading_term:1947", () => {
     const x = new Sym('x');
-    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acsc', [new Add([new Float({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-1.5707963267949 + 1.31695789692482*I');
+    expect(sympyStr(asLeadingTerm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('acsc', [new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Mul([I, x])])], { evaluate: false })]), x, { cdir: Rational.of(1n, 1n, { gcd: 1n }) }))).toBe('-1.5707963267949 + 1.31695789692482*I');
   });
   it("test_acsc_leading_term:1949", () => {
     const x = new Sym('x');
@@ -14706,7 +14706,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   });
   it("test_issue_18746:2191", () => {
     const x = new Sym('x');
-    expect(sympyStr(period(fn('cos', [new Mul([pi, new Add([new Float({ man: 1n, exp: -2n }, 53), new Mul([Rational.of(1n, 4n, { gcd: 1n }), x])])])], { evaluate: false })))).toBe('8');
+    expect(sympyStr(period(fn('cos', [new Mul([pi, new Add([Float.fromPrec({ man: 1n, exp: -2n }, 53), new Mul([Rational.of(1n, 4n, { gcd: 1n }), x])])])], { evaluate: false })))).toBe('8');
   });
   it("test_issue_25833:2195", () => {
     const x = new Sym('x');

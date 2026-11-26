@@ -30,13 +30,13 @@ describe("doctests of sympy.concrete.guess", () => {
     expect(sympyStr(guessGeneratingFunctionRational([5, 8, 13, 21, 34, 55, 89, 144, 233, 377]))).toBe('(3*x + 5)/(-x**2 - x + 1)');
   });
   it("rationalize(cos(pi/3))", () => {
-    expect(sympyStr(rationalize(new Float({ man: 4503599627370497n, exp: -53n }, 53)))).toBe('1/2');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: 4503599627370497n, exp: -53n }, 53)))).toBe('1/2');
   });
   it("rationalize(mpf(\"0.333333333333333\"))", () => {
-    expect(sympyStr(rationalize(new Float({ man: 6004799503160655n, exp: -54n }, 53)))).toBe('1/3');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: 6004799503160655n, exp: -54n }, 53)))).toBe('1/3');
   });
   it("rationalize(pi, maxcoeff = 250)", () => {
-    expect(sympyStr(rationalize(new Float({ man: 884279719003555n, exp: -48n }, 53), Rational.of(250n, 1n, { gcd: 1n })))).toBe('355/113');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: 884279719003555n, exp: -48n }, 53), Rational.of(250n, 1n, { gcd: 1n })))).toBe('355/113');
   });
 });
 
@@ -56,16 +56,16 @@ describe("sympy/concrete/tests/test_guess.py", () => {
     expect(sympyStr(findSimpleRecurrence([0, 2, 15, 74, 12, 3, 0, 1, 2, 85, 4, 5, 63]))).toBe('0');
   });
   it("test_rationalize:43", () => {
-    expect(sympyStr(rationalize(new Float({ man: 4503599627370497n, exp: -53n }, 53)))).toBe('1/2');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: 4503599627370497n, exp: -53n }, 53)))).toBe('1/2');
   });
   it("test_rationalize:44", () => {
-    expect(sympyStr(rationalize(new Float({ man: 6004799503160655n, exp: -54n }, 53)))).toBe('1/3');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: 6004799503160655n, exp: -54n }, 53)))).toBe('1/3');
   });
   it("test_rationalize:45", () => {
-    expect(sympyStr(rationalize(new Float({ man: -6004799503160655n, exp: -54n }, 53)))).toBe('-1/3');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: -6004799503160655n, exp: -54n }, 53)))).toBe('-1/3');
   });
   it("test_rationalize:46", () => {
-    expect(sympyStr(rationalize(new Float({ man: 884279719003555n, exp: -48n }, 53), Rational.of(250n, 1n, { gcd: 1n })))).toBe('355/113');
+    expect(sympyStr(rationalize(Float.fromPrec({ man: 884279719003555n, exp: -48n }, 53), Rational.of(250n, 1n, { gcd: 1n })))).toBe('355/113');
   });
   it("test_guess_generating_function_rational:51", () => {
     expect(sympyStr(guessGeneratingFunctionRational([5, 8, 13, 21, 34, 55, 89, 144, 233, 377]))).toBe('(3*x + 5)/(-x**2 - x + 1)');

@@ -164,7 +164,7 @@ describe('the rest of the MathML printers', () => {
       [mul(3, x, R(1, 2)), {}, '<apply><divide/><apply><times/><cn>3</cn><ci>x</ci></apply><cn>2</cn></apply>'],
       [mul(pow(x, mul(-1, pn)), y), {}, '<apply><divide/><ci>y</ci><apply><power/><ci>x</ci><ci>n</ci></apply></apply>'],
       [mul(pow(x, mul(-1, y)), z), {}, '<apply><divide/><ci>z</ci><apply><power/><ci>x</ci><ci>y</ci></apply></apply>'],
-      [new Float(fromStr('1.5', 103), 103), {}, '<cn>1.5</cn>'],
+      [Float.fromPrec(fromStr('1.5', 103), 103), {}, '<cn>1.5</cn>'],
       [sj.sub(x, y), {}, '<apply><minus/><ci>x</ci><ci>y</ci></apply>'],
       [sj.add(sj.sub(x, y), z), {}, '<apply><plus/><apply><minus/><ci>x</ci><ci>y</ci></apply><ci>z</ci></apply>'],
       [sj.sub(sj.add(x, y), z), {}, '<apply><plus/><ci>x</ci><apply><minus/><ci>y</ci><ci>z</ci></apply></apply>'],

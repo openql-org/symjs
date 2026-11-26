@@ -428,7 +428,7 @@ describe("sympy/utilities/tests/test_misc.py", () => {
     expect(() => asInt(new Float(1e+23))).toThrow(RangeError);
   });
   it.fails("test_as_int:143", () => {
-    expect(() => asInt(new Float({ man: 18889465931478580854803n, exp: -74n }, 76))).toThrow(RangeError);
+    expect(() => asInt(Float.fromPrec({ man: 18889465931478580854803n, exp: -74n }, 76))).toThrow(RangeError);
   });
   it("test_as_int:144", () => {
     expect(sympyStr(asInt(true, false))).toBe('1');

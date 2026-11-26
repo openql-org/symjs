@@ -21,7 +21,7 @@ export function toMpf(a: Num, prec: number): F.Mpf {
 
 /** Float result; an exact zero becomes the integer 0 (SymPy Float._new). */
 export function mkFloat(v: F.Mpf, prec: number): Num {
-  return F.isZero(v) ? Rational.of(0n) : new Float(v, prec);
+  return F.isZero(v) ? Rational.of(0n) : Float.fromPrec(v, prec);
 }
 
 export function numAdd(a: Rational, b: Rational): Rational;
@@ -50,12 +50,12 @@ export function numMul(a: Num, b: Num): Num {
 export function numNeg(a: Rational): Rational;
 export function numNeg(a: Num): Num;
 export function numNeg(a: Num): Num {
-  return a instanceof Rational ? Rational.of(-a.p, a.q) : new Float(F.neg(a.mpf), a.prec);
+  return a instanceof Rational ? Rational.of(-a.p, a.q) : Float.fromPrec(F.neg(a.mpf), a.prec);
 }
 
 export function numInv(a: Num): Num {
   if (a.isZero) throw new RangeError('Division by zero');
-  return a instanceof Rational ? Rational.of(a.q, a.p) : new Float(F.div(F.ONE, a.mpf, a.prec), a.prec);
+  return a instanceof Rational ? Rational.of(a.q, a.p) : Float.fromPrec(F.div(F.ONE, a.mpf, a.prec), a.prec);
 }
 
 /** Divide once at the larger operand precision, avoiding a rounded reciprocal. */

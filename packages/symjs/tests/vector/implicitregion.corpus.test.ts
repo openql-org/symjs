@@ -77,7 +77,7 @@ describe("doctests of sympy.vector.implicitregion", () => {
   });
   it("c.rational_parametrization(reg_point=(3/4, 0))", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], add(new Float({ man: -1n, exp: -4n }, 53), pow(y, Rational.of(2n, 1n, { gcd: 1n })), pow(add(new Float({ man: -1n, exp: -1n }, 53), x), Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization(undefined, { regPoint: [new Float(0.75), 0] });
+    const v1 = ImplicitRegion([x, y], add(Float.fromPrec({ man: -1n, exp: -4n }, 53), pow(y, Rational.of(2n, 1n, { gcd: 1n })), pow(add(Float.fromPrec({ man: -1n, exp: -1n }, 53), x), Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization(undefined, { regPoint: [new Float(0.75), 0] });
     expect(sympyMatches([at(v1, 0), at(v1, 1)], '(0.75 - 0.5/(t**2 + 1), -0.5*t/(t**2 + 1))')).toBe(true);
   });
   it("circle.regular_point()", () => {
@@ -151,7 +151,7 @@ describe("sympy/vector/tests/test_implicitregion.py", () => {
   });
   it("test_regular_point:33", () => {
     const [x, y] = symbols('x y');
-    expect(() => ImplicitRegion([x, y], new Add([new Float({ man: 3n, exp: -1n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x, y])])).regularPoint()).toThrow(RangeError);
+    expect(() => ImplicitRegion([x, y], new Add([Float.fromPrec({ man: 3n, exp: -1n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x, y])])).regularPoint()).toThrow(RangeError);
   });
   it("test_singular_points_and_multiplicty:38", () => {
     const [x, y, z] = symbols('x y z');

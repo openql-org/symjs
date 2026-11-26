@@ -146,11 +146,11 @@ describe("sympy/solvers/tests/test_simplex.py", () => {
   });
   it("test_lp:83", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([new Float({ man: 1n, exp: 1n }, 53), z])]), Rational.of(-4n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), z])]), Rational.of(-4n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (2)", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([new Float({ man: -3n, exp: 0n }, 53), z])]), Rational.of(8n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: -3n, exp: 0n }, 53), z])]), Rational.of(8n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (3)", () => {
     const [y, z, x] = symbols('y z x');

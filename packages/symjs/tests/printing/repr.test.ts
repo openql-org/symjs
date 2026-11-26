@@ -36,7 +36,7 @@ describe('srepr (SymPy srepr)', () => {
     ['-3/4', () => R(-3, 4), 'Rational(-3, 4)'],
     ['Float(2)', () => new Float(2), "Float('2.0', precision=53)"],
     ['Float(0.1)', () => new Float(0.1), "Float('0.10000000000000001', precision=53)"],
-    ["Float('0.1', 30)", () => new Float(fromStr('0.1', 103), 103), "Float('0.0999999999999999999999999999999951', precision=103)"],
+    ["Float('0.1', 30)", () => Float.fromPrec(fromStr('0.1', 103), 103), "Float('0.0999999999999999999999999999999951', precision=103)"],
     ['I', () => sj.I, 'I'],
     ['E', () => sj.E, 'E'],
     ['-oo', () => S.NegativeInfinity, '-oo'],

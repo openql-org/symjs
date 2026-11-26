@@ -91,7 +91,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_prec:5276", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Float({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: true, wrapLine: false }))).toBe('0.300000000000000');
+      expect(text(pretty(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: true, wrapLine: false }))).toBe('0.300000000000000');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -99,7 +99,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_prec:5277", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Float({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: 'auto', wrapLine: false }))).toBe('0.300000000000000');
+      expect(text(pretty(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: 'auto', wrapLine: false }))).toBe('0.300000000000000');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -107,7 +107,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_prec:5278", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Float({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: false, wrapLine: false }))).toBe('0.3');
+      expect(text(pretty(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: false, wrapLine: false }))).toBe('0.3');
     } finally {
       pprintUseUnicode(unicode);
     }

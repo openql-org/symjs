@@ -301,7 +301,7 @@ describe("doctests of sympy.functions.special.beta_functions", () => {
     expect(sympyStr(fn('betainc', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).evalf(10, {}))).toBe('56.08333333');
   });
   it("betainc(0.75, 1 - 4*I, 0, 2 + 3*I).evalf(25)", () => {
-    expect(sympyStr(fn('betainc', [new Float({ man: 3n, exp: -2n }, 53), add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(-4n, 1n, { gcd: 1n }), I)), Rational.of(0n, 1n, { gcd: 1n }), add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))]).evalf(25, {}))).toBe('0.2241657956955709603655887 + 0.3619619242700451992411724*I');
+    expect(sympyStr(fn('betainc', [Float.fromPrec({ man: 3n, exp: -2n }, 53), add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(-4n, 1n, { gcd: 1n }), I)), Rational.of(0n, 1n, { gcd: 1n }), add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))]).evalf(25, {}))).toBe('0.2241657956955709603655887 + 0.3619619242700451992411724*I');
   });
   it("betainc(a, b, x1, x2).rewrite(hyper)", () => {
     const [a, b, x1, x2] = symbols('a b x1 x2');
@@ -320,7 +320,7 @@ describe("doctests of sympy.functions.special.beta_functions", () => {
     expect(sympyStr(fn('conjugate', [fn('betainc_regularized', [a, b, x1, x2])], { evaluate: true }))).toBe('betainc_regularized(conjugate(a), conjugate(b), conjugate(x1), conjugate(x2))');
   });
   it("betainc_regularized(1, 2, 0, 0.25).evalf(10)", () => {
-    expect(sympyStr(fn('betainc_regularized', [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -2n }, 53)]).evalf(10, {}))).toBe('0.4375000000');
+    expect(sympyStr(fn('betainc_regularized', [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -2n }, 53)]).evalf(10, {}))).toBe('0.4375000000');
   });
   it("betainc_regularized(pi, E, 0, 1).evalf(5)", () => {
     expect(sympyStr(fn('betainc_regularized', [pi, E, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]).evalf(5, {}))).toBe('1.0000');
@@ -627,11 +627,11 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   });
   it("test_lowergamma:125", () => {
     const y = new Sym('y');
-    expect(sympyStr(testDerivativeNumerically(fn('lowergamma', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), y], { evaluate: false }), y))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('lowergamma', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), y], { evaluate: false }), y))).toBe('True');
   });
   it("test_lowergamma:126", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(fn('lowergamma', [x, new Add([new Float({ man: 2827443974845153n, exp: -50n }, 53), new Mul([new Float({ man: -428138583153969n, exp: -51n }, 53), I])])], { evaluate: false }), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('lowergamma', [x, new Add([Float.fromPrec({ man: 2827443974845153n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -428138583153969n, exp: -51n }, 53), I])])], { evaluate: false }), x))).toBe('True');
   });
   it("test_lowergamma:127", () => {
     const [x, y] = symbols('x y');
@@ -702,10 +702,10 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     expect(sympyStr(fn('lowergamma', [Rational.of(70n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], { evaluate: true }))).toBe('171122452428141311372468338881272839092270544893520369393648040923257279754140647424000000000000000 - 69035724522603011058660187038367026272747334489677105069435923032634389419656200387949342530805432320*exp(-6)');
   });
   it("test_lowergamma:186", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -329n }, 1), new Float(1e-16)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -329n }, 1), new Float(1e-16)))).toBe('True');
   });
   it("test_lowergamma:187", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -525n }, 1), new Float(1e-16)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -525n }, 1), new Float(1e-16)))).toBe('True');
   });
   it("test_uppergamma:193", () => {
     expect(sympyStr(fn('uppergamma', [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], { evaluate: true }))).toBe('6');
@@ -716,7 +716,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   });
   it("test_uppergamma:195", () => {
     const y = new Sym('y');
-    expect(sympyStr(testDerivativeNumerically(fn('uppergamma', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), y], { evaluate: false }), y))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('uppergamma', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), y], { evaluate: false }), y))).toBe('True');
   });
   it("test_uppergamma:196", () => {
     const [x, y] = symbols('x y');
@@ -724,7 +724,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   });
   it("test_uppergamma:198", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(fn('uppergamma', [x, new Add([new Float({ man: 2827443974845153n, exp: -50n }, 53), new Mul([new Float({ man: -428138583153969n, exp: -51n }, 53), I])])], { evaluate: false }), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('uppergamma', [x, new Add([Float.fromPrec({ man: 2827443974845153n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -428138583153969n, exp: -51n }, 53), I])])], { evaluate: false }), x))).toBe('True');
   });
   it("test_uppergamma:201", () => {
     const p = new Sym('p', { positive: true });
@@ -794,10 +794,10 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     expect(sympyStr(fn('uppergamma', [Rational.of(70n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], { evaluate: true }))).toBe('69035724522603011058660187038367026272747334489677105069435923032634389419656200387949342530805432320*exp(-6)');
   });
   it("test_uppergamma:235", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -282n }, 1), new Float(1e-16)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -282n }, 1), new Float(1e-16)))).toBe('True');
   });
   it("test_uppergamma:236", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -534n }, 1), new Float(1e-16)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -534n }, 1), new Float(1e-16)))).toBe('True');
   });
   it("test_polygamma:246", () => {
     expect(sympyStr(fn('polygamma', [Rational.of(1n, 1n, { gcd: 1n }), oo], { evaluate: true }))).toBe('0');
@@ -923,19 +923,19 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_polygamma:330", () => {
-    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(3n, 1n, { gcd: 1n }), new Float({ man: 5n, exp: -1n }, 53)])))).toBe('True');
+    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(3n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5n, exp: -1n }, 53)])))).toBe('True');
   });
   it("test_polygamma:331", () => {
-    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(3n, 1n, { gcd: 1n }), new Float({ man: -5n, exp: -1n }, 53)])))).toBe('True');
+    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(3n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5n, exp: -1n }, 53)])))).toBe('True');
   });
   it("test_polygamma:332", () => {
-    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(-2n, 1n, { gcd: 1n }), new Float({ man: -5n, exp: -1n }, 53)])))).toBe('None');
+    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(-2n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5n, exp: -1n }, 53)])))).toBe('None');
   });
   it("test_polygamma:333", () => {
-    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(-3n, 1n, { gcd: 1n }), new Float({ man: -5n, exp: -1n }, 53)])))).toBe('None');
+    expect(sympyStr(isPositive(fn('polygamma', [Rational.of(-3n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5n, exp: -1n }, 53)])))).toBe('None');
   });
   it("test_polygamma:335", () => {
-    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 5n, exp: -1n }, 53)])))).toBe('True');
+    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5n, exp: -1n }, 53)])))).toBe('True');
   });
   it("test_polygamma:336", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -944,13 +944,13 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_polygamma:338", () => {
-    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: -5n, exp: -1n }, 53)])))).toBe('True');
+    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5n, exp: -1n }, 53)])))).toBe('True');
   });
   it("test_polygamma:339", () => {
-    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(-2n, 1n, { gcd: 1n }), new Float({ man: -5n, exp: -1n }, 53)])))).toBe('None');
+    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(-2n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5n, exp: -1n }, 53)])))).toBe('None');
   });
   it("test_polygamma:340", () => {
-    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(-3n, 1n, { gcd: 1n }), new Float({ man: -5n, exp: -1n }, 53)])))).toBe('None');
+    expect(sympyStr(isNegative(fn('polygamma', [Rational.of(-3n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5n, exp: -1n }, 53)])))).toBe('None');
   });
   it("test_polygamma:342", () => {
     expect(sympyStr(isPositive(fn('polygamma', [I, Rational.of(2n, 1n, { gcd: 1n })])))).toBe('None');
@@ -990,7 +990,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_polygamma:359", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(new Float({ man: -845354616407043n, exp: -48n }, 53).evalf(10, {}))).toBe('-3.003302909');
+      expect(pyStr(Float.fromPrec({ man: -845354616407043n, exp: -48n }, 53).evalf(10, {}))).toBe('-3.003302909');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1514,10 +1514,10 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     expect(sympyStr(fn('lowergamma', [x, Rational.of(3n, 8n, { gcd: 1n })], { evaluate: false }).evalf(15, {}))).toBe('lowergamma(x, 3/8)');
   });
   it("test_issue_14450:671", () => {
-    expect(sympyStr(Lt(new Float({ man: 8271n, exp: -53n }, 53), new Float(1e-9)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 8271n, exp: -53n }, 53), new Float(1e-9)))).toBe('True');
   });
   it("test_issue_14450:672", () => {
-    expect(sympyStr(Lt(new Float({ man: 3199n, exp: -49n }, 53), new Float(1e-9)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3199n, exp: -49n }, 53), new Float(1e-9)))).toBe('True');
   });
   it("test_multigamma:683", () => {
     const [p, x] = symbols('p x');
@@ -1615,7 +1615,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_multigamma:734", () => {
-    expect(sympyStr(isReal(fn('multigamma', [new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(3n, 1n, { gcd: 1n })], { evaluate: false })))).toBe('True');
+    expect(sympyStr(isReal(fn('multigamma', [Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(3n, 1n, { gcd: 1n })], { evaluate: false })))).toBe('True');
   });
   it("test_multigamma:735", () => {
     expect(sympyStr(isReal(fn('multigamma', [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], { evaluate: false })))).toBe('True');

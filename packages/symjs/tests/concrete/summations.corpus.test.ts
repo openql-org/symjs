@@ -71,7 +71,7 @@ describe("doctests of sympy.concrete.summations", () => {
   it("print(sstr((s.evalf(), e.evalf()), full_prec=True))", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Tuple(new Float({ man: 5702866468211157n, exp: -52n }, 53), new Float({ man: 1261007895663739n, exp: -56n }, 53)), { fullPrec: true }))).toBe('(1.26629073187415, 0.0175000000000000)');
+      expect(text(sstr(Tuple(Float.fromPrec({ man: 5702866468211157n, exp: -52n }, 53), Float.fromPrec({ man: 1261007895663739n, exp: -56n }, 53)), { fullPrec: true }))).toBe('(1.26629073187415, 0.0175000000000000)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -866,7 +866,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   });
   it("test_karr_convention:146", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(doit(Sum(new Pow(new Float({ man: 1n, exp: -1n }, 53), x), [x, oo, Rational.of(-1n, 1n, { gcd: 1n })]))), '2', [x], { fn: '.doit', input: 'Sum(0.5**x, (x, oo, -1))' })).toBe(true);
+    expect(equivalent(sympyStr(doit(Sum(new Pow(Float.fromPrec({ man: 1n, exp: -1n }, 53), x), [x, oo, Rational.of(-1n, 1n, { gcd: 1n })]))), '2', [x], { fn: '.doit', input: 'Sum(0.5**x, (x, oo, -1))' })).toBe(true);
   });
   it("test_karr_convention:147", () => {
     const x = new Sym('x');
@@ -1114,21 +1114,21 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   //   => 1.0
   it.todo("test_geometric_sums:313");
   it("test_geometric_sums:314", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_geometric_sums:317", () => {
     const n = new Sym('n', { integer: true });
-    expect(equivalent(sympyStr(doit(Sum(new Pow(new Float({ man: 1n, exp: -2n }, 53), n), [n, Rational.of(1n, 1n, { gcd: 1n }), oo]))), '0.3333333333333333', [n], { fn: '.doit', input: 'Sum(0.25**n, (n, 1, oo))' })).toBe(true);
+    expect(equivalent(sympyStr(doit(Sum(new Pow(Float.fromPrec({ man: 1n, exp: -2n }, 53), n), [n, Rational.of(1n, 1n, { gcd: 1n }), oo]))), '0.3333333333333333', [n], { fn: '.doit', input: 'Sum(0.25**n, (n, 1, oo))' })).toBe(true);
   });
   it("test_geometric_sums:318", () => {
-    expect(sympyStr(isFloat(new Float({ man: 6004799503160661n, exp: -54n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 6004799503160661n, exp: -54n }, 53)))).toBe('True');
   });
   it("test_geometric_sums:321", () => {
     const n = new Sym('n', { integer: true });
-    expect(equivalent(sympyStr(doit(Sum(new Pow(new Float({ man: 9007109182748445n, exp: -53n }, 53), n), [n, Rational.of(1n, 1n, { gcd: 1n }), oo]))), '99999.0', [n], { fn: '.doit', input: 'Sum(0.99999**n, (n, 1, oo))' })).toBe(true);
+    expect(equivalent(sympyStr(doit(Sum(new Pow(Float.fromPrec({ man: 9007109182748445n, exp: -53n }, 53), n), [n, Rational.of(1n, 1n, { gcd: 1n }), oo]))), '99999.0', [n], { fn: '.doit', input: 'Sum(0.99999**n, (n, 1, oo))' })).toBe(true);
   });
   it("test_geometric_sums:322", () => {
-    expect(sympyStr(isFloat(new Float({ man: 99999n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 99999n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_geometric_sums:325", () => {
     const n = new Sym('n', { integer: true });
@@ -1184,7 +1184,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   //   => -3*exp(-3/2)/2 - exp(-1/2)/2 + exp(1/2)/2 + 5 + 3*exp(3/2)/2
   it.todo("test_other_sums:375");
   it("test_other_sums:376", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 3352066827631041n, exp: -48n }, 53), new Float({ man: 3352066827631041n, exp: -48n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 3352066827631041n, exp: -48n }, 53), Float.fromPrec({ man: 3352066827631041n, exp: -48n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_evalf_oo_to_oo:443", () => {
     const n = new Sym('n', { integer: true });
@@ -1238,16 +1238,16 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     expect(sympyStr(fn('abs', [new Add([new Mul([Rational.of(-1n, 42n, { gcd: 1n }), b]), new Mul([Rational.of(1n, 42n, { gcd: 1n }), a])])], { evaluate: false }))).not.toBe('0');
   });
   it("test_euler_maclaurin:466", () => {
-    expect(sympyStr(Lt(new Float({ man: 661275877701689n, exp: -70n }, 53), new Float({ man: 1851242848402443n, exp: -71n }, 53)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 661275877701689n, exp: -70n }, 53), Float.fromPrec({ man: 1851242848402443n, exp: -71n }, 53)))).toBe('True');
   });
   it("test_euler_maclaurin:466 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 6873711866392101n, exp: -61n }, 53), new Float({ man: 5296594688290265n, exp: -58n }, 53)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 6873711866392101n, exp: -61n }, 53), Float.fromPrec({ man: 5296594688290265n, exp: -58n }, 53)))).toBe('True');
   });
   it("test_euler_maclaurin:466 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5422705752291991n, exp: -141n }, 53), new Float({ man: 3806391420510247n, exp: -140n }, 53)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5422705752291991n, exp: -141n }, 53), Float.fromPrec({ man: 3806391420510247n, exp: -140n }, 53)))).toBe('True');
   });
   it("test_euler_maclaurin:466 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 2068881034262347n, exp: -174n }, 53), new Float({ man: 2353168376580401n, exp: -174n }, 53)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2068881034262347n, exp: -174n }, 53), Float.fromPrec({ man: 2353168376580401n, exp: -174n }, 53)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: Sum(1, (x, 0, 1), (k, 0, 1)).euler_maclaurin())

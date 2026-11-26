@@ -31,13 +31,13 @@ describe("doctests of sympy.core.evalf", () => {
     expect(sympyStr(Sum(pow(k, mul(Rational.of(-1n, 1n, { gcd: 1n }), k)), [k, Rational.of(1n, 1n, { gcd: 1n }), oo]))).toBe('Sum(k**(-k), (k, 1, oo))');
   });
   it("Float(ok)", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: 100n }, 53))).toBe('1.26765060022823e+30');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: 100n }, 53))).toBe('1.26765060022823e+30');
   });
   it("Float(ok, p)", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: 100n }, 1))).toBe('0.e+30');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: 100n }, 1))).toBe('0.e+30');
   });
   it("Float(scaled_zero(ok), p)", () => {
-    expect(sympyStr(new Float({ man: -1n, exp: 100n }, 1))).toBe('-0.e+30');
+    expect(sympyStr(Float.fromPrec({ man: -1n, exp: 100n }, 1))).toBe('-0.e+30');
   });
   it("pure_complex(a)", () => {
     expect(sympyStr(pureComplex(Rational.of(2n, 1n, { gcd: 1n })))).toBe('None');
@@ -169,11 +169,11 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it.todo("test_evalf_integer_parts:296");
   it("test_evalf_integer_parts:297", () => {
     const x = new Sym('x');
-    expect(sympyStr(fn('ceiling', [x]).evalf(15, { subs: new Map([[x, new Mul([new Float({ man: 3n, exp: 0n }, 53), I])]]) }))).toBe('3.0*I');
+    expect(sympyStr(fn('ceiling', [x]).evalf(15, { subs: new Map([[x, new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), I])]]) }))).toBe('3.0*I');
   });
   it("test_evalf_integer_parts:298", () => {
     const x = new Sym('x');
-    expect(sympyStr(fn('ceiling', [x]).evalf(15, { subs: new Map([[x, new Add([new Float({ man: 1n, exp: 1n }, 53), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])])]]) }))).toBe('2.0 + 3.0*I');
+    expect(sympyStr(fn('ceiling', [x]).evalf(15, { subs: new Map([[x, new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])])]]) }))).toBe('2.0 + 3.0*I');
   });
   it("test_evalf_integer_parts:307", () => {
     expect(sympyStr(fn('floor', [new Mul([Rational.of(2339618734654425141409627264213705772778073822n, 1n, { gcd: 1n }), new Pow(pi, Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('744723773141314414542111064094745678855643068');
@@ -189,7 +189,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   //   => 1.0
   it.todo("test_evalf_integer_parts:313");
   it("test_evalf_trig_zero_detection:319", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -587n }, 1), new Float(1e-100)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -587n }, 1), new Float(1e-100)))).toBe('True');
   });
   it("test_evalf_trig_zero_detection:321", () => {
     expect(sympyStr(fn('sin', [new Mul([Rational.of(160n, 1n, { gcd: 1n }), pi])], { evaluate: false }).evalf(15, { chop: true }))).toBe('0');
@@ -254,14 +254,14 @@ describe("sympy/core/tests/test_evalf.py", () => {
   });
   it("test_evalf_divergent_series:349", () => {
     const n = new Sym('n');
-    expect(() => Sum(new Mul([new Float({ man: 1n, exp: -1n }, 53), new Pow(n, Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(n, Rational.of(4n, 1n, { gcd: 1n }))]), Rational.of(-1n, 1n, { gcd: 1n }))]), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).evalf(15, {})).toThrow(RangeError);
+    expect(() => Sum(new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), new Pow(n, Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(n, Rational.of(4n, 1n, { gcd: 1n }))]), Rational.of(-1n, 1n, { gcd: 1n }))]), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).evalf(15, {})).toThrow(RangeError);
   });
   it("test_evalf_product:353", () => {
     const n = new Sym('n');
     expect(equivalent(sympyStr(Product(n, [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })]).evalf(15, {})), '3628800.0', [n], { fn: '.evalf', input: 'Product(n, (n, 1, 10))' })).toBe(true);
   });
   it("test_evalf_product:354", () => {
-    expect(sympyStr(comp(new Float({ man: 83443n, exp: -17n }, 20), 0.63662))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 83443n, exp: -17n }, 20), 0.63662))).toBe('True');
   });
   it("test_evalf_product:355", () => {
     const n = new Sym('n');
@@ -348,7 +348,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   //   => 17.25866050002001
   it.todo("test_old_docstring:465");
   it("test_issue_4806:469", () => {
-    expect(sympyStr(round(new Float({ man: 8837186692271329n, exp: -54n }, 53), 1))).toBe('0.5');
+    expect(sympyStr(round(Float.fromPrec({ man: 8837186692271329n, exp: -54n }, 53), 1))).toBe('0.5');
   });
   it("test_issue_4806:470", () => {
     expect(sympyStr(fn('atan', [Rational.of(0n, 1n, { gcd: 1n })], { evaluate: false }).evalf(15, {}))).toBe('0');
@@ -400,10 +400,10 @@ describe("sympy/core/tests/test_evalf.py", () => {
     expect(sympyStr(new Mul([zoo, H]).evalf(15, { subs: new Map([[H, Rational.of(1n, 1n, { gcd: 1n })]]) }))).toBe('zoo');
   });
   it("test_issue_8821_highprec_from_str:527", () => {
-    expect(sympyStr(Lt(new Float({ man: 4967757600021511n, exp: -105n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4967757600021511n, exp: -105n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_issue_8821_highprec_from_str:529", () => {
-    expect(sympyStr(Lt(new Float({ man: 36928920126306974906095375340285703040534099294225397288642153889n, exp: -430n }, 216), new Float(1e-64)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 36928920126306974906095375340285703040534099294225397288642153889n, exp: -430n }, 216), new Float(1e-64)))).toBe('True');
   });
   it("test_issue_8853:534", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -451,23 +451,23 @@ describe("sympy/core/tests/test_evalf.py", () => {
   });
   it("test_issue_10395:589", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(nfloat(new Mul([x, fn('Max', [new Float({ man: -2476979795053773n, exp: -51n }, 53), y], { evaluate: false })]), 15, false))).toBe('x*Max(-1.1, y)');
+    expect(sympyStr(nfloat(new Mul([x, fn('Max', [Float.fromPrec({ man: -2476979795053773n, exp: -51n }, 53), y], { evaluate: false })]), 15, false))).toBe('x*Max(-1.1, y)');
   });
   it("test_issue_10395:590", () => {
     const y = new Sym('y');
     expect(equivalent(sympyStr(fn('Max', [Rational.of(4n, 1n, { gcd: 1n }), y], { evaluate: false }).evalf(15, {})), 'Max(4.0, y)', [y], { fn: '.n', input: 'Max(4, y)' })).toBe(true);
   });
   it("test_issue_13098:594", () => {
-    expect(sympyStr(fn('floor', [new Mul([new Float({ man: 2718412666777591617257n, exp: -70n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('floor', [new Mul([Float.fromPrec({ man: 2718412666777591617257n, exp: -70n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('0');
   });
   it("test_issue_13098:595", () => {
-    expect(sympyStr(fn('ceiling', [new Mul([new Float({ man: 2718412666777591617257n, exp: -70n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('ceiling', [new Mul([Float.fromPrec({ man: 2718412666777591617257n, exp: -70n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_13098:596", () => {
-    expect(sympyStr(fn('floor', [new Mul([new Float({ man: 5436825333555183234519n, exp: -71n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('1');
+    expect(sympyStr(fn('floor', [new Mul([Float.fromPrec({ man: 5436825333555183234519n, exp: -71n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('1');
   });
   it("test_issue_13098:597", () => {
-    expect(sympyStr(fn('ceiling', [new Mul([new Float({ man: 5436825333555183234519n, exp: -71n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('2');
+    expect(sympyStr(fn('ceiling', [new Mul([Float.fromPrec({ man: 5436825333555183234519n, exp: -71n }, 73), new Pow(fn('log', [Rational.of(10n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: true }))).toBe('2');
   });
   it("test_issue_11151:611", () => {
     const x = new Sym('x');
@@ -498,7 +498,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
     expect(sympyStr(parse('x - x').evalf(30, {}))).toBe('0');
   });
   it("test_issue_13425:627", () => {
-    expect(sympyStr(Lt(new Float({ man: 7188804648596293n, exp: -128n }, 53), new Float(1e-22)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7188804648596293n, exp: -128n }, 53), new Float(1e-22)))).toBe('True');
   });
   it("test_issue_17421:631", () => {
     expect(sympyStr(fn('acos', [fn('cosh', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false })], { evaluate: false }).evalf(15, {}))).toBe('1.0*I');
@@ -597,10 +597,10 @@ describe("sympy/core/tests/test_evalf.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(0.5)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 66211841443n, exp: -48n }, 53), new Float(0.0009765625)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 66211841443n, exp: -48n }, 53), new Float(0.0009765625)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 2507635293n, exp: -48n }, 53), new Float(0.0009765625)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2507635293n, exp: -48n }, 53), new Float(0.0009765625)))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (4)", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(0.03125)))).toBe('True');
@@ -609,19 +609,19 @@ describe("sympy/core/tests/test_evalf.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 66211841443n, exp: -48n }, 53), Rational.of(1n, 1000n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 66211841443n, exp: -48n }, 53), Rational.of(1n, 1000n, { gcd: 1n })))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (7)", () => {
-    expect(sympyStr(Lt(new Float({ man: 2507635293n, exp: -48n }, 53), Rational.of(1n, 1000n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2507635293n, exp: -48n }, 53), Rational.of(1n, 1000n, { gcd: 1n })))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (8)", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1000n, { gcd: 1n })))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (9)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: 0n }, 53), Rational.of(1000n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: 0n }, 53), Rational.of(1000n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_evalf_with_bounded_error:700 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 127107323n, exp: -69n }, 53), Rational.of(1n, 1000000000000n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 127107323n, exp: -69n }, 53), Rational.of(1n, 1000000000000n, { gcd: 1n })))).toBe('True');
   });
   // a primitive result that no library call returned
   //   assert evalf(a, 1, {}) == evalf(x, 1, {})
@@ -666,7 +666,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_issue_20733:736", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 177n, exp: 8502n }, 10), {}))).toBe('Float(\'4.0271e+2561\', precision=10)');
+      expect(text(srepr(Float.fromPrec({ man: 177n, exp: 8502n }, 10), {}))).toBe('Float(\'4.0271e+2561\', precision=10)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -674,7 +674,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_issue_20733:737", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 95044167933n, exp: 8473n }, 37), {}))).toBe('Float(\'4.02790050126e+2561\', precision=37)');
+      expect(text(srepr(Float.fromPrec({ man: 95044167933n, exp: 8473n }, 37), {}))).toBe('Float(\'4.02790050126e+2561\', precision=37)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -682,7 +682,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_issue_20733:738", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 529888942921635522454430741179250647881745391363949437n, exp: 8331n }, 179), {}))).toBe('Float(\'4.0279005012722099453824067459760158730668154575647110393e+2561\', precision=179)');
+      expect(text(srepr(Float.fromPrec({ man: 529888942921635522454430741179250647881745391363949437n, exp: 8331n }, 179), {}))).toBe('Float(\'4.0279005012722099453824067459760158730668154575647110393e+2561\', precision=179)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -699,13 +699,13 @@ describe("sympy/utilities/tests/test_lambdify.py", () => {
   //   => None
   it.todo("test_bad_args:156");
   it("test_mpmath_lambda:217", () => {
-    expect(sympyStr(Lt(new Float({ man: 83996024463559784043084173193n, exp: -268n }, 169), new Float(1e-51)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 83996024463559784043084173193n, exp: -268n }, 169), new Float(1e-51)))).toBe('True');
   });
   it("test_mpmath_lambda:218", () => {
-    expect(sympyStr(Lt(new Float({ man: 40461798513027n, exp: -268n }, 169), new Float(1e-67)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 40461798513027n, exp: -268n }, 169), new Float(1e-67)))).toBe('True');
   });
   it("test_mpmath_lambda:219", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -267n }, 169), new Float(1e-80)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -267n }, 169), new Float(1e-80)))).toBe('True');
   });
   it("test_sym_integral:995", () => {
     const y = new Sym('y');
@@ -736,19 +736,19 @@ describe("sympy/utilities/tests/test_lambdify.py", () => {
     expect(sympyStr(doit(Sum(z, [y, Rational.of(0n, 1n, { gcd: 1n }), x], [x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })])))).toBe('66*z');
   });
   it("test_sinc_mpmath:1341", () => {
-    expect(sympyStr(Lt(new Float({ man: 576619199634513n, exp: -108n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 576619199634513n, exp: -108n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_lambdify_Derivative_zeta:1536", () => {
-    expect(sympyStr(Lt(new Float({ man: 615389662421759n, exp: -75n }, 53), new Float(1e-7)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 615389662421759n, exp: -75n }, 53), new Float(1e-7)))).toBe('True');
   });
   it("test_lambdify_Derivative_zeta:1542", () => {
-    expect(sympyStr(Lt(new Float({ man: 4923117023886977n, exp: -78n }, 53), new Float(1e-7)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4923117023886977n, exp: -78n }, 53), new Float(1e-7)))).toBe('True');
   });
   // the error class PrintMethodNotImplementedError is not public
   //   raises(PrintMethodNotImplementedError, lambda: lambdify([x], expr1))
   //   => None
   it.todo("test_lambdify_Derivative_custom_printer:1557");
   it("test_beta_math:1781", () => {
-    expect(sympyStr(Le(new Float({ man: 1n, exp: -53n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 1n, exp: -53n }, 53), new Float(1e-10)))).toBe('True');
   });
 });

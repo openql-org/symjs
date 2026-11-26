@@ -753,19 +753,19 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     expect(sympyStr(pyItems([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]))).toBe('[1, 1, 1]');
   });
   it("test_roots_inexact:604", () => {
-    expect(sympyStr(Lt(fn('abs', [new Add([new Mul([new Float({ man: 3900231685776981n, exp: -52n }, 53), I]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: false }), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(fn('abs', [new Add([new Mul([Float.fromPrec({ man: 3900231685776981n, exp: -52n }, 53), I]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: false }), new Float(1e-12)))).toBe('True');
   });
   it("test_roots_inexact:614", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -46n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -46n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_roots_inexact:614 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_roots_inexact:614 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_roots_inexact:614 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -49n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -49n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_roots_preprocessed:630", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -779,56 +779,56 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
   //   => None
   it.todo("test_roots_preprocessed:643");
   it("test_roots_preprocessed:643 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -40n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -40n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (3)");
   it("test_roots_preprocessed:643 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -46n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -46n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (5)");
   it("test_roots_preprocessed:643 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 17n, exp: -45n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 17n, exp: -45n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (7)");
   it("test_roots_preprocessed:643 (8)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -41n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -41n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (9)");
   it("test_roots_preprocessed:643 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -44n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -44n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (11)");
   it("test_roots_preprocessed:643 (12)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -43n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -43n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (13)");
   it("test_roots_preprocessed:643 (14)", () => {
-    expect(sympyStr(Lt(new Float({ man: 11n, exp: -42n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 11n, exp: -42n }, 53), new Float(1e-10)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert match is not None and abs(match[w] - r2) < 1e-10
   //   => None
   it.todo("test_roots_preprocessed:643 (15)");
   it("test_roots_preprocessed:643 (16)", () => {
-    expect(sympyStr(Lt(new Float({ man: 21n, exp: -42n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 21n, exp: -42n }, 53), new Float(1e-10)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   assert roots(x**2 - 2*x + 1, strict=False) == {1: 2}

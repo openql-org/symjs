@@ -6370,16 +6370,16 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
     expect(sympyStr(QQ_I.convertFrom(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), EXRAW))).toBe('1 + 2*I');
   });
   it("test_EX_convert:751 (9)", () => {
-    expect(equivalent(sympyStr(RR.convertFrom(new Expression(new Float({ man: 3n, exp: 0n }, 53)), EX)), '3.0', [], { fn: '.convert_from' })).toBe(true);
+    expect(equivalent(sympyStr(RR.convertFrom(new Expression(Float.fromPrec({ man: 3n, exp: 0n }, 53)), EX)), '3.0', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:751 (10)", () => {
-    expect(equivalent(sympyStr(RR.convertFrom(new Float({ man: 3n, exp: 0n }, 53), EXRAW)), '3.0', [], { fn: '.convert_from' })).toBe(true);
+    expect(equivalent(sympyStr(RR.convertFrom(Float.fromPrec({ man: 3n, exp: 0n }, 53), EXRAW)), '3.0', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:751 (11)", () => {
-    expect(equivalent(sympyStr(CC.convertFrom(new Expression(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), I])])), EX)), '(1.0 + 2.0j)', [], { fn: '.convert_from' })).toBe(true);
+    expect(equivalent(sympyStr(CC.convertFrom(new Expression(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I])])), EX)), '(1.0 + 2.0j)', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:751 (12)", () => {
-    expect(equivalent(sympyStr(CC.convertFrom(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), I])]), EXRAW)), '(1.0 + 2.0j)', [], { fn: '.convert_from' })).toBe(true);
+    expect(equivalent(sympyStr(CC.convertFrom(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), I])]), EXRAW)), '(1.0 + 2.0j)', [], { fn: '.convert_from' })).toBe(true);
   });
   it("test_EX_convert:750 (9)", () => {
     expect(sympyStr(EX.convertFrom(new Expression(Rational.of(3n, 1n, { gcd: 1n })), EX))).toBe('EX(3)');
@@ -6664,13 +6664,13 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
   //   => 0.0
   it.todo("test_RealField_from_sympy:931");
   it("test_RealField_from_sympy:932", () => {
-    expect(sympyStr(RR.convert(new Float({ man: 0n, exp: 0n }, 53)))).toBe('0.0');
+    expect(sympyStr(RR.convert(Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('0.0');
   });
   it("test_RealField_from_sympy:933", () => {
     expect(equivalent(sympyStr(RR.convert(Rational.of(1n, 1n, { gcd: 1n }))), '1.0', [], { fn: '.convert' })).toBe(true);
   });
   it("test_RealField_from_sympy:934", () => {
-    expect(equivalent(sympyStr(RR.convert(new Float({ man: 1n, exp: 0n }, 53))), '1.0', [], { fn: '.convert' })).toBe(true);
+    expect(equivalent(sympyStr(RR.convert(Float.fromPrec({ man: 1n, exp: 0n }, 53))), '1.0', [], { fn: '.convert' })).toBe(true);
   });
   it("test_RealField_from_sympy:935", () => {
     expect(sympyStr(RR.convert(fn('sin', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false })))).toBe('0.841470984807897');

@@ -586,7 +586,7 @@ export class Interval extends SetExpr {
       if (isInf(x)) return x;
       const n = x instanceof Rational || x instanceof Float ? x : x.evalf(precToDps(precision) + 2);
       if (!(n instanceof Float || n instanceof Rational)) throw new TypeError('Expected a numeric interval endpoint');
-      return new Float(toMpf(n, precision), precision);
+      return Float.fromPrec(toMpf(n, precision), precision);
     };
     return [endpoint(this.start), endpoint(this.end)];
   }

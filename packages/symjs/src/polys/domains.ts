@@ -1423,7 +1423,7 @@ export class RealField extends Domain {
    * @returns The normalized expression.
    */
   canon(e: Expr): Expr {
-    return e instanceof Rational ? new Float(mpfFromRational(e.p, e.q, this.precision), this.precision) : e;
+    return e instanceof Rational ? Float.fromPrec(mpfFromRational(e.p, e.q, this.precision), this.precision) : e;
   }
   /**
    * Divides one coefficient-domain element by another.
@@ -1435,7 +1435,7 @@ export class RealField extends Domain {
    */
   override quo(a: Expr, b: Expr): Expr {
     const [fa, fb] = [this.canon(a), this.canon(b)];
-    return new Float(mpfDiv(expectType(fa, isFloat, 'RR element').mpf, expectType(fb, isFloat, 'RR element').mpf, this.precision), this.precision);
+    return Float.fromPrec(mpfDiv(expectType(fa, isFloat, 'RR element').mpf, expectType(fb, isFloat, 'RR element').mpf, this.precision), this.precision);
   }
   /**
    * Convert a symbolic expression to a domain element.
@@ -1447,7 +1447,7 @@ export class RealField extends Domain {
    */
   fromSympy(eIn: ExprLike): Expr {
     const e = sympify(eIn);
-    if (e instanceof Float) return e.prec === this.precision ? e : new Float(e.mpf, this.precision);
+    if (e instanceof Float) return e.prec === this.precision ? e : Float.fromPrec(e.mpf, this.precision);
     if (e instanceof Rational) return evalfPrec(e, this.precision);
     if (freeSymbols(e).size === 0) {
       const v = evalfPrec(e, this.precision);

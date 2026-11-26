@@ -294,7 +294,7 @@ describe("sympy/stats/tests/test_joint_rv.py", () => {
     expect(() => Multinomial('b3', n, new Float(0.5), new Float(0.4), new Float(0.3), new Float(0.1))).toThrow(RangeError);
   });
   it("test_NegativeMultinomial:269", () => {
-    expect(sympyStr(comp(new Float({ man: 737869762948381n, exp: -51n }, 53), 0.33, 0.01))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 737869762948381n, exp: -51n }, 53), 0.33, 0.01))).toBe('True');
   });
   it("test_NegativeMultinomial:270", () => {
     const p1 = new Sym('p1', { positive: true });

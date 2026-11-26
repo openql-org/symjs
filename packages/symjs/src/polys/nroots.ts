@@ -127,10 +127,10 @@ export function nroots(fIn: ExprLike | Poly, n = 15, x?: Sym): Expr[] {
   });
   items.sort((a, b) => (a.isReal ? 0 : 1) - (b.isReal ? 0 : 1) || a.re - b.re || Math.abs(a.im) - Math.abs(b.im) || Math.sign(a.im) - Math.sign(b.im));
   return items.map(({ r, isReal }) => {
-    const re = F.isZero(r[0]) || F.mag(r[0]) < tol ? S.Zero : new Float(r[0], prec);
+    const re = F.isZero(r[0]) || F.mag(r[0]) < tol ? S.Zero : Float.fromPrec(r[0], prec);
     // a zero root is the integer 0 (SymPy sympifies mpmath's cleaned-up zero)
     if (isReal) return re;
-    return add(re, mul(new Float(r[1], prec), S.I));
+    return add(re, mul(Float.fromPrec(r[1], prec), S.I));
   });
 }
 

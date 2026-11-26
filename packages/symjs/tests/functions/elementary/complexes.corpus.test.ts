@@ -46,7 +46,7 @@ describe("doctests of sympy.functions.elementary.complexes", () => {
     expect(sympyStr(fn('arg', [add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))], { evaluate: true }))).toBe('atan(3/4)');
   });
   it("arg(0.8 + 0.6*I)", () => {
-    expect(sympyStr(fn('arg', [add(new Float({ man: 3602879701896397n, exp: -52n }, 53), mul(new Float({ man: 5404319552844595n, exp: -53n }, 53), I))], { evaluate: true }))).toBe('0.643501108793284');
+    expect(sympyStr(fn('arg', [add(Float.fromPrec({ man: 3602879701896397n, exp: -52n }, 53), mul(Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), I))], { evaluate: true }))).toBe('0.643501108793284');
   });
   it("arg(arg(arg(arg(x))))", () => {
     const x = new Sym('x');
@@ -585,7 +585,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   });
   it("test_sign:239", () => {
     const x = new Sym('x');
-    expect(sympyStr(fn('sign', [new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), x])], { evaluate: true }))).toBe('sign(x)');
+    expect(sympyStr(fn('sign', [new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), x])], { evaluate: true }))).toBe('sign(x)');
   });
   it("test_sign:240", () => {
     const x = new Sym('x');
@@ -893,7 +893,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   });
   it("test_Abs:400", () => {
     const x = new Sym('x');
-    expect(sympyStr(abs(new Mul([new Float({ man: -1n, exp: 1n }, 53), x])))).toBe('2.0*Abs(x)');
+    expect(sympyStr(abs(new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), x])))).toBe('2.0*Abs(x)');
   });
   it("test_Abs:401", () => {
     const [x, y] = symbols('x y');

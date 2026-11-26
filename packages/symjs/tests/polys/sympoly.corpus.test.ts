@@ -858,7 +858,7 @@ describe("doctests of sympy.polys.polytools", () => {
   it.todo("Poly(x**2 + 20*x + 400).termwise(func)");
   it("Poly(x**2 + 1.0, x, domain=RR).to_exact()", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(add(new Float({ man: 1n, exp: 0n }, 53), mul(new Float({ man: 1n, exp: 0n }, 53), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x], { domain: 'RR', pure: false }).toExact())).toBe('Poly(x**2 + 1, x, domain=\'QQ\')');
+    expect(sympyStr(Poly.from(add(Float.fromPrec({ man: 1n, exp: 0n }, 53), mul(Float.fromPrec({ man: 1n, exp: 0n }, 53), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x], { domain: 'RR', pure: false }).toExact())).toBe('Poly(x**2 + 1, x, domain=\'QQ\')');
   });
   it("Poly(x**2 + 1, x, domain=ZZ).to_field()", () => {
     const x = new Sym('x');
@@ -2062,7 +2062,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly__new__:417", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]), new Mul([new Float({ man: 3n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).allCoeffs();
+    const v1 = Poly.from(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).allCoeffs();
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)]), '[3.0, 2.0, 1.0]', [x], { fn: '.all_coeffs', input: 'Poly(3.0*x**2 + 2.0*x + 1.0, x, domain=\'RR\')' })).toBe(true);
   });
   it("test_Poly__new__:419", () => {
@@ -2089,12 +2089,12 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly__new__:427", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]), new Mul([new Float({ man: 3n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).allCoeffs();
+    const v1 = Poly.from(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).allCoeffs();
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)]), '[3.0, 2.0, 1.0]', [x], { fn: '.all_coeffs', input: 'Poly(3.0*x**2 + 2.0*x + 1.0, x, domain=\'RR\')' })).toBe(true);
   });
   it("test_Poly__new__:430", () => {
     const x = new Sym('x');
-    expect(() => Poly.fromExpr(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([new Float({ man: 6980579422424269n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [], { domain: 'ZZ' })).toThrow(CoercionFailed);
+    expect(() => Poly.fromExpr(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 6980579422424269n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [], { domain: 'ZZ' })).toThrow(CoercionFailed);
   });
   it("test_Poly__new__:431", () => {
     const x = new Sym('x');
@@ -2104,7 +2104,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly__new__:432", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([new Float({ man: 6980579422424269n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).allCoeffs();
+    const v1 = Poly.from(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 6980579422424269n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).allCoeffs();
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)]), '[3.1, 2.1, 1.0]', [x], { fn: '.all_coeffs', input: 'Poly(3.1*x**2 + 2.1*x + 1.0, x, domain=\'RR\')' })).toBe(true);
   });
   it("test_Poly__new__:434", () => {
@@ -2465,7 +2465,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly_set_domain:705", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new Add([new Float({ man: 3602879701896397n, exp: -55n }, 53), new Mul([new Float({ man: 3602879701896397n, exp: -54n }, 53), x])]), [x], { domain: 'RR', pure: false }).setDomain('QQ'))).toBe('Poly(1/5*x + 1/10, x, domain=\'QQ\')');
+    expect(sympyStr(Poly.from(new Add([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), new Mul([Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), x])]), [x], { domain: 'RR', pure: false }).setDomain('QQ'))).toBe('Poly(1/5*x + 1/10, x, domain=\'QQ\')');
   });
   it("test_Poly_set_domain:707", () => {
     const x = new Sym('x');
@@ -3098,7 +3098,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly_to_field:1019", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), x])]), [x], { domain: 'RR', pure: false }).toField())).toBe('Poly(2.0*x + 1.0, x, domain=\'RR\')');
+    expect(sympyStr(Poly.from(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])]), [x], { domain: 'RR', pure: false }).toField())).toBe('Poly(2.0*x + 1.0, x, domain=\'RR\')');
   });
   it("test_Poly_to_exact:1023", () => {
     const x = new Sym('x');
@@ -3110,7 +3110,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly_to_exact:1026", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new Mul([new Float({ man: 3602879701896397n, exp: -55n }, 53), x]), [x], { domain: 'RR', pure: false }).toExact())).toBe('Poly(1/10*x, x, domain=\'QQ\')');
+    expect(sympyStr(Poly.from(new Mul([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), x]), [x], { domain: 'RR', pure: false }).toExact())).toBe('Poly(1/10*x, x, domain=\'QQ\')');
   });
   it("test_Poly_retract:1032", () => {
     const x = new Sym('x');
@@ -5068,7 +5068,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   => (0, 5*x**2 + 10*x + 3)
   it.todo("test_div:1922");
   it("test_issue_7864:1927", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -51n }, 53), new Float(1e-14)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -51n }, 53), new Float(1e-14)))).toBe('True');
   });
   // a result object that did not come from the library
   //   assert r == 0
@@ -5540,11 +5540,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_gcd:2145");
   it("test_gcd:2146", () => {
     const x = new Sym('x');
-    expect(sympyStr(gcd(new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x - 1.0');
+    expect(sympyStr(gcd(new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x - 1.0');
   });
   it("test_gcd:2147", () => {
     const x = new Sym('x');
-    expect(sympyStr(lcm(new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x**2 - 1.0');
+    expect(sympyStr(lcm(new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x**2 - 1.0');
   });
   // a result object that did not come from the library
   //   assert cofactors(f, g) == (h, s, t)
@@ -5552,11 +5552,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_gcd:2152");
   it("test_gcd:2153", () => {
     const x = new Sym('x');
-    expect(sympyStr(gcd(new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x - 1.0');
+    expect(sympyStr(gcd(new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x - 1.0');
   });
   it("test_gcd:2154", () => {
     const x = new Sym('x');
-    expect(sympyStr(lcm(new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x**2 - 1.0');
+    expect(sympyStr(lcm(new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])]), {}))).toBe('1.0*x**2 - 1.0');
   });
   // a result object that did not come from the library
   //   assert cofactors(8, 6) == (2, 4, 3)
@@ -5758,7 +5758,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_terms_gcd:2254", () => {
     const [y, x] = symbols('y x');
-    expect(equivalent(sympyStr(termsGcd(new Add([new Mul([new Float({ man: 1n, exp: 1n }, 53), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 2308094809027379n, exp: -49n }, 53), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), {})), 'x*y*(2.0*x**2 + 4.1*y**2)', [y, x], { fn: 'terms_gcd', input: '2.0*x**3*y + 4.1*x*y**3' })).toBe(true);
+    expect(equivalent(sympyStr(termsGcd(new Add([new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 2308094809027379n, exp: -49n }, 53), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), {})), 'x*y*(2.0*x**2 + 4.1*y**2)', [y, x], { fn: 'terms_gcd', input: '2.0*x**3*y + 4.1*x*y**3' })).toBe(true);
   });
   it("test_terms_gcd:2257", () => {
     const [x, y] = symbols('x y');
@@ -5900,7 +5900,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_monic:2316", () => {
     const x = new Sym('x');
-    const v1 = new Add([new Float({ man: 1n, exp: 2n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 3n, exp: 1n }, 53), x])]);
+    const v1 = new Add([Float.fromPrec({ man: 1n, exp: 2n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 3n, exp: 1n }, 53), x])]);
     expect(sympyStr(Poly.from(v1, [at(sortGens([at(Poly.from(v1, undefined, {}).gens, 0)]), 0)], {}).monic(true).asExpr())).toBe('1.0*x**2 + 3.0*x + 2.0');
   });
   it("test_monic:2317", () => {
@@ -5966,7 +5966,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_primitive:2351", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Mul([new Float({ man: 1n, exp: 1n }, 53), x]), [x], { domain: 'RR', pure: false });
+    const v1 = Poly.from(new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), [x], { domain: 'RR', pure: false });
     expect(equivalent(sympyStr([at(v1.primitive(), 0), v1], 't'), '(1.0, Poly(2.0*x, x, domain=\'RR\'))', [x], { fn: '.primitive', input: 'Poly(2.0*x, x, domain=\'RR\')' })).toBe(true);
   });
   // a result object that did not come from the library
@@ -6109,7 +6109,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_transform:2409 (2)");
   it("test_transform:2414", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }).transform(Poly.from(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), x])]), [x], { domain: 'RR', pure: false }), Poly.from(new Add([Rational.of(-1n, 2n, { gcd: 1n }), x]), [x], { domain: 'QQ', pure: false })))).toBe('Poly(2.25, x, domain=\'RR\')');
+    expect(sympyStr(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }).transform(Poly.from(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x])]), [x], { domain: 'RR', pure: false }), Poly.from(new Add([Rational.of(-1n, 2n, { gcd: 1n }), x]), [x], { domain: 'QQ', pure: false })))).toBe('Poly(2.25, x, domain=\'RR\')');
   });
   // the printed result differs (false)
   //   assert Poly(x**2 - 2*x + 1, x).transform(Poly(x + 1.0), Poly(x - S.Half)) == \
@@ -6695,11 +6695,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_factor:2743", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(factor(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: -1n }, 53), x]), new Mul([new Float({ man: 1n, exp: -1n }, 53), y]), new Mul([new Float({ man: 1n, exp: -2n }, 53), x, y])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('1.0*(0.5*x + 1.0)*(0.5*y + 1.0)');
+    expect(sympyStr(factor(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), x]), new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), y]), new Mul([Float.fromPrec({ man: 1n, exp: -2n }, 53), x, y])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('1.0*(0.5*x + 1.0)*(0.5*y + 1.0)');
   });
   it("test_factor:2745", () => {
     const x = new Sym('x');
-    expect(sympyStr(factor(new Add([new Float({ man: 1n, exp: -2n }, 53), new Mul([new Float({ man: 1n, exp: -2n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: -1n }, 53), x])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('0.25*(1.0*x + 1.0)**2');
+    expect(sympyStr(factor(new Add([Float.fromPrec({ man: 1n, exp: -2n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: -2n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), x])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('0.25*(1.0*x + 1.0)**2');
   });
   it("test_factor:2748", () => {
     const [y, x] = symbols('y x');
@@ -7499,25 +7499,25 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_nroots:3151", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr([at(nroots(Poly.from(new Add([new Float({ man: 3602879701896397n, exp: -55n }, 53), new Mul([new Float({ man: 3602879701896397n, exp: -54n }, 53), x])]), [x], { domain: 'RR', pure: false }), 15), 0)]), '[-0.5]', [x], { fn: '.nroots', input: 'Poly(0.2*x + 0.1, x, domain=\'RR\')' })).toBe(true);
+    expect(equivalent(sympyStr([at(nroots(Poly.from(new Add([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), new Mul([Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), x])]), [x], { domain: 'RR', pure: false }), 15), 0)]), '[-0.5]', [x], { fn: '.nroots', input: 'Poly(0.2*x + 0.1, x, domain=\'RR\')' })).toBe(true);
   });
   it("test_nroots:3157", () => {
-    expect(sympyStr(fn('im', [new Float({ man: -791547n, exp: -20n }, 20)], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('im', [Float.fromPrec({ man: -791547n, exp: -20n }, 20)], { evaluate: true }))).toBe('0');
   });
   it("test_nroots:3158", () => {
-    expect(sympyStr(fn('re', [new Add([new Float({ man: -1n, exp: -1n }, 20), new Mul([new Float({ man: -908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
+    expect(sympyStr(fn('re', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 20), new Mul([Float.fromPrec({ man: -908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
   });
   it("test_nroots:3160", () => {
-    expect(sympyStr(fn('re', [new Add([new Float({ man: -1n, exp: -1n }, 20), new Mul([new Float({ man: 908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
+    expect(sympyStr(fn('re', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 20), new Mul([Float.fromPrec({ man: 908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
   });
   it("test_nroots:3170", () => {
-    expect(sympyStr(fn('im', [new Float({ man: -791547n, exp: -20n }, 20)], { evaluate: true }))).toBe('0');
+    expect(sympyStr(fn('im', [Float.fromPrec({ man: -791547n, exp: -20n }, 20)], { evaluate: true }))).toBe('0');
   });
   it("test_nroots:3171", () => {
-    expect(sympyStr(fn('re', [new Add([new Float({ man: -1n, exp: -1n }, 20), new Mul([new Float({ man: -908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
+    expect(sympyStr(fn('re', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 20), new Mul([Float.fromPrec({ man: -908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
   });
   it("test_nroots:3173", () => {
-    expect(sympyStr(fn('re', [new Add([new Float({ man: -1n, exp: -1n }, 20), new Mul([new Float({ man: 908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
+    expect(sympyStr(fn('re', [new Add([Float.fromPrec({ man: -1n, exp: -1n }, 20), new Mul([Float.fromPrec({ man: 908093n, exp: -20n }, 20), I])])], { evaluate: true }))).toBe('-0.50000');
   });
   it("test_nroots:3180", () => {
     const [x, y] = symbols('x y');
@@ -7567,7 +7567,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      const v1 = nroots(Poly.from(new Add([new Float({ man: -1n, exp: 0n }, 53), new Mul([new Float({ man: 2535301200456459n, exp: -101n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }), 15);
+      const v1 = nroots(Poly.from(new Add([Float.fromPrec({ man: -1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 2535301200456459n, exp: -101n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }), 15);
       expect(pyStr([at(v1, 0), at(v1, 1)])).toBe('[-31622776.6016838, 31622776.6016838]');
     } finally {
       pprintUseUnicode(unicode);
@@ -7884,11 +7884,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_cancel:3422", () => {
     const [y, z, x] = symbols('y z x');
-    expect(sympyStr(isMul(new Mul([new Pow(new Add([new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), y]), new Mul([new Float({ man: -1n, exp: 1n }, 53), z]), new Mul([new Float({ man: -1n, exp: 1n }, 53), y, z])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([new Float({ man: 5764607523034235n, exp: -60n }, 53), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 5764607523034235n, exp: -60n }, 53), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -1n, exp: 1n }, 53), x]), new Mul([new Float({ man: -1n, exp: 2n }, 53), y]), new Mul([new Float({ man: -5764607523034235n, exp: -59n }, 53), y, z])])])))).toBe('True');
+    expect(sympyStr(isMul(new Mul([new Pow(new Add([new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), z]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), y, z])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([Float.fromPrec({ man: 5764607523034235n, exp: -60n }, 53), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 5764607523034235n, exp: -60n }, 53), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), x]), new Mul([Float.fromPrec({ man: -1n, exp: 2n }, 53), y]), new Mul([Float.fromPrec({ man: -5764607523034235n, exp: -59n }, 53), y, z])])])))).toBe('True');
   });
   it("test_cancel:3428", () => {
     const x = new Sym('x');
-    expect(sympyStr(isMul(new Mul([new Pow(new Add([new Mul([new Float({ man: 7378697629483821n, exp: -65n }, 53), new Pow(new Add([new Float({ man: 7378697629483821n, exp: -66n }, 53), new Mul([new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), new Pow(new Add([new Float({ man: 7378697629483821n, exp: -66n }, 53), new Mul([new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([new Float({ man: 7378697629483821n, exp: -66n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 7378697629483821n, exp: -66n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(6n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1351079888211n, exp: -52n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1351079888211n, exp: -52n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 2252250173647985n, exp: -50n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 7378697629483821n, exp: -64n }, 53), fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false })]), new Mul([new Float({ man: -1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -1n, exp: 2n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -7378697629483821n, exp: -64n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false })]), new Mul([new Float({ man: -7378697629483821n, exp: -64n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false })]), new Mul([new Float({ man: -7378697629483821n, exp: -63n }, 53), new Pow(fn('tanh', [new Add([new Float({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([new Float({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])])])))).toBe('True');
+    expect(sympyStr(isMul(new Mul([new Pow(new Add([new Mul([Float.fromPrec({ man: 7378697629483821n, exp: -65n }, 53), new Pow(new Add([Float.fromPrec({ man: 7378697629483821n, exp: -66n }, 53), new Mul([new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(new Add([Float.fromPrec({ man: 7378697629483821n, exp: -66n }, 53), new Mul([new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([Float.fromPrec({ man: 7378697629483821n, exp: -66n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 7378697629483821n, exp: -66n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(6n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1351079888211n, exp: -52n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1351079888211n, exp: -52n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 2252250173647985n, exp: -50n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 7378697629483821n, exp: -64n }, 53), fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false })]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -1n, exp: 1n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(5n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -1n, exp: 2n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -7378697629483821n, exp: -64n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false })]), new Mul([Float.fromPrec({ man: -7378697629483821n, exp: -64n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false })]), new Mul([Float.fromPrec({ man: -7378697629483821n, exp: -63n }, 53), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: 3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('tanh', [new Add([Float.fromPrec({ man: -3n, exp: 0n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])])])))).toBe('True');
   });
   it("test_cancel:3434", () => {
     const x = new Sym('x');
@@ -7993,7 +7993,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it.fails("test_make_monic_over_integers_by_scaling_roots:3525", () => {
     const x = new Sym('x');
-    expect(() => Poly.from(new Mul([new Float({ man: 1n, exp: 0n }, 53), x]), [x], { domain: 'RR', pure: false }).makeMonicOverIntegersByScalingRoots()).toThrow(RangeError);
+    expect(() => Poly.from(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x]), [x], { domain: 'RR', pure: false }).makeMonicOverIntegersByScalingRoots()).toThrow(RangeError);
   });
   it("test_galois_group:3531", () => {
     const x = new Sym('x');
@@ -8114,7 +8114,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_groebner:3644", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches(groebner([new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([new Float({ man: 1n, exp: 1n }, 53), y])])], [x, y], 'lex', { polys: false }), '[1.0*x**2 + 2.0*y]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y])])], [x, y], 'lex', { polys: false }), '[1.0*x**2 + 2.0*y]')).toBe(true);
   });
   it("test_groebner:3645", () => {
     expect(() => groebner([Rational.of(1n, 1n, { gcd: 1n })], [], 'lex', { polys: false })).toThrow(ComputationFailed);
@@ -8448,7 +8448,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_Poly_precision:3878", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(Poly.from(new Mul([new Float({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336), x]), [x], { domain: 'RR', pure: false }).asExpr()), '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068*x', [x], { fn: '.as_expr', input: 'Poly(3.14159265358979*x, x, domain=\'RR\')' })).toBe(true);
+    expect(equivalent(sympyStr(Poly.from(new Mul([Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336), x]), [x], { domain: 'RR', pure: false }).asExpr()), '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068*x', [x], { fn: '.as_expr', input: 'Poly(3.14159265358979*x, x, domain=\'RR\')' })).toBe(true);
   });
   it("test_issue_12400:3883", () => {
     const x = new Sym('x');
@@ -8563,6 +8563,6 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_issue_20985:3976", () => {
     const [w, R] = symbols('w R');
-    expect(sympyStr(Poly.from(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), I, w, new Pow(R, Rational.of(-1n, 1n, { gcd: 1n }))])]), [w, new Pow(R, Rational.of(-1n, 1n, { gcd: 1n }))], { domain: 'CC', pure: false }).degree())).toBe('1');
+    expect(sympyStr(Poly.from(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), I, w, new Pow(R, Rational.of(-1n, 1n, { gcd: 1n }))])]), [w, new Pow(R, Rational.of(-1n, 1n, { gcd: 1n }))], { domain: 'CC', pure: false }).degree())).toBe('1');
   });
 });

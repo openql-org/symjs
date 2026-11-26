@@ -2012,10 +2012,10 @@ describe("sympy/stats/tests/test_continuous_rv.py", () => {
 
 describe("sympy/stats/tests/test_discrete_rv.py", () => {
   it("test_PoissonDistribution:37", () => {
-    expect(sympyStr(Lt(new Float({ man: 658284291001n, exp: -51n }, 53), new Float(0.001)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 658284291001n, exp: -51n }, 53), new Float(0.001)))).toBe('True');
   });
   it("test_PoissonDistribution:38", () => {
-    expect(sympyStr(Lt(new Float({ man: 658284291001n, exp: -51n }, 53), new Float(0.001)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 658284291001n, exp: -51n }, 53), new Float(0.001)))).toBe('True');
   });
   it("test_PoissonDistribution:39", () => {
     const x = new Sym('x');
@@ -2236,13 +2236,13 @@ describe("sympy/stats/tests/test_discrete_rv.py", () => {
     expect(sympyStr(expectation(new RandomSymbol(x, new SingleDiscretePSpace([x, new DiscreteDistributionHandmade([Lambda([x_], new Pow(x_, Rational.of(-1n, 1n, { gcd: 1n }))), Naturals])]))))).toBe('oo');
   });
   it("test_precomputed_characteristic_functions:238", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (2)", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');
@@ -2251,70 +2251,70 @@ describe("sympy/stats/tests/test_discrete_rv.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 9n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 9n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (5)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -53n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (5)", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -55n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -56n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -52n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -52n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (7)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -71n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -71n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (7)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -66n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -66n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (8)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -66n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -66n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (8)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -69n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -69n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (9)", () => {
-    expect(sympyStr(Lt(new Float({ man: 21n, exp: -73n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 21n, exp: -73n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -69n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -69n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (9)", () => {
-    expect(sympyStr(Lt(new Float({ man: 11n, exp: -65n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 11n, exp: -65n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (11)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -63n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -63n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -60n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -60n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (12)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -58n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -58n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (11)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -63n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -63n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (13)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -61n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -61n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (12)", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -61n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -61n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:239 (14)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -60n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -60n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_precomputed_characteristic_functions:238 (13)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -54n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_moment_generating_functions:253", () => {
     const t = new Sym('t');
@@ -5029,435 +5029,435 @@ describe("sympy/stats/tests/test_finite_rv.py", () => {
   });
   it("test_robust_soliton:440", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.89220429724842');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.89220429724842');
   });
   it("test_robust_soliton:441", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.42910957166554');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.42910957166554');
   });
   it("test_robust_soliton:442", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('1.91296063940319');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('1.91296063940319');
   });
   it("test_robust_soliton:443", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('6.40368117940516');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('6.40368117940516');
   });
   it("test_robust_soliton:440 (2)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.83028976347012');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.83028976347012');
   });
   it("test_robust_soliton:441 (2)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.57722557597406');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.57722557597406');
   });
   it("test_robust_soliton:442 (2)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('1.99882482084520');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('1.99882482084520');
   });
   it("test_robust_soliton:443 (2)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.52490392604807');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.52490392604807');
   });
   it("test_robust_soliton:440 (3)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.78217915527645');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.78217915527645');
   });
   it("test_robust_soliton:441 (3)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.71285303935253');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.71285303935253');
   });
   it("test_robust_soliton:442 (3)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.05258902101632');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.05258902101632');
   });
   it("test_robust_soliton:443 (3)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('6.57170239944941');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('6.57170239944941');
   });
   it("test_robust_soliton:440 (4)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.91822194464287');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.91822194464287');
   });
   it("test_robust_soliton:441 (4)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.43732361244422');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.43732361244422');
   });
   it("test_robust_soliton:442 (4)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('1.86595271592621');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('1.86595271592621');
   });
   it("test_robust_soliton:443 (4)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('6.26945290462560');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('6.26945290462560');
   });
   it("test_robust_soliton:440 (5)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.89895518825268');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.89895518825268');
   });
   it("test_robust_soliton:441 (5)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.59571331235865');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.59571331235865');
   });
   it("test_robust_soliton:442 (5)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('1.88457925713658');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('1.88457925713658');
   });
   it("test_robust_soliton:443 (5)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.19892421622402');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.19892421622402');
   });
   it("test_robust_soliton:440 (6)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.88217224968116');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.88217224968116');
   });
   it("test_robust_soliton:441 (6)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.73574186521065');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.73574186521065');
   });
   it("test_robust_soliton:442 (6)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('1.89724744185912');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('1.89724744185912');
   });
   it("test_robust_soliton:443 (6)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('6.12952129567392');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('6.12952129567392');
   });
   it("test_robust_soliton:440 (7)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.92976719745927');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.92976719745927');
   });
   it("test_robust_soliton:441 (7)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.43832650717802');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.43832650717802');
   });
   it("test_robust_soliton:442 (7)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('1.84496489704678');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('1.84496489704678');
   });
   it("test_robust_soliton:443 (7)", () => {
     const robSol = new Sym('robSol');
-    expect(equivalent(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])])))), '6.21221237443479', [robSol], { fn: 'kurtosis', input: 'robSol' })).toBe(true);
+    expect(equivalent(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])])))), '6.21221237443479', [robSol], { fn: 'kurtosis', input: 'robSol' })).toBe(true);
   });
   it("test_robust_soliton:440 (8)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.93253014829742');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.93253014829742');
   });
   it("test_robust_soliton:441 (8)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.60155566752727');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.60155566752727');
   });
   it("test_robust_soliton:442 (8)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('1.82641159058584');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('1.82641159058584');
   });
   it("test_robust_soliton:443 (8)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.04040527233811');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.04040527233811');
   });
   it("test_robust_soliton:440 (9)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.93668352617641');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.93668352617641');
   });
   it("test_robust_soliton:441 (9)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.74960943618553');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.74960943618553');
   });
   it("test_robust_soliton:442 (9)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('1.80637681510814');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('1.80637681510814');
   });
   it("test_robust_soliton:443 (9)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.88187904967985');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.88187904967985');
   });
   it("test_robust_soliton:440 (10)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.61120979618033');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.61120979618033');
   });
   it("test_robust_soliton:441 (10)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.2651981548044');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.2651981548044');
   });
   it("test_robust_soliton:442 (10)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.68115178483665');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.68115178483665');
   });
   it("test_robust_soliton:443 (10)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.6282722272994');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.6282722272994');
   });
   it("test_robust_soliton:440 (11)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.63646090598380');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.63646090598380');
   });
   it("test_robust_soliton:441 (11)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('11.3168216572600');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('11.3168216572600');
   });
   it("test_robust_soliton:442 (11)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.64571962946560');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.64571962946560');
   });
   it("test_robust_soliton:443 (11)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('10.0740005028249');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('10.0740005028249');
   });
   it("test_robust_soliton:440 (12)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('4.84655310220856');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('4.84655310220856');
   });
   it("test_robust_soliton:441 (12)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('25.4392142872308');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('25.4392142872308');
   });
   it("test_robust_soliton:442 (12)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('1.89449755634101');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('1.89449755634101');
   });
   it("test_robust_soliton:443 (12)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.39395794966857');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.39395794966857');
   });
   it("test_robust_soliton:440 (13)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.63035506719529');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.63035506719529');
   });
   it("test_robust_soliton:441 (13)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.2352714506952');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.2352714506952');
   });
   it("test_robust_soliton:442 (13)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.65646726226959');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.65646726226959');
   });
   it("test_robust_soliton:443 (13)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.5450571192103');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.5450571192103');
   });
   it("test_robust_soliton:440 (14)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.68948520972249');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.68948520972249');
   });
   it("test_robust_soliton:441 (14)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('11.2634858575648');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('11.2634858575648');
   });
   it("test_robust_soliton:442 (14)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.58491090035300');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.58491090035300');
   });
   it("test_robust_soliton:443 (14)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('9.86763891599142');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('9.86763891599142');
   });
   it("test_robust_soliton:440 (15)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.74063321865869');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.74063321865869');
   });
   it("test_robust_soliton:441 (15)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('12.1413884860657');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('12.1413884860657');
   });
   it("test_robust_soliton:442 (15)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.52314128194358');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.52314128194358');
   });
   it("test_robust_soliton:443 (15)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('9.32993783720370');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('9.32993783720370');
   });
   it("test_robust_soliton:440 (16)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.63807295493240');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.63807295493240');
   });
   it("test_robust_soliton:441 (16)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.2077298459045');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.2077298459045');
   });
   it("test_robust_soliton:442 (16)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.64619236630222');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('2.64619236630222');
   });
   it("test_robust_soliton:443 (16)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.5168440322197');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('10.5168440322197');
   });
   it("test_robust_soliton:440 (17)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.71166855309852');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.71166855309852');
   });
   it("test_robust_soliton:441 (17)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('11.2040900517591');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('11.2040900517591');
   });
   it("test_robust_soliton:442 (17)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.55813277346525');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.55813277346525');
   });
   it("test_robust_soliton:443 (17)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('9.79127010450250');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('9.79127010450250');
   });
   it("test_robust_soliton:440 (18)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.77713450096496');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('3.77713450096496');
   });
   it("test_robust_soliton:441 (18)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('12.0750599646095');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('12.0750599646095');
   });
   it("test_robust_soliton:442 (18)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.48195415318570');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.48195415318570');
   });
   it("test_robust_soliton:443 (18)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('9.20671773300391');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(20n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('9.20671773300391');
   });
   it("test_robust_soliton:440 (19)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('4.66751770845310');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('4.66751770845310');
   });
   it("test_robust_soliton:441 (19)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('38.5278603836912');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('38.5278603836912');
   });
   it("test_robust_soliton:442 (19)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.94554884025517');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.94554884025517');
   });
   it("test_robust_soliton:443 (19)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('21.0283751502867');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('21.0283751502867');
   });
   it("test_robust_soliton:440 (20)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.35610597252967');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('6.35610597252967');
   });
   it("test_robust_soliton:441 (20)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('91.9207999146075');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('91.9207999146075');
   });
   it("test_robust_soliton:442 (20)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.90178966829208');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('2.90178966829208');
   });
   it("test_robust_soliton:443 (20)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('10.6964367774309');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('10.6964367774309');
   });
   it("test_robust_soliton:440 (21)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('6.29114831322698');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('6.29114831322698');
   });
   it("test_robust_soliton:441 (21)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('62.4623984898819');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('62.4623984898819');
   });
   it("test_robust_soliton:442 (21)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.19110419424155');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.19110419424155');
   });
   it("test_robust_soliton:443 (21)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('7.25218068734462');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('7.25218068734462');
   });
   it("test_robust_soliton:440 (22)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('4.66850954540945');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('4.66850954540945');
   });
   it("test_robust_soliton:441 (22)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('38.0693932499851');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('38.0693932499851');
   });
   it("test_robust_soliton:442 (22)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.94586847350907');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.94586847350907');
   });
   it("test_robust_soliton:443 (22)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('21.1235753450386');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('21.1235753450386');
   });
   it("test_robust_soliton:440 (23)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('5.78629427035194');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('5.78629427035194');
   });
   it("test_robust_soliton:441 (23)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('78.0210287641063');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('78.0210287641063');
   });
   it("test_robust_soliton:442 (23)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.46641000736892');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.46641000736892');
   });
   it("test_robust_soliton:443 (23)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('15.3178874083840');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('15.3178874083840');
   });
   it("test_robust_soliton:440 (24)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.82269742015339');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.82269742015339');
   });
   it("test_robust_soliton:441 (24)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('58.2075641409515');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('58.2075641409515');
   });
   it("test_robust_soliton:442 (24)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.59115673341485');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.59115673341485');
   });
   it("test_robust_soliton:443 (24)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('9.43121041896836');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('9.43121041896836');
   });
   it("test_robust_soliton:440 (25)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('4.66608632783355');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('4.66608632783355');
   });
   it("test_robust_soliton:441 (25)", () => {
     const robSol = new Sym('robSol');
-    expect(equivalent(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])])))), '37.7725223345026', [robSol], { fn: 'variance', input: 'robSol' })).toBe(true);
+    expect(equivalent(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])])))), '37.7725223345026', [robSol], { fn: 'variance', input: 'robSol' })).toBe(true);
   });
   it("test_robust_soliton:442 (25)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.94858861658784');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('3.94858861658784');
   });
   it("test_robust_soliton:443 (25)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('21.2007646874027');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)])]))))).toBe('21.2007646874027');
   });
   it("test_robust_soliton:440 (26)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('4.97230705552776');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('4.97230705552776');
   });
   it("test_robust_soliton:441 (26)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('45.8710706290291');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('45.8710706290291');
   });
   it("test_robust_soliton:442 (26)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.67350332794321');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('3.67350332794321');
   });
   it("test_robust_soliton:443 (26)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('18.1691525185005');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]))))).toBe('18.1691525185005');
   });
   it("test_robust_soliton:440 (27)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.56043297835673');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('5.56043297835673');
   });
   it("test_robust_soliton:441 (27)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('55.3234136025383');
+    expect(sympyStr(variance(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('55.3234136025383');
   });
   it("test_robust_soliton:442 (27)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.87906162867525');
+    expect(sympyStr(skewness(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.87906162867525');
   });
   it("test_robust_soliton:443 (27)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -53n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('11.2869084855847');
+    expect(sympyStr(kurtosis(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(50n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('11.2869084855847');
   });
   it("test_FiniteRV:450", () => {
     const F = new Sym('F');

@@ -526,7 +526,7 @@ describe("sympy/simplify/tests/test_trigsimp.py", () => {
   });
   it("test_trigsimp_noncommutative:265", () => {
     const A = new Sym('A', { commutative: false });
-    expect(sympyStr(trigsimp(new Mul([new Float({ man: 1n, exp: 0n }, 53), A]), { old: false, deep: false, inverse: false }))).toBe('1.0*A');
+    expect(sympyStr(trigsimp(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), A]), { old: false, deep: false, inverse: false }))).toBe('1.0*A');
   });
   it("test_hyperbolic_simp:271", () => {
     const x = new Sym('x');

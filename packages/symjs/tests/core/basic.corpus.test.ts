@@ -274,16 +274,16 @@ describe("doctests of sympy.core.basic", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("(S.Half/4).is_same(Float(0.125, 1), equal_valued)", () => {
-    expect(isSame(Rational.of(1n, 8n, { gcd: 1n }), new Float({ man: 1n, exp: -3n }, 7), equalValued)).toBe(true);
+    expect(isSame(Rational.of(1n, 8n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -3n }, 7), equalValued)).toBe(true);
   });
   it("Float(1, 2).is_same(Float(1, 10), equal_valued)", () => {
-    expect(isSame(new Float({ man: 1n, exp: 0n }, 10), new Float({ man: 1n, exp: 0n }, 37), equalValued)).toBe(true);
+    expect(isSame(Float.fromPrec({ man: 1n, exp: 0n }, 10), Float.fromPrec({ man: 1n, exp: 0n }, 37), equalValued)).toBe(true);
   });
   it("Float(0.1, 9).is_same(Float(0.1, 10), equal_valued)", () => {
-    expect(isSame(new Float({ man: 3435973837n, exp: -35n }, 33), new Float({ man: 54975581389n, exp: -39n }, 37), equalValued)).toBe(false);
+    expect(isSame(Float.fromPrec({ man: 3435973837n, exp: -35n }, 33), Float.fromPrec({ man: 54975581389n, exp: -39n }, 37), equalValued)).toBe(false);
   });
   it("Float(0.1, 9).is_same(Float(0.1, 10), math.isclose)", () => {
-    expect(isSame(new Float({ man: 3435973837n, exp: -35n }, 33), new Float({ man: 54975581389n, exp: -39n }, 37), pyIsClose)).toBe(true);
+    expect(isSame(Float.fromPrec({ man: 3435973837n, exp: -35n }, 33), Float.fromPrec({ man: 54975581389n, exp: -39n }, 37), pyIsClose)).toBe(true);
   });
   it("eye(1) == S(eye(1))  # mutable vs immutable", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]]).equals(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('True');
@@ -506,7 +506,7 @@ describe("doctests of sympy.core.basic", () => {
     expect(sympyStr(pow(x, Rational.of(-1n, 1n, { gcd: 1n })).evalf(21, { subs: new Map([[x, new Float(3)]]) }))).toBe('0.333333333333333333333');
   });
   it("(1/x).subs({x: 3.0}).evalf(21)", () => {
-    expect(sympyStr(new Float({ man: 6004799503160661n, exp: -54n }, 53).evalf(21, {}))).toBe('0.333333333333333314830');
+    expect(sympyStr(Float.fromPrec({ man: 6004799503160661n, exp: -54n }, 53).evalf(21, {}))).toBe('0.333333333333333314830');
   });
   it("(1 + x*y).xreplace({x: pi})", () => {
     const [x, y] = symbols('x y');
@@ -1188,7 +1188,7 @@ describe("sympy/core/tests/test_basic.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_literal_evalf_is_number_is_zero_is_comparable:249", () => {
-    expect(sympyStr(new Float({ man: -1n, exp: -365n }, 10).isComparable)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: -1n, exp: -365n }, 10).isComparable)).toBe('True');
   });
   it("test_as_Basic:254", () => {
     expect(sympyStr(Tuple())).toBe('()');

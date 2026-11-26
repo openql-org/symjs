@@ -99,7 +99,7 @@ describe("doctests of sympy.polys.ring_series", () => {
   });
   it("rs_nth_root(3 + x + x*y, 3, x, 2)", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(rsNthRoot(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(add(new Float({ man: 3n, exp: 0n }, 53), mul(new Float({ man: 1n, exp: 0n }, 53), x), mul(new Float({ man: 1n, exp: 0n }, 53), x, y)), [])), Rational.of(3n, 1n, { gcd: 1n }), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(mul(new Float({ man: 1n, exp: 0n }, 53), x), [])), Rational.of(2n, 1n, { gcd: 1n })))).toBe('0.160249952256379*x*y + 0.160249952256379*x + 1.44224957030741');
+    expect(sympyStr(rsNthRoot(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(add(Float.fromPrec({ man: 3n, exp: 0n }, 53), mul(Float.fromPrec({ man: 1n, exp: 0n }, 53), x), mul(Float.fromPrec({ man: 1n, exp: 0n }, 53), x, y)), [])), Rational.of(3n, 1n, { gcd: 1n }), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(mul(Float.fromPrec({ man: 1n, exp: 0n }, 53), x), [])), Rational.of(2n, 1n, { gcd: 1n })))).toBe('0.160249952256379*x*y + 0.160249952256379*x + 1.44224957030741');
   });
   it("rs_pow(p, 4, x, 3)", () => {
     const x = new Sym('x');
@@ -762,19 +762,19 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-10)))).toBe('True');
   });
   it("test_RR:20 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -36n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -36n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_RR:20 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -44n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -44n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_RR:20 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -48n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -48n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_RR:20 (5)", () => {
-    expect(sympyStr(Lt(new Float({ man: 29n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 29n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_RR:20 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_is_regular:587", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');

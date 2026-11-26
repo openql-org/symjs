@@ -735,11 +735,11 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   });
   it("test_issue_6097:395", () => {
     const [a, y, x, b] = symbols('a y x b');
-    expect(sympyStr(collect(new Add([new Mul([a, new Pow(y, new Mul([new Float({ man: 1n, exp: 1n }, 53), x]))]), new Mul([b, new Pow(y, new Mul([new Float({ man: 1n, exp: 1n }, 53), x]))])]), new Pow(y, x), { distributeOrderTerm: true }))).toBe('(a + b)*(y**x)**2.0');
+    expect(sympyStr(collect(new Add([new Mul([a, new Pow(y, new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]))]), new Mul([b, new Pow(y, new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]))])]), new Pow(y, x), { distributeOrderTerm: true }))).toBe('(a + b)*(y**x)**2.0');
   });
   it("test_issue_6097:396", () => {
     const [a, x, b] = symbols('a x b');
-    expect(sympyStr(collect(new Add([new Mul([a, new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]))]), new Mul([b, new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: 1n }, 53), x]))])]), new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), { distributeOrderTerm: true }))).toBe('(a + b)*(2**x)**2.0');
+    expect(sympyStr(collect(new Add([new Mul([a, new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]))]), new Mul([b, new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]))])]), new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), { distributeOrderTerm: true }))).toBe('(a + b)*(2**x)**2.0');
   });
   it("test_fraction_expand:401", () => {
     const [y, x] = symbols('y x');
@@ -863,7 +863,7 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     expect(sympyStr(collect(new Add([new Mul([a, new Pow(D, Rational.of(3n, 1n, { gcd: 1n })), new Pow(Re, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([b, new Pow(Re, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(aA, Rational.of(3n, 1n, { gcd: 1n }))])]), [new Mul([new Pow(Re, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(aA, Rational.of(3n, 1n, { gcd: 1n }))]), a], { distributeOrderTerm: true }))).toBe('D**3*a/Re + aA**3*b/Re');
   });
   it("test_issue_5933:458", () => {
-    expect(sympyStr(Gt(new Float({ man: 1n, exp: 0n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Gt(Float.fromPrec({ man: 1n, exp: 0n }, 53), new Float(1e-12)))).toBe('True');
   });
   it("test_issue_5933:459", () => {
     expect(sympyStr(Gt(Rational.of(1n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');

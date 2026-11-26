@@ -161,7 +161,7 @@ export class RealElement {
    * @returns The corresponding symbolic expression.
    */
   toSympy(): Expr {
-    if (typeof this.data !== 'number') return new Float(this.data, this.context.prec);
+    if (typeof this.data !== 'number') return Float.fromPrec(this.data, this.context.prec);
     return this.data === Infinity ? S.Infinity : this.data === -Infinity ? S.NegativeInfinity : S.NaN;
   }
   /**

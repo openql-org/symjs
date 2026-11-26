@@ -68,10 +68,10 @@ describe("sympy/printing/tests/test_precedence.py", () => {
     expect(sympyStr(precedence(Rational.of(-5n, 2n, { gcd: 1n })))).toBe('40');
   });
   it("test_Number:43", () => {
-    expect(sympyStr(precedence(new Float({ man: 5n, exp: 0n }, 53)))).toBe('1000');
+    expect(sympyStr(precedence(Float.fromPrec({ man: 5n, exp: 0n }, 53)))).toBe('1000');
   });
   it("test_Number:44", () => {
-    expect(sympyStr(precedence(new Float({ man: -5n, exp: 0n }, 53)))).toBe('40');
+    expect(sympyStr(precedence(Float.fromPrec({ man: -5n, exp: 0n }, 53)))).toBe('40');
   });
   it("test_Number:45", () => {
     expect(sympyStr(precedence(oo))).toBe('1000');
@@ -2168,7 +2168,7 @@ describe("sympy/printing/tests/test_str.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(Rational.of(1n, 1n, { gcd: 1n }).div(new Pow(x, new Float({ man: 1n, exp: -1n }, 53))))).toBe('x**(-0.5)');
+      expect(pyStr(Rational.of(1n, 1n, { gcd: 1n }).div(new Pow(x, Float.fromPrec({ man: 1n, exp: -1n }, 53))))).toBe('x**(-0.5)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2504,7 +2504,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Float:623", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 25n, exp: 2n }, 53), { fullPrec: false, min: -2, max: 2 }))).toBe('1.0e+2');
+      expect(text(sstr(Float.fromPrec({ man: 25n, exp: 2n }, 53), { fullPrec: false, min: -2, max: 2 }))).toBe('1.0e+2');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2512,7 +2512,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Float:624", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 25n, exp: 2n }, 53), { fullPrec: false, min: -2, max: 3 }))).toBe('100.0');
+      expect(text(sstr(Float.fromPrec({ man: 25n, exp: 2n }, 53), { fullPrec: false, min: -2, max: 3 }))).toBe('100.0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2520,7 +2520,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Float:625", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 3602879701896397n, exp: -55n }, 53), { fullPrec: false, min: -2, max: 3 }))).toBe('0.1');
+      expect(text(sstr(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), { fullPrec: false, min: -2, max: 3 }))).toBe('0.1');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2528,7 +2528,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Float:626", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 3566850904877433n, exp: -55n }, 53), { min: -2, max: 3 }))).toBe('9.90000000000000e-2');
+      expect(text(sstr(Float.fromPrec({ man: 3566850904877433n, exp: -55n }, 53), { min: -2, max: 3 }))).toBe('9.90000000000000e-2');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2924,7 +2924,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_full_prec:886", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: true }))).toBe('0.300000000000000');
+      expect(text(sstr(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: true }))).toBe('0.300000000000000');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2932,7 +2932,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_full_prec:887", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: 'auto' }))).toBe('0.300000000000000');
+      expect(text(sstr(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: 'auto' }))).toBe('0.300000000000000');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2940,7 +2940,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_full_prec:888", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(new Float({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: false }))).toBe('0.3');
+      expect(text(sstr(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { fullPrec: false }))).toBe('0.3');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3024,7 +3024,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_decimal_printer:922", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new StrPrinter({ fullPrec: 'auto', sympyIntegers: false, abbrev: false, permCyclic: true, dps: 3 }).doprint(new AppliedUndef('f', [new Float({ man: 1496651990766459n, exp: -50n }, 53)])))).toBe('f(1.33)');
+      expect(text(new StrPrinter({ fullPrec: 'auto', sympyIntegers: false, abbrev: false, permCyclic: true, dps: 3 }).doprint(new AppliedUndef('f', [Float.fromPrec({ man: 1496651990766459n, exp: -50n }, 53)])))).toBe('f(1.33)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3162,7 +3162,7 @@ describe("sympy/printing/tests/test_str.py", () => {
     const z = new Sym('z');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(factor(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([new Float({ man: -3n, exp: 0n }, 53), z])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('-3.0*(1.0*z - 1.0)');
+      expect(pyStr(factor(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: -3n, exp: 0n }, 53), z])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('-3.0*(1.0*z - 1.0)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3689,7 +3689,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_NDimArray:1165", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Array([new Float({ man: 1n, exp: 0n }, 53)], []), { fullPrec: true }))).toBe('1.00000000000000');
+      expect(text(sstr(Array([Float.fromPrec({ man: 1n, exp: 0n }, 53)], []), { fullPrec: true }))).toBe('1.00000000000000');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3697,7 +3697,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_NDimArray:1166", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Array([new Float({ man: 1n, exp: 0n }, 53)], []), { fullPrec: false }))).toBe('1.0');
+      expect(text(sstr(Array([Float.fromPrec({ man: 1n, exp: 0n }, 53)], []), { fullPrec: false }))).toBe('1.0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3705,7 +3705,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_NDimArray:1167", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Array([new Float({ man: 1n, exp: 0n }, 53), new Float({ man: 1n, exp: 1n }, 53)], [2]), { fullPrec: true }))).toBe('[1.00000000000000, 2.00000000000000]');
+      expect(text(sstr(Array([Float.fromPrec({ man: 1n, exp: 0n }, 53), Float.fromPrec({ man: 1n, exp: 1n }, 53)], [2]), { fullPrec: true }))).toBe('[1.00000000000000, 2.00000000000000]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3713,7 +3713,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_NDimArray:1168", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(sstr(Array([new Float({ man: 1n, exp: 0n }, 53), new Float({ man: 1n, exp: 1n }, 53)], [2]), { fullPrec: false }))).toBe('[1.0, 2.0]');
+      expect(text(sstr(Array([Float.fromPrec({ man: 1n, exp: 0n }, 53), Float.fromPrec({ man: 1n, exp: 1n }, 53)], [2]), { fullPrec: false }))).toBe('[1.0, 2.0]');
     } finally {
       pprintUseUnicode(unicode);
     }

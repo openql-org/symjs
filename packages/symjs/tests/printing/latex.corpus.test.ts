@@ -418,7 +418,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([new Float({ man: 3n, exp: -1n }, 53), new Pow(Rational.of(3n, 1n, { gcd: 1n }), x)]), { mulSymbol: '\\,' }))).toBe('1.5 \\cdot 3^{x}');
+      expect(text(latex(new Mul([Float.fromPrec({ man: 3n, exp: -1n }, 53), new Pow(Rational.of(3n, 1n, { gcd: 1n }), x)]), { mulSymbol: '\\,' }))).toBe('1.5 \\cdot 3^{x}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -998,7 +998,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([new Float({ man: 286102294921875n, exp: 19n }, 53), x]), {}))).toBe('1.5 \\cdot 10^{20} x');
+      expect(text(latex(new Mul([Float.fromPrec({ man: 286102294921875n, exp: 19n }, 53), x]), {}))).toBe('1.5 \\cdot 10^{20} x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1007,7 +1007,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([new Float({ man: 286102294921875n, exp: 19n }, 53), x]), { mulSymbol: 'dot' }))).toBe('1.5 \\cdot 10^{20} \\cdot x');
+      expect(text(latex(new Mul([Float.fromPrec({ man: 286102294921875n, exp: 19n }, 53), x]), { mulSymbol: 'dot' }))).toBe('1.5 \\cdot 10^{20} \\cdot x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1016,7 +1016,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Mul([new Float({ man: 286102294921875n, exp: 19n }, 53), x]), { mulSymbol: 'times' }))).toBe('1.5 \\times 10^{20} \\times x');
+      expect(text(latex(new Mul([Float.fromPrec({ man: 286102294921875n, exp: 19n }, 53), x]), { mulSymbol: 'times' }))).toBe('1.5 \\times 10^{20} \\times x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1538,7 +1538,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:341", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 5147557589468029n, exp: 280n }, 53), {}))).toBe('1.0 \\cdot 10^{100}');
+      expect(text(latex(Float.fromPrec({ man: 5147557589468029n, exp: 280n }, 53), {}))).toBe('1.0 \\cdot 10^{100}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1546,7 +1546,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:342", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 492525077454931n, exp: -381n }, 53), {}))).toBe('1.0 \\cdot 10^{-100}');
+      expect(text(latex(Float.fromPrec({ man: 492525077454931n, exp: -381n }, 53), {}))).toBe('1.0 \\cdot 10^{-100}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1554,7 +1554,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:343", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 492525077454931n, exp: -381n }, 53), { mulSymbol: 'times' }))).toBe('1.0 \\times 10^{-100}');
+      expect(text(latex(Float.fromPrec({ man: 492525077454931n, exp: -381n }, 53), { mulSymbol: 'times' }))).toBe('1.0 \\times 10^{-100}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1562,7 +1562,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:345", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 625n, exp: 4n }, 53), { fullPrec: false, min: -2, max: 2 }))).toBe('1.0 \\cdot 10^{4}');
+      expect(text(latex(Float.fromPrec({ man: 625n, exp: 4n }, 53), { fullPrec: false, min: -2, max: 2 }))).toBe('1.0 \\cdot 10^{4}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1570,7 +1570,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:347", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 625n, exp: 4n }, 53), { fullPrec: false, min: -2, max: 4 }))).toBe('1.0 \\cdot 10^{4}');
+      expect(text(latex(Float.fromPrec({ man: 625n, exp: 4n }, 53), { fullPrec: false, min: -2, max: 4 }))).toBe('1.0 \\cdot 10^{4}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1578,7 +1578,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:349", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 625n, exp: 4n }, 53), { fullPrec: false, min: -2, max: 5 }))).toBe('10000.0');
+      expect(text(latex(Float.fromPrec({ man: 625n, exp: 4n }, 53), { fullPrec: false, min: -2, max: 5 }))).toBe('10000.0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1586,7 +1586,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_Float:351", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 1801421836549689n, exp: -54n }, 53), { fullPrec: true, min: -2, max: 5 }))).toBe('9.99990000000000 \\cdot 10^{-2}');
+      expect(text(latex(Float.fromPrec({ man: 1801421836549689n, exp: -54n }, 53), { fullPrec: true, min: -2, max: 5 }))).toBe('9.99990000000000 \\cdot 10^{-2}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -7259,7 +7259,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Poly.from(new Add([new Mul([new Float({ man: 1n, exp: 0n }, 53), y]), new Mul([new Float({ man: 1n, exp: 1n }, 53), x])]), [x, y], { domain: 'RR', pure: false }), {}))).toBe('\\operatorname{Poly}{\\left( 2.0 x + 1.0 y, x, y, domain=\\mathbb{R} \\right)}');
+      expect(text(latex(Poly.from(new Add([new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), y]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])]), [x, y], { domain: 'RR', pure: false }), {}))).toBe('\\operatorname{Poly}{\\left( 2.0 x + 1.0 y, x, y, domain=\\mathbb{R} \\right)}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -7724,7 +7724,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_matMul:1869", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(MatMul(new Float({ man: 3n, exp: -1n }, 53), new MatrixSymbol('A', Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })))))).toBe('1.5 A');
+      expect(text(latex(MatMul(Float.fromPrec({ man: 3n, exp: -1n }, 53), new MatrixSymbol('A', Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })))))).toBe('1.5 A');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10124,7 +10124,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Pow(new Float({ man: 5229018856706189n, exp: 14897n }, 53), x), {}))).toBe('{1.453 \\cdot 10^{4500}}^{x}');
+      expect(text(latex(new Pow(Float.fromPrec({ man: 5229018856706189n, exp: 14897n }, 53), x), {}))).toBe('{1.453 \\cdot 10^{4500}}^{x}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11048,7 +11048,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3044", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(finiteSet(new Float({ man: 2589569785738035n, exp: -50n }, 53), new Float({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), { decimalSeparator: 'comma' }))).toBe('\\left\\{1; 2{,}3; 4{,}5\\right\\}');
+      expect(text(latex(finiteSet(Float.fromPrec({ man: 2589569785738035n, exp: -50n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), { decimalSeparator: 'comma' }))).toBe('\\left\\{1; 2{,}3; 4{,}5\\right\\}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11080,7 +11080,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3050", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(finiteSet(new Float({ man: 2589569785738035n, exp: -50n }, 53), new Float({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), { decimalSeparator: 'period' }))).toBe('\\left\\{1, 2.3, 4.5\\right\\}');
+      expect(text(latex(finiteSet(Float.fromPrec({ man: 2589569785738035n, exp: -50n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), { decimalSeparator: 'period' }))).toBe('\\left\\{1, 2.3, 4.5\\right\\}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11112,7 +11112,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3056", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(finiteSet(new Float({ man: 2589569785738035n, exp: -50n }, 53), new Float({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), {}))).toBe('\\left\\{1, 2.3, 4.5\\right\\}');
+      expect(text(latex(finiteSet(Float.fromPrec({ man: 2589569785738035n, exp: -50n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), {}))).toBe('\\left\\{1, 2.3, 4.5\\right\\}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11136,7 +11136,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3060", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 5072179080326021n, exp: -48n }, 53), { decimalSeparator: 'comma' }))).toBe('18{,}02');
+      expect(text(latex(Float.fromPrec({ man: 5072179080326021n, exp: -48n }, 53), { decimalSeparator: 'comma' }))).toBe('18{,}02');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11153,7 +11153,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [z, y, x] = symbols('z y x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Add([new Float({ man: 9n, exp: -1n }, 53), z, new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Pow(y, new Float({ man: 7656119366529843n, exp: -51n }, 53))), new Mul([new Float({ man: 5967269506265907n, exp: -50n }, 53), x])]), { decimalSeparator: 'comma' }))).toBe('2^{y^{3{,}4}} + 5{,}3 x + z + 4{,}5');
+      expect(text(latex(new Add([Float.fromPrec({ man: 9n, exp: -1n }, 53), z, new Pow(Rational.of(2n, 1n, { gcd: 1n }), new Pow(y, Float.fromPrec({ man: 7656119366529843n, exp: -51n }, 53))), new Mul([Float.fromPrec({ man: 5967269506265907n, exp: -50n }, 53), x])]), { decimalSeparator: 'comma' }))).toBe('2^{y^{3{,}4}} + 5{,}3 x + z + 4{,}5');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11169,7 +11169,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3068", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 8890105664429359n, exp: -53n }, 53), { decimalSeparator: 'comma' }))).toBe('0{,}987');
+      expect(text(latex(Float.fromPrec({ man: 8890105664429359n, exp: -53n }, 53), { decimalSeparator: 'comma' }))).toBe('0{,}987');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11185,7 +11185,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3070", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 5404319552844595n, exp: -54n }, 53), { decimalSeparator: 'comma' }))).toBe('0{,}3');
+      expect(text(latex(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), { decimalSeparator: 'comma' }))).toBe('0{,}3');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11201,7 +11201,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3074", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 5383497790471395n, exp: -73n }, 53), { decimalSeparator: 'comma' }))).toBe('5{,}7 \\cdot 10^{-7}');
+      expect(text(latex(Float.fromPrec({ man: 5383497790471395n, exp: -73n }, 53), { decimalSeparator: 'comma' }))).toBe('5{,}7 \\cdot 10^{-7}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11209,7 +11209,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3075", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Float({ man: 5383497790471395n, exp: -73n }, 53), { decimalSeparator: 'comma' }))).toBe('5{,}7 \\cdot 10^{-7}');
+      expect(text(latex(Float.fromPrec({ man: 5383497790471395n, exp: -73n }, 53), { decimalSeparator: 'comma' }))).toBe('5{,}7 \\cdot 10^{-7}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11218,7 +11218,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Add([new Float({ man: 7656119366529843n, exp: -51n }, 53), new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), x])]), { decimalSeparator: 'comma' }))).toBe('1{,}2 x + 3{,}4');
+      expect(text(latex(new Add([Float.fromPrec({ man: 7656119366529843n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), x])]), { decimalSeparator: 'comma' }))).toBe('1{,}2 x + 3{,}4');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -11226,7 +11226,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_latex_decimal_separator:3079", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(finiteSet(new Float({ man: 2589569785738035n, exp: -50n }, 53), new Float({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), { decimalSeparator: 'period' }))).toBe('\\left\\{1, 2.3, 4.5\\right\\}');
+      expect(text(latex(finiteSet(Float.fromPrec({ man: 2589569785738035n, exp: -50n }, 53), Float.fromPrec({ man: 9n, exp: -1n }, 53), Rational.of(1n, 1n, { gcd: 1n })), { decimalSeparator: 'period' }))).toBe('\\left\\{1, 2.3, 4.5\\right\\}');
     } finally {
       pprintUseUnicode(unicode);
     }

@@ -64,11 +64,11 @@ describe("doctests of sympy.stats.frv_types", () => {
   it.todo("density(Y).dict");
   it("E(X)", () => {
     const X = new Sym('X');
-    expect(sympyStr(expectation(new RandomSymbol(X, new SingleFinitePSpace([X, new FiniteDistributionHandmade([Dict([[Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -55n }, 53)], [Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53)], [Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [Rational.of(3n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53)]])])]))))).toBe('2.00000000000000');
+    expect(sympyStr(expectation(new RandomSymbol(X, new SingleFinitePSpace([X, new FiniteDistributionHandmade([Dict([[Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)], [Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)], [Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Rational.of(3n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53)]])])]))))).toBe('2.00000000000000');
   });
   it("P(X >= 2)", () => {
     const X = new Sym('X');
-    expect(sympyStr(P(Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new FiniteDistributionHandmade([Dict([[Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -55n }, 53)], [Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -54n }, 53)], [Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [Rational.of(3n, 1n, { gcd: 1n }), new Float({ man: 3602879701896397n, exp: -53n }, 53)]])])])), Rational.of(2n, 1n, { gcd: 1n }), '>=', { evaluate: false })))).toBe('0.700000000000000');
+    expect(sympyStr(P(Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new FiniteDistributionHandmade([Dict([[Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)], [Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)], [Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Rational.of(3n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53)]])])])), Rational.of(2n, 1n, { gcd: 1n }), '>=', { evaluate: false })))).toBe('0.700000000000000');
   });
   // a result object that did not come from the library
   //   density(X).dict
@@ -105,22 +105,22 @@ describe("doctests of sympy.stats.frv_types", () => {
   //   => {1: 0.204253668152708, 2: 0.490631107897393, 3: 0.165210624506162, 4: 0.0834387731899302, 5: 0.0505633404760675}
   it.todo("density(robSol).dict");
   it("density(robSol).set", () => {
-    expect(sympyStr(new RobustSolitonDistribution([Rational.of(5n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 5764607523034235n, exp: -59n }, 53)]).set)).toBe('{1, 2, 3, 4, 5}');
+    expect(sympyStr(new RobustSolitonDistribution([Rational.of(5n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53)]).set)).toBe('{1, 2, 3, 4, 5}');
   });
   it("density(robSol).dict (2)", () => {
     const k = new Sym('k', { positive: true, integer: true });
     const c = new Sym('c', { positive: true });
-    expect(sympyStr(new RobustSolitonDistribution([k, new Float({ man: 1n, exp: -1n }, 53), c]).dict)).toBe('Density(RobustSolitonDistribution(k, 0.5, c))');
+    expect(sympyStr(new RobustSolitonDistribution([k, Float.fromPrec({ man: 1n, exp: -1n }, 53), c]).dict)).toBe('Density(RobustSolitonDistribution(k, 0.5, c))');
   });
   it("density(robSol).dict.subs(k, 10).subs(c, 0.03).doit()", () => {
-    expect(sympyStr(new Density([new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 1080863910568919n, exp: -55n }, 53)])]).compute())).toBe('{1: 0.116641095387194, 2: 0.467045731687165, 3: 0.159984123349381, 4: 0.0821431680681869, 5: 0.0505765646770100, 6: 0.0345781523420719, 7: 0.0253132820710503, 8: 0.0194459129233227, 9: 0.0154831166726115, 10: 0.0126733075238887}');
+    expect(sympyStr(new Density([new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 1080863910568919n, exp: -55n }, 53)])]).compute())).toBe('{1: 0.116641095387194, 2: 0.467045731687165, 3: 0.159984123349381, 4: 0.0821431680681869, 5: 0.0505765646770100, 6: 0.0345781523420719, 7: 0.0253132820710503, 8: 0.0194459129233227, 9: 0.0154831166726115, 10: 0.0126733075238887}');
   });
   it("E(robSol.subs(k, 10).subs(c, 0.05))", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.91358846104106');
+    expect(sympyStr(expectation(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(10n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -56n }, 53)])]))))).toBe('2.91358846104106');
   });
   it("P(robSol.subs(k, 4).subs(c, 0.1) > 2)", () => {
     const robSol = new Sym('robSol');
-    expect(sympyStr(P(Relational(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(4n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 3602879701896397n, exp: -55n }, 53)])])), Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })))).toBe('0.243650614389834');
+    expect(sympyStr(P(Relational(new RandomSymbol(robSol, new SingleFinitePSpace([robSol, new RobustSolitonDistribution([Rational.of(4n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)])])), Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })))).toBe('0.243650614389834');
   });
 });

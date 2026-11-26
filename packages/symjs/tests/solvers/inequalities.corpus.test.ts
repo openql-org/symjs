@@ -105,7 +105,7 @@ describe("doctests of sympy.calculus.singularities", () => {
   });
   it("is_decreasing(1/(x**2 - 3*x), Interval.open(1.5, 3))", () => {
     const x = new Sym('x');
-    expect(sympyStr(isDecreasing(pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), Rational.of(-1n, 1n, { gcd: 1n })), interval(new Float({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
+    expect(sympyStr(isDecreasing(pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), Rational.of(-1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
   });
   it("is_decreasing(1/(x**2 - 3*x), Interval.Lopen(3, oo))", () => {
     const x = new Sym('x');
@@ -147,7 +147,7 @@ describe("doctests of sympy.calculus.singularities", () => {
   });
   it("is_monotonic(1/(x**2 - 3*x), Interval.open(1.5, 3))", () => {
     const x = new Sym('x');
-    expect(sympyStr(isMonotonic(pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), Rational.of(-1n, 1n, { gcd: 1n })), interval(new Float({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
+    expect(sympyStr(isMonotonic(pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), Rational.of(-1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
   });
   it("is_monotonic(1/(x**2 - 3*x), Interval.Lopen(3, oo))", () => {
     const x = new Sym('x');
@@ -346,7 +346,7 @@ describe("sympy/calculus/tests/test_singularities.py", () => {
   });
   it("test_is_decreasing:90", () => {
     const x = new Sym('x');
-    expect(sympyStr(isDecreasing(new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), interval(new Float({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
+    expect(sympyStr(isDecreasing(new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
   });
   it("test_is_decreasing:91", () => {
     const x = new Sym('x');
@@ -380,7 +380,7 @@ describe("sympy/calculus/tests/test_singularities.py", () => {
   });
   it("test_is_strictly_decreasing:105", () => {
     const x = new Sym('x');
-    expect(sympyStr(isStrictlyDecreasing(new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), interval(new Float({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
+    expect(sympyStr(isStrictlyDecreasing(new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
   });
   it("test_is_monotonic:110", () => {
     const x = new Sym('x');
@@ -388,7 +388,7 @@ describe("sympy/calculus/tests/test_singularities.py", () => {
   });
   it("test_is_monotonic:111", () => {
     const x = new Sym('x');
-    expect(sympyStr(isMonotonic(new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), interval(new Float({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
+    expect(sympyStr(isMonotonic(new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3n, exp: -1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('True');
   });
   it("test_is_monotonic:112", () => {
     const x = new Sym('x');
@@ -411,7 +411,7 @@ describe("sympy/calculus/tests/test_singularities.py", () => {
   });
   it("test_issue_23401:122", () => {
     const x = new Sym('x');
-    expect(sympyStr(isIncreasing(new Mul([new Pow(new Add([new Float({ man: 3602879701896397n, exp: -55n }, 53), new Mul([new Float({ man: 3602879701896397n, exp: -55n }, 53), x]), new Mul([new Float({ man: -1152921504606847n, exp: -60n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), interval(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), false, false), x))).toBe('True');
+    expect(sympyStr(isIncreasing(new Mul([new Pow(new Add([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), new Mul([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), x]), new Mul([Float.fromPrec({ man: -1152921504606847n, exp: -60n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), interval(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), false, false), x))).toBe('True');
   });
 });
 
@@ -472,27 +472,27 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
   });
   it("test_reduce_poly_inequalities_real_interval:74", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '==', { evaluate: false })]], x, false))).toBe('{-1.0, 1.0}');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '==', { evaluate: false })]], x, false))).toBe('{-1.0, 1.0}');
   });
   it("test_reduce_poly_inequalities_real_interval:76", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '<=', { evaluate: false })]], x, false))).toBe('Interval(-1.00000000000000, 1.00000000000000)');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '<=', { evaluate: false })]], x, false))).toBe('Interval(-1.00000000000000, 1.00000000000000)');
   });
   it("test_reduce_poly_inequalities_real_interval:78", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })]], x, false))).toBe('Interval.open(-1.00000000000000, 1.00000000000000)');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })]], x, false))).toBe('Interval.open(-1.00000000000000, 1.00000000000000)');
   });
   it("test_reduce_poly_inequalities_real_interval:80", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '>=', { evaluate: false })]], x, false))).toBe('Union(Interval(-oo, -1.00000000000000), Interval(1.00000000000000, oo))');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '>=', { evaluate: false })]], x, false))).toBe('Union(Interval(-oo, -1.00000000000000), Interval(1.00000000000000, oo))');
   });
   it("test_reduce_poly_inequalities_real_interval:83", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '>', { evaluate: false })]], x, false))).toBe('Union(Interval.open(-oo, -1.00000000000000), Interval.open(1.00000000000000, oo))');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '>', { evaluate: false })]], x, false))).toBe('Union(Interval.open(-oo, -1.00000000000000), Interval.open(1.00000000000000, oo))');
   });
   it("test_reduce_poly_inequalities_real_interval:87", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '!=', { evaluate: false })]], x, false))).toBe('Union(Interval.open(-oo, -1.00000000000000), Interval.open(-1.00000000000000, 1.00000000000000), Interval.open(1.00000000000000, oo))');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '!=', { evaluate: false })]], x, false))).toBe('Union(Interval.open(-oo, -1.00000000000000), Interval.open(-1.00000000000000, 1.00000000000000), Interval.open(1.00000000000000, oo))');
   });
   it("test_reduce_poly_inequalities_real_interval:93", () => {
     const x = new Sym('x');
@@ -572,27 +572,27 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
   });
   it("test_reduce_poly_inequalities_complex_relational:135 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '==', { evaluate: false })]], x, true))).toBe('Eq(x, -1.0) | Eq(x, 1.0)');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '==', { evaluate: false })]], x, true))).toBe('Eq(x, -1.0) | Eq(x, 1.0)');
   });
   it("test_reduce_poly_inequalities_complex_relational:138 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '<=', { evaluate: false })]], x, true))).toBe('(-1.0 <= x) & (x <= 1.0)');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '<=', { evaluate: false })]], x, true))).toBe('(-1.0 <= x) & (x <= 1.0)');
   });
   it("test_reduce_poly_inequalities_complex_relational:141 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })]], x, true))).toBe('(-1.0 < x) & (x < 1.0)');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })]], x, true))).toBe('(-1.0 < x) & (x < 1.0)');
   });
   it("test_reduce_poly_inequalities_complex_relational:144 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '>=', { evaluate: false })]], x, true))).toBe('((1.0 <= x) & (x < oo)) | ((-oo < x) & (x <= -1.0))');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '>=', { evaluate: false })]], x, true))).toBe('((1.0 <= x) & (x < oo)) | ((-oo < x) & (x <= -1.0))');
   });
   it("test_reduce_poly_inequalities_complex_relational:147 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '>', { evaluate: false })]], x, true))).toBe('((1.0 < x) & (x < oo)) | ((-oo < x) & (x < -1.0))');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '>', { evaluate: false })]], x, true))).toBe('((1.0 < x) & (x < oo)) | ((-oo < x) & (x < -1.0))');
   });
   it("test_reduce_poly_inequalities_complex_relational:150 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 1n, exp: 0n }, 53), '!=', { evaluate: false })]], x, true))).toBe('((-1.0 < x) & (x < 1.0)) | ((1.0 < x) & (x < oo)) | ((-oo < x) & (x < -1.0))');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 1n, exp: 0n }, 53), '!=', { evaluate: false })]], x, true))).toBe('((-1.0 < x) & (x < 1.0)) | ((1.0 < x) & (x < oo)) | ((-oo < x) & (x < -1.0))');
   });
   it("test_reduce_rational_inequalities_real_relational:158", () => {
     const x = new Sym('x');

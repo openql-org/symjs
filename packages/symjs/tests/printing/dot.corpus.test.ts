@@ -44,13 +44,13 @@ describe("doctests of sympy.printing.dot", () => {
   it("purestr(Float(2))", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(purestr(new Float({ man: 1n, exp: 1n }, 53)))).toBe('Float(\'2.0\', precision=53)');
+      expect(text(purestr(Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('Float(\'2.0\', precision=53)');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
   it("purestr(Float(2), with_args=True)", () => {
-    expect(sympyMatches(purestr(new Float({ man: 1n, exp: 1n }, 53), { withArgs: true }), '("Float(\'2.0\', precision=53)", ())')).toBe(true);
+    expect(sympyMatches(purestr(Float.fromPrec({ man: 1n, exp: 1n }, 53), { withArgs: true }), '("Float(\'2.0\', precision=53)", ())')).toBe(true);
   });
   it("purestr(MatrixSymbol('x', 2, 2), with_args=True)", () => {
     expect(sympyMatches(purestr(new MatrixSymbol('x', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), { withArgs: true }), '("MatrixSymbol(Str(\'x\'), Integer(2), Integer(2))", ("Str(\'x\')", \'Integer(2)\', \'Integer(2)\'))')).toBe(true);
@@ -102,7 +102,7 @@ describe("sympy/printing/tests/test_dot.py", () => {
   it("test_purestr:15", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(purestr(new Float({ man: 1n, exp: 1n }, 53)))).toBe('Float(\'2.0\', precision=53)');
+      expect(text(purestr(Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('Float(\'2.0\', precision=53)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -115,7 +115,7 @@ describe("sympy/printing/tests/test_dot.py", () => {
     expect(sympyMatches(purestr(Basic(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), { withArgs: true }), '(\'Basic(Integer(1), Integer(2))\', (\'Integer(1)\', \'Integer(2)\'))')).toBe(true);
   });
   it("test_purestr:20", () => {
-    expect(sympyMatches(purestr(new Float({ man: 1n, exp: 1n }, 53), { withArgs: true }), '("Float(\'2.0\', precision=53)", ())')).toBe(true);
+    expect(sympyMatches(purestr(Float.fromPrec({ man: 1n, exp: 1n }, 53), { withArgs: true }), '("Float(\'2.0\', precision=53)", ())')).toBe(true);
   });
   it("test_styleof:27", () => {
     expect(sympyStr(styleof(Basic(Rational.of(1n, 1n, { gcd: 1n })), [['Basic', new Map([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'blue\', \'shape\': \'ellipse\'}');

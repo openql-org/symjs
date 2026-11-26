@@ -204,21 +204,21 @@ describe("doctests of sympy.sets.sets", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("Interval(0, 0.5).is_proper_subset(Interval(0, 1))", () => {
-    expect(sympyStr(isSubset(interval(Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false)))).toBe('True');
+    expect(sympyStr(isSubset(interval(Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   Interval(0, 1).is_proper_subset(Interval(0, 1))
   //   => False
   it.todo("Interval(0, 1).is_proper_subset(Interval(0, 1))");
   it("Interval(0, 1).is_proper_superset(Interval(0, 0.5))", () => {
-    expect(sympyStr(isSubset(interval(Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false)))).toBe('True');
+    expect(sympyStr(isSubset(interval(Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   Interval(0, 1).is_proper_superset(Interval(0, 1))
   //   => False
   it.todo("Interval(0, 1).is_proper_superset(Interval(0, 1))");
   it("Interval(0, 0.5).is_subset(Interval(0, 1))", () => {
-    expect(sympyStr(isSubset(interval(Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false)))).toBe('True');
+    expect(sympyStr(isSubset(interval(Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false)))).toBe('True');
   });
   it("Interval(0, 1).is_subset(Interval(0, 1, left_open=True))", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1256,7 +1256,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     expect(sympyStr(Union(EmptySet))).toBe('EmptySet');
   });
   it("test_union:211", () => {
-    expect(sympyStr(Union(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), finiteSet(new Float({ man: 1n, exp: 0n }, 53)), finiteSet(new Float({ man: 1n, exp: -1n }, 53)), finiteSet(new Float({ man: 6004799503160661n, exp: -54n }, 53)), finiteSet(new Float({ man: 1n, exp: -2n }, 53)), finiteSet(new Float({ man: 3602879701896397n, exp: -54n }, 53)), finiteSet(new Float({ man: 6004799503160661n, exp: -55n }, 53)), finiteSet(new Float({ man: 2573485501354569n, exp: -54n }, 53)), finiteSet(new Float({ man: 1n, exp: -3n }, 53)), finiteSet(new Float({ man: 2001599834386887n, exp: -54n }, 53))))).toBe('Interval(0, 1)');
+    expect(sympyStr(Union(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), finiteSet(Float.fromPrec({ man: 1n, exp: 0n }, 53)), finiteSet(Float.fromPrec({ man: 1n, exp: -1n }, 53)), finiteSet(Float.fromPrec({ man: 6004799503160661n, exp: -54n }, 53)), finiteSet(Float.fromPrec({ man: 1n, exp: -2n }, 53)), finiteSet(Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)), finiteSet(Float.fromPrec({ man: 6004799503160661n, exp: -55n }, 53)), finiteSet(Float.fromPrec({ man: 2573485501354569n, exp: -54n }, 53)), finiteSet(Float.fromPrec({ man: 1n, exp: -3n }, 53)), finiteSet(Float.fromPrec({ man: 2001599834386887n, exp: -54n }, 53))))).toBe('Interval(0, 1)');
   });
   it("test_union:215", () => {
     const x = new Sym('x');
@@ -1614,481 +1614,481 @@ describe("sympy/sets/tests/test_sets.py", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2, 3)');
   });
   it("test_intersection_interval_float:536 (2)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (3)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (4)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (5)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (6)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (7)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (8)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (9)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (10)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (11)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (12)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (13)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (14)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (15)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (16)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false)))).toBe('Interval(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (17)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2, 3)');
   });
   it("test_intersection_interval_float:536 (18)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (19)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (20)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (21)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (22)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (23)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (24)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (25)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (26)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (27)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (28)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (29)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (30)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (31)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (32)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (33)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2, 3)');
   });
   it("test_intersection_interval_float:536 (34)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (35)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (36)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (37)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (38)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (39)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (40)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (41)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (42)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (43)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (44)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (45)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (46)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (47)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (48)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (49)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2, 3)');
   });
   it("test_intersection_interval_float:536 (50)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (51)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (52)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (53)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (54)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (55)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (56)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (57)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (58)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (59)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (60)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (61)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (62)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (63)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (64)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (65)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2, 3)');
   });
   it("test_intersection_interval_float:536 (66)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (67)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (68)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (69)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (70)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (71)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (72)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (73)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (74)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (75)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (76)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (77)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (78)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (79)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (80)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (81)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2, 3)');
   });
   it("test_intersection_interval_float:536 (82)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (83)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (84)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (85)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (86)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (87)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (88)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (89)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (90)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (91)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (92)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (93)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (94)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (95)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (96)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (97)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2, 3)');
   });
   it("test_intersection_interval_float:536 (98)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (99)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (100)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (101)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (102)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (103)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (104)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (105)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (106)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (107)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (108)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (109)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (110)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (111)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (112)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (113)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2, 3)');
   });
   it("test_intersection_interval_float:536 (114)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (115)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (116)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (117)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (118)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (119)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (120)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (121)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (122)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (123)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (124)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (125)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (126)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (127)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (128)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false)))).toBe('Interval.Lopen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (129)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2, 3)');
   });
   it("test_intersection_interval_float:536 (130)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (131)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (132)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (133)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (134)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (135)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (136)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (137)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (138)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (139)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (140)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (141)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (142)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (143)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (144)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), true, false), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), true, false), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.open(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (145)", () => {
     expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2, 3)');
   });
   it("test_intersection_interval_float:536 (146)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (147)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (148)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (149)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (150)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (151)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (152)", () => {
-    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (153)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (154)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (155)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (156)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (157)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3)');
   });
   it("test_intersection_interval_float:536 (158)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (159)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection_interval_float:536 (160)", () => {
-    expect(sympyStr(Intersection(interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true), interval(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
+    expect(sympyStr(Intersection(interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true), interval(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 3n, exp: 0n }, 53), false, true)))).toBe('Interval.Ropen(2.00000000000000, 3.00000000000000)');
   });
   it("test_intersection:542", () => {
     expect(sympyStr(new SetOp('Intersection', [finiteSet(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), false, false)]).isIterable)).toBe('True');
@@ -2790,7 +2790,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_product_basic:1082", () => {
-    expect(sympyStr(isSubset(ProductSet(interval(new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53), false, false), finiteSet(new Float({ man: 1n, exp: -1n }, 53))), ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false))))).toBe('True');
+    expect(sympyStr(isSubset(ProductSet(interval(Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), false, false), finiteSet(Float.fromPrec({ man: 1n, exp: -1n }, 53))), ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false))))).toBe('True');
   });
   it("test_product_basic:1084", () => {
     const [H, T] = symbols('H T');
@@ -3427,7 +3427,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     expect(sympyStr(simplify(Relational(finiteSet(Rational.of(1n, 1n, { gcd: 1n })), finiteSet(x), '==', { evaluate: false })))).toBe('Eq({1}, {x})');
   });
   it("test_issue_20379:1735", () => {
-    expect(sympyStr(finiteSet(new Add([new Float({ man: -7074237752028433n, exp: -51n }, 53), pi])).evalf(2, {}))).toBe('{3.2e-15}');
+    expect(sympyStr(finiteSet(new Add([Float.fromPrec({ man: -7074237752028433n, exp: -51n }, 53), pi])).evalf(2, {}))).toBe('{3.2e-15}');
   });
   it("test_finiteset_simplify:1739", () => {
     expect(sympyStr(simplify(finiteSet(Rational.of(1n, 1n, { gcd: 1n }), new Add([new Pow(fn('cos', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('sin', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]))))).toBe('{1}');

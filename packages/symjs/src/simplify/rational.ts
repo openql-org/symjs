@@ -371,7 +371,7 @@ function floatCancel(n: Expr, d: Expr, vars: readonly Expr[]): [Expr, Expr] {
   }
   const flip = complex ? couldExtractMinusSign(d) : lexLeading(defined(coeffTable(q, vars), 'q'))[0] < 0n;
   if (flip) [p, q] = [expand(mul(-1, p)), expand(mul(-1, q))];
-  const toFloat = (a: bigint, den: bigint): Float => new Float(fromRational(a, den, prec), prec);
+  const toFloat = (a: bigint, den: bigint): Float => Float.fromPrec(fromRational(a, den, prec), prec);
   // SymPy CC.to_sympy: Float(re) + I*Float(im), the zero parts left out
   const coeff = ([a, b, den]: GQ): Expr => (b === 0n ? toFloat(a, den) : a === 0n ? mul(toFloat(b, den), S.I) : add(toFloat(a, den), mul(toFloat(b, den), S.I)));
   const asFloats = (e: Expr): Expr => add(...[...defined(coeffTable(e, vars), 'the coefficients').values()].map(([m, c]) => mul(coeff(c), ...m.map((k, i) => pow(at(vars, i), k)))));

@@ -477,8 +477,8 @@ export function fromMpc(v: Mpc, prec: number, chop?: boolean | number): Expr {
     if (!F.isZero(re) && F.mag(re) < -chopPrec + 4) re = ZERO;
     if (!F.isZero(im) && F.mag(im) < -chopPrec + 4) im = ZERO;
   }
-  if (F.isZero(im)) return F.isZero(re) ? S.Zero : new Float(re, prec);
-  const imPart = mul(new Float(im, prec), S.I);
+  if (F.isZero(im)) return F.isZero(re) ? S.Zero : Float.fromPrec(re, prec);
+  const imPart = mul(Float.fromPrec(im, prec), S.I);
   if (F.isZero(re)) return imPart;
-  return add(new Float(re, prec), imPart);
+  return add(Float.fromPrec(re, prec), imPart);
 }

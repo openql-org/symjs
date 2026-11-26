@@ -1085,7 +1085,7 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dmp_gcd:564", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], RR, 'lex').dmpFfPrsGcd(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -2476979795053773n, exp: -50n }, 53), x, y])]), [])), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
+    const v1 = new PolyRing([x, y], RR, 'lex').dmpFfPrsGcd(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -2476979795053773n, exp: -50n }, 53), x, y])]), [])), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, 2.1*y**2 - 2.2*y + 2.1, x**2)')).toBe(true);
   });
   it("test_dup_lcm:571", () => {

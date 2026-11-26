@@ -1273,7 +1273,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
   });
   it("test_dup_mul_poly:1005", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new Add([new Mul([new Float({ man: 2187n, exp: 33n }, 53), new Pow(x, Rational.of(165n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 5172233108764773n, exp: 54n }, 53), new Pow(x, Rational.of(82n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).mul(x))).toBe('Poly(18786186952704.0*x**166 + 9.31746684052255e+31*x**83, x, domain=\'RR\')');
+    expect(sympyStr(Poly.from(new Add([new Mul([Float.fromPrec({ man: 2187n, exp: 33n }, 53), new Pow(x, Rational.of(165n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 5172233108764773n, exp: 54n }, 53), new Pow(x, Rational.of(82n, 1n, { gcd: 1n }))])]), [x], { domain: 'RR', pure: false }).mul(x))).toBe('Poly(18786186952704.0*x**166 + 9.31746684052255e+31*x**83, x, domain=\'RR\')');
   });
   it("test_dup_mul_poly:1006", () => {
     const x = new Sym('x');
@@ -1281,6 +1281,6 @@ describe("sympy/polys/tests/test_densearith.py", () => {
   });
   it("test_dup_mul_poly:1007", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new Add([new Mul([new Float({ man: 2187n, exp: 33n }, 53), new Pow(x, Rational.of(165n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 5172233108764773n, exp: 54n }, 53), new Pow(x, Rational.of(82n, 1n, { gcd: 1n }))])]), [x], { domain: 'CC', pure: false }).mul(x))).toBe('Poly(18786186952704.0*x**166 + 9.31746684052255e+31*x**83, x, domain=\'CC\')');
+    expect(sympyStr(Poly.from(new Add([new Mul([Float.fromPrec({ man: 2187n, exp: 33n }, 53), new Pow(x, Rational.of(165n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 5172233108764773n, exp: 54n }, 53), new Pow(x, Rational.of(82n, 1n, { gcd: 1n }))])]), [x], { domain: 'CC', pure: false }).mul(x))).toBe('Poly(18786186952704.0*x**166 + 9.31746684052255e+31*x**83, x, domain=\'CC\')');
   });
 });

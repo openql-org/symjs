@@ -129,7 +129,7 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   });
   it("test_construct_domain:109", () => {
     const [x, y] = symbols('x y');
-    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([new Float({ man: 7n, exp: -1n }, 53), y])], {}), 't'), '(RR[x,y], [0.5*x, 3.5*y])', [x, y], { fn: 'construct_domain', input: '[x/2, 3.5*y]' })).toBe(true);
+    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Float.fromPrec({ man: 7n, exp: -1n }, 53), y])], {}), 't'), '(RR[x,y], [0.5*x, 3.5*y])', [x, y], { fn: 'construct_domain', input: '[x/2, 3.5*y]' })).toBe(true);
   });
   it("test_construct_domain:114", () => {
     const x = new Sym('x');
@@ -137,15 +137,15 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   });
   it("test_construct_domain:119", () => {
     const [x, y] = symbols('x y');
-    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), I, x]), new Mul([new Float({ man: 7n, exp: -1n }, 53), y])], {}), 't'), '(CC[x,y], [(0.0 + 0.5j)*x, (3.5 + 0.0j)*y])', [x, y], { fn: 'construct_domain', input: '[I*x/2, 3.5*y]' })).toBe(true);
+    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), I, x]), new Mul([Float.fromPrec({ man: 7n, exp: -1n }, 53), y])], {}), 't'), '(CC[x,y], [(0.0 + 0.5j)*x, (3.5 + 0.0j)*y])', [x, y], { fn: 'construct_domain', input: '[I*x/2, 3.5*y]' })).toBe(true);
   });
   it("test_construct_domain:124", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([new Float({ man: 7n, exp: -1n }, 53), I])], {}), 't'), '(CC[x], [(0.5 + 0.0j)*x, (0.0 + 3.5j)])', [x], { fn: 'construct_domain', input: '[x/2, 3.5*I]' })).toBe(true);
+    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Float.fromPrec({ man: 7n, exp: -1n }, 53), I])], {}), 't'), '(CC[x], [(0.5 + 0.0j)*x, (0.0 + 3.5j)])', [x], { fn: 'construct_domain', input: '[x/2, 3.5*I]' })).toBe(true);
   });
   it("test_construct_domain:129", () => {
     const [x, y] = symbols('x y');
-    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([new Float({ man: 7n, exp: -1n }, 53), I, y])], {}), 't'), '(CC[x,y], [(0.5 + 0.0j)*x, (0.0 + 3.5j)*y])', [x, y], { fn: 'construct_domain', input: '[x/2, 3.5*I*y]' })).toBe(true);
+    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Float.fromPrec({ man: 7n, exp: -1n }, 53), I, y])], {}), 't'), '(CC[x,y], [(0.5 + 0.0j)*x, (0.0 + 3.5j)*y])', [x, y], { fn: 'construct_domain', input: '[x/2, 3.5*I*y]' })).toBe(true);
   });
   it("test_construct_domain:134", () => {
     const x = new Sym('x');
@@ -161,11 +161,11 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   });
   it("test_construct_domain:149", () => {
     const [x, y] = symbols('x y');
-    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 7n, exp: -1n }, 53), y])], {}), 't'), '(RR(x,y), [2.0/x, 3.5*y])', [x, y], { fn: 'construct_domain', input: '[2/x, 3.5*y]' })).toBe(true);
+    expect(equivalent(sympyStr(constructDomain([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 7n, exp: -1n }, 53), y])], {}), 't'), '(RR(x,y), [2.0/x, 3.5*y])', [x, y], { fn: 'construct_domain', input: '[2/x, 3.5*y]' })).toBe(true);
   });
   it("test_construct_domain:154", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(constructDomain([new Mul([new Float({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336), x])], {}), 't'), '(RR[x], [3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068*x])', [x], { fn: 'construct_domain', input: '[3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068*x]' })).toBe(true);
+    expect(equivalent(sympyStr(constructDomain([new Mul([Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336), x])], {}), 't'), '(RR[x], [3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068*x])', [x], { fn: 'construct_domain', input: '[3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068*x]' })).toBe(true);
   });
   it("test_construct_domain:157", () => {
     expect(sympyStr(constructDomain(Rational.of(2n, 1n, { gcd: 1n }), {}), 't')).toBe('(ZZ, 2)');
@@ -226,7 +226,7 @@ describe("sympy/polys/tests/test_constructor.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-14)))).toBe('True');
   });
   it("test_precision:220 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 70835497243044678205433n, exp: -149n }, 80), new Float(1e-14)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 70835497243044678205433n, exp: -149n }, 80), new Float(1e-14)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert construct_domain(n)[0] == ZZ[n]

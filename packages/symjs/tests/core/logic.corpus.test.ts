@@ -2248,28 +2248,28 @@ describe("sympy/core/tests/test_relational.py", () => {
     expect(() => Le(nan, pi)).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:483 (6)", () => {
-    expect(() => Gt(new Float({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
+    expect(() => Gt(Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:484 (6)", () => {
-    expect(() => Ge(new Float({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
+    expect(() => Ge(Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:485 (6)", () => {
-    expect(() => Lt(new Float({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
+    expect(() => Lt(Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:486 (6)", () => {
-    expect(() => Le(new Float({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
+    expect(() => Le(Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53), nan)).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:487 (6)", () => {
-    expect(() => Gt(nan, new Float({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
+    expect(() => Gt(nan, Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:488 (6)", () => {
-    expect(() => Ge(nan, new Float({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
+    expect(() => Ge(nan, Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:489 (6)", () => {
-    expect(() => Lt(nan, new Float({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
+    expect(() => Lt(nan, Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:490 (6)", () => {
-    expect(() => Le(nan, new Float({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
+    expect(() => Le(nan, Float.fromPrec({ man: 5854679515581645n, exp: -52n }, 53))).toThrow(TypeError);
   });
   it("test_nan_inequality_raise_errors:483 (7)", () => {
     expect(() => Gt(oo, nan)).toThrow(TypeError);
@@ -3455,79 +3455,79 @@ describe("sympy/core/tests/test_relational.py", () => {
     expect(sympyStr(Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n }).isNumber)).toBe('True');
   });
   it("test_issue_8245:38 (2)", () => {
-    expect(sympyStr(new Float({ man: 44092017641n, exp: -35n }, 37).isNumber)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 44092017641n, exp: -35n }, 37).isNumber)).toBe('True');
   });
   it("test_issue_8245:38 (3)", () => {
-    expect(sympyStr(new Float({ man: 757495095132928011927n, exp: -69n }, 70).isNumber)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 757495095132928011927n, exp: -69n }, 70).isNumber)).toBe('True');
   });
   it("test_issue_8245:38 (4)", () => {
-    expect(sympyStr(new Float({ man: 5779228936255859n, exp: -52n }, 53).isNumber)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 5779228936255859n, exp: -52n }, 53).isNumber)).toBe('True');
   });
   it("test_issue_8245:687", () => {
     expect(sympyStr(float(Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n }), 31))).toBe('1.283246605922241260432774850922');
   });
   it("test_issue_8245:691", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -2n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -2n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 41n, exp: -5n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 41n, exp: -5n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (3)", () => {
-    expect(sympyStr(Lt(new Float({ man: 657n, exp: -9n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 657n, exp: -9n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (4)", () => {
-    expect(sympyStr(Lt(new Float({ man: 84099n, exp: -16n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 84099n, exp: -16n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:691 (5)", () => {
-    expect(sympyStr(Lt(new Float({ man: 672791n, exp: -19n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 672791n, exp: -19n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:691 (6)", () => {
-    expect(sympyStr(Lt(new Float({ man: 2691163n, exp: -21n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2691163n, exp: -21n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (7)", () => {
-    expect(sympyStr(Lt(new Float({ man: 43058611n, exp: -25n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 43058611n, exp: -25n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:691 (8)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5511502205n, exp: -32n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5511502205n, exp: -32n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (9)", () => {
-    expect(sympyStr(Lt(new Float({ man: 44092017641n, exp: -35n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 44092017641n, exp: -35n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (10)", () => {
-    expect(sympyStr(Lt(new Float({ man: 352736141129n, exp: -38n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 352736141129n, exp: -38n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:691 (11)", () => {
-    expect(sympyStr(Lt(new Float({ man: 2821889129031n, exp: -41n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2821889129031n, exp: -41n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (12)", () => {
-    expect(sympyStr(Lt(new Float({ man: 45150226064499n, exp: -45n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 45150226064499n, exp: -45n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:691 (13)", () => {
-    expect(sympyStr(Lt(new Float({ man: 361201808515991n, exp: -48n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 361201808515991n, exp: -48n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (14)", () => {
-    expect(sympyStr(Lt(new Float({ man: 5779228936255859n, exp: -52n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5779228936255859n, exp: -52n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:691 (15)", () => {
-    expect(sympyStr(Lt(new Float({ man: 1444807234063965n, exp: -50n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1444807234063965n, exp: -50n }, 53), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:693", () => {
-    expect(sympyStr(Lt(new Float({ man: -5779228936255859n, exp: -52n }, 53), Rational.of(-6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: -5779228936255859n, exp: -52n }, 53), Rational.of(-6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:696", () => {
-    expect(sympyStr(Le(new Float({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:697", () => {
-    expect(sympyStr(Lt(new Float({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:698", () => {
-    expect(sympyStr(Ge(new Float({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Ge(Float.fromPrec({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:699", () => {
-    expect(sympyStr(Gt(new Float({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
+    expect(sympyStr(Gt(Float.fromPrec({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(6506833320952669167898688709329n, 5070602400912917605986812821504n, { gcd: 1n })))).toBe('False');
   });
   it("test_issue_8245:700", () => {
-    expect(sympyStr(Gt(new Float({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Gt(Float.fromPrec({ man: 6506833320952669167898688709329n, exp: -102n }, 106), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_8245:38 (5)", () => {
     expect(sympyStr(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })).isNumber)).toBe('True');
@@ -3955,13 +3955,13 @@ describe("sympy/core/tests/test_relational.py", () => {
     expect(sympyStr(pi.isNumber)).toBe('True');
   });
   it("test_issues_13081_12583_12534:38 (3)", () => {
-    expect(sympyStr(new Float({ man: 927234490633871723825n, exp: -68n }, 70).isNumber)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 927234490633871723825n, exp: -68n }, 70).isNumber)).toBe('True');
   });
   it("test_issues_13081_12583_12534:38 (4)", () => {
     expect(sympyStr(Rational.of(3708937962535486895301n, 1180591620717411303424n, { gcd: 1n }).isNumber)).toBe('True');
   });
   it("test_issues_13081_12583_12534:38 (5)", () => {
-    expect(sympyStr(new Float({ man: 3708937962535486895301n, exp: -70n }, 73).isNumber)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 3708937962535486895301n, exp: -70n }, 73).isNumber)).toBe('True');
   });
   it("test_issue_18188:1006", () => {
     const x = new Sym('x');
@@ -4736,7 +4736,7 @@ describe("sympy/core/tests/test_relational.py", () => {
 describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
   it("test_piecewise1:39", () => {
     const x = new Sym('x');
-    expect(sympyStr(piecewise([x, Relational(x, new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], { evaluate: false }).has(new Float(1)))).toBe('True');
+    expect(sympyStr(piecewise([x, Relational(x, Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], { evaluate: false }).has(new Float(1)))).toBe('True');
   });
   it("test_piecewise1:40", () => {
     const x = new Sym('x');
@@ -6339,7 +6339,7 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     expect(equivalent(sympyStr(integrate(piecewise([A, And(Relational(a, Rational.of(1n, 1n, { gcd: 1n }), '<', { evaluate: false }), Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '<', { evaluate: false }))], [B, Or(Relational(a, Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false }), Relational(x, Rational.of(1n, 1n, { gcd: 1n }), '<', { evaluate: false }))], { evaluate: false }), x, undefined, { conds: 'piecewise', heurisch: false })), 'Piecewise((B*x, a > 2), (Piecewise((A*x, x < 0), (B*x, x < 1), (nan, True)), a < 1), (Piecewise((B*x, x < 1), (nan, True)), True))', [A, a, x, B], { fn: '.integrate', input: 'Piecewise((A, (a < 1) & (x < 0)), (B, (a > 2) | (x < 1)))' })).toBe(true);
   });
   it("test_issue_11922:1024", () => {
-    expect(sympyStr(Gt(new Float({ man: 1426890481939n, exp: -51n }, 53), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(Gt(Float.fromPrec({ man: 1426890481939n, exp: -51n }, 53), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_issue_11922:1029", () => {
     const k = new Sym('k');
@@ -6356,13 +6356,13 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
   });
   it("test_issue_5227:1045", () => {
     const x = new Sym('x');
-    expect(sympyStr(integrate(new Mul([new Float({ man: 7497128660675069n, exp: -61n }, 53), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: -2844521158874035n, exp: -45n }, 53), '<', { evaluate: false })], [new Add([new Float({ man: 2999757296994011n, exp: -51n }, 53), new Mul([new Float({ man: -2317361254502341n, exp: -57n }, 53), x])]), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '<', { evaluate: false })], [new Add([piecewise([new Float({ man: 3602879701896397n, exp: -53n }, 53), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })], [new Float({ man: 5404319552844595n, exp: -53n }, 53), true], { evaluate: false }), piecewise([new Float({ man: 5404319552844595n, exp: -54n }, 53), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '>', { evaluate: false })], [new Float({ man: 3152519739159347n, exp: -52n }, 53), true], { evaluate: false })]), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '<=', { evaluate: false })], [new Add([new Float({ man: 4740970881615653n, exp: -51n }, 53), new Mul([new Float({ man: -4712046489104415n, exp: -59n }, 53), x])]), Relational(x, new Float({ man: 3347541687308877n, exp: -43n }, 53), '<', { evaluate: false })], [Rational.of(0n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, oo], { conds: 'piecewise', heurisch: false }))).toBe('1.00195081676351');
+    expect(sympyStr(integrate(new Mul([Float.fromPrec({ man: 7497128660675069n, exp: -61n }, 53), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: -2844521158874035n, exp: -45n }, 53), '<', { evaluate: false })], [new Add([Float.fromPrec({ man: 2999757296994011n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -2317361254502341n, exp: -57n }, 53), x])]), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '<', { evaluate: false })], [new Add([piecewise([Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })], [Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), true], { evaluate: false }), piecewise([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '>', { evaluate: false })], [Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), true], { evaluate: false })]), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '<=', { evaluate: false })], [new Add([Float.fromPrec({ man: 4740970881615653n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -4712046489104415n, exp: -59n }, 53), x])]), Relational(x, Float.fromPrec({ man: 3347541687308877n, exp: -43n }, 53), '<', { evaluate: false })], [Rational.of(0n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, oo], { conds: 'piecewise', heurisch: false }))).toBe('1.00195081676351');
   });
   it("test_issue_5227:1046", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(integrate(new Mul([new Float({ man: 7497128660675069n, exp: -61n }, 53), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: -2844521158874035n, exp: -45n }, 53), '<', { evaluate: false })], [new Add([new Float({ man: 2999757296994011n, exp: -51n }, 53), new Mul([new Float({ man: -2317361254502341n, exp: -57n }, 53), x])]), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '<', { evaluate: false })], [new Add([piecewise([new Float({ man: 3602879701896397n, exp: -53n }, 53), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })], [new Float({ man: 5404319552844595n, exp: -53n }, 53), true], { evaluate: false }), piecewise([new Float({ man: 5404319552844595n, exp: -54n }, 53), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '>', { evaluate: false })], [new Float({ man: 3152519739159347n, exp: -52n }, 53), true], { evaluate: false })]), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '<=', { evaluate: false })], [new Add([new Float({ man: 4740970881615653n, exp: -51n }, 53), new Mul([new Float({ man: -4712046489104415n, exp: -59n }, 53), x])]), Relational(x, new Float({ man: 3347541687308877n, exp: -43n }, 53), '<', { evaluate: false })], [Rational.of(0n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, oo], { conds: 'piecewise', heurisch: false }))).toBe('1.00195081676351');
+      expect(pyStr(integrate(new Mul([Float.fromPrec({ man: 7497128660675069n, exp: -61n }, 53), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: -2844521158874035n, exp: -45n }, 53), '<', { evaluate: false })], [new Add([Float.fromPrec({ man: 2999757296994011n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -2317361254502341n, exp: -57n }, 53), x])]), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '<', { evaluate: false })], [new Add([piecewise([Float.fromPrec({ man: 3602879701896397n, exp: -53n }, 53), Relational(x, Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })], [Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), true], { evaluate: false }), piecewise([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '>', { evaluate: false })], [Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), true], { evaluate: false })]), Relational(x, Rational.of(123n, 1n, { gcd: 1n }), '<=', { evaluate: false })], [new Add([Float.fromPrec({ man: 4740970881615653n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -4712046489104415n, exp: -59n }, 53), x])]), Relational(x, Float.fromPrec({ man: 3347541687308877n, exp: -43n }, 53), '<', { evaluate: false })], [Rational.of(0n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, oo], { conds: 'piecewise', heurisch: false }))).toBe('1.00195081676351');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6726,7 +6726,7 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(integrate(piecewise([Rational.of(1n, 1n, { gcd: 1n }), Relational(x, Rational.of(2400n, 1n, { gcd: 1n }), '<=', { evaluate: false })], { evaluate: false }), x, [Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 9998594109300159404305246532403n, exp: -95n }, 103)], { conds: 'piecewise', heurisch: false }))).toBe('252.400000000000000000000000000');
+      expect(pyStr(integrate(piecewise([Rational.of(1n, 1n, { gcd: 1n }), Relational(x, Rational.of(2400n, 1n, { gcd: 1n }), '<=', { evaluate: false })], { evaluate: false }), x, [Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 9998594109300159404305246532403n, exp: -95n }, 103)], { conds: 'piecewise', heurisch: false }))).toBe('252.400000000000000000000000000');
     } finally {
       pprintUseUnicode(unicode);
     }

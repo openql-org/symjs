@@ -325,7 +325,7 @@ describe("doctests of sympy.functions.special.error_functions", () => {
     expect(sympyStr(diff(fn('erfinv', [x]), x, 1))).toBe('sqrt(pi)*exp(erfinv(x)**2)/2');
   });
   it("erfinv(0.2).evalf(30)", () => {
-    expect(sympyStr(new Float({ man: 6454323163826501n, exp: -55n }, 53).evalf(30, {}))).toBe('0.179143454621291692285822705344');
+    expect(sympyStr(Float.fromPrec({ man: 6454323163826501n, exp: -55n }, 53).evalf(30, {}))).toBe('0.179143454621291692285822705344');
   });
   it("expint(nu, z).diff(z)", () => {
     const [nu, z] = symbols('nu z');
@@ -722,7 +722,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     expect(sympyStr(series(fn('erf', [new Pow(x, Rational.of(1n, 2n, { gcd: 1n }))]), x, oo, 3, '+', {}))).toBe('-(sqrt(1/x) - (1/x)**(3/2)/2 + 3*(1/x)**(5/2)/4 + O(x**(-3), (x, oo)))*exp(-x)/sqrt(pi) + 1');
   });
   it("test_erf_evalf:124", () => {
-    expect(sympyStr(Lt(new Float({ man: 170711n, exp: -53n }, 53), new Float(1e-8)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 170711n, exp: -53n }, 53), new Float(1e-8)))).toBe('True');
   });
   it("test__erfs:128", () => {
     const z = new Sym('z');
@@ -866,7 +866,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     expect(sympyStr(series(fn('erfc', [x]), x, oo, 6, '+', {}))).toBe('(3/(4*x**5) - 1/(2*x**3) + 1/x + O(x**(-6), (x, oo)))*exp(-x**2)/sqrt(pi)');
   });
   it("test_erfc_evalf:205", () => {
-    expect(sympyStr(Lt(new Float({ man: 5742756509n, exp: -60n }, 53), new Float(1e-8)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5742756509n, exp: -60n }, 53), new Float(1e-8)))).toBe('True');
   });
   it("test_erfi:216", () => {
     expect(equivalent(sympyStr(fn('erfi', [new Mul([oo, I])], { evaluate: true })), 'I', [], { fn: 'erfi', input: 'oo*I' })).toBe(true);
@@ -997,7 +997,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     expect(sympyStr(series(fn('erfi', [x]), x, oo, 6, '+', {}))).toBe('(3/(4*x**5) + 1/(2*x**3) + 1/x + O(x**(-6), (x, oo)))*exp(x**2)/sqrt(pi) - I');
   });
   it("test_erfi_evalf:273", () => {
-    expect(sympyStr(Lt(new Float({ man: 13n, exp: -48n }, 53), new Float(1e-13)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 13n, exp: -48n }, 53), new Float(1e-13)))).toBe('True');
   });
   it("test_erf2:282", () => {
     const y = new Sym('y');
@@ -1148,7 +1148,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   //   => erf
   it.todo("test_erfinv:336");
   it("test_erfinv_evalf:340", () => {
-    expect(sympyStr(Lt(new Float({ man: 11n, exp: -55n }, 53), new Float(1e-13)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 11n, exp: -55n }, 53), new Float(1e-13)))).toBe('True');
   });
   it("test_erfcinv:346", () => {
     expect(sympyStr(isInfinite(oo))).toBe('True');

@@ -106,5 +106,5 @@ export function float(num: number | bigint | string | Expr, dpsIn?: number | '',
   else if (n instanceof Rational) mpf = F.fromRational(n.p, n.q, prec);
   else if (n instanceof Float) mpf = F.round(n.mpf, prec);
   else mpf = evalAdaptive(n, prec)[0];
-  return new Float(mpf, prec);
+  return Float.fromPrec(mpf, prec);
 }

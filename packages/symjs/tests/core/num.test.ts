@@ -16,7 +16,7 @@ describe('numeric helpers', () => {
   it('works on Floats and Rationals', () => {
     expect(s(numAdd(new Float(1.5), R(1, 2)))).toBe('2.00000000000000');
     expect(s(numMul(R(1, 2), new Float(3)))).toBe('1.50000000000000');
-    expect(s(numAdd(new Float(1.5, 100), new Float(1.5)))).toBe('3.0000000000000000000000000000');
+    expect(s(numAdd(Float.fromPrec(1.5, 100), new Float(1.5)))).toBe('3.0000000000000000000000000000');
     expect(numCmp(new Float(1.5), R(3, 2))).toBe(0);
     expect(numCmp(R(1), new Float(1.5))).toBe(-1);
     expect(numCmp(new Float(2.5), new Float(1.5))).toBe(1);
@@ -27,7 +27,7 @@ describe('numeric helpers', () => {
 
 it('divides numeric values at a common precision without rounding the inverse first', () => {
   expect(numDiv(R(3), R(2))).toEqual(R(3, 2));
-  expect(s(numDiv(new Float(0.0016015624999998757), new Float(3.1416015625, 17)))).toBe('0.000509791731426756');
+  expect(s(numDiv(new Float(0.0016015624999998757), Float.fromPrec(3.1416015625, 17)))).toBe('0.000509791731426756');
   expect(s(numDiv(R(3), new Float(2)))).toBe('1.50000000000000');
   expect(() => numDiv(R(1), R(0))).toThrow(RangeError);
 });

@@ -14,7 +14,7 @@
  */
 
 import type { Assumptions, Expr as ExprNode, ExprLike as ExprLikeT } from './core/nodes';
-import { Add as AddNode, Expr as ExprClass, Derivative as DerivativeNode, Dummy as DummyNode, Mul as MulNode, Piecewise as PiecewiseNode, Pow as PowNode, Sym as SymbolNode, registerHead, Rational as RationalNode, impl } from './core/nodes';
+import { Add as AddNode, Float as FloatNode, Expr as ExprClass, Derivative as DerivativeNode, Dummy as DummyNode, Mul as MulNode, Piecewise as PiecewiseNode, Pow as PowNode, Sym as SymbolNode, registerHead, Rational as RationalNode, impl } from './core/nodes';
 import type { Head } from './core/nodes';
 import { expandSymbolNames as expandNames } from './core/numberutils';
 import { derivative as derivativeFn } from './core/undef';
@@ -31,7 +31,6 @@ export { epsilonEq } from './numeric/comparison';
 export {
   Expr,
   Rational,
-  Float,
   Wild,
   WildFunction,
   Constant as NumberSymbol,
@@ -374,6 +373,33 @@ export type { RawEvalfResult, ScaledZero, RawMpfTuple } from './numeric/evalf';
 export {
   float,
 } from './numeric/floatctor';
+import { float as floatFn } from './numeric/floatctor';
+impl.float = floatFn;
+
+/**
+ * A floating-point number, constructed as SymPy's `Float(num, dps)` with or without `new`: `num` is
+ * a number, a bigint, a decimal string, or a number or number symbol such as `pi`; `dps` the
+ * precision in decimal digits (`''` takes it from the digits of a string), or `{ precision }` in
+ * bits. Called without `new`, the non-finite values `'inf'`, `'-inf'` and `'nan'` give `oo`, `-oo` and
+ * `nan`. Use `e instanceof Float` to recognize a float.
+ *
+ * @see SymPy `sympy.core.numbers.Float`
+ * @example
+ * ```ts
+ * import { Float, pi } from '@symjs/symjs';
+ *
+ * Float(pi); // => 3.14159265358979
+ * Float(pi, 30); // => 3.14159265358979323846264338328
+ * new Float(pi); // => 3.14159265358979
+ * Float('1e-3', ''); // => 0.001
+ * Float('inf'); // => oo
+ * ```
+ */
+export const Float = /* @__PURE__ */ callableClass(
+  FloatNode,
+  (num: number | bigint | string | ExprNode, dps?: number | '', options: { precision?: number } = {}): ExprNode => floatFn(num, dps, options.precision),
+);
+export type Float = FloatNode;
 export {
   round,
 } from './numeric/round';

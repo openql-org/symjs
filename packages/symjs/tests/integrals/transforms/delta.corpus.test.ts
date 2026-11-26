@@ -780,7 +780,7 @@ describe("sympy/functions/special/tests/test_singularity_functions.py", () => {
     expect(sympyStr(SingularityFunction(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(-4n, 1n, { gcd: 1n })))).toBe('0');
   });
   it("test_eval:62", () => {
-    expect(sympyStr(new Float({ man: 2873930584647415n, exp: -46n }, 53).evalf(5, {}))).toBe('40.841');
+    expect(sympyStr(Float.fromPrec({ man: 2873930584647415n, exp: -46n }, 53).evalf(5, {}))).toBe('40.841');
   });
   it("test_eval:63", () => {
     expect(sympyStr(SingularityFunction(new Float(6.1), pi, Rational.of(2n, 1n, { gcd: 1n })))).toBe('(6.1 - pi)**2');

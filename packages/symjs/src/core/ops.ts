@@ -63,7 +63,7 @@ export function sympify(x: ExprLike): Expr {
 function floatPow(b: Num, e: Num): Expr {
   // SymPy: 0**0.5 = 0 (the exact zero is kept), Float(0)**0.5 = 0.0
   if (b.isZero) return e.isPositive ? b : S.ComplexInfinity;
-  const fb = b instanceof Float ? b : new Float(toMpf(b, cast(e, Float).prec), cast(e, Float).prec);
+  const fb = b instanceof Float ? b : Float.fromPrec(toMpf(b, cast(e, Float).prec), cast(e, Float).prec);
   if (e instanceof Rational && e.p === 1n && e.q % 2n === 1n && fb.isNegative) {
     return mul(new Pow(S.NegOne, e), pow(numNeg(fb), e));
   }

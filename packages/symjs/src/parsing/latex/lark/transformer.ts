@@ -123,7 +123,7 @@ export class TransformToSymPyExpr {
   private negative(a: Expr, unary = false): Expr {
     if (a instanceof MatrixExpr) return MatMul(S.NegOne, a);
     if (a instanceof Rational) return Rational.of(-a.p, a.q);
-    if (a instanceof Float) return new Float({ ...a.mpf, man: -a.mpf.man }, a.prec);
+    if (a instanceof Float) return Float.fromPrec({ ...a.mpf, man: -a.mpf.man }, a.prec);
     if (this.backend === 'antlr' && (unary || a.args.length === 0)) return mul(-1, a);
     return this.mul(S.NegOne, a);
   }

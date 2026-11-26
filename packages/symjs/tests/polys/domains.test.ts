@@ -58,7 +58,7 @@ describe('ground domains', () => {
     expect(() => QQ.fromSympy(P('sqrt(2)'))).toThrow(CoercionFailed);
     expect(s(RR.fromSympy(Rational.of(1n, 4n)))).toBe('0.250000000000000');
     expect(s(RR.fromSympy(P('pi')))).toBe('3.14159265358979');
-    expect(s(RR.fromSympy(new Float(1.5, 80)))).toBe('1.50000000000000');
+    expect(s(RR.fromSympy(Float.fromPrec(1.5, 80)))).toBe('1.50000000000000');
     expect(() => RR.fromSympy(x)).toThrow(CoercionFailed);
     expect(() => RR.fromSympy(P('I'))).toThrow(CoercionFailed);
     const F = QQ.fracField(a);

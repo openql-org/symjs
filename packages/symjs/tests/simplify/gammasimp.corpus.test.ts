@@ -299,7 +299,7 @@ describe("sympy/simplify/tests/test_gammasimp.py", () => {
   });
   it("test_gammasimp:96", () => {
     const [n, k] = symbols('n k');
-    expect(sympyStr(gammasimp(fn('binomial', [new Add([Rational.of(2n, 1n, { gcd: 1n }), n]), new Add([new Float({ man: 1n, exp: 1n }, 53), k])])))).toBe('gamma(n + 3)/(gamma(k + 3.0)*gamma(-k + n + 1))');
+    expect(sympyStr(gammasimp(fn('binomial', [new Add([Rational.of(2n, 1n, { gcd: 1n }), n]), new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), k])])))).toBe('gamma(n + 3)/(gamma(k + 3.0)*gamma(-k + n + 1))');
   });
   it("test_gammasimp:100", () => {
     const x = new Sym('x');

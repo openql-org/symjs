@@ -280,7 +280,7 @@ export const hn2 = (n: ExprLike, z: ExprLike): Expr => fn('hn2', [n, z]);
 export function jnZeros(n: ExprLike, k: ExprLike, opts: { method?: string; dps?: ExprLike } = {}): Float[] {
   if ((opts.method ?? 'sympy') !== 'sympy') throw new NotImplementedError('Unknown method.');
   const prec = F.dpsToPrec(smallInt(opts.dps ?? 15));
-  return besselJZeros(smallInt(n) + 0.5, smallInt(k), prec).map((r) => new Float(r, prec));
+  return besselJZeros(smallInt(n) + 0.5, smallInt(k), prec).map((r) => Float.fromPrec(r, prec));
 }
 
 /** An integer argument as a JS number. */

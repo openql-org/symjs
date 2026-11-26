@@ -1925,12 +1925,12 @@ describe("sympy/polys/tests/test_rings.py", () => {
   });
   it("test_PolyElement_cofactors:1064", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -4728779608739021n, exp: -51n }, 53), x, y])]), [])).cofactors(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
+    const v1 = new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -4728779608739021n, exp: -51n }, 53), x, y])]), [])).cofactors(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, 2.1*y**2 - 2.1*y + 2.1, 2.1*x**2)')).toBe(true);
   });
   it("test_PolyElement_cofactors:1065", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])).cofactors(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -4728779608739021n, exp: -51n }, 53), x, y])]), [])));
+    const v1 = new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])).cofactors(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -4728779608739021n, exp: -51n }, 53), x, y])]), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, 2.1*x**2, 2.1*y**2 - 2.1*y + 2.1)')).toBe(true);
   });
   it("test_PolyElement_gcd:1073", () => {

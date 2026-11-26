@@ -602,7 +602,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_issue_3664:352", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true, nonzero: true });
-    expect(sympyStr(integrate(new Mul([new Float({ man: -1n, exp: -1n }, 53), x, fn('sin', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), pi, x, n])], { evaluate: false })]), x, [Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('2.0*(-1)**n/(pi*n)');
+    expect(sympyStr(integrate(new Mul([Float.fromPrec({ man: -1n, exp: -1n }, 53), x, fn('sin', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), pi, x, n])], { evaluate: false })]), x, [Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('2.0*(-1)**n/(pi*n)');
   });
   it("test_issue_3664:354", () => {
     const x = new Sym('x');
@@ -1186,7 +1186,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   //   => 4*sqrt(7) + 6*sqrt(14) + 4*sqrt(86) + 2*sqrt(730)
   it.todo("test_as_sum_midpoint1:831");
   it("test_as_sum_midpoint1:833", () => {
-    expect(sympyStr(Lt(new Float({ man: 15894585950899n, exp: -45n }, 53), new Float(0.5)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 15894585950899n, exp: -45n }, 53), new Float(0.5)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   raises(NotImplementedError, lambda: e.as_sum(4))
@@ -1872,13 +1872,13 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_issue_2708:1379", () => {
     const [s, z, t, x] = symbols('s z t x');
     const n = new Sym('n', { integer: true });
-    expect(equivalent(sympyStr(integrate(new Pow(E, new Mul([new Float({ man: 5404319552844595n, exp: -52n }, 53), s, z, n, new Pow(t, Rational.of(-1n, 1n, { gcd: 1n })), new Add([z, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), t])])])), z, [Rational.of(0n, 1n, { gcd: 1n }), x], { conds: 'piecewise', heurisch: false })), 'Integral(exp(-1.2*n*s*z)*exp(1.2*n*s*z**2/t), (z, 0, x))', [s, z, n, t, x], { fn: 'integrate', input: 'exp(1.2*n*s*z*(-t + z)/t)' })).toBe(true);
+    expect(equivalent(sympyStr(integrate(new Pow(E, new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53), s, z, n, new Pow(t, Rational.of(-1n, 1n, { gcd: 1n })), new Add([z, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), t])])])), z, [Rational.of(0n, 1n, { gcd: 1n }), x], { conds: 'piecewise', heurisch: false })), 'Integral(exp(-1.2*n*s*z)*exp(1.2*n*s*z**2/t), (z, 0, x))', [s, z, n, t, x], { fn: 'integrate', input: 'exp(1.2*n*s*z*(-t + z)/t)' })).toBe(true);
   });
   it("test_issue_2884:1387", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(integrate(new Mul([new Add([new Float({ man: 1125901602456891n, exp: -48n }, 53), new Mul([new Float({ man: 2251800948603613n, exp: -49n }, 53), x]), new Mul([new Float({ man: 2251800948603613n, exp: -49n }, 53), y])]), new Pow(E, new Mul([new Float({ man: 5n, exp: 1n }, 53), x]))]), x, [new Float(0.1), new Float(0.2)], { conds: 'piecewise', heurisch: false }))).toBe('1.86831064982608*y + 2.16387491480008');
+      expect(pyStr(integrate(new Mul([new Add([Float.fromPrec({ man: 1125901602456891n, exp: -48n }, 53), new Mul([Float.fromPrec({ man: 2251800948603613n, exp: -49n }, 53), x]), new Mul([Float.fromPrec({ man: 2251800948603613n, exp: -49n }, 53), y])]), new Pow(E, new Mul([Float.fromPrec({ man: 5n, exp: 1n }, 53), x]))]), x, [new Float(0.1), new Float(0.2)], { conds: 'piecewise', heurisch: false }))).toBe('1.86831064982608*y + 2.16387491480008');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1894,12 +1894,12 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_issue_8901:1423", () => {
     const x = new Sym('x');
     const v1 = x;
-    expect(sympyStr(integrate(fn('sinh', [new Mul([new Float({ man: 1n, exp: 0n }, 53), v1])], { evaluate: false }), v1, undefined, { conds: 'piecewise', heurisch: false }))).toBe('1.0*cosh(1.0*x)');
+    expect(sympyStr(integrate(fn('sinh', [new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), v1])], { evaluate: false }), v1, undefined, { conds: 'piecewise', heurisch: false }))).toBe('1.0*cosh(1.0*x)');
   });
   it("test_issue_8901:1424", () => {
     const x = new Sym('x');
     const v1 = x;
-    expect(sympyStr(integrate(fn('tanh', [new Mul([new Float({ man: 1n, exp: 0n }, 53), v1])], { evaluate: false }), v1, undefined, { conds: 'piecewise', heurisch: false }))).toBe('1.0*x - 1.0*log(tanh(1.0*x) + 1)');
+    expect(sympyStr(integrate(fn('tanh', [new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), v1])], { evaluate: false }), v1, undefined, { conds: 'piecewise', heurisch: false }))).toBe('1.0*x - 1.0*log(tanh(1.0*x) + 1)');
   });
   it("test_issue_8901:1425", () => {
     const x = new Sym('x');
@@ -1924,7 +1924,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   });
   it("test_issue_4950:1464", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(integrate(new Mul([new Add([new Mul([Rational.of(-60n, 1n, { gcd: 1n }), new Pow(E, x)]), new Mul([new Float({ man: -5404319552844595n, exp: -48n }, 53), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))])]), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))]), x, undefined, { conds: 'piecewise', heurisch: false })), '-2.4*exp(8*x) - 12.0*exp(5*x)', [x], { fn: 'integrate', input: '(-19.2*exp(4*x) - 60*exp(x))*exp(4*x)' })).toBe(true);
+    expect(equivalent(sympyStr(integrate(new Mul([new Add([new Mul([Rational.of(-60n, 1n, { gcd: 1n }), new Pow(E, x)]), new Mul([Float.fromPrec({ man: -5404319552844595n, exp: -48n }, 53), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))])]), new Pow(E, new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]))]), x, undefined, { conds: 'piecewise', heurisch: false })), '-2.4*exp(8*x) - 12.0*exp(5*x)', [x], { fn: 'integrate', input: '(-19.2*exp(4*x) - 60*exp(x))*exp(4*x)' })).toBe(true);
   });
   it("test_issue_4968:1469", () => {
     const x = new Sym('x');
@@ -1961,10 +1961,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     expect(sympyStr(integrate(integrate(integrate(new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, y, z]), Rational.of(-2n, 1n, { gcd: 1n })), x, [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }), y, [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }), z, [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('-4*log(4) - 6*log(2) + 9*log(3)');
   });
   it("test_issue_14144:1524", () => {
-    expect(sympyStr(Lt(new Float({ man: 118585919n, exp: -50n }, 53), new Float(0.000001)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 118585919n, exp: -50n }, 53), new Float(0.000001)))).toBe('True');
   });
   it("test_issue_14144:1525", () => {
-    expect(sympyStr(Lt(new Float({ man: 2370652263n, exp: -53n }, 53), new Float(0.000001)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2370652263n, exp: -53n }, 53), new Float(0.000001)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   assert integrate(exp(I*x)*log(x), x).has(Ei)
@@ -2518,7 +2518,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   });
   it("test_issue_20782:2081", () => {
     const x = new Sym('x');
-    expect(sympyStr(integrate(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('0');
+    expect(sympyStr(integrate(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('0');
   });
   it("test_issue_20782:2082", () => {
     const x = new Sym('x');
@@ -2526,19 +2526,19 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   });
   it("test_issue_20782:2083", () => {
     const x = new Sym('x');
-    expect(sympyStr(integrate(piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false }), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('0');
+    expect(sympyStr(integrate(piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false }), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false }))).toBe('0');
   });
   it("test_issue_20782:2084", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(integrate(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false })), '1.0', [x], { fn: 'integrate', input: 'Piecewise((0, x < 0), (1, True)) - Piecewise((0, x < 1.0), (1, True))' })).toBe(true);
+    expect(equivalent(sympyStr(integrate(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false })), '1.0', [x], { fn: 'integrate', input: 'Piecewise((0, x < 0), (1, True)) - Piecewise((0, x < 1.0), (1, True))' })).toBe(true);
   });
   it("test_issue_20782:2085", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(integrate(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false })), '-1.0', [x], { fn: 'integrate', input: '-Piecewise((0, x < 0), (1, True)) + Piecewise((0, x < 1.0), (1, True))' })).toBe(true);
+    expect(equivalent(sympyStr(integrate(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, Rational.of(1n, 1n, { gcd: 1n })], { conds: 'piecewise', heurisch: false })), '-1.0', [x], { fn: 'integrate', input: '-Piecewise((0, x < 0), (1, True)) + Piecewise((0, x < 1.0), (1, True))' })).toBe(true);
   });
   it("test_issue_20781:2093", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(integrate(new Add([piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Rational.of(1n, 1n, { gcd: 1n }), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, new Float({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, x], { conds: 'piecewise', heurisch: false })), '2*x - Min(1.0, x) - Min(x, Max(1.0, 1))', [x], { fn: 'integrate', input: 'Piecewise((0, x < 1), (1, True)) + Piecewise((0, x < 1.0), (1, True))' })).toBe(true);
+    expect(equivalent(sympyStr(integrate(new Add([piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Rational.of(1n, 1n, { gcd: 1n }), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false }), piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(x, Float.fromPrec({ man: 1n, exp: 0n }, 53), '<', { evaluate: false })], [Rational.of(1n, 1n, { gcd: 1n }), true], { evaluate: false })]), x, [S.NegativeInfinity, x], { conds: 'piecewise', heurisch: false })), '2*x - Min(1.0, x) - Min(x, Max(1.0, 1))', [x], { fn: 'integrate', input: 'Piecewise((0, x < 1), (1, True)) + Piecewise((0, x < 1.0), (1, True))' })).toBe(true);
   });
   it("test_issue_20781:2096", () => {
     const x = new Sym('x');
@@ -2554,7 +2554,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   });
   it("test_issue_25886:2129", () => {
     const y = new Sym('y');
-    expect(isSame(new Add([new Mul([new Float({ man: -5128485593553671n, exp: -52n }, 53), new Pow(E, new Mul([new Float({ man: 4220317180488991n, exp: -52n }, 53), I]))]), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Add([new Float({ man: 5128485593553671n, exp: -52n }, 53), new Mul([new Float({ man: 4805896982676935n, exp: -52n }, 53), I]), new Mul([new Float({ man: -4805896982676935n, exp: -52n }, 53), I, y])]), new Pow(E, new Mul([new Float({ man: 4220317180488991n, exp: -52n }, 53), I, y]))])]), new Add([new Mul([new Float({ man: -5128485593553673n, exp: -52n }, 53), new Pow(E, new Mul([new Float({ man: 4220317180488991n, exp: -52n }, 53), I]))]), new Mul([new Add([new Float({ man: 5128485593553673n, exp: -52n }, 53), new Mul([new Float({ man: 4805896982676935n, exp: -52n }, 53), I]), new Mul([new Float({ man: -4805896982676935n, exp: -52n }, 53), I, y])]), new Pow(E, new Mul([new Float({ man: 4220317180488991n, exp: -52n }, 53), I, y]))])]), pyIsClose)).toBe(false);
+    expect(isSame(new Add([new Mul([Float.fromPrec({ man: -5128485593553671n, exp: -52n }, 53), new Pow(E, new Mul([Float.fromPrec({ man: 4220317180488991n, exp: -52n }, 53), I]))]), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Add([Float.fromPrec({ man: 5128485593553671n, exp: -52n }, 53), new Mul([Float.fromPrec({ man: 4805896982676935n, exp: -52n }, 53), I]), new Mul([Float.fromPrec({ man: -4805896982676935n, exp: -52n }, 53), I, y])]), new Pow(E, new Mul([Float.fromPrec({ man: 4220317180488991n, exp: -52n }, 53), I, y]))])]), new Add([new Mul([Float.fromPrec({ man: -5128485593553673n, exp: -52n }, 53), new Pow(E, new Mul([Float.fromPrec({ man: 4220317180488991n, exp: -52n }, 53), I]))]), new Mul([new Add([Float.fromPrec({ man: 5128485593553673n, exp: -52n }, 53), new Mul([Float.fromPrec({ man: 4805896982676935n, exp: -52n }, 53), I]), new Mul([Float.fromPrec({ man: -4805896982676935n, exp: -52n }, 53), I, y])]), new Pow(E, new Mul([Float.fromPrec({ man: 4220317180488991n, exp: -52n }, 53), I, y]))])]), pyIsClose)).toBe(false);
   });
   it("test_old_issues:2135", () => {
     const x = new Sym('x');
@@ -2573,7 +2573,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     expect(sympyStr(simplify(Rational.of(0n, 1n, { gcd: 1n }), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
   it("test_definite_integral_with_floats_issue_27231:2178", () => {
-    expect(sympyStr(Lt(new Float({ man: 6469597n, exp: -51n }, 53), new Float(1e-8)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 6469597n, exp: -51n }, 53), new Float(1e-8)))).toBe('True');
   });
   it("test_issue_27374:2187", () => {
     const [b, a] = symbols('b a');

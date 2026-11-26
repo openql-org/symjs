@@ -176,7 +176,7 @@ it('prints unevaluated denominators, bound variables and singleton tuple signatu
 it('restores precision after formatting a nested expression', async () => {
   const { withFullPrec } = await import('../../src/printing/str');
   expect(withFullPrec(false, () => str(new Float(1.5)))).toBe('1.5');
-  expect(sj.sstr(new Float(1, 3), { min: 0 })).toBe('0.e+0');
+  expect(sj.sstr(Float.fromPrec(1, 3), { min: 0 })).toBe('0.e+0');
 });
 
 it('groups low-precedence infix functions even with a negative coefficient', () => {

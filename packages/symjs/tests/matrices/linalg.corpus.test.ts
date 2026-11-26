@@ -544,7 +544,7 @@ describe("doctests of sympy.matrices.reductions", () => {
     expect(sympyMatches(rref(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [x, add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(-1n, 1n, { gcd: 1n }))))]]), {}), '(Matrix([\n[1, 0],\n[0, 1]]), (0, 1))', 'tt')).toBe(true);
   });
   it("m.rref() (2)", () => {
-    expect(sympyMatches(rref(Matrix.of([[new Float({ man: 8106479329266893n, exp: -53n }, 53), new Float({ man: -3602879701896397n, exp: -55n }, 53), new Float({ man: -3602879701896397n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [new Float({ man: -3602879701896397n, exp: -52n }, 53), new Float({ man: 8106479329266893n, exp: -53n }, 53), new Float({ man: -3602879701896397n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [new Float({ man: -3602879701896397n, exp: -55n }, 53), new Float({ man: -3602879701896397n, exp: -52n }, 53), new Float({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })]]), {}), '(Matrix([\n[1, 0, 0, 0],\n[0, 1, 0, 0],\n[0, 0, 1, 0]]), (0, 1, 2))', 'tt')).toBe(true);
+    expect(sympyMatches(rref(Matrix.of([[Float.fromPrec({ man: 8106479329266893n, exp: -53n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Float.fromPrec({ man: -3602879701896397n, exp: -52n }, 53), Float.fromPrec({ man: 8106479329266893n, exp: -53n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -52n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })]]), {}), '(Matrix([\n[1, 0, 0, 0],\n[0, 1, 0, 0],\n[0, 0, 1, 0]]), (0, 1, 2))', 'tt')).toBe(true);
   });
   // a function that did not come from the library
   //   m.rref(iszerofunc=lambda x:abs(x)<1e-9)
@@ -906,7 +906,7 @@ describe("doctests of sympy.matrices.matrices", () => {
     expect(sympyMatches(rref(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [x, add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(-1n, 1n, { gcd: 1n }))))]]), {}), '(Matrix([\n[1, 0],\n[0, 1]]), (0, 1))', 'tt')).toBe(true);
   });
   it("m.rref() (2)", () => {
-    expect(sympyMatches(rref(Matrix.of([[new Float({ man: 8106479329266893n, exp: -53n }, 53), new Float({ man: -3602879701896397n, exp: -55n }, 53), new Float({ man: -3602879701896397n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [new Float({ man: -3602879701896397n, exp: -52n }, 53), new Float({ man: 8106479329266893n, exp: -53n }, 53), new Float({ man: -3602879701896397n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [new Float({ man: -3602879701896397n, exp: -55n }, 53), new Float({ man: -3602879701896397n, exp: -52n }, 53), new Float({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })]]), {}), '(Matrix([\n[1, 0, 0, 0],\n[0, 1, 0, 0],\n[0, 0, 1, 0]]), (0, 1, 2))', 'tt')).toBe(true);
+    expect(sympyMatches(rref(Matrix.of([[Float.fromPrec({ man: 8106479329266893n, exp: -53n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Float.fromPrec({ man: -3602879701896397n, exp: -52n }, 53), Float.fromPrec({ man: 8106479329266893n, exp: -53n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: -3602879701896397n, exp: -52n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(0n, 1n, { gcd: 1n })]]), {}), '(Matrix([\n[1, 0, 0, 0],\n[0, 1, 0, 0],\n[0, 0, 1, 0]]), (0, 1, 2))', 'tt')).toBe(true);
   });
   // a function that did not come from the library
   //   m.rref(iszerofunc=lambda x:abs(x)<1e-9)
@@ -2140,7 +2140,7 @@ describe("sympy/matrices/tests/test_eigen.py", () => {
     expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).eigenvals(true, false)).toThrow(NonSquareMatrixError);
   });
   it("test_float_eigenvals:157", () => {
-    expect(sympyStr(Lt(new Float({ man: 5119780635049493n, exp: -264n }, 53), new Float(1e-9)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5119780635049493n, exp: -264n }, 53), new Float(1e-9)))).toBe('True');
   });
   it("test_float_eigenvals:157 (2)", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-9)))).toBe('True');
@@ -2795,7 +2795,7 @@ describe("sympy/matrices/tests/test_eigen.py", () => {
     expect(sympyStr(at(diagonalize(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]), false), 1))).toBe('Matrix([[-I, 0], [0, I]])');
   });
   it("test_diagonalize:392", () => {
-    expect(sympyStr(at(diagonalize(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53)], [new Float({ man: 1n, exp: -1n }, 53), Rational.of(0n, 1n, { gcd: 1n })]]), false), 1))).toBe('Matrix([[-0.500000000000000, 0], [0, 0.500000000000000]])');
+    expect(sympyStr(at(diagonalize(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53)], [Float.fromPrec({ man: 1n, exp: -1n }, 53), Rational.of(0n, 1n, { gcd: 1n })]]), false), 1))).toBe('Matrix([[-0.500000000000000, 0], [0, 0.500000000000000]])');
   });
   it("test_is_diagonalizable:403", () => {
     const [a, c, b] = symbols('a c b');
@@ -2993,10 +2993,10 @@ describe("sympy/matrices/tests/test_eigen.py", () => {
     expect(sympyStr(isIndefinite(Matrix.of([[a, Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), b]])))).toBe('True');
   });
   it("test_definite:579", () => {
-    expect(sympyStr(isPositiveDefinite(Matrix.of([[new Float({ man: 6577496032771681n, exp: -58n }, 53), new Float({ man: 5980768534804029n, exp: -60n }, 53), new Float({ man: -5354141173930545n, exp: -56n }, 53), new Float({ man: -8175773657580939n, exp: -60n }, 53)], [new Float({ man: 5980768534804029n, exp: -60n }, 53), new Float({ man: 5030273767261461n, exp: -57n }, 53), new Float({ man: 5983071672194703n, exp: -56n }, 53), new Float({ man: 5376024618001449n, exp: -61n }, 53)], [new Float({ man: -5354141173930545n, exp: -56n }, 53), new Float({ man: 5983071672194703n, exp: -56n }, 53), new Float({ man: 2608927976552157n, exp: -51n }, 53), new Float({ man: 6131364131470847n, exp: -54n }, 53)], [new Float({ man: -8175773657580939n, exp: -60n }, 53), new Float({ man: 5376024618001449n, exp: -61n }, 53), new Float({ man: 6131364131470847n, exp: -54n }, 53), new Float({ man: 8360010774966305n, exp: -53n }, 53)]])))).toBe('True');
+    expect(sympyStr(isPositiveDefinite(Matrix.of([[Float.fromPrec({ man: 6577496032771681n, exp: -58n }, 53), Float.fromPrec({ man: 5980768534804029n, exp: -60n }, 53), Float.fromPrec({ man: -5354141173930545n, exp: -56n }, 53), Float.fromPrec({ man: -8175773657580939n, exp: -60n }, 53)], [Float.fromPrec({ man: 5980768534804029n, exp: -60n }, 53), Float.fromPrec({ man: 5030273767261461n, exp: -57n }, 53), Float.fromPrec({ man: 5983071672194703n, exp: -56n }, 53), Float.fromPrec({ man: 5376024618001449n, exp: -61n }, 53)], [Float.fromPrec({ man: -5354141173930545n, exp: -56n }, 53), Float.fromPrec({ man: 5983071672194703n, exp: -56n }, 53), Float.fromPrec({ man: 2608927976552157n, exp: -51n }, 53), Float.fromPrec({ man: 6131364131470847n, exp: -54n }, 53)], [Float.fromPrec({ man: -8175773657580939n, exp: -60n }, 53), Float.fromPrec({ man: 5376024618001449n, exp: -61n }, 53), Float.fromPrec({ man: 6131364131470847n, exp: -54n }, 53), Float.fromPrec({ man: 8360010774966305n, exp: -53n }, 53)]])))).toBe('True');
   });
   it("test_definite:580", () => {
-    expect(sympyStr(isPositiveSemidefinite(Matrix.of([[new Float({ man: 6577496032771681n, exp: -58n }, 53), new Float({ man: 5980768534804029n, exp: -60n }, 53), new Float({ man: -5354141173930545n, exp: -56n }, 53), new Float({ man: -8175773657580939n, exp: -60n }, 53)], [new Float({ man: 5980768534804029n, exp: -60n }, 53), new Float({ man: 5030273767261461n, exp: -57n }, 53), new Float({ man: 5983071672194703n, exp: -56n }, 53), new Float({ man: 5376024618001449n, exp: -61n }, 53)], [new Float({ man: -5354141173930545n, exp: -56n }, 53), new Float({ man: 5983071672194703n, exp: -56n }, 53), new Float({ man: 2608927976552157n, exp: -51n }, 53), new Float({ man: 6131364131470847n, exp: -54n }, 53)], [new Float({ man: -8175773657580939n, exp: -60n }, 53), new Float({ man: 5376024618001449n, exp: -61n }, 53), new Float({ man: 6131364131470847n, exp: -54n }, 53), new Float({ man: 8360010774966305n, exp: -53n }, 53)]])))).toBe('True');
+    expect(sympyStr(isPositiveSemidefinite(Matrix.of([[Float.fromPrec({ man: 6577496032771681n, exp: -58n }, 53), Float.fromPrec({ man: 5980768534804029n, exp: -60n }, 53), Float.fromPrec({ man: -5354141173930545n, exp: -56n }, 53), Float.fromPrec({ man: -8175773657580939n, exp: -60n }, 53)], [Float.fromPrec({ man: 5980768534804029n, exp: -60n }, 53), Float.fromPrec({ man: 5030273767261461n, exp: -57n }, 53), Float.fromPrec({ man: 5983071672194703n, exp: -56n }, 53), Float.fromPrec({ man: 5376024618001449n, exp: -61n }, 53)], [Float.fromPrec({ man: -5354141173930545n, exp: -56n }, 53), Float.fromPrec({ man: 5983071672194703n, exp: -56n }, 53), Float.fromPrec({ man: 2608927976552157n, exp: -51n }, 53), Float.fromPrec({ man: 6131364131470847n, exp: -54n }, 53)], [Float.fromPrec({ man: -8175773657580939n, exp: -60n }, 53), Float.fromPrec({ man: 5376024618001449n, exp: -61n }, 53), Float.fromPrec({ man: 6131364131470847n, exp: -54n }, 53), Float.fromPrec({ man: 8360010774966305n, exp: -53n }, 53)]])))).toBe('True');
   });
   it("test_definite:581", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5974,19 +5974,19 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
     expect(sympyStr(rank(Matrix.of([[a_x, a_y, new Mul([a_x, t_0]), new Mul([a_y, t_0]), Rational.of(0n, 1n, { gcd: 1n })], [b_x, b_y, new Mul([b_x, t_0]), new Mul([b_y, t_0]), Rational.of(0n, 1n, { gcd: 1n })], [c_x, c_y, new Mul([c_x, t_0]), new Mul([c_y, t_0]), Rational.of(1n, 1n, { gcd: 1n })], [d_x, d_y, new Mul([d_x, t_0]), new Mul([d_y, t_0]), Rational.of(1n, 1n, { gcd: 1n })], [e_x, e_y, new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), e_x, t_0]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), e_x, t_1])]), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), e_y, t_0]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), e_y, t_1])]), Rational.of(0n, 1n, { gcd: 1n })]]), {}))).toBe('4');
   });
   it("test_partial_pivoting:2929", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -52n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -52n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_partial_pivoting:2944", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -50n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -50n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_partial_pivoting:2945", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -50n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -50n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_iszero_substitution:2957", () => {
-    expect(sympyStr(Lt(new Float({ man: 5n, exp: -53n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 5n, exp: -53n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_iszero_substitution:2959", () => {
-    expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: -5428996811076761n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: -3208043570181723n, exp: -52n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).get(2, 2))).toBe('0');
+    expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: -5428996811076761n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: -3208043570181723n, exp: -52n }, 53), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).get(2, 2))).toBe('0');
   });
   // a function that did not come from the library
   //   assert m1.rank(simplify=True, iszerofunc=Z) == 1

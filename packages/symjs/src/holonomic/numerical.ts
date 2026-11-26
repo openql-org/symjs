@@ -122,8 +122,8 @@ function toNum(e: Expr): Num {
 /** SymPy sympify of a result: an Integer for an int, Floats otherwise (no imaginary part when it is zero). */
 function fromNum(a: Num): Expr {
   if (a.int) return Rational.of(a.re.man * 2n ** BigInt(a.re.exp));
-  const re = new Float(a.re, PREC);
-  return isRealNum(a) ? re : add(re, mul(new Float(a.im, PREC), S.I));
+  const re = Float.fromPrec(a.re, PREC);
+  return isRealNum(a) ? re : add(re, mul(Float.fromPrec(a.im, PREC), S.I));
 }
 
 /** p/q as SymPy computes the quotient of its sums of terms: Rational or Float division, or evalf of p*q**-1 for a complex q. */

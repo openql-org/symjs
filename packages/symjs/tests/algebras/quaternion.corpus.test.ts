@@ -258,7 +258,7 @@ describe("sympy/algebras/tests/test_quaternion.py", () => {
     expect(sympyStr(Quaternion(new Add([new Mul([a, w]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), b, x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), c, y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), d, z])]), new Add([new Mul([a, x]), new Mul([b, w]), new Mul([c, z]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), d, y])]), new Add([new Mul([a, y]), new Mul([c, w]), new Mul([d, x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), b, z])]), new Add([new Mul([a, z]), new Mul([b, y]), new Mul([d, w]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), c, x])]), { realField: true, norm: new Pow(new Add([new Pow(a, Rational.of(2n, 1n, { gcd: 1n })), new Pow(b, Rational.of(2n, 1n, { gcd: 1n })), new Pow(c, Rational.of(2n, 1n, { gcd: 1n })), new Pow(d, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n })) }).norm())).toBe('sqrt(a**2 + b**2 + c**2 + d**2)');
   });
   it("test_issue_25254:58", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -52n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -52n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_to_and_from_Matrix:65", () => {
     expect(sympyStr(Quaternion(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { realField: true }).isZeroQuaternion())).toBe('True');

@@ -388,7 +388,7 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
   });
   it("test_RR:340", () => {
     const x = new Sym('x');
-    expect(sympyStr(heurisch(new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([new Float({ man: 1n, exp: -2n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n })), x, { hints: [] }))).toBe('0.5*x*sqrt(0.25*x**2 + 1) + 1.0*asinh(0.5*x)');
+    expect(sympyStr(heurisch(new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 1n, exp: -2n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n })), x, { hints: [] }))).toBe('0.5*x*sqrt(0.25*x**2 + 1) + 1.0*asinh(0.5*x)');
   });
   it("test_issue_22527:361", () => {
     const [t, R] = symbols('t R');
@@ -415,7 +415,7 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
     const s = new Sym('s', { real: true, positive: true });
     const k10 = new Sym('k10', { real: true, positive: true });
     const t = new Sym('t', { real: true, positive: true });
-    expect(sympyStr(integrate(new Mul([k01, piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(s, new Float({ man: 1n, exp: -1n }, 53), '<', { evaluate: false })], [new Add([new Float({ man: 3375n, exp: 3n }, 53), new Mul([new Float({ man: -1656153725800091n, exp: -36n }, 53), new Pow(E, new Mul([Rational.of(-1n, 120n, { gcd: 1n }), s]))]), new Mul([new Float({ man: -3794924620903353n, exp: -39n }, 53), new Pow(E, new Mul([new Float({ man: -7505999378950827n, exp: -52n }, 53), s]))])]), Relational(s, Rational.of(83n, 100n, { gcd: 1n }), '<', { evaluate: false })], [new Add([new Mul([new Float({ man: 4670147401364563n, exp: -46n }, 53), new Pow(E, new Mul([Rational.of(-1n, 120n, { gcd: 1n }), s]))]), new Mul([new Float({ man: 5565279861713327n, exp: -40n }, 53), new Pow(E, new Mul([new Float({ man: -7505999378950827n, exp: -52n }, 53), s]))])]), true], { evaluate: false }), new Pow(E, new Mul([k10, s])), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), k10, t]))]), s, [Rational.of(0n, 1n, { gcd: 1n }), t], { conds: 'piecewise', heurisch: false }))).not.toBe('None');
+    expect(sympyStr(integrate(new Mul([k01, piecewise([Rational.of(0n, 1n, { gcd: 1n }), Relational(s, Float.fromPrec({ man: 1n, exp: -1n }, 53), '<', { evaluate: false })], [new Add([Float.fromPrec({ man: 3375n, exp: 3n }, 53), new Mul([Float.fromPrec({ man: -1656153725800091n, exp: -36n }, 53), new Pow(E, new Mul([Rational.of(-1n, 120n, { gcd: 1n }), s]))]), new Mul([Float.fromPrec({ man: -3794924620903353n, exp: -39n }, 53), new Pow(E, new Mul([Float.fromPrec({ man: -7505999378950827n, exp: -52n }, 53), s]))])]), Relational(s, Rational.of(83n, 100n, { gcd: 1n }), '<', { evaluate: false })], [new Add([new Mul([Float.fromPrec({ man: 4670147401364563n, exp: -46n }, 53), new Pow(E, new Mul([Rational.of(-1n, 120n, { gcd: 1n }), s]))]), new Mul([Float.fromPrec({ man: 5565279861713327n, exp: -40n }, 53), new Pow(E, new Mul([Float.fromPrec({ man: -7505999378950827n, exp: -52n }, 53), s]))])]), true], { evaluate: false }), new Pow(E, new Mul([k10, s])), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), k10, t]))]), s, [Rational.of(0n, 1n, { gcd: 1n }), t], { conds: 'piecewise', heurisch: false }))).not.toBe('None');
   });
   it("test_heurisch_issue_26922:417", () => {
     const C = new Sym('C', { real: true });

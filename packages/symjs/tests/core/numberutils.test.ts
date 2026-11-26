@@ -226,7 +226,7 @@ it('inverts a numeric expression only for a modulus greater than one', () => {
 });
 
 it('converts a high-precision dyadic float without a binary64 round trip', () => {
-  const exact = new sj.Float({ man: 2n ** 70n + 1n, exp: -70n }, 80);
+  const exact = sj.Float.fromPrec({ man: 2n ** 70n + 1n, exp: -70n }, 80);
   expect(rationalFromString('1').key).not.toBe(sj.rationalFromFloat(exact).key);
   expect(sj.rationalFromFloat(exact).key).toBe(sj.Rational.of(2n ** 70n + 1n, 2n ** 70n).key);
 });

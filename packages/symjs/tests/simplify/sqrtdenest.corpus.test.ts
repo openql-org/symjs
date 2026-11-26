@@ -44,10 +44,10 @@ describe("sympy/simplify/tests/test_sqrtdenest.py", () => {
     expect(sympyStr(sqrtdenest(new Pow(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('sqrt(2) + sqrt(3)');
   });
   it("test_sqrtdenest:26 (2)", () => {
-    expect(sympyStr(sqrtdenest(new Pow(new Add([new Float({ man: 5n, exp: 0n }, 53), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('sqrt(2*sqrt(6) + 5.0)');
+    expect(sympyStr(sqrtdenest(new Pow(new Add([Float.fromPrec({ man: 5n, exp: 0n }, 53), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('sqrt(2*sqrt(6) + 5.0)');
   });
   it("test_sqrtdenest:26 (3)", () => {
-    expect(sympyStr(sqrtdenest(new Pow(new Add([new Float({ man: 5n, exp: 0n }, 53), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('sqrt(5.0 + 4*sqrt(2) + 4*sqrt(3))');
+    expect(sympyStr(sqrtdenest(new Pow(new Add([Float.fromPrec({ man: 5n, exp: 0n }, 53), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('sqrt(5.0 + 4*sqrt(2) + 4*sqrt(3))');
   });
   it("test_sqrtdenest:26 (4)", () => {
     expect(sympyStr(sqrtdenest(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n }))))).toBe('2**(1/4)');

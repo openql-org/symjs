@@ -60,9 +60,9 @@ it('compiles registered numerical extensions and evaluates their substituted par
 afterEach(() => C.clearConstantCache());
 
 it('is_comparable requires a real value with significant bits', () => {
-  expect(sj.isComparable(new sj.Float(1, 1))).toBe(false);
-  expect(sj.isComparable(new sj.Float(0, 1))).toBe(false);
-  expect(sj.isComparable(new sj.Float(1, 2))).toBe(true);
+  expect(sj.isComparable(sj.Float.fromPrec(1, 1))).toBe(false);
+  expect(sj.isComparable(sj.Float.fromPrec(0, 1))).toBe(false);
+  expect(sj.isComparable(sj.Float.fromPrec(1, 2))).toBe(true);
   const cancellation = parse('cos(1)**2 + sin(1)**2 - 1');
   const e = parse('2**pi*(1 + 2**pi)');
   for (const v of [sj.S.Zero, sj.S.One, sj.S.Pi, sj.S.Infinity, sj.S.NegativeInfinity, parse('cos(1)'), parse('exp(-1000)'), parse('I*exp_polar(I*pi/2)'), sj.add(1, cancellation), parse('sqrt(2) + 1e-30 - sqrt(2)')]) {

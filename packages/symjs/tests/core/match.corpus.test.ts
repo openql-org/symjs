@@ -923,7 +923,7 @@ describe("sympy/core/tests/test_match.py", () => {
     expect(sympyStr(match(Rational.of(0n, 1n, { gcd: 1n }), new Pow(new Wild('a', { exclude: [] }), Rational.of(-1n, 1n, { gcd: 1n })), { old: false }))).toBe('None');
   });
   it("test_issue_4559:628", () => {
-    expect(sympyStr(match(Rational.of(0n, 1n, { gcd: 1n }), new Pow(new Wild('a', { exclude: [] }), new Float({ man: 5404319552844595n, exp: -54n }, 53)), { old: false }))).toBe('None');
+    expect(sympyStr(match(Rational.of(0n, 1n, { gcd: 1n }), new Pow(new Wild('a', { exclude: [] }), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)), { old: false }))).toBe('None');
   });
   // the arguments do not type-check against the public API
   //   assert e.match(1/a) == {a: 1/e}

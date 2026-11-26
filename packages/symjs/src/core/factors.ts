@@ -534,7 +534,7 @@ function termContent(a: Expr, b: Expr, multiple: boolean): Expr {
   }
   if (a instanceof Float || b instanceof Float) {
     const prec = Math.max(a instanceof Float ? a.prec : 0, b instanceof Float ? b.prec : 0);
-    return multiple ? mul(a, b) : new Float(1, prec);
+    return multiple ? mul(a, b) : Float.fromPrec(1, prec);
   }
   throw new TypeError('Term coefficients must be real numbers');
 }

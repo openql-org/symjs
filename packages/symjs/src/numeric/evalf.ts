@@ -384,7 +384,7 @@ function specialPart(p: MpPart, prec: number): Expr {
   if (p === 'inf') return S.Infinity;
   if (p === '-inf') return S.NegativeInfinity;
   if (p === 'nan') return S.NaN;
-  return F.isZero(p) ? S.Zero : new Float(p, prec);
+  return F.isZero(p) ? S.Zero : Float.fromPrec(p, prec);
 }
 
 /** Evaluates an expression numerically at a target precision of `prec` bits. */

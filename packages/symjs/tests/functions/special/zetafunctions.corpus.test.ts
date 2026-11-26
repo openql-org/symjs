@@ -231,7 +231,7 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     expect(sympyStr(fn('zeta', [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n })], { evaluate: true }))).toBe('5/2');
   });
   it("test_zeta_eval:78", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 354784576873934436407n, exp: -68n }, 70), new Float({ man: 354784576873934436407n, exp: -68n }, 70), new Float(1e-19)))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 354784576873934436407n, exp: -68n }, 70), Float.fromPrec({ man: 354784576873934436407n, exp: -68n }, 70), new Float(1e-19)))).toBe('True');
   });
   it("test_zeta_series:83", () => {
     const [x, a, z] = symbols('x a z');
@@ -331,19 +331,19 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
   });
   it("test_derivatives:135", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(fn('zeta', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), x]), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('zeta', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), x]), x))).toBe('True');
   });
   it("test_derivatives:136", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('polylog', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('polylog', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_derivatives:137", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(fn('lerchphi', [new Add([new Float({ man: 5450642634726703n, exp: -51n }, 53), new Mul([new Float({ man: -2171484867091757n, exp: -52n }, 53), I])]), new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), x]), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('lerchphi', [new Add([Float.fromPrec({ man: 5450642634726703n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -2171484867091757n, exp: -52n }, 53), I])]), new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), x]), x))).toBe('True');
   });
   it("test_derivatives:138", () => {
     const x = new Sym('x');
-    expect(sympyStr(testDerivativeNumerically(fn('lerchphi', [x, new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), new Add([new Float({ man: 5450642634726703n, exp: -51n }, 53), new Mul([new Float({ man: -2171484867091757n, exp: -52n }, 53), I])])]), x))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('lerchphi', [x, new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), new Add([Float.fromPrec({ man: 5450642634726703n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -2171484867091757n, exp: -52n }, 53), I])])]), x))).toBe('True');
   });
   // the error class ArgumentIndexError is not public
   //   raises(ArgumentIndexError, lambda: lerchphi(c, b, x).fdiff(2))
@@ -398,7 +398,7 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     expect(sympyStr(series(fn('polylog', [Rational.of(3n, 2n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), z])]), z, Rational.of(0n, 1n, { gcd: 1n }), 5, '+', {}))).toBe('-z + sqrt(2)*z**2/4 - sqrt(3)*z**3/9 + z**4/8 + O(z**5)');
   });
   it("test_issue_8404:186", () => {
-    expect(sympyStr(Lt(new Float({ man: 4895412794953757n, exp: -64n }, 53), new Float(0.001)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4895412794953757n, exp: -64n }, 53), new Float(0.001)))).toBe('True');
   });
   it("test_polylog_values:191", () => {
     expect(sympyStr(fn('polylog', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]))).toBe('pi**2/4 - I*pi*log(2)');
@@ -420,13 +420,13 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     expect(sympyStr(fn('stieltjes', [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]))).toBe('EulerGamma');
   });
   it("test_stieltjes_evalf:250", () => {
-    expect(sympyStr(Lt(new Float({ man: 4060143n, exp: -52n }, 53), new Float(1e-9)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4060143n, exp: -52n }, 53), new Float(1e-9)))).toBe('True');
   });
   it("test_stieltjes_evalf:251", () => {
-    expect(sympyStr(Lt(new Float({ man: 96483n, exp: -52n }, 53), new Float(1e-9)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 96483n, exp: -52n }, 53), new Float(1e-9)))).toBe('True');
   });
   it("test_stieltjes_evalf:252", () => {
-    expect(sympyStr(Lt(new Float({ man: 34852581n, exp: -56n }, 53), new Float(1e-9)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 34852581n, exp: -56n }, 53), new Float(1e-9)))).toBe('True');
   });
   it("test_issue_10475:260", () => {
     expect(sympyStr(isFinite(fn('zeta', [new Add([Rational.of(2n, 1n, { gcd: 1n }), I])])))).toBe('True');

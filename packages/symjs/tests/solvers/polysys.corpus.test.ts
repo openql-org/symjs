@@ -266,19 +266,19 @@ describe("sympy/solvers/tests/test_polysys.py", () => {
   });
   it("test_solve_issue_3686:186", () => {
     const [x, y] = symbols('x y');
-    expect(pyLen(solvePolySystem([new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(1n, 250000n, { gcd: 1n }), new Pow(new Add([Rational.of(-5n, 1n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 250000n, { gcd: 1n }), new Pow(new Add([new Float({ man: -1n, exp: -1n }, 53), y]), Rational.of(2n, 1n, { gcd: 1n }))])]), x], [x, y], { rationalOnly: false, strict: false, distinguishInconsistent: true }))).toBe(2);
+    expect(pyLen(solvePolySystem([new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(1n, 250000n, { gcd: 1n }), new Pow(new Add([Rational.of(-5n, 1n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 250000n, { gcd: 1n }), new Pow(new Add([Float.fromPrec({ man: -1n, exp: -1n }, 53), y]), Rational.of(2n, 1n, { gcd: 1n }))])]), x], [x, y], { rationalOnly: false, strict: false, distinguishInconsistent: true }))).toBe(2);
   });
   it("test_solve_issue_3686:187", () => {
     expect(sympyStr(Rational.of(0n, 1n, { gcd: 1n }))).toBe('0');
   });
   it("test_solve_issue_3686:188", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: -1098357139192377n, exp: -41n }, 53), new Float(-499.474999374969), new Float(1000000000000)))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: -1098357139192377n, exp: -41n }, 53), new Float(-499.474999374969), new Float(1000000000000)))).toBe('True');
   });
   it("test_solve_issue_3686:189", () => {
     expect(sympyStr(Rational.of(0n, 1n, { gcd: 1n }))).toBe('0');
   });
   it("test_solve_issue_3686:190", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 1100556162447929n, exp: -41n }, 53), new Float(500.474999374969), new Float(1000000000000)))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 1100556162447929n, exp: -41n }, 53), new Float(500.474999374969), new Float(1000000000000)))).toBe('True');
   });
   it("test_factor_system:195", () => {
     const x = new Sym('x');

@@ -304,7 +304,7 @@ describe("sympy/core/tests/test_exprtools.py", () => {
   });
   it("test_Factors:88", () => {
     const x = new Sym('x');
-    expect(sympyStr(new Factors(new Pow(new Float({ man: -1n, exp: 1n }, 53), x)))).toBe('Factors({-2.00000000000000: x})');
+    expect(sympyStr(new Factors(new Pow(Float.fromPrec({ man: -1n, exp: 1n }, 53), x)))).toBe('Factors({-2.00000000000000: x})');
   });
   it("test_Factors:89", () => {
     expect(sympyStr(new Factors(Rational.of(-2n, 1n, { gcd: 1n })))).toBe('Factors({-1: 1, 2: 1})');

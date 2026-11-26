@@ -267,7 +267,7 @@ describe("doctests of sympy.functions.special.bessel", () => {
     expect(sympyStr(rewrite(jn(nu, z), 'bessely', { pattern: [], deep: true, hints: {} }))).toBe('(-1)**nu*sqrt(2)*sqrt(pi)*sqrt(1/z)*bessely(-nu - 1/2, z)/2');
   });
   it("jn(2, 5.2+0.3j).evalf(20)", () => {
-    expect(equivalent(sympyStr(jn(Rational.of(2n, 1n, { gcd: 1n }), add(new Float({ man: 5854679515581645n, exp: -50n }, 53), mul(new Float({ man: 5404319552844595n, exp: -54n }, 53), I))).evalf(20, {})), '0.099419756723640347144 - 0.054525080242173564087*I', [], { fn: '.evalf', input: 'jn(2, 5.2 + 0.3*I)' })).toBe(true);
+    expect(equivalent(sympyStr(jn(Rational.of(2n, 1n, { gcd: 1n }), add(Float.fromPrec({ man: 5854679515581645n, exp: -50n }, 53), mul(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), I))).evalf(20, {})), '0.099419756723640347144 - 0.054525080242173564087*I', [], { fn: '.evalf', input: 'jn(2, 5.2 + 0.3*I)' })).toBe(true);
   });
   it("jn_zeros(2, 4, dps=5)", () => {
     const v1 = jnZeros(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { dps: Rational.of(5n, 1n, { gcd: 1n }) });
@@ -323,34 +323,34 @@ describe("doctests of sympy.functions.special.bessel", () => {
     expect(sympyStr(rewrite(yn(nu, z), 'bessely', { pattern: [], deep: true, hints: {} }))).toBe('sqrt(2)*sqrt(pi)*sqrt(1/z)*bessely(nu + 1/2, z)/2');
   });
   it("yn(2, 5.2+0.3j).evalf(20)", () => {
-    expect(equivalent(sympyStr(yn(Rational.of(2n, 1n, { gcd: 1n }), add(new Float({ man: 5854679515581645n, exp: -50n }, 53), mul(new Float({ man: 5404319552844595n, exp: -54n }, 53), I))).evalf(20, {})), '0.18525034196069723006 + 0.014895573969924818347*I', [], { fn: '.evalf', input: 'yn(2, 5.2 + 0.3*I)' })).toBe(true);
+    expect(equivalent(sympyStr(yn(Rational.of(2n, 1n, { gcd: 1n }), add(Float.fromPrec({ man: 5854679515581645n, exp: -50n }, 53), mul(Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), I))).evalf(20, {})), '0.18525034196069723006 + 0.014895573969924818347*I', [], { fn: '.evalf', input: 'yn(2, 5.2 + 0.3*I)' })).toBe(true);
   });
 });
 
 describe("sympy/functions/special/tests/test_bessel.py", () => {
   it("test_bessel_rand:35", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('besselj', [new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('besselj', [new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_bessel_rand:35 (2)", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('bessely', [new Add([new Float({ man: 2827443974845153n, exp: -50n }, 53), new Mul([new Float({ man: -428138583153969n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('bessely', [new Add([Float.fromPrec({ man: 2827443974845153n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -428138583153969n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_bessel_rand:35 (3)", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('besseli', [new Add([new Float({ man: 174275017497929n, exp: -46n }, 53), new Mul([new Float({ man: 751038643638141n, exp: -52n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('besseli', [new Add([Float.fromPrec({ man: 174275017497929n, exp: -46n }, 53), new Mul([Float.fromPrec({ man: 751038643638141n, exp: -52n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_bessel_rand:35 (4)", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('besselk', [new Add([new Float({ man: 5138242032879201n, exp: -51n }, 53), new Mul([new Float({ man: 144004964815285n, exp: -48n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('besselk', [new Add([Float.fromPrec({ man: 5138242032879201n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 144004964815285n, exp: -48n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_bessel_rand:35 (5)", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('hankel1', [new Add([new Float({ man: 6552166077060631n, exp: -51n }, 53), new Mul([new Float({ man: 1087136244991531n, exp: -50n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('hankel1', [new Add([Float.fromPrec({ man: 6552166077060631n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1087136244991531n, exp: -50n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_bessel_rand:35 (6)", () => {
     const z = new Sym('z');
-    expect(sympyStr(testDerivativeNumerically(fn('hankel2', [new Add([new Float({ man: 2600994933089351n, exp: -50n }, 53), new Mul([new Float({ man: 1035070175822225n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
+    expect(sympyStr(testDerivativeNumerically(fn('hankel2', [new Add([Float.fromPrec({ man: 2600994933089351n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 1035070175822225n, exp: -51n }, 53), I])]), z]), z))).toBe('True');
   });
   it("test_bessel_rand:38", () => {
     const z = new Sym('z');
@@ -530,7 +530,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   });
   it("test_besselj_series:87", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('besselj', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, new Float({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 6, '+', {}))).toBe('1 + x**4.4/64 - x**2.2/4 + O(x**6)');
+    expect(sympyStr(series(fn('besselj', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 6, '+', {}))).toBe('1 + x**4.4/64 - x**2.2/4 + O(x**6)');
   });
   it("test_besselj_series:88", () => {
     const x = new Sym('x');
@@ -578,7 +578,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   });
   it("test_bessely_series:116", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('bessely', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, new Float({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 4, '+', {}))).toBe('2*EulerGamma/pi - 2*log(2)/pi + 2.2*log(x)/pi + x**2.2*(-0.55*log(x)/pi + (2 - 2*EulerGamma)/(4*pi) + log(2)/(2*pi)) + O(x**4*log(x))');
+    expect(sympyStr(series(fn('bessely', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 4, '+', {}))).toBe('2*EulerGamma/pi - 2*log(2)/pi + 2.2*log(x)/pi + x**2.2*(-0.55*log(x)/pi + (2 - 2*EulerGamma)/(4*pi) + log(2)/(2*pi)) + O(x**4*log(x))');
   });
   it("test_bessely_series:119", () => {
     const x = new Sym('x');
@@ -610,7 +610,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   });
   it("test_besseli_series:142", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('besseli', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, new Float({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 6, '+', {}))).toBe('1 + x**4.4/64 + x**2.2/4 + O(x**6)');
+    expect(sympyStr(series(fn('besseli', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 6, '+', {}))).toBe('1 + x**4.4/64 + x**2.2/4 + O(x**6)');
   });
   it("test_besseli_series:143", () => {
     const x = new Sym('x');
@@ -666,7 +666,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   });
   it("test_besselk_series:173", () => {
     const x = new Sym('x');
-    expect(sympyStr(series(fn('besselk', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, new Float({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 4, '+', {}))).toBe('log(2) - EulerGamma - 1.1*log(x) + x**2.2*(-0.275*log(x) - EulerGamma/4 + log(2)/4 + 1/4) + O(x**4*log(x))');
+    expect(sympyStr(series(fn('besselk', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(x, Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53))]), x, sympify(0), 4, '+', {}))).toBe('log(2) - EulerGamma - 1.1*log(x) + x**2.2*(-0.275*log(x) - EulerGamma/4 + log(2)/4 + 1/4) + O(x**4*log(x))');
   });
   it("test_besselk_series:176", () => {
     const x = new Sym('x');
@@ -774,43 +774,43 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   });
   it("test_rewrite:247", () => {
     const z = new Sym('z');
-    expect(sympyStr(yn(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(3.84442185152505 + 0.515908805880605*I)*jn(-3.84442185152505 - 0.515908805880605*I, z)');
+    expect(sympyStr(yn(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(3.84442185152505 + 0.515908805880605*I)*jn(-3.84442185152505 - 0.515908805880605*I, z)');
   });
   it("test_rewrite:248", () => {
     const z = new Sym('z');
-    expect(sympyStr(hn1(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(3.84442185152505 + 0.515908805880605*I)*I*jn(-3.84442185152505 - 0.515908805880605*I, z) + jn(2.84442185152505 + 0.515908805880605*I, z)');
+    expect(sympyStr(hn1(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(3.84442185152505 + 0.515908805880605*I)*I*jn(-3.84442185152505 - 0.515908805880605*I, z) + jn(2.84442185152505 + 0.515908805880605*I, z)');
   });
   it("test_rewrite:249", () => {
     const z = new Sym('z');
-    expect(sympyStr(hn2(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('-(-1)**(3.84442185152505 + 0.515908805880605*I)*I*jn(-3.84442185152505 - 0.515908805880605*I, z) + jn(2.84442185152505 + 0.515908805880605*I, z)');
+    expect(sympyStr(hn2(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('-(-1)**(3.84442185152505 + 0.515908805880605*I)*I*jn(-3.84442185152505 - 0.515908805880605*I, z) + jn(2.84442185152505 + 0.515908805880605*I, z)');
   });
   it("test_rewrite:250", () => {
     const z = new Sym('z');
-    expect(sympyStr(jn(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*yn(-3.84442185152505 - 0.515908805880605*I, z)');
+    expect(sympyStr(jn(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*yn(-3.84442185152505 - 0.515908805880605*I, z)');
   });
   it("test_rewrite:251", () => {
     const z = new Sym('z');
-    expect(sympyStr(hn1(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*yn(-3.84442185152505 - 0.515908805880605*I, z) + I*yn(2.84442185152505 + 0.515908805880605*I, z)');
+    expect(sympyStr(hn1(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*yn(-3.84442185152505 - 0.515908805880605*I, z) + I*yn(2.84442185152505 + 0.515908805880605*I, z)');
   });
   it("test_rewrite:252", () => {
     const z = new Sym('z');
-    expect(sympyStr(hn2(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*yn(-3.84442185152505 - 0.515908805880605*I, z) - I*yn(2.84442185152505 + 0.515908805880605*I, z)');
+    expect(sympyStr(hn2(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).not.toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*yn(-3.84442185152505 - 0.515908805880605*I, z) - I*yn(2.84442185152505 + 0.515908805880605*I, z)');
   });
   it("test_rewrite:260", () => {
     const z = new Sym('z');
-    expect(sympyStr(hn1(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).toBe('hn1(2.84442185152505 + 0.515908805880605*I, z)');
+    expect(sympyStr(hn1(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).toBe('hn1(2.84442185152505 + 0.515908805880605*I, z)');
   });
   it("test_rewrite:261", () => {
     const z = new Sym('z');
-    expect(sympyStr(hn2(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).toBe('hn2(2.84442185152505 + 0.515908805880605*I, z)');
+    expect(sympyStr(hn2(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z))).toBe('hn2(2.84442185152505 + 0.515908805880605*I, z)');
   });
   it("test_rewrite:263", () => {
     const z = new Sym('z');
-    expect(sympyStr(rewrite(jn(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z), 'besselj', { pattern: [], deep: true, hints: {} }))).toBe('sqrt(2)*sqrt(pi)*sqrt(1/z)*besselj(3.34442185152505 + 0.515908805880605*I, z)/2');
+    expect(sympyStr(rewrite(jn(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z), 'besselj', { pattern: [], deep: true, hints: {} }))).toBe('sqrt(2)*sqrt(pi)*sqrt(1/z)*besselj(3.34442185152505 + 0.515908805880605*I, z)/2');
   });
   it("test_rewrite:264", () => {
     const z = new Sym('z');
-    expect(sympyStr(rewrite(jn(new Add([new Float({ man: 400316787206647n, exp: -47n }, 53), new Mul([new Float({ man: 1161723352960525n, exp: -51n }, 53), I])]), z), 'bessely', { pattern: [], deep: true, hints: {} }))).toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*sqrt(2)*sqrt(pi)*sqrt(1/z)*bessely(-3.34442185152505 - 0.515908805880605*I, z)/2');
+    expect(sympyStr(rewrite(jn(new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), z), 'bessely', { pattern: [], deep: true, hints: {} }))).toBe('(-1)**(2.84442185152505 + 0.515908805880605*I)*sqrt(2)*sqrt(pi)*sqrt(1/z)*bessely(-3.34442185152505 - 0.515908805880605*I, z)/2');
   });
   it("test_rewrite:271", () => {
     const z = new Sym('z');
@@ -1118,14 +1118,14 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
     expect(sympyStr(expandFunc(jn(n, z)))).toBe('jn(n, z)');
   });
   it("test_jn:418", () => {
-    expect(sympyStr(jn(new Add([new Float({ man: 1n, exp: 1n }, 53), new Mul([new Float({ man: 3n, exp: 0n }, 53), I])]), new Add([new Float({ man: 5854679515581645n, exp: -50n }, 53), new Mul([new Float({ man: 5404319552844595n, exp: -54n }, 53), I])])).evalf(15, {}))).toBe('jn(2.0 + 3.0*I, 5.2 + 0.3*I)');
+    expect(sympyStr(jn(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), I])]), new Add([Float.fromPrec({ man: 5854679515581645n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), I])])).evalf(15, {}))).toBe('jn(2.0 + 3.0*I, 5.2 + 0.3*I)');
   });
   it("test_yn:429", () => {
     const [n, z] = symbols('n z');
     expect(sympyStr(expandFunc(yn(n, z)))).toBe('yn(n, z)');
   });
   it("test_yn:432", () => {
-    expect(sympyStr(yn(new Add([new Float({ man: 1n, exp: 1n }, 53), new Mul([new Float({ man: 3n, exp: 0n }, 53), I])]), new Add([new Float({ man: 5854679515581645n, exp: -50n }, 53), new Mul([new Float({ man: 5404319552844595n, exp: -54n }, 53), I])])).evalf(15, {}))).toBe('yn(2.0 + 3.0*I, 5.2 + 0.3*I)');
+    expect(sympyStr(yn(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), I])]), new Add([Float.fromPrec({ man: 5854679515581645n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), I])])).evalf(15, {}))).toBe('yn(2.0 + 3.0*I, 5.2 + 0.3*I)');
   });
   it("test_bessel_eval:469", () => {
     const n = new Sym('n', { integer: true });

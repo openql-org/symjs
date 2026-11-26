@@ -163,13 +163,13 @@ describe("doctests of sympy.core.numbers", () => {
     expect(sympyStr(float('600e-2', ''))).toBe('6.00');
   });
   it("approx.evalf(5)", () => {
-    expect(sympyStr(new Float({ man: 51n, exp: -9n }, 7).evalf(5, {}))).toBe('0.099609');
+    expect(sympyStr(Float.fromPrec({ man: 51n, exp: -9n }, 7).evalf(5, {}))).toBe('0.099609');
   });
   it("Float(exact, 5)", () => {
-    expect(sympyStr(float(new Float({ man: 1n, exp: -3n }, 7), 5))).toBe('0.12500');
+    expect(sympyStr(float(Float.fromPrec({ man: 1n, exp: -3n }, 7), 5))).toBe('0.12500');
   });
   it("exact.evalf(20)", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: -3n }, 7).evalf(20, {}))).toBe('0.12500000000000000000');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: -3n }, 7).evalf(20, {}))).toBe('0.12500000000000000000');
   });
   it("Float(0.3, 20)", () => {
     expect(sympyStr(float(new Float(0.3), 20))).toBe('0.29999999999999998890');
@@ -178,7 +178,7 @@ describe("doctests of sympy.core.numbers", () => {
     expect(sympyStr(float('0.3', 20))).toBe('0.30000000000000000000');
   });
   it("Float((1, 5, 0))", () => {
-    expect(sympyStr(new Float({ man: -5n, exp: 0n }, 53))).toBe('-5.00000000000000');
+    expect(sympyStr(Float.fromPrec({ man: -5n, exp: 0n }, 53))).toBe('-5.00000000000000');
   });
   it("Float('-inf')", () => {
     expect(sympyStr(float('-inf'))).toBe('-oo');
@@ -322,40 +322,40 @@ describe("doctests of sympy.core.numbers", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("comp(pi4, 3.141)", () => {
-    expect(sympyStr(comp(new Float({ man: 3217n, exp: -10n }, 17), 3.141))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3217n, exp: -10n }, 17), 3.141))).toBe('False');
   });
   it("comp(pi4, 3.143)", () => {
-    expect(sympyStr(comp(new Float({ man: 3217n, exp: -10n }, 17), 3.143))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3217n, exp: -10n }, 17), 3.143))).toBe('False');
   });
   it("comp(pi4, 3.1415)", () => {
-    expect(sympyStr(comp(new Float({ man: 3217n, exp: -10n }, 17), 3.1415))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3217n, exp: -10n }, 17), 3.1415))).toBe('True');
   });
   it("comp(pi4, 3.1415, '')", () => {
-    expect(sympyStr(comp(new Float({ man: 3217n, exp: -10n }, 17), 3.1415, ''))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3217n, exp: -10n }, 17), 3.1415, ''))).toBe('False');
   });
   it("abs(pi4 - 3.14)/pi4", () => {
-    expect(sympyStr(new Float({ man: 3606398139105n, exp: -51n }, 53).div(new Float({ man: 3217n, exp: -10n }, 17)))).toBe('0.000509791731426756');
+    expect(sympyStr(Float.fromPrec({ man: 3606398139105n, exp: -51n }, 53).div(Float.fromPrec({ man: 3217n, exp: -10n }, 17)))).toBe('0.000509791731426756');
   });
   it("comp(pi4, 3.14, .001)  # difference less than 0.1%", () => {
-    expect(sympyStr(comp(new Float({ man: 3217n, exp: -10n }, 17), 3.14, 0.001))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3217n, exp: -10n }, 17), 3.14, 0.001))).toBe('True');
   });
   it("comp(pi4, 3.14, .0005)  # difference less than 0.1%", () => {
-    expect(sympyStr(comp(new Float({ man: 3217n, exp: -10n }, 17), 3.14, 0.0005))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3217n, exp: -10n }, 17), 3.14, 0.0005))).toBe('False');
   });
   it("1/pi4", () => {
-    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).div(new Float({ man: 3217n, exp: -10n }, 17)))).toBe('0.3183');
+    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).div(Float.fromPrec({ man: 3217n, exp: -10n }, 17)))).toBe('0.3183');
   });
   it("abs(1/pi4 - 0.3183)/(1/pi4)", () => {
-    expect(sympyStr(new Float({ man: 44062928483n, exp: -52n }, 53).div(new Float({ man: 83443n, exp: -18n }, 17)))).toBe('3.07371499106316e-5');
+    expect(sympyStr(Float.fromPrec({ man: 44062928483n, exp: -52n }, 53).div(Float.fromPrec({ man: 83443n, exp: -18n }, 17)))).toBe('3.07371499106316e-5');
   });
   it("comp(1/pi4, 0.3183, 1e-5)", () => {
-    expect(sympyStr(comp(new Float({ man: 83443n, exp: -18n }, 17), 0.3183, 0.00001))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 83443n, exp: -18n }, 17), 0.3183, 0.00001))).toBe('True');
   });
   it("comp(pi4 - 3.14, 0, .002)", () => {
-    expect(sympyStr(comp(new Float({ man: 3606398139105n, exp: -51n }, 53), Rational.of(0n, 1n, { gcd: 1n }), 0.002))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3606398139105n, exp: -51n }, 53), Rational.of(0n, 1n, { gcd: 1n }), 0.002))).toBe('True');
   });
   it("comp(pi4 - 3.14, 0, .001)", () => {
-    expect(sympyStr(comp(new Float({ man: 3606398139105n, exp: -51n }, 53), Rational.of(0n, 1n, { gcd: 1n }), 0.001))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 3606398139105n, exp: -51n }, 53), Rational.of(0n, 1n, { gcd: 1n }), 0.001))).toBe('False');
   });
   it("x**2 == x**2.0", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -389,7 +389,7 @@ describe("doctests of sympy.core.numbers", () => {
     expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), new Float(1)))).toBe('True');
   });
   it("equal_valued(S(1).n(3), S(1).n(5)) # Floats of different precision", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 13), new Float({ man: 1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 13), Float.fromPrec({ man: 1n, exp: 0n }, 20)))).toBe('True');
   });
   it("r", () => {
     expect(sympyStr(Rational.of(3n, 4n, {}))).toBe('3/4');
@@ -429,7 +429,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Mod(Rational.of(5n, 18043n, { gcd: 1n }), Rational.of(5n, 18043n, { gcd: 1n })))).toBe('0');
   });
   it("test_mod:76", () => {
-    expect(sympyStr(Mod(new Float({ man: 5854679515581645n, exp: -51n }, 53), new Float(0.2)))).toBe('0.0');
+    expect(sympyStr(Mod(Float.fromPrec({ man: 5854679515581645n, exp: -51n }, 53), new Float(0.2)))).toBe('0.0');
   });
   // the printed result differs (false)
   //   assert (a % 2).round(15) == 0.6
@@ -440,10 +440,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   => 0.1
   it.todo("test_mod:78");
   it("test_mod:95", () => {
-    expect(sympyStr(Mod(Rational.of(500n, 41n, { gcd: 1n }), new Float({ man: 2949n, exp: -13n }, 13)))).toBe('0.316');
+    expect(sympyStr(Mod(Rational.of(500n, 41n, { gcd: 1n }), Float.fromPrec({ man: 2949n, exp: -13n }, 13)))).toBe('0.316');
   });
   it("test_mod:99", () => {
-    expect(sympyStr(Mod(new Float({ man: 535n, exp: -6n }, 13), Rational.of(500n, 41n, { gcd: 1n })))).toBe('8.36');
+    expect(sympyStr(Mod(Float.fromPrec({ man: 535n, exp: -6n }, 13), Rational.of(500n, 41n, { gcd: 1n })))).toBe('8.36');
   });
   it("test_mod:103", () => {
     expect(sympyStr(Mod(Rational.of(0n, 1n, { gcd: 1n }), new Float(1)))).toBe('0.0');
@@ -457,7 +457,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   => 0.25
   it.todo("test_mod:108");
   it("test_mod:111", () => {
-    expect(sympyStr(Mod(new Float(2.75), new Float({ man: 3n, exp: -1n }, 53)))).toBe('1.25000000000000');
+    expect(sympyStr(Mod(new Float(2.75), Float.fromPrec({ man: 3n, exp: -1n }, 53)))).toBe('1.25000000000000');
   });
   it("test_mod:117", () => {
     expect(sympyStr(Mod(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })))).toBe('3');
@@ -725,7 +725,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Rational.of(1n, 3n, {}))).toBe('1/3');
   });
   it("test_Rational_new:347", () => {
-    expect(sympyStr(rationalFromFloat(new Float({ man: 1n, exp: -1n }, 53)))).toBe('1/2');
+    expect(sympyStr(rationalFromFloat(Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('1/2');
   });
   it("test_Rational_new:348", () => {
     expect(sympyStr(rationalFromString('1e2/1e-2'))).toBe('10000');
@@ -876,13 +876,13 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_Float:475 (2)", () => {
-    expect(sympyStr(new Float(0).equals(new Float({ man: 0n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(new Float(0).equals(Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_Float:476 (2)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_Float:477 (2)", () => {
-    expect(sympyStr(new Float({ man: 0n, exp: 0n }, 53).equals(new Float(0)))).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).equals(new Float(0)))).toBe('True');
   });
   it("test_Float:478 (2)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -936,29 +936,29 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_Float:500", () => {
-    expect(sympyStr(new Float({ man: 5404319552844595n, exp: -52n }, 53))).toBe('1.20000000000000');
+    expect(sympyStr(Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53))).toBe('1.20000000000000');
   });
   it("test_Float:500 (2)", () => {
-    expect(sympyStr(new Float({ man: 5404319552844595n, exp: -52n }, 53))).toBe('1.20000000000000');
+    expect(sympyStr(Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53))).toBe('1.20000000000000');
   });
   it("test_Float:500 (3)", () => {
-    expect(sympyStr(new Float({ man: 5404319552844595n, exp: -52n }, 53))).toBe('1.20000000000000');
+    expect(sympyStr(Float.fromPrec({ man: 5404319552844595n, exp: -52n }, 53))).toBe('1.20000000000000');
   });
   it("test_Float:513", () => {
-    expect(sympyStr(new Float({ man: 0n, exp: -123n }, 53))).toBe('0.0');
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: -123n }, 53))).toBe('0.0');
   });
   it("test_Float:514", () => {
-    expect(sympyStr(new Float({ man: 0n, exp: -456n }, 53))).toBe('0.0');
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: -456n }, 53))).toBe('0.0');
   });
   it("test_Float:515", () => {
-    expect(sympyStr(new Float({ man: 0n, exp: -789n }, 53))).toBe('0.0');
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: -789n }, 53))).toBe('0.0');
   });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: Float((0, 7, 1, 3), ''))
   //   => None
   it.todo("test_Float:517");
   it("test_Float:519", () => {
-    expect(sympyStr(isFinite(new Float({ man: 0n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(isFinite(Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_Float:520", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -970,22 +970,22 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_Float:523", () => {
-    expect(sympyStr(new Float({ man: 0n, exp: 0n }, 53).isZero)).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).isZero)).toBe('True');
   });
   it("test_Float:528", () => {
-    expect(sympyStr(isIntegerValued(new Float({ man: 1n, exp: 0n }, 53)))).toBe('None');
+    expect(sympyStr(isIntegerValued(Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('None');
   });
   it("test_Float:529", () => {
-    expect(sympyStr(new AssumptionsWrapper(new Float({ man: 1n, exp: 0n }, 53)).isRational)).toBe('None');
+    expect(sympyStr(new AssumptionsWrapper(Float.fromPrec({ man: 1n, exp: 0n }, 53)).isRational)).toBe('None');
   });
   it("test_Float:530", () => {
-    expect(sympyStr(isIrrational(new Float({ man: 1n, exp: 0n }, 53)))).toBe('None');
+    expect(sympyStr(isIrrational(Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('None');
   });
   it("test_Float:531", () => {
-    expect(sympyStr(new AssumptionsWrapper(new Float({ man: 6369051672525773n, exp: -52n }, 53)).isRational)).toBe('None');
+    expect(sympyStr(new AssumptionsWrapper(Float.fromPrec({ man: 6369051672525773n, exp: -52n }, 53)).isRational)).toBe('None');
   });
   it("test_Float:532", () => {
-    expect(sympyStr(isIrrational(new Float({ man: 6369051672525773n, exp: -52n }, 53)))).toBe('None');
+    expect(sympyStr(isIrrational(Float.fromPrec({ man: 6369051672525773n, exp: -52n }, 53)))).toBe('None');
   });
   it("test_Float:536", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1163,43 +1163,43 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_mpf:659", () => {
-    expect(sympyStr(float(new Float({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336), 100))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
+    expect(sympyStr(float(Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336), 100))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_float_mpf:659 (2)", () => {
-    expect(sympyStr(new Float({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
+    expect(sympyStr(Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_float_mpf:663", () => {
-    expect(equivalent(sympyStr(float(new Float({ man: 884279719003555n, exp: -48n }, 53), 100)), '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068', [], { fn: 'Float', input: '3.14159265358979' })).toBe(true);
+    expect(equivalent(sympyStr(float(Float.fromPrec({ man: 884279719003555n, exp: -48n }, 53), 100)), '3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068', [], { fn: 'Float', input: '3.14159265358979' })).toBe(true);
   });
   it("test_float_mpf:663 (2)", () => {
-    expect(sympyStr(new Float({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
+    expect(sympyStr(Float.fromPrec({ man: 109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, exp: -334n }, 336))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
   it("test_Float_eval:680", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1441151880758559n, exp: -47n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1441151880758559n, exp: -47n }, 53)))).toBe('True');
   });
   it("test_Float_issue_2107:687", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).sub(new Float({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).sub(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:688", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).add(new Float({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).add(Float.fromPrec({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:689", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).sub(new Float({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).sub(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:690", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).add(new Float({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).add(Float.fromPrec({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:692", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).sub(new Float({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).sub(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:693", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).add(new Float({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).add(Float.fromPrec({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:694", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).sub(new Float({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).sub(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_Float_issue_2107:695", () => {
-    expect(sympyStr(new Float({ man: 54975581389n, exp: -39n }, 37).add(new Float({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
+    expect(sympyStr(Float.fromPrec({ man: 54975581389n, exp: -39n }, 37).add(Float.fromPrec({ man: -54975581389n, exp: -39n }, 37)))).toBe('0');
   });
   it("test_issue_14289:703", () => {
     expect(sympyStr(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}).asExpr())).toBe('1 - sqrt(2)');
@@ -1208,7 +1208,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(expand(Rational.of(0n, 1n, { gcd: 1n }), {}))).toBe('0');
   });
   it("test_Float_from_tuple:710", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: 0n }, 53))).toBe('1.00000000000000');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: 0n }, 53))).toBe('1.00000000000000');
   });
   it("test_Infinity:722", () => {
     expect(sympyStr(Rational.of(1n, 2n, { gcd: 1n }).pow(oo))).toBe('0');
@@ -1960,7 +1960,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Rational.of(-2n, 1n, { gcd: 1n }).pow(Rational.of(-10n, 3n, { gcd: 1n })))).toBe('(-2)**(2/3)/16');
   });
   it("test_powers_Integer:1188", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -57n }, 53), new Float(1e-16)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -57n }, 53), new Float(1e-16)))).toBe('True');
   });
   it("test_powers_Integer:1192", () => {
     expect(sympyStr(Rational.of(-8n, 1n, { gcd: 1n }).pow(Rational.of(2n, 5n, { gcd: 1n })))).toBe('2*(-1)**(2/5)*2**(1/5)');
@@ -2024,7 +2024,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Rational.of(-2n, 1n, { gcd: 1n }).pow(sym0))).toBe('2**');
   });
   it("test_powers_Integer:1232", () => {
-    expect(sympyStr(Rational.of(-1n, 1n, { gcd: 1n }).pow(new Float({ man: 1n, exp: -1n }, 53)))).toBe('1.0*I');
+    expect(sympyStr(Rational.of(-1n, 1n, { gcd: 1n }).pow(Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('1.0*I');
   });
   it("test_powers_Rational:1238", () => {
     expect(sympyStr(Rational.of(1n, 2n, { gcd: 1n }).pow(oo))).toBe('0');
@@ -2090,7 +2090,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Rational.of(-2n, 3n, { gcd: 1n }).pow(-2))).toBe('9/4');
   });
   it("test_powers_Rational:1278", () => {
-    expect(sympyStr(Rational.of(1n, 10n, { gcd: 1n }).pow(new Float({ man: 819n, exp: -13n }, 10)))).toBe('0.79');
+    expect(sympyStr(Rational.of(1n, 10n, { gcd: 1n }).pow(Float.fromPrec({ man: 819n, exp: -13n }, 10)))).toBe('0.79');
   });
   it("test_powers_Rational:1279", () => {
     const sym0 = new Sym('', { even: true });
@@ -2420,7 +2420,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]).mul(x))).not.toBe('(2.0*x)*x');
+      expect(pyStr(new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]).mul(x))).not.toBe('(2.0*x)*x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2551,62 +2551,62 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(2, 2, 1)');
   });
   it("test_Rational_gcd_lcm_cofactors:1623", () => {
-    expect(sympyStr(gcd(Rational.of(4n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 53)))).toBe('1.00000000000000');
+    expect(sympyStr(gcd(Rational.of(4n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('1.00000000000000');
   });
   it("test_Rational_gcd_lcm_cofactors:1624", () => {
-    expect(sympyStr(lcm(Rational.of(4n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 53)))).toBe('8.00000000000000');
+    expect(sympyStr(lcm(Rational.of(4n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('8.00000000000000');
   });
   it("test_Rational_gcd_lcm_cofactors:1625", () => {
-    const v1 = Rational.of(4n, 1n, { gcd: 1n }).cofactors(new Float({ man: 1n, exp: 1n }, 53));
+    const v1 = Rational.of(4n, 1n, { gcd: 1n }).cofactors(Float.fromPrec({ man: 1n, exp: 1n }, 53));
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(1.00000000000000, 4.00000000000000, 2.00000000000000)');
   });
   it("test_Rational_gcd_lcm_cofactors:1627", () => {
-    expect(sympyStr(gcd(Rational.of(1n, 2n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 53)))).toBe('1.00000000000000');
+    expect(sympyStr(gcd(Rational.of(1n, 2n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('1.00000000000000');
   });
   it("test_Rational_gcd_lcm_cofactors:1628", () => {
-    expect(sympyStr(lcm(Rational.of(1n, 2n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 53)))).toBe('1.00000000000000');
+    expect(sympyStr(lcm(Rational.of(1n, 2n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('1.00000000000000');
   });
   it("test_Rational_gcd_lcm_cofactors:1629", () => {
-    const v1 = Rational.of(1n, 2n, { gcd: 1n }).cofactors(new Float({ man: 1n, exp: 1n }, 53));
+    const v1 = Rational.of(1n, 2n, { gcd: 1n }).cofactors(Float.fromPrec({ man: 1n, exp: 1n }, 53));
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(1.00000000000000, 0.500000000000000, 2.00000000000000)');
   });
   it("test_Float_gcd_lcm_cofactors:1634", () => {
-    expect(sympyStr(gcd(new Float({ man: 1n, exp: 1n }, 53), Rational.of(4n, 1n, { gcd: 1n })))).toBe('1.00000000000000');
+    expect(sympyStr(gcd(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(4n, 1n, { gcd: 1n })))).toBe('1.00000000000000');
   });
   it("test_Float_gcd_lcm_cofactors:1635", () => {
-    expect(sympyStr(lcm(new Float({ man: 1n, exp: 1n }, 53), Rational.of(4n, 1n, { gcd: 1n })))).toBe('8.00000000000000');
+    expect(sympyStr(lcm(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(4n, 1n, { gcd: 1n })))).toBe('8.00000000000000');
   });
   it("test_Float_gcd_lcm_cofactors:1636", () => {
-    const v1 = new Float({ man: 1n, exp: 1n }, 53).cofactors(Rational.of(4n, 1n, { gcd: 1n }));
+    const v1 = Float.fromPrec({ man: 1n, exp: 1n }, 53).cofactors(Rational.of(4n, 1n, { gcd: 1n }));
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(1.00000000000000, 2.00000000000000, 4.00000000000000)');
   });
   it("test_Float_gcd_lcm_cofactors:1638", () => {
-    expect(sympyStr(gcd(new Float({ man: 1n, exp: 1n }, 53), Rational.of(1n, 2n, { gcd: 1n })))).toBe('1.00000000000000');
+    expect(sympyStr(gcd(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(1n, 2n, { gcd: 1n })))).toBe('1.00000000000000');
   });
   it("test_Float_gcd_lcm_cofactors:1639", () => {
-    expect(sympyStr(lcm(new Float({ man: 1n, exp: 1n }, 53), Rational.of(1n, 2n, { gcd: 1n })))).toBe('1.00000000000000');
+    expect(sympyStr(lcm(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(1n, 2n, { gcd: 1n })))).toBe('1.00000000000000');
   });
   it("test_Float_gcd_lcm_cofactors:1640", () => {
-    const v1 = new Float({ man: 1n, exp: 1n }, 53).cofactors(Rational.of(1n, 2n, { gcd: 1n }));
+    const v1 = Float.fromPrec({ man: 1n, exp: 1n }, 53).cofactors(Rational.of(1n, 2n, { gcd: 1n }));
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(1.00000000000000, 2.00000000000000, 0.500000000000000)');
   });
   it("test_issue_4611:1645", () => {
-    expect(sympyStr(Lt(new Float({ man: 7n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_4611:1646", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -49n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -49n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_4611:1647", () => {
-    expect(sympyStr(Lt(new Float({ man: 3n, exp: -53n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 3n, exp: -53n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_4611:1648", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -52n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -52n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_4611:1649", () => {
-    expect(sympyStr(Lt(new Float({ man: 11n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 11n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_4611:1650", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -50n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_issue_4611:1653", () => {
     const x = new Sym('x');
@@ -2755,7 +2755,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr([v1, at(asContentPrimitive(v1, { radical: false }), 1)], 't')).toBe('(3, 1)');
   });
   it("test_as_content_primitive:1817", () => {
-    const v1 = new Float({ man: 6980579422424269n, exp: -51n }, 53);
+    const v1 = Float.fromPrec({ man: 6980579422424269n, exp: -51n }, 53);
     expect(equivalent(sympyStr([at(asContentPrimitive(v1, { radical: false }), 0), v1], 't'), '(1, 3.1)', [], { fn: '.as_content_primitive', input: '3.10000000000000' })).toBe(true);
   });
   it("test_Catalan_rewrite:1867", () => {
@@ -2841,10 +2841,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_Float_eq:1916", () => {
-    expect(equivalent(sympyStr(new Float({ man: 1n, exp: -3n }, 53)), '0.125', [], { fn: 'Float', input: '(0, 1, -3)' })).toBe(true);
+    expect(equivalent(sympyStr(Float.fromPrec({ man: 1n, exp: -3n }, 53)), '0.125', [], { fn: 'Float', input: '(0, 1, -3)' })).toBe(true);
   });
   it("test_Float_eq:1917", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: -3n }, 53))).not.toBe('1/9');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: -3n }, 53))).not.toBe('1/9');
   });
   it("test_Float_eq:1919", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -2952,43 +2952,43 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(simplify(new AlgebraicNumber(add(Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(11n, 1n, { gcd: 1n }), I])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { inverse: false, rational: false, doit: true }))).toBe('2 + 11*I');
   });
   it("test_comp1:1989", () => {
-    expect(sympyStr(comp(new Float({ man: 47453133n, exp: -25n }, 27), 1.4142129))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 47453133n, exp: -25n }, 27), 1.4142129))).toBe('False');
   });
   it("test_comp1:1990", () => {
-    expect(sympyStr(comp(new Float({ man: 47453133n, exp: -25n }, 27), 1.414213))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 47453133n, exp: -25n }, 27), 1.414213))).toBe('True');
   });
   it("test_comp1:1992", () => {
-    expect(sympyStr(comp(new Float({ man: 47453133n, exp: -25n }, 27), 1.4142141))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 47453133n, exp: -25n }, 27), 1.4142141))).toBe('True');
   });
   it("test_comp1:1993", () => {
-    expect(sympyStr(comp(new Float({ man: 47453133n, exp: -25n }, 27), 1.4142142))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 47453133n, exp: -25n }, 27), 1.4142142))).toBe('False');
   });
   it("test_comp1:1994", () => {
-    expect(sympyStr(comp(new Float({ man: 181n, exp: -7n }, 10), '1.4'))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 181n, exp: -7n }, 10), '1.4'))).toBe('True');
   });
   it("test_comp1:1995", () => {
-    expect(sympyStr(comp(new Float({ man: 181n, exp: -7n }, 10), new Float({ man: 717n, exp: -9n }, 10), ''))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 181n, exp: -7n }, 10), Float.fromPrec({ man: 717n, exp: -9n }, 10), ''))).toBe('True');
   });
   it("test_comp1:1996", () => {
-    expect(sympyStr(comp(new Float({ man: 181n, exp: -7n }, 10), 1.4, ''))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 181n, exp: -7n }, 10), 1.4, ''))).toBe('True');
   });
   it("test_comp1:1997", () => {
-    expect(sympyStr(comp(new Float({ man: 181n, exp: -7n }, 10), new Float({ man: 2867n, exp: -11n }, 13), ''))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 181n, exp: -7n }, 10), Float.fromPrec({ man: 2867n, exp: -11n }, 13), ''))).toBe('False');
   });
   it("test_comp1:1998", () => {
-    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([new Float({ man: 3152519739159347n, exp: -51n }, 53), new Mul([new Float({ man: 7656119366529843n, exp: -52n }, 53), I])]), 0.1))).toBe('True');
+    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 7656119366529843n, exp: -52n }, 53), I])]), 0.1))).toBe('True');
   });
   it("test_comp1:1999", () => {
-    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([new Float({ man: 1503076375634903n, exp: -50n }, 53), new Mul([new Float({ man: 851743279526445n, exp: -49n }, 53), I])]), 0.1))).toBe('False');
+    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: 1503076375634903n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 851743279526445n, exp: -49n }, 53), I])]), 0.1))).toBe('False');
   });
   it("test_comp1:2000", () => {
-    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([new Float({ man: 3039929748475085n, exp: -51n }, 53), new Mul([new Float({ man: 6890507429876859n, exp: -52n }, 53), I])]), 0.1))).toBe('True');
+    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: 3039929748475085n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 6890507429876859n, exp: -52n }, 53), I])]), 0.1))).toBe('True');
   });
   it("test_comp1:2001", () => {
-    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([new Float({ man: 3614138700964823n, exp: -51n }, 53), new Mul([new Float({ man: 2048011930546733n, exp: -50n }, 53), I])]), 0.1))).toBe('True');
+    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: 3614138700964823n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 2048011930546733n, exp: -50n }, 53), I])]), 0.1))).toBe('True');
   });
   it("test_comp1:2002", () => {
-    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([new Float({ man: 1823957849085051n, exp: -50n }, 53), new Mul([new Float({ man: 8268608915852231n, exp: -52n }, 53), I])]), 0.1))).toBe('False');
+    expect(sympyStr(comp(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([I, new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Float.fromPrec({ man: 1823957849085051n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 8268608915852231n, exp: -52n }, 53), I])]), 0.1))).toBe('False');
   });
   it("test_comp1:2008", () => {
     const t = new Sym('t', { real: false });
@@ -3005,7 +3005,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(comp(new Float(0.5), Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
   });
   it("test_comp1:2012", () => {
-    expect(sympyStr(comp(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Add([new Float({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])))).toBe('True');
+    expect(sympyStr(comp(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])))).toBe('True');
   });
   it("test_comp1:2013", () => {
     expect(sympyStr(comp(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })))).toBe('False');
@@ -3014,22 +3014,22 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(comp(Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('False');
   });
   it("test_comp1:2015", () => {
-    expect(sympyStr(comp(new Add([Rational.of(2n, 1n, { gcd: 1n }), I]), new Add([new Float({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])))).toBe('False');
+    expect(sympyStr(comp(new Add([Rational.of(2n, 1n, { gcd: 1n }), I]), new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])))).toBe('False');
   });
   it("test_comp1:2016", () => {
-    expect(sympyStr(comp(new Add([new Float({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Add([Rational.of(2n, 1n, { gcd: 1n }), I])))).toBe('False');
+    expect(sympyStr(comp(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Add([Rational.of(2n, 1n, { gcd: 1n }), I])))).toBe('False');
   });
   it("test_comp1:2017", () => {
-    expect(sympyStr(comp(new Add([new Float({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('False');
+    expect(sympyStr(comp(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))).toBe('False');
   });
   it("test_comp1:2018", () => {
-    expect(sympyStr(comp(new Float({ man: 83443n, exp: -18n }, 17), 0.3183, 0.00001))).toBe('True');
+    expect(sympyStr(comp(Float.fromPrec({ man: 83443n, exp: -18n }, 17), 0.3183, 0.00001))).toBe('True');
   });
   it("test_comp1:2019", () => {
-    expect(sympyStr(comp(new Float({ man: 83443n, exp: -18n }, 17), 0.3183, 0.000008))).toBe('False');
+    expect(sympyStr(comp(Float.fromPrec({ man: 83443n, exp: -18n }, 17), 0.3183, 0.000008))).toBe('False');
   });
   it("test_issue_10063:2027", () => {
-    expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }).pow(new Float({ man: 3n, exp: 0n }, 53)))).toBe('8.00000000000000');
+    expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }).pow(Float.fromPrec({ man: 3n, exp: 0n }, 53)))).toBe('8.00000000000000');
   });
   it("test_issue_10020:2036", () => {
     const t = new Sym('t', { real: false });
@@ -3186,10 +3186,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(intValued(Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_int_valued:2269", () => {
-    expect(sympyStr(intValued(new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(intValued(Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_int_valued:2270", () => {
-    expect(sympyStr(intValued(new Float({ man: 2476979795053773n, exp: -51n }, 53)))).toBe('False');
+    expect(sympyStr(intValued(Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53)))).toBe('False');
   });
   it("test_int_valued:2271", () => {
     expect(sympyStr(intValued(pi))).toBe('False');
@@ -3204,10 +3204,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (4)", () => {
-    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (5)", () => {
-    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3306,10 +3306,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(1), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (9)", () => {
-    expect(sympyStr(equalValued(new Float(1), new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(1), Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (10)", () => {
-    expect(sympyStr(equalValued(new Float(1), new Float({ man: 1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(1), Float.fromPrec({ man: 1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (30)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3408,10 +3408,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (14)", () => {
-    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (15)", () => {
-    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(1n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (59)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3501,19 +3501,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (16)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 53), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 53), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (17)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 53), new Float(1)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 53), new Float(1)))).toBe('True');
   });
   it("test_equal_valued:2296 (18)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 53), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 53), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (19)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 53), new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 53), Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (20)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 53), new Float({ man: 1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 53), Float.fromPrec({ man: 1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (88)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3603,19 +3603,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (21)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 20), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 20), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (22)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 20), new Float(1)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 20), new Float(1)))).toBe('True');
   });
   it("test_equal_valued:2296 (23)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 20), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 20), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (24)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 20), new Float({ man: 1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 20), Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (25)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 0n }, 20), new Float({ man: 1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 0n }, 20), Float.fromPrec({ man: 1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (117)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3714,10 +3714,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (29)", () => {
-    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (30)", () => {
-    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (146)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3816,10 +3816,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(2), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (34)", () => {
-    expect(sympyStr(equalValued(new Float(2), new Float({ man: 1n, exp: 1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(2), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (35)", () => {
-    expect(sympyStr(equalValued(new Float(2), new Float({ man: 1n, exp: 1n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(2), Float.fromPrec({ man: 1n, exp: 1n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (175)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -3918,10 +3918,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (39)", () => {
-    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (40)", () => {
-    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), new Float({ man: 1n, exp: 1n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(2n, 1n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: 1n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (204)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4011,19 +4011,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (41)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 53), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (42)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 53), new Float(2)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 53), new Float(2)))).toBe('True');
   });
   it("test_equal_valued:2296 (43)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 53), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 53), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (44)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 1n, exp: 1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (45)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 53), new Float({ man: 1n, exp: 1n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 53), Float.fromPrec({ man: 1n, exp: 1n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (233)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4113,19 +4113,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (46)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 20), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 20), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (47)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 20), new Float(2)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 20), new Float(2)))).toBe('True');
   });
   it("test_equal_valued:2296 (48)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 20), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 20), Rational.of(2n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (49)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 20), new Float({ man: 1n, exp: 1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 20), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (50)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: 1n }, 20), new Float({ man: 1n, exp: 1n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: 1n }, 20), Float.fromPrec({ man: 1n, exp: 1n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (262)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4224,10 +4224,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (54)", () => {
-    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), new Float({ man: -1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), Float.fromPrec({ man: -1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (55)", () => {
-    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), new Float({ man: -1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), Float.fromPrec({ man: -1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (291)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4326,10 +4326,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(-1), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (59)", () => {
-    expect(sympyStr(equalValued(new Float(-1), new Float({ man: -1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(-1), Float.fromPrec({ man: -1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (60)", () => {
-    expect(sympyStr(equalValued(new Float(-1), new Float({ man: -1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(-1), Float.fromPrec({ man: -1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (320)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4428,10 +4428,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (64)", () => {
-    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), new Float({ man: -1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), Float.fromPrec({ man: -1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (65)", () => {
-    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), new Float({ man: -1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(-1n, 1n, { gcd: 1n }), Float.fromPrec({ man: -1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (349)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4521,19 +4521,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (66)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 53), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 53), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (67)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 53), new Float(-1)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 53), new Float(-1)))).toBe('True');
   });
   it("test_equal_valued:2296 (68)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 53), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 53), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (69)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 53), new Float({ man: -1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 53), Float.fromPrec({ man: -1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (70)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 53), new Float({ man: -1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 53), Float.fromPrec({ man: -1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (378)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4623,19 +4623,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (71)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 20), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 20), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (72)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 20), new Float(-1)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 20), new Float(-1)))).toBe('True');
   });
   it("test_equal_valued:2296 (73)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 20), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 20), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (74)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 20), new Float({ man: -1n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 20), Float.fromPrec({ man: -1n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (75)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: 0n }, 20), new Float({ man: -1n, exp: 0n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: 0n }, 20), Float.fromPrec({ man: -1n, exp: 0n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (407)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4728,7 +4728,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(0.5), new Float(0.5)))).toBe('True');
   });
   it("test_equal_valued:2296 (77)", () => {
-    expect(sympyStr(equalValued(new Float(0.5), new Float({ man: 1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(0.5), Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (78)", () => {
     expect(sympyStr(equalValued(new Float(0.5), Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
@@ -4827,13 +4827,13 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (79)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: -1n }, 53), new Float(0.5)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: -1n }, 53), new Float(0.5)))).toBe('True');
   });
   it("test_equal_valued:2296 (80)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (81)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 1n, exp: -1n }, 53), Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 1n, exp: -1n }, 53), Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2303 (467)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -4932,7 +4932,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(1n, 2n, { gcd: 1n }), new Float(0.5)))).toBe('True');
   });
   it("test_equal_valued:2296 (83)", () => {
-    expect(sympyStr(equalValued(Rational.of(1n, 2n, { gcd: 1n }), new Float({ man: 1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(1n, 2n, { gcd: 1n }), Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (84)", () => {
     expect(sympyStr(equalValued(Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
@@ -5034,7 +5034,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(-0.5), new Float(-0.5)))).toBe('True');
   });
   it("test_equal_valued:2296 (86)", () => {
-    expect(sympyStr(equalValued(new Float(-0.5), new Float({ man: -1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(-0.5), Float.fromPrec({ man: -1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (87)", () => {
     expect(sympyStr(equalValued(new Float(-0.5), Rational.of(-1n, 2n, { gcd: 1n })))).toBe('True');
@@ -5133,13 +5133,13 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (88)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: -1n }, 53), new Float(-0.5)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: -1n }, 53), new Float(-0.5)))).toBe('True');
   });
   it("test_equal_valued:2296 (89)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: -1n }, 53), new Float({ man: -1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: -1n }, 53), Float.fromPrec({ man: -1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (90)", () => {
-    expect(sympyStr(equalValued(new Float({ man: -1n, exp: -1n }, 53), Rational.of(-1n, 2n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: -1n, exp: -1n }, 53), Rational.of(-1n, 2n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2303 (560)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5238,7 +5238,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(-1n, 2n, { gcd: 1n }), new Float(-0.5)))).toBe('True');
   });
   it("test_equal_valued:2296 (92)", () => {
-    expect(sympyStr(equalValued(Rational.of(-1n, 2n, { gcd: 1n }), new Float({ man: -1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(-1n, 2n, { gcd: 1n }), Float.fromPrec({ man: -1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2296 (93)", () => {
     expect(sympyStr(equalValued(Rational.of(-1n, 2n, { gcd: 1n }), Rational.of(-1n, 2n, { gcd: 1n })))).toBe('True');
@@ -5346,7 +5346,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (97)", () => {
-    expect(sympyStr(equalValued(Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 0n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (622)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5448,7 +5448,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(0), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (101)", () => {
-    expect(sympyStr(equalValued(new Float(0), new Float({ man: 0n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(0), Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (652)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5550,7 +5550,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (105)", () => {
-    expect(sympyStr(equalValued(Rational.of(0n, 1n, { gcd: 1n }), new Float({ man: 0n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Rational.of(0n, 1n, { gcd: 1n }), Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (682)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5643,16 +5643,16 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (106)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 0n, exp: 0n }, 53), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 0n, exp: 0n }, 53), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (107)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 0n, exp: 0n }, 53), new Float(0)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 0n, exp: 0n }, 53), new Float(0)))).toBe('True');
   });
   it("test_equal_valued:2296 (108)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 0n, exp: 0n }, 53), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 0n, exp: 0n }, 53), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
   it("test_equal_valued:2296 (109)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 0n, exp: 0n }, 53), new Float({ man: 0n, exp: 0n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 0n, exp: 0n }, 53), Float.fromPrec({ man: 0n, exp: 0n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (712)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5847,7 +5847,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (111)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 884279719003555n, exp: -48n }, 53), new Float({ man: 884279719003555n, exp: -48n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 884279719003555n, exp: -48n }, 53), Float.fromPrec({ man: 884279719003555n, exp: -48n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (775)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -6054,7 +6054,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(equalValued(new Float(0.1), new Float(0.1)))).toBe('True');
   });
   it("test_equal_valued:2296 (114)", () => {
-    expect(sympyStr(equalValued(new Float(0.1), new Float({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(new Float(0.1), Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (841)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -6153,10 +6153,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (115)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 3602879701896397n, exp: -55n }, 53), new Float(0.1)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), new Float(0.1)))).toBe('True');
   });
   it("test_equal_valued:2296 (116)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 3602879701896397n, exp: -55n }, 53), new Float({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
   });
   it("test_equal_valued:2303 (873)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -6255,7 +6255,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_equal_valued:2296 (117)", () => {
-    expect(sympyStr(equalValued(new Float({ man: 838861n, exp: -23n }, 20), new Float({ man: 838861n, exp: -23n }, 20)))).toBe('True');
+    expect(sympyStr(equalValued(Float.fromPrec({ man: 838861n, exp: -23n }, 20), Float.fromPrec({ man: 838861n, exp: -23n }, 20)))).toBe('True');
   });
   it("test_equal_valued:2303 (905)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -6563,7 +6563,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   });
   it("test_equal_valued:2296 (120)", () => {
     const x = new Sym('x');
-    expect(sympyStr(equalValued(fn('cos', [new Mul([new Float({ man: 1n, exp: -1n }, 53), x])], { evaluate: false }), fn('cos', [new Mul([new Float({ man: 1n, exp: -1n }, 53), x])], { evaluate: false })))).toBe('True');
+    expect(sympyStr(equalValued(fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), x])], { evaluate: false }), fn('cos', [new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), x])], { evaluate: false })))).toBe('True');
   });
   it("test_equal_valued:2303 (1004)", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');

@@ -319,14 +319,14 @@ describe("sympy/simplify/tests/test_powsimp.py", () => {
   });
   it("test_powsimp:112", () => {
     const x = new Sym('x', { nonnegative: true });
-    expect(sympyStr(powsimp(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(new Float({ man: 3602879701896397n, exp: -55n }, 53), x)]), {}))).toBe('-0.1**x');
+    expect(sympyStr(powsimp(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), x)]), {}))).toBe('-0.1**x');
   });
   it("test_powsimp:115", () => {
     expect(sympyStr(powsimp(Rational.of(0n, 1n, { gcd: 1n }), {}))).toBe('0');
   });
   it("test_powsimp:119", () => {
     const x = new Sym('x', { nonnegative: true });
-    expect(sympyStr(powsimp(new Mul([new Pow(fn('sin', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('sin', [new Mul([new Float({ man: 1n, exp: 1n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), {}))).toBe('sin(2*x)**2*sin(2.0*x)**2');
+    expect(sympyStr(powsimp(new Mul([new Pow(fn('sin', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('sin', [new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), {}))).toBe('sin(2*x)**2*sin(2.0*x)**2');
   });
   it("test_powsimp:122", () => {
     const x = new Sym('x', { nonnegative: true });

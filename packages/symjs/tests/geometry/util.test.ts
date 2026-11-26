@@ -66,7 +66,7 @@ describe('intersection (SymPy test_intersection)', () => {
     expect(s(intersection([0, 0], Line([0, 0], [1, 1])))).toBe('[Point2D(0, 0)]');
     const c = intersection(Ray(Point2D(0.001, -1), Point2D(0.0008, -1.7)), Ellipse(Point2D(0, 0), new Float(4), new Float(2)), { pairwise: true });
     expect(s(c)).toBe('[Point2D(0.000714285723396502, -1.99999996811224)]');
-    const c2 = intersection(Ray(Point2D(0.001, -1), Point2D(0.0008, -1.7)), Ellipse(Point2D(0, 0), new Float(4, 20), new Float(2)), { pairwise: true });
+    const c2 = intersection(Ray(Point2D(0.001, -1), Point2D(0.0008, -1.7)), Ellipse(Point2D(0, 0), Float.fromPrec(4, 20), new Float(2)), { pairwise: true });
     // SymPy str(c2[0]) (its list repr keeps the trailing zeros: -2.0000)
     expect(s(c2[0])).toBe('Point2D(0.00071429, -2.0)');
     // sets (SymPy Intersection): the same function intersects sets

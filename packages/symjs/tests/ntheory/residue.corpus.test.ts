@@ -4333,7 +4333,7 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   });
   it("test_residue:309", () => {
     const x = new Sym('x', { positive: true });
-    expect(() => polynomialCongruence(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([new Float({ man: 3602879701896397n, exp: -55n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(100n, 1n, { gcd: 1n }))).toThrow(RangeError);
+    expect(() => polynomialCongruence(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(100n, 1n, { gcd: 1n }))).toThrow(RangeError);
   });
   it("test_residue:311", () => {
     expect(sympyStr(binomialMod(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })))).toBe('0');

@@ -614,7 +614,7 @@ describe("sympy/utilities/tests/test_wester.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');
   });
   it("test_P25:1625 (2)", () => {
-    expect(sympyStr(Lt(new Float({ man: 2265280907735825n, exp: -253n }, 53), new Float(1e-12)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2265280907735825n, exp: -253n }, 53), new Float(1e-12)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   assert M.eigenvals(error_when_incomplete=False) == {
@@ -854,7 +854,7 @@ describe("sympy/utilities/tests/test_wester.py", () => {
     expect(sympyStr(integrate(new Mul([new Pow(x, Rational.of(-2n, 1n, { gcd: 1n })), new Pow(fn('besselj', [Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))]), x, [Rational.of(0n, 1n, { gcd: 1n }), oo], { conds: 'piecewise', heurisch: false }))).toBe('4/(3*pi)');
   });
   it("test_W21:2583", () => {
-    expect(sympyStr(Lt(new Float({ man: 17n, exp: -55n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 17n, exp: -55n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_W22:2590", () => {
     const t = new Sym('t', { real: true });

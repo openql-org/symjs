@@ -582,10 +582,10 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     expect(sympyStr(doit(new RootSumNode([new Add([a, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), Lambda([x], new Pow(E, x)), x], true)))).toBe('exp(sqrt(-a)) + exp(-sqrt(-a))');
   });
   it("test_RootSum_evalf:512", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 637876374962221556849n, exp: -69n }, 70), new Float({ man: 637876374962221556847n, exp: -69n }, 70), 1e-15))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 637876374962221556849n, exp: -69n }, 70), Float.fromPrec({ man: 637876374962221556847n, exp: -69n }, 70), 1e-15))).toBe('True');
   });
   it("test_RootSum_evalf:513", () => {
-    expect(sympyStr(epsilonEq(new Float({ man: 1216652631687587n, exp: -50n }, 53), new Float({ man: 2433305263375175n, exp: -51n }, 53), 1e-15))).toBe('True');
+    expect(sympyStr(epsilonEq(Float.fromPrec({ man: 1216652631687587n, exp: -50n }, 53), Float.fromPrec({ man: 2433305263375175n, exp: -51n }, 53), 1e-15))).toBe('True');
   });
   it("test_RootSum_evalf:517", () => {
     const [a, x] = symbols('a x');

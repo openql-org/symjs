@@ -74,7 +74,7 @@ describe("sympy/stats/tests/test_compound_rv.py", () => {
   });
   it("test_bernoulli_CompoundDist:68", () => {
     const [b, a] = symbols('b a');
-    expect(sympyStr(P(Relational(new RandomSymbol(b, new CompoundPSpace([b, new CompoundDistribution([new BernoulliDistribution([new RandomSymbol(a, new SingleFinitePSpace([a, new BernoulliDistribution([Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])])), new Float({ man: 1n, exp: -1n }, 53), '>', { evaluate: false })))).toBe('1/2');
+    expect(sympyStr(P(Relational(new RandomSymbol(b, new CompoundPSpace([b, new CompoundDistribution([new BernoulliDistribution([new RandomSymbol(a, new SingleFinitePSpace([a, new BernoulliDistribution([Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])])), Float.fromPrec({ man: 1n, exp: -1n }, 53), '>', { evaluate: false })))).toBe('1/2');
   });
   it("test_bernoulli_CompoundDist:72", () => {
     const [Y, X] = symbols('Y X');

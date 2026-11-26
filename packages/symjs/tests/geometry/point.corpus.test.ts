@@ -743,7 +743,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
     expect(sympyStr(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }).translate(1, 1, 1))).toBe('Point3D(2, 2, 2)');
   });
   it("test_point3D:250", () => {
-    expect(sympyStr(isFloat(new Float({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)))).toBe('True');
   });
   it("test_point3D:253", () => {
     expect(sympyStr(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }).length)).toBe('0');
@@ -901,7 +901,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
     expect(sympyStr(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }).mul(new Float(10)))).toBe('Point2D(0, 10.0)');
   });
   it("test_arguments:426", () => {
-    expect(equivalent(sympyStr([new Float({ man: 3602879701896397n, exp: -55n }, 53), new Float({ man: 3602879701896397n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], 't'), '(0.1, 0.2, 0, 0)', [], { fn: '.args', input: 'Point(0.1, 0.2, 0, 0)' })).toBe(true);
+    expect(equivalent(sympyStr([Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], 't'), '(0.1, 0.2, 0, 0)', [], { fn: '.args', input: 'Point(0.1, 0.2, 0, 0)' })).toBe(true);
   });
   it("test_arguments:435", () => {
     expect(() => Point(1, 1, { dim: 3, onMorph: 'error' })).toThrow(RangeError);

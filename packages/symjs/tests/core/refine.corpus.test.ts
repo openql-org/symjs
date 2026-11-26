@@ -1352,76 +1352,76 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:91", () => {
-    expect(sympyStr(ask(Q.commutative(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.commutative(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
   });
   it("test_float_1:92", () => {
-    expect(sympyStr(ask(Q.integer(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.integer(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:93", () => {
-    expect(sympyStr(ask(Q.rational(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.rational(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:94", () => {
-    expect(sympyStr(ask(Q.real(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.real(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
   });
   it("test_float_1:95", () => {
-    expect(sympyStr(ask(Q.complex(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.complex(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
   });
   it("test_float_1:96", () => {
-    expect(sympyStr(ask(Q.irrational(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.irrational(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:97", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:98", () => {
-    expect(sympyStr(ask(Q.positive(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.positive(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
   });
   it("test_float_1:99", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:100", () => {
-    expect(sympyStr(ask(Q.even(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.even(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:101", () => {
-    expect(sympyStr(ask(Q.odd(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.odd(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:102", () => {
-    expect(sympyStr(ask(Q.finite(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.finite(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
   });
   it("test_float_1:103", () => {
-    expect(sympyStr(ask(Q.prime(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.prime(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:104", () => {
-    expect(sympyStr(ask(Q.composite(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.composite(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_float_1:105", () => {
-    expect(sympyStr(ask(Q.hermitian(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.hermitian(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('True');
   });
   it("test_float_1:106", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:109", () => {
-    expect(sympyStr(ask(Q.commutative(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.commutative(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
   });
   it("test_float_1:110", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:111", () => {
-    expect(sympyStr(ask(Q.rational(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.rational(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('None');
   });
   it("test_float_1:112", () => {
-    expect(sympyStr(ask(Q.real(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.real(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
   });
   it("test_float_1:113", () => {
-    expect(sympyStr(ask(Q.complex(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.complex(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
   });
   it("test_float_1:114", () => {
-    expect(sympyStr(ask(Q.irrational(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.irrational(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('None');
   });
   it("test_float_1:115", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:116", () => {
-    expect(sympyStr(ask(Q.positive(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.positive(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
   });
   it("test_float_1:117", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1433,7 +1433,7 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:120", () => {
-    expect(sympyStr(ask(Q.finite(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.finite(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
   });
   it("test_float_1:121", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1442,13 +1442,13 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:123", () => {
-    expect(sympyStr(ask(Q.hermitian(new Float({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.hermitian(Float.fromPrec({ man: 8120327898121057n, exp: -50n }, 53)), true))).toBe('True');
   });
   it("test_float_1:124", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_float_1:127", () => {
-    expect(sympyStr(ask(Q.rational(new Float({ man: 884279719003555n, exp: -48n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.rational(Float.fromPrec({ man: 884279719003555n, exp: -48n }, 53)), true))).toBe('None');
   });
   it("test_zero_0:132", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -5344,7 +5344,7 @@ describe("sympy/assumptions/tests/test_query.py", () => {
   });
   it("test_negative:1700", () => {
     const x = new Sym('x');
-    expect(sympyStr(ask(Q.negative(new Pow(x, new Float({ man: 3152519739159347n, exp: -51n }, 53))), Q.real(x)))).toBe('None');
+    expect(sympyStr(ask(Q.negative(new Pow(x, Float.fromPrec({ man: 3152519739159347n, exp: -51n }, 53))), Q.real(x)))).toBe('None');
   });
   it("test_negative:1702", () => {
     const x = new Sym('x');
@@ -6548,7 +6548,7 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     expect(sympyStr(ask(Q.algebraic(new Pow(new Add([y, new Mul([I, new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))), true))).toBe('None');
   });
   it("test_algebraic:2130", () => {
-    expect(sympyStr(ask(Q.algebraic(new Float({ man: 5561945539802563n, exp: -51n }, 53)), true))).toBe('True');
+    expect(sympyStr(ask(Q.algebraic(Float.fromPrec({ man: 5561945539802563n, exp: -51n }, 53)), true))).toBe('True');
   });
   it("test_algebraic:2132", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -6953,19 +6953,19 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_issue_9636:2428", () => {
-    expect(sympyStr(ask(Q.integer(new Float({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.integer(Float.fromPrec({ man: 1n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_issue_9636:2429", () => {
-    expect(sympyStr(ask(Q.prime(new Float({ man: 3n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.prime(Float.fromPrec({ man: 3n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_issue_9636:2430", () => {
-    expect(sympyStr(ask(Q.composite(new Float({ man: 1n, exp: 2n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.composite(Float.fromPrec({ man: 1n, exp: 2n }, 53)), true))).toBe('None');
   });
   it("test_issue_9636:2431", () => {
-    expect(sympyStr(ask(Q.even(new Float({ man: 1n, exp: 1n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.even(Float.fromPrec({ man: 1n, exp: 1n }, 53)), true))).toBe('None');
   });
   it("test_issue_9636:2432", () => {
-    expect(sympyStr(ask(Q.odd(new Float({ man: 3n, exp: 0n }, 53)), true))).toBe('None');
+    expect(sympyStr(ask(Q.odd(Float.fromPrec({ man: 3n, exp: 0n }, 53)), true))).toBe('None');
   });
   it("test_autosimp_used_to_fail:2437", () => {
     expect(sympyStr(ask(Q.imaginary(nan), true))).toBe('None');

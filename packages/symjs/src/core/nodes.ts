@@ -19,7 +19,7 @@ import { at } from './guard';
 import { classOf } from './callable';
 import { gcd, lcm } from './numbers';
 import { deduceAllFacts } from './facts';
-import { type Mpf, fromNumber as mpfFromNumber, fromRational as mpfFromRational, normalize as mpfNormalize, toNumber as mpfToNumber } from '../numeric/mpf';
+import { type Mpf, dpsToPrec, fromNumber as mpfFromNumber, fromRational as mpfFromRational, normalize as mpfNormalize, toNumber as mpfToNumber } from '../numeric/mpf';
 
 /** The discriminant identifying the kind of an expression node. */
 export type ExprKind =
@@ -333,6 +333,7 @@ export interface Impl {
   subs(e: Expr, s: Substitution): Expr;
   xreplace(e: Expr, s: Substitution): Expr;
   diff(e: Expr, x: Expr, n: ExprLike): Expr;
+  float?(num: number | bigint | string | Expr, dps?: number | '', precision?: number): Expr;
   diffVariables(e: Expr, ...variables: (Expr | number | bigint | readonly [Expr, ExprLike])[]): Expr;
   coeff(e: Expr, x: ExprLike, n: number, right: boolean): Expr;
   expand(e: Expr): Expr;
@@ -1405,9 +1406,13 @@ const negativeShift = (): never => {
   throw new RangeError('negative shift count');
 };
 
+const isMpf = (v: unknown): v is Mpf => typeof v === 'object' && v !== null && !(v instanceof Expr) && 'man' in v && 'exp' in v;
+
 /**
- * A floating-point number with a precision in bits (53, double precision, by
- * default). Numbers of higher precision come from `evalf`.
+ * A floating-point number with a precision in bits (53, that is 15 decimal digits, by default).
+ * `Float.fromPrec(num, dps)` and `Float(num, dps)` are SymPy's `Float(num, dps)`: `num` is a number, a
+ * bigint, a decimal string, or a number or number symbol such as `pi`, and `dps` the precision in
+ * decimal digits (`''` takes it from the digits of a string); `{ precision }` gives it in bits.
  *
  * @see SymPy `sympy.core.numbers.Float`
  * @example
@@ -1416,6 +1421,10 @@ const negativeShift = (): never => {
  *
  * new Float(0.1); // => 0.100000000000000
  * new Float(0.25).add(ex`x`); // => x + 0.25
+ * new Float(pi); // => 3.14159265358979
+ * new Float(pi, 30); // => 3.14159265358979323846264338328
+ * new Float('1.5'); // => 1.50000000000000
+ * new Float(pi, undefined, { precision: 100 }); // => 3.1415926535897932384626433833
  * pi.evalf(30); // => 3.14159265358979323846264338328
  * ```
  */
@@ -1433,21 +1442,42 @@ export class Float extends Expr {
   /** Binary precision in bits (53 for the default 15 digits). */
   readonly prec: number;
   /**
-   * A float from a JS number (rounded to `prec` bits) or a raw mpf value.
+   * A float as SymPy's `Float(num, dps)`.
    *
-   * @param prec binary precision; defaults to 53 (15 decimal digits).
-   * @param valueIn - The value to convert.
+   * @param valueIn - A number, a bigint, a decimal string, a number or number symbol (`pi`), or a raw mpf value.
+   * @param dps - The precision in decimal digits (default 15); `''` takes it from the digits of a string.
+   * @param options - `precision` gives the precision in bits instead.
+   * @throws RangeError when the value is not finite (`float` gives `oo` and `nan` for them) or both precisions are given.
+   * @throws TypeError when the value is not a number.
+   */
+  constructor(valueIn: number | bigint | string | Expr | Mpf, dps?: number | '', options: { precision?: number } = {}) {
+    super();
+    // a number is its exact binary value (SymPy Float(0.1, 30) shows the digits of the double)
+    if (isMpf(valueIn) || typeof valueIn === 'number') {
+      if (dps !== undefined && options.precision !== undefined) throw new RangeError('Both decimal and binary precision supplied');
+      const prec = options.precision ?? (typeof dps === 'number' ? dpsToPrec(dps) : 53);
+      if (typeof valueIn === 'number' && !Number.isFinite(valueIn)) throw new RangeError(`Float: non-finite value ${valueIn}`);
+      const value = typeof valueIn === 'number' ? mpfFromNumber(valueIn) : valueIn;
+      this.mpf = mpfNormalize(value.man, value.exp, prec);
+      this.prec = prec;
+      return;
+    }
+    if (impl.float === undefined) throw new TypeError('Float of a non-number requires the numeric module');
+    const result = impl.float(valueIn, dps, options.precision);
+    if (!(result instanceof Float)) throw new RangeError(`Float: ${result.toString()} is not a finite float (float gives it)`);
+    this.mpf = result.mpf;
+    this.prec = result.prec;
+  }
+  /**
+   * A float from a JS number or a raw mpf value rounded to `prec` bits.
+   *
+   * @param value - The number or mpf value.
+   * @param prec - The precision in bits (default 53, 15 decimal digits).
+   * @returns The float.
    * @throws RangeError when a JavaScript number is nonfinite.
    */
-  constructor(valueIn: number | Mpf, prec = 53) {
-    super();
-    let value = valueIn;
-    if (typeof value === 'number') {
-      if (!Number.isFinite(value)) throw new RangeError(`Float: non-finite value ${value}`);
-      value = mpfFromNumber(value);
-    }
-    this.mpf = mpfNormalize(value.man, value.exp, prec);
-    this.prec = prec;
+  static fromPrec(value: number | Mpf, prec = 53): Float {
+    return new Float(value, undefined, { precision: prec });
   }
   /**
    * Uses a unit GCD and expresses both cofactors at the operands' working precision.
@@ -1459,7 +1489,7 @@ export class Float extends Expr {
   cofactors(other: Num): [Float, Float, Float] {
     const prec = other instanceof Float ? Math.max(this.prec, other.prec) : this.prec;
     const value = other instanceof Float ? other.mpf : mpfFromRational(other.p, other.q, prec);
-    return [new Float(1, prec), new Float(this.mpf, prec), new Float(value, prec)];
+    return [Float.fromPrec(1, prec), Float.fromPrec(this.mpf, prec), Float.fromPrec(value, prec)];
   }
   /**
    * Rounds the value to the nearest JavaScript double.

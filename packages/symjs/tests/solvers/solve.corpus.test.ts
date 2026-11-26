@@ -102,10 +102,10 @@ describe("doctests of sympy.solvers.solvers", () => {
     expect(sympyStr(nsolve(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), v1, I, {}))).toBe('1.4142135623731*I');
   });
   it("f.subs(x, ans).n(2)", () => {
-    expect(sympyStr(new Float({ man: 2282564639790827n, exp: 352n }, 53).evalf(2, {}))).toBe('2.1e+121');
+    expect(sympyStr(Float.fromPrec({ man: 2282564639790827n, exp: 352n }, 53).evalf(2, {}))).toBe('2.1e+121');
   });
   it("(f/f.diff(x)).subs(x, ans).n(2)", () => {
-    expect(sympyStr(new Float({ man: 2330794165742693n, exp: -98n }, 53).evalf(2, {}))).toBe('7.4e-15');
+    expect(sympyStr(Float.fromPrec({ man: 2330794165742693n, exp: -98n }, 53).evalf(2, {}))).toBe('7.4e-15');
   });
   it("nsolve(f, bounds(100), solver='bisect', verify=False)", () => {
     const x = new Sym('x');
@@ -655,7 +655,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_solve_args:205", () => {
     const x = new Sym('x');
     const v1 = x;
-    expect(equivalent(sympyStr([at(solve(Relational(new Pow(v1, Rational.of(2n, 1n, { gcd: 1n })), new Float({ man: 0n, exp: 0n }, 53), '==', { evaluate: false }), v1, { check: true, implicit: false, simplify: true, cubics: true }), 0)]), '[0.0]', [x], { fn: 'solve', input: 'Eq(x**2, 0.0)' })).toBe(true);
+    expect(equivalent(sympyStr([at(solve(Relational(new Pow(v1, Rational.of(2n, 1n, { gcd: 1n })), Float.fromPrec({ man: 0n, exp: 0n }, 53), '==', { evaluate: false }), v1, { check: true, implicit: false, simplify: true, cubics: true }), 0)]), '[0.0]', [x], { fn: 'solve', input: 'Eq(x**2, 0.0)' })).toBe(true);
   });
   // a result object that did not come from the library
   //   assert solve([True, Eq(x, 0)], [x], dict=True) == [{x: 0}]
@@ -1438,11 +1438,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it.todo("test_issue_5132:1013");
   it("test_issue_5335:1028", () => {
     const [lam, y, x, a0, conc] = symbols('lam y x a0 conc');
-    expect(pyLen(solveSystem([asEquation(new Add([lam, new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([new Float({ man: -5764607523034235n, exp: -61n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([new Mul([new Float({ man: -3925870438296307n, exp: -51n }, 53), y]), new Mul([a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), conc])]))], [x, y, a0], { check: true, manual: true, rational: true }))).toBe(2);
+    expect(pyLen(solveSystem([asEquation(new Add([lam, new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: -5764607523034235n, exp: -61n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([new Mul([Float.fromPrec({ man: -3925870438296307n, exp: -51n }, 53), y]), new Mul([a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), conc])]))], [x, y, a0], { check: true, manual: true, rational: true }))).toBe(2);
   });
   it("test_issue_5335:1029", () => {
     const [lam, y, x, a0, conc] = symbols('lam y x a0 conc');
-    expect(pyLen(solveSystem([asEquation(new Add([lam, new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([new Float({ man: -5764607523034235n, exp: -61n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([new Mul([new Float({ man: -3925870438296307n, exp: -51n }, 53), y]), new Mul([a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), conc])]))], [x, y, a0], { check: true, manual: false, rational: true }))).toBe(2);
+    expect(pyLen(solveSystem([asEquation(new Add([lam, new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: -5764607523034235n, exp: -61n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([new Mul([Float.fromPrec({ man: -3925870438296307n, exp: -51n }, 53), y]), new Mul([a0, x, new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), x])])])])), asEquation(new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), conc])]))], [x, y, a0], { check: true, manual: false, rational: true }))).toBe(2);
   });
   it("test_issue_24609:1066", () => {
     const D_c = new Sym('D_c', { real: true, positive: true });
@@ -1451,7 +1451,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     expect(sympyStr([at(solve(new Add([new Mul([Rational.of(-1n, 2n, { gcd: 1n }), D_c, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(pi, Rational.of(8n, 3n, { gcd: 1n })), new Pow(V, Rational.of(-2n, 3n, { gcd: 1n })), new Pow(x, Rational.of(-7n, 3n, { gcd: 1n }))]), new Mul([Rational.of(1n, 6n, { gcd: 1n }), D_c, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })), new Pow(pi, Rational.of(2n, 3n, { gcd: 1n })), new Pow(V, Rational.of(-2n, 3n, { gcd: 1n })), new Pow(x, Rational.of(-1n, 3n, { gcd: 1n })), new Add([Rational.of(231361n, 10000n, { gcd: 1n }), new Mul([new Pow(pi, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(-2n, 1n, { gcd: 1n }))])])])]), x, { check: true, implicit: false, simplify: true, cubics: true }), 0)])).toBe('[100*sqrt(2)*pi/481]');
   });
   it("test_issue_24609:1068", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -49n }, 53), new Float(1e-14)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -49n }, 53), new Float(1e-14)))).toBe('True');
   });
   it("test_polysys:1096", () => {
     expect(sympyStr([])).toBe('[]');
@@ -1514,7 +1514,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   });
   it("test_checksol:1449", () => {
     const x = new Sym('x');
-    expect(sympyStr(checksol(new Add([new Float({ man: 7737125245533627n, exp: -86n }, 53), x]), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })]]), { numerical: true }))).toBe('True');
+    expect(sympyStr(checksol(new Add([Float.fromPrec({ man: 7737125245533627n, exp: -86n }, 53), x]), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })]]), { numerical: true }))).toBe('True');
   });
   it("test_checksol:1450", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1679,26 +1679,26 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_issue_5912:1656", () => {
     const x = new Sym('x');
     const v1 = x;
-    const v2 = solve(new Add([new Float({ man: -3602879701896397n, exp: -55n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), v1])]), v1, { check: true, implicit: false, simplify: true, cubics: true });
+    const v2 = solve(new Add([Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), v1])]), v1, { check: true, implicit: false, simplify: true, cubics: true });
     expect(pyLen([at(v2, 0), at(v2, 1)])).toBe(2);
   });
   it("test_issue_5912:1658", () => {
     const x = new Sym('x');
     const v1 = x;
-    const v2 = solve(new Add([new Float({ man: -3602879701896397n, exp: -55n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), v1])]), v1, { check: true, implicit: false, simplify: true, cubics: true });
+    const v2 = solve(new Add([Float.fromPrec({ man: -3602879701896397n, exp: -55n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), v1])]), v1, { check: true, implicit: false, simplify: true, cubics: true });
     expect(pyLen([at(v2, 0), at(v2, 1)])).toBe(2);
   });
   it("test_float_handling:1664", () => {
     expect(sympyStr(isRational(Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
   });
   it("test_float_handling:1665", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_float_handling:1666", () => {
     expect(sympyStr(isRational(Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
   });
   it("test_float_handling:1667", () => {
-    expect(sympyStr(isFloat(new Float({ man: 1n, exp: -1n }, 53)))).toBe('True');
+    expect(sympyStr(isFloat(Float.fromPrec({ man: 1n, exp: -1n }, 53)))).toBe('True');
   });
   it("test_float_handling:1668", () => {
     expect(sympyStr(isRational(Rational.of(1n, 2n, { gcd: 1n })))).toBe('True');
@@ -2086,7 +2086,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_issue_7547:2178", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(Matrix.of([[new Float({ man: 1164677001427575n, exp: -18n }, 53)], [new Float({ man: 4497656477010575n, exp: -20n }, 53)], [new Float({ man: 2481869249826293n, exp: -45n }, 53)]]))).toBe('Matrix([[4442890172.68209], [4289299466.14320], [70.5389666628177]])');
+      expect(pyStr(Matrix.of([[Float.fromPrec({ man: 1164677001427575n, exp: -18n }, 53)], [Float.fromPrec({ man: 4497656477010575n, exp: -20n }, 53)], [Float.fromPrec({ man: 2481869249826293n, exp: -45n }, 53)]]))).toBe('Matrix([[4442890172.68209], [4289299466.14320], [70.5389666628177]])');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2113,7 +2113,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     expect(sympyStr(solveSystem([asEquation(new Add([Rational.of(-10n, 1n, { gcd: 1n }), new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))])), asEquation(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Pow(new Add([new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(10n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))]))], [x, y], { check: false, manual: false, rational: true }), 'ltt')).toBe('[(191/20, -3*sqrt(391)/20), (191/20, 3*sqrt(391)/20)]');
   });
   it("test_issue_7322:2205", () => {
-    expect(equivalent(sympyStr(new Float({ man: 5261658441874181n, exp: -166n }, 53)), '5.62527e-35', [], { fn: '.__getitem__', input: '[5.62527000000000e-35]' })).toBe(true);
+    expect(equivalent(sympyStr(Float.fromPrec({ man: 5261658441874181n, exp: -166n }, 53)), '5.62527e-35', [], { fn: '.__getitem__', input: '[5.62527000000000e-35]' })).toBe(true);
   });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: nsolve(x, (-1, 1), method='bisect'))
@@ -2129,7 +2129,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it.todo("test_nsolve:2211");
   it("test_nsolve:2212", () => {
     const x = new Sym('x');
-    expect(() => nsolve(Relational(x, new Float({ man: 1n, exp: -1n }, 53), '<', { evaluate: false }), x, Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+    expect(() => nsolve(Relational(x, Float.fromPrec({ man: 1n, exp: -1n }, 53), '<', { evaluate: false }), x, Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
   });
   it("test_base_0_exp_0:2232", () => {
     const x = new Sym('x');
@@ -2322,7 +2322,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [y, x] = symbols('y x');
     const v1 = y;
     const v2 = x;
-    expect(equivalent(sympyStr(solveForSymbols(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), v1]), piecewise([new Float({ man: 0n, exp: 0n }, 53), Relational(x, new Float({ man: 3602879701896397n, exp: -55n }, 53), '<', { evaluate: false })], [v2, true], { evaluate: false })]), [v2, v1], { check: true, implicit: false, simplify: true, cubics: true })), '[{y: Piecewise((0.0, x < 0.1), (x, True))}]', [y, x], { fn: 'solve', input: '-y + Piecewise((0.0, x < 0.1), (x, True))' })).toBe(true);
+    expect(equivalent(sympyStr(solveForSymbols(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), v1]), piecewise([Float.fromPrec({ man: 0n, exp: 0n }, 53), Relational(x, Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), '<', { evaluate: false })], [v2, true], { evaluate: false })]), [v2, v1], { check: true, implicit: false, simplify: true, cubics: true })), '[{y: Piecewise((0.0, x < 0.1), (x, True))}]', [y, x], { fn: 'solve', input: '-y + Piecewise((0.0, x < 0.1), (x, True))' })).toBe(true);
   });
   it("test_issue_17452:2503", () => {
     const x = new Sym('x');

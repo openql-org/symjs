@@ -102,7 +102,7 @@ describe("doctests of sympy.stats.joint_rv_types", () => {
     expect(sympyStr(new NegativeMultinomialDistribution([Rational.of(3n, 1n, { gcd: 1n }), ImmutableDenseMatrix(Matrix.of([[p1], [p2], [p3]]))]).call(x1, x2, x3))).toBe('p1**x1*p2**x2*p3**x3*(-p1 - p2 - p3 + 1)**3*gamma(x1 + x2 + x3 + 3)/(2*factorial(x1)*factorial(x2)*factorial(x3))');
   });
   it("marginal_distribution(N_c, N_c[0])(1).evalf().round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 4525589859926015n, exp: -54n }, 53), 2))).toBe('0.25');
+    expect(sympyStr(round(Float.fromPrec({ man: 4525589859926015n, exp: -54n }, 53), 2))).toBe('0.25');
   });
   it("density(X)(y, z) (3)", () => {
     const [y, z] = symbols('y z');

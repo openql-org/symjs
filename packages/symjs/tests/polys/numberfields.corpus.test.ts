@@ -465,7 +465,7 @@ describe("sympy/polys/numberfields/tests/test_minpoly.py", () => {
   });
   it.fails("test_minpoly_compose:300", () => {
     const x = new Sym('x');
-    expect(() => minimalPolynomial(new Pow(E, new Mul([new Float({ man: 7286824197085463n, exp: -52n }, 53), pi, I])), x, { compose: true, polys: false })).toThrow(NotAlgebraic);
+    expect(() => minimalPolynomial(new Pow(E, new Mul([Float.fromPrec({ man: 7286824197085463n, exp: -52n }, 53), pi, I])), x, { compose: true, polys: false })).toThrow(NotAlgebraic);
   });
   it.fails("test_minpoly_compose:301", () => {
     const x = new Sym('x');

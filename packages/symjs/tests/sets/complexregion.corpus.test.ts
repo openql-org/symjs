@@ -15,13 +15,13 @@ describe("doctests of sympy.sets.fancysets", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("2.5 + 4.5*I in c1", () => {
-    expect(sympyStr(new CartesianComplexRegion(ProductSet(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), false, false))).hasElement(add(new Float({ man: 5n, exp: -1n }, 53), mul(new Float({ man: 9n, exp: -1n }, 53), I))))).toBe('True');
+    expect(sympyStr(new CartesianComplexRegion(ProductSet(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), false, false))).hasElement(add(Float.fromPrec({ man: 5n, exp: -1n }, 53), mul(Float.fromPrec({ man: 9n, exp: -1n }, 53), I))))).toBe('True');
   });
   it("2.5 + 6.5*I in c1", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("0.5 + 0.5*I in c2", () => {
-    expect(sympyStr(new PolarComplexRegion(ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pi), false, true))).hasElement(add(new Float({ man: 1n, exp: -1n }, 53), mul(new Float({ man: 1n, exp: -1n }, 53), I))))).toBe('True');
+    expect(sympyStr(new PolarComplexRegion(ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pi), false, true))).hasElement(add(Float.fromPrec({ man: 1n, exp: -1n }, 53), mul(Float.fromPrec({ man: 1n, exp: -1n }, 53), I))))).toBe('True');
   });
   it("1 + 2*I in c2", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
@@ -1817,13 +1817,13 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(Rational.of(1n, 1n, { gcd: 1n }), oo, false, true)))).toBe('Range(1, 4, 1)');
   });
   it("test_range_interval_intersection:524", () => {
-    expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(new Float({ man: 2476979795053773n, exp: -51n }, 53), oo, false, true)))).toBe('Range(2, 4, 1)');
+    expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53), oo, false, true)))).toBe('Range(2, 4, 1)');
   });
   it("test_range_interval_intersection:525", () => {
-    expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(new Float({ man: 3602879701896397n, exp: -55n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Range(1, 4, 1)');
+    expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), Rational.of(3n, 1n, { gcd: 1n }), false, false)))).toBe('Range(1, 4, 1)');
   });
   it("test_range_interval_intersection:526", () => {
-    expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(new Float({ man: 3602879701896397n, exp: -55n }, 53), new Float({ man: 6980579422424269n, exp: -51n }, 53), false, false)))).toBe('Range(1, 4, 1)');
+    expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: 6980579422424269n, exp: -51n }, 53), false, false)))).toBe('Range(1, 4, 1)');
   });
   it("test_range_interval_intersection:527", () => {
     expect(sympyStr(Intersection(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), true, true)))).toBe('Range(1, 3, 1)');

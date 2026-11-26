@@ -390,7 +390,7 @@ describe("sympy/printing/tests/test_repr.py", () => {
   it("test_Float:49", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 2519n, exp: -11n }, 13), {}))).toBe('Float(\'1.22998\', precision=13)');
+      expect(text(srepr(Float.fromPrec({ man: 2519n, exp: -11n }, 13), {}))).toBe('Float(\'1.22998\', precision=13)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -398,7 +398,7 @@ describe("sympy/printing/tests/test_repr.py", () => {
   it("test_Float:49 (2)", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 662803589n, exp: -29n }, 33), {}))).toBe('Float(\'1.23456788994\', precision=33)');
+      expect(text(srepr(Float.fromPrec({ man: 662803589n, exp: -29n }, 33), {}))).toBe('Float(\'1.23456788994\', precision=33)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -406,7 +406,7 @@ describe("sympy/printing/tests/test_repr.py", () => {
   it("test_Float:49 (3)", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 45547515821453962805n, exp: -65n }, 66), {}))).toBe('Float(\'1.234567890123456789013\', precision=66)');
+      expect(text(srepr(Float.fromPrec({ man: 45547515821453962805n, exp: -65n }, 66), {}))).toBe('Float(\'1.234567890123456789013\', precision=66)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -414,7 +414,7 @@ describe("sympy/printing/tests/test_repr.py", () => {
   it("test_Float:49 (4)", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(srepr(new Float({ man: 2703898976303455n, exp: -52n }, 53), {}))).toBe('Float(\'0.60038617995049726\', precision=53)');
+      expect(text(srepr(Float.fromPrec({ man: 2703898976303455n, exp: -52n }, 53), {}))).toBe('Float(\'0.60038617995049726\', precision=53)');
     } finally {
       pprintUseUnicode(unicode);
     }

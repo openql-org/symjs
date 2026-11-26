@@ -404,15 +404,15 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   });
   it("test_simplify_rational:219", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(simplify(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), new Pow(new Float({ man: 1n, exp: 1n }, 53), y)]), { inverse: false, rational: true, doit: true }))).toBe('2**(x + y)');
+    expect(sympyStr(simplify(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), new Pow(Float.fromPrec({ man: 1n, exp: 1n }, 53), y)]), { inverse: false, rational: true, doit: true }))).toBe('2**(x + y)');
   });
   it("test_simplify_rational:220", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(simplify(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), new Pow(new Float({ man: 1n, exp: 1n }, 53), y)]), { inverse: false, rational: null, doit: true }))).toBe('2.0**(x + y)');
+    expect(sympyStr(simplify(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), new Pow(Float.fromPrec({ man: 1n, exp: 1n }, 53), y)]), { inverse: false, rational: null, doit: true }))).toBe('2.0**(x + y)');
   });
   it("test_simplify_rational:221", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(simplify(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), new Pow(new Float({ man: 1n, exp: 1n }, 53), y)]), { inverse: false, rational: false, doit: true }))).toBe('2**x*2.0**y');
+    expect(sympyStr(simplify(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), x), new Pow(Float.fromPrec({ man: 1n, exp: 1n }, 53), y)]), { inverse: false, rational: false, doit: true }))).toBe('2**x*2.0**y');
   });
   it("test_simplify_rational:222", () => {
     expect(sympyStr(simplify(parse('(9/10) - (4/5) - (1/10)'), { inverse: false, rational: true, doit: true }))).toBe('0');
@@ -722,41 +722,41 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   });
   it("test_nsimplify:395", () => {
     const x = new Sym('x');
-    expect(sympyStr(nsimplify(new Add([new Float({ man: 1n, exp: -1n }, 53), x]), { full: false, rational: true }))).toBe('x + 1/2');
+    expect(sympyStr(nsimplify(new Add([Float.fromPrec({ man: 1n, exp: -1n }, 53), x]), { full: false, rational: true }))).toBe('x + 1/2');
   });
   it("test_nsimplify:396", () => {
     const x = new Sym('x');
-    expect(sympyStr(nsimplify(new Add([new Float({ man: 7505999378950827n, exp: -51n }, 53), x]), { full: false, rational: true }))).toBe('x + 10/3');
+    expect(sympyStr(nsimplify(new Add([Float.fromPrec({ man: 7505999378950827n, exp: -51n }, 53), x]), { full: false, rational: true }))).toBe('x + 10/3');
   });
   it("test_nsimplify:397", () => {
-    expect(sympyStr(nsimplify(new Float({ man: 4947709893870347n, exp: -52n }, 53), { full: false, rational: true }))).toBe('109861228866811/100000000000000');
+    expect(sympyStr(nsimplify(Float.fromPrec({ man: 4947709893870347n, exp: -52n }, 53), { full: false, rational: true }))).toBe('109861228866811/100000000000000');
   });
   it("test_nsimplify:399", () => {
-    expect(sympyStr(nsimplify(new Float({ man: 2451743976214617n, exp: -53n }, 53), { full: false, constants: [pi, fn('log', [Rational.of(2n, 1n, { gcd: 1n })], { evaluate: false })] }))).toBe('pi*log(2)/8');
+    expect(sympyStr(nsimplify(Float.fromPrec({ man: 2451743976214617n, exp: -53n }, 53), { full: false, constants: [pi, fn('log', [Rational.of(2n, 1n, { gcd: 1n })], { evaluate: false })] }))).toBe('pi*log(2)/8');
   });
   it("test_nsimplify:400", () => {
-    expect(sympyStr(nsimplify(new Float({ man: 1115n, exp: -12n }, 13), { full: false, constants: [pi, fn('log', [Rational.of(2n, 1n, { gcd: 1n })], { evaluate: false })] }))).toBe('-pi/4 - log(2) + 7/4');
+    expect(sympyStr(nsimplify(Float.fromPrec({ man: 1115n, exp: -12n }, 13), { full: false, constants: [pi, fn('log', [Rational.of(2n, 1n, { gcd: 1n })], { evaluate: false })] }))).toBe('-pi/4 - log(2) + 7/4');
   });
   it("test_nsimplify:402", () => {
     const x = new Sym('x');
-    expect(sympyStr(nsimplify(new Mul([new Float({ man: 2573485501354569n, exp: -54n }, 53), x]), { full: false }))).toBe('x/7');
+    expect(sympyStr(nsimplify(new Mul([Float.fromPrec({ man: 2573485501354569n, exp: -54n }, 53), x]), { full: false }))).toBe('x/7');
   });
   it("test_nsimplify:403", () => {
-    expect(sympyStr(nsimplify(new Mul([new Float({ man: 5764607523034235n, exp: -59n }, 53), pi]), { full: false }))).toBe('pi/100');
+    expect(sympyStr(nsimplify(new Mul([Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53), pi]), { full: false }))).toBe('pi/100');
   });
   it("test_nsimplify:404", () => {
-    expect(sympyStr(nsimplify(new Mul([new Float({ man: 5764607523034235n, exp: -59n }, 53), pi]), { full: false, rational: false }))).toBe('0.01*pi');
+    expect(sympyStr(nsimplify(new Mul([Float.fromPrec({ man: 5764607523034235n, exp: -59n }, 53), pi]), { full: false, rational: false }))).toBe('0.01*pi');
   });
   it("test_nsimplify:405", () => {
-    expect(sympyStr(nsimplify(new Mul([new Float({ man: 78125n, exp: 7n }, 53), pi]), { full: false }))).toBe('10000000*pi');
+    expect(sympyStr(nsimplify(new Mul([Float.fromPrec({ man: 78125n, exp: 7n }, 53), pi]), { full: false }))).toBe('10000000*pi');
   });
   it("test_nsimplify:409", () => {
     const x = new Sym('x');
-    expect(sympyStr(isPow(new Pow(x, new Float({ man: 0n, exp: 0n }, 53))))).toBe('True');
+    expect(sympyStr(isPow(new Pow(x, Float.fromPrec({ man: 0n, exp: 0n }, 53))))).toBe('True');
   });
   it("test_nsimplify:409 (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(nsimplify(new Pow(x, new Float({ man: 0n, exp: 0n }, 53)), { full: false }))).toBe('1');
+    expect(sympyStr(nsimplify(new Pow(x, Float.fromPrec({ man: 0n, exp: 0n }, 53)), { full: false }))).toBe('1');
   });
   it("test_nsimplify:410", () => {
     expect(sympyStr(nsimplify(new Float(3.333333), { full: false, tolerance: 0.1, rational: true }))).toBe('10/3');
@@ -795,7 +795,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     expect(sympyStr(nsimplify(new Float(-0.2222), { full: false, tolerance: 0 }))).toBe('-1111/5000');
   });
   it("test_nsimplify:423", () => {
-    expect(sympyStr(nsimplify(new Float({ man: 3022314549036573n, exp: -77n }, 53), { full: false }))).toBe('1/50000000');
+    expect(sympyStr(nsimplify(Float.fromPrec({ man: 3022314549036573n, exp: -77n }, 53), { full: false }))).toBe('1/50000000');
   });
   it("test_nsimplify:425", () => {
     expect(sympyStr(nsimplify(new Float(1e-42), { full: false, rational: true }))).not.toBe('0');
@@ -1133,7 +1133,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   });
   it("test_as_content_primitive:618", () => {
     const [z, x, y] = symbols('z x y');
-    const v1 = asContentPrimitive(new Add([new Mul([Rational.of(5n, 7n, { gcd: 1n }), z]), new Mul([new Float({ man: 1n, exp: -1n }, 53), x]), new Mul([Rational.of(3n, 2n, { gcd: 1n }), y])]), { radical: false });
+    const v1 = asContentPrimitive(new Add([new Mul([Rational.of(5n, 7n, { gcd: 1n }), z]), new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 53), x]), new Mul([Rational.of(3n, 2n, { gcd: 1n }), y])]), { radical: false });
     expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1/14, 7.0*x + 21*y + 10*z)');
   });
   it("test_as_content_primitive:620", () => {
@@ -1224,52 +1224,52 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     expect(sympyStr(cancel(new Float(1e-14), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:731", () => {
-    expect(sympyStr(cancel(new Mul([new Float({ man: 6338253001141147n, exp: -99n }, 53), I]), { greedy: true }))).not.toBe('0');
+    expect(sympyStr(cancel(new Mul([Float.fromPrec({ man: 6338253001141147n, exp: -99n }, 53), I]), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:733", () => {
     expect(sympyStr(simplify(new Float(1e-14), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:734", () => {
-    expect(sympyStr(simplify(new Mul([new Float({ man: 6338253001141147n, exp: -99n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
+    expect(sympyStr(simplify(new Mul([Float.fromPrec({ man: 6338253001141147n, exp: -99n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:736", () => {
-    expect(sympyStr(simplify(new Mul([new Float({ man: 6338253001141147n, exp: -99n }, 53), I])))).not.toBe('0');
+    expect(sympyStr(simplify(new Mul([Float.fromPrec({ man: 6338253001141147n, exp: -99n }, 53), I])))).not.toBe('0');
   });
   it("test_issue_9398:738", () => {
     expect(sympyStr(cancel(new Float(1e-20), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:739", () => {
-    expect(sympyStr(cancel(new Mul([new Float({ man: 6646139978924579n, exp: -119n }, 53), I]), { greedy: true }))).not.toBe('0');
+    expect(sympyStr(cancel(new Mul([Float.fromPrec({ man: 6646139978924579n, exp: -119n }, 53), I]), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:741", () => {
     expect(sympyStr(simplify(new Float(1e-20), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:742", () => {
-    expect(sympyStr(simplify(new Mul([new Float({ man: 6646139978924579n, exp: -119n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
+    expect(sympyStr(simplify(new Mul([Float.fromPrec({ man: 6646139978924579n, exp: -119n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:744", () => {
     expect(sympyStr(cancel(new Float(1e-100), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:745", () => {
-    expect(sympyStr(cancel(new Mul([new Float({ man: 492525077454931n, exp: -381n }, 53), I]), { greedy: true }))).not.toBe('0');
+    expect(sympyStr(cancel(new Mul([Float.fromPrec({ man: 492525077454931n, exp: -381n }, 53), I]), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:747", () => {
     expect(sympyStr(simplify(new Float(1e-100), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:748", () => {
-    expect(sympyStr(simplify(new Mul([new Float({ man: 492525077454931n, exp: -381n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
+    expect(sympyStr(simplify(new Mul([Float.fromPrec({ man: 492525077454931n, exp: -381n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:751", () => {
-    expect(sympyStr(cancel(new Float({ man: 4733750568358851n, exp: -3374n }, 53), { greedy: true }))).not.toBe('0');
+    expect(sympyStr(cancel(Float.fromPrec({ man: 4733750568358851n, exp: -3374n }, 53), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:752", () => {
-    expect(sympyStr(cancel(new Mul([new Float({ man: 4733750568358851n, exp: -3374n }, 53), I]), { greedy: true }))).not.toBe('0');
+    expect(sympyStr(cancel(new Mul([Float.fromPrec({ man: 4733750568358851n, exp: -3374n }, 53), I]), { greedy: true }))).not.toBe('0');
   });
   it("test_issue_9398:754", () => {
-    expect(sympyStr(simplify(new Float({ man: 4733750568358851n, exp: -3374n }, 53), { inverse: false, rational: false, doit: true }))).not.toBe('0');
+    expect(sympyStr(simplify(Float.fromPrec({ man: 4733750568358851n, exp: -3374n }, 53), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9398:755", () => {
-    expect(sympyStr(simplify(new Mul([new Float({ man: 4733750568358851n, exp: -3374n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
+    expect(sympyStr(simplify(new Mul([Float.fromPrec({ man: 4733750568358851n, exp: -3374n }, 53), I]), { inverse: false, rational: false, doit: true }))).not.toBe('0');
   });
   it("test_issue_9324_simplify:761", () => {
     expect(sympyStr(simplify(new Add([Rational.of(1304n, 1n, { gcd: 1n }), MatrixElement(new MatrixSymbol('M', Rational.of(10n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })), MatrixElement(new MatrixSymbol('M', Rational.of(10n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }))]), { inverse: false, rational: false, doit: true }))).toBe('M[0, 0] + M[5, 4] + 1304');
@@ -1675,7 +1675,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     expect(sympyStr(integral(x, [x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]))).not.toBe('0');
   });
   it("test_issue_7971_21740:928", () => {
-    expect(sympyStr(simplify(new Float({ man: 0n, exp: 0n }, 53), { inverse: false, rational: false, doit: true }))).toBe('0.0');
+    expect(sympyStr(simplify(Float.fromPrec({ man: 0n, exp: 0n }, 53), { inverse: false, rational: false, doit: true }))).toBe('0.0');
   });
   it("test_issue_17141:940", () => {
     const x = new Sym('x');
@@ -1780,7 +1780,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   });
   it("test_issue_11004:1061", () => {
     const [N, k] = symbols('N k');
-    expect(sympyStr(simplify(new Add([new Float({ man: 120447n, exp: -17n }, 17), N, new Mul([new Float({ man: 1n, exp: -1n }, 17), fn('log', [N], { evaluate: false })]), new Mul([new Float({ man: -1n, exp: -1n }, 17), fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([N, fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, new Pow(new Add([new Float({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, fn('log', [N], { evaluate: false })]), new Mul([new Float({ man: 1n, exp: -1n }, 17), k, fn('log', [k], { evaluate: false })]), new Mul([new Float({ man: -1n, exp: -1n }, 17), k, fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([N, new Pow(new Add([new Float({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [N], { evaluate: false })]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, k, new Pow(new Add([new Float({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, new Pow(new Add([new Float({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([N, k, new Pow(new Add([new Float({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [N], { evaluate: false })]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, k, new Pow(new Add([new Float({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })])]), { inverse: false, rational: false, doit: true }))).toBe('0.5*k*log(k) - 0.5*k*log(k + 1) + 0.5*log(N) - 0.5*log(k + 1) + 0.9189');
+    expect(sympyStr(simplify(new Add([Float.fromPrec({ man: 120447n, exp: -17n }, 17), N, new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 17), fn('log', [N], { evaluate: false })]), new Mul([Float.fromPrec({ man: -1n, exp: -1n }, 17), fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([N, fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, new Pow(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, fn('log', [N], { evaluate: false })]), new Mul([Float.fromPrec({ man: 1n, exp: -1n }, 17), k, fn('log', [k], { evaluate: false })]), new Mul([Float.fromPrec({ man: -1n, exp: -1n }, 17), k, fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([N, new Pow(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [N], { evaluate: false })]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, k, new Pow(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, new Pow(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })]), new Mul([N, k, new Pow(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [N], { evaluate: false })]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), N, k, new Pow(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 17), k]), Rational.of(-1n, 1n, { gcd: 1n })), fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), k])], { evaluate: false })])]), { inverse: false, rational: false, doit: true }))).toBe('0.5*k*log(k) - 0.5*k*log(k + 1) + 0.5*log(N) - 0.5*log(k + 1) + 0.9189');
   });
   it("test_issue_19161:1072", () => {
     const x = new Sym('x');
@@ -1814,6 +1814,6 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   });
   it("test_nc_recursion_coeff:1093", () => {
     const X = new Sym('X', { commutative: false });
-    expect(sympyStr(simplify(new Mul([new Float({ man: 1n, exp: 0n }, 53), X])))).toBe('X');
+    expect(sympyStr(simplify(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), X])))).toBe('X');
   });
 });

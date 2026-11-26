@@ -524,7 +524,7 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     expect(sympyStr(rsolve(new Add([new Mul([Rational.of(-10n, 1n, { gcd: 1n }), new AppliedUndef('y', [n])]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new AppliedUndef('y', [new Add([Rational.of(1n, 1n, { gcd: 1n }), n])])]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new AppliedUndef('y', [new Add([Rational.of(2n, 1n, { gcd: 1n }), n])])]), new Mul([Rational.of(46n, 1n, { gcd: 1n }), new AppliedUndef('y', [new Add([Rational.of(3n, 1n, { gcd: 1n }), n])])])]), new AppliedUndef('y', [n])))).toBe('C0*((86*18**(1/3)/69 + (-12 + (-1 + sqrt(3)*I)*(290412 + 3036*sqrt(9165))**(1/3))*(1 - sqrt(3)*I)*(24201 + 253*sqrt(9165))**(1/3)/276)/((1 - sqrt(3)*I)*(24201 + 253*sqrt(9165))**(1/3)))**n + C1*((86*18**(1/3)/69 + (-12 + (-1 - sqrt(3)*I)*(290412 + 3036*sqrt(9165))**(1/3))*(1 + sqrt(3)*I)*(24201 + 253*sqrt(9165))**(1/3)/276)/((1 + sqrt(3)*I)*(24201 + 253*sqrt(9165))**(1/3)))**n + C2*(-43*18**(1/3)/(69*(24201 + 253*sqrt(9165))**(1/3)) - 1/23 + (290412 + 3036*sqrt(9165))**(1/3)/138)**n');
   });
   it("test_issue_17990:260", () => {
-    expect(sympyStr(Lt(new Float({ man: 7318349395767611n, exp: -104n }, 53), new Float(1e-13)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 7318349395767611n, exp: -104n }, 53), new Float(1e-13)))).toBe('True');
   });
   it("test_issue_8697:266", () => {
     const n = new Sym('n', { integer: true });

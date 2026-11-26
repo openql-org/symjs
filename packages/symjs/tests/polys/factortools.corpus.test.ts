@@ -771,15 +771,15 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   });
   it("test_dup_factor_list:634", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(new PolyRing([x], RR, 'lex').dupFactorList(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([new Float({ man: 1n, exp: 0n }, 53), new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 1n }, 53), x])]), []))), 'tlt'), '(1.0, [(x + 1.0, 2)])', [x], { fn: '.dup_factor_list', input: 'Polynomial ring in x over RR with lex order' })).toBe(true);
+    expect(equivalent(sympyStr(new PolyRing([x], RR, 'lex').dupFactorList(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])]), []))), 'tlt'), '(1.0, [(x + 1.0, 2)])', [x], { fn: '.dup_factor_list', input: 'Polynomial ring in x over RR with lex order' })).toBe(true);
   });
   it("test_dup_factor_list:635", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(new PolyRing([x], RR, 'lex').dupFactorList(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([new Float({ man: 1n, exp: 1n }, 53), new Mul([new Float({ man: 1n, exp: 1n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: 1n, exp: 2n }, 53), x])]), []))), 'tlt'), '(2.0, [(x + 1.0, 2)])', [x], { fn: '.dup_factor_list', input: 'Polynomial ring in x over RR with lex order' })).toBe(true);
+    expect(equivalent(sympyStr(new PolyRing([x], RR, 'lex').dupFactorList(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), x])]), []))), 'tlt'), '(2.0, [(x + 1.0, 2)])', [x], { fn: '.dup_factor_list', input: 'Polynomial ring in x over RR with lex order' })).toBe(true);
   });
   it("test_dup_factor_list:639", () => {
     const x = new Sym('x');
-    expect(sympyStr(at(new PolyRing([x], RR, 'lex').dupFactorList(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([new Float({ man: -6029333436597441n, exp: -54n }, 53), new Mul([new Float({ man: 7568899960186853n, exp: -50n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -23411675196613n, exp: -41n }, 53), x])]), []))), 0))).toBe('10.6463972754741');
+    expect(sympyStr(at(new PolyRing([x], RR, 'lex').dupFactorList(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([Float.fromPrec({ man: -6029333436597441n, exp: -54n }, 53), new Mul([Float.fromPrec({ man: 7568899960186853n, exp: -50n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -23411675196613n, exp: -41n }, 53), x])]), []))), 0))).toBe('10.6463972754741');
   });
   // a result object that did not come from the library
   //   assert len(factors) == 1
@@ -787,7 +787,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   it.todo("test_dup_factor_list:640");
   it("test_dup_factor_list:641", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([new Float({ man: -2265304696260809n, exp: -56n }, 53), new Mul([new Float({ man: 1421870659969299n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -1n, exp: 0n }, 53), x])]), [])).maxNorm()), '1.0', [x], { fn: '.max_norm', input: '0.631437417894753*x**2 - x - 0.0314374178947531' })).toBe(true);
+    expect(equivalent(sympyStr(new PolyRing([x], RR, 'lex').fromExpr(xreplace(new Add([Float.fromPrec({ man: -2265304696260809n, exp: -56n }, 53), new Mul([Float.fromPrec({ man: 1421870659969299n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), x])]), [])).maxNorm()), '1.0', [x], { fn: '.max_norm', input: '0.631437417894753*x**2 - x - 0.0314374178947531' })).toBe(true);
   });
   it("test_dup_factor_list:642", () => {
     expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }))).toBe('1');
@@ -904,7 +904,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   it.todo("test_dmp_factor_list:741");
   it("test_dmp_factor_list:747", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(at(new PolyRing([x, y], RR, 'lex').dmpFactorList(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Float({ man: -6029333436597441n, exp: -54n }, 53), new Mul([new Float({ man: 7568899960186853n, exp: -50n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -23411675196613n, exp: -41n }, 53), x, y])]), []))), 0))).toBe('10.6463972754741');
+    expect(sympyStr(at(new PolyRing([x, y], RR, 'lex').dmpFactorList(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([Float.fromPrec({ man: -6029333436597441n, exp: -54n }, 53), new Mul([Float.fromPrec({ man: 7568899960186853n, exp: -50n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -23411675196613n, exp: -41n }, 53), x, y])]), []))), 0))).toBe('10.6463972754741');
   });
   // a result object that did not come from the library
   //   assert len(factors) == 1
@@ -912,7 +912,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   it.todo("test_dmp_factor_list:748");
   it("test_dmp_factor_list:749", () => {
     const [x, y] = symbols('x y');
-    expect(equivalent(sympyStr(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Float({ man: -2265304696260809n, exp: -56n }, 53), new Mul([new Float({ man: 1421870659969299n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -1n, exp: 0n }, 53), x, y])]), [])).maxNorm()), '1.0', [x, y], { fn: '.max_norm', input: '0.631437417894753*x**2*y**2 - x*y - 0.0314374178947531' })).toBe(true);
+    expect(equivalent(sympyStr(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([Float.fromPrec({ man: -2265304696260809n, exp: -56n }, 53), new Mul([Float.fromPrec({ man: 1421870659969299n, exp: -51n }, 53), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -1n, exp: 0n }, 53), x, y])]), [])).maxNorm()), '1.0', [x, y], { fn: '.max_norm', input: '0.631437417894753*x**2*y**2 - x*y - 0.0314374178947531' })).toBe(true);
   });
   it("test_dmp_factor_list:750", () => {
     expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }))).toBe('1');

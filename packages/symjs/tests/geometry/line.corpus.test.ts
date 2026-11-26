@@ -1579,25 +1579,25 @@ describe("sympy/geometry/tests/test_line.py", () => {
     expect(sympyStr(Ray([1, 1], { angle: new Mul([Rational.of(5n, 2n, { gcd: 1n }), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(1, 2))');
   });
   it("test_ray_generation:786", () => {
-    expect(sympyStr(Ray([1, 1], { angle: new Mul([new Float({ man: 5n, exp: -1n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(1, 2))');
+    expect(sympyStr(Ray([1, 1], { angle: new Mul([Float.fromPrec({ man: 5n, exp: -1n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(1, 2))');
   });
   it("test_ray_generation:787", () => {
     expect(sympyStr(Ray([1, 1], { angle: pi }))).toBe('Ray2D(Point2D(1, 1), Point2D(0, 1))');
   });
   it("test_ray_generation:788", () => {
-    expect(sympyStr(Ray([1, 1], { angle: new Mul([new Float({ man: 3n, exp: 0n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(0, 1))');
+    expect(sympyStr(Ray([1, 1], { angle: new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(0, 1))');
   });
   it("test_ray_generation:789", () => {
-    expect(sympyStr(Ray([1, 1], { angle: new Mul([new Float({ man: 1n, exp: 2n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, 1))');
+    expect(sympyStr(Ray([1, 1], { angle: new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, 1))');
   });
   it("test_ray_generation:790", () => {
     expect(sympyStr(Ray([1, 1], { angle: 0 }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, 1))');
   });
   it("test_ray_generation:791", () => {
-    expect(sympyStr(Ray([1, 1], { angle: new Mul([new Float({ man: 4559894622712627n, exp: -50n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, -sqrt(5)*sqrt(2*sqrt(5) + 10)/4 - sqrt(2*sqrt(5) + 10)/4 + 2 + sqrt(5)))');
+    expect(sympyStr(Ray([1, 1], { angle: new Mul([Float.fromPrec({ man: 4559894622712627n, exp: -50n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, -sqrt(5)*sqrt(2*sqrt(5) + 10)/4 - sqrt(2*sqrt(5) + 10)/4 + 2 + sqrt(5)))');
   });
   it("test_ray_generation:794", () => {
-    expect(sympyStr(Ray([1, 1], { angle: new Mul([new Float({ man: 1131529406376837n, exp: -48n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, tan(pi/50) + 1))');
+    expect(sympyStr(Ray([1, 1], { angle: new Mul([Float.fromPrec({ man: 1131529406376837n, exp: -48n }, 53), pi]) }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, tan(pi/50) + 1))');
   });
   it("test_ray_generation:796", () => {
     expect(sympyStr(Ray([1, 1], { angle: 5 }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, tan(5) + 1))');
@@ -1727,7 +1727,7 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_issue_12598:856", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(Point2D(new Float({ man: 843n, exp: -10n }, 10), new Float({ man: 211n, exp: -8n }, 10), { evaluate: false }))).toBe('Point2D(0.82, 0.82)');
+      expect(pyStr(Point2D(Float.fromPrec({ man: 843n, exp: -10n }, 10), Float.fromPrec({ man: 211n, exp: -8n }, 10), { evaluate: false }))).toBe('Point2D(0.82, 0.82)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1735,7 +1735,7 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_issue_12598:859", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(Point2D(new Float({ man: -683n, exp: -11n }, 10), new Float({ man: -683n, exp: -11n }, 10), { evaluate: false }))).toBe('Point2D(-0.33, -0.33)');
+      expect(pyStr(Point2D(Float.fromPrec({ man: -683n, exp: -11n }, 10), Float.fromPrec({ man: -683n, exp: -11n }, 10), { evaluate: false }))).toBe('Point2D(-0.33, -0.33)');
     } finally {
       pprintUseUnicode(unicode);
     }

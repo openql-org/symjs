@@ -1098,7 +1098,7 @@ export function deserialize(tree: Tree): unknown {
       return new sj.ANP((tree['rep'] as Tree[]).map(deserialize), (tree['mod'] as Tree[]).map(deserialize), deserializeDomain(tree['dom'] as Tree));
     case 'Float': {
       if (tree['man'] !== undefined) {
-        return new sj.Float({ man: BigInt(tree['man'] as string), exp: BigInt(tree['exp'] as number) }, tree['prec'] as number);
+        return sj.Float.fromPrec({ man: BigInt(tree['man'] as string), exp: BigInt(tree['exp'] as number) }, tree['prec'] as number);
       }
       const value = tree['v'];
       // JSON cannot encode IEEE non-finite numbers as numeric literals.
@@ -2626,7 +2626,7 @@ export const ADAPTERS: Record<string, Adapter> = {
       const ex = integerBigArg(exponent);
       const d = args[1] ?? kw['dps'];
       const prec = d === undefined ? 53 : sj.dpsToPrec(intArg(d));
-      return new sj.Float({ man: sg ? -man : man, exp: ex }, prec);
+      return sj.Float.fromPrec({ man: sg ? -man : man, exp: ex }, prec);
     }
     const d = args[1] ?? kw['dps'];
     const dps = d === undefined ? undefined : typeof d === 'string' ? (d as '') : intArg(d);

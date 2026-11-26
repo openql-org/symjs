@@ -391,10 +391,10 @@ it('computes rational cofactors and promotes mixed inputs to the wider float pre
   expect(R(1, 2).cofactors(R(3, 4)).map(String)).toEqual(['1/4', '2', '3']);
   expect(R(0).cofactors(R(-2)).map(String)).toEqual(['2', '0', '-1']);
   expect(() => R(0).cofactors(R(0))).toThrow(RangeError);
-  const low = new Float(3, 30);
-  const high = new Float(2, 100);
+  const low = Float.fromPrec(3, 30);
+  const high = Float.fromPrec(2, 100);
   expect(low.cofactors(high).map((f) => [f.value, f.prec])).toEqual([[1, 100], [3, 100], [2, 100]]);
-  expect(R(4).cofactors(high).map((n) => n.key)).toEqual([new Float(1, 100), new Float(4, 100), high].map((f) => f.key));
+  expect(R(4).cofactors(high).map((n) => n.key)).toEqual([Float.fromPrec(1, 100), Float.fromPrec(4, 100), high].map((f) => f.key));
 });
 
 it('preserves explicit rational content and detects nonconcrete derivative counts', () => {
@@ -471,5 +471,33 @@ describe('subs with a symbol name (SymPy 1.14)', () => {
   it('names a symbol without assumptions', () => {
     const y = new sj.Sym('y', { real: true });
     expect(sj.sstr(y.add(1).subs('y', 2))).toBe('y + 1');
+  });
+});
+
+describe('Float construction (SymPy Float(num, dps))', () => {
+  const s = (v: unknown): string => sj.sstr(v as never);
+  it('takes numbers, bigints, decimal strings and number symbols, with new or without', () => {
+    expect(s(new sj.Float(sj.pi))).toBe('3.14159265358979');
+    expect(s(sj.Float(sj.pi))).toBe('3.14159265358979');
+    expect(s(new sj.Float(sj.pi, 30))).toBe('3.14159265358979323846264338328');
+    expect(s(new sj.Float('1.5'))).toBe('1.50000000000000');
+    expect(s(new sj.Float(0.1, 30))).toBe('0.100000000000000005551115123126');
+    expect(s(new sj.Float(sj.rational(1, 3)))).toBe('0.333333333333333');
+    expect(s(new sj.Float(3n))).toBe('3.00000000000000');
+    expect(s(sj.Float('1e-3', 5))).toBe('0.0010000');
+    expect(s(new sj.Float(sj.pi, undefined, { precision: 100 }))).toBe('3.1415926535897932384626433833');
+    expect(new sj.Float(sj.pi) instanceof sj.Float).toBe(true);
+    expect(sj.evalf(sj.pi) instanceof sj.Float).toBe(true);
+  });
+  it('gives oo and nan only without new, and rejects what is not a number', () => {
+    expect(sj.Float('inf')).toBe(sj.oo);
+    expect(() => new sj.Float('inf')).toThrow(RangeError);
+    expect(() => new sj.Float(Infinity)).toThrow(RangeError);
+    expect(() => new sj.Float(sj.sqrt(2))).toThrow(TypeError);
+    expect(() => new sj.Float(1.5, 10, { precision: 40 })).toThrow(RangeError);
+  });
+  it('fromPrec rounds a number or an mpf value to a binary precision', () => {
+    expect(s(sj.Float.fromPrec(0.5, 100))).toBe('0.50000000000000000000000000000');
+    expect(sj.Float.fromPrec(0.5).prec).toBe(53);
   });
 });

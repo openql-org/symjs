@@ -11,10 +11,10 @@ import { equivalent } from '../sympy-equivalent';
 describe("doctests of sympy.stats.stochastic_process_types", () => {
   it("B.state_space", () => {
     const B = new Sym('B');
-    expect(sympyStr(new BernoulliProcessNode([B, new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]).stateSpace)).toBe('{0, 1}');
+    expect(sympyStr(new BernoulliProcessNode([B, Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]).stateSpace)).toBe('{0, 1}');
   });
   it("B.p.round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 3152519739159347n, exp: -52n }, 53), 2))).toBe('0.70');
+    expect(sympyStr(round(Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), 2))).toBe('0.70');
   });
   it("B.success", () => {
     expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }))).toBe('1');
@@ -23,29 +23,29 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
     expect(sympyStr(Rational.of(0n, 1n, { gcd: 1n }))).toBe('0');
   });
   it("P(Eq(X, 0)).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 1945555039024055n, exp: -56n }, 53), 2))).toBe('0.03');
+    expect(sympyStr(round(Float.fromPrec({ man: 1945555039024055n, exp: -56n }, 53), 2))).toBe('0.03');
   });
   it("P(Eq(X, 2)).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 3972174871340777n, exp: -53n }, 53), 2))).toBe('0.44');
+    expect(sympyStr(round(Float.fromPrec({ man: 3972174871340777n, exp: -53n }, 53), 2))).toBe('0.44');
   });
   it("P(Eq(X, 4)).round(2)", () => {
     expect(sympyStr(round(Rational.of(0n, 1n, { gcd: 1n }), 2))).toBe('0');
   });
   it("P(Gt(X, 1)).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 882705526964617n, exp: -50n }, 53), 2))).toBe('0.78');
+    expect(sympyStr(round(Float.fromPrec({ man: 882705526964617n, exp: -50n }, 53), 2))).toBe('0.78');
   });
   it("P(Eq(B[1], 0) & Eq(B[2], 1) & Eq(B[3], 0) & Eq(B[4], 1)).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 6355479794145245n, exp: -57n }, 53), 2))).toBe('0.04');
+    expect(sympyStr(round(Float.fromPrec({ man: 6355479794145245n, exp: -57n }, 53), 2))).toBe('0.04');
   });
   it("B.joint_distribution(B[1], B[2])", () => {
     const B = new Sym('B');
-    expect(sympyStr(new BernoulliProcessNode([B, new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]).jointDistribution(new RandomIndexedSymbol(new IndexedBase(B, {}).at(Rational.of(1n, 1n, { gcd: 1n })), new StochasticPSpace([B, new BernoulliProcessNode([B, new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])), new RandomIndexedSymbol(new IndexedBase(B, {}).at(Rational.of(2n, 1n, { gcd: 1n })), new StochasticPSpace([B, new BernoulliProcessNode([B, new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([new Float({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])]))))).toBe('JointDistributionHandmade(Lambda((B[1], B[2]), Piecewise((0.7, Eq(B[1], 1)), (0.3, Eq(B[1], 0)), (0, True))*Piecewise((0.7, Eq(B[2], 1)), (0.3, Eq(B[2], 0)), (0, True))))');
+    expect(sympyStr(new BernoulliProcessNode([B, Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]).jointDistribution(new RandomIndexedSymbol(new IndexedBase(B, {}).at(Rational.of(1n, 1n, { gcd: 1n })), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])), new RandomIndexedSymbol(new IndexedBase(B, {}).at(Rational.of(2n, 1n, { gcd: 1n })), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 3152519739159347n, exp: -52n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])]))))).toBe('JointDistributionHandmade(Lambda((B[1], B[2]), Piecewise((0.7, Eq(B[1], 1)), (0.3, Eq(B[1], 0)), (0, True))*Piecewise((0.7, Eq(B[2], 1)), (0.3, Eq(B[2], 0)), (0, True))))');
   });
   it("E(2*B[1] + B[2]).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 1182194902184755n, exp: -49n }, 53), 2))).toBe('2.10');
+    expect(sympyStr(round(Float.fromPrec({ man: 1182194902184755n, exp: -49n }, 53), 2))).toBe('2.10');
   });
   it("P(B[1] < 1).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 1351079888211149n, exp: -52n }, 53), 2))).toBe('0.30');
+    expect(sympyStr(round(Float.fromPrec({ man: 1351079888211149n, exp: -52n }, 53), 2))).toBe('0.30');
   });
   it("C.limiting_distribution()", () => {
     const C = new Sym('C');
@@ -59,58 +59,58 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
     expect(sympyStr(ImmutableDenseMatrix(Matrix.of([[Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })]])))).toBe('Matrix([[-1, 1], [1, -1]])');
   });
   it("P(Eq(C(1.96), 0), Eq(C(0.78), 1)).round(5)", () => {
-    expect(sympyStr(round(new Float({ man: 8156737490734779n, exp: -54n }, 53), 5))).toBe('0.45279');
+    expect(sympyStr(round(Float.fromPrec({ man: 8156737490734779n, exp: -54n }, 53), 5))).toBe('0.45279');
   });
   it("P(Gt(C(1.7), 0), Eq(C(0.82), 1)).round(5)", () => {
-    expect(sympyStr(round(new Float({ man: 2639210405987497n, exp: -52n }, 53), 5))).toBe('0.58602');
+    expect(sympyStr(round(Float.fromPrec({ man: 2639210405987497n, exp: -52n }, 53), 5))).toBe('0.58602');
   });
   it("P(Eq(C(3.92), C(1.75)), Eq(C(0.46), 0)).round(5)", () => {
-    expect(sympyStr(round(new Float({ man: 6833450083047263n, exp: -54n }, 53), 5))).toBe('0.37933');
+    expect(sympyStr(round(Float.fromPrec({ man: 6833450083047263n, exp: -54n }, 53), 5))).toBe('0.37933');
   });
   it("P(Gt(C(3.92), C(1.75)), Eq(C(0.46), 0)).round(5)", () => {
-    expect(sympyStr(round(new Float({ man: 3081448746090947n, exp: -53n }, 53), 5))).toBe('0.34211');
+    expect(sympyStr(round(Float.fromPrec({ man: 3081448746090947n, exp: -53n }, 53), 5))).toBe('0.34211');
   });
   it("P(Le(C(1.57), C(3.14)), Eq(C(1.22), 1)).round(4)", () => {
-    expect(sympyStr(round(new Float({ man: 804227054905631n, exp: -50n }, 53), 4))).toBe('0.7143');
+    expect(sympyStr(round(Float.fromPrec({ man: 804227054905631n, exp: -50n }, 53), 4))).toBe('0.7143');
   });
   it("query.subs({a:3.65, b:2, c:1.78, d:1}).evalf().round(10)", () => {
-    expect(sympyStr(round(new Float({ man: 7210665038994415n, exp: -54n }, 53), 10))).toBe('0.4002723175');
+    expect(sympyStr(round(Float.fromPrec({ man: 7210665038994415n, exp: -54n }, 53), 10))).toBe('0.4002723175');
   });
   it("P(Eq(C(3.65), 2), Eq(C(1.78), 1)).round(10)", () => {
-    expect(sympyStr(round(new Float({ man: 7210665038994415n, exp: -54n }, 53), 10))).toBe('0.4002723175');
+    expect(sympyStr(round(Float.fromPrec({ man: 7210665038994415n, exp: -54n }, 53), 10))).toBe('0.4002723175');
   });
   it("query_gt.subs({a:43.2, b:0, c:3.29, d:2}).evalf().round(10)", () => {
-    expect(sympyStr(round(new Float({ man: 3077120107388891n, exp: -52n }, 53), 10))).toBe('0.6832579186');
+    expect(sympyStr(round(Float.fromPrec({ man: 3077120107388891n, exp: -52n }, 53), 10))).toBe('0.6832579186');
   });
   it("P(Gt(C(43.2), 0), Eq(C(3.29), 2)).round(10)", () => {
-    expect(sympyStr(round(new Float({ man: 3077120107388891n, exp: -52n }, 53), 10))).toBe('0.6832579186');
+    expect(sympyStr(round(Float.fromPrec({ man: 3077120107388891n, exp: -52n }, 53), 10))).toBe('0.6832579186');
   });
   it("Y.state_space", () => {
     const Y = new Sym('Y');
-    expect(sympyStr(new DiscreteMarkovChainNode([Y, new TupleNode([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), ImmutableDenseMatrix(Matrix.of([[new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53)]]))]).stateSpace)).toBe('{0, 1, 2}');
+    expect(sympyStr(new DiscreteMarkovChainNode([Y, new TupleNode([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), ImmutableDenseMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)]]))]).stateSpace)).toBe('{0, 1, 2}');
   });
   it("Y.transition_probabilities", () => {
-    expect(equivalent(sympyStr(ImmutableDenseMatrix(Matrix.of([[new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53)]]))), 'Matrix([[0.500000000000000, 0.200000000000000, 0.300000000000000], [0.200000000000000, 0.500000000000000, 0.300000000000000], [0.200000000000000, 0.300000000000000, 0.500000000000000]])', [], { fn: '.transition_probabilities', input: 'DiscreteMarkovChain(Y, (0, 1, 2), Matrix([[0.5, 0.2, 0.3], [0.2, 0.5, 0.3], [0.2, 0.3, 0.5]]))' })).toBe(true);
+    expect(equivalent(sympyStr(ImmutableDenseMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)]]))), 'Matrix([[0.500000000000000, 0.200000000000000, 0.300000000000000], [0.200000000000000, 0.500000000000000, 0.300000000000000], [0.200000000000000, 0.300000000000000, 0.500000000000000]])', [], { fn: '.transition_probabilities', input: 'DiscreteMarkovChain(Y, (0, 1, 2), Matrix([[0.5, 0.2, 0.3], [0.2, 0.5, 0.3], [0.2, 0.3, 0.5]]))' })).toBe(true);
   });
   it("P(Eq(YS[3], 2), Eq(YS[1], 1) & TransitionMatrixOf(YS, TS))", () => {
     const Y = new Sym('Y');
     expect(sympyStr(P(Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(3n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, Range.of(Rational.of(0n, 1n, { gcd: 1n }), new Dummy('n', { integer: true, nonnegative: true }, 1000000), Rational.of(1n, 1n, { gcd: 1n })), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]), new UnspecifiedDistribution()])), Rational.of(2n, 1n, { gcd: 1n }), '==', { evaluate: false }), And(new TransitionMatrixOfNode([new DiscreteMarkovChainNode([Y, Range.of(Rational.of(0n, 1n, { gcd: 1n }), new Dummy('n', { integer: true, nonnegative: true }, 1000000), Rational.of(1n, 1n, { gcd: 1n })), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]), new MatrixSymbol('T', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }))]), Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(1n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, Range.of(Rational.of(0n, 1n, { gcd: 1n }), new Dummy('n', { integer: true, nonnegative: true }, 1000000), Rational.of(1n, 1n, { gcd: 1n })), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]), new UnspecifiedDistribution()])), Rational.of(1n, 1n, { gcd: 1n }), '==', { evaluate: false }))))).toBe('T[0, 2]*T[1, 0] + T[1, 1]*T[1, 2] + T[1, 2]*T[2, 2]');
   });
   it("P(Eq(Y[3], 2), Eq(Y[1], 1)).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
+    expect(sympyStr(round(Float.fromPrec({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
   });
   it("P(Eq(Y[3], 2), Eq(Y[1], 1)).round(2) (2)", () => {
-    expect(sympyStr(round(new Float({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
+    expect(sympyStr(round(Float.fromPrec({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
   });
   it("P(Eq(Str('Rainy'), Y[3]), Eq(Y[1], Str('Cloudy'))).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
+    expect(sympyStr(round(Float.fromPrec({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
   });
   it("P(Eq(Y[3], rainy), Eq(Y[1], cloudy)).round(2)", () => {
-    expect(sympyStr(round(new Float({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
+    expect(sympyStr(round(Float.fromPrec({ man: 3242591731706757n, exp: -53n }, 53), 2))).toBe('0.36');
   });
   it("E(Y[3], Eq(Y[1], cloudy))", () => {
     const [Y, Sunny, Cloudy, Rainy] = symbols('Y Sunny Cloudy Rainy');
-    expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(3n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([Sunny, Cloudy, Rainy]), ImmutableDenseMatrix(Matrix.of([[new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53)]]))]), new UnspecifiedDistribution()])), Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(1n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([Sunny, Cloudy, Rainy]), ImmutableDenseMatrix(Matrix.of([[new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53)], [new Float({ man: 3602879701896397n, exp: -54n }, 53), new Float({ man: 5404319552844595n, exp: -54n }, 53), new Float({ man: 1n, exp: -1n }, 53)]]))]), new UnspecifiedDistribution()])), Cloudy, '==', { evaluate: false })))).toBe('0.38*Cloudy + 0.36*Rainy + 0.26*Sunny');
+    expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(3n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([Sunny, Cloudy, Rainy]), ImmutableDenseMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)]]))]), new UnspecifiedDistribution()])), Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(1n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([Sunny, Cloudy, Rainy]), ImmutableDenseMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)]]))]), new UnspecifiedDistribution()])), Cloudy, '==', { evaluate: false })))).toBe('0.38*Cloudy + 0.36*Rainy + 0.26*Sunny');
   });
   it("P(Eq(Y[3], Y[1]), Eq(Y[0], 0)).round(3)", () => {
     expect(sympyStr(round(Rational.of(409n, 1000n, { gcd: 1n }), 3))).toBe('0.409');
@@ -125,10 +125,10 @@ describe("doctests of sympy.stats.stochastic_process_types", () => {
     expect(sympyStr(round(add(Rational.of(21n, 68n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(add(Rational.of(-154632n, 1n, { gcd: 1n }), mul(Rational.of(108800n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), Rational.of(-1n, 1n, { gcd: 1n })), pow(add(Rational.of(7n, 1n, { gcd: 1n }), mul(Rational.of(9n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), Rational.of(-1n, 1n, { gcd: 1n })), pow(add(Rational.of(-1n, 5n, { gcd: 1n }), mul(Rational.of(-1n, 5n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), Rational.of(5n, 1n, { gcd: 1n })), add(Rational.of(-34239n, 1n, { gcd: 1n }), mul(Rational.of(23956n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), add(Rational.of(-3n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(add(Rational.of(-2424n, 1n, { gcd: 1n }), mul(Rational.of(1696n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), Rational.of(-1n, 1n, { gcd: 1n })), pow(add(Rational.of(-7n, 1n, { gcd: 1n }), mul(Rational.of(9n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), Rational.of(-1n, 1n, { gcd: 1n })), pow(add(Rational.of(-1n, 5n, { gcd: 1n }), mul(Rational.of(1n, 5n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), Rational.of(5n, 1n, { gcd: 1n })), add(Rational.of(-1137n, 1n, { gcd: 1n }), mul(Rational.of(800n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))))), 4))).toBe('0.3096');
   });
   it("P(Eq(Y[10], 2), Eq(Y[5], 1)).evalf().round(4)", () => {
-    expect(sympyStr(round(new Float({ man: 2788628889267811n, exp: -53n }, 53), 4))).toBe('0.3096');
+    expect(sympyStr(round(Float.fromPrec({ man: 2788628889267811n, exp: -53n }, 53), 4))).toBe('0.3096');
   });
   it("query_gt.subs({a:21, b:0, c:5, d:0}).evalf().round(5)", () => {
-    expect(sympyStr(round(new Float({ man: 5828145153978173n, exp: -53n }, 53), 5))).toBe('0.64705');
+    expect(sympyStr(round(Float.fromPrec({ man: 5828145153978173n, exp: -53n }, 53), 5))).toBe('0.64705');
   });
   it("P(Gt(Y[21], 0), Eq(Y[5], 0)).round(5)", () => {
     expect(sympyStr(round(Rational.of(98732619336n, 152587890625n, { gcd: 1n }), 5))).toBe('0.64705');

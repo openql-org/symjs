@@ -390,22 +390,22 @@ describe("sympy/solvers/tests/test_numeric.py", () => {
   //   => None
   it.todo("test_nsolve:40");
   it("test_nsolve:50", () => {
-    expect(sympyStr(Le(new Float({ man: 1n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 1n, exp: -51n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:50 (2)", () => {
-    expect(sympyStr(Le(new Float({ man: 1n, exp: -48n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 1n, exp: -48n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:50 (3)", () => {
-    expect(sympyStr(Le(new Float({ man: 1711n, exp: -47n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 1711n, exp: -47n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:50 (4)", () => {
-    expect(sympyStr(Le(new Float({ man: 7n, exp: -49n }, 53), new Float(1e-10)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 7n, exp: -49n }, 53), new Float(1e-10)))).toBe('True');
   });
   it("test_nsolve:64", () => {
-    expect(sympyStr(Le(new Float({ man: 5566820900897591n, exp: -105n }, 53), new Float(1e-8)))).toBe('True');
+    expect(sympyStr(Le(Float.fromPrec({ man: 5566820900897591n, exp: -105n }, 53), new Float(1e-8)))).toBe('True');
   });
   it("test_nsolve:70", () => {
-    expect(sympyStr(Lt(new Float({ man: 1n, exp: -54n }, 53), new Float(1e-15)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -54n }, 53), new Float(1e-15)))).toBe('True');
   });
   it("test_issue_6408:76", () => {
     const x = new Sym('x');
@@ -422,7 +422,7 @@ describe("sympy/solvers/tests/test_numeric.py", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-128)))).toBe('True');
   });
   it("test_nsolve_precision:103", () => {
-    expect(sympyMatches(Matrix.of([[new Float({ man: 307151817289591094339204692003705771390089237464157545862484913138767556926733293957904650691085158143763665987860077241200352119n, exp: -426n }, 429)], [new Float({ man: 922838303980162579273102517619410736599328906919996678566756503103454317307800337078286601805168350075804093775715177628442752435n, exp: -428n }, 429)]]).shape, '(2, 1)')).toBe(true);
+    expect(sympyMatches(Matrix.of([[Float.fromPrec({ man: 307151817289591094339204692003705771390089237464157545862484913138767556926733293957904650691085158143763665987860077241200352119n, exp: -426n }, 429)], [Float.fromPrec({ man: 922838303980162579273102517619410736599328906919996678566756503103454317307800337078286601805168350075804093775715177628442752435n, exp: -428n }, 429)]]).shape, '(2, 1)')).toBe(true);
   });
   it("test_nsolve_precision:104", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-128)))).toBe('True');

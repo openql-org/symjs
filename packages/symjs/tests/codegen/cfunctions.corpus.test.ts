@@ -26,7 +26,7 @@ describe("doctests of sympy.codegen.cfunctions", () => {
     expect(sympyStr(diff(Sqrt(x), x, 1))).toBe('1/(2*sqrt(x))');
   });
   it("exp2(2).evalf() == 4.0", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: 2n }, 53).equals(new Float(4)))).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: 2n }, 53).equals(new Float(4)))).toBe('True');
   });
   it("exp2(x).diff(x)", () => {
     const x = new Sym('x');
@@ -45,7 +45,7 @@ describe("doctests of sympy.codegen.cfunctions", () => {
     expect(sympyStr(diff(fma(x, y, z), x, 1))).toBe('y');
   });
   it("hypot(3, 4).evalf() == 5.0", () => {
-    expect(sympyStr(new Float({ man: 5n, exp: 0n }, 53).equals(new Float(5)))).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 5n, exp: 0n }, 53).equals(new Float(5)))).toBe('True');
   });
   it("hypot(x, y)", () => {
     const [x, y] = symbols('x y');
@@ -56,7 +56,7 @@ describe("doctests of sympy.codegen.cfunctions", () => {
     expect(sympyStr(diff(hypot(x, y), x, 1))).toBe('x/hypot(x, y)');
   });
   it("log10(100).evalf() == 2.0", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: 1n }, 53).equals(new Float(2)))).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: 1n }, 53).equals(new Float(2)))).toBe('True');
   });
   it("log10(x).diff(x)", () => {
     const x = new Sym('x');
@@ -71,7 +71,7 @@ describe("doctests of sympy.codegen.cfunctions", () => {
     expect(sympyStr(diff(log1p(x), x, 1))).toBe('1/(x + 1)');
   });
   it("log2(4).evalf() == 2.0", () => {
-    expect(sympyStr(new Float({ man: 1n, exp: 1n }, 53).equals(new Float(2)))).toBe('True');
+    expect(sympyStr(Float.fromPrec({ man: 1n, exp: 1n }, 53).equals(new Float(2)))).toBe('True');
   });
   it("log2(x).diff(x)", () => {
     const x = new Sym('x');
@@ -96,10 +96,10 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
     expect(sympyStr(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, x)]).sub(new Pow(E, x)))).toBe('-1');
   });
   it("test_expm1:23", () => {
-    expect(sympyStr(Lt(new Float({ man: 670863989657015n, exp: -106n }, 53), new Float(1e-22)))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 670863989657015n, exp: -106n }, 53), new Float(1e-22)))).toBe('False');
   });
   it("test_expm1:24", () => {
-    expect(sympyStr(Lt(new Float({ man: 4505879075n, exp: -120n }, 53), new Float(1e-22)))).toBe('True');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 4505879075n, exp: -120n }, 53), new Float(1e-22)))).toBe('True');
   });
   // the arguments do not type-check against the public API
   //   assert expm1(x).is_real
@@ -136,7 +136,7 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
     expect(sympyStr(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], { evaluate: false }).sub(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], { evaluate: false })))).toBe('0');
   });
   it("test_log1p:49", () => {
-    expect(sympyStr(Lt(new Float({ man: 2462625387274655n, exp: -380n }, 53), new Float(1e-100)))).toBe('False');
+    expect(sympyStr(Lt(Float.fromPrec({ man: 2462625387274655n, exp: -380n }, 53), new Float(1e-100)))).toBe('False');
   });
   it("test_log1p:50", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-100)))).toBe('True');
