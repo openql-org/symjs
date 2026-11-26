@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ANP, Add, AlgebraicField, AlgebraicNumber, CRootOf, ClosureFailure, DomainMatrix, Dummy, MissingUnityError, NotImplementedError, Poly, Pow, PowerBasis, PythonMPQ, QQ, Rational, StructureError, Submodule, Sym, UnificationFailed, ZZ, add, findMinPoly, isSqMaxrankHNF, isUnsolved, makeModElt, pow, pprintUseUnicode, toCol } from '../../../src';
-import { at, pyRepr, sympyStr, text } from '../../sympy-str';
+import { at, pyRepr, sympyMatches, sympyStr, text } from '../../sympy-str';
 
 describe("doctests of sympy.polys.numberfields.modules", () => {
   it("print(A)", () => {
@@ -104,10 +104,9 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   //   assert m.domain.is_ZZ
   //   => True
   it.todo("test_to_col:20");
-  // a primitive result that no library call returned
-  //   assert m.shape == (4, 1)
-  //   => (4, 1)
-  it.todo("test_to_col:21");
+  it("test_to_col:21", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [4, 1], ZZ, { fmt: 'dense' }).shape, '(4, 1)')).toBe(true);
+  });
   it("test_to_col:22", () => {
     expect(sympyStr([ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))])).toBe('[1, 2, 3, 4]');
   });
@@ -232,10 +231,10 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })))).toBe('PowerBasis(x**4 + x**3 + x**2 + x + 1)');
   });
-  // a primitive result that no library call returned
-  //   assert rA.coeffs == [22, 0, 0, 0]
-  //   => [22, 0, 0, 0]
-  it.todo("test_Module_element_from_rational:121");
+  it("test_Module_element_from_rational:121", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([22n, 0n, 0n, 0n]), 7n).coeffs)).toBe('[22, 0, 0, 0]');
+  });
   it("test_Module_element_from_rational:122", () => {
     const x = new Sym('x');
     expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([22n, 0n, 0n, 0n]), 7n).denom)).toBe('7');
@@ -244,10 +243,10 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })))).toBe('PowerBasis(x**4 + x**3 + x**2 + x + 1)');
   });
-  // a primitive result that no library call returned
-  //   assert rB.coeffs == [22, 0, 0, 0]
-  //   => [22, 0, 0, 0]
-  it.todo("test_Module_element_from_rational:124");
+  it("test_Module_element_from_rational:124", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([22n, 0n, 0n, 0n]), 7n).coeffs)).toBe('[22, 0, 0, 0]');
+  });
   it("test_Module_element_from_rational:125", () => {
     const x = new Sym('x');
     expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([22n, 0n, 0n, 0n]), 7n).denom)).toBe('7');
@@ -314,22 +313,22 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(() => new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })).represent(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 2n))).toThrow(ClosureFailure);
   });
-  // a primitive result that no library call returned
-  //   assert A.element_from_poly(f).coeffs == [1, 2, 0, 0]
-  //   => [1, 2, 0, 0]
-  it.todo("test_PowerBasis_element_from_poly:212");
-  // a primitive result that no library call returned
-  //   assert A.element_from_poly(g).coeffs == [-1, -1, -1, -1]
-  //   => [-1, -1, -1, -1]
-  it.todo("test_PowerBasis_element_from_poly:213");
-  // a primitive result that no library call returned
-  //   assert A.element_from_poly(h).coeffs == [0, 0, 0, 0]
-  //   => [0, 0, 0, 0]
-  it.todo("test_PowerBasis_element_from_poly:214");
-  // a primitive result that no library call returned
-  //   assert e.coeffs == [42, 30, 2, 3]
-  //   => [42, 30, 2, 3]
-  it.todo("test_PowerBasis_element__conversions:225");
+  it("test_PowerBasis_element_from_poly:212", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 0n, 0n]), 1n).coeffs)).toBe('[1, 2, 0, 0]');
+  });
+  it("test_PowerBasis_element_from_poly:213", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([-1n, -1n, -1n, -1n]), 1n).coeffs)).toBe('[-1, -1, -1, -1]');
+  });
+  it("test_PowerBasis_element_from_poly:214", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([0n, 0n, 0n, 0n]), 1n).coeffs)).toBe('[0, 0, 0, 0]');
+  });
+  it("test_PowerBasis_element__conversions:225", () => {
+    const zeta = new Sym('zeta');
+    expect(sympyStr(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), toCol([42n, 30n, 2n, 3n]), 6n).coeffs)).toBe('[42, 30, 2, 3]');
+  });
   it("test_PowerBasis_element__conversions:226", () => {
     const zeta = new Sym('zeta');
     expect(sympyStr(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), toCol([42n, 30n, 2n, 3n]), 6n).denom)).toBe('6');
@@ -342,10 +341,10 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const zeta = new Sym('zeta');
     expect(() => new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))).elementFromANP(new ANP([new PythonMPQ(1n, 2n), new PythonMPQ(1n, 3n), new PythonMPQ(5n, 1n), new PythonMPQ(7n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n)], QQ))).toThrow(UnificationFailed);
   });
-  // a primitive result that no library call returned
-  //   assert eps.coeffs == [42, 30, 2, 3]
-  //   => [42, 30, 2, 3]
-  it.todo("test_PowerBasis_element__conversions:238");
+  it("test_PowerBasis_element__conversions:238", () => {
+    const zeta = new Sym('zeta');
+    expect(sympyStr(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), toCol([42n, 30n, 2n, 3n]), 6n).coeffs)).toBe('[42, 30, 2, 3]');
+  });
   it("test_PowerBasis_element__conversions:239", () => {
     const zeta = new Sym('zeta');
     expect(sympyStr(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), toCol([42n, 30n, 2n, 3n]), 6n).denom)).toBe('6');
@@ -358,10 +357,9 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const zeta = new Sym('zeta');
     expect(() => new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000001), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000001), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000001), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000001)]), [new Dummy('x', {}, 1000001)], { domain: 'QQ', pure: true }), alias: 'zeta' }))).elementFromAlgNum(new AlgebraicNumber(new AlgebraicNumber(new CRootOf(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), 5), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], { alias: zeta }), [Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], { alias: zeta }))).toThrow(UnificationFailed);
   });
-  // a primitive result that no library call returned
-  //   assert eps.coeffs == [42, 30, 2, 3]
-  //   => [42, 30, 2, 3]
-  it.todo("test_PowerBasis_element__conversions:252");
+  it("test_PowerBasis_element__conversions:252", () => {
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: true })), toCol([42n, 30n, 2n, 3n]), 6n).coeffs)).toBe('[42, 30, 2, 3]');
+  });
   it("test_PowerBasis_element__conversions:253", () => {
     expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: true })), toCol([42n, 30n, 2n, 3n]), 6n).denom)).toBe('6');
   });
@@ -523,14 +521,14 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   //   assert f.denom == 1 and f == e
   //   => [2, 4, 6, 8]/2
   it.todo("test_ModuleElement_reduced:479 (2)");
-  // a primitive result that no library call returned
-  //   assert f.coeffs == [-1, -2, -3, 3]
-  //   => [-1, -2, -3, 3]
-  it.todo("test_ModuleElement_reduced_mod_p:487");
-  // a primitive result that no library call returned
-  //   assert ModuleElement.from_int_list(A, c).coeffs == c
-  //   => [1, 2, 3, 4]
-  it.todo("test_ModuleElement_from_int_list:494");
+  it("test_ModuleElement_reduced_mod_p:487", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([-1n, -2n, -3n, 3n]), 1n).coeffs)).toBe('[-1, -2, -3, 3]');
+  });
+  it("test_ModuleElement_from_int_list:494", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 1n).coeffs)).toBe('[1, 2, 3, 4]');
+  });
   // the conversion failed: pyItems: [object Object] is not iterable
   //   assert len(e) == 4
   //   => 4
@@ -547,18 +545,18 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 1n).QQCol)).toBe('DomainMatrix([[1], [2], [3], [4]], (4, 1), QQ)');
   });
-  // a primitive result that no library call returned
-  //   assert eC.module is C and eC.coeffs == [5, 0, 0, 0]
-  //   => [5, 0, 0, 0]
-  it.todo("test_ModuleElement_to_ancestors:532");
-  // a primitive result that no library call returned
-  //   assert eB.module is B and eB.coeffs == [15, 0, 0, 0]
-  //   => [15, 0, 0, 0]
-  it.todo("test_ModuleElement_to_ancestors:533");
-  // a primitive result that no library call returned
-  //   assert eA.module is A and eA.coeffs == [30, 0, 0, 0]
-  //   => [30, 0, 0, 0]
-  it.todo("test_ModuleElement_to_ancestors:534");
+  it("test_ModuleElement_to_ancestors:532", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new Submodule(new Submodule(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([5n, 0n, 0n, 0n]), 1n).coeffs)).toBe('[5, 0, 0, 0]');
+  });
+  it("test_ModuleElement_to_ancestors:533", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new Submodule(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([15n, 0n, 0n, 0n]), 1n).coeffs)).toBe('[15, 0, 0, 0]');
+  });
+  it("test_ModuleElement_to_ancestors:534", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([30n, 0n, 0n, 0n]), 1n).coeffs)).toBe('[30, 0, 0, 0]');
+  });
   it("test_ModuleElement_to_ancestors:537", () => {
     const x = new Sym('x');
     expect(() => makeModElt(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 0n, 0n, 0n]), 1n).toParent()).toThrow(RangeError);

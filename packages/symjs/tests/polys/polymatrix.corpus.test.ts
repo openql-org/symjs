@@ -94,10 +94,10 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches([x, y], '(x, y)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert M1.shape == (1, 2)
-  //   => (1, 2)
-  it.todo("test_polymatrix_constructor:55");
+  it("test_polymatrix_constructor:55", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(PolyMatrix.fromList(1, 2, [x, y], [], new PolyMatrixRing(QQ, [x, y])).shape, '(1, 2)')).toBe(true);
+  });
   it("test_polymatrix_constructor:56", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(PolyMatrix.fromList(1, 2, [x, y], [], new PolyMatrixRing(QQ, [x, y])).rows)).toBe('1');
@@ -126,10 +126,10 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const y = new Sym('y');
     expect(sympyMatches([y], '(y,)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert M2.shape == (1, 2)
-  //   => (1, 2)
-  it.todo("test_polymatrix_constructor:65");
+  it("test_polymatrix_constructor:65", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(PolyMatrix.fromList(1, 2, [x, y], [], new PolyMatrixRing(QQ.polyRing(x), [y])).shape, '(1, 2)')).toBe(true);
+  });
   it("test_polymatrix_constructor:66", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(PolyMatrix.fromList(1, 2, [x, y], [], new PolyMatrixRing(QQ.polyRing(x), [y])).rows)).toBe('1');
@@ -174,18 +174,18 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
   //   assert PolyMatrix(1, 2, lambda i,j: [x,y][j]) == PolyMatrix([[x, y]], ring=QQ[x,y])
   //   => PolyMatrix([[x, y]], ring=QQ[x,y])
   it.todo("test_polymatrix_constructor:78");
-  // a primitive result that no library call returned
-  //   assert PolyMatrix(0, 2, [], x, y).shape == (0, 2)
-  //   => (0, 2)
-  it.todo("test_polymatrix_constructor:79");
-  // a primitive result that no library call returned
-  //   assert PolyMatrix(2, 0, [], x, y).shape == (2, 0)
-  //   => (2, 0)
-  it.todo("test_polymatrix_constructor:80");
-  // a primitive result that no library call returned
-  //   assert PolyMatrix([[], []], x, y).shape == (2, 0)
-  //   => (2, 0)
-  it.todo("test_polymatrix_constructor:81");
+  it("test_polymatrix_constructor:79", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(PolyMatrix.fromList(0, 2, [], [], new PolyMatrixRing(QQ, [x, y])).shape, '(0, 2)')).toBe(true);
+  });
+  it("test_polymatrix_constructor:80", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(PolyMatrix.fromList(2, 0, [], [], new PolyMatrixRing(QQ, [x, y])).shape, '(2, 0)')).toBe(true);
+  });
+  it("test_polymatrix_constructor:81", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(PolyMatrix.fromList(2, 0, [], [], new PolyMatrixRing(QQ, [x, y])).shape, '(2, 0)')).toBe(true);
+  });
   it("test_polymatrix_constructor:82", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyMatrix({ ring: new PolyMatrixRing(QQ, [x, y]) }))).toBe('PolyMatrix(0, 0, [], ring=QQ[x,y])');

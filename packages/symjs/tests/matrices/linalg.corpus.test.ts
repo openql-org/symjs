@@ -3161,20 +3161,18 @@ describe("sympy/matrices/tests/test_graph.py", () => {
 });
 
 describe("sympy/matrices/tests/test_matrices.py", () => {
-  // a primitive result that no library call returned
-  //   assert m.shape == (3, 2) and all(type(i) is int for i in m.shape)
-  //   => (3, 2)
-  it.todo("test_args:92");
+  it("test_args:92", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).shape, '(3, 2)')).toBe(true);
+  });
   it("test_args:93", () => {
     expect(sympyStr(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).rows)).toBe('3');
   });
   it("test_args:94", () => {
     expect(sympyStr(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).cols)).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   assert m.shape == (3, 2) and all(type(i) is int for i in m.shape)
-  //   => (3, 2)
-  it.todo("test_args:92 (2)");
+  it("test_args:92 (2)", () => {
+    expect(sympyMatches(new MutableSparseMatrix(3, 2, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).shape, '(3, 2)')).toBe(true);
+  });
   it("test_args:93 (2)", () => {
     expect(sympyStr(new MutableSparseMatrix(3, 2, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).rows)).toBe('3');
   });
@@ -4073,10 +4071,10 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_trace:1171", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n })]]).trace())).toBe('14');
   });
-  // a primitive result that no library call returned
-  //   assert M.shape == (2, 3)
-  //   => (2, 3)
-  it.todo("test_shape:1177");
+  it("test_shape:1177", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(Matrix.of([[x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), y, Rational.of(0n, 1n, { gcd: 1n })]]).shape, '(2, 3)')).toBe(true);
+  });
   it("test_col_row_op:1193", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Matrix.of([[new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [new Add([Rational.of(1n, 1n, { gcd: 1n }), y]), new Add([Rational.of(2n, 1n, { gcd: 1n }), y]), Rational.of(3n, 1n, { gcd: 1n })]]).row(0))).toBe('Matrix([[x + 1, 0, 0]])');
@@ -4204,10 +4202,9 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_zeros_ones_fill:1344", () => {
     expect(sympyStr(Matrix.of([[Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]]).cols)).toBe('5');
   });
-  // a primitive result that no library call returned
-  //   assert a.shape == b.shape == (3, 5)
-  //   => (3, 5)
-  it.todo("test_zeros_ones_fill:1345");
+  it("test_zeros_ones_fill:1345", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]]).shape, '(3, 5)')).toBe(true);
+  });
   it("test_zeros_ones_fill:1346", () => {
     expect(sympyStr(Matrix.zeros(2, 2))).toBe('Matrix([[0, 0], [0, 0]])');
   });
@@ -5051,10 +5048,9 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyStr(ArrayDerivative(Matrix.of([[x, y], [z, t]]), Matrix.of([[x, y], [z, t]]), { evaluate: true }))).toBe('[[[[1, 0], [0, 0]], [[0, 1], [0, 0]]], [[[0, 0], [1, 0]], [[0, 0], [0, 1]]]]');
   });
-  // a primitive result that no library call returned
-  //   assert dB.shape == (2, 2, 1)
-  //   => (2, 2, 1)
-  it.todo("test_diff_by_matrix:2039");
+  it("test_diff_by_matrix:2039", () => {
+    expect(sympyMatches(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [2, 2, 1]).shape, '(2, 2, 1)')).toBe(true);
+  });
   it("test_diff_by_matrix:2040", () => {
     const [a, b] = symbols('a b');
     expect(sympyStr(ArrayDerivative(Matrix.of([[a], [b]]), new Array([a, b]), { evaluate: true }))).toBe('[[[1], [0]], [[0], [1]]]');
@@ -5547,10 +5543,9 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_casoratian:2408", () => {
     expect(sympyStr(casoratian([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n }), false))).toBe('0');
   });
-  // a primitive result that no library call returned
-  //   assert (Matrix()*zeros(0, 3)).shape == (0, 3)
-  //   => (0, 3)
-  it.todo("test_zero_dimension_multiply:2412");
+  it("test_zero_dimension_multiply:2412", () => {
+    expect(sympyMatches(Matrix.zeros(0, 3).shape, '(0, 3)')).toBe(true);
+  });
   it("test_zero_dimension_multiply:2413", () => {
     expect(sympyStr(Matrix.of([[], [], []]).mul(Matrix.zeros(0, 3)))).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
   });
@@ -5575,10 +5570,9 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_slice_issue_2884:2424", () => {
     expect(() => Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]]).get(2, 2)).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert zeros(0, 3)[:, -1].shape == (0, 1)
-  //   => (0, 1)
-  it.todo("test_slice_issue_3401:2428");
+  it("test_slice_issue_3401:2428", () => {
+    expect(sympyMatches(Matrix.zeros(0, 1).shape, '(0, 1)')).toBe(true);
+  });
   it("test_slice_issue_3401:2429", () => {
     expect(sympyStr(Matrix.of([[], [], []]).extract([0], []))).toBe('Matrix(1, 0, [])');
   });

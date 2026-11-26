@@ -23,10 +23,9 @@ describe("doctests of sympy.combinatorics.util", () => {
     const v2 = new Perm([2, 1, 0]);
     expect(sympyStr([v1, v2, at(PermutationGroup([v1, v2]).strongGens, 2)])).toBe('[Permutation(0, 1, 2), Permutation(0, 2), Permutation(1, 2)]');
   });
-  // a primitive result that no library call returned
-  //   D.base
-  //   => [0, 1]
-  it.todo("D.base");
+  it("D.base", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0]), new Perm([2, 1, 0])]).base)).toBe('[0, 1]');
+  });
   it("D.schreier_sims() (2)", () => {
     const v1 = PermutationGroup([new Perm([1, 2, 0]), new Perm([2, 1, 0])]);
     v1.schreierSims();

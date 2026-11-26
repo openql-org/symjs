@@ -3957,6 +3957,8 @@
  "sympy.tensor.tests.test_tensor:test_valued_tensor_pow:1418 #1db2b61d7e0f53696783",
  "sympy.tensor.tests.test_tensor:test_valued_tensor_self_contraction:1406 #4f14d614868ee71fc1c5",
  "sympy.tensor.tests.test_tensor:test_valued_tensor_self_contraction:1407 #d6fb7df6d01f215497bb",
+ "sympy.tensor.tests.test_tensor_element:test_tensor_element:19 #599a54cbd0359de5f24c",
+ "sympy.tensor.tests.test_tensor_element:test_tensor_element:24 #92a8310e3473afa8d1ad",
  "sympy.tensor.tests.test_tensor_element:test_tensor_element:31 #36168699d5f998a39bac",
  "sympy.tensor.tests.test_tensor_operators:test_replace_arrays_partial_derivative:100 #30c80c4189e14616c476",
  "sympy.tensor.tests.test_tensor_operators:test_replace_arrays_partial_derivative:101 #7bfcfb8efcf1ffda049c",

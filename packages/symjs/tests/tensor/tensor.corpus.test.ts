@@ -410,10 +410,9 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   it("test_TensorSymmetry:499", () => {
     expect(sympyStr(new TensorSymmetry(3, -1).rank)).toBe('3');
   });
-  // a primitive result that no library call returned
-  //   assert sym.base == Tuple(0, 1)
-  //   => (0, 1)
-  it.todo("test_TensorSymmetry:500");
+  it("test_TensorSymmetry:500", () => {
+    expect(sympyMatches(new TensorSymmetry(3, -1).base, '(0, 1)')).toBe(true);
+  });
   // the printed result differs (false)
   //   assert sym.generators == Tuple(Permutation(0, 1)(3, 4), Permutation(1, 2)(3, 4))
   //   => ((0 1)(3 4), (1 2)(3 4))

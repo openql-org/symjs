@@ -194,10 +194,9 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM:20", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_SDM:21");
+  it("test_SDM:21", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   raises(DMBadInputError, lambda: SDM({5:{1:ZZ(0)}}, (2, 2), ZZ))
   //   => None
@@ -245,10 +244,9 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_from_ddm:83", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // a primitive result that no library call returned
-  //   assert B.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_SDM_from_ddm:84");
+  it("test_SDM_from_ddm:84", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
   it("test_SDM_to_ddm:91", () => {
     expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).toDdm())).toBe('[[0, 1], [0, 0]]');
   });
@@ -337,24 +335,21 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_zeros:165", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_SDM_zeros:166");
+  it("test_SDM_zeros:166", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
   it("test_SDM_ones:171", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (1, 2)
-  //   => (1, 2)
-  it.todo("test_SDM_ones:172");
+  it("test_SDM_ones:172", () => {
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 2], QQ).shape, '(1, 2)')).toBe(true);
+  });
   it("test_SDM_eye:177", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_SDM_eye:178");
+  it("test_SDM_eye:178", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   assert A == SDM({0:{0:ZZ(1)}, 1:{1:ZZ(2)}}, (2, 3), ZZ)
   //   => {0: {0: 1}, 1: {1: 2}}

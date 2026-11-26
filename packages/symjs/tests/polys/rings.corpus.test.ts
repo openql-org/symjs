@@ -946,30 +946,30 @@ describe("sympy/polys/tests/test_rings.py", () => {
   it("test_PolyElement_LC:420", () => {
     expect(sympyStr(Rational.of(1n, 4n, { gcd: 1n }))).toBe('1/4');
   });
-  // a primitive result that no library call returned
-  //   assert R(0).LM == (0, 0)
-  //   => (0, 0)
-  it.todo("test_PolyElement_LM:424");
-  // a primitive result that no library call returned
-  //   assert (QQ(1,2)*x).LM == (1, 0)
-  //   => (1, 0)
-  it.todo("test_PolyElement_LM:425");
-  // a primitive result that no library call returned
-  //   assert (QQ(1,4)*x*y + QQ(1,2)*x).LM == (1, 1)
-  //   => (1, 1)
-  it.todo("test_PolyElement_LM:426");
-  // a primitive result that no library call returned
-  //   assert R(0).LT == ((0, 0), QQ(0))
-  //   => ((0, 0), MPQ(0,1))
-  it.todo("test_PolyElement_LT:430");
-  // a primitive result that no library call returned
-  //   assert (QQ(1,2)*x).LT == ((1, 0), QQ(1, 2))
-  //   => ((1, 0), MPQ(1,2))
-  it.todo("test_PolyElement_LT:431");
-  // a primitive result that no library call returned
-  //   assert (QQ(1,4)*x*y + QQ(1,2)*x).LT == ((1, 1), QQ(1, 4))
-  //   => ((1, 1), MPQ(1,4))
-  it.todo("test_PolyElement_LT:432");
+  it("test_PolyElement_LM:424", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])).LM, '(0, 0)')).toBe(true);
+  });
+  it("test_PolyElement_LM:425", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), [])).LM, '(1, 0)')).toBe(true);
+  });
+  it("test_PolyElement_LM:426", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Rational.of(1n, 4n, { gcd: 1n }), x, y])]), [])).LM, '(1, 1)')).toBe(true);
+  });
+  it("test_PolyElement_LT:430", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])).LT, '((0, 0), MPQ(0,1))')).toBe(true);
+  });
+  it("test_PolyElement_LT:431", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), [])).LT, '((1, 0), MPQ(1,2))')).toBe(true);
+  });
+  it("test_PolyElement_LT:432", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Rational.of(1n, 4n, { gcd: 1n }), x, y])]), [])).LT, '((1, 1), MPQ(1,4))')).toBe(true);
+  });
   it("test_PolyElement_LT:435", () => {
     expect(sympyMatches([[], at(new PolyRing([], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])).LT, 1)], '((), 0)')).toBe(true);
   });

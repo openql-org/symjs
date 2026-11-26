@@ -267,10 +267,10 @@ describe("sympy/polys/tests/test_polyclasses.py", () => {
   it("test_DMP___init__:30", () => {
     expect(sympyStr(new DMPJs([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]], ZZ, 1).lev)).toBe('1');
   });
-  // a primitive result that no library call returned
-  //   assert f.rep == [1, 2, 3]
-  //   => [1, 2, 3]
-  it.todo("test_DMP_rep_deprecation:37");
+  it("test_DMP_rep_deprecation:37", () => {
+    const _x = new Sym('_x');
+    expect(sympyStr(new DMPJs([at(new DMP([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], ZZ.oldPolyRing(_x)).rep, 0), at(new DMP([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], ZZ.oldPolyRing(_x)).rep, 1), at(new DMP([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], ZZ.oldPolyRing(_x)).rep, 2)], ZZ, 0).rep)).toBe('[1, 2, 3]');
+  });
   it("test_DMP___eq__:41", () => {
     expect(sympyStr(new DMPJs([[1, 2], [3]], ZZ))).toBe('DMP_Python([[1, 2], [3]], ZZ)');
   });

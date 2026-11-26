@@ -137,10 +137,13 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
     const l = new Sym('l', { integer: true });
     expect(sympyMatches([at(BlockMatrix(Matrix.of([[new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, k)], [new MatrixSymbol('C', l, m), new MatrixSymbol('D', l, k)]])).shape, 0), at(BlockMatrix(Matrix.of([[new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, k)], [new MatrixSymbol('C', l, m), new MatrixSymbol('D', l, k)]])).shape, 1)], '(l + n, k + m)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert X.blockshape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_BlockMatrix:76");
+  it("test_BlockMatrix:76", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    expect(sympyMatches(BlockMatrix(Matrix.of([[new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, k)], [new MatrixSymbol('C', l, m), new MatrixSymbol('D', l, k)]])).blockshape, '(2, 2)')).toBe(true);
+  });
   it("test_BlockMatrix:77", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -530,14 +533,12 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
   //   assert ImmutableMatrix(B.blocks[0, 1]) == ImmutableMatrix([[2, 3]])
   //   => Matrix([[2, 3]])
   it.todo("test_blockcut:356");
-  // a primitive result that no library call returned
-  //   assert B.blocks.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_reblock_2x2:362");
-  // a primitive result that no library call returned
-  //   assert BB.blocks.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_reblock_2x2:365");
+  it("test_reblock_2x2:362", () => {
+    expect(sympyMatches(Matrix.of([[new MatrixSymbol('A_00', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_01', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_02', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_10', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_11', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_12', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_20', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_21', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_22', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))]]).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_reblock_2x2:365", () => {
+    expect(sympyMatches(Matrix.of([[new MatrixSymbol('A_00', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), BlockMatrix(Matrix.of([[new MatrixSymbol('A_01', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_02', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))]]))], [BlockMatrix(Matrix.of([[new MatrixSymbol('A_10', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_20', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))]])), BlockMatrix(Matrix.of([[new MatrixSymbol('A_11', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_12', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_21', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_22', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))]]))]]).shape, '(2, 2)')).toBe(true);
+  });
   it("test_reblock_2x2:367", () => {
     expect(sympyMatches([at(BlockMatrix(Matrix.of([[new MatrixSymbol('A_00', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_01', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_02', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_10', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_11', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_12', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_20', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_21', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_22', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))]])).shape, 0), at(BlockMatrix(Matrix.of([[new MatrixSymbol('A_00', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_01', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_02', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_10', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_11', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_12', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))], [new MatrixSymbol('A_20', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_21', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('A_22', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))]])).shape, 1)], '(6, 6)')).toBe(true);
   });

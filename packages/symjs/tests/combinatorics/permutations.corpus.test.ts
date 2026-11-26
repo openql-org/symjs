@@ -87,14 +87,12 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("I == Permutation([range(4)])", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   p.array_form
-  //   => [0, 2, 1, 4, 5, 3]
-  it.todo("p.array_form");
-  // a primitive result that no library call returned
-  //   p.cyclic_form
-  //   => [[1, 2], [3, 4, 5]]
-  it.todo("p.cyclic_form");
+  it("p.array_form", () => {
+    expect(sympyStr(new Perm([0, 2, 1, 4, 5, 3]).arrayForm)).toBe('[0, 2, 1, 4, 5, 3]');
+  });
+  it("p.cyclic_form", () => {
+    expect(sympyStr(new Perm([0, 2, 1, 4, 5, 3]).cyclicForm)).toBe('[[1, 2], [3, 4, 5]]');
+  });
   it("Permutation([1, 0, 2, 3])", () => {
     expect(sympyStr(new Perm([1, 0, 2, 3]))).toBe('(3)(0 1)');
   });
@@ -104,17 +102,15 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("Permutation([1, 0, 2, 4, 3, 5, 6], size=20)", () => {
     expect(sympyStr(new Perm([1, 0, 2, 4, 3, 5, 6], { size: 20 }))).toBe('(19)(0 1)(3 4)');
   });
-  // a primitive result that no library call returned
-  //   p.array_form
-  //   => [1, 0, 2, 3]
-  it.todo("p.array_form (2)");
+  it("p.array_form (2)", () => {
+    expect(sympyStr(new Perm([1, 0, 2, 3]).arrayForm)).toBe('[1, 0, 2, 3]');
+  });
   it("p.size", () => {
     expect(sympyStr(new Perm([1, 0, 2, 3]).size)).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   p.full_cyclic_form
-  //   => [[0, 1], [2], [3]]
-  it.todo("p.full_cyclic_form");
+  it("p.full_cyclic_form", () => {
+    expect(sympyStr(new Perm([1, 0, 2, 3]).fullCyclicForm)).toBe('[[0, 1], [2], [3]]');
+  });
   it("Permutation([[1, 2], [3, 4, 5]]).transpositions()", () => {
     expect(sympyMatches(new Perm([0, 2, 1, 4, 5, 3]).transpositions(), '[(1, 2), (3, 5), (3, 4)]')).toBe(true);
   });
@@ -147,10 +143,9 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("I + a.rank() == a", () => {
     expect(sympyStr(new Perm([2, 1, 3, 0]).equals(new Perm([2, 1, 3, 0])))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   p.array_form
-  //   => [2, 3, 0, 1]
-  it.todo("p.array_form (3)");
+  it("p.array_form (3)", () => {
+    expect(sympyStr(new Perm([2, 3, 0, 1]).arrayForm)).toBe('[2, 3, 0, 1]');
+  });
   it("~p", () => {
     expect(sympyStr(new Perm([2, 3, 0, 1]).inverse())).toBe('(0 2)(1 3)');
   });
@@ -208,22 +203,18 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("p^~r == r*p*~r", () => {
     expect(sympyStr(new Perm([0, 2, 9, 3, 5, 4, 6, 7, 8, 1]).equals(new Perm([0, 2, 9, 3, 5, 4, 6, 7, 8, 1])))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   p.array_form
-  //   => [2, 3, 0, 1]
-  it.todo("p.array_form (4)");
-  // a primitive result that no library call returned
-  //   Permutation([[2, 0, 3, 1]]).array_form
-  //   => [3, 2, 0, 1]
-  it.todo("Permutation([[2, 0, 3, 1]]).array_form");
-  // a primitive result that no library call returned
-  //   Permutation([2, 0, 3, 1]).array_form
-  //   => [2, 0, 3, 1]
-  it.todo("Permutation([2, 0, 3, 1]).array_form");
-  // a primitive result that no library call returned
-  //   Permutation([[1, 2], [4, 5]]).array_form
-  //   => [0, 2, 1, 3, 5, 4]
-  it.todo("Permutation([[1, 2], [4, 5]]).array_form");
+  it("p.array_form (4)", () => {
+    expect(sympyStr(new Perm([2, 3, 0, 1]).arrayForm)).toBe('[2, 3, 0, 1]');
+  });
+  it("Permutation([[2, 0, 3, 1]]).array_form", () => {
+    expect(sympyStr(new Perm([3, 2, 0, 1]).arrayForm)).toBe('[3, 2, 0, 1]');
+  });
+  it("Permutation([2, 0, 3, 1]).array_form", () => {
+    expect(sympyStr(new Perm([2, 0, 3, 1]).arrayForm)).toBe('[2, 0, 3, 1]');
+  });
+  it("Permutation([[1, 2], [4, 5]]).array_form", () => {
+    expect(sympyStr(new Perm([0, 2, 1, 3, 5, 4]).arrayForm)).toBe('[0, 2, 1, 3, 5, 4]');
+  });
   it("p.ascents()", () => {
     expect(sympyStr(new Perm([4, 0, 1, 3, 2]).ascents())).toBe('[1, 2]');
   });
@@ -256,21 +247,18 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("Permutation([0, 1, 2]).cycles", () => {
     expect(sympyStr(new Perm([0, 1, 2]).cycles)).toBe('3');
   });
-  // a primitive result that no library call returned
-  //   Permutation([0, 1, 2]).full_cyclic_form
-  //   => [[0], [1], [2]]
-  it.todo("Permutation([0, 1, 2]).full_cyclic_form");
+  it("Permutation([0, 1, 2]).full_cyclic_form", () => {
+    expect(sympyStr(new Perm([0, 1, 2]).fullCyclicForm)).toBe('[[0], [1], [2]]');
+  });
   it("Permutation(0, 1)(2, 3).cycles", () => {
     expect(sympyStr(new Perm([1, 0, 3, 2]).cycles)).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   p.cyclic_form
-  //   => [[1, 3, 2]]
-  it.todo("p.cyclic_form (2)");
-  // a primitive result that no library call returned
-  //   Permutation([1, 0, 2, 4, 3, 5]).cyclic_form
-  //   => [[0, 1], [3, 4]]
-  it.todo("Permutation([1, 0, 2, 4, 3, 5]).cyclic_form");
+  it("p.cyclic_form (2)", () => {
+    expect(sympyStr(new Perm([0, 3, 1, 2]).cyclicForm)).toBe('[[1, 3, 2]]');
+  });
+  it("Permutation([1, 0, 2, 4, 3, 5]).cyclic_form", () => {
+    expect(sympyStr(new Perm([1, 0, 2, 4, 3, 5]).cyclicForm)).toBe('[[0, 1], [3, 4]]');
+  });
   it("p.descents()", () => {
     expect(sympyStr(new Perm([4, 0, 1, 3, 2]).descents())).toBe('[0, 3]');
   });
@@ -284,10 +272,9 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   //   Permutation.from_sequence('SymPy', key=lambda x: x.lower())
   //   => (4)(0 2)(1 3)
   it.todo("Permutation.from_sequence('SymPy', key=lambda x: x.lower())");
-  // a primitive result that no library call returned
-  //   Permutation([0, 2, 1]).full_cyclic_form
-  //   => [[0], [1, 2]]
-  it.todo("Permutation([0, 2, 1]).full_cyclic_form");
+  it("Permutation([0, 2, 1]).full_cyclic_form", () => {
+    expect(sympyStr(new Perm([0, 2, 1]).fullCyclicForm)).toBe('[[0], [1, 2]]');
+  });
   it("p.get_adjacency_distance(q)", () => {
     expect(sympyStr(new Perm([0, 3, 1, 2, 4]).getAdjacencyDistance(new Perm([3, 2, 4, 0, 1])))).toBe('3');
   });
@@ -366,10 +353,9 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("p.is_odd (2)", () => {
     expect(sympyStr(new Perm([3, 2, 0, 1]).isOdd)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   Permutation.josephus(3, 6, 2).array_form
-  //   => [2, 5, 3, 1, 4, 0]
-  it.todo("Permutation.josephus(3, 6, 2).array_form");
+  it("Permutation.josephus(3, 6, 2).array_form", () => {
+    expect(sympyStr(new Perm([2, 5, 3, 1, 4, 0]).arrayForm)).toBe('[2, 5, 3, 1, 4, 0]');
+  });
   it("Permutation([0, 3, 2, 1]).length()", () => {
     expect(sympyStr(new Perm([0, 3, 2, 1]).length())).toBe('2');
   });
@@ -457,10 +443,9 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("Permutation([[3, 2], [0, 1]]).size", () => {
     expect(sympyStr(new Perm([1, 0, 3, 2]).size)).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   p.array_form
-  //   => [1, 0, 3, 2, 4]
-  it.todo("p.array_form (5)");
+  it("p.array_form (5)", () => {
+    expect(sympyStr(new Perm([1, 0, 3, 2, 4]).arrayForm)).toBe('[1, 0, 3, 2, 4]');
+  });
   it("p.support()", () => {
     expect(sympyStr(new Perm([1, 0, 3, 2, 4]).support())).toBe('[0, 1, 2, 3]');
   });
@@ -531,40 +516,33 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation:38", () => {
     expect(sympyStr(new Perm([[1, 2]], { size: 4 }))).toBe('(3)(1 2)');
   });
-  // a primitive result that no library call returned
-  //   assert rmul(p, q, r).array_form == ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation:47");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation:53");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation:53 (2)");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation:53 (3)");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation:53 (4)");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation:53 (5)");
+  it("test_Permutation:47", () => {
+    expect(sympyStr(new Perm([5, 0, 3, 6, 2, 1, 4]).arrayForm)).toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation:53", () => {
+    expect(sympyStr(new Perm([2, 6, 3, 4, 5, 0, 1]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation:53 (2)", () => {
+    expect(sympyStr(new Perm([6, 2, 1, 4, 5, 0, 3]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation:53 (3)", () => {
+    expect(sympyStr(new Perm([4, 2, 5, 6, 3, 1, 0]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation:53 (4)", () => {
+    expect(sympyStr(new Perm([5, 6, 0, 1, 2, 4, 3]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation:53 (5)", () => {
+    expect(sympyStr(new Perm([4, 5, 3, 2, 6, 0, 1]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
   it("test_Permutation:55", () => {
     expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).support())).toBe('[0, 1, 2, 3, 4, 5, 6]');
   });
   it("test_Permutation:56", () => {
     expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).support())).toBe('[0, 2, 3, 4, 5, 6]');
   });
-  // a primitive result that no library call returned
-  //   assert Permutation(p.cyclic_form).array_form == p.array_form
-  //   => [2, 5, 1, 6, 3, 0, 4]
-  it.todo("test_Permutation:57");
+  it("test_Permutation:57", () => {
+    expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).arrayForm)).toBe('[2, 5, 1, 6, 3, 0, 4]');
+  });
   it("test_Permutation:58", () => {
     expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).cardinality)).toBe('5040');
   });
@@ -574,28 +552,21 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation:60", () => {
     expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).cycles)).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   assert rmul(Permutation([[1, 2, 3], [0, 4]]),
-  //                   Permutation([[1, 2, 4], [0], [3]])).cyclic_form == \
-  //           [[0, 4, 2], [1, 3]]
-  //   => [[0, 4, 2], [1, 3]]
-  it.todo("test_Permutation:66");
-  // a primitive result that no library call returned
-  //   assert q.array_form == [3, 1, 4, 5, 0, 6, 2]
-  //   => [3, 1, 4, 5, 0, 6, 2]
-  it.todo("test_Permutation:69");
-  // a primitive result that no library call returned
-  //   assert q.cyclic_form == [[0, 3, 5, 6, 2, 4]]
-  //   => [[0, 3, 5, 6, 2, 4]]
-  it.todo("test_Permutation:70");
-  // a primitive result that no library call returned
-  //   assert q.full_cyclic_form == [[0, 3, 5, 6, 2, 4], [1]]
-  //   => [[0, 3, 5, 6, 2, 4], [1]]
-  it.todo("test_Permutation:71");
-  // a primitive result that no library call returned
-  //   assert p.cyclic_form == [[0, 2, 1, 5], [3, 6, 4]]
-  //   => [[0, 2, 1, 5], [3, 6, 4]]
-  it.todo("test_Permutation:72");
+  it("test_Permutation:66", () => {
+    expect(sympyStr(new Perm([4, 3, 0, 1, 2]).cyclicForm)).toBe('[[0, 4, 2], [1, 3]]');
+  });
+  it("test_Permutation:69", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).arrayForm)).toBe('[3, 1, 4, 5, 0, 6, 2]');
+  });
+  it("test_Permutation:70", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).cyclicForm)).toBe('[[0, 3, 5, 6, 2, 4]]');
+  });
+  it("test_Permutation:71", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).fullCyclicForm)).toBe('[[0, 3, 5, 6, 2, 4], [1]]');
+  });
+  it("test_Permutation:72", () => {
+    expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).cyclicForm)).toBe('[[0, 2, 1, 5], [3, 6, 4]]');
+  });
   it("test_Permutation:74", () => {
     expect(sympyMatches(new Perm([2, 5, 1, 6, 3, 0, 4]).transpositions(), '[(0, 5), (0, 1), (0, 2), (3, 4), (3, 6)]')).toBe(true);
   });
@@ -701,11 +672,9 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation:127", () => {
     expect(sympyStr(Perm.fromInversionVector([2, 4, 1, 3, 1, 0]))).toBe('(0 2 1 5)(3 6 4)');
   });
-  // a primitive result that no library call returned
-  //   assert Permutation.from_inversion_vector(q.inversion_vector()).array_form\
-  //           == q.array_form
-  //   => [3, 1, 4, 5, 0, 6, 2]
-  it.todo("test_Permutation:128");
+  it("test_Permutation:128", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).arrayForm)).toBe('[3, 1, 4, 5, 0, 6, 2]');
+  });
   it("test_Permutation:130", () => {
     expect(() => Perm.fromInversionVector([0, 2])).toThrow(RangeError);
   });
@@ -927,40 +896,33 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation_subclassing:33", () => {
     expect(sympyStr(new Perm([0, 1, 2, 3]).copy())).toBe('(3)');
   });
-  // a primitive result that no library call returned
-  //   assert rmul(p, q, r).array_form == ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation_subclassing:47");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation_subclassing:53");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation_subclassing:53 (2)");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation_subclassing:53 (3)");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation_subclassing:53 (4)");
-  // a primitive result that no library call returned
-  //   assert rmul(a, b, c).array_form != ans
-  //   => [5, 0, 3, 6, 2, 1, 4]
-  it.todo("test_Permutation_subclassing:53 (5)");
+  it("test_Permutation_subclassing:47", () => {
+    expect(sympyStr(new Perm([5, 0, 3, 6, 2, 1, 4]).arrayForm)).toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation_subclassing:53", () => {
+    expect(sympyStr(new Perm([2, 6, 3, 4, 5, 0, 1]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation_subclassing:53 (2)", () => {
+    expect(sympyStr(new Perm([6, 2, 1, 4, 5, 0, 3]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation_subclassing:53 (3)", () => {
+    expect(sympyStr(new Perm([4, 2, 5, 6, 3, 1, 0]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation_subclassing:53 (4)", () => {
+    expect(sympyStr(new Perm([5, 6, 0, 1, 2, 4, 3]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
+  it("test_Permutation_subclassing:53 (5)", () => {
+    expect(sympyStr(new Perm([4, 5, 3, 2, 6, 0, 1]).arrayForm)).not.toBe('[5, 0, 3, 6, 2, 1, 4]');
+  });
   it("test_Permutation_subclassing:55", () => {
     expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).support())).toBe('[0, 1, 2, 3, 4, 5, 6]');
   });
   it("test_Permutation_subclassing:56", () => {
     expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).support())).toBe('[0, 2, 3, 4, 5, 6]');
   });
-  // a primitive result that no library call returned
-  //   assert Permutation(p.cyclic_form).array_form == p.array_form
-  //   => [2, 5, 1, 6, 3, 0, 4]
-  it.todo("test_Permutation_subclassing:57");
+  it("test_Permutation_subclassing:57", () => {
+    expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).arrayForm)).toBe('[2, 5, 1, 6, 3, 0, 4]');
+  });
   it("test_Permutation_subclassing:58", () => {
     expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).cardinality)).toBe('5040');
   });
@@ -970,28 +932,21 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation_subclassing:60", () => {
     expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).cycles)).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   assert rmul(Permutation([[1, 2, 3], [0, 4]]),
-  //                   Permutation([[1, 2, 4], [0], [3]])).cyclic_form == \
-  //           [[0, 4, 2], [1, 3]]
-  //   => [[0, 4, 2], [1, 3]]
-  it.todo("test_Permutation_subclassing:66");
-  // a primitive result that no library call returned
-  //   assert q.array_form == [3, 1, 4, 5, 0, 6, 2]
-  //   => [3, 1, 4, 5, 0, 6, 2]
-  it.todo("test_Permutation_subclassing:69");
-  // a primitive result that no library call returned
-  //   assert q.cyclic_form == [[0, 3, 5, 6, 2, 4]]
-  //   => [[0, 3, 5, 6, 2, 4]]
-  it.todo("test_Permutation_subclassing:70");
-  // a primitive result that no library call returned
-  //   assert q.full_cyclic_form == [[0, 3, 5, 6, 2, 4], [1]]
-  //   => [[0, 3, 5, 6, 2, 4], [1]]
-  it.todo("test_Permutation_subclassing:71");
-  // a primitive result that no library call returned
-  //   assert p.cyclic_form == [[0, 2, 1, 5], [3, 6, 4]]
-  //   => [[0, 2, 1, 5], [3, 6, 4]]
-  it.todo("test_Permutation_subclassing:72");
+  it("test_Permutation_subclassing:66", () => {
+    expect(sympyStr(new Perm([4, 3, 0, 1, 2]).cyclicForm)).toBe('[[0, 4, 2], [1, 3]]');
+  });
+  it("test_Permutation_subclassing:69", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).arrayForm)).toBe('[3, 1, 4, 5, 0, 6, 2]');
+  });
+  it("test_Permutation_subclassing:70", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).cyclicForm)).toBe('[[0, 3, 5, 6, 2, 4]]');
+  });
+  it("test_Permutation_subclassing:71", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).fullCyclicForm)).toBe('[[0, 3, 5, 6, 2, 4], [1]]');
+  });
+  it("test_Permutation_subclassing:72", () => {
+    expect(sympyStr(new Perm([2, 5, 1, 6, 3, 0, 4]).cyclicForm)).toBe('[[0, 2, 1, 5], [3, 6, 4]]');
+  });
   it("test_Permutation_subclassing:74", () => {
     expect(sympyMatches(new Perm([2, 5, 1, 6, 3, 0, 4]).transpositions(), '[(0, 5), (0, 1), (0, 2), (3, 4), (3, 6)]')).toBe(true);
   });
@@ -1097,11 +1052,9 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Permutation_subclassing:127", () => {
     expect(sympyStr(Perm.fromInversionVector([2, 4, 1, 3, 1, 0]))).toBe('(0 2 1 5)(3 6 4)');
   });
-  // a primitive result that no library call returned
-  //   assert Permutation.from_inversion_vector(q.inversion_vector()).array_form\
-  //           == q.array_form
-  //   => [3, 1, 4, 5, 0, 6, 2]
-  it.todo("test_Permutation_subclassing:128");
+  it("test_Permutation_subclassing:128", () => {
+    expect(sympyStr(new Perm([3, 1, 4, 5, 0, 6, 2]).arrayForm)).toBe('[3, 1, 4, 5, 0, 6, 2]');
+  });
   it("test_Permutation_subclassing:130", () => {
     expect(() => Perm.fromInversionVector([0, 2])).toThrow(RangeError);
   });
@@ -1323,10 +1276,9 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_ranking:292", () => {
     expect(sympyStr(new Perm([3, 2, 1, 0]).rank())).toBe('23');
   });
-  // a primitive result that no library call returned
-  //   assert p.array_form == [3, 2, 1, 0]
-  //   => [3, 2, 1, 0]
-  it.todo("test_ranking:293");
+  it("test_ranking:293", () => {
+    expect(sympyStr(new Perm([3, 2, 1, 0]).arrayForm)).toBe('[3, 2, 1, 0]');
+  });
   it("test_ranking:294", () => {
     expect(sympyStr(new Perm([3, 2, 1, 0]).nextLex())).toBe('None');
   });
@@ -1369,10 +1321,9 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_ranking:356", () => {
     expect(sympyStr(new Perm([3, 2, 0, 1]).nextNonlex())).toBe('(0 1 3 2)');
   });
-  // a primitive result that no library call returned
-  //   assert rmul(Permutation(a), Permutation(b)).array_form == [0, 2, 3, 1]
-  //   => [0, 2, 3, 1]
-  it.todo("test_mul:364");
+  it("test_mul:364", () => {
+    expect(sympyStr(new Perm([0, 2, 3, 1]).arrayForm)).toBe('[0, 2, 3, 1]');
+  });
   it("test_mul:369", () => {
     expect(sympyStr(Perm.rmul(new Perm([0, 2, 1, 3]), [0, 1, 3, 2], [3, 1, 2, 0]))).toBe('(0 1 2 3)');
   });
@@ -1386,10 +1337,9 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_args:386", () => {
     expect(sympyStr(new Perm(new Perm([3, 2, 0, 1, 5, 4])))).toBe('(0 3 1 2)(4 5)');
   });
-  // a primitive result that no library call returned
-  //   assert p.cyclic_form == [[0, 3, 1, 2], [4, 5]]
-  //   => [[0, 3, 1, 2], [4, 5]]
-  it.todo("test_args:387");
+  it("test_args:387", () => {
+    expect(sympyStr(new Perm([3, 2, 0, 1, 5, 4]).cyclicForm)).toBe('[[0, 3, 1, 2], [4, 5]]');
+  });
   it("test_args:392", () => {
     expect(sympyStr(new Perm([0]))).toBe('(0)');
   });

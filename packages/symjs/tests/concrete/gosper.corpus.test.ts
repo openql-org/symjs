@@ -263,10 +263,10 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(gosperSum(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), n), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), n]), Rational.of(-1n, 1n, { gcd: 1n }))]), [n, 0, new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])]))).toBe('None');
   });
-  // the case takes more than 4 seconds
-  //   assert g is not None and simplify(g - g3f) == 0
-  //   => None
-  it.todo("test_gosper_sum_AeqB_part3:202");
+  it("test_gosper_sum_AeqB_part3:202", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(gosperSum(new Mul([new Pow(n, Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), n]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-3n, 1n, { gcd: 1n }), n]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), n]), Rational.of(-2n, 1n, { gcd: 1n })), new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])]), new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), n])])]), [n, 4, m]))).not.toBe('None');
+  });
   it("test_gosper_sum_AeqB_part3:202 (2)", () => {
     const m = new Sym('m');
     expect(sympyStr(simplify(new Add([Rational.of(-1n, 16n, { gcd: 1n }), new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 16n, { gcd: 1n }), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n })), new Add([Rational.of(-3n, 1n, { gcd: 1n }), m]), new Add([Rational.of(2n, 1n, { gcd: 1n }), m]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), m])])])]), { inverse: false, rational: false, doit: true }))).toBe('0');

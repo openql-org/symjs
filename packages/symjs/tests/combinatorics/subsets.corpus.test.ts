@@ -8,22 +8,18 @@ import { Subset, pprintUseUnicode } from '../../src';
 import { sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.subsets", () => {
-  // a primitive result that no library call returned
-  //   a.next_binary().subset
-  //   => ['b']
-  it.todo("a.next_binary().subset");
-  // a primitive result that no library call returned
-  //   a.prev_binary().subset
-  //   => ['c']
-  it.todo("a.prev_binary().subset");
-  // a primitive result that no library call returned
-  //   a.subset
-  //   => ['c', 'd']
-  it.todo("a.subset");
-  // a primitive result that no library call returned
-  //   a.superset
-  //   => ['a', 'b', 'c', 'd']
-  it.todo("a.superset");
+  it("a.next_binary().subset", () => {
+    expect(sympyStr(new Subset(['b'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'b\']');
+  });
+  it("a.prev_binary().subset", () => {
+    expect(sympyStr(new Subset(['c'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'c\']');
+  });
+  it("a.subset", () => {
+    expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'c\', \'d\']');
+  });
+  it("a.superset", () => {
+    expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).superset)).toBe('[\'a\', \'b\', \'c\', \'d\']');
+  });
   it("a.size", () => {
     expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).size)).toBe('2');
   });
@@ -38,59 +34,48 @@ describe("doctests of sympy.combinatorics.subsets", () => {
   it("a.cardinality", () => {
     expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).cardinality)).toBe('16');
   });
-  // a primitive result that no library call returned
-  //   a.iterate_binary(-2).subset
-  //   => ['d']
-  it.todo("a.iterate_binary(-2).subset");
+  it("a.iterate_binary(-2).subset", () => {
+    expect(sympyStr(new Subset(['d'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'d\']');
+  });
   it("a.iterate_binary(2).subset", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   a.iterate_graycode(3).subset
-  //   => [1, 4]
-  it.todo("a.iterate_graycode(3).subset");
-  // a primitive result that no library call returned
-  //   a.iterate_graycode(-2).subset
-  //   => [1, 2, 4]
-  it.todo("a.iterate_graycode(-2).subset");
-  // a primitive result that no library call returned
-  //   a.next_binary().subset
-  //   => ['b']
-  it.todo("a.next_binary().subset (2)");
+  it("a.iterate_graycode(3).subset", () => {
+    expect(sympyStr(new Subset([1, 4], [1, 2, 3, 4]).subset)).toBe('[1, 4]');
+  });
+  it("a.iterate_graycode(-2).subset", () => {
+    expect(sympyStr(new Subset([1, 2, 4], [1, 2, 3, 4]).subset)).toBe('[1, 2, 4]');
+  });
+  it("a.next_binary().subset (2)", () => {
+    expect(sympyStr(new Subset(['b'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'b\']');
+  });
   it("a.next_binary().subset (3)", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   a.next_gray().subset
-  //   => [1, 3]
-  it.todo("a.next_gray().subset");
-  // a primitive result that no library call returned
-  //   a.next_lexicographic().subset
-  //   => ['d']
-  it.todo("a.next_lexicographic().subset");
+  it("a.next_gray().subset", () => {
+    expect(sympyStr(new Subset([1, 3], [1, 2, 3, 4]).subset)).toBe('[1, 3]');
+  });
+  it("a.next_lexicographic().subset", () => {
+    expect(sympyStr(new Subset(['d'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'d\']');
+  });
   it("a.next_lexicographic().subset (2)", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   a.prev_binary().subset
-  //   => ['a', 'b', 'c', 'd']
-  it.todo("a.prev_binary().subset (2)");
-  // a primitive result that no library call returned
-  //   a.prev_binary().subset
-  //   => ['c']
-  it.todo("a.prev_binary().subset (3)");
-  // a primitive result that no library call returned
-  //   a.prev_gray().subset
-  //   => [2, 3, 4, 5]
-  it.todo("a.prev_gray().subset");
-  // a primitive result that no library call returned
-  //   a.prev_lexicographic().subset
-  //   => ['d']
-  it.todo("a.prev_lexicographic().subset");
-  // a primitive result that no library call returned
-  //   a.prev_lexicographic().subset
-  //   => ['c']
-  it.todo("a.prev_lexicographic().subset (2)");
+  it("a.prev_binary().subset (2)", () => {
+    expect(sympyStr(new Subset(['a', 'b', 'c', 'd'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'a\', \'b\', \'c\', \'d\']');
+  });
+  it("a.prev_binary().subset (3)", () => {
+    expect(sympyStr(new Subset(['c'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'c\']');
+  });
+  it("a.prev_gray().subset", () => {
+    expect(sympyStr(new Subset([2, 3, 4, 5], [1, 2, 3, 4, 5]).subset)).toBe('[2, 3, 4, 5]');
+  });
+  it("a.prev_lexicographic().subset", () => {
+    expect(sympyStr(new Subset(['d'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'d\']');
+  });
+  it("a.prev_lexicographic().subset (2)", () => {
+    expect(sympyStr(new Subset(['c'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'c\']');
+  });
   it("a.rank_binary", () => {
     expect(sympyStr(new Subset([], ['a', 'b', 'c', 'd']).rankBinary)).toBe('0');
   });
@@ -112,14 +97,12 @@ describe("doctests of sympy.combinatorics.subsets", () => {
   it("a.size (2)", () => {
     expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).size)).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   a.subset
-  //   => ['c', 'd']
-  it.todo("a.subset (2)");
-  // a primitive result that no library call returned
-  //   Subset.subset_from_bitlist(['a', 'b', 'c', 'd'], '0011').subset
-  //   => ['c', 'd']
-  it.todo("Subset.subset_from_bitlist(['a', 'b', 'c', 'd'], '0011').subset");
+  it("a.subset (2)", () => {
+    expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'c\', \'d\']');
+  });
+  it("Subset.subset_from_bitlist(['a', 'b', 'c', 'd'], '0011').subset", () => {
+    expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'c\', \'d\']');
+  });
   // no value
   //   Subset.subset_indices([3, 2, 1], superset)
   //   => [1, 2, 0]
@@ -132,21 +115,18 @@ describe("doctests of sympy.combinatorics.subsets", () => {
   //   Subset.subset_indices([], superset)
   //   => []
   it.todo("Subset.subset_indices([], superset)");
-  // a primitive result that no library call returned
-  //   a.superset
-  //   => ['a', 'b', 'c', 'd']
-  it.todo("a.superset (2)");
+  it("a.superset (2)", () => {
+    expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).superset)).toBe('[\'a\', \'b\', \'c\', \'d\']');
+  });
   it("a.superset_size", () => {
     expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).supersetSize)).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   Subset.unrank_binary(4, ['a', 'b', 'c', 'd']).subset
-  //   => ['b']
-  it.todo("Subset.unrank_binary(4, ['a', 'b', 'c', 'd']).subset");
-  // a primitive result that no library call returned
-  //   Subset.unrank_gray(4, ['a', 'b', 'c']).subset
-  //   => ['a', 'b']
-  it.todo("Subset.unrank_gray(4, ['a', 'b', 'c']).subset");
+  it("Subset.unrank_binary(4, ['a', 'b', 'c', 'd']).subset", () => {
+    expect(sympyStr(new Subset(['b'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'b\']');
+  });
+  it("Subset.unrank_gray(4, ['a', 'b', 'c']).subset", () => {
+    expect(sympyStr(new Subset(['a', 'b'], ['a', 'b', 'c']).subset)).toBe('[\'a\', \'b\']');
+  });
   it("Subset.unrank_gray(0, ['a', 'b', 'c']).subset", () => {
     expect(sympyStr([])).toBe('[]');
   });
@@ -209,11 +189,11 @@ describe("sympy/combinatorics/tests/test_subsets.py", () => {
   it("test_subset:55", () => {
     expect(() => Subset.subsetFromBitlist(['a', 'b'], '010')).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[1, 2], [1, 3], [2, 3]])
   //   assert list(ksubsets([1, 2, 3], 2)) == [(1, 2), (1, 3), (2, 3)]
   //   => [(1, 2), (1, 3), (2, 3)]
   it.todo("test_ksubsets:61");
-  // a primitive result that no library call returned
+  // the printed result differs ([[1, 2], [1, 3], [1, 4], [1, 5], [2, 3],)
   //   assert list(ksubsets([1, 2, 3, 4, 5], 2)) == [(1, 2), (1, 3), (1, 4),
   //                  (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
   //   => [(1, 2), (1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]

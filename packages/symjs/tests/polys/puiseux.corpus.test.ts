@@ -8,10 +8,10 @@ import { PolyRing, PuiseuxPoly, PuiseuxRing, PythonMPQ, QQ, Rational, Sym, ZZ, p
 import { at, pyRepr, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.puiseux", () => {
-  // a primitive result that no library call returned
-  //   p2.monom # x*y**2
-  //   => (1, 2)
-  it.todo("p2.monom # x*y**2");
+  it("p2.monom # x*y**2", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PuiseuxRing([x, y], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).monom, '(1, 2)')).toBe(true);
+  });
   it("p2.poly", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).poly)).toBe('x + y**2');
@@ -20,10 +20,10 @@ describe("doctests of sympy.polys.puiseux", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict([[[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).equals(new PuiseuxRing([x, y], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   p3.ns
-  //   => (2, 3)
-  it.todo("p3.ns");
+  it("p3.ns", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PuiseuxRing([x, y], QQ).fromDict([[[Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).ns, '(2, 3)')).toBe(true);
+  });
   it("p3.poly", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict([[[Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).poly)).toBe('x + y**2');
@@ -157,10 +157,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches([at(new PuiseuxRing([x, y], QQ).zeroMonom, 0), at(new PuiseuxRing([x, y], QQ).zeroMonom, 1)], '(0, 0)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert R2.zero_monom == R1.zero_monom == (0, 0)
-  //   => (0, 0)
-  it.todo("test_puiseux_ring_attributes:39 (2)");
+  it("test_puiseux_ring_attributes:39 (2)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').zeroMonom, '(0, 0)')).toBe(true);
+  });
   it("test_puiseux_ring_attributes:40", () => {
     const [x, y] = symbols('x y');
     const v1 = new PuiseuxRing([x, y], QQ).monomialMul([1, 2], [3, 4]);

@@ -51,17 +51,15 @@ describe("doctests of sympy.matrices.sparse", () => {
   it("L*L.T == A", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).equals(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   a.CL
-  //   => [(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]
-  it.todo("a.CL");
+  it("a.CL", () => {
+    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).CL, '[(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]')).toBe(true);
+  });
   it("S.liupc()", () => {
     expect(sympyStr([[[Rational.of(0)], [], [Rational.of(0)], [Rational.of(1), Rational.of(2)]], [Rational.of(4), Rational.of(3), Rational.of(4), Rational.of(4)]], 't')).toBe('([[0], [], [0], [1, 2]], [4, 3, 4, 4])');
   });
-  // a primitive result that no library call returned
-  //   a.RL
-  //   => [(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]
-  it.todo("a.RL");
+  it("a.RL", () => {
+    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).RL, '[(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]')).toBe(true);
+  });
   it("S.row_structure_symbolic_cholesky()", () => {
     expect(sympyStr([[Rational.of(0)], [], [Rational.of(0)], [Rational.of(1), Rational.of(2)]])).toBe('[[0], [], [0], [1, 2]]');
   });
@@ -235,18 +233,15 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   //   assert SparseMatrix([.1]).has(Float)
   //   => True
   it.todo("test_sparse_matrix:193");
-  // a primitive result that no library call returned
-  //   assert SparseMatrix(None, {(0, 1): 0}).shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_sparse_matrix:195");
-  // a primitive result that no library call returned
-  //   assert SparseMatrix(None, {(0, 1): 1}).shape == (1, 2)
-  //   => (1, 2)
-  it.todo("test_sparse_matrix:196");
-  // a primitive result that no library call returned
-  //   assert SparseMatrix(None, None, {(0, 1): 1}).shape == (1, 2)
-  //   => (1, 2)
-  it.todo("test_sparse_matrix:197");
+  it("test_sparse_matrix:195", () => {
+    expect(sympyMatches(new MutableSparseMatrix(0, 0, []).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_sparse_matrix:196", () => {
+    expect(sympyMatches(new MutableSparseMatrix(1, 2, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).shape, '(1, 2)')).toBe(true);
+  });
+  it("test_sparse_matrix:197", () => {
+    expect(sympyMatches(new MutableSparseMatrix(1, 2, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).shape, '(1, 2)')).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: SparseMatrix(None, 1, [[1, 2]]))
   //   => None
@@ -497,14 +492,12 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:544", () => {
     expect(sympyStr(Matrix.zeros(3, 5))).toBe('Matrix([[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]])');
   });
-  // a primitive result that no library call returned
-  //   assert A.row_list() == [(0, 0, 18), (0, 9, 12), (1, 4, 18), (2, 7, 16), (3, 9, 12), (4, 2, 19), (5, 7, 16), (6, 2, 12), (9, 7, 18)]
-  //   => [(0, 0, 18), (0, 9, 12), (1, 4, 18), (2, 7, 16), (3, 9, 12), (4, 2, 19), (5, 7, 16), (6, 2, 12), (9, 7, 18)]
-  it.todo("test_sparse_matrix:546");
-  // a primitive result that no library call returned
-  //   assert A.col_list() == [(0, 0, 18), (4, 2, 19), (6, 2, 12), (1, 4, 18), (2, 7, 16), (5, 7, 16), (9, 7, 18), (0, 9, 12), (3, 9, 12)]
-  //   => [(0, 0, 18), (4, 2, 19), (6, 2, 12), (1, 4, 18), (2, 7, 16), (5, 7, 16), (9, 7, 18), (0, 9, 12), (3, 9, 12)]
-  it.todo("test_sparse_matrix:547");
+  it("test_sparse_matrix:546", () => {
+    expect(sympyStr(new MutableSparseMatrix(10, 10, [[Rational.of(18n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).RL, 'lttttttttt')).toBe('[(0, 0, 18), (0, 9, 12), (1, 4, 18), (2, 7, 16), (3, 9, 12), (4, 2, 19), (5, 7, 16), (6, 2, 12), (9, 7, 18)]');
+  });
+  it("test_sparse_matrix:547", () => {
+    expect(sympyStr(new MutableSparseMatrix(10, 10, [[Rational.of(18n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).CL, 'lttttttttt')).toBe('[(0, 0, 18), (4, 2, 19), (6, 2, 12), (1, 4, 18), (2, 7, 16), (5, 7, 16), (9, 7, 18), (0, 9, 12), (3, 9, 12)]');
+  });
   // a primitive result that no library call returned
   //   assert SparseMatrix.eye(2).nnz() == 2
   //   => 2
@@ -521,16 +514,12 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_trace:562", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).trace())).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   assert SparseMatrix(((1, 2), (3, 4))).row_list() == \
-  //           [(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]
-  //   => [(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]
-  it.todo("test_CL_RL:566");
-  // a primitive result that no library call returned
-  //   assert SparseMatrix(((1, 2), (3, 4))).col_list() == \
-  //           [(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]
-  //   => [(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]
-  it.todo("test_CL_RL:568");
+  it("test_CL_RL:566", () => {
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).RL, 'ltttt')).toBe('[(0, 0, 1), (0, 1, 2), (1, 0, 3), (1, 1, 4)]');
+  });
+  it("test_CL_RL:568", () => {
+    expect(sympyStr(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).CL, 'ltttt')).toBe('[(0, 0, 1), (1, 0, 3), (0, 1, 2), (1, 1, 4)]');
+  });
   it("test_add:573", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).add(new MutableSparseMatrix(2, 2, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('Matrix([[1, 1], [1, 1]])');
   });

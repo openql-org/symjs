@@ -8,10 +8,9 @@ import { Matrix, Rational, rref } from '../src';
 import { sympyMatches } from './sympy-str';
 
 describe("sympy/logic/tests/test_lra_theory.py", () => {
-  // a primitive result that no library call returned
-  //   assert lra.A.shape == (2, 5)
-  //   => (2, 5)
-  it.todo("test_from_encoded_cnf:97");
+  it("test_from_encoded_cnf:97", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })]]).shape, '(2, 5)')).toBe(true);
+  });
   it("test_pivot:407", () => {
     expect(sympyMatches(rref(Matrix.of([[Rational.of(34n, 1n, { gcd: 1n }), Rational.of(1079n, 12n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 12n, { gcd: 1n })], [Rational.of(-49n, 1n, { gcd: 1n }), Rational.of(49n, 6n, { gcd: 1n }), Rational.of(-253n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1135n, 6n, { gcd: 1n })], [Rational.of(-147n, 1n, { gcd: 1n }), Rational.of(-50n, 3n, { gcd: 1n }), Rational.of(-485n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1213n, 3n, { gcd: 1n })], [Rational.of(-3n, 1n, { gcd: 1n }), Rational.of(-17n, 12n, { gcd: 1n }), Rational.of(-8n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-79n, 12n, { gcd: 1n })], [Rational.of(-199n, 1n, { gcd: 1n }), Rational.of(-493n, 12n, { gcd: 1n }), Rational.of(-526n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-5867n, 12n, { gcd: 1n })]]), {}), '(Matrix([\n[1, 0, 0, 0, 0],\n[0, 1, 0, 0, 0],\n[0, 0, 1, 0, 0],\n[0, 0, 0, 1, 0],\n[0, 0, 0, 0, 1]]), (0, 1, 2, 3, 4))', 'tt')).toBe(true);
   });

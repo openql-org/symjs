@@ -80,14 +80,14 @@ describe("doctests of sympy.combinatorics.free_groups", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]).dtype([[x, 2]]).mul(new FreeGroup([x, y, z]).dtype([[x, -2]])))).toBe('<identity>');
   });
-  // a primitive result that no library call returned
-  //   (x*z).array_form
-  //   => ((x, 1), (z, 1))
-  it.todo("(x*z).array_form");
-  // a primitive result that no library call returned
-  //   (x**2*z*y*x**2).array_form
-  //   => ((x, 2), (z, 1), (y, 1), (x, 2))
-  it.todo("(x**2*z*y*x**2).array_form");
+  it("(x*z).array_form", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, 1], [z, 1]]).arrayForm, '((x, 1), (z, 1))')).toBe(true);
+  });
+  it("(x**2*z*y*x**2).array_form", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, 2], [z, 1], [y, 1], [x, 2]]).arrayForm, '((x, 2), (z, 1), (y, 1), (x, 2))')).toBe(true);
+  });
   it("(x**2*y**-1).contains_generators()", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyMatches(new Set([at(new FreeGroup([x, y, z]).generators, 0), at(new FreeGroup([x, y, z]).generators, 1)]), '{y, x}')).toBe(true);
@@ -434,19 +434,18 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]).dtype([[y, -3]]).eliminateWord(new FreeGroup([x, y, z]).dtype([[y, 1]]), new FreeGroup([x, y, z]).dtype([[x, -1], [z, -1]])))).toBe('z*x*z*x*z*x');
   });
-  // a primitive result that no library call returned
-  //   assert (x*z).array_form == ((Symbol('x'), 1), (Symbol('z'), 1))
-  //   => ((x, 1), (z, 1))
-  it.todo("test_FreeGroupElm_array_form:119");
-  // a primitive result that no library call returned
-  //   assert (x**2*z*y*x**-2).array_form == \
-  //           ((Symbol('x'), 2), (Symbol('z'), 1), (Symbol('y'), 1), (Symbol('x'), -2))
-  //   => ((x, 2), (z, 1), (y, 1), (x, -2))
-  it.todo("test_FreeGroupElm_array_form:120");
-  // a primitive result that no library call returned
-  //   assert (x**-2*y**-1).array_form == ((Symbol('x'), -2), (Symbol('y'), -1))
-  //   => ((x, -2), (y, -1))
-  it.todo("test_FreeGroupElm_array_form:122");
+  it("test_FreeGroupElm_array_form:119", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, 1], [z, 1]]).arrayForm, '((x, 1), (z, 1))')).toBe(true);
+  });
+  it("test_FreeGroupElm_array_form:120", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, 2], [z, 1], [y, 1], [x, -2]]).arrayForm, '((x, 2), (z, 1), (y, 1), (x, -2))')).toBe(true);
+  });
+  it("test_FreeGroupElm_array_form:122", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, -2], [y, -1]]).arrayForm, '((x, -2), (y, -1))')).toBe(true);
+  });
   it("test_FreeGroupElm_letter_form:126", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyMatches([at(new FreeGroup([x, y, z]).dtype([[x, 3]]).letterForm, 2), at(new FreeGroup([x, y, z]).dtype([[x, 3]]).letterForm, 2), at(new FreeGroup([x, y, z]).dtype([[x, 3]]).letterForm, 2)], '(x, x, x)')).toBe(true);
@@ -455,19 +454,18 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyMatches([at(new FreeGroup([x, y, z]).dtype([[x, 2], [z, -2], [x, 1]]).letterForm, 4), at(new FreeGroup([x, y, z]).dtype([[x, 2], [z, -2], [x, 1]]).letterForm, 4), at(new FreeGroup([x, y, z]).dtype([[x, 2], [z, -2], [x, 1]]).letterForm, 2), at(new FreeGroup([x, y, z]).dtype([[x, 2], [z, -2], [x, 1]]).letterForm, 3), at(new FreeGroup([x, y, z]).dtype([[x, 2], [z, -2], [x, 1]]).letterForm, 4)], '(x, x, -z, -z, x)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert (x**2*z**-2*x).ext_rep == \
-  //           (Symbol('x'), 2, Symbol('z'), -2, Symbol('x'), 1)
-  //   => (x, 2, z, -2, x, 1)
-  it.todo("test_FreeGroupElm_ext_rep:132");
-  // a primitive result that no library call returned
-  //   assert (x**-2*y**-1).ext_rep == (Symbol('x'), -2, Symbol('y'), -1)
-  //   => (x, -2, y, -1)
-  it.todo("test_FreeGroupElm_ext_rep:134");
-  // a primitive result that no library call returned
-  //   assert (x*z).ext_rep == (Symbol('x'), 1, Symbol('z'), 1)
-  //   => (x, 1, z, 1)
-  it.todo("test_FreeGroupElm_ext_rep:135");
+  it("test_FreeGroupElm_ext_rep:132", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, 2], [z, -2], [x, 1]]).extRep, '(x, 2, z, -2, x, 1)')).toBe(true);
+  });
+  it("test_FreeGroupElm_ext_rep:134", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, -2], [y, -1]]).extRep, '(x, -2, y, -1)')).toBe(true);
+  });
+  it("test_FreeGroupElm_ext_rep:135", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new FreeGroup([x, y, z]).dtype([[x, 1], [z, 1]]).extRep, '(x, 1, z, 1)')).toBe(true);
+  });
   it("test_FreeGroupElm__mul__pow__:140", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]).dtype([[x, 1]]).pow(2))).toBe('x**2');

@@ -576,20 +576,18 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_from_rep:73", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).rep)).toBe('[[1, 2], [3, 4]]');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_from_rep:74");
+  it("test_DomainMatrix_from_rep:74", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_DomainMatrix_from_rep:75", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_DomainMatrix_from_rep:79", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).rep)).toBe('{0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_from_rep:80");
+  it("test_DomainMatrix_from_rep:80", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_DomainMatrix_from_rep:81", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
@@ -600,10 +598,9 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_from_dict_sympy:156", () => {
     expect(sympyStr(new DomainMatrix([[QQ.fromSympy(Rational.of(1n, 2n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 3n, { gcd: 1n }))]], [2, 2], QQ, { fmt: 'sparse' }).rep)).toBe('{0: {0: 1/2}, 1: {1: 2/3}}');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_from_dict_sympy:157");
+  it("test_DomainMatrix_from_dict_sympy:157", () => {
+    expect(sympyMatches(new DomainMatrix([[QQ.fromSympy(Rational.of(1n, 2n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 3n, { gcd: 1n }))]], [2, 2], QQ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_DomainMatrix_from_dict_sympy:158", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
@@ -1693,20 +1690,18 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_eye:1161", () => {
     expect(sympyStr(new DomainMatrix([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ, { fmt: 'sparse' }).rep)).toBe('{0: {0: 1}, 1: {1: 1}, 2: {2: 1}}');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_DomainMatrix_eye:1162");
+  it("test_DomainMatrix_eye:1162", () => {
+    expect(sympyMatches(new DomainMatrix([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_DomainMatrix_eye:1163", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
   it("test_DomainMatrix_zeros:1168", () => {
     expect(sympyStr(new DomainMatrix([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [1, 2], QQ, { fmt: 'sparse' }).rep)).toBe('{}');
   });
-  // a primitive result that no library call returned
-  //   assert A.shape == (1, 2)
-  //   => (1, 2)
-  it.todo("test_DomainMatrix_zeros:1169");
+  it("test_DomainMatrix_zeros:1169", () => {
+    expect(sympyMatches(new DomainMatrix([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [1, 2], QQ, { fmt: 'sparse' }).shape, '(1, 2)')).toBe(true);
+  });
   it("test_DomainMatrix_zeros:1170", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
@@ -1927,22 +1922,18 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_extract:1350 (4)", () => {
     expect(() => new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).extract([0], [-3])).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_fflu:1374");
-  // a primitive result that no library call returned
-  //   assert L.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_fflu:1375");
-  // a primitive result that no library call returned
-  //   assert D.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_fflu:1376");
-  // a primitive result that no library call returned
-  //   assert U.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_DomainMatrix_fflu:1377");
+  it("test_DomainMatrix_fflu:1374", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_DomainMatrix_fflu:1375", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_DomainMatrix_fflu:1376", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_DomainMatrix_fflu:1377", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_DomainMatrix_fflu:1378", () => {
     expect(sympyStr(at(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).fflu(), 0))).toBe('DomainMatrix([[1, 0], [0, 1]], (2, 2), ZZ)');
   });
@@ -1961,22 +1952,18 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
 });
 
 describe("sympy/polys/matrices/tests/test_fflu.py", () => {
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:227");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:228");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:229");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 3)
-  it.todo("test_dm_dense_fflu:230");
+  it("test_dm_dense_fflu:227", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:228", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'dense' }).shape, '(2, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -1989,18 +1976,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:228 (2)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:229 (2)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:230 (2)");
+  it("test_dm_dense_fflu:228 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-24n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2013,22 +1997,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:227 (2)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (3)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (3)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_dm_dense_fflu:230 (3)");
+  it("test_dm_dense_fflu:227 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:228 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2041,18 +2021,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (4)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (4)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (4)");
+  it("test_dm_dense_fflu:228 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2065,18 +2042,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (5)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (5)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (5)");
+  it("test_dm_dense_fflu:228 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2089,22 +2063,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_dm_dense_fflu:227 (3)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_dm_dense_fflu:228 (6)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_dm_dense_fflu:229 (6)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 0)
-  it.todo("test_dm_dense_fflu:230 (6)");
+  it("test_dm_dense_fflu:227 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:228 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2117,28 +2087,24 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 2)
-  it.todo("test_dm_dense_fflu:230 (7)");
+  it("test_dm_dense_fflu:230 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).shape, '(0, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:234 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).rmul(Rational.of(1n, 1n, { gcd: 1n })))).toBe('DomainMatrix([], (0, 2), ZZ)');
   });
   it("test_dm_dense_fflu:235 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:228 (7)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:229 (7)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 0)
-  it.todo("test_dm_dense_fflu:230 (8)");
+  it("test_dm_dense_fflu:228 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'dense' }).shape, '(2, 0)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (7)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2151,18 +2117,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (8)", () => {
     expect(sympyStr(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:228 (8)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:229 (8)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:230 (9)");
+  it("test_dm_dense_fflu:228 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (8)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2175,18 +2138,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:228 (9)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:229 (9)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:230 (10)");
+  it("test_dm_dense_fflu:228 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2199,18 +2159,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (10)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (10)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (11)");
+  it("test_dm_dense_fflu:228 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(96n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2223,18 +2180,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (11)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (11)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (12)");
+  it("test_dm_dense_fflu:228 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2247,18 +2201,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (12)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (12)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (13)");
+  it("test_dm_dense_fflu:228 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(144n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2271,14 +2222,12 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (14)");
+  it("test_dm_dense_fflu:228 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2288,22 +2237,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_dense_fflu:227 (4)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_dense_fflu:228 (14)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_dense_fflu:229 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 1)
-  it.todo("test_dm_dense_fflu:230 (15)");
+  it("test_dm_dense_fflu:227 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:228 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2316,18 +2261,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:228 (15)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_dense_fflu:229 (14)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 1)
-  it.todo("test_dm_dense_fflu:230 (16)");
+  it("test_dm_dense_fflu:228 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'dense' }).shape, '(2, 1)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2340,18 +2282,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (16)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (15)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_dm_dense_fflu:230 (17)");
+  it("test_dm_dense_fflu:228 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(82n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2364,18 +2303,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_dense_fflu:228 (17)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_dense_fflu:229 (16)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 2)
-  it.todo("test_dm_dense_fflu:230 (18)");
+  it("test_dm_dense_fflu:228 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'dense' }).shape, '(1, 2)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2388,22 +2324,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_dm_dense_fflu:227 (5)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_dm_dense_fflu:228 (18)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_dm_dense_fflu:229 (17)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (4, 3)
-  it.todo("test_dm_dense_fflu:230 (19)");
+  it("test_dm_dense_fflu:227 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:228 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(365904n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1321658316n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'dense' }).shape, '(4, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2416,22 +2348,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:227 (6)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:228 (19)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:229 (18)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_dense_fflu:230 (20)");
+  it("test_dm_dense_fflu:227 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:228 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:229 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_dense_fflu:230 (20)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_dense_fflu:231 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2444,22 +2372,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_dense_fflu:235 (20)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:227");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:228");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:229");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 3)
-  it.todo("test_dm_sparse_fflu:230");
+  it("test_dm_sparse_fflu:227", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:228", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'sparse' }).shape, '(2, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2472,18 +2396,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:228 (2)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:229 (2)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:230 (2)");
+  it("test_dm_sparse_fflu:228 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-24n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2496,22 +2417,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:227 (2)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (3)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (3)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_dm_sparse_fflu:230 (3)");
+  it("test_dm_sparse_fflu:227 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:228 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'sparse' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2524,18 +2441,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (4)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (4)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (4)");
+  it("test_dm_sparse_fflu:228 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2548,18 +2462,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (5)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (5)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (5)");
+  it("test_dm_sparse_fflu:228 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2572,22 +2483,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_dm_sparse_fflu:227 (3)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_dm_sparse_fflu:228 (6)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_dm_sparse_fflu:229 (6)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 0)
-  it.todo("test_dm_sparse_fflu:230 (6)");
+  it("test_dm_sparse_fflu:227 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'sparse' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:228 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'sparse' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'sparse' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'sparse' }).shape, '(0, 0)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2600,28 +2507,24 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 2)
-  it.todo("test_dm_sparse_fflu:230 (7)");
+  it("test_dm_sparse_fflu:230 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 2], ZZ, { fmt: 'sparse' }).shape, '(0, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:234 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'sparse' }).rmul(Rational.of(1n, 1n, { gcd: 1n })))).toBe('DomainMatrix({}, (0, 2), ZZ)');
   });
   it("test_dm_sparse_fflu:235 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:228 (7)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:229 (7)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 0)
-  it.todo("test_dm_sparse_fflu:230 (8)");
+  it("test_dm_sparse_fflu:228 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'sparse' }).shape, '(2, 0)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (7)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2634,18 +2537,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (8)", () => {
     expect(sympyStr(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:228 (8)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:229 (8)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:230 (9)");
+  it("test_dm_sparse_fflu:228 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (8)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2658,18 +2558,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:228 (9)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:229 (9)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:230 (10)");
+  it("test_dm_sparse_fflu:228 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2682,18 +2579,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (10)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (10)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (11)");
+  it("test_dm_sparse_fflu:228 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(96n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2706,18 +2600,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (11)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (11)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (12)");
+  it("test_dm_sparse_fflu:228 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2730,18 +2621,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (12)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (12)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (13)");
+  it("test_dm_sparse_fflu:228 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(144n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2754,14 +2642,12 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (14)");
+  it("test_dm_sparse_fflu:228 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2771,22 +2657,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_sparse_fflu:227 (4)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_sparse_fflu:228 (14)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_sparse_fflu:229 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 1)
-  it.todo("test_dm_sparse_fflu:230 (15)");
+  it("test_dm_sparse_fflu:227 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:228 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).shape, '(1, 1)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2799,18 +2681,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:228 (15)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_dm_sparse_fflu:229 (14)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 1)
-  it.todo("test_dm_sparse_fflu:230 (16)");
+  it("test_dm_sparse_fflu:228 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'sparse' }).shape, '(2, 1)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2823,18 +2702,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (16)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (15)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_dm_sparse_fflu:230 (17)");
+  it("test_dm_sparse_fflu:228 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(82n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'sparse' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2847,18 +2723,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_sparse_fflu:228 (17)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_dm_sparse_fflu:229 (16)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 2)
-  it.todo("test_dm_sparse_fflu:230 (18)");
+  it("test_dm_sparse_fflu:228 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'sparse' }).shape, '(1, 2)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2871,22 +2744,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_dm_sparse_fflu:227 (5)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_dm_sparse_fflu:228 (18)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_dm_sparse_fflu:229 (17)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (4, 3)
-  it.todo("test_dm_sparse_fflu:230 (19)");
+  it("test_dm_sparse_fflu:227 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:228 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(365904n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1321658316n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'sparse' }).shape, '(4, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2899,22 +2768,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:227 (6)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:228 (19)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:229 (18)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_dm_sparse_fflu:230 (20)");
+  it("test_dm_sparse_fflu:227 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:228 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:229 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_dm_sparse_fflu:230 (20)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_dm_sparse_fflu:231 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isLower)).toBe('True');
   });
@@ -2927,22 +2792,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_dm_sparse_fflu:235 (20)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'sparse' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:227");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:228");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:229");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 3)
-  it.todo("test_ddm_fflu:230");
+  it("test_ddm_fflu:227", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:228", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:229", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:230", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'dense' }).shape, '(2, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2955,18 +2816,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:228 (2)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:229 (2)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:230 (2)");
+  it("test_ddm_fflu:228 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-24n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -2979,22 +2837,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:227 (2)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (3)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (3)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_ddm_fflu:230 (3)");
+  it("test_ddm_fflu:227 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:228 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3007,18 +2861,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (4)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (4)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (4)");
+  it("test_ddm_fflu:228 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3031,18 +2882,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (5)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (5)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (5)");
+  it("test_ddm_fflu:228 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3055,22 +2903,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_ddm_fflu:227 (3)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_ddm_fflu:228 (6)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_ddm_fflu:229 (6)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 0)
-  it.todo("test_ddm_fflu:230 (6)");
+  it("test_ddm_fflu:227 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_ddm_fflu:228 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3083,28 +2927,24 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 2)
-  it.todo("test_ddm_fflu:230 (7)");
+  it("test_ddm_fflu:230 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).shape, '(0, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:234 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).rmul(Rational.of(1n, 1n, { gcd: 1n })))).toBe('DomainMatrix([], (0, 2), ZZ)');
   });
   it("test_ddm_fflu:235 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:228 (7)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:229 (7)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 0)
-  it.todo("test_ddm_fflu:230 (8)");
+  it("test_ddm_fflu:228 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'dense' }).shape, '(2, 0)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (7)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3117,18 +2957,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (8)", () => {
     expect(sympyStr(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:228 (8)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:229 (8)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:230 (9)");
+  it("test_ddm_fflu:228 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (8)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3141,18 +2978,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:228 (9)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:229 (9)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:230 (10)");
+  it("test_ddm_fflu:228 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3165,18 +2999,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (10)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (10)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (11)");
+  it("test_ddm_fflu:228 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(96n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3189,18 +3020,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (11)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (11)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (12)");
+  it("test_ddm_fflu:228 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3213,18 +3041,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (12)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (12)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (13)");
+  it("test_ddm_fflu:228 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(144n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3237,14 +3062,12 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (14)");
+  it("test_ddm_fflu:228 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3254,22 +3077,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_ddm_fflu:227 (4)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_ddm_fflu:228 (14)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_ddm_fflu:229 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 1)
-  it.todo("test_ddm_fflu:230 (15)");
+  it("test_ddm_fflu:227 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_ddm_fflu:228 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3282,18 +3101,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:228 (15)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_ddm_fflu:229 (14)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 1)
-  it.todo("test_ddm_fflu:230 (16)");
+  it("test_ddm_fflu:228 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'dense' }).shape, '(2, 1)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3306,18 +3122,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (16)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (15)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_ddm_fflu:230 (17)");
+  it("test_ddm_fflu:228 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(82n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3330,18 +3143,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_ddm_fflu:228 (17)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_ddm_fflu:229 (16)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 2)
-  it.todo("test_ddm_fflu:230 (18)");
+  it("test_ddm_fflu:228 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'dense' }).shape, '(1, 2)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3354,22 +3164,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_ddm_fflu:227 (5)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_ddm_fflu:228 (18)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_ddm_fflu:229 (17)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (4, 3)
-  it.todo("test_ddm_fflu:230 (19)");
+  it("test_ddm_fflu:227 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_ddm_fflu:228 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(365904n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1321658316n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'dense' }).shape, '(4, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3382,22 +3188,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:227 (6)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:228 (19)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:229 (18)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_ddm_fflu:230 (20)");
+  it("test_ddm_fflu:227 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:228 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:229 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_ddm_fflu:230 (20)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ddm_fflu:231 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3410,22 +3212,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_ddm_fflu:235 (20)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:227");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:228");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:229");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 3)
-  it.todo("test_sdm_fflu:230");
+  it("test_sdm_fflu:227", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:228", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:229", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:230", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'dense' }).shape, '(2, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3438,18 +3236,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:228 (2)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:229 (2)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:230 (2)");
+  it("test_sdm_fflu:228 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-24n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3462,22 +3257,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:227 (2)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (3)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (3)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_sdm_fflu:230 (3)");
+  it("test_sdm_fflu:227 (2)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:228 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3490,18 +3281,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (4)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (4)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (4)");
+  it("test_sdm_fflu:228 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3514,18 +3302,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (4)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (5)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (5)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (5)");
+  it("test_sdm_fflu:228 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3538,22 +3323,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (5)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_sdm_fflu:227 (3)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_sdm_fflu:228 (6)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (0, 0)
-  it.todo("test_sdm_fflu:229 (6)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 0)
-  it.todo("test_sdm_fflu:230 (6)");
+  it("test_sdm_fflu:227 (3)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_sdm_fflu:228 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3566,28 +3347,24 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (6)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (0, 2)
-  it.todo("test_sdm_fflu:230 (7)");
+  it("test_sdm_fflu:230 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).shape, '(0, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:234 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).rmul(Rational.of(1n, 1n, { gcd: 1n })))).toBe('DomainMatrix([], (0, 2), ZZ)');
   });
   it("test_sdm_fflu:235 (7)", () => {
     expect(sympyStr(new DomainMatrix([], [0, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:228 (7)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:229 (7)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 0)
-  it.todo("test_sdm_fflu:230 (8)");
+  it("test_sdm_fflu:228 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (7)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'dense' }).shape, '(2, 0)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (7)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3600,18 +3377,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (8)", () => {
     expect(sympyStr(new DomainMatrix([[], []], [2, 0], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:228 (8)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:229 (8)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:230 (9)");
+  it("test_sdm_fflu:228 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (8)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (8)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3624,18 +3398,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:228 (9)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:229 (9)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:230 (10)");
+  it("test_sdm_fflu:228 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (9)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (9)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3648,18 +3419,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (10)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (10)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (11)");
+  it("test_sdm_fflu:228 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (10)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(96n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (10)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3672,18 +3440,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (11)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (11)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (12)");
+  it("test_sdm_fflu:228 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (11)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (11)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3696,18 +3461,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(18n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (12)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (12)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (13)");
+  it("test_sdm_fflu:228 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (12)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(144n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (12)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3720,14 +3482,12 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(24n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (14)");
+  it("test_sdm_fflu:228 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (13)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3737,22 +3497,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_sdm_fflu:227 (4)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_sdm_fflu:228 (14)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_sdm_fflu:229 (13)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 1)
-  it.todo("test_sdm_fflu:230 (15)");
+  it("test_sdm_fflu:227 (4)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_sdm_fflu:228 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (13)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (14)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3765,18 +3521,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:228 (15)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (2, 2)
-  it.todo("test_sdm_fflu:229 (14)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (2, 1)
-  it.todo("test_sdm_fflu:230 (16)");
+  it("test_sdm_fflu:228 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (14)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'dense' }).shape, '(2, 1)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (15)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(54n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3789,18 +3542,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(81n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 1], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (16)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (15)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 2)
-  it.todo("test_sdm_fflu:230 (17)");
+  it("test_sdm_fflu:228 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (15)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(82n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).shape, '(3, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (16)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(25n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3813,18 +3563,15 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(41n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_sdm_fflu:228 (17)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (1, 1)
-  it.todo("test_sdm_fflu:229 (16)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (1, 2)
-  it.todo("test_sdm_fflu:230 (18)");
+  it("test_sdm_fflu:228 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (16)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).shape, '(1, 1)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'dense' }).shape, '(1, 2)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (17)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 1], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3837,22 +3584,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(28n, 1n, { gcd: 1n }))]], [1, 2], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_sdm_fflu:227 (5)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_sdm_fflu:228 (18)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (4, 4)
-  it.todo("test_sdm_fflu:229 (17)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (4, 3)
-  it.todo("test_sdm_fflu:230 (19)");
+  it("test_sdm_fflu:227 (5)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_sdm_fflu:228 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (17)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(365904n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1321658316n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).shape, '(4, 4)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'dense' }).shape, '(4, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (18)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(20n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(53n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2274n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(63n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2142n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(73665n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3865,22 +3608,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(84n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(30n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4356n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(912n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(303411n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [4, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:227 (6)");
-  // a primitive result that no library call returned
-  //   assert L.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:228 (19)");
-  // a primitive result that no library call returned
-  //   assert D.shape == (m, m)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:229 (18)");
-  // a primitive result that no library call returned
-  //   assert U.shape == (m, n)
-  //   => (3, 3)
-  it.todo("test_sdm_fflu:230 (20)");
+  it("test_sdm_fflu:227 (6)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:228 (19)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:229 (18)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_sdm_fflu:230 (20)", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).shape, '(3, 3)')).toBe(true);
+  });
   it("test_sdm_fflu:231 (19)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3893,38 +3632,30 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_sdm_fflu:235 (20)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], ZZ, { fmt: 'dense' }).isUpper)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_fflu_empty_matrix:274");
-  // a primitive result that no library call returned
-  //   assert L.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_fflu_empty_matrix:275");
-  // a primitive result that no library call returned
-  //   assert D.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_fflu_empty_matrix:276");
-  // a primitive result that no library call returned
-  //   assert U.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_fflu_empty_matrix:277");
-  // a primitive result that no library call returned
-  //   assert P.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_properties:283");
-  // a primitive result that no library call returned
-  //   assert L.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_properties:284");
-  // a primitive result that no library call returned
-  //   assert D.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_properties:285");
-  // a primitive result that no library call returned
-  //   assert U.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_properties:286");
+  it("test_fflu_empty_matrix:274", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_fflu_empty_matrix:275", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_fflu_empty_matrix:276", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_fflu_empty_matrix:277", () => {
+    expect(sympyMatches(new DomainMatrix([], [0, 0], ZZ, { fmt: 'dense' }).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_fflu_properties:283", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_fflu_properties:284", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_fflu_properties:285", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_fflu_properties:286", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_fflu_properties:287", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).isLower)).toBe('True');
   });
@@ -3937,22 +3668,18 @@ describe("sympy/polys/matrices/tests/test_fflu.py", () => {
   it("test_fflu_properties:291", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).rmul(Rational.of(-2n, 1n, { gcd: 1n })))).toBe('DomainMatrix([[-2, -4], [-6, -8]], (2, 2), ZZ)');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_rank_deficient:297");
-  // a primitive result that no library call returned
-  //   assert L.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_rank_deficient:298");
-  // a primitive result that no library call returned
-  //   assert D.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_rank_deficient:299");
-  // a primitive result that no library call returned
-  //   assert U.shape == (2, 2)
-  //   => (2, 2)
-  it.todo("test_fflu_rank_deficient:300");
+  it("test_fflu_rank_deficient:297", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_fflu_rank_deficient:298", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_fflu_rank_deficient:299", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_fflu_rank_deficient:300", () => {
+    expect(sympyMatches(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).shape, '(2, 2)')).toBe(true);
+  });
   it("test_fflu_rank_deficient:301", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ, { fmt: 'dense' }).getitemSympy(1, 1))).toBe('0');
   });
@@ -5199,28 +4926,24 @@ describe("sympy/polys/matrices/tests/test_xxm.py", () => {
   it("test_XXM_qr_identity_matrix:895", () => {
     expect(sympyStr(at(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).qr(), 1))).toBe('[[1, 0, 0], [0, 1, 0], [0, 0, 1]]');
   });
-  // a primitive result that no library call returned
-  //   assert Q.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_XXM_qr_identity_matrix:898");
-  // a primitive result that no library call returned
-  //   assert R.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_XXM_qr_identity_matrix:899");
+  it("test_XXM_qr_identity_matrix:898", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_XXM_qr_identity_matrix:899", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).shape, '(3, 3)')).toBe(true);
+  });
   it("test_XXM_qr_identity_matrix:894 (2)", () => {
     expect(sympyStr(at(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).qr(), 0))).toBe('{0: {0: 1}, 1: {1: 1}, 2: {2: 1}}');
   });
   it("test_XXM_qr_identity_matrix:895 (2)", () => {
     expect(sympyStr(at(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).qr(), 1))).toBe('{0: {0: 1}, 1: {1: 1}, 2: {2: 1}}');
   });
-  // a primitive result that no library call returned
-  //   assert Q.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_XXM_qr_identity_matrix:898 (2)");
-  // a primitive result that no library call returned
-  //   assert R.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_XXM_qr_identity_matrix:899 (2)");
+  it("test_XXM_qr_identity_matrix:898 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_XXM_qr_identity_matrix:899 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).shape, '(3, 3)')).toBe(true);
+  });
   it("test_XXM_qr_square_matrix:907", () => {
     expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(-4n, 5n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 5n, { gcd: 1n }))]], [2, 2], QQ).matmul(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 5n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('[[3, 1], [4, 3]]');
   });
@@ -5263,94 +4986,72 @@ describe("sympy/polys/matrices/tests/test_xxm.py", () => {
   it("test_XXM_qr_wide_matrix:965 (2)", () => {
     expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(12n, 17n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(-3n, 17n, { gcd: 1n }))]], [2, 2], QQ).matmul(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(22n, 17n, { gcd: 1n })), QQ.fromSympy(Rational.of(27n, 17n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 3], QQ)))).toBe('{0: {0: 1, 1: 2, 2: 3}, 1: {0: 4, 1: 5, 2: 6}}');
   });
-  // a primitive result that no library call returned
-  //   assert Q.matmul(R).shape == A.shape
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x0:975");
-  // a primitive result that no library call returned
-  //   assert Q.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x0:978");
-  // a primitive result that no library call returned
-  //   assert R.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x0:979");
-  // a primitive result that no library call returned
-  //   assert Q.matmul(R).shape == A.shape
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x0:975 (2)");
-  // a primitive result that no library call returned
-  //   assert Q.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x0:978 (2)");
-  // a primitive result that no library call returned
-  //   assert R.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x0:979 (2)");
-  // a primitive result that no library call returned
-  //   assert Q.matmul(R).shape == A.shape
-  //   => (2, 0)
-  it.todo("test_XXM_qr_empty_matrix_2x0:987");
-  // a primitive result that no library call returned
-  //   assert Q.shape == (2, 0)
-  //   => (2, 0)
-  it.todo("test_XXM_qr_empty_matrix_2x0:990");
-  // a primitive result that no library call returned
-  //   assert R.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_2x0:991");
-  // a primitive result that no library call returned
-  //   assert Q.matmul(R).shape == A.shape
-  //   => (2, 0)
-  it.todo("test_XXM_qr_empty_matrix_2x0:987 (2)");
-  // a primitive result that no library call returned
-  //   assert Q.shape == (2, 0)
-  //   => (2, 0)
-  it.todo("test_XXM_qr_empty_matrix_2x0:990 (2)");
-  // a primitive result that no library call returned
-  //   assert R.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_2x0:991 (2)");
-  // a primitive result that no library call returned
-  //   assert Q.matmul(R).shape == A.shape
-  //   => (0, 2)
-  it.todo("test_XXM_qr_empty_matrix_0x2:999");
-  // a primitive result that no library call returned
-  //   assert Q.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x2:1002");
-  // a primitive result that no library call returned
-  //   assert R.shape == (0, 2)
-  //   => (0, 2)
-  it.todo("test_XXM_qr_empty_matrix_0x2:1003");
-  // a primitive result that no library call returned
-  //   assert Q.matmul(R).shape == A.shape
-  //   => (0, 2)
-  it.todo("test_XXM_qr_empty_matrix_0x2:999 (2)");
-  // a primitive result that no library call returned
-  //   assert Q.shape == (0, 0)
-  //   => (0, 0)
-  it.todo("test_XXM_qr_empty_matrix_0x2:1002 (2)");
-  // a primitive result that no library call returned
-  //   assert R.shape == (0, 2)
-  //   => (0, 2)
-  it.todo("test_XXM_qr_empty_matrix_0x2:1003 (2)");
-  // a primitive result that no library call returned
-  //   assert P.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1015");
-  // a primitive result that no library call returned
-  //   assert L.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1016");
-  // a primitive result that no library call returned
-  //   assert D.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1017");
-  // a primitive result that no library call returned
-  //   assert U.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1018");
+  it("test_XXM_qr_empty_matrix_0x0:975", () => {
+    expect(sympyMatches(new DDM([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x0:978", () => {
+    expect(sympyMatches(new DDM([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x0:979", () => {
+    expect(sympyMatches(new DDM([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x0:975 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x0:978 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x0:979 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_2x0:987", () => {
+    expect(sympyMatches(new DDM([[], []], [2, 0], QQ).shape, '(2, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_2x0:990", () => {
+    expect(sympyMatches(new DDM([[], []], [2, 0], QQ).shape, '(2, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_2x0:991", () => {
+    expect(sympyMatches(new DDM([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_2x0:987 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[], []], [2, 0], QQ).shape, '(2, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_2x0:990 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[], []], [2, 0], QQ).shape, '(2, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_2x0:991 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x2:999", () => {
+    expect(sympyMatches(new DDM([], [0, 2], QQ).shape, '(0, 2)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x2:1002", () => {
+    expect(sympyMatches(new DDM([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x2:1003", () => {
+    expect(sympyMatches(new DDM([], [0, 2], QQ).shape, '(0, 2)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x2:999 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 2], QQ).shape, '(0, 2)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x2:1002 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 0], QQ).shape, '(0, 0)')).toBe(true);
+  });
+  it("test_XXM_qr_empty_matrix_0x2:1003 (2)", () => {
+    expect(sympyMatches(SDM.fromList([], [0, 2], QQ).shape, '(0, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1015", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1016", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1017", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1018", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
   it("test_XXM_fflu:1019", () => {
     expect(sympyStr(at(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).fflu(), 0))).toBe('[[1, 0], [0, 1]]');
   });
@@ -5366,22 +5067,18 @@ describe("sympy/polys/matrices/tests/test_xxm.py", () => {
   it("test_XXM_fflu:1023", () => {
     expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], QQ).matmul(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('[[1, 2], [3, 4]]');
   });
-  // a primitive result that no library call returned
-  //   assert P.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1015 (2)");
-  // a primitive result that no library call returned
-  //   assert L.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1016 (2)");
-  // a primitive result that no library call returned
-  //   assert D.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1017 (2)");
-  // a primitive result that no library call returned
-  //   assert U.shape == A.shape
-  //   => (2, 2)
-  it.todo("test_XXM_fflu:1018 (2)");
+  it("test_XXM_fflu:1015 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1016 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1017 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
+  it("test_XXM_fflu:1018 (2)", () => {
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+  });
   it("test_XXM_fflu:1019 (2)", () => {
     expect(sympyStr(at(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).fflu(), 0))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });

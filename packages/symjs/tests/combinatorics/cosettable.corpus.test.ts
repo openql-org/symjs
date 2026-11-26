@@ -15,7 +15,7 @@ describe("doctests of sympy.combinatorics.coset_table", () => {
     v2.compress();
     expect(sympyStr(v2.compress())).toBe('None');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1]]
   it.todo("C.table");
@@ -39,7 +39,7 @@ describe("doctests of sympy.combinatorics.coset_table", () => {
     v2.compress();
     expect(sympyStr(v2.compress())).toBe('None');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[1, 3, 1, 3], [2, 0, 2, 0], [3, 1, 3, 1], [0, 2, 0, 2]]
   it.todo("C.table (2)");
@@ -50,19 +50,19 @@ describe("doctests of sympy.combinatorics.coset_table", () => {
     v2.standardize();
     expect(sympyStr(v2.standardize())).toBe('None');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[1, 2, 1, 2], [3, 0, 3, 0], [0, 3, 0, 3], [2, 1, 2, 1]]
   it.todo("C.table (3)");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1]]
   it.todo("C.table (4)");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.p
   //   => [0, 1, 2, 1, 1]
   it.todo("C.p");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[1, 2, 3, 4], [5, 0, 6, 7], [0, 5, 7, 6], [7, 6, 5, 0], [6, 7, 0, 5], [2, 1, 4, 3], [3, 4, 2, 1], [4, 3, 1, 2]]
   it.todo("C.table (5)");
@@ -73,7 +73,7 @@ describe("doctests of sympy.combinatorics.coset_table", () => {
     v2.compress();
     expect(sympyStr(v2.compress())).toBe('None');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
   it.todo("C.table (6)");
@@ -91,56 +91,60 @@ describe("doctests of sympy.combinatorics.coset_table", () => {
     v2.standardize();
     expect(sympyStr(v2.standardize())).toBe('None');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[1, 2, 3, 4], [5, 0, 6, 7], [0, 5, 7, 6], [7, 6, 5, 0], [6, 7, 0, 5], [2, 1, 4, 3], [3, 4, 2, 1], [4, 3, 1, 2]]
   it.todo("C.table (7)");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   C.table
   //   => [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1], [None, 1, None, None], [1, 3, None, None]]
   it.todo("C.table (8)");
 });
 
 describe("sympy/combinatorics/tests/test_coset_table.py", () => {
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, None, None]]
   //   => [[0, 0, None, None]]
   it.todo("test_scan_1:29");
-  // a primitive result that no library call returned
-  //   assert c.p == [0]
-  //   => [0]
-  it.todo("test_scan_1:30");
+  it("test_scan_1:30", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1]])], 4096000).p)).toBe('[0]');
+  });
   it("test_scan_1:31", () => {
     const [x, y] = symbols('x y');
     const v1 = new FreeGroup([x, y]);
     expect(sympyStr(new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1]])], 4096000).n)).toBe('1');
   });
-  // a primitive result that no library call returned
-  //   assert c.omega == [0]
-  //   => [0]
-  it.todo("test_scan_1:32");
-  // a primitive result that no library call returned
+  it("test_scan_1:32", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1]])], 4096000).omega)).toBe('[0]');
+  });
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, None, None]]
   //   => [[0, 0, None, None]]
   it.todo("test_scan_1:35");
-  // a primitive result that no library call returned
-  //   assert c.p == [0]
-  //   => [0]
-  it.todo("test_scan_1:36");
+  it("test_scan_1:36", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1]])], 4096000).p)).toBe('[0]');
+  });
   it("test_scan_1:37", () => {
     const [x, y] = symbols('x y');
     const v1 = new FreeGroup([x, y]);
     expect(sympyStr(new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1]])], 4096000).n)).toBe('1');
   });
-  // a primitive result that no library call returned
-  //   assert c.omega == [0]
-  //   => [0]
-  it.todo("test_scan_1:38");
-  // a primitive result that no library call returned
+  it("test_scan_1:38", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 3]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1]])], 4096000).omega)).toBe('[0]');
+  });
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, 1, 2], [None, None, 2, 0], [None, None, 0, 1]]
   //   => [[0, 0, 1, 2], [None, None, 2, 0], [None, None, 0, 1]]
   it.todo("test_scan_1:41");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:42");
@@ -148,15 +152,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:43");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:44");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, 1, 2], [None, None, 2, 0], [2, 2, 0, 1]]
   //   => [[0, 0, 1, 2], [None, None, 2, 0], [2, 2, 0, 1]]
   it.todo("test_scan_1:47");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:48");
@@ -164,16 +168,16 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:49");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:50");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, 1, 2], [3, 4, 2, 0], [2, 2, 0, 1], \
   //               [4, 1, None, None], [1, 3, None, None]]
   //   => [[0, 0, 1, 2], [3, 4, 2, 0], [2, 2, 0, 1], [4, 1, None, None], [1, 3, None, None]]
   it.todo("test_scan_1:53");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2, 3, 4]
   //   => [0, 1, 2, 3, 4]
   it.todo("test_scan_1:55");
@@ -181,16 +185,16 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 5
   //   => 5
   it.todo("test_scan_1:56");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2, 3, 4]
   //   => [0, 1, 2, 3, 4]
   it.todo("test_scan_1:57");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, 1, 2], [3, 4, 2, 0], [2, 2, 0, 1], \
   //               [4, 1, None, None], [1, 3, None, None]]
   //   => [[0, 0, 1, 2], [3, 4, 2, 0], [2, 2, 0, 1], [4, 1, None, None], [1, 3, None, None]]
   it.todo("test_scan_1:60");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2, 3, 4]
   //   => [0, 1, 2, 3, 4]
   it.todo("test_scan_1:62");
@@ -198,16 +202,16 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 5
   //   => 5
   it.todo("test_scan_1:63");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2, 3, 4]
   //   => [0, 1, 2, 3, 4]
   it.todo("test_scan_1:64");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1], \
   //               [None, 1, None, None], [1, 3, None, None]]
   //   => [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1], [None, 1, None, None], [1, 3, None, None]]
   it.todo("test_scan_1:67");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2, 1, 1]
   //   => [0, 1, 2, 1, 1]
   it.todo("test_scan_1:69");
@@ -215,15 +219,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:70");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:71");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, None, None, 1], [None, 0, 0, None]]
   //   => [[1, None, None, 1], [None, 0, 0, None]]
   it.todo("test_scan_1:78");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1]
   //   => [0, 1]
   it.todo("test_scan_1:79");
@@ -231,15 +235,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 2
   //   => 2
   it.todo("test_scan_1:80");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1]
   //   => [0, 1]
   it.todo("test_scan_1:81");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, None, 1], [0, 0, 0, None]]
   //   => [[1, 1, None, 1], [0, 0, 0, None]]
   it.todo("test_scan_1:84");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1]
   //   => [0, 1]
   it.todo("test_scan_1:85");
@@ -247,15 +251,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 2
   //   => 2
   it.todo("test_scan_1:86");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1]
   //   => [0, 1]
   it.todo("test_scan_1:87");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   //   => [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   it.todo("test_scan_1:90");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:91");
@@ -263,15 +267,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:92");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:93");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   //   => [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   it.todo("test_scan_1:96");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:97");
@@ -279,15 +283,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:98");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:99");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   //   => [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   it.todo("test_scan_1:102");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:103");
@@ -295,15 +299,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:104");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:105");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   //   => [[1, 1, 2, 1], [0, 0, 0, 2], [None, None, 1, 0]]
   it.todo("test_scan_1:108");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:109");
@@ -311,15 +315,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 3
   //   => 3
   it.todo("test_scan_1:110");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2]
   //   => [0, 1, 2]
   it.todo("test_scan_1:111");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, 2, 1], [0, 0, 0, 2], [3, 4, 1, 0], [None, 2, 4, None], [2, None, None, 3]]
   //   => [[1, 1, 2, 1], [0, 0, 0, 2], [3, 4, 1, 0], [None, 2, 4, None], [2, None, None, 3]]
   it.todo("test_scan_1:114");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2, 3, 4]
   //   => [0, 1, 2, 3, 4]
   it.todo("test_scan_1:115");
@@ -327,15 +331,15 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 5
   //   => 5
   it.todo("test_scan_1:116");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2, 3, 4]
   //   => [0, 1, 2, 3, 4]
   it.todo("test_scan_1:117");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.table == [[1, 1, 2, 1], [0, 0, 0, 2], [3, 3, 1, 0], [2, 2, 3, 3], [2, None, None, 3]]
   //   => [[1, 1, 2, 1], [0, 0, 0, 2], [3, 3, 1, 0], [2, 2, 3, 3], [2, None, None, 3]]
   it.todo("test_scan_1:120");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.p == [0, 1, 2, 3, 3]
   //   => [0, 1, 2, 3, 3]
   it.todo("test_scan_1:121");
@@ -343,99 +347,99 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.n == 4
   //   => 4
   it.todo("test_scan_1:122");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert c.omega == [0, 1, 2, 3]
   //   => [0, 1, 2, 3]
   it.todo("test_scan_1:123");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.P == [[identity, None, None, None],
   //                       [None, identity, None, None]]
   //   => [[<identity>, None, None, None], [None, <identity>, None, None]]
   it.todo("test_modified_methods:730");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, None, None, None],
   //                           [None, 0, None, None]]
   //   => [[1, None, None, None], [None, 0, None, None]]
   it.todo("test_modified_methods:732");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, None, None, None],
   //                           [2, 0, None, None],
   //                           [None, 1, None, None]]
   //   => [[1, None, None, None], [2, 0, None, None], [None, 1, None, None]]
   it.todo("test_modified_methods:736");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.P == [[identity, None, None, None],
   //                       [identity, identity, None, None],
   //                       [None, identity, None, None]]
   //   => [[<identity>, None, None, None], [<identity>, <identity>, None, None], [None, <identity>, None, None]]
   it.todo("test_modified_methods:739");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.P == [[identity, identity, None, None],
   //                        [identity, identity, None, None],
   //                        [identity, identity, None, None]]
   //   => [[<identity>, <identity>, None, None], [<identity>, <identity>, None, None], [<identity>, <identity>, None, None]]
   it.todo("test_modified_methods:744");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, None, None],
   //                           [2, 0, None, None],
   //                           [0, 1, None, None]]
   //   => [[1, 2, None, None], [2, 0, None, None], [0, 1, None, None]]
   it.todo("test_modified_methods:747");
-  // a primitive result that no library call returned
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
   //   assert C.P == [[identity, identity, None, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, None]]
   //   => [[<identity>, <identity>, None, a_0**-1], [<identity>, <identity>, a_0, None], [<identity>, <identity>, None, None]]
   it.todo("test_modified_methods:752");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, None, 1],
   //                           [2, 0, 0, None],
   //                           [0, 1, None, None]]
   //   => [[1, 2, None, 1], [2, 0, 0, None], [0, 1, None, None]]
   it.todo("test_modified_methods:755");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, None, 1],
   //                           [2, 0, 0, None],
   //                           [0, 1, None, 3],
   //                           [None, None, 2, None]]
   //   => [[1, 2, None, 1], [2, 0, 0, None], [0, 1, None, 3], [None, None, 2, None]]
   it.todo("test_modified_methods:760");
-  // a primitive result that no library call returned
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
   //   assert C.P == [[identity, identity, None, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, identity],
   //                       [None, None, identity, None]]
   //   => [[<identity>, <identity>, None, a_0**-1], [<identity>, <identity>, a_0, None], [<identity>, <identity>, None, <identity>], [None, None, <identity>, None]]
   it.todo("test_modified_methods:764");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, None, 1],
   //                           [2, 0, 0, None],
   //                           [0, 1, None, 3],
   //                           [3, 3, 2, None]]
   //   => [[1, 2, None, 1], [2, 0, 0, None], [0, 1, None, 3], [3, 3, 2, None]]
   it.todo("test_modified_methods:770");
-  // a primitive result that no library call returned
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
   //   assert C.P == [[identity, identity, None, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, identity],
   //                       [a_1, a_1**-1, identity, None]]
   //   => [[<identity>, <identity>, None, a_0**-1], [<identity>, <identity>, a_0, None], [<identity>, <identity>, None, <identity>], [a_1, a_1**-1, <identity>, None]]
   it.todo("test_modified_methods:774");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, 3, 1],
   //                           [2, 0, 0, None],
   //                           [0, 1, None, 3],
   //                           [3, 3, 2, 0]]
   //   => [[1, 2, 3, 1], [2, 0, 0, None], [0, 1, None, 3], [3, 3, 2, 0]]
   it.todo("test_modified_methods:780");
-  // a primitive result that no library call returned
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
   //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, identity],
   //                       [a_1, a_1**-1, identity, a_1]]
   //   => [[<identity>, <identity>, a_1**-1, a_0**-1], [<identity>, <identity>, a_0, None], [<identity>, <identity>, None, <identity>], [a_1, a_1**-1, <identity>, a_1]]
   it.todo("test_modified_methods:784");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, 3, 1],
   //                           [2, 0, 0, None],
   //                           [0, 1, 4, 3],
@@ -443,7 +447,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [None, None, None, 2]]
   //   => [[1, 2, 3, 1], [2, 0, 0, None], [0, 1, 4, 3], [3, 3, 2, 0], [None, None, None, 2]]
   it.todo("test_modified_methods:790");
-  // a primitive result that no library call returned
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
   //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, identity, identity],
@@ -451,11 +455,11 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                       [None, None, None, identity]]
   //   => [[<identity>, <identity>, a_1**-1, a_0**-1], [<identity>, <identity>, a_0, None], [<identity>, <identity>, <identity>, <identity>], [a_1, a_1**-1, <identity>, a_1], [None, None, None, <identity>]]
   it.todo("test_modified_methods:795");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, 3, 1], [2, 0, 0, 4], [0, 1, 4, 3], [3, 3, 2, 0], [None, None, 1, 2]]
   //   => [[1, 2, 3, 1], [2, 0, 0, 4], [0, 1, 4, 3], [3, 3, 2, 0], [None, None, 1, 2]]
   it.todo("test_modified_methods:802");
-  // a primitive result that no library call returned
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
   //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
   //                       [identity, identity, a_0, a_0*a_1**-1],
   //                       [identity, identity, identity, identity],
@@ -463,7 +467,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                       [None, None, a_1*a_0**-1, identity]]
   //   => [[<identity>, <identity>, a_1**-1, a_0**-1], [<identity>, <identity>, a_0, a_0*a_1**-1], [<identity>, <identity>, <identity>, <identity>], [a_1, a_1**-1, <identity>, a_1], [None, None, a_1*a_0**-1, <identity>]]
   it.todo("test_modified_methods:803");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C.table == [[1, 2, 3, 1],
   //                           [2, 0, 0, 4],
   //                           [0, 1, 4, 3],
@@ -477,7 +481,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
     const v2 = new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 5]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]]), new FreeGroup([x, y]).dtype([[x, -1], [y, -1], [x, 1], [y, 1], [x, 1]])], 4096000);
     expect(sympyStr([[v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([[a_1, -1]]), v2.grp.dtype([[a_0, -1]])], [v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([[a_0, 1]]), v2.grp.dtype([[a_0, 1], [a_1, -1]])], [v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([])], [v2.grp.dtype([[a_1, 1]]), v2.grp.dtype([[a_1, -1]]), v2.grp.dtype([]), v2.grp.dtype([[a_1, 1]])], [v2.grp.dtype([[a_0, 1], [a_1, -1]]), v2.grp.dtype([[a_1, 1], [a_0, -1]]), v2.grp.dtype([[a_1, 1], [a_0, -1]]), v2.grp.dtype([])]])).toBe('[[<identity>, <identity>, a_1**-1, a_0**-1], [<identity>, <identity>, a_0, a_0*a_1**-1], [<identity>, <identity>, <identity>, <identity>], [a_1, a_1**-1, <identity>, a_1], [a_0*a_1**-1, a_1*a_0**-1, a_1*a_0**-1, <identity>]]');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert C_m.table == C.table
   //   => [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1], [None, 1, None, None], [1, 3, None, None]]
   it.todo("test_modified_methods:825");

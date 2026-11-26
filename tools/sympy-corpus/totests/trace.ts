@@ -258,7 +258,10 @@ const handler: ProxyHandler<object> = {
     }
     const known = nodeOf.get(v);
     if (known?.k === 'ref') return wrapOut(v, known);
-    return wrapOut(v, { k: 'get', obj: self, name: prop });
+    const n: Node = { k: 'get', obj: self, name: prop };
+    // an array attribute (shape, coeffs) is a result as a whole: the harness copies it item by item
+    if (Array.isArray(v)) results.push({ node: n, value: v });
+    return wrapOut(v, n);
   },
   apply(target, thisArg, args) {
     const self = nodeOf.get(target);

@@ -349,10 +349,10 @@ describe("sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
     const k = new Sym('k');
     expect(sympyStr(convertArrayToMatrix(new ArrayDiagonal(new ArrayTensorProduct(Identity(Rational.of(1n, 1n, { gcd: 1n })), new MatrixSymbol('a', k, Rational.of(1n, 1n, { gcd: 1n })), new MatrixSymbol('b', k, Rational.of(1n, 1n, { gcd: 1n }))), [1, 3])))).toBe('a*b.T');
   });
-  // a primitive result that no library call returned
-  //   assert cg.diagonal_indices == ((1, 2),)
-  //   => ((1, 2),)
-  it.todo("test_arrayexpr_convert_array_to_diagonalized_vector:201");
+  it("test_arrayexpr_convert_array_to_diagonalized_vector:201", () => {
+    const k = new Sym('k');
+    expect(sympyMatches(new ArrayDiagonal(new ArrayTensorProduct(new MatrixSymbol('x', k, Rational.of(1n, 1n, { gcd: 1n })), Identity(Rational.of(1n, 1n, { gcd: 1n }))), [1, 2]).diagonalIndices, '((1, 2),)')).toBe(true);
+  });
   it("test_arrayexpr_convert_array_to_diagonalized_vector:202", () => {
     const k = new Sym('k');
     expect(sympyStr(convertArrayToMatrix(new ArrayDiagonal(new ArrayTensorProduct(new MatrixSymbol('x', k, Rational.of(1n, 1n, { gcd: 1n })), Identity(Rational.of(1n, 1n, { gcd: 1n }))), [1, 2])))).toBe('x');

@@ -73,10 +73,9 @@ describe("doctests of sympy.polys.matrices.ddm", () => {
 });
 
 describe("sympy/polys/matrices/tests/test_ddm.py", () => {
-  // a primitive result that no library call returned
-  //   assert ddm.shape == shape
-  //   => (2, 3)
-  it.todo("test_DDM_init:16");
+  it("test_DDM_init:16", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [2, 3], ZZ).shape, '(2, 3)')).toBe(true);
+  });
   it("test_DDM_init:17", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [2, 3], ZZ).rows)).toBe('2');
   });
@@ -143,10 +142,9 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   //   assert list(ddmz) == [[QQ(0)] * 4] * 3
   //   => [[MPQ(0,1), MPQ(0,1), MPQ(0,1), MPQ(0,1)], [MPQ(0,1), MPQ(0,1), MPQ(0,1), MPQ(0,1)], [MPQ(0,1), MPQ(0,1), MPQ(0,1), MPQ(0,1)]]
   it.todo("test_DDM_zeros:85");
-  // a primitive result that no library call returned
-  //   assert ddmz.shape == (3, 4)
-  //   => (3, 4)
-  it.todo("test_DDM_zeros:86");
+  it("test_DDM_zeros:86", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 4], QQ).shape, '(3, 4)')).toBe(true);
+  });
   it("test_DDM_zeros:87", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
@@ -154,10 +152,9 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   //   assert list(ddmone) == [[QQ(1)] * 3] * 2
   //   => [[MPQ(1,1), MPQ(1,1), MPQ(1,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)]]
   it.todo("test_DDM_ones:91");
-  // a primitive result that no library call returned
-  //   assert ddmone.shape == (2, 3)
-  //   => (2, 3)
-  it.todo("test_DDM_ones:92");
+  it("test_DDM_ones:92", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 3], QQ).shape, '(2, 3)')).toBe(true);
+  });
   it("test_DDM_ones:93", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
@@ -165,10 +162,9 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   //   assert list(ddmz) == [[f(i, j) for i in range(3)] for j in range(3)]
   //   => [[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(0,1), MPQ(1,1)]]
   it.todo("test_DDM_eye:98");
-  // a primitive result that no library call returned
-  //   assert ddmz.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_DDM_eye:99");
+  it("test_DDM_eye:99", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 3], QQ).shape, '(3, 3)')).toBe(true);
+  });
   it("test_DDM_eye:100", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
@@ -345,40 +341,36 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_matmul:215", () => {
     expect(() => new DDM([], [0, 5], ZZ).matmul(new DDM([[], [], [], []], [4, 0], ZZ))).toThrow(DMShapeError);
   });
-  // a primitive result that no library call returned
-  //   assert Ah.shape == (1, 5)
-  //   => (1, 5)
-  it.todo("test_DDM_hstack:224");
+  it("test_DDM_hstack:224", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 5], ZZ).shape, '(1, 5)')).toBe(true);
+  });
   it("test_DDM_hstack:225", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_DDM_hstack:226", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [1, 3], ZZ).hstack(new DDM([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 2], ZZ)))).toBe('[[1, 2, 3, 4, 5]]');
   });
-  // a primitive result that no library call returned
-  //   assert Ah.shape == (1, 6)
-  //   => (1, 6)
-  it.todo("test_DDM_hstack:229");
+  it("test_DDM_hstack:229", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))]], [1, 6], ZZ).shape, '(1, 6)')).toBe(true);
+  });
   it("test_DDM_hstack:230", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_DDM_hstack:231", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [1, 3], ZZ).hstack(new DDM([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [1, 2], ZZ), new DDM([[ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))]], [1, 1], ZZ)))).toBe('[[1, 2, 3, 4, 5, 6]]');
   });
-  // a primitive result that no library call returned
-  //   assert Ah.shape == (5, 1)
-  //   => (5, 1)
-  it.todo("test_DDM_vstack:240");
+  it("test_DDM_vstack:240", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [5, 1], ZZ).shape, '(5, 1)')).toBe(true);
+  });
   it("test_DDM_vstack:241", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_DDM_vstack:242", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [3, 1], ZZ).vstack(new DDM([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))]], [2, 1], ZZ)))).toBe('[[1], [2], [3], [4], [5]]');
   });
-  // a primitive result that no library call returned
-  //   assert Ah.shape == (6, 1)
-  //   => (6, 1)
-  it.todo("test_DDM_vstack:245");
+  it("test_DDM_vstack:245", () => {
+    expect(sympyMatches(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))]], [6, 1], ZZ).shape, '(6, 1)')).toBe(true);
+  });
   it("test_DDM_vstack:246", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });

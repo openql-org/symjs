@@ -496,10 +496,9 @@ describe("sympy/simplify/tests/test_function.py", () => {
   it("test_attrs:12", () => {
     expect(sympyStr([at(new Hyper_Function([2, new Dummy('a', {}, 1000000)], [new Dummy('b', {}, 1000001)]).args, 0), at(new Hyper_Function([2, new Dummy('a', {}, 1000000)], [new Dummy('b', {}, 1000001)]).args, 1)], 't')).toBe('((2, _a), (_b,))');
   });
-  // a primitive result that no library call returned
-  //   assert f.sizes == (2, 1)
-  //   => (2, 1)
-  it.todo("test_attrs:13");
+  it("test_attrs:13", () => {
+    expect(sympyMatches(new Hyper_Function([2, new Dummy('a', {}, 1000000)], [new Dummy('b', {}, 1000001)]).sizes, '(2, 1)')).toBe(true);
+  });
   it("test_call:18", () => {
     expect(sympyStr(new Hyper_Function([2, new Dummy('a', {}, 1000001)], [new Dummy('b', {}, 1000002)]).call(new Dummy('x', {}, 1000000)))).toBe('hyper((2, _a), (_b,), _x)');
   });

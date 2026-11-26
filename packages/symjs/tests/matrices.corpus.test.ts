@@ -196,22 +196,18 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_diag_make:1040", () => {
     expect(sympyStr(blockDiagSized([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], {}))).toBe('Matrix([[1, 0, 0], [0, 2, 0], [0, 0, 3]])');
   });
-  // a primitive result that no library call returned
-  //   assert Matrix.diag([1, 2, 3], unpack=False).shape == (3, 1)
-  //   => (3, 1)
-  it.todo("test_diag_make:1041");
-  // a primitive result that no library call returned
-  //   assert Matrix.diag([[1, 2, 3]]).shape == (3, 1)
-  //   => (3, 1)
-  it.todo("test_diag_make:1042");
-  // a primitive result that no library call returned
-  //   assert Matrix.diag([[1, 2, 3]], unpack=False).shape == (1, 3)
-  //   => (1, 3)
-  it.todo("test_diag_make:1043");
-  // a primitive result that no library call returned
-  //   assert Matrix.diag([[[1, 2, 3]]]).shape == (1, 3)
-  //   => (1, 3)
-  it.todo("test_diag_make:1044");
+  it("test_diag_make:1041", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]).shape, '(3, 1)')).toBe(true);
+  });
+  it("test_diag_make:1042", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]).shape, '(3, 1)')).toBe(true);
+  });
+  it("test_diag_make:1043", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]]).shape, '(1, 3)')).toBe(true);
+  });
+  it("test_diag_make:1044", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]]).shape, '(1, 3)')).toBe(true);
+  });
   it("test_diag_make:1046", () => {
     expect(sympyStr(blockDiagSized([Matrix.zeros(0, 2), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], {}))).toBe('Matrix([[0, 0, 1, 0], [0, 0, 0, 2]])');
   });

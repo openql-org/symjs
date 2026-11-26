@@ -2714,14 +2714,12 @@ describe("sympy/matrices/expressions/tests/test_transpose.py", () => {
 });
 
 describe("sympy/matrices/tests/test_immutable.py", () => {
-  // a primitive result that no library call returned
-  //   assert IM.shape == ISM.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_creation:21");
-  // a primitive result that no library call returned
-  //   assert IM.shape == ISM.shape == (3, 3)
-  //   => (3, 3)
-  it.todo("test_creation:21 (2)");
+  it("test_creation:21", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n })]]).shape, '(3, 3)')).toBe(true);
+  });
+  it("test_creation:21 (2)", () => {
+    expect(sympyMatches(new MutableSparseMatrix(3, 3, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n })]]).shape, '(3, 3)')).toBe(true);
+  });
   it("test_creation:22", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n })]]).get(1, 2))).toBe('6');
   });
@@ -2802,8 +2800,8 @@ describe("sympy/matrices/tests/test_immutable.py", () => {
   it("test_deterimant:113", () => {
     expect(sympyStr(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })]]).det())).toBe('0');
   });
-  // a primitive result that no library call returned
-  //   assert intIM.shape == IM.shape
-  //   => (3, 3)
-  it.todo("test_integrate:134");
+  it("test_integrate:134", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(Matrix.of([[x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])], [new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), x])], [new Mul([Rational.of(7n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), x])]]).shape, '(3, 3)')).toBe(true);
+  });
 });

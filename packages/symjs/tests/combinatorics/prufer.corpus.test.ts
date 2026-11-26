@@ -8,27 +8,24 @@ import { Prufer } from '../../src';
 import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.prufer", () => {
-  // a primitive result that no library call returned
-  //   a.prufer_repr
-  //   => [0, 0]
-  it.todo("a.prufer_repr");
+  it("a.prufer_repr", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3]]).pruferRepr)).toBe('[0, 0]');
+  });
   it("Prufer([[0, 1], [0, 2], [0, 3]], 4)", () => {
     expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3]], 4))).toBe('Prufer([[0, 1], [0, 2], [0, 3]], 4)');
   });
-  // a primitive result that no library call returned
-  //   b.tree_repr
-  //   => [[0, 1], [1, 3], [2, 3]]
-  it.todo("b.tree_repr");
+  it("b.tree_repr", () => {
+    expect(sympyStr(new Prufer([1, 3]).treeRepr)).toBe('[[0, 1], [1, 3], [2, 3]]');
+  });
   it("Prufer.edges([1, 2, 3], [2, 4, 5]) # a T", () => {
     expect(sympyMatches(Prufer.edges([1, 2, 3], [2, 4, 5]), '([[0, 1], [1, 2], [1, 3], [3, 4]], 5)')).toBe(true);
   });
   it("Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]) # a K", () => {
     expect(sympyMatches(Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]), '([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   b.tree_repr
-  //   => [[0, 2], [0, 1], [1, 3]]
-  it.todo("b.tree_repr (2)");
+  it("b.tree_repr (2)", () => {
+    expect(sympyStr(new Prufer([0, 1]).treeRepr)).toBe('[[0, 2], [0, 1], [1, 3]]');
+  });
   it("b.rank", () => {
     expect(sympyStr(new Prufer([0, 1]).rank)).toBe('1');
   });
@@ -48,14 +45,12 @@ describe("doctests of sympy.combinatorics.prufer", () => {
   //   a.prufer_rank()
   //   => 0
   it.todo("a.prufer_rank()");
-  // a primitive result that no library call returned
-  //   Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).prufer_repr
-  //   => [3, 3, 3, 4]
-  it.todo("Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).prufer_repr");
-  // a primitive result that no library call returned
-  //   Prufer([1, 0, 0]).prufer_repr
-  //   => [1, 0, 0]
-  it.todo("Prufer([1, 0, 0]).prufer_repr");
+  it("Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).prufer_repr", () => {
+    expect(sympyStr(new Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).pruferRepr)).toBe('[3, 3, 3, 4]');
+  });
+  it("Prufer([1, 0, 0]).prufer_repr", () => {
+    expect(sympyStr(new Prufer([1, 0, 0]).pruferRepr)).toBe('[1, 0, 0]');
+  });
   it("p.rank", () => {
     expect(sympyStr(new Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).rank)).toBe('778');
   });
@@ -65,28 +60,24 @@ describe("doctests of sympy.combinatorics.prufer", () => {
   it("p.prev().rank", () => {
     expect(sympyStr(new Prufer([3, 3, 3, 3]).rank)).toBe('777');
   });
-  // a primitive result that no library call returned
-  //   a.prufer_repr
-  //   => [0, 0]
-  it.todo("a.prufer_repr (2)");
+  it("a.prufer_repr (2)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3]]).pruferRepr)).toBe('[0, 0]');
+  });
   it("Prufer.to_prufer([[0, 1], [0, 2], [0, 3]], 4)", () => {
     expect(sympyStr(Prufer.toPrufer([[0, 1], [0, 2], [0, 3]], 4))).toBe('[0, 0]');
   });
-  // a primitive result that no library call returned
-  //   a.tree_repr
-  //   => [[0, 1], [0, 2], [2, 3]]
-  it.todo("a.tree_repr");
+  it("a.tree_repr", () => {
+    expect(sympyStr(new Prufer([0, 2]).treeRepr)).toBe('[[0, 1], [0, 2], [2, 3]]');
+  });
   it("Prufer.to_tree([0, 2])", () => {
     expect(sympyStr(Prufer.toTree([0, 2]))).toBe('[[0, 1], [0, 2], [2, 3]]');
   });
-  // a primitive result that no library call returned
-  //   Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).tree_repr
-  //   => [[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]
-  it.todo("Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).tree_repr");
-  // a primitive result that no library call returned
-  //   Prufer([1, 0, 0]).tree_repr
-  //   => [[1, 2], [0, 1], [0, 3], [0, 4]]
-  it.todo("Prufer([1, 0, 0]).tree_repr");
+  it("Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).tree_repr", () => {
+    expect(sympyStr(new Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).treeRepr)).toBe('[[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]');
+  });
+  it("Prufer([1, 0, 0]).tree_repr", () => {
+    expect(sympyStr(new Prufer([1, 0, 0]).treeRepr)).toBe('[[1, 2], [0, 1], [0, 3], [0, 4]]');
+  });
   it("Prufer.unrank(0, 4)", () => {
     expect(sympyStr(Prufer.unrank(0, 4))).toBe('Prufer([0, 0])');
   });
@@ -108,24 +99,21 @@ describe("sympy/combinatorics/tests/test_prufer.py", () => {
   it("test_prufer:12", () => {
     expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3], [0, 4]]).nodes)).toBe('5');
   });
-  // a primitive result that no library call returned
-  //   assert a.prufer_repr == [0, 0, 0]
-  //   => [0, 0, 0]
-  it.todo("test_prufer:13");
+  it("test_prufer:13", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3], [0, 4]]).pruferRepr)).toBe('[0, 0, 0]');
+  });
   it("test_prufer:16", () => {
     expect(sympyStr(new Prufer([[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]).rank)).toBe('924');
   });
   it("test_prufer:17", () => {
     expect(sympyStr(new Prufer([[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]).nodes)).toBe('6');
   });
-  // a primitive result that no library call returned
-  //   assert a.tree_repr == [[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]
-  //   => [[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]
-  it.todo("test_prufer:18");
-  // a primitive result that no library call returned
-  //   assert a.prufer_repr == [4, 1, 4, 0]
-  //   => [4, 1, 4, 0]
-  it.todo("test_prufer:19");
+  it("test_prufer:18", () => {
+    expect(sympyStr(new Prufer([[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]).treeRepr)).toBe('[[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]');
+  });
+  it("test_prufer:19", () => {
+    expect(sympyStr(new Prufer([[2, 4], [1, 4], [1, 3], [0, 5], [0, 4]]).pruferRepr)).toBe('[4, 1, 4, 0]');
+  });
   it("test_prufer:21", () => {
     expect(sympyMatches(Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]), '([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)')).toBe(true);
   });
@@ -135,20 +123,18 @@ describe("sympy/combinatorics/tests/test_prufer.py", () => {
   it("test_prufer:23 (2)", () => {
     expect(sympyStr(new Prufer([6, 6, 6, 6]).size)).toBe('1296');
   });
-  // a primitive result that no library call returned
-  //   assert Prufer(tree).tree_repr == tree_lists
-  //   => [[0, 1], [1, 5], [0, 3], [0, 2], [2, 6], [4, 7], [2, 4]]
-  it.todo("test_prufer:28");
+  it("test_prufer:28", () => {
+    expect(sympyStr(new Prufer([[0, 1], [1, 5], [0, 3], [0, 2], [2, 6], [4, 7], [2, 4]]).treeRepr)).toBe('[[0, 1], [1, 5], [0, 3], [0, 2], [2, 6], [4, 7], [2, 4]]');
+  });
   it("test_prufer:31", () => {
     expect(() => new Prufer([[1, 2], [3, 4]])).toThrow(RangeError);
   });
   it("test_prufer:32", () => {
     expect(() => new Prufer([[2, 3], [3, 4]])).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert Prufer(*Prufer.edges([1, 2], [3, 4])).prufer_repr == [1, 3]
-  //   => [1, 3]
-  it.todo("test_prufer:33");
+  it("test_prufer:33", () => {
+    expect(sympyStr(new Prufer([[0, 1], [2, 3]]).pruferRepr)).toBe('[1, 3]');
+  });
   it("test_prufer:34", () => {
     expect(() => Prufer.edges([1, 3], [3, 4])).toThrow(RangeError);
   });
@@ -158,10 +144,9 @@ describe("sympy/combinatorics/tests/test_prufer.py", () => {
   it("test_prufer:37", () => {
     expect(() => new Prufer([[]])).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert b.tree_repr == [[0, 2], [0, 1], [1, 3]]
-  //   => [[0, 2], [0, 1], [1, 3]]
-  it.todo("test_prufer:41");
+  it("test_prufer:41", () => {
+    expect(sympyStr(new Prufer([0, 1]).treeRepr)).toBe('[[0, 2], [0, 1], [1, 3]]');
+  });
   it("test_prufer:42", () => {
     expect(sympyStr(new Prufer([0, 1]).rank)).toBe('1');
   });
@@ -171,156 +156,118 @@ describe("sympy/combinatorics/tests/test_prufer.py", () => {
   it("test_round_trip:53", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [0]
-  it.todo("test_round_trip:51 (2)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [0]
-  it.todo("test_round_trip:53 (2)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [2]
-  it.todo("test_round_trip:51 (3)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [2]
-  it.todo("test_round_trip:53 (3)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [1]
-  it.todo("test_round_trip:51 (4)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [1]
-  it.todo("test_round_trip:53 (4)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [0, 0]
-  it.todo("test_round_trip:51 (5)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [0, 0]
-  it.todo("test_round_trip:53 (5)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [1, 0]
-  it.todo("test_round_trip:51 (6)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [1, 0]
-  it.todo("test_round_trip:53 (6)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [1, 1]
-  it.todo("test_round_trip:51 (7)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [1, 1]
-  it.todo("test_round_trip:53 (7)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [2, 1]
-  it.todo("test_round_trip:51 (8)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [2, 1]
-  it.todo("test_round_trip:53 (8)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [3, 1]
-  it.todo("test_round_trip:51 (9)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [3, 1]
-  it.todo("test_round_trip:53 (9)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [3, 0]
-  it.todo("test_round_trip:51 (10)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [3, 0]
-  it.todo("test_round_trip:53 (10)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [0, 1]
-  it.todo("test_round_trip:51 (11)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [0, 1]
-  it.todo("test_round_trip:53 (11)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [1, 3]
-  it.todo("test_round_trip:51 (12)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [1, 3]
-  it.todo("test_round_trip:53 (12)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [2, 3]
-  it.todo("test_round_trip:51 (13)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [2, 3]
-  it.todo("test_round_trip:53 (13)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [3, 3]
-  it.todo("test_round_trip:51 (14)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [3, 3]
-  it.todo("test_round_trip:53 (14)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [1, 2]
-  it.todo("test_round_trip:51 (15)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [1, 2]
-  it.todo("test_round_trip:53 (15)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [2, 2]
-  it.todo("test_round_trip:51 (16)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [2, 2]
-  it.todo("test_round_trip:53 (16)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [3, 2]
-  it.todo("test_round_trip:51 (17)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [3, 2]
-  it.todo("test_round_trip:53 (17)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [0, 3]
-  it.todo("test_round_trip:51 (18)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [0, 3]
-  it.todo("test_round_trip:53 (18)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [0, 2]
-  it.todo("test_round_trip:51 (19)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [0, 2]
-  it.todo("test_round_trip:53 (19)");
-  // a primitive result that no library call returned
-  //   assert t.prufer_repr == b
-  //   => [0, 1, 0, 2, 2, 4]
-  it.todo("test_round_trip:51 (20)");
-  // a primitive result that no library call returned
-  //   assert Prufer.unrank(t.rank, n).prufer_repr == b
-  //   => [0, 1, 0, 2, 2, 4]
-  it.todo("test_round_trip:53 (20)");
+  it("test_round_trip:51 (2)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2]]).pruferRepr)).toBe('[0]');
+  });
+  it("test_round_trip:53 (2)", () => {
+    expect(sympyStr(new Prufer([0]).pruferRepr)).toBe('[0]');
+  });
+  it("test_round_trip:51 (3)", () => {
+    expect(sympyStr(new Prufer([[0, 2], [1, 2]]).pruferRepr)).toBe('[2]');
+  });
+  it("test_round_trip:53 (3)", () => {
+    expect(sympyStr(new Prufer([2]).pruferRepr)).toBe('[2]');
+  });
+  it("test_round_trip:51 (4)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [1, 2]]).pruferRepr)).toBe('[1]');
+  });
+  it("test_round_trip:53 (4)", () => {
+    expect(sympyStr(new Prufer([1]).pruferRepr)).toBe('[1]');
+  });
+  it("test_round_trip:51 (5)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3]]).pruferRepr)).toBe('[0, 0]');
+  });
+  it("test_round_trip:53 (5)", () => {
+    expect(sympyStr(new Prufer([0, 0]).pruferRepr)).toBe('[0, 0]');
+  });
+  it("test_round_trip:51 (6)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 3], [1, 2]]).pruferRepr)).toBe('[1, 0]');
+  });
+  it("test_round_trip:53 (6)", () => {
+    expect(sympyStr(new Prufer([1, 0]).pruferRepr)).toBe('[1, 0]');
+  });
+  it("test_round_trip:51 (7)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [1, 2], [1, 3]]).pruferRepr)).toBe('[1, 1]');
+  });
+  it("test_round_trip:53 (7)", () => {
+    expect(sympyStr(new Prufer([1, 1]).pruferRepr)).toBe('[1, 1]');
+  });
+  it("test_round_trip:51 (8)", () => {
+    expect(sympyStr(new Prufer([[0, 2], [1, 2], [1, 3]]).pruferRepr)).toBe('[2, 1]');
+  });
+  it("test_round_trip:53 (8)", () => {
+    expect(sympyStr(new Prufer([2, 1]).pruferRepr)).toBe('[2, 1]');
+  });
+  it("test_round_trip:51 (9)", () => {
+    expect(sympyStr(new Prufer([[0, 3], [1, 2], [1, 3]]).pruferRepr)).toBe('[3, 1]');
+  });
+  it("test_round_trip:53 (9)", () => {
+    expect(sympyStr(new Prufer([3, 1]).pruferRepr)).toBe('[3, 1]');
+  });
+  it("test_round_trip:51 (10)", () => {
+    expect(sympyStr(new Prufer([[0, 2], [0, 3], [1, 3]]).pruferRepr)).toBe('[3, 0]');
+  });
+  it("test_round_trip:53 (10)", () => {
+    expect(sympyStr(new Prufer([3, 0]).pruferRepr)).toBe('[3, 0]');
+  });
+  it("test_round_trip:51 (11)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [1, 3]]).pruferRepr)).toBe('[0, 1]');
+  });
+  it("test_round_trip:53 (11)", () => {
+    expect(sympyStr(new Prufer([0, 1]).pruferRepr)).toBe('[0, 1]');
+  });
+  it("test_round_trip:51 (12)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [1, 3], [2, 3]]).pruferRepr)).toBe('[1, 3]');
+  });
+  it("test_round_trip:53 (12)", () => {
+    expect(sympyStr(new Prufer([1, 3]).pruferRepr)).toBe('[1, 3]');
+  });
+  it("test_round_trip:51 (13)", () => {
+    expect(sympyStr(new Prufer([[0, 2], [1, 3], [2, 3]]).pruferRepr)).toBe('[2, 3]');
+  });
+  it("test_round_trip:53 (13)", () => {
+    expect(sympyStr(new Prufer([2, 3]).pruferRepr)).toBe('[2, 3]');
+  });
+  it("test_round_trip:51 (14)", () => {
+    expect(sympyStr(new Prufer([[0, 3], [1, 3], [2, 3]]).pruferRepr)).toBe('[3, 3]');
+  });
+  it("test_round_trip:53 (14)", () => {
+    expect(sympyStr(new Prufer([3, 3]).pruferRepr)).toBe('[3, 3]');
+  });
+  it("test_round_trip:51 (15)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [1, 2], [2, 3]]).pruferRepr)).toBe('[1, 2]');
+  });
+  it("test_round_trip:53 (15)", () => {
+    expect(sympyStr(new Prufer([1, 2]).pruferRepr)).toBe('[1, 2]');
+  });
+  it("test_round_trip:51 (16)", () => {
+    expect(sympyStr(new Prufer([[0, 2], [1, 2], [2, 3]]).pruferRepr)).toBe('[2, 2]');
+  });
+  it("test_round_trip:53 (16)", () => {
+    expect(sympyStr(new Prufer([2, 2]).pruferRepr)).toBe('[2, 2]');
+  });
+  it("test_round_trip:51 (17)", () => {
+    expect(sympyStr(new Prufer([[0, 3], [1, 2], [2, 3]]).pruferRepr)).toBe('[3, 2]');
+  });
+  it("test_round_trip:53 (17)", () => {
+    expect(sympyStr(new Prufer([3, 2]).pruferRepr)).toBe('[3, 2]');
+  });
+  it("test_round_trip:51 (18)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 3], [2, 3]]).pruferRepr)).toBe('[0, 3]');
+  });
+  it("test_round_trip:53 (18)", () => {
+    expect(sympyStr(new Prufer([0, 3]).pruferRepr)).toBe('[0, 3]');
+  });
+  it("test_round_trip:51 (19)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [2, 3]]).pruferRepr)).toBe('[0, 2]');
+  });
+  it("test_round_trip:53 (19)", () => {
+    expect(sympyStr(new Prufer([0, 2]).pruferRepr)).toBe('[0, 2]');
+  });
+  it("test_round_trip:51 (20)", () => {
+    expect(sympyStr(new Prufer([[0, 1], [0, 2], [0, 3], [1, 5], [2, 4], [2, 6], [4, 7]]).pruferRepr)).toBe('[0, 1, 0, 2, 2, 4]');
+  });
+  it("test_round_trip:53 (20)", () => {
+    expect(sympyStr(new Prufer([0, 1, 0, 2, 2, 4]).pruferRepr)).toBe('[0, 1, 0, 2, 2, 4]');
+  });
 });

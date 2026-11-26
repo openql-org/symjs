@@ -51,7 +51,7 @@ describe("sympy/tensor/tests/test_printing.py", () => {
 });
 
 describe("sympy/tensor/tests/test_tensor_element.py", () => {
-  // a primitive result that no library call returned
+  // the arguments do not type-check against the public API
   //   assert te1.free == [(j, 0)]
   //   => [(j, 0)]
   it.todo("test_tensor_element:19");
@@ -62,7 +62,7 @@ describe("sympy/tensor/tests/test_tensor_element.py", () => {
   it("test_tensor_element:21", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the arguments do not type-check against the public API
   //   assert te2.free == [(j, 0)]
   //   => [(j, 0)]
   it.todo("test_tensor_element:24");

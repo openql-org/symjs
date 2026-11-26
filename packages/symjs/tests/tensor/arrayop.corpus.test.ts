@@ -103,17 +103,16 @@ describe("doctests of sympy.tensor.array.arrayop", () => {
 });
 
 describe("doctests of sympy.tensor.array", () => {
-  // a primitive result that no library call returned
-  //   a1.shape
-  //   => (3, 2)
-  it.todo("a1.shape");
+  it("a1.shape", () => {
+    expect(sympyMatches(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [3, 2]).shape, '(3, 2)')).toBe(true);
+  });
   it("a1.rank()", () => {
     expect(sympyStr(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [3, 2]).rank())).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   a2.shape
-  //   => (2, 2, 2)
-  it.todo("a2.shape");
+  it("a2.shape", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(Array([x, y, z, mul(x, z), Rational.of(1n, 1n, { gcd: 1n }), mul(x, y), pow(x, Rational.of(-1n, 1n, { gcd: 1n })), mul(x, pow(y, Rational.of(-1n, 1n, { gcd: 1n })))], [2, 2, 2]).shape, '(2, 2, 2)')).toBe(true);
+  });
   it("a2.rank()", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(Array([x, y, z, mul(x, z), Rational.of(1n, 1n, { gcd: 1n }), mul(x, y), pow(x, Rational.of(-1n, 1n, { gcd: 1n })), mul(x, pow(y, Rational.of(-1n, 1n, { gcd: 1n })))], [2, 2, 2]).rank())).toBe('3');
@@ -587,20 +586,18 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_initiation:43", () => {
     expect(pyLen(Array.zeros(5))).toBe(5);
   });
-  // a primitive result that no library call returned
-  //   assert vector.shape == (number5,)
-  //   => (5,)
-  it.todo("test_ndim_array_initiation:44");
+  it("test_ndim_array_initiation:44", () => {
+    expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [5]).shape, '(5,)')).toBe(true);
+  });
   it("test_ndim_array_initiation:45", () => {
     expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [5]).rank())).toBe('1');
   });
   it("test_ndim_array_initiation:48", () => {
     expect(pyLen(ImmutableSparseNDimArray.zeros(5))).toBe(5);
   });
-  // a primitive result that no library call returned
-  //   assert vector.shape == (number5,)
-  //   => (5,)
-  it.todo("test_ndim_array_initiation:49");
+  it("test_ndim_array_initiation:49", () => {
+    expect(sympyMatches(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [5]).shape, '(5,)')).toBe(true);
+  });
   it("test_ndim_array_initiation:51", () => {
     expect(sympyStr(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [5]).rank())).toBe('1');
   });
@@ -608,10 +605,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   //   assert len(n_dim_array) == 3 * 3 * 3 * 3
   //   => 81
   it.todo("test_ndim_array_initiation:54");
-  // a primitive result that no library call returned
-  //   assert n_dim_array.shape == (3, 3, 3, 3)
-  //   => (3, 3, 3, 3)
-  it.todo("test_ndim_array_initiation:55");
+  it("test_ndim_array_initiation:55", () => {
+    expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n }), Rational.of(50n, 1n, { gcd: 1n }), Rational.of(51n, 1n, { gcd: 1n }), Rational.of(52n, 1n, { gcd: 1n }), Rational.of(53n, 1n, { gcd: 1n }), Rational.of(54n, 1n, { gcd: 1n }), Rational.of(55n, 1n, { gcd: 1n }), Rational.of(56n, 1n, { gcd: 1n }), Rational.of(57n, 1n, { gcd: 1n }), Rational.of(58n, 1n, { gcd: 1n }), Rational.of(59n, 1n, { gcd: 1n }), Rational.of(60n, 1n, { gcd: 1n }), Rational.of(61n, 1n, { gcd: 1n }), Rational.of(62n, 1n, { gcd: 1n }), Rational.of(63n, 1n, { gcd: 1n }), Rational.of(64n, 1n, { gcd: 1n }), Rational.of(65n, 1n, { gcd: 1n }), Rational.of(66n, 1n, { gcd: 1n }), Rational.of(67n, 1n, { gcd: 1n }), Rational.of(68n, 1n, { gcd: 1n }), Rational.of(69n, 1n, { gcd: 1n }), Rational.of(70n, 1n, { gcd: 1n }), Rational.of(71n, 1n, { gcd: 1n }), Rational.of(72n, 1n, { gcd: 1n }), Rational.of(73n, 1n, { gcd: 1n }), Rational.of(74n, 1n, { gcd: 1n }), Rational.of(75n, 1n, { gcd: 1n }), Rational.of(76n, 1n, { gcd: 1n }), Rational.of(77n, 1n, { gcd: 1n }), Rational.of(78n, 1n, { gcd: 1n }), Rational.of(79n, 1n, { gcd: 1n }), Rational.of(80n, 1n, { gcd: 1n })], [3, 3, 3, 3]).shape, '(3, 3, 3, 3)')).toBe(true);
+  });
   it("test_ndim_array_initiation:56", () => {
     expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n }), Rational.of(50n, 1n, { gcd: 1n }), Rational.of(51n, 1n, { gcd: 1n }), Rational.of(52n, 1n, { gcd: 1n }), Rational.of(53n, 1n, { gcd: 1n }), Rational.of(54n, 1n, { gcd: 1n }), Rational.of(55n, 1n, { gcd: 1n }), Rational.of(56n, 1n, { gcd: 1n }), Rational.of(57n, 1n, { gcd: 1n }), Rational.of(58n, 1n, { gcd: 1n }), Rational.of(59n, 1n, { gcd: 1n }), Rational.of(60n, 1n, { gcd: 1n }), Rational.of(61n, 1n, { gcd: 1n }), Rational.of(62n, 1n, { gcd: 1n }), Rational.of(63n, 1n, { gcd: 1n }), Rational.of(64n, 1n, { gcd: 1n }), Rational.of(65n, 1n, { gcd: 1n }), Rational.of(66n, 1n, { gcd: 1n }), Rational.of(67n, 1n, { gcd: 1n }), Rational.of(68n, 1n, { gcd: 1n }), Rational.of(69n, 1n, { gcd: 1n }), Rational.of(70n, 1n, { gcd: 1n }), Rational.of(71n, 1n, { gcd: 1n }), Rational.of(72n, 1n, { gcd: 1n }), Rational.of(73n, 1n, { gcd: 1n }), Rational.of(74n, 1n, { gcd: 1n }), Rational.of(75n, 1n, { gcd: 1n }), Rational.of(76n, 1n, { gcd: 1n }), Rational.of(77n, 1n, { gcd: 1n }), Rational.of(78n, 1n, { gcd: 1n }), Rational.of(79n, 1n, { gcd: 1n }), Rational.of(80n, 1n, { gcd: 1n })], [3, 3, 3, 3]).rank())).toBe('4');
   });
@@ -619,20 +615,18 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   //   assert len(sparse_array) == 3 * 3 * 3 * 3
   //   => 81
   it.todo("test_ndim_array_initiation:61");
-  // a primitive result that no library call returned
-  //   assert n_dim_array.shape == array_shape
-  //   => (3, 3, 3, 3)
-  it.todo("test_ndim_array_initiation:62");
+  it("test_ndim_array_initiation:62", () => {
+    expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n }), Rational.of(50n, 1n, { gcd: 1n }), Rational.of(51n, 1n, { gcd: 1n }), Rational.of(52n, 1n, { gcd: 1n }), Rational.of(53n, 1n, { gcd: 1n }), Rational.of(54n, 1n, { gcd: 1n }), Rational.of(55n, 1n, { gcd: 1n }), Rational.of(56n, 1n, { gcd: 1n }), Rational.of(57n, 1n, { gcd: 1n }), Rational.of(58n, 1n, { gcd: 1n }), Rational.of(59n, 1n, { gcd: 1n }), Rational.of(60n, 1n, { gcd: 1n }), Rational.of(61n, 1n, { gcd: 1n }), Rational.of(62n, 1n, { gcd: 1n }), Rational.of(63n, 1n, { gcd: 1n }), Rational.of(64n, 1n, { gcd: 1n }), Rational.of(65n, 1n, { gcd: 1n }), Rational.of(66n, 1n, { gcd: 1n }), Rational.of(67n, 1n, { gcd: 1n }), Rational.of(68n, 1n, { gcd: 1n }), Rational.of(69n, 1n, { gcd: 1n }), Rational.of(70n, 1n, { gcd: 1n }), Rational.of(71n, 1n, { gcd: 1n }), Rational.of(72n, 1n, { gcd: 1n }), Rational.of(73n, 1n, { gcd: 1n }), Rational.of(74n, 1n, { gcd: 1n }), Rational.of(75n, 1n, { gcd: 1n }), Rational.of(76n, 1n, { gcd: 1n }), Rational.of(77n, 1n, { gcd: 1n }), Rational.of(78n, 1n, { gcd: 1n }), Rational.of(79n, 1n, { gcd: 1n }), Rational.of(80n, 1n, { gcd: 1n })], [3, 3, 3, 3]).shape, '(3, 3, 3, 3)')).toBe(true);
+  });
   it("test_ndim_array_initiation:63", () => {
     expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n }), Rational.of(50n, 1n, { gcd: 1n }), Rational.of(51n, 1n, { gcd: 1n }), Rational.of(52n, 1n, { gcd: 1n }), Rational.of(53n, 1n, { gcd: 1n }), Rational.of(54n, 1n, { gcd: 1n }), Rational.of(55n, 1n, { gcd: 1n }), Rational.of(56n, 1n, { gcd: 1n }), Rational.of(57n, 1n, { gcd: 1n }), Rational.of(58n, 1n, { gcd: 1n }), Rational.of(59n, 1n, { gcd: 1n }), Rational.of(60n, 1n, { gcd: 1n }), Rational.of(61n, 1n, { gcd: 1n }), Rational.of(62n, 1n, { gcd: 1n }), Rational.of(63n, 1n, { gcd: 1n }), Rational.of(64n, 1n, { gcd: 1n }), Rational.of(65n, 1n, { gcd: 1n }), Rational.of(66n, 1n, { gcd: 1n }), Rational.of(67n, 1n, { gcd: 1n }), Rational.of(68n, 1n, { gcd: 1n }), Rational.of(69n, 1n, { gcd: 1n }), Rational.of(70n, 1n, { gcd: 1n }), Rational.of(71n, 1n, { gcd: 1n }), Rational.of(72n, 1n, { gcd: 1n }), Rational.of(73n, 1n, { gcd: 1n }), Rational.of(74n, 1n, { gcd: 1n }), Rational.of(75n, 1n, { gcd: 1n }), Rational.of(76n, 1n, { gcd: 1n }), Rational.of(77n, 1n, { gcd: 1n }), Rational.of(78n, 1n, { gcd: 1n }), Rational.of(79n, 1n, { gcd: 1n }), Rational.of(80n, 1n, { gcd: 1n })], [3, 3, 3, 3]).rank())).toBe('4');
   });
   it("test_ndim_array_initiation:66", () => {
     expect(pyLen(new Array([2, 3, 1]))).toBe(3);
   });
-  // a primitive result that no library call returned
-  //   assert one_dim_array.shape == (3,)
-  //   => (3,)
-  it.todo("test_ndim_array_initiation:67");
+  it("test_ndim_array_initiation:67", () => {
+    expect(sympyMatches(Array([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [3]).shape, '(3,)')).toBe(true);
+  });
   it("test_ndim_array_initiation:68", () => {
     expect(sympyStr(Array([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [3]).rank())).toBe('1');
   });
@@ -643,10 +637,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   //   assert len(array_with_many_args) == 3 * 3
   //   => 9
   it.todo("test_ndim_array_initiation:73");
-  // a primitive result that no library call returned
-  //   assert array_with_many_args.shape == shape
-  //   => (3, 3)
-  it.todo("test_ndim_array_initiation:74");
+  it("test_ndim_array_initiation:74", () => {
+    expect(sympyMatches(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [3, 3]).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ndim_array_initiation:75", () => {
     expect(sympyStr(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [3, 3]).get(0, 0))).toBe('0');
   });
@@ -657,10 +650,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   //   assert len(array_with_long_shape) == 3 * 3
   //   => 9
   it.todo("test_ndim_array_initiation:80");
-  // a primitive result that no library call returned
-  //   assert array_with_long_shape.shape == shape
-  //   => (3, 3)
-  it.todo("test_ndim_array_initiation:81");
+  it("test_ndim_array_initiation:81", () => {
+    expect(sympyMatches(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [3, 3]).shape, '(3, 3)')).toBe(true);
+  });
   it("test_ndim_array_initiation:82", () => {
     expect(sympyStr(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [3, 3]).get(0, 0))).toBe('0');
   });
@@ -670,10 +662,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_initiation:86", () => {
     expect(pyLen(Array([0, 1, 2, 3, 4], 5))).toBe(5);
   });
-  // a primitive result that no library call returned
-  //   assert vector_with_long_shape.shape == (int(5),)
-  //   => (5,)
-  it.todo("test_ndim_array_initiation:87");
+  it("test_ndim_array_initiation:87", () => {
+    expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [5]).shape, '(5,)')).toBe(true);
+  });
   it("test_ndim_array_initiation:88", () => {
     expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [5]).rank())).toBe('1');
   });
@@ -718,17 +709,15 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
     const x = new Sym('x');
     expect(() => ImmutableSparseNDimArray([x], []).get(0)).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert array.shape == (50,)
-  //   => (50,)
-  it.todo("test_reshape:103");
+  it("test_reshape:103", () => {
+    expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n })], [50]).shape, '(50,)')).toBe(true);
+  });
   it("test_reshape:104", () => {
     expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n })], [50]).rank())).toBe('1');
   });
-  // a primitive result that no library call returned
-  //   assert array.shape == (5, 5, 2)
-  //   => (5, 5, 2)
-  it.todo("test_reshape:107");
+  it("test_reshape:107", () => {
+    expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n })], [5, 5, 2]).shape, '(5, 5, 2)')).toBe(true);
+  });
   it("test_reshape:108", () => {
     expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(15n, 1n, { gcd: 1n }), Rational.of(16n, 1n, { gcd: 1n }), Rational.of(17n, 1n, { gcd: 1n }), Rational.of(18n, 1n, { gcd: 1n }), Rational.of(19n, 1n, { gcd: 1n }), Rational.of(20n, 1n, { gcd: 1n }), Rational.of(21n, 1n, { gcd: 1n }), Rational.of(22n, 1n, { gcd: 1n }), Rational.of(23n, 1n, { gcd: 1n }), Rational.of(24n, 1n, { gcd: 1n }), Rational.of(25n, 1n, { gcd: 1n }), Rational.of(26n, 1n, { gcd: 1n }), Rational.of(27n, 1n, { gcd: 1n }), Rational.of(28n, 1n, { gcd: 1n }), Rational.of(29n, 1n, { gcd: 1n }), Rational.of(30n, 1n, { gcd: 1n }), Rational.of(31n, 1n, { gcd: 1n }), Rational.of(32n, 1n, { gcd: 1n }), Rational.of(33n, 1n, { gcd: 1n }), Rational.of(34n, 1n, { gcd: 1n }), Rational.of(35n, 1n, { gcd: 1n }), Rational.of(36n, 1n, { gcd: 1n }), Rational.of(37n, 1n, { gcd: 1n }), Rational.of(38n, 1n, { gcd: 1n }), Rational.of(39n, 1n, { gcd: 1n }), Rational.of(40n, 1n, { gcd: 1n }), Rational.of(41n, 1n, { gcd: 1n }), Rational.of(42n, 1n, { gcd: 1n }), Rational.of(43n, 1n, { gcd: 1n }), Rational.of(44n, 1n, { gcd: 1n }), Rational.of(45n, 1n, { gcd: 1n }), Rational.of(46n, 1n, { gcd: 1n }), Rational.of(47n, 1n, { gcd: 1n }), Rational.of(48n, 1n, { gcd: 1n }), Rational.of(49n, 1n, { gcd: 1n })], [5, 5, 2]).rank())).toBe('3');
   });
@@ -940,10 +929,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_converting:210 (4)", () => {
     expect(sympyStr(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [2, 2]).get(1, 1))).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   assert matrix.shape == dense_array.shape
-  //   => (2, 2)
-  it.todo("test_ndim_array_converting:211");
+  it("test_ndim_array_converting:211", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).shape, '(2, 2)')).toBe(true);
+  });
   it("test_ndim_array_converting:213", () => {
     expect(sympyStr(new Array(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]])))).toBe('[[1, 2], [3, 4]]');
   });
@@ -968,10 +956,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_ndim_array_converting:226 (4)", () => {
     expect(sympyStr(ImmutableSparseNDimArray([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [2, 2]).get(1, 1))).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   assert matrix.shape == sparse_array.shape
-  //   => (2, 2)
-  it.todo("test_ndim_array_converting:227");
+  it("test_ndim_array_converting:227", () => {
+    expect(sympyMatches(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).shape, '(2, 2)')).toBe(true);
+  });
   it("test_ndim_array_converting:229", () => {
     expect(sympyStr(new ImmutableSparseNDimArray(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]])))).toBe('[[1, 2], [3, 4]]');
   });
@@ -987,10 +974,9 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   it("test_converting_functions:246", () => {
     expect(sympyStr([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]])).toBe('[[1, 2], [3, 4]]');
   });
-  // a primitive result that no library call returned
-  //   assert arr_matrix.shape == arr_ndim_array.shape
-  //   => (2, 2)
-  it.todo("test_converting_functions:247");
+  it("test_converting_functions:247", () => {
+    expect(sympyMatches(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).shape, '(2, 2)')).toBe(true);
+  });
   it("test_equality:261", () => {
     expect(sympyStr(new Array([1, 2, 3, 4], [2, 2]))).toBe('[[1, 2], [3, 4]]');
   });

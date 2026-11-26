@@ -60,36 +60,31 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("G.abelian_invariants() (2)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 6, 0])]).abelianInvariants())).toBe('[7]');
   });
-  // a primitive result that no library call returned
-  //   G.base
-  //   => [0, 2]
-  it.todo("G.base");
+  it("G.base", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 4, 0, 2])]).base)).toBe('[0, 2]');
+  });
   it("S.schreier_sims()", () => {
     const v1 = PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]);
     v1.schreierSims();
     expect(sympyStr(v1.schreierSims())).toBe('None');
   });
-  // a primitive result that no library call returned
-  //   S.base
-  //   => [0, 1, 2]
-  it.todo("S.base");
-  // a primitive result that no library call returned
-  //   S.basic_orbits
-  //   => [[0, 1, 2, 3], [1, 2, 3], [2, 3]]
-  it.todo("S.basic_orbits");
+  it("S.base", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]).base)).toBe('[0, 1, 2]');
+  });
+  it("S.basic_orbits", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]).basicOrbits)).toBe('[[0, 1, 2, 3], [1, 2, 3], [2, 3]]');
+  });
   it("A.schreier_sims()", () => {
     const v1 = PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([0, 2, 3, 1])]);
     v1.schreierSims();
     expect(sympyStr(v1.schreierSims())).toBe('None');
   });
-  // a primitive result that no library call returned
-  //   A.base
-  //   => [0, 1]
-  it.todo("A.base");
-  // a primitive result that no library call returned
-  //   A.basic_transversals
-  //   => [{0: Permutation(3), 1: Permutation(3)(0, 1, 2), 2: Permutation(3)(0, 2, 1), 3: Permutation(0, 3, 1)}, {1: Permutation(3), 2: Permutation(1, 2, 3), 3: Permutation(1, 3, 2)}]
-  it.todo("A.basic_transversals");
+  it("A.base", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([0, 2, 3, 1])]).base)).toBe('[0, 1]');
+  });
+  it("A.basic_transversals", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([0, 2, 3, 1])]).basicTransversals)).toBe('[{0: Permutation(3), 1: Permutation(3)(0, 1, 2), 2: Permutation(3)(0, 2, 1), 3: Permutation(0, 3, 1)}, {1: Permutation(3), 2: Permutation(1, 2, 3), 3: Permutation(1, 3, 2)}]');
+  });
   it("G.order() (2)", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 3, 0, 1])]).order())).toBe('2');
   });
@@ -339,10 +334,9 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
     v1.schreierSims();
     expect(sympyStr(v1.schreierSims())).toBe('None');
   });
-  // a primitive result that no library call returned
-  //   G.basic_transversals
-  //   => [{1: Permutation(2), 2: Permutation(1, 2), 0: Permutation(2)(0, 1)}, {0: Permutation(2), 2: Permutation(0, 2)}]
-  it.todo("G.basic_transversals");
+  it("G.basic_transversals", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 1]), new Perm([1, 0, 2])]).basicTransversals)).toBe('[{1: Permutation(2), 2: Permutation(1, 2), 0: Permutation(2)(0, 1)}, {0: Permutation(2), 2: Permutation(0, 2)}]');
+  });
   // a primitive result that no library call returned
   //   G.schreier_vector(0)
   //   => [-1, None, 0, 1, None, 1, 0]
@@ -352,10 +346,9 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
     const v2 = new Perm([3, 2, 1, 0]);
     expect(sympyStr([v1, v2, at(PermutationGroup([v1, v2]).strongGens, 2)])).toBe('[Permutation(0, 1, 2, 3), Permutation(0, 3)(1, 2), Permutation(1, 3)]');
   });
-  // a primitive result that no library call returned
-  //   D.base
-  //   => [0, 1]
-  it.todo("D.base");
+  it("D.base", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([3, 2, 1, 0])]).base)).toBe('[0, 1]');
+  });
   it("P.order() == G.order()", () => {
     expect(sympyStr(Rational.of(8n, 1n, { gcd: 1n }).equals(8))).toBe('True');
   });
@@ -1068,10 +1061,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   //              _random_prec=_random_prec) == (base, strong_gens)
   //   => ([0, 1], [Permutation(0, 1, 2), Permutation(0, 2), Permutation(1, 2)])
   it.todo("test_schreier_sims_random:584");
-  // a primitive result that no library call returned
-  //   assert base == [0, 1, 2]
-  //   => [0, 1, 2]
-  it.todo("test_baseswap:593");
+  it("test_baseswap:593", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]).base)).toBe('[0, 1, 2]');
+  });
   it("test_baseswap:596", () => {
     expect(sympyStr([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])).toBe('[0, 2, 1]');
   });

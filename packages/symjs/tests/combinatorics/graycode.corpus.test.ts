@@ -200,7 +200,7 @@ describe("sympy/combinatorics/tests/test_graycode.py", () => {
   it("test_graycode:55", () => {
     expect(sympyStr(getSubsetFromBitstring(['a', 'b', 'c', 'd'], '1001'))).toBe('[\'a\', \'d\']');
   });
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   assert list(graycode_subsets(['a', 'b', 'c'])) == \
   //           [[], ['c'], ['b', 'c'], ['b'], ['a', 'b'], ['a', 'b', 'c'],
   //            ['a', 'c'], ['a']]

@@ -29,18 +29,16 @@ describe("doctests of sympy.logic.algorithms.dpll2", () => {
   it("l.num_learned_clauses", () => {
     expect(sympyStr(SATSolver.fromState({ clauses: [[2, -3], [1], [3, -3], [2, -2], [3, -2]], variables: 3, settings: [], variableSet: [false, false, false, false], sentinels: [[-3, [0, 2]], [-2, [3, 4]], [2, [0, 3]], [3, [2, 4]]], scores: [[-3, -2], [-2, -2], [-1, 0], [1, 0], [2, -2], [3, -2]], heap: [[-2, -3], [-2, 2], [-2, -2], [0, 1], [-2, 3], [0, -1]], learned: 0, levels: [{ decision: 0, flipped: false, settings: [] }], queue: [1], unsatisfied: false }).numLearnedClauses)).toBe('0');
   });
-  // a primitive result that no library call returned
-  //   l.clauses
-  //   => [[2, -3], [1], [3, -3], [2, -2], [3, -2]]
-  it.todo("l.clauses");
+  it("l.clauses", () => {
+    expect(sympyStr(SATSolver.fromState({ clauses: [[2, -3], [1], [3, -3], [2, -2], [3, -2]], variables: 3, settings: [], variableSet: [false, false, false, false], sentinels: [[-3, [0, 2]], [-2, [3, 4]], [2, [0, 3]], [3, [2, 4]]], scores: [[-3, -2], [-2, -2], [-1, 0], [1, 0], [2, -2], [3, -2]], heap: [[-2, -3], [-2, 2], [-2, -2], [0, 1], [-2, 3], [0, -1]], learned: 0, levels: [{ decision: 0, flipped: false, settings: [] }], queue: [1], unsatisfied: false }).clauses)).toBe('[[2, -3], [1], [3, -3], [2, -2], [3, -2]]');
+  });
   // a primitive result that no library call returned
   //   l.sentinels
   //   => defaultdict(<class 'set'>, {2: {0, 3}, -3: {0, 2}, 3: {2, 4}, -2: {3, 4}})
   it.todo("l.sentinels");
-  // a primitive result that no library call returned
-  //   l.clauses
-  //   => [[2, -3], [1], [3, -3], [2, -2], [3, -2], [3]]
-  it.todo("l.clauses (2)");
+  it("l.clauses (2)", () => {
+    expect(sympyStr(SATSolver.fromState({ clauses: [[2, -3], [1], [3, -3], [2, -2], [3, -2], [3]], variables: 3, settings: [], variableSet: [false, false, false, false], sentinels: [[-3, [0, 2]], [-2, [3, 4]], [2, [0, 3]], [3, [2, 4, 5]]], scores: [[-3, -2], [-2, -2], [-1, 0], [1, 0], [2, -2], [3, -1]], heap: [[-2, -3], [-2, 2], [-2, -2], [0, 1], [-2, 3], [0, -1]], learned: 1, levels: [{ decision: 0, flipped: false, settings: [] }], queue: [1], unsatisfied: false }).clauses)).toBe('[[2, -3], [1], [3, -3], [2, -2], [3, -2], [3]]');
+  });
   // a primitive result that no library call returned
   //   l.sentinels
   //   => defaultdict(<class 'set'>, {2: {0, 3}, -3: {0, 2}, 3: {2, 4, 5}, -2: {3, 4}})
@@ -53,10 +51,9 @@ describe("doctests of sympy.logic.algorithms.dpll2", () => {
   //   l.sentinels
   //   => defaultdict(<class 'set'>, {2: {0, 3}, -3: {0, 2}, 3: {2, 4}, -2: {3, 4}})
   it.todo("l.sentinels (3)");
-  // a primitive result that no library call returned
-  //   l.variable_set
-  //   => [False, True, False, False]
-  it.todo("l.variable_set (2)");
+  it("l.variable_set (2)", () => {
+    expect(sympyStr(SATSolver.fromState({ clauses: [[2, -3], [1], [3, -3], [2, -2], [3, -2]], variables: 3, settings: [1], variableSet: [false, true, false, false], sentinels: [[-3, [0, 2]], [-2, [3, 4]], [-1, []], [2, [0, 3]], [3, [2, 4]]], scores: [[-3, -2], [-2, -2], [-1, 0], [1, 0], [2, -2], [3, -2]], heap: [[-2, -3], [-2, 2], [-2, -2], [0, 1], [-2, 3], [0, -1]], learned: 0, levels: [{ decision: 0, flipped: false, settings: [1] }], queue: [], unsatisfied: false }).variableSet)).toBe('[False, True, False, False]');
+  });
   // a primitive result that no library call returned
   //   l.sentinels
   //   => defaultdict(<class 'set'>, {2: {0, 3}, -3: {0, 2}, 3: {2, 4}, -2: {3, 4}, -1: set()})

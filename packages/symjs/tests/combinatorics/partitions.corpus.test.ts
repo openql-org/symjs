@@ -35,10 +35,9 @@ describe("doctests of sympy.combinatorics.partitions", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   a.conjugate
-  //   => [5, 4, 3, 1, 1, 1]
-  it.todo("a.conjugate");
+  it("a.conjugate", () => {
+    expect(sympyStr(new IntegerPartition([6, 3, 3, 2, 1]).conjugate)).toBe('[5, 4, 3, 1, 1, 1]');
+  });
   // text that is not a string
   //   print(p.next_lex())
   //   => [4]
@@ -50,10 +49,9 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("a.members", () => {
     expect(sympyMatches([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], '(1, 2, 3, 4, 5)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   a.RGS
-  //   => (0, 0, 1, 2, 2)
-  it.todo("a.RGS");
+  it("a.RGS", () => {
+    expect(sympyMatches(new Partition([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).RGS, '(0, 0, 1, 2, 2)')).toBe(true);
+  });
   it("a + 1", () => {
     expect(sympyStr(new Partition([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).add(1))).toBe('Partition({3}, {4}, {5}, {1, 2})');
   });
@@ -222,14 +220,12 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
   it("test_partition:51", () => {
     expect(sympyStr(new Partition([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).rank)).toBe('3');
   });
-  // a primitive result that no library call returned
-  //   assert a.RGS == (0, 0, 0, 1)
-  //   => (0, 0, 0, 1)
-  it.todo("test_partition:53");
-  // a primitive result that no library call returned
-  //   assert b.RGS == (0, 0, 1, 1)
-  //   => (0, 0, 1, 1)
-  it.todo("test_partition:54");
+  it("test_partition:53", () => {
+    expect(sympyMatches(new Partition([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]).RGS, '(0, 0, 0, 1)')).toBe(true);
+  });
+  it("test_partition:54", () => {
+    expect(sympyMatches(new Partition([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).RGS, '(0, 0, 1, 1)')).toBe(true);
+  });
   it("test_integer_partition:59", () => {
     expect(() => new IntegerPartition([0, 1, 2])).toThrow(RangeError);
   });
@@ -242,10 +238,9 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
   it("test_integer_partition:67", () => {
     expect(sympyStr(new IntegerPartition([4, 3, 1]).integer)).toBe('8');
   });
-  // a primitive result that no library call returned
-  //   assert a.conjugate == [3, 2, 2, 1]
-  //   => [3, 2, 2, 1]
-  it.todo("test_integer_partition:68");
+  it("test_integer_partition:68", () => {
+    expect(sympyStr(new IntegerPartition([4, 3, 1]).conjugate)).toBe('[3, 2, 2, 1]');
+  });
   it("test_integer_partition:69", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
@@ -282,10 +277,9 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert IntegerPartition([1, 1, 3]).partition == [3, 1, 1]
-  //   => [3, 1, 1]
-  it.todo("test_integer_partition:94");
+  it("test_integer_partition:94", () => {
+    expect(sympyStr(new IntegerPartition([3, 1, 1]).partition)).toBe('[3, 1, 1]');
+  });
   it("test_integer_partition:96", () => {
     expect(() => randomIntegerPartition(-1)).toThrow(RangeError);
   });

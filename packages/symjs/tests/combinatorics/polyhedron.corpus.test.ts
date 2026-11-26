@@ -132,24 +132,25 @@ describe("doctests of sympy.combinatorics.polyhedron", () => {
     const [a, b, c, d, e, f, g, h] = symbols('a b c d e f g h');
     expect(sympyMatches([a, b, c, d, e, f, g, h], '(a, b, c, d, e, f, g, h)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   tetrahedron.array_form
-  //   => [0, 1, 2, 3]
-  it.todo("tetrahedron.array_form");
+  it("tetrahedron.array_form", () => {
+    const v1 = new Polyhedron([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [[0, 1, 2], [0, 2, 3], [0, 1, 3], [1, 2, 3]], [new Perm([0, 2, 3, 1]), new Perm([1, 2, 0, 3]), new Perm([3, 1, 0, 2]), new Perm([3, 0, 2, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]);
+    v1.rotate(new Perm([0, 1, 2, 3]));
+    expect(sympyStr(v1.arrayForm)).toBe('[0, 1, 2, 3]');
+  });
   it("tetrahedron.rotate(0)", () => {
     const v1 = new Polyhedron([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [[0, 1, 2], [0, 2, 3], [0, 1, 3], [1, 2, 3]], [new Perm([0, 2, 3, 1]), new Perm([1, 2, 0, 3]), new Perm([3, 1, 0, 2]), new Perm([3, 0, 2, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]);
     v1.rotate(new Perm([0, 2, 3, 1]));
     v1.rotate(0);
     expect(sympyStr(v1.rotate(0))).toBe('None');
   });
-  // a primitive result that no library call returned
-  //   tetrahedron.array_form
-  //   => [0, 2, 3, 1]
-  it.todo("tetrahedron.array_form (2)");
-  // a primitive result that no library call returned
-  //   tetrahedron.pgroup[0].array_form
-  //   => [0, 2, 3, 1]
-  it.todo("tetrahedron.pgroup[0].array_form");
+  it("tetrahedron.array_form (2)", () => {
+    const v1 = new Polyhedron([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [[0, 1, 2], [0, 2, 3], [0, 1, 3], [1, 2, 3]], [new Perm([0, 2, 3, 1]), new Perm([1, 2, 0, 3]), new Perm([3, 1, 0, 2]), new Perm([3, 0, 2, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]);
+    v1.rotate(new Perm([0, 2, 3, 1]));
+    expect(sympyStr(v1.arrayForm)).toBe('[0, 2, 3, 1]');
+  });
+  it("tetrahedron.pgroup[0].array_form", () => {
+    expect(sympyStr(new Perm([0, 2, 3, 1]).arrayForm)).toBe('[0, 2, 3, 1]');
+  });
   it("Polyhedron(corners, faces).edges", () => {
     const [a, b, c] = symbols('a b c');
     const v1 = new Polyhedron([a, b, c], [[0, 1, 2]], []);
@@ -259,14 +260,18 @@ describe("sympy/combinatorics/tests/test_polyhedron.py", () => {
   //   assert cube.corners != corners
   //   => (A, B, C, D, E, F, G, H)
   it.todo("test_polyhedron:49");
-  // a primitive result that no library call returned
-  //   assert cube.array_form == [7, 6, 4, 5, 3, 2, 0, 1]
-  //   => [7, 6, 4, 5, 3, 2, 0, 1]
-  it.todo("test_polyhedron:50");
-  // a primitive result that no library call returned
-  //   assert cube.cyclic_form == [[0, 7, 1, 6], [2, 4, 3, 5]]
-  //   => [[0, 7, 1, 6], [2, 4, 3, 5]]
-  it.todo("test_polyhedron:51");
+  it("test_polyhedron:50", () => {
+    const [A, B, C, D, E, F, G, H] = symbols('A B C D E F G H');
+    const v1 = new Polyhedron([A, B, C, D, E, F, G, H], [[0, 1, 2, 3], [0, 1, 5, 4], [0, 3, 7, 4], [1, 2, 6, 5], [2, 3, 7, 6], [4, 5, 6, 7]], [new Perm([7, 4, 5, 6, 3, 0, 1, 2]), new Perm([7, 6, 4, 5, 3, 2, 0, 1]), new Perm([5, 7, 4, 6, 1, 3, 0, 2]), new Perm([1, 3, 2, 0, 5, 7, 6, 4]), new Perm([0, 3, 1, 2, 4, 7, 5, 6]), new Perm([3, 1, 0, 2, 7, 5, 4, 6]), new Perm([1, 2, 0, 3, 5, 6, 4, 7]), new Perm([6, 5, 4, 7, 2, 1, 0, 3]), new Perm([4, 7, 6, 5, 0, 3, 2, 1]), new Perm([4, 6, 5, 7, 0, 2, 1, 3]), new Perm([7, 5, 6, 4, 3, 1, 2, 0]), new Perm([5, 4, 6, 7, 1, 0, 2, 3]), new Perm([4, 5, 7, 6, 0, 1, 3, 2]), new Perm([0, 1, 2, 3, 4, 5, 6, 7])]);
+    v1.rotate(new Perm([7, 6, 4, 5, 3, 2, 0, 1]));
+    expect(sympyStr(v1.arrayForm)).toBe('[7, 6, 4, 5, 3, 2, 0, 1]');
+  });
+  it("test_polyhedron:51", () => {
+    const [A, B, C, D, E, F, G, H] = symbols('A B C D E F G H');
+    const v1 = new Polyhedron([A, B, C, D, E, F, G, H], [[0, 1, 2, 3], [0, 1, 5, 4], [0, 3, 7, 4], [1, 2, 6, 5], [2, 3, 7, 6], [4, 5, 6, 7]], [new Perm([7, 4, 5, 6, 3, 0, 1, 2]), new Perm([7, 6, 4, 5, 3, 2, 0, 1]), new Perm([5, 7, 4, 6, 1, 3, 0, 2]), new Perm([1, 3, 2, 0, 5, 7, 6, 4]), new Perm([0, 3, 1, 2, 4, 7, 5, 6]), new Perm([3, 1, 0, 2, 7, 5, 4, 6]), new Perm([1, 2, 0, 3, 5, 6, 4, 7]), new Perm([6, 5, 4, 7, 2, 1, 0, 3]), new Perm([4, 7, 6, 5, 0, 3, 2, 1]), new Perm([4, 6, 5, 7, 0, 2, 1, 3]), new Perm([7, 5, 6, 4, 3, 1, 2, 0]), new Perm([5, 4, 6, 7, 1, 0, 2, 3]), new Perm([4, 5, 7, 6, 0, 1, 3, 2]), new Perm([0, 1, 2, 3, 4, 5, 6, 7])]);
+    v1.rotate(new Perm([7, 6, 4, 5, 3, 2, 0, 1]));
+    expect(sympyStr(v1.cyclicForm)).toBe('[[0, 7, 1, 6], [2, 4, 3, 5]]');
+  });
   it("test_polyhedron:53", () => {
     const [A, B, C, D, E, F, G, H] = symbols('A B C D E F G H');
     expect(sympyMatches([A, B, C, D, E, F, G, H], '(A, B, C, D, E, F, G, H)')).toBe(true);

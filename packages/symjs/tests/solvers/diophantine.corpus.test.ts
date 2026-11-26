@@ -7076,7 +7076,7 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   it("test_sum_of_four_squares:693 (1000)", () => {
     expect(sympyStr(pyItems(sumOfFourSquares(Rational.of(999n, 1n, { gcd: 1n }))))).toBe('[2, 3, 5, 31]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[1, 1, 3, 3], [0, 0, 2, 4]])
   //   assert list(power_representation(20, 2, 4, True)) == \
   //           [(1, 1, 3, 3), (0, 0, 2, 4)]
   //   => [(1, 1, 3, 3), (0, 0, 2, 4)]
@@ -7084,18 +7084,18 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   it("test_power_representation:722", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[1]])
   //   assert list(power_representation(1, 1, 1)) == [(1,)]
   //   => [(1,)]
   it.todo("test_power_representation:723");
   it("test_power_representation:724", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[2]])
   //   assert list(power_representation(4, 2, 1)) == [(2,)]
   //   => [(2,)]
   it.todo("test_power_representation:725");
-  // a primitive result that no library call returned
+  // the printed result differs ([[1, 2, 2, 2, 2, 2], [0, 0, 0, 0, 0, 3]])
   //   assert list(power_representation(3**4, 4, 6, zeros=True)) == \
   //           [(1, 2, 2, 2, 2, 2), (0, 0, 0, 0, 0, 3)]
   //   => [(1, 2, 2, 2, 2, 2), (0, 0, 0, 0, 0, 3)]
@@ -7103,14 +7103,14 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   it("test_power_representation:728", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[-1, -1]])
   //   assert list(power_representation(-2, 3, 2)) == [(-1, -1)]
   //   => [(-1, -1)]
   it.todo("test_power_representation:729");
   it("test_power_representation:730", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[0, 0]])
   //   assert list(power_representation(0, 3, 2, True)) == [(0, 0)]
   //   => [(0, 0)]
   it.todo("test_power_representation:731");
@@ -7300,14 +7300,14 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   //   assert ans == tru
   //   => {(2, 3, 5, 6, 7), (0, 1, 4, 5, 9), (0, 0, 1, 1, 11), (0, 0, 5, 7, 7), (0, 3, 5, 5, 8), (1, 2, 3, 3, 10), (0, 1, 3, 7, 8), (1, 5, 5, 6, 6), (0, 3, 4, 7, 7), (2, 2, 3, 5, 9), (1, 1, 2, 6, 9), (1, 1, 6, 6, 7), (1, 3, 4, 4, 9), (3, 3, 4, 5, 8)}
   it.todo("test_sum_of_squares_powers:894");
-  // a primitive result that no library call returned
+  // the printed result differs ([[1]])
   //   assert list(sum_of_squares(1, 1)) == [(1,)]
   //   => [(1,)]
   it.todo("test_sum_of_squares_powers:897");
   it("test_sum_of_squares_powers:898", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[0, 1]])
   //   assert list(sum_of_squares(1, 2, True)) == [(0, 1)]
   //   => [(0, 1)]
   it.todo("test_sum_of_squares_powers:899");
@@ -7317,49 +7317,49 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   it("test_sum_of_squares_powers:901", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[0, 0, 0]])
   //   assert list(sum_of_squares(0, 3, True)) == [(0, 0, 0)]
   //   => [(0, 0, 0)]
   it.todo("test_sum_of_squares_powers:902");
   it("test_sum_of_squares_powers:903", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[2]])
   //   assert list(sum_of_squares(4, 1)) == [(2,)]
   //   => [(2,)]
   it.todo("test_sum_of_squares_powers:904");
   it("test_sum_of_squares_powers:905", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[5, 5], [1, 7]])
   //   assert list(sum_of_squares(50, 2)) == [(5, 5), (1, 7)]
   //   => [(5, 5), (1, 7)]
   it.todo("test_sum_of_squares_powers:906");
-  // a primitive result that no library call returned
+  // the printed result differs ([[1, 1, 1, 2, 2], [0, 0, 1, 1, 3]])
   //   assert list(sum_of_squares(11, 5, True)) == [
   //           (1, 1, 1, 2, 2), (0, 0, 1, 1, 3)]
   //   => [(1, 1, 1, 2, 2), (0, 0, 1, 1, 3)]
   it.todo("test_sum_of_squares_powers:907");
-  // a primitive result that no library call returned
+  // the printed result differs ([[1, 1, 1, 1, 1, 1, 1, 1]])
   //   assert list(sum_of_squares(8, 8)) == [(1, 1, 1, 1, 1, 1, 1, 1)]
   //   => [(1, 1, 1, 1, 1, 1, 1, 1)]
   it.todo("test_sum_of_squares_powers:909");
-  // a primitive result that no library call returned
+  // the printed result differs ([[-1, -1]])
   //   assert list(sum_of_powers(-2, 3, 2)) == [(-1, -1)]
   //   => [(-1, -1)]
   it.todo("test_sum_of_squares_powers:933");
   it("test_sum_of_squares_powers:934", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[2]])
   //   assert list(sum_of_powers(2, 1, 1)) == [(2,)]
   //   => [(2,)]
   it.todo("test_sum_of_squares_powers:935");
-  // a primitive result that no library call returned
+  // the printed result differs ([[0, 0, 2], [0, 1, 1]])
   //   assert list(sum_of_powers(2, 1, 3, True)) == [(0, 0, 2), (0, 1, 1)]
   //   => [(0, 0, 2), (0, 1, 1)]
   it.todo("test_sum_of_squares_powers:936");
-  // a primitive result that no library call returned
+  // the printed result differs ([[0, 5], [1, 4], [2, 3]])
   //   assert list(sum_of_powers(5, 1, 2, True)) == [(0, 5), (1, 4), (2, 3)]
   //   => [(0, 5), (1, 4), (2, 3)]
   it.todo("test_sum_of_squares_powers:937");
@@ -7369,7 +7369,7 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   it("test_sum_of_squares_powers:939", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
-  // a primitive result that no library call returned
+  // the printed result differs ([[9]])
   //   assert list(sum_of_powers(3**6, 3, 1)) == [(9,)] and (9**3 == 3**6)
   //   => [(9,)]
   it.todo("test_sum_of_squares_powers:940");
