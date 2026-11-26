@@ -226,7 +226,7 @@ it('substitutes powers into Gaussians and exponential quadratic radicals', () =>
 
 it('retains unresolved substitutions when the change of variable still depends on x', () => {
   for (const source of [
-    '1/sqrt(1+sqrt(x**2+1))', 'sqrt(1+sqrt(a*x+1))', 'sqrt(1+sin(x)+sqrt(x+2))',
+    '1/sqrt(1+sqrt(x**2+1))', 'sqrt(1+sin(x)+sqrt(x+2))',
     'exp(x*log(x))', 'exp(x**2)*sqrt(1+exp(x**2))', 'sin(x)/log(x)',
   ]) {
     const f = parse(source);
@@ -242,7 +242,7 @@ it('reduces quadratic denominators with vanishing coefficients', () => {
 });
 
 it('preserves radicals outside the quadratic substitution and secants without a multiple angle', () => {
-  for (const f of [parse('sqrt(1+sqrt(x))'), parse('sec(x)*sin(x)')]) {
+  for (const f of [parse('sec(x)*sin(x)')]) {
     expect(sj.manualintegrate(f, x).equals(sj.integral(f, x))).toBe(true);
   }
 });
@@ -270,4 +270,9 @@ it('distributes an affine numerator over a repeated shifted quadratic after tryi
 
 it('retains the tangent substitution for a centered repeated quadratic', () => {
   expect(sj.manualintegrate(parse('1/(x**2+1)**2'), x).equals(parse('x/(2*x**2+2)+atan(x)/2'))).toBe(true);
+});
+
+it('substitutes with a separate case for a symbolic denominator that may vanish (SymPy substitution_rule)', () => {
+  expect(sstr(sj.manualintegrate(parse('sqrt(1+sqrt(x))'), x))).toBe('4*(sqrt(x) + 1)**(5/2)/5 - 4*(sqrt(x) + 1)**(3/2)/3');
+  expect(sstr(sj.manualintegrate(parse('sqrt(1+sqrt(a*x+1))'), x))).toBe('Piecewise((2*(2*(sqrt(a*x + 1) + 1)**(5/2)/5 - 2*(sqrt(a*x + 1) + 1)**(3/2)/3)/a, Ne(a, 0)), (sqrt(2)*x, True))');
 });

@@ -241,8 +241,6 @@ describe('results that differ from SymPy 1.14', () => {
     ["sj.integrate(P('sin(x**2)**2'), x)", () => sj.integrate(P('sin(x**2)**2'), x), "x/2 - sqrt(pi)*fresnelc(2*x/sqrt(pi))*gamma(1/4)/(16*gamma(5/4))", "-5*x*gamma(-5/4)/(8*gamma(-1/4)) + 5*sqrt(pi)*fresnelc(2*x/sqrt(pi))*gamma(-5/4)/(16*gamma(-1/4))"],
     ["sj.integrate(P('sin(x)*exp(x)*x'), x)", () => sj.integrate(P('sin(x)*exp(x)*x'), x), "x*(exp(x)*sin(x)/2 - exp(x)*cos(x)/2) + exp(x)*cos(x)/2", "x*exp(x)*sin(x)/2 - x*exp(x)*cos(x)/2 + exp(x)*cos(x)/2"],
     // not implemented in symjs (SymPy's result shown)
-    ["sj.integrate(P('log(x)**(1/2)*x'), x)", () => sj.integrate(P('log(x)**(1/2)*x'), x), "Integral(x*sqrt(log(x)), x)", "sqrt(2)*(sqrt(2)*x**2*sqrt(-log(x)) + sqrt(pi)*erfc(sqrt(2)*sqrt(-log(x)))/2)*sqrt(log(x))/(4*sqrt(-log(x)))"],
-    // not implemented in symjs (SymPy's result shown)
     ["sj.integrate(P('exp(a*x)*cos(3*x)'), x)", () => sj.integrate(P('exp(a*x)*cos(3*x)'), x), "Integral(exp(a*x)*cos(3*x), x)", "Piecewise((I*x*exp(-3*I*x)*sin(3*x)/2 + x*exp(-3*I*x)*cos(3*x)/2 + exp(-3*I*x)*sin(3*x)/6, Eq(a, -3*I)), (-I*x*exp(3*I*x)*sin(3*x)/2 + x*exp(3*I*x)*cos(3*x)/2 + exp(3*I*x)*sin(3*x)/6, Eq(a, 3*I)), (a*exp(a*x)*cos(3*x)/(a**2 + 9) + 3*exp(a*x)*sin(3*x)/(a**2 + 9), True))"],
     // not implemented in symjs (SymPy's result shown)
     ["sj.integrate(P('exp(x)*sinh(x)'), x)", () => sj.integrate(P('exp(x)*sinh(x)'), x), "Integral(exp(x)*sinh(x), x)", "x*exp(x)*sinh(x)/2 - x*exp(x)*cosh(x)/2 + exp(x)*sinh(x)/2"],
@@ -917,7 +915,7 @@ it('keeps singularities and zero slopes separate in elementary integration rules
   expect(integrate(f, x).subs(a, sj.mul(-1, b)).equals(sj.mul(x, sj.E))).toBe(true);
   const radical = P('sqrt(3*x**2-5)'), point = sj.rational(3, 2);
   expect(diff(integrate(radical, x), x).subs(x, point).toNumber()).toBeCloseTo(radical.subs(x, point).toNumber(), 10);
-  for (const source of ['sin(x**2)*sin(x)', 'sin(x**3)**2', 'cos(x**2)**4', 'x*acos(a*x)', 'sqrt(log(x))*x**2', 'li(1/x)']) {
+  for (const source of ['sin(x**2)*sin(x)', 'sin(x**3)**2', 'cos(x**2)**4', 'x*acos(a*x)', 'li(1/x)']) {
     const body = P(source);
     expect(integrate(body, x).equals(sj.integral(body, x))).toBe(true);
   }
@@ -1039,4 +1037,13 @@ describe('limit forms of integrate', () => {
     expect(() => integrate(x, [x, 'a', 1] as never)).toThrow(RangeError);
     expect(() => integrate(x, { conds: 'none' })).toThrow(RangeError);
   });
+});
+
+it('integrates by the substitutions of SymPy URule when the other rules fail', () => {
+  const x = new Sym('x');
+  // SymPy 1.14: u = x**2, then u = sqrt(u + 1)
+  expect(sstr(integrate(P('(x**2 + x/sqrt(1 + x**2))*(1 + x/(1 + x**2)/sqrt(1 + x**2))'), x, [0, 1]))).toBe('-35/12 + pi/8 + 5*sqrt(2)/2');
+  expect(sstr(integrate(P('x**3/(x**2*sqrt(x**2 + 1) + sqrt(x**2 + 1))'), x))).toBe('sqrt(x**2 + 1) + 1/sqrt(x**2 + 1)');
+  expect(sstr(integrate(P('log(x)**(1/2)*x'), x))).toBe('sqrt(2)*(sqrt(2)*x**2*sqrt(-log(x)) + sqrt(pi)*erfc(sqrt(2)*sqrt(-log(x)))/2)*sqrt(log(x))/(4*sqrt(-log(x)))');
+  expect(sstr(integrate(P('sqrt(log(x))*x**2'), x))).toBe('sqrt(3)*(sqrt(3)*x**3*sqrt(-log(x)) + sqrt(pi)*erfc(sqrt(3)*sqrt(-log(x)))/2)*sqrt(log(x))/(9*sqrt(-log(x)))');
 });

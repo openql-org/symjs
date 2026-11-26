@@ -15,12 +15,13 @@
 import { isNegative, isPositive, isNonZero, isReal } from '../core/assumptions';
 import { lcm } from '../core/numbers';
 import { at, defined, getOrThrow } from '../core/guard';
-import { Ne, piecewise } from '../core/logic';
+import { Eq, Ne, piecewise } from '../core/logic';
 import { asIndependent, asNumerDenom, isRationalFunction } from '../core/methods';
 import type { ExprLike } from '../core/nodes';
-import { Add, Derivative, Expr, Dummy, Fn, Integral, Mul, Piecewise, Pow, Rational, S, Special, Sym, impl } from '../core/nodes';
+import { Add, Derivative, Expr, Dummy, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, impl } from '../core/nodes';
+import { NotImplementedError } from '../core/errors';
 import { add, exp, mul, pow, sqrt, sympify } from '../core/ops';
-import { mapBottomUp, preorderTraversal, subs, xreplace } from '../core/traverse';
+import { freeSymbols, mapBottomUp, preorderTraversal, subs, xreplace } from '../core/traverse';
 import { asin, atan, cos, cosh, fn, log, sin, sinh, tan } from '../functions/elementary/elementary';
 import { asinh } from '../functions/elementary/trigext';
 import { diff } from '../calculus/diff';
@@ -357,7 +358,46 @@ export function manualintegrate(f: ExprLike, x: Sym): Expr {
     const expanded = expandMul(e);
     if (expanded instanceof Add) return manualintegrate(expanded, x);
   }
+  if (result instanceof Integral) return substitutionRule(e, x) ?? result;
   return result;
+}
+
+const hasIntegral = (e: Expr): boolean => [...preorderTraversal(e)].some((t) => t instanceof Integral);
+
+/** The nesting of substitutionRule, bounded because each substitution integrates again. */
+let substitutionDepth = 0;
+
+/**
+ * SymPy URule: the first substitution u = g(x) from findSubstitutions whose integrand in u has an
+ * antiderivative, written back in x.
+ */
+function substitutionRule(e: Expr, x: Sym): Expr | undefined {
+  if (substitutionDepth >= 2) return undefined;
+  const u = new Dummy('u');
+  substitutionDepth++;
+  try {
+    for (const [candidate, constant, integrand] of findSubstitutions(e, x, u)) {
+      const primitive = manualintegrate(integrand, u);
+      if (hasIntegral(primitive)) continue;
+      const generic = mul(constant, subs(primitive, [[u, candidate]]));
+      // a symbolic denominator of the constant that may vanish gives its own case
+      const [, denominator] = asNumerDenom(constant);
+      if (freeSymbols(denominator).size === 0) return generic;
+      const cases: [Expr, Expr][] = [];
+      for (const factor of denominator instanceof Mul ? denominator.args : [denominator]) {
+        if (isNonZero(factor) === true) continue;
+        const degenerate = manualintegrate(manualSubs(e, factor, 0), x);
+        if (!hasIntegral(degenerate)) cases.push([degenerate, Eq(factor, 0)]);
+      }
+      // SymPy manualintegrate: with two parts, the generic one comes first
+      const [only] = cases;
+      if (cases.length === 1 && only !== undefined && only[1] instanceof Rel) return piecewise([generic, Ne(only[1].lhs, only[1].rhs)], [only[0], true]);
+      return piecewise(...cases, [generic, true]);
+    }
+    return undefined;
+  } finally {
+    substitutionDepth--;
+  }
 }
 
 /** Degree in an affine base, retaining nested powers on their original branches. */
@@ -515,7 +555,14 @@ export function findSubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Exp
   for (const candidate of preorderTraversal(e)) {
     if (candidate.equals(x) || !candidate.has(x) || seen.has(candidate.key)) continue;
     seen.add(candidate.key);
-    const derivative = manualDiff(candidate, x);
+    let derivative: Expr;
+    try {
+      derivative = manualDiff(candidate, x);
+    } catch (error) {
+      // a user-defined node without a derivative is not a substitution
+      if (error instanceof NotImplementedError) continue;
+      throw error;
+    }
     if (isZero(derivative)) continue;
     const transformed = cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
     if (transformed.has(x) || transformed.equals(subs(e, [[x, u]]))) continue;
