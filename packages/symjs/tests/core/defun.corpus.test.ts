@@ -1871,7 +1871,7 @@ describe("sympy/core/tests/test_function.py", () => {
   });
   it("test_unhandled:912", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(diff(diff(new AppliedUndef('f', [x, y]), x, 1), y, z))).toBe('Derivative(f(x, y), x, (y, z))');
+    expect(sympyStr(diff(diff(new AppliedUndef('f', [x, y]), x, 1), [y, z]))).toBe('Derivative(f(x, y), x, (y, z))');
   });
   it("test_unhandled:913", () => {
     const [x, y] = symbols('x y');
@@ -2031,7 +2031,7 @@ describe("sympy/core/tests/test_function.py", () => {
   it("test_order_could_be_zero:1205", () => {
     const [y, x] = symbols('y x');
     const n = new Sym('n', { integer: true, nonnegative: true });
-    expect(sympyStr(diff(y, x, n))).toBe('Piecewise((y, Eq(n, 0)), (0, True))');
+    expect(sympyStr(diff(y, [x, n]))).toBe('Piecewise((y, Eq(n, 0)), (0, True))');
   });
   // a result object that did not come from the library
   //   assert f == f2
@@ -2150,7 +2150,7 @@ describe("sympy/core/tests/test_function.py", () => {
   });
   it("test_issue_15084_13166:1315", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(diff(new AppliedUndef('f', [x, new AppliedUndef('g', [x])]), new AppliedUndef('g', [x]), y))).toBe('Derivative(f(x, g(x)), (g(x), y))');
+    expect(sympyStr(diff(new AppliedUndef('f', [x, new AppliedUndef('g', [x])]), [new AppliedUndef('g', [x]), y]))).toBe('Derivative(f(x, g(x)), (g(x), y))');
   });
   it("test_issue_15084_13166:1317", () => {
     const x = new Sym('x');
@@ -2182,7 +2182,7 @@ describe("sympy/core/tests/test_function.py", () => {
   });
   it("test_Derivative__new__:1341", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(diff(diff(diff(diff(new AppliedUndef('f', [x, y]), y, 1), x, z), y, 1), x, 1))).toBe('Derivative(f(x, y), (x, z + 1), (y, 2))');
+    expect(sympyStr(diff(diff(diff(diff(new AppliedUndef('f', [x, y]), y, 1), [x, z]), y, 1), x, 1))).toBe('Derivative(f(x, y), (x, z + 1), (y, 2))');
   });
   it("test_Derivative__new__:1343", () => {
     const x = new Sym('x');

@@ -1049,7 +1049,7 @@ describe('function classes and permutations (SymPy 1.14 test_pretty)', () => {
 
 it('prints symbolic derivative orders in pretty output', () => {
   const [x, n] = sj.symbols('x n');
-  expect(pretty(sj.SymFunction('f')(x).diff(x, n))).toContain('n');
+  expect(pretty(sj.SymFunction('f')(x).diff([x, n]))).toContain('n');
 });
 
 it('prints symbolic ranges, partitions and registered fallback forms', () => {

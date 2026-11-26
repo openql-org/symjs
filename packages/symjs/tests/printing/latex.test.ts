@@ -860,7 +860,7 @@ it('separates compound Levi-Civita indices and groups powers', () => {
 it('prints symbolic derivative orders in LaTeX', () => {
   const [x, n] = sj.symbols('x n');
   const f = sj.SymFunction('f')(x);
-  expect(latex(f.diff(x, n))).toContain('^{n}');
+  expect(latex(f.diff([x, n]))).toContain('^{n}');
 });
 
 // Replay the serialized algebraic objects that the expression-only test generator cannot reconstruct.

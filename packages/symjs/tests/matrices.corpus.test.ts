@@ -389,7 +389,7 @@ describe("sympy/matrices/tests/test_domains.py", () => {
   //   => DomainMatrix({0: {0: ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), 1: ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)}, 1: {0: ANP([MPQ(3,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), 1: ANP([MPQ(4,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)}}, (2, 2), QQ<sqrt(2)>)
   it.todo("test_Matrix_to_DM:109");
   it("test_Matrix_to_DM:113", () => {
-    expect(() => toDM(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]), { domain: QQ, field: true })).toThrow(TypeError);
+    expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).toDM({ domain: QQ, field: true })).toThrow(TypeError);
   });
 });
 

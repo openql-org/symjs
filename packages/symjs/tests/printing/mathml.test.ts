@@ -296,7 +296,7 @@ it('prints the zero vector as a bold hatted zero', () => {
 
 it('prints symbolic derivative orders in both MathML forms', () => {
   const [x, n] = sj.symbols('x n');
-  const d = sj.SymFunction('f')(x).diff(x, n);
+  const d = sj.SymFunction('f')(x).diff([x, n]);
   expect(mathml(d)).toContain('<degree><ci>n</ci></degree>');
   expect(mathml(d, { printer: 'presentation' })).toContain('<mi>n</mi>');
 });

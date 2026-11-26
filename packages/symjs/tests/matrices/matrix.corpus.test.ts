@@ -3923,15 +3923,15 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   });
   it("test_nonvectorJacobian:2185", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => jacobian(Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))], [new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]), Matrix.of([[x], [y], [z]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))], [new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]).jacobian(Matrix.of([[x], [y], [z]]))).toThrow(TypeError);
   });
   it("test_nonvectorJacobian:2188", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => jacobian(Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]), Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]).jacobian(Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
   });
   it("test_nonvectorJacobian:2189", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => jacobian(Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]), Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]).jacobian(Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
   });
   it("test_vec:2195", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]]).cols)).toBe('1');
@@ -4372,7 +4372,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   //   => None
   it.todo("test_errors:2664");
   it("test_errors:2665", () => {
-    expect(() => dot(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+    expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]).dot(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
   });
   it.fails("test_errors:2666", () => {
     expect(() => dot(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), false, 'maths')).toThrow(ShapeError);

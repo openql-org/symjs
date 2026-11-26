@@ -268,7 +268,9 @@ describe('partial derivatives without a formula', () => {
 it('validates differentiation variables before evaluating a derivative', () => {
   for (const v of [rational(2), rational(1, 2), sin(x), mul(x, y), pow(x, 2), sj.add(x, 1), Derivative(sj.cos(x), x), Derivative(f(f(x)), x)]) {
     expect(() => diff(f(x), v)).toThrow(RangeError);
-    expect(diff(f(x), v, 0)).toEqual(f(x));
+    // SymPy: an integer is a count, which cannot come first
+    if (v.key === rational(2).key) expect(() => diff(f(x), v, 0)).toThrow(RangeError);
+    else expect(diff(f(x), v, 0)).toEqual(f(x));
   }
   const fx = f(x);
   expect(String(diff(pow(fx, 2), fx))).toBe('2*f(x)');
@@ -351,12 +353,12 @@ it('keeps unknown derivative orders and evaluates orders of atomic symbols', asy
   const [x, y, n] = s.symbols('x y n');
   const p = s.symbol('p', { integer: true, positive: true });
   const f = s.SymFunction('f')(x, y);
-  expect(String(f.diff(x, n))).toBe('Derivative(f(x, y), (x, n))');
-  expect(String(x.diff(x, n))).toBe('Piecewise((x, Eq(n, 0)), (1, Eq(n, 1)), (0, True))');
-  expect(String(y.diff(x, n))).toBe('Piecewise((y, Eq(n, 0)), (0, True))');
+  expect(String(f.diff([x, n]))).toBe('Derivative(f(x, y), (x, n))');
+  expect(String(x.diff([x, n]))).toBe('Piecewise((x, Eq(n, 0)), (1, Eq(n, 1)), (0, True))');
+  expect(String(y.diff([x, n]))).toBe('Piecewise((y, Eq(n, 0)), (0, True))');
   expect(y.diff(x, p)).toBe(s.S.Zero);
-  expect(String(s.doit(f.diff(x, n).subs(n, 2)))).toBe('Derivative(f(x, y), (x, 2))');
-  expect(f.diff(x, n).key).toBe(s.derivative(f, [[x, n]]).key);
+  expect(String(s.doit(f.diff([x, n]).subs(n, 2)))).toBe('Derivative(f(x, y), (x, 2))');
+  expect(f.diff([x, n]).key).toBe(s.derivative(f, [[x, n]]).key);
 });
 
 it('treats a symbol in a bound summand as independent', async () => {

@@ -4300,15 +4300,15 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   });
   it("test_nonvectorJacobian:1432", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => jacobian(Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))], [new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]), Matrix.of([[x], [y], [z]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))], [new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]).jacobian(Matrix.of([[x], [y], [z]]))).toThrow(TypeError);
   });
   it("test_nonvectorJacobian:1435", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => jacobian(Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]), Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]).jacobian(Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
   });
   it("test_nonvectorJacobian:1436", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => jacobian(Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]), Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[new Pow(E, new Add([x, y, z])), new Pow(E, new Add([x, y, z]))]]).jacobian(Matrix.of([[x, y], [x, z]]))).toThrow(TypeError);
   });
   it("test_vec:1442", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]]).cols)).toBe('1');
@@ -4796,7 +4796,7 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   //   => None
   it.todo("test_errors:1934");
   it("test_errors:1935", () => {
-    expect(() => dot(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+    expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]).dot(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
   });
   it.fails("test_errors:1936", () => {
     expect(() => dot(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), false, 'maths')).toThrow(ShapeError);
@@ -6604,7 +6604,7 @@ describe("sympy/matrices/tests/test_solvers.py", () => {
     expect(() => upperTriangularSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(ShapeError);
   });
   it("test_upper_triangular_solve:268", () => {
-    expect(() => upperTriangularSolve(Matrix.of([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]).upperTriangularSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
   });
   it("test_upper_triangular_solve:276", () => {
     const [x, y] = symbols('x y');
@@ -6614,7 +6614,7 @@ describe("sympy/matrices/tests/test_solvers.py", () => {
     expect(sympyStr(upperTriangularSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n })]])))).toBe('Matrix([[2, 4], [3, 8]])');
   });
   it("test_diagonal_solve:281", () => {
-    expect(() => diagonalSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]]).diagonalSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
   });
   it("test_diagonal_solve:284", () => {
     const [x, y] = symbols('x y');
@@ -6622,7 +6622,7 @@ describe("sympy/matrices/tests/test_solvers.py", () => {
   });
   it("test_diagonal_solve:287", () => {
     const [x, y] = symbols('x y');
-    expect(() => diagonalSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.of([[x, y], [y, x]]))).toThrow(TypeError);
+    expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]).diagonalSolve(Matrix.of([[x, y], [y, x]]))).toThrow(TypeError);
   });
   it("test_pinv_solve:293", () => {
     expect(sympyStr(pinvSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(7n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(12n, 1n, { gcd: 1n })], [Rational.of(13n, 1n, { gcd: 1n })]])))).toBe('Matrix([[-43/26], [71/26]])');

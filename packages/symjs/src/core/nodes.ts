@@ -333,6 +333,7 @@ export interface Impl {
   subs(e: Expr, s: Substitution): Expr;
   xreplace(e: Expr, s: Substitution): Expr;
   diff(e: Expr, x: Expr, n: ExprLike): Expr;
+  diffVariables(e: Expr, ...variables: (Expr | number | bigint | readonly [Expr, ExprLike])[]): Expr;
   coeff(e: Expr, x: ExprLike, n: number, right: boolean): Expr;
   expand(e: Expr): Expr;
   simplify(e: Expr): Expr;
@@ -894,15 +895,15 @@ export abstract class Expr {
     return impl.subs(this, a);
   }
   /**
-   * Computes the nth derivative with respect to `x`, as in {@link diff}.
+   * Differentiates with respect to the given variables, as {@link diff} does: each variable may be
+   * followed by its count (`e.diff(x, 2, y)`), or given with it as a pair (`e.diff([x, n])`).
    *
-   * @param x - The variable.
-   * @param n - The order.
+   * @param variables - The variables, each optionally followed by its count, or `[variable, count]` pairs.
    * @returns The derivative.
    * @see SymPy `sympy.core.expr.Expr.diff`
    */
-  diff(x: Expr, n: ExprLike = 1): Expr {
-    return impl.diff(this, x, n);
+  diff(...variables: (Expr | number | bigint | readonly [Expr, ExprLike])[]): Expr {
+    return impl.diffVariables(this, ...variables);
   }
   /**
    * Computes the limit as `z` approaches `z0`, as in {@link limit}.

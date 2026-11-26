@@ -4274,7 +4274,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   });
   it("test_round:2048", () => {
     const x = new Sym('x');
-    expect(() => round(x)).toThrow(TypeError);
+    expect(() => x.round()).toThrow(TypeError);
   });
   it("test_round:2052", () => {
     const unicode = pprintUseUnicode(false);

@@ -613,13 +613,12 @@ export class QuaternionNode extends ExtensionExpr {
   /**
    * The derivative of each coefficient.
    *
-   * @param x - Variable of differentiation.
-   * @param n - Order of differentiation.
+   * @param variables - The variables of differentiation, each optionally followed by its count, or `[variable, count]` pairs.
    * @returns The derivative.
    * @see SymPy `sympy.algebras.quaternion.Quaternion.diff`
    */
-  override diff(x: Expr, n = 1): QuaternionNode {
-    return fromArgs(this.args.map((e) => impl.diff(e, x, n)));
+  override diff(...variables: (Expr | number | bigint | readonly [Expr, ExprLike])[]): QuaternionNode {
+    return fromArgs(this.args.map((e) => impl.diffVariables(e, ...variables)));
   }
   /**
    * Differentiates the four coefficients individually.

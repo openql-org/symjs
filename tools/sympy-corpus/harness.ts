@@ -2076,7 +2076,9 @@ function rootsDict(rs: Expr[]): JsDict {
 }
 
 function diffArgs(e: Expr, rest: unknown[], evaluate = true): Expr {
-  const differentiate = (expression: Expr, variable: Expr, order: sj.ExprLike = 1): Expr => sj.diff(expression, variable, order);
+  // a count that is not a number goes with its variable as a pair: diff(f, x, n) takes n as another variable
+  const differentiate = (expression: Expr, variable: Expr, order: sj.ExprLike = 1): Expr =>
+    typeof order === 'number' || typeof order === 'bigint' || order instanceof sj.Rational ? sj.diff(expression, variable, order) : sj.diff(expression, [variable, order]);
   if (!rest.length) {
     const fs = [...sj.freeSymbols(e)].filter((s) => s instanceof Sym);
     if (fs.length !== 1) throw new Unsupported('diff variable');

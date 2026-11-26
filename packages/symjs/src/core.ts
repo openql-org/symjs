@@ -258,28 +258,75 @@ import { booleanCalculus } from './core/boolalg';
 export { fdiff } from './calculus/diff';
 
 /**
- * Differentiates an expression `order` times with respect to `x`; Boolean
- * functions of binary symbols are differentiated as Boolean derivatives. A
- * derivative that cannot be computed is returned as a `Derivative`.
+ * Differentiates an expression with respect to the given variables, as SymPy's `diff(f, *symbols)`:
+ * each variable may be followed by an integer count (`diff(f, x, 2, y)`), or given with its count
+ * as a pair (`diff(f, [x, n])`, also for a symbolic count; a symbol after a variable is another
+ * variable); without variables an expression of one free
+ * symbol is differentiated once with respect to it. Boolean functions of binary symbols are
+ * differentiated as Boolean derivatives. A derivative that cannot be computed is returned as a
+ * `Derivative`.
  *
  * @param ex - The expression to differentiate.
- * @param x - The variable.
- * @param order - The order of the derivative.
+ * @param variables - The variables, each optionally followed by its count, or `[variable, count]` pairs.
  * @returns The derivative.
+ * @throws RangeError when no variable is given for an expression without exactly one free symbol, or a count comes first.
  * @see SymPy `sympy.core.function.diff`
  * @example
  * ```ts
  * import { diff, ex, SymFunction, symbols } from '@symjs/symjs';
  *
- * const [x, y] = symbols('x y');
+ * const [x, y, n] = symbols('x y n');
  * const f = SymFunction('f');
  * diff(ex`sin(x)`, x); // => cos(x)
  * diff(f(x), x, 3); // => Derivative(f(x), (x, 3))
- * diff(diff(ex`sin(x)*cos(y)`, x, 2), y, 2); // => sin(x)*cos(y)
+ * diff(ex`sin(x)*cos(y)`, x, 2, y, 2); // => sin(x)*cos(y)
+ * diff(ex`x**3*y**2`, x, y); // => 6*x**2*y
+ * diff(ex`x**3`); // => 3*x**2
+ * diff(f(x), [x, n]); // => Derivative(f(x), (x, n))
  * ```
  */
-export function diff(ex: ExprLikeT, x: ExprNode, order: ExprLikeT = 1): ExprNode {
+export function diff(ex: ExprLikeT, ...variables: DiffVariable[]): ExprNode {
   const e = sympifyFn(ex);
+  let result = e;
+  for (const [x, order] of diffSteps(e, variables)) result = diffOnce(result, x, order);
+  return result;
+}
+
+/** A variable of {@link diff}, the count of the variable before it, or a `[variable, count]` pair. */
+export type DiffVariable = ExprNode | number | bigint | readonly [ExprNode, ExprLikeT];
+
+const isDiffPair = (v: DiffVariable): v is readonly [ExprNode, ExprLikeT] => Array.isArray(v);
+
+/** The variables of SymPy's diff arguments with their counts. */
+function diffSteps(e: ExprNode, variables: readonly DiffVariable[]): [ExprNode, ExprLikeT][] {
+  if (variables.length === 0) {
+    const free = [...e.freeSymbols()];
+    const [only] = free;
+    if (free.length !== 1 || only === undefined) throw new RangeError('diff: specify the differentiation variables of an expression without exactly one free symbol');
+    return [[only, 1]];
+  }
+  const steps: [ExprNode, ExprLikeT][] = [];
+  let counted = true;
+  for (const v of variables) {
+    if (isDiffPair(v)) {
+      const [x, n] = v;
+      steps.push([x, n]);
+      counted = true;
+    } else if (v instanceof ExprClass && !(v instanceof RationalNode && v.isInteger)) {
+      // SymPy Derivative: only an integer is a count; any other expression is a variable
+      steps.push([v, 1]);
+      counted = false;
+    } else {
+      const last = steps.at(-1);
+      if (last === undefined || counted) throw new RangeError('diff: a count must follow a variable');
+      last[1] = v;
+      counted = true;
+    }
+  }
+  return steps;
+}
+
+function diffOnce(e: ExprNode, x: ExprNode, order: ExprLikeT): ExprNode {
   if (e.kind === 'BoolOp' || e.kind === 'Extension') {
     const count = sympifyFn(order);
     if (count instanceof RationalNode && count.isInteger && count.p > 0n && count.p <= BigInt(globalThis.Number.MAX_SAFE_INTEGER)) {
@@ -289,7 +336,8 @@ export function diff(ex: ExprLikeT, x: ExprNode, order: ExprLikeT = 1): ExprNode
   }
   return scalarDiff(e, x, order);
 }
-impl.diff = diff;
+impl.diff = diffOnce;
+impl.diffVariables = diff;
 export {
   FunctionHead,
   SymFunction,

@@ -7839,12 +7839,12 @@ describe("sympy/core/tests/test_diff.py", () => {
   it("test_diff_nth_derivative:130", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true });
-    expect(sympyStr(diff(new AppliedUndef('f', [x]), x, n))).toBe('Derivative(f(x), (x, n))');
+    expect(sympyStr(diff(new AppliedUndef('f', [x]), [x, n]))).toBe('Derivative(f(x), (x, n))');
   });
   it("test_diff_nth_derivative:132", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true });
-    expect(sympyStr(diff(x, x, n))).toBe('Piecewise((x, Eq(n, 0)), (1, Eq(n, 1)), (0, True))');
+    expect(sympyStr(diff(x, [x, n]))).toBe('Piecewise((x, Eq(n, 0)), (1, Eq(n, 1)), (0, True))');
   });
   it("test_diff_nth_derivative:133", () => {
     const [x, y] = symbols('x y');

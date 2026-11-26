@@ -207,7 +207,7 @@ it('distinguishes native tuples from lists and symbolic Tuple nodes', () => {
 
 it('preserves symbolic derivative counts in expression representations', () => {
   const [x, n] = sj.symbols('x n');
-  expect(srepr(sj.SymFunction('f')(x).diff(x, n))).toContain("(Symbol('x'), Symbol('n'))");
+  expect(srepr(sj.SymFunction('f')(x).diff([x, n]))).toContain("(Symbol('x'), Symbol('n'))");
 });
 
 // Replay the serialized algebraic objects that the expression-only test generator cannot reconstruct.

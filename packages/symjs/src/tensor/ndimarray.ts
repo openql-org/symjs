@@ -49,6 +49,8 @@ import { IdxNode } from './idx';
 import type { Kind } from '../core/kind';
 import { ArrayKindNode, BooleanKind, NumberKind, UndefinedKind } from '../core/kind';
 
+const isPair = (v: unknown): v is readonly [Expr, ExprLike] => Array.isArray(v);
+
 // ---- inputs -------------------------------------------------------------------
 
 /** An element of an array given as input (booleans become true and false). */
@@ -712,11 +714,17 @@ export abstract class NDimArray extends ExtensionExpr {
    * @throws TypeError when a count precedes the first differentiation variable or no differentiation variable is supplied.
    * @see SymPy `sympy.tensor.array.ndim_array.NDimArray.diff`
    */
-  override diff(...spec: (Expr | number | undefined)[]): NDimArray {
+  override diff(...spec: (Expr | number | bigint | readonly [Expr, ExprLike] | undefined)[]): NDimArray {
     const pairs: [Expr, number][] = [];
-    for (const s of spec) {
-      if (s === undefined) continue;
-      if (typeof s === 'number') {
+    for (const item of spec) {
+      if (item === undefined) continue;
+      const s = typeof item === 'bigint' ? Number(item) : item;
+      if (isPair(s)) {
+        const [v, count] = s;
+        const n = typeof count === 'number' ? count : typeof count === 'bigint' ? Number(count) : count instanceof Rational && count.isInteger ? Number(count.p) : NaN;
+        if (!Number.isInteger(n) || n < 0) throw new RangeError('diff: counts must be non-negative integers');
+        pairs.push([v, n]);
+      } else if (typeof s === 'number') {
         if (pairs.length === 0) throw new TypeError('diff: a count must follow a variable');
         if (!Number.isInteger(s) || s < 0) throw new RangeError('diff: counts must be non-negative integers');
         at(pairs, pairs.length - 1)[1] += s - 1;

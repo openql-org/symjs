@@ -667,7 +667,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
     expect(() => upperTriangularSolve(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(ShapeError);
   });
   it("test_upper_triangular_solve:706", () => {
-    expect(() => upperTriangularSolve(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
+    expect(() => new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).upperTriangularSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
   });
   it("test_upper_triangular_solve:717", () => {
     const [a, b, d, u, v, w, x] = symbols('a b d u v w x');
