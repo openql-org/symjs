@@ -1125,16 +1125,22 @@ export interface SolveOptions {
   implicit?: boolean;
   /** Simplify the solutions (default `true`). */
   simplify?: boolean;
+  /** For a system: always give the solutions as an array of `ExprMap`s (SymPy `dict=True`). */
+  dict?: boolean;
 }
 
 /**
- * Solves the equation `e = 0` (or `Eq(lhs, rhs)`) for one unknown. The
- * solutions are sorted as in SymPy; an equation without solutions gives an
- * empty array. Systems of equations are solved by `solveSystem` and
- * `linsolve`, and solution sets in a domain by `solveset`.
+ * Solves the equation `e = 0` (or `Eq(lhs, rhs)`) for one unknown, or a system of equations, as SymPy's
+ * `solve` does. For one equation and one unknown the solutions are sorted as in SymPy, and an equation
+ * without solutions gives an empty array. For a system (an array of equations, or the unknowns given
+ * as an array) the result has SymPy's forms: an `ExprMap` from the unknowns to their values for a
+ * linear system (free unknowns stay out of it), the solutions as arrays of values in the order of the
+ * unknowns for a nonlinear system with the unknowns given, and `ExprMap`s without them; `dict: true`
+ * always gives an array of `ExprMap`s, and an inconsistent system an empty array. Solution sets in a
+ * domain are given by `solveset`.
  *
- * @param e - The expression equal to zero, or an `Eq`.
- * @param x - The unknown; by default the only free symbol of `e`.
+ * @param e - The expression equal to zero, or an `Eq`; or the equations of a system.
+ * @param x - The unknown (by default the only free symbol of `e`), or the unknowns of a system.
  * @param opts - See {@link SolveOptions}.
  * @returns The solutions.
  * @see SymPy `sympy.solvers.solvers.solve`
@@ -1142,17 +1148,83 @@ export interface SolveOptions {
  * ```ts
  * import { Eq, ex, solve, symbols } from '@symjs/symjs';
  *
- * const [x] = symbols('x');
+ * const [x, y] = symbols('x y');
  * solve(ex`x - 3`, x); // => [3]
  * solve(Eq(x, 3), x); // => [3]
  * solve(ex`x**2 - 4`); // => [-2, 2]
+ * solve([ex`x + y - 3`, ex`x - y - 1`], [x, y]); // => {x: 2, y: 1}
+ * solve([ex`x + y - 3`, ex`x - y - 1`], x, y); // => {x: 2, y: 1}
+ * solve([ex`x**2 - y`, ex`x - 1`], [x, y]); // => [[1, 1]]
+ * solve([ex`x + y - 3`], [x, y]); // => {x: 3 - y}
  * ```
  */
-export function solve(e: ExprLike, x?: Expr, opts: SolveOptions = {}): Expr[] {
+export function solve(e: ExprLike, x?: Expr, opts?: SolveOptions): Expr[];
+export function solve(system: ExprLike | readonly ExprLike[], symbols: Expr | readonly Expr[] | undefined, opts: SolveOptions & { dict: true }): ExprMap<Expr>[];
+export function solve(system: readonly ExprLike[], symbols?: Expr | readonly Expr[], opts?: SolveOptions): SolveSystemResult;
+export function solve(system: ExprLike, symbols: readonly Expr[], opts?: SolveOptions): SolveSystemResult;
+export function solve(system: readonly ExprLike[], ...symbols: Expr[]): SolveSystemResult;
+export function solve(e: ExprLike | readonly ExprLike[], ...rest: (Expr | readonly Expr[] | SolveOptions | undefined)[]): Expr[] | SolveSystemResult {
+  const [first] = rest;
+  const options = rest.find(isSolveOptions) ?? {};
+  const listed = isExprList(first) ? first : undefined;
+  if (!isEquationList(e) && listed === undefined && options.dict !== true) return solveSingle(e, first instanceof Expr ? first : undefined, options);
+  const symbols = listed ?? rest.filter((v): v is Expr => v instanceof Expr);
+  if (!isEquationList(e) && options.dict !== true) return solveInSymbols(e, symbols, options);
+  return solveEquations(isEquationList(e) ? e : [e], symbols, options, symbols.length > 0);
+}
+
+/** The forms of SymPy's solve for a system: a map for a linear system, value arrays or maps otherwise. */
+export type SolveSystemResult = ExprMap<Expr> | Expr[][] | ExprMap<Expr>[];
+
+const isEquationList = (v: ExprLike | readonly ExprLike[]): v is readonly ExprLike[] => Array.isArray(v);
+const isExprList = (v: unknown): v is readonly Expr[] => Array.isArray(v);
+const isSolveOptions = (v: unknown): v is SolveOptions & { dict?: boolean } => v !== null && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Expr);
+
+/** SymPy solve of one equation with the unknowns given as a list. */
+function solveInSymbols(e: ExprLike, symbols: readonly Expr[], opts: SolveOptions): Expr[] | SolveSystemResult {
+  const [only] = symbols;
+  if (symbols.length <= 1) return solveSingle(e, only, opts);
+  if (new Set(symbols.map((v) => v.key)).size !== symbols.length) throw new RangeError('solve: duplicate symbols');
+  const equation = asEquation(e);
+  // other free symbols make the unknowns undetermined coefficients
+  if ([...equation.freeSymbols()].some((s) => !symbols.some((v) => v.key === s.key))) {
+    const coefficients = solveUndeterminedCoeffs(equation, symbols);
+    const [solution] = coefficients;
+    if (coefficients.length === 1 && solution !== undefined) return new ExprMap(symbols.map((v, i) => [v, at(solution, i)] as [Expr, Expr]));
+  }
+  return solveForSymbols(equation, symbols, opts).map((row) => symbols.map((v) => row.get(v) ?? v));
+}
+
+/** SymPy solve of a list of equations (solvers._solve_system and the shape of its result). */
+function solveEquations(input: readonly ExprLike[], given: readonly Expr[], opts: SolveOptions & { dict?: boolean }, symbolsGiven: boolean): SolveSystemResult {
+  if (new Set(given.map((v) => v.key)).size !== given.length) throw new RangeError('solve: duplicate symbols');
+  const items = input.map((v) => sympify(v));
+  if (items.some((v) => v instanceof BoolAtom && !v.value)) return [];
+  // SymPy drops the equations that are true and those independent of the unknowns
+  const eqs = items.filter((v) => !(v instanceof BoolAtom)).map(asEquation).filter((v) => !given.length || given.some((s) => v.has(s)));
+  const vars = given.length ? [...given] : solveVariables(eqs);
+  if (!eqs.length || !vars.length) return [];
+  const check = opts.check !== false;
+  const asMaps = (rows: readonly (readonly Expr[])[]): ExprMap<Expr>[] => rows.map((row) => new ExprMap(vars.map((v, i) => [v, at(row, i)] as [Expr, Expr]).filter(([v, value]) => v.key !== value.key)));
+  const syms = vars.filter((v): v is Sym => v instanceof Sym);
+  if (syms.length === vars.length && linearEqToMatrix(eqs, syms)) {
+    const solution = nonlinsolve(eqs, vars, { check })[0];
+    if (solution === undefined) return [];
+    const map = at(asMaps([solution]), 0);
+    return opts.dict === true ? [map] : map;
+  }
+  const solutions = nonlinsolve(eqs, vars, { check });
+  if (opts.dict === true || !symbolsGiven) return asMaps(solutions);
+  if (solutions.length === 1 && isLinearSolveSystem(eqs, vars)) return at(asMaps(solutions), 0);
+  return solutions;
+}
+
+/** solve for one equation and one unknown. */
+function solveSingle(e: ExprLike, x?: Expr, opts: SolveOptions = {}): Expr[] {
   if (opts.cubics === false && !noCubics) {
     noCubics = true;
     try {
-      return solve(e, x, { ...opts, cubics: undefined });
+      return solveSingle(e, x, { ...opts, cubics: undefined });
     } finally {
       noCubics = false;
     }

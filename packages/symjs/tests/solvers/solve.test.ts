@@ -1078,3 +1078,29 @@ it('uses the symbolic residual if concrete evaluation is unavailable', async () 
 it('expands principal logarithms to expose a common generator', () => {
   expect(show(solve(parse('sqrt(log(x))-log(sqrt(x))'), x))).toBe('[1, exp(4)]');
 });
+
+describe('solve of systems (SymPy result forms)', () => {
+  const [x, y, a, b] = sj.symbols('x y a b');
+  const s = (v: unknown): string => sj.sstr(v as never);
+  it('gives a map for a linear system, with the unknowns as an array or separate arguments', () => {
+    expect(s(sj.solve([sj.Eq(x.add(y), 3), sj.Eq(x.sub(y), 1)], [x, y]))).toBe('{x: 2, y: 1}');
+    expect(s(sj.solve([sj.ex`x + y - 3`, sj.ex`x - y - 1`], x, y))).toBe('{x: 2, y: 1}');
+    expect(s(sj.solve([sj.ex`x + y - 3`, sj.ex`x - y - 1`]))).toBe('{x: 2, y: 1}');
+    expect(s(sj.solve([sj.ex`x + y - 3`], [x, y]))).toBe('{x: 3 - y}');
+    expect(s(sj.solve([sj.ex`x + y - 3`, sj.ex`x + y - 1`], [x, y]))).toBe('[]');
+    expect(s(sj.solve([sj.ex`x + y - 3`, sj.ex`x - y - 1`], [x, y], { dict: true }))).toBe('[{x: 2, y: 1}]');
+  });
+  it('gives value arrays for a nonlinear system with the unknowns, maps without them', () => {
+    expect(s(sj.solve([sj.ex`x**2 - y`, sj.ex`x - 1`], [x, y]))).toBe('[[1, 1]]');
+    expect(s(sj.solve([sj.ex`x**2 + y**2 - 1`, sj.ex`x - y`], [x, y]))).toBe('[[-sqrt(2)/2, -sqrt(2)/2], [sqrt(2)/2, sqrt(2)/2]]');
+    expect(s(sj.solve([sj.ex`x**2 + y**2 - 1`, sj.ex`x - y`]))).toBe('[{x: -sqrt(2)/2, y: -sqrt(2)/2}, {x: sqrt(2)/2, y: sqrt(2)/2}]');
+    expect(s(sj.solve([sj.ex`x - 1`, sj.S.false], [x]))).toBe('[]');
+  });
+  it('solves one equation for a list of unknowns', () => {
+    expect(s(sj.solve(sj.ex`x**2 - 1`, [x]))).toBe('[-1, 1]');
+    expect(s(sj.solve(sj.ex`x + y - 3`, [x, y]))).toBe('[[3 - y, y]]');
+    expect(s(sj.solve(sj.ex`a*x + b - 2*x - 3`, [a, b]))).toBe('{a: 2, b: 3}');
+    expect(() => sj.solve([sj.ex`x + y`], [x, x])).toThrow(RangeError);
+    expect(() => sj.solve(sj.ex`x + y`, [x, x])).toThrow(RangeError);
+  });
+});
