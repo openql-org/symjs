@@ -21,6 +21,7 @@ import { at, defined, first } from '../core/guard';
 import { decomposePower } from './exprtools';
 import { asNumerDenom } from '../core/methods';
 import type { PolynomialDomainOptions } from '../polys/sympoly';
+import { isExpr, splitVariadic, type Variadic } from '../core/variadic';
 
 const negExponent = (x: Expr): boolean => {
   // SymPy fraction: exponents known to be negative go to the denominator
@@ -177,6 +178,34 @@ function radicalContentRatio(n: Expr, d: Expr): Expr | undefined {
 }
 
 /**
+ * An expression written as a polynomial in the generators: its expanded terms grouped by their
+ * monomials in the generators, with the coefficients in the other symbols collected (SymPy
+ * `Poly(e, *gens).as_expr()`). An expression that is not a polynomial in them is returned unchanged.
+ * @internal
+ */
+export function asPolyIn(e: ExprLike, gens: readonly Expr[]): Expr {
+  const input = sympify(e);
+  if (!gens.length) return input;
+  const isGen = (b: Expr): boolean => gens.some((g) => g.key === b.key);
+  const groups = new Map<string, [Expr, Expr[]]>();
+  const expanded = expand(input);
+  for (const term of expanded instanceof Add ? expanded.args : [expanded]) {
+    const monomial: Expr[] = [], coefficient: Expr[] = [];
+    for (const f of term instanceof Mul ? term.args : [term]) {
+      const [base, exponent] = f instanceof Pow ? [f.base, f.exp] : [f, S.One];
+      if (isGen(base) && exponent instanceof Rational && exponent.isInteger && exponent.p > 0n) monomial.push(f);
+      else if (gens.some((g) => f.has(g))) return input;
+      else coefficient.push(f);
+    }
+    const m = mul(...monomial);
+    const group = groups.get(m.key) ?? [m, []];
+    group[1].push(mul(...coefficient));
+    groups.set(m.key, group);
+  }
+  return add(...[...groups.values()].map(([m, cs]) => mul(add(...cs), m)));
+}
+
+/**
  * Puts a rational function in the canonical form `p/q`, with `p` and `q`
  * expanded polynomials without common factors. The polynomials are taken over
  * the generators of the expression (symbols, functions, radicals, ...) with
@@ -184,7 +213,9 @@ function radicalContentRatio(n: Expr, d: Expr): Expr | undefined {
  * `PolyElement.cancel` does.
  *
  * @param ex - The expression.
- * @param opts - The coefficient domain, as for {@link factor}.
+ * @param args - The generators (an array, or separate arguments as in SymPy's `cancel(f, *gens)`):
+ *   `p` and `q` are then written as polynomials in them, with the coefficients in the other symbols
+ *   grouped; then the options: the coefficient domain, as for {@link factor}.
  * @returns The cancelled expression.
  * @see SymPy `sympy.polys.polytools.cancel`
  * @example
@@ -193,9 +224,16 @@ function radicalContentRatio(n: Expr, d: Expr): Expr | undefined {
  *
  * cancel(ex`(2*x**2 - 2)/(x**2 - 2*x + 1)`); // => (2*x + 2)/(x - 1)
  * cancel(ex`x/2 + 1`); // => x/2 + 1
+ * cancel(ex`(x**2*y - y)/(x + 1)`, ex`y`); // => y*(x - 1)
  * ```
  */
-export function cancel(ex: ExprLike, opts: PolynomialDomainOptions & { greedy?: boolean } = {}): Expr {
+export function cancel(ex: ExprLike, ...args: Variadic<Expr, PolynomialDomainOptions & { greedy?: boolean }>): Expr {
+  const [generators, opts = {}] = splitVariadic(args, isExpr);
+  if (generators.length) {
+    // SymPy: p and q as polynomials in the generators, their coefficients in the other symbols grouped
+    const [p, q] = asNumerDenom(cancel(ex, opts));
+    return mul(asPolyIn(p, generators), pow(asPolyIn(q, generators), -1));
+  }
   const input = sympify(ex);
   if (input instanceof Rel) return input;
   if (input instanceof Piecewise) return piecewise(...input.pairs.map(([value, condition]) => [cancel(value, opts), condition] as const));

@@ -42,6 +42,29 @@ describe('generators as separate arguments', () => {
   });
 });
 
+describe('gcd, lcm and cancel in the given generators (SymPy *gens)', () => {
+  it('write the result as a polynomial in the generators', () => {
+    expect(s(sj.gcd(ex`x*y**2 + x*y`, ex`x*y`, x))).toBe('x*y');
+    expect(s(sj.lcm(ex`x*y**2 + x*y`, ex`x*y`, x))).toBe('x*(y**2 + y)');
+    expect(s(sj.gcd(ex`x**2*y - y`, ex`x*y - y`, y))).toBe('y*(x - 1)');
+    expect(s(sj.lcm(ex`x**2*y - y`, ex`x*y - y`, y))).toBe('y*(x**2 - 1)');
+    expect(s(sj.lcm(ex`2*x**2*y + 2*x*y`, ex`4*x*y**2`, y))).toBe('y**2*(4*x**2 + 4*x)');
+    expect(s(sj.lcm(ex`2*x**2*y + 2*x*y`, ex`4*x*y**2`, [x]))).toBe('4*x**2*y**2 + 4*x*y**2');
+    expect(s(sj.gcd(ex`x**2 - 1`, ex`x - 1`, { domain: 'QQ' }))).toBe('x - 1');
+    expect(s(sj.gcdList([ex`x*y`, ex`x**2*y`], x))).toBe('x*y');
+    expect(s(sj.lcmList([ex`x*y**2 + x*y`, ex`x*y`], x))).toBe('x*(y**2 + y)');
+  });
+  it('cancel', () => {
+    expect(s(sj.cancel(ex`(x**2*y**2 + 2*x*y**2 + y**2)/(x*y + y)`, y))).toBe('y*(x + 1)');
+    expect(s(sj.cancel(ex`(x**2*y - y)/(x + 1)`, y))).toBe('y*(x - 1)');
+    expect(s(sj.cancel(ex`(x**2*y - y)/(x + 1)`, x, y))).toBe('x*y - y');
+    expect(s(sj.cancel(ex`(2*x*y + 2*y)/(4*y)`, x))).toBe('x/2 + 1/2');
+    expect(s(sj.cancel(ex`(2*x + 2*y)/(x*y)`, y))).toBe('(2*x + 2*y)/(x*y)');
+    // not a polynomial in the generator: unchanged
+    expect(s(sj.cancel(ex`sin(x)/x + 1`, x))).toBe(s(sj.cancel(ex`sin(x)/x + 1`)));
+  });
+});
+
 describe('optional generators and SymPy argument shapes', () => {
   it('finds the generator of a univariate polynomial', () => {
     expect(s(sj.roots(ex`x**2 - 1`))).toBe('{-1: 1, 1: 1}');

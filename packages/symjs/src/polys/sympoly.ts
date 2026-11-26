@@ -29,7 +29,7 @@ import { diff } from '../calculus/diff';
 import { str } from '../printing/str';
 import { expand as expandFull, expand_power_exp, expandMul as expand } from '../simplify/expand';
 import { sqrtdenest } from '../simplify/sqrtdenest';
-import { cancel, fraction, together } from '../simplify/rational';
+import { asPolyIn, cancel, fraction, together } from '../simplify/rational';
 import { decomposePower, keepCoeff } from '../simplify/exprtools';
 import { modInverse, rationalFromFloat } from '../core/numberutils';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
@@ -3827,7 +3827,9 @@ const gensFor = (...fs: Expr[]): Expr[] => {
  *
  * @param f - Polynomial to operate on.
  * @param g - Second polynomial operand.
- * @param opts - Set `domain` or `modulus` to choose the coefficient domain and `symmetric` for signed residues.
+ * @param args - The generators (an array, or separate arguments as in SymPy): the result is then a
+ *   polynomial in them, with the coefficients in the other symbols grouped; then the options: set
+ *   `domain` or `modulus` to choose the coefficient domain and `symmetric` for signed residues.
  * @returns The greatest common divisor.
  * @see SymPy `sympy.polys.polytools.gcd`
  * @example
@@ -3835,9 +3837,13 @@ const gensFor = (...fs: Expr[]): Expr[] => {
  * import { ex, gcd } from '@symjs/symjs';
  *
  * gcd(ex`x**2 - 1`, ex`x**2 - 3*x + 2`); // => x - 1
+ * gcd(ex`x**2*y - y`, ex`x*y - y`, ex`y`); // => y*(x - 1)
  * ```
  */
-export function polyGcd(f: Poly | ExprLike, g: Poly | ExprLike, opts: PolynomialDomainOptions = {}): Expr {
+export function polyGcd(f: Poly | ExprLike, g: Poly | ExprLike, ...args: Variadic<Expr, PolynomialDomainOptions>): Expr {
+  const [generators, opts = {}] = splitVariadic(args, isExpr);
+  // SymPy gcd(f, g, *gens): the result as a polynomial in the generators
+  if (generators.length) return asPolyIn(polyGcd(f, g, opts), generators);
   if (opts.extension !== undefined) {
     const vars = varsFor(toExpr(f), toExpr(g));
     return Poly.from(toExpr(f), vars, { extension: opts.extension }).gcd(Poly.from(toExpr(g), vars, { extension: opts.extension })).asExpr();
@@ -3859,7 +3865,9 @@ export function polyGcd(f: Poly | ExprLike, g: Poly | ExprLike, opts: Polynomial
  *
  * @param f - Polynomial to operate on.
  * @param g - Second polynomial operand.
- * @param opts - Set `domain` or `modulus` to choose the coefficient domain and `symmetric` for signed residues.
+ * @param args - The generators (an array, or separate arguments as in SymPy): the result is then a
+ *   polynomial in them, with the coefficients in the other symbols grouped; then the options: set
+ *   `domain` or `modulus` to choose the coefficient domain and `symmetric` for signed residues.
  * @returns The LCM.
  * @see SymPy `sympy.polys.polytools.lcm`
  * @example
@@ -3867,9 +3875,13 @@ export function polyGcd(f: Poly | ExprLike, g: Poly | ExprLike, opts: Polynomial
  * import { ex, lcm } from '@symjs/symjs';
  *
  * lcm(ex`x**2 - 1`, ex`x**2 - 3*x + 2`); // => x**3 - 2*x**2 - x + 2
+ * lcm(ex`x*y**2 + x*y`, ex`x*y`, ex`x`); // => x*(y**2 + y)
  * ```
  */
-export function polyLcm(f: Poly | ExprLike, g: Poly | ExprLike, opts: PolynomialDomainOptions = {}): Expr {
+export function polyLcm(f: Poly | ExprLike, g: Poly | ExprLike, ...args: Variadic<Expr, PolynomialDomainOptions>): Expr {
+  const [generators, opts = {}] = splitVariadic(args, isExpr);
+  // SymPy lcm(f, g, *gens): the result as a polynomial in the generators
+  if (generators.length) return asPolyIn(polyLcm(f, g, opts), generators);
   if (opts.extension !== undefined) {
     const vars = varsFor(toExpr(f), toExpr(g));
     return Poly.from(toExpr(f), vars, { extension: opts.extension }).lcm(Poly.from(toExpr(g), vars, { extension: opts.extension })).asExpr();
@@ -4669,6 +4681,7 @@ export function invert(fIn: Poly | ExprLike, gIn: Poly | ExprLike, ...gens: Expr
  * Computes the GCD of the sequence, using zero for empty input.
  *
  * @param seq - Sequence of polynomials.
+ * @param gensIn - The generators, as an array or separate arguments (SymPy): the result is then a polynomial in them.
  * @returns The common divisor.
  * @see SymPy `sympy.polys.polytools.gcd_list`
  * @example
@@ -4678,15 +4691,17 @@ export function invert(fIn: Poly | ExprLike, gIn: Poly | ExprLike, ...gens: Expr
  * gcdList([ex`x**3 - 1`, ex`x**2 - 1`, ex`x**2 - 3*x + 2`]); // => x - 1
  * ```
  */
-export function gcdList(seq: readonly (Poly | ExprLike)[]): Expr {
+export function gcdList(seq: readonly (Poly | ExprLike)[], ...gensIn: (Expr | readonly Expr[])[]): Expr {
   const [first, ...rest] = seq;
-  return first === undefined ? S.Zero : rest.reduce<Expr>((acc, f) => polyGcd(acc, f), toExpr(first));
+  const result = first === undefined ? S.Zero : rest.reduce<Expr>((acc, f) => polyGcd(acc, f), toExpr(first));
+  return asPolyIn(result, gensIn.flat());
 }
 
 /**
  * Computes the LCM of the sequence, using one for empty input.
  *
  * @param seq - Sequence of polynomials.
+ * @param gensIn - The generators, as an array or separate arguments (SymPy): the result is then a polynomial in them.
  * @returns The common multiple.
  * @see SymPy `sympy.polys.polytools.lcm_list`
  * @example
@@ -4696,9 +4711,10 @@ export function gcdList(seq: readonly (Poly | ExprLike)[]): Expr {
  * lcmList([ex`x**3 - 1`, ex`x**2 - 1`, ex`x**2 - 3*x + 2`]); // => x**5 - x**4 - 2*x**3 - x**2 + x + 2
  * ```
  */
-export function lcmList(seq: readonly (Poly | ExprLike)[]): Expr {
+export function lcmList(seq: readonly (Poly | ExprLike)[], ...gensIn: (Expr | readonly Expr[])[]): Expr {
   const [first, ...rest] = seq;
-  return first === undefined ? S.One : rest.reduce<Expr>((acc, f) => polyLcm(acc, f), toExpr(first));
+  const result = first === undefined ? S.One : rest.reduce<Expr>((acc, f) => polyLcm(acc, f), toExpr(first));
+  return asPolyIn(result, gensIn.flat());
 }
 
 /**
