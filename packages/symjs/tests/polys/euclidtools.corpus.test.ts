@@ -144,10 +144,10 @@ describe("doctests of sympy.polys.euclidtools", () => {
     const v1 = new PolyRing([x], ZZ, 'lex').dupInnerGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, x + 1, x - 2)')).toBe(true);
   });
-  // a result object that did not come from the library
-  //   R.dup_inner_subresultants(x**2 + 1, x**2 - 1)
-  //   => ([x**2 + 1, x**2 - 1, -2], [1, 1, 4])
-  it.todo("R.dup_inner_subresultants(x**2 + 1, x**2 - 1)");
+  it("R.dup_inner_subresultants(x**2 + 1, x**2 - 1)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupInnerSubresultants(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), []))), '([x**2 + 1, x**2 - 1, -2], [1, 1, 4])')).toBe(true);
+  });
   it("R.dup_invert(f, g)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], QQ, 'lex').dupInvert(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), x)), []))))).toBe('-4/3');
@@ -156,10 +156,10 @@ describe("doctests of sympy.polys.euclidtools", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupLcm(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), []))))).toBe('x**3 - 2*x**2 - x + 2');
   });
-  // a result object that did not come from the library
-  //   R.dup_prs_resultant(x**2 + 1, x**2 - 1)
-  //   => (4, [x**2 + 1, x**2 - 1, -2])
-  it.todo("R.dup_prs_resultant(x**2 + 1, x**2 - 1)");
+  it("R.dup_prs_resultant(x**2 + 1, x**2 - 1)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupPrsResultant(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), []))), '(4, [x**2 + 1, x**2 - 1, -2])')).toBe(true);
+  });
   it("R.dup_qq_heu_gcd(f, g)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(3n, 2n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(7n, 4n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(x, mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])));
@@ -238,18 +238,21 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const v3 = dupPrimitivePrs(v1, v2);
     expect(sympyStr([v1, v2, at(v3, 2), at(v3, 3), at(v3, 4), at(v3, 5)])).toBe('[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, -5*x**4 + x**2 - 3, 13*x**2 + 25*x - 49, 4663*x - 6150, 1]');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dup_resultant(0, 0) == 0
-  //   => 0
-  it.todo("test_dup_subresultants:87");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_resultant(1, 0) == 0
-  //   => 0
-  it.todo("test_dup_subresultants:89");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_resultant(0, 1) == 0
-  //   => 0
-  it.todo("test_dup_subresultants:90");
+  it("test_dup_subresultants:87", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dup_subresultants:89", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupResultant(v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dup_subresultants:90", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))))).toBe('0');
+  });
   it("test_dup_subresultants:100", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
@@ -309,42 +312,51 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupResultant(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(8n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), []))))).toBe('-1');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_resultant(0, 0) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:158");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_collins_resultant(0, 0) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:160");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_qq_collins_resultant(0, 0) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:161");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_resultant(1, 0) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:163");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_resultant(1, 0) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:164");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_resultant(1, 0) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:165");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_resultant(0, 1) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:167");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_collins_resultant(0, 1) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:169");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_qq_collins_resultant(0, 1) == 0
-  //   => 0
-  it.todo("test_dmp_subresultants:170");
+  it("test_dmp_subresultants:158", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:160", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpZzCollinsResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:161", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpQqCollinsResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:163", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpResultant(v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:164", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpResultant(v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:165", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpResultant(v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:167", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:169", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpZzCollinsResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_subresultants:170", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpQqCollinsResultant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))))).toBe('0');
+  });
   it("test_dmp_subresultants:180", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
@@ -394,10 +406,11 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const [x, t] = symbols('x t');
     expect(sympyStr(new PolyRing([x], ZZ.polyRing(t), 'lex').dupResultant(new PolyRing([x], ZZ.polyRing(t), 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ.polyRing(t), 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-10n, 1n, { gcd: 1n }), t, x]), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), t, new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(20n, 1n, { gcd: 1n }), t, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []))))).toBe('2930944*t**6 + 2198208*t**4 + 549552*t**2 + 45796');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dup_discriminant(0) == 0
-  //   => 0
-  it.todo("test_dup_discriminant:236");
+  it("test_dup_discriminant:236", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupDiscriminant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
   it("test_dup_discriminant:237", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupDiscriminant(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []))))).toBe('1');
@@ -418,14 +431,16 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupDiscriminant(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(30n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []))))).toBe('-220289699947514112');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_discriminant(0) == 0
-  //   => 0
-  it.todo("test_dmp_discriminant:248");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_discriminant(0) == 0
-  //   => 0
-  it.todo("test_dmp_discriminant:252");
+  it("test_dmp_discriminant:248", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dmpDiscriminant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_discriminant:252", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpDiscriminant(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
   it("test_dmp_discriminant:253", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpDiscriminant(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, []))))).toBe('0');
@@ -466,118 +481,174 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const [x, y, z, u, v] = symbols('x y z u v');
     expect(sympyStr(new PolyRing([x, y, z, u, v], ZZ, 'lex').dmpDiscriminant(new PolyRing([x, y, z, u, v], ZZ, 'lex').fromExpr(xreplace(new Add([v, new Mul([u, x]), new Mul([y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([z, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))))).toBe('-27*y**2*v**2 + 18*y*z*u*v - 4*y*u**3 - 4*z**3*v + z**2*u**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (0, 0, 0)
-  //   => (0, 0, 0)
-  it.todo("test_dup_gcd:278");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (0, 0, 0)
-  //   => (0, 0, 0)
-  it.todo("test_dup_gcd:278 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, 0)
-  //   => (2, 1, 0)
-  it.todo("test_dup_gcd:281");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, 0)
-  //   => (2, 1, 0)
-  it.todo("test_dup_gcd:281 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, -1, 0)
-  //   => (2, -1, 0)
-  it.todo("test_dup_gcd:284");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, -1, 0)
-  //   => (2, -1, 0)
-  it.todo("test_dup_gcd:284 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 0, -1)
-  //   => (2, 0, -1)
-  it.todo("test_dup_gcd:287");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 0, -1)
-  //   => (2, 0, -1)
-  it.todo("test_dup_gcd:287 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2*x + 4, 0, 1)
-  //   => (2*x + 4, 0, 1)
-  it.todo("test_dup_gcd:290");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2*x + 4, 0, 1)
-  //   => (2*x + 4, 0, 1)
-  it.todo("test_dup_gcd:290 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2*x + 4, 1, 0)
-  //   => (2*x + 4, 1, 0)
-  it.todo("test_dup_gcd:293");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2*x + 4, 1, 0)
-  //   => (2*x + 4, 1, 0)
-  it.todo("test_dup_gcd:293 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, 1)
-  //   => (2, 1, 1)
-  it.todo("test_dup_gcd:296");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, 1)
-  //   => (2, 1, 1)
-  it.todo("test_dup_gcd:296 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, -1, 1)
-  //   => (2, -1, 1)
-  it.todo("test_dup_gcd:299");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, -1, 1)
-  //   => (2, -1, 1)
-  it.todo("test_dup_gcd:299 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, -1)
-  //   => (2, 1, -1)
-  it.todo("test_dup_gcd:302");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, -1)
-  //   => (2, 1, -1)
-  it.todo("test_dup_gcd:302 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, -1, -1)
-  //   => (2, -1, -1)
-  it.todo("test_dup_gcd:305");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, -1, -1)
-  //   => (2, -1, -1)
-  it.todo("test_dup_gcd:305 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 1)
-  //   => (1, x**2 + 2*x + 1, 1)
-  it.todo("test_dup_gcd:308");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 1)
-  //   => (1, x**2 + 2*x + 1, 1)
-  it.todo("test_dup_gcd:308 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 2)
-  //   => (1, x**2 + 2*x + 1, 2)
-  it.todo("test_dup_gcd:311");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 2)
-  //   => (1, x**2 + 2*x + 1, 2)
-  it.todo("test_dup_gcd:311 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, x**2 + 2*x + 1, 1)
-  //   => (2, x**2 + 2*x + 1, 1)
-  it.todo("test_dup_gcd:314");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, x**2 + 2*x + 1, 1)
-  //   => (2, x**2 + 2*x + 1, 1)
-  it.todo("test_dup_gcd:314 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, x**2 + 2*x + 1)
-  //   => (2, 1, x**2 + 2*x + 1)
-  it.todo("test_dup_gcd:317");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_zz_heu_gcd(f, g) == R.dup_rr_prs_gcd(f, g) == (2, 1, x**2 + 2*x + 1)
-  //   => (2, 1, x**2 + 2*x + 1)
-  it.todo("test_dup_gcd:317 (2)");
+  it("test_dup_gcd:278", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:278 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:281", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:281 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:284", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:284 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:287", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+  });
+  it("test_dup_gcd:287 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+  });
+  it("test_dup_gcd:290", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:290 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:293", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:293 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+  });
+  it("test_dup_gcd:296", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:296 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:299", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:299 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:302", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+  });
+  it("test_dup_gcd:302 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+  });
+  it("test_dup_gcd:305", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+  });
+  it("test_dup_gcd:305 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+  });
+  it("test_dup_gcd:308", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:308 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:311", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+  });
+  it("test_dup_gcd:311 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+  });
+  it("test_dup_gcd:314", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:314 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dup_gcd:317", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+  });
+  it("test_dup_gcd:317 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+  });
   it("test_dup_gcd:320", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
@@ -663,118 +734,174 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2945748836994210856960n, 1n, { gcd: 1n }), new Mul([Rational.of(1317378933230047068160n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(269116466014453760n, 1n, { gcd: 1n }), new Mul([Rational.of(120352542776360960n, 1n, { gcd: 1n }), x])]), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(120352542776360960*x + 269116466014453760, 10946, 1)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (0, 0, 0)
-  //   => (0, 0, 0)
-  it.todo("test_dmp_gcd:419");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (0, 0, 0)
-  //   => (0, 0, 0)
-  it.todo("test_dmp_gcd:419 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, 0)
-  //   => (2, 1, 0)
-  it.todo("test_dmp_gcd:422");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, 0)
-  //   => (2, 1, 0)
-  it.todo("test_dmp_gcd:422 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, -1, 0)
-  //   => (2, -1, 0)
-  it.todo("test_dmp_gcd:425");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, -1, 0)
-  //   => (2, -1, 0)
-  it.todo("test_dmp_gcd:425 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 0, -1)
-  //   => (2, 0, -1)
-  it.todo("test_dmp_gcd:428");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 0, -1)
-  //   => (2, 0, -1)
-  it.todo("test_dmp_gcd:428 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2*x + 4, 0, 1)
-  //   => (2*x + 4, 0, 1)
-  it.todo("test_dmp_gcd:431");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2*x + 4, 0, 1)
-  //   => (2*x + 4, 0, 1)
-  it.todo("test_dmp_gcd:431 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2*x + 4, 1, 0)
-  //   => (2*x + 4, 1, 0)
-  it.todo("test_dmp_gcd:434");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2*x + 4, 1, 0)
-  //   => (2*x + 4, 1, 0)
-  it.todo("test_dmp_gcd:434 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, 1)
-  //   => (2, 1, 1)
-  it.todo("test_dmp_gcd:437");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, 1)
-  //   => (2, 1, 1)
-  it.todo("test_dmp_gcd:437 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, -1, 1)
-  //   => (2, -1, 1)
-  it.todo("test_dmp_gcd:440");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, -1, 1)
-  //   => (2, -1, 1)
-  it.todo("test_dmp_gcd:440 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, -1)
-  //   => (2, 1, -1)
-  it.todo("test_dmp_gcd:443");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, -1)
-  //   => (2, 1, -1)
-  it.todo("test_dmp_gcd:443 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, -1, -1)
-  //   => (2, -1, -1)
-  it.todo("test_dmp_gcd:446");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, -1, -1)
-  //   => (2, -1, -1)
-  it.todo("test_dmp_gcd:446 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 1)
-  //   => (1, x**2 + 2*x + 1, 1)
-  it.todo("test_dmp_gcd:449");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 1)
-  //   => (1, x**2 + 2*x + 1, 1)
-  it.todo("test_dmp_gcd:449 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 2)
-  //   => (1, x**2 + 2*x + 1, 2)
-  it.todo("test_dmp_gcd:452");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (1, x**2 + 2*x + 1, 2)
-  //   => (1, x**2 + 2*x + 1, 2)
-  it.todo("test_dmp_gcd:452 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, x**2 + 2*x + 1, 1)
-  //   => (2, x**2 + 2*x + 1, 1)
-  it.todo("test_dmp_gcd:455");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, x**2 + 2*x + 1, 1)
-  //   => (2, x**2 + 2*x + 1, 1)
-  it.todo("test_dmp_gcd:455 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, x**2 + 2*x + 1)
-  //   => (2, 1, x**2 + 2*x + 1)
-  it.todo("test_dmp_gcd:458");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_zz_heu_gcd(f, g) == R.dmp_rr_prs_gcd(f, g) == (2, 1, x**2 + 2*x + 1)
-  //   => (2, 1, x**2 + 2*x + 1)
-  it.todo("test_dmp_gcd:458 (2)");
+  it("test_dmp_gcd:419", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:419 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:422", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:422 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:425", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:425 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:428", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+  });
+  it("test_dmp_gcd:428 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+  });
+  it("test_dmp_gcd:431", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:431 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:434", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:434 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+  });
+  it("test_dmp_gcd:437", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:437 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:440", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:440 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:443", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+  });
+  it("test_dmp_gcd:443 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+  });
+  it("test_dmp_gcd:446", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+  });
+  it("test_dmp_gcd:446 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+  });
+  it("test_dmp_gcd:449", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:449 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:452", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+  });
+  it("test_dmp_gcd:452 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+  });
+  it("test_dmp_gcd:455", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:455 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:458", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+  });
+  it("test_dmp_gcd:458 (2)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+  });
   it("test_dmp_gcd:461", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
@@ -961,10 +1088,11 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const v1 = new PolyRing([x, y], RR, 'lex').dmpFfPrsGcd(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([new Float({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Float({ man: -2476979795053773n, exp: -50n }, 53), x, y])]), [])), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([new Float({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, 2.1*y**2 - 2.2*y + 2.1, x**2)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dup_lcm(2, 6) == 6
-  //   => 6
-  it.todo("test_dup_lcm:571");
+  it("test_dup_lcm:571", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupLcm(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(6n, 1n, { gcd: 1n }))))).toBe('6');
+  });
   it("test_dup_lcm:573", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupLcm(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(6n, 1n, { gcd: 1n }), x]), []))))).toBe('6*x**3');
@@ -993,10 +1121,11 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupLcm(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), []))))).toBe('4*x**2 + 2*x');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_lcm(2, 6) == 6
-  //   => 6
-  it.todo("test_dmp_lcm:586");
+  it("test_dmp_lcm:586", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpLcm(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(6n, 1n, { gcd: 1n }))))).toBe('6');
+  });
   it("test_dmp_lcm:587", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpLcm(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(x, [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, []))))).toBe('x*y');
@@ -1021,10 +1150,11 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpLcm(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), []))))).toBe('x**5 + x**4*y - 18*x**3*y**2 - 50*x**2*y**3 - 47*x*y**4 - 15*y**5');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_content(-2) == 2
-  //   => 2
-  it.todo("test_dmp_content:610");
+  it("test_dmp_content:610", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpContent(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))))).toBe('2');
+  });
   it("test_dmp_content:618", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpContent(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(27n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(36n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(44n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(54n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(63n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(81n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(104n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(200n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(214n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(216n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(243n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(312n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(324n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(530n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(810n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(9n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1052n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1485n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1590n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1800n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))])]), []))))).toBe('3*y**2 + 2*y + 1');
@@ -1041,14 +1171,18 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyStr(new PolyRing([x, y, z, t], ZZ, 'lex').dmpContent(new PolyRing([x, y, z, t], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-423n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-47n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-45n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), z, new Pow(t, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(t, Rational.of(3n, 1n, { gcd: 1n })), new Pow(z, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2115n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(45n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(141n, 1n, { gcd: 1n }), x, y, new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(94n, 1n, { gcd: 1n }), t, x, y, z])]), []))))).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_primitive(0) == (0, 0)
-  //   => (0, 0)
-  it.todo("test_dmp_primitive:632");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_primitive(1) == (1, 1)
-  //   => (1, 1)
-  it.todo("test_dmp_primitive:633");
+  it("test_dmp_primitive:632", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }));
+    expect(sympyMatches([at(v1.dmpPrimitive(v2), 0), v2], '(0, 0)')).toBe(true);
+  });
+  it("test_dmp_primitive:633", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }));
+    expect(sympyMatches([at(v1.dmpPrimitive(v2), 0), v2], '(1, 1)')).toBe(true);
+  });
   it("test_dmp_primitive:641", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex').dmpPrimitive(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(27n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(36n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(44n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(54n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(63n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(81n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(104n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(200n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(214n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(216n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(243n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(312n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(324n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(530n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(810n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(9n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1052n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1485n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1590n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1800n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))])]), [])));
@@ -1098,34 +1232,48 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const v1 = new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), [])));
     expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-x - 2, 3*x - 4)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(0, 0) == (0, 0)
-  //   => (0, 0)
-  it.todo("test_dup_cancel:677");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(0, 0, include=False) == (1, 1, 0, 0)
-  //   => (1, 1, 0, 0)
-  it.todo("test_dup_cancel:678");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(x, 0) == (1, 0)
-  //   => (1, 0)
-  it.todo("test_dup_cancel:680");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(x, 0, include=False) == (1, 1, 1, 0)
-  //   => (1, 1, 1, 0)
-  it.todo("test_dup_cancel:681");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(0, x) == (0, 1)
-  //   => (0, 1)
-  it.todo("test_dup_cancel:683");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(0, x, include=False) == (1, 1, 0, 1)
-  //   => (1, 1, 0, 1)
-  it.todo("test_dup_cancel:684");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_cancel(f, g, include=True) == (f, one)
-  //   => (0, 1)
-  it.todo("test_dup_cancel:690");
+  it("test_dup_cancel:677", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 0)')).toBe(true);
+  });
+  it("test_dup_cancel:678", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
+    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 0)')).toBe(true);
+  });
+  it("test_dup_cancel:680", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(1, 0)')).toBe(true);
+  });
+  it("test_dup_cancel:681", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
+    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 1, 0)')).toBe(true);
+  });
+  it("test_dup_cancel:683", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 1)')).toBe(true);
+  });
+  it("test_dup_cancel:684", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), false);
+    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 1)')).toBe(true);
+  });
+  it("test_dup_cancel:690", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), true);
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 1)')).toBe(true);
+  });
   it("test_dmp_cancel:702", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])));
@@ -1136,28 +1284,40 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
     const v1 = new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])), false);
     expect(sympyMatches([at(v1, 1), at(v1, 1), at(v1, 2), at(v1, 3)], '(1, 1, 2*x + 2, x - 1)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_cancel(0, 0) == (0, 0)
-  //   => (0, 0)
-  it.todo("test_dmp_cancel:705");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_cancel(0, 0, include=False) == (1, 1, 0, 0)
-  //   => (1, 1, 0, 0)
-  it.todo("test_dmp_cancel:706");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_cancel(y, 0) == (1, 0)
-  //   => (1, 0)
-  it.todo("test_dmp_cancel:708");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_cancel(y, 0, include=False) == (1, 1, 1, 0)
-  //   => (1, 1, 1, 0)
-  it.todo("test_dmp_cancel:709");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_cancel(0, y) == (0, 1)
-  //   => (0, 1)
-  it.todo("test_dmp_cancel:711");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_cancel(0, y, include=False) == (1, 1, 0, 1)
-  //   => (1, 1, 0, 1)
-  it.todo("test_dmp_cancel:712");
+  it("test_dmp_cancel:705", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 0)')).toBe(true);
+  });
+  it("test_dmp_cancel:706", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
+    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 0)')).toBe(true);
+  });
+  it("test_dmp_cancel:708", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(1, 0)')).toBe(true);
+  });
+  it("test_dmp_cancel:709", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
+    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 1, 0)')).toBe(true);
+  });
+  it("test_dmp_cancel:711", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])));
+    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 1)')).toBe(true);
+  });
+  it("test_dmp_cancel:712", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), false);
+    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 1)')).toBe(true);
+  });
 });

@@ -63,12 +63,12 @@ describe("sympy/simplify/tests/test_ratsimp.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ratsimpmodprime(x, [new Add([y, new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])])], [], { order: 'lex' }))).toBe('y/2');
   });
-  // the arguments do not type-check against the public API
-  //   assert ratsimpmodprime(a, [x + 1], domain=GF(2)) == 1
-  //   => 1
-  it.todo("test_ratsimpmodprime:77");
-  // the arguments do not type-check against the public API
-  //   assert ratsimpmodprime(a, [x + 1], domain=GF(3)) == -1
-  //   => -1
-  it.todo("test_ratsimpmodprime:78");
+  it("test_ratsimpmodprime:77", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ratsimpmodprime(new Add([x, new Pow(x, Rational.of(-2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], [], { domain: 'GF(2)' }))).toBe('1');
+  });
+  it("test_ratsimpmodprime:78", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ratsimpmodprime(new Add([x, new Pow(x, Rational.of(-2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], [], { domain: 'GF(3)' }))).toBe('-1');
+  });
 });

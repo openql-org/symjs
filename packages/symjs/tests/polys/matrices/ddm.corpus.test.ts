@@ -21,21 +21,18 @@ describe("doctests of sympy.polys.matrices.ddm", () => {
   it("A.hstack(B, C)", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).hstack(new DDM([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))]], [2, 2], ZZ), new DDM([[ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(10n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('[[1, 2, 5, 6, 9, 10], [3, 4, 7, 8, 11, 12]]');
   });
-  // a primitive result that no library call returned
-  //   A.scc()
-  //   => [[0], [1]]
-  it.todo("A.scc()");
+  it("A.scc()", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ).scc())).toBe('[[0], [1]]');
+  });
   it("A.to_dfm_or_ddm()", () => {
     expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDfmOrDdm())).toBe('[[1, 2], [3, 4]]');
   });
-  // a primitive result that no library call returned
-  //   A.to_dod()
-  //   => {0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}
-  it.todo("A.to_dod()");
-  // a primitive result that no library call returned
-  //   A.to_dok()
-  //   => {(0, 0): 1, (0, 1): 2, (1, 0): 3, (1, 1): 4}
-  it.todo("A.to_dok()");
+  it("A.to_dod()", () => {
+    expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDod())).toBe('{0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}}');
+  });
+  it("A.to_dok()", () => {
+    expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDok(), 'tttt')).toBe('{(0, 0): 1, (0, 1): 2, (1, 0): 3, (1, 1): 4}');
+  });
   it("A.to_list()", () => {
     expect(sympyStr([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]])).toBe('[[1, 2], [3, 4]]');
   });
@@ -395,30 +392,24 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_rref:258", () => {
     expect(sympyMatches([at(new DDM([], [0, 4], QQ).rref(), 0), []], '(DDM([], (0, 4), QQ), [])')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert A.rref() == (Ar, pivots)
-  //   => (DDM([[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)]], (2, 2), QQ), [0, 1])
-  it.todo("test_DDM_rref:263");
-  // a primitive result that no library call returned
-  //   assert A.rref() == (Ar, pivots)
-  //   => (DDM([[MPQ(1,1), MPQ(0,1), MPQ(-1,1)], [MPQ(0,1), MPQ(1,1), MPQ(1,1)]], (2, 3), QQ), [0, 1])
-  it.todo("test_DDM_rref:268");
-  // a primitive result that no library call returned
-  //   assert A.rref() == (Ar, pivots)
-  //   => (DDM([[MPQ(1,1), MPQ(0,1), MPQ(-1,1)], [MPQ(0,1), MPQ(1,1), MPQ(1,1)]], (2, 3), QQ), [0, 1])
-  it.todo("test_DDM_rref:273");
-  // a primitive result that no library call returned
-  //   assert A.rref() == (Ar, pivots)
-  //   => (DDM([[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)], [MPQ(0,1), MPQ(0,1)]], (3, 2), QQ), [0, 1])
-  it.todo("test_DDM_rref:278");
-  // a primitive result that no library call returned
-  //   assert A.rref() == (Ar, pivots)
-  //   => (DDM([[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(0,1), MPQ(0,1), MPQ(1,1)]], (2, 3), QQ), [0, 2])
-  it.todo("test_DDM_rref:283");
-  // a primitive result that no library call returned
-  //   assert A.nullspace() == (Anull, nonpivots)
-  //   => (DDM([[MPQ(-1,1), MPQ(1,1)]], (1, 2), QQ), [1])
-  it.todo("test_DDM_nullspace:291");
+  it("test_DDM_rref:263", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], QQ).rref(), '(DDM([[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)]], (2, 2), QQ), [0, 1])')).toBe(true);
+  });
+  it("test_DDM_rref:268", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 3], QQ).rref(), '(DDM([[MPQ(1,1), MPQ(0,1), MPQ(-1,1)], [MPQ(0,1), MPQ(1,1), MPQ(1,1)]], (2, 3), QQ), [0, 1])')).toBe(true);
+  });
+  it("test_DDM_rref:273", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 3], QQ).rref(), '(DDM([[MPQ(1,1), MPQ(0,1), MPQ(-1,1)], [MPQ(0,1), MPQ(1,1), MPQ(1,1)]], (2, 3), QQ), [0, 1])')).toBe(true);
+  });
+  it("test_DDM_rref:278", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [3, 2], QQ).rref(), '(DDM([[MPQ(1,1), MPQ(0,1)], [MPQ(0,1), MPQ(1,1)], [MPQ(0,1), MPQ(0,1)]], (3, 2), QQ), [0, 1])')).toBe(true);
+  });
+  it("test_DDM_rref:283", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 3], QQ).rref(), '(DDM([[MPQ(1,1), MPQ(0,1), MPQ(0,1)], [MPQ(0,1), MPQ(0,1), MPQ(1,1)]], (2, 3), QQ), [0, 2])')).toBe(true);
+  });
+  it("test_DDM_nullspace:291", () => {
+    expect(sympyMatches(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], QQ).nullspace(), '(DDM([[MPQ(-1,1), MPQ(1,1)]], (1, 2), QQ), [1])')).toBe(true);
+  });
   it("test_DDM_particular:296", () => {
     expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [1, 2], QQ).particular())).toBe('[[0]]');
   });
@@ -526,42 +517,33 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   //   raises(IndexError, lambda: dm.setitem(3, 3, 0))
   //   => None
   it.todo("test_DDM_setitem:441");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(0, 3), slice(0, 3)) == dm
-  //   => [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-  it.todo("test_DDM_extract_slice:450");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(1, 3), slice(-2)) == DDM([[4], [7]], (2, 1), ZZ)
-  //   => [[4], [7]]
-  it.todo("test_DDM_extract_slice:451");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(1, 3), slice(-2)) == DDM([[4], [7]], (2, 1), ZZ)
-  //   => [[4], [7]]
-  it.todo("test_DDM_extract_slice:452");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(2, 3), slice(-2)) == DDM([[ZZ(7)]], (1, 1), ZZ)
-  //   => [[7]]
-  it.todo("test_DDM_extract_slice:453");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(0, 2), slice(-2)) == DDM([[1], [4]], (2, 1), ZZ)
-  //   => [[1], [4]]
-  it.todo("test_DDM_extract_slice:454");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(-1), slice(-1)) == DDM([[1, 2], [4, 5]], (2, 2), ZZ)
-  //   => [[1, 2], [4, 5]]
-  it.todo("test_DDM_extract_slice:455");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(2), slice(3, 4)) == DDM([[], []], (2, 0), ZZ)
-  //   => [[], []]
-  it.todo("test_DDM_extract_slice:457");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(3, 4), slice(2)) == DDM([], (0, 2), ZZ)
-  //   => []
-  it.todo("test_DDM_extract_slice:458");
-  // the arguments do not type-check against the public API
-  //   assert dm.extract_slice(slice(3, 4), slice(3, 4)) == DDM([], (0, 0), ZZ)
-  //   => []
-  it.todo("test_DDM_extract_slice:459");
+  it("test_DDM_extract_slice:450", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([0, 1, 2], [0, 1, 2]))).toBe('[[1, 2, 3], [4, 5, 6], [7, 8, 9]]');
+  });
+  it("test_DDM_extract_slice:451", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([1, 2], [0]))).toBe('[[4], [7]]');
+  });
+  it("test_DDM_extract_slice:452", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([1, 2], [0]))).toBe('[[4], [7]]');
+  });
+  it("test_DDM_extract_slice:453", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([2], [0]))).toBe('[[7]]');
+  });
+  it("test_DDM_extract_slice:454", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([0, 1], [0]))).toBe('[[1], [4]]');
+  });
+  it("test_DDM_extract_slice:455", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([0, 1], [0, 1]))).toBe('[[1, 2], [4, 5]]');
+  });
+  it("test_DDM_extract_slice:457", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([0, 1], []))).toBe('[[], []]');
+  });
+  it("test_DDM_extract_slice:458", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([], [0, 1]))).toBe('[]');
+  });
+  it("test_DDM_extract_slice:459", () => {
+    expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([], []))).toBe('[]');
+  });
   it("test_DDM_extract:470", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 3], ZZ).extract([1, 0], [2, 0]))).toBe('[[6, 4], [3, 1]]');
   });

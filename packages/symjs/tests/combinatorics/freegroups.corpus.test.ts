@@ -96,14 +96,14 @@ describe("doctests of sympy.combinatorics.free_groups", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyMatches(new Set([at(new FreeGroup([x, y, z]).generators, 0), at(new FreeGroup([x, y, z]).generators, 2)]), '{z, x}')).toBe(true);
   });
-  // a result object that did not come from the library
-  //   w.cyclic_conjugates()
-  //   => {x*y*x*y*x, y*x**2*y*x, y*x*y*x**2, x*y*x**2*y, x**2*y*x*y}
-  it.todo("w.cyclic_conjugates()");
-  // a result object that did not come from the library
-  //   s.cyclic_conjugates()
-  //   => {y*x**2*y*x**2, x*y*x**2*y*x, x**2*y*x**2*y}
-  it.todo("s.cyclic_conjugates()");
+  it("w.cyclic_conjugates()", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new FreeGroup([x, y]).dtype([[x, 1], [y, 1], [x, 1], [y, 1], [x, 1]]).cyclicConjugates(), '{x*y*x*y*x, y*x**2*y*x, y*x*y*x**2, x*y*x**2*y, x**2*y*x*y}')).toBe(true);
+  });
+  it("s.cyclic_conjugates()", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new FreeGroup([x, y]).dtype([[x, 1], [y, 1], [x, 2], [y, 1], [x, 1]]).cyclicConjugates(), '{y*x**2*y*x**2, x*y*x**2*y*x, x**2*y*x**2*y}')).toBe(true);
+  });
   it("(x**2*y**2*x**-1).cyclic_reduction()", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new FreeGroup([x, y]).dtype([[x, 2], [y, 2], [x, -1]]).cyclicReduction())).toBe('x*y**2');
@@ -309,10 +309,10 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
   it("test_free_group:36", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a result object that did not come from the library
-  //   assert F.center() == {F.identity}
-  //   => {<identity>}
-  it.todo("test_free_group:37");
+  it("test_free_group:37", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new FreeGroup([x, y, z]).center())).toBe('{<identity>}');
+  });
   it("test_free_group:40", () => {
     expect(sympyStr(new FreeGroup([]).order())).toBe('1');
   });

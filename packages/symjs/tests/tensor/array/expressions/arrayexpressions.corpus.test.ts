@@ -97,10 +97,10 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
   it("test_array_symbol_and_element:69", () => {
     expect(() => new ArraySymbol('A', [Rational.of(2n, 1n, { gcd: 1n })]).at(sympify(2))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert Z[1, 2] == 0
-  //   => 0
-  it.todo("test_array_symbol_and_element:80");
+  it("test_array_symbol_and_element:80", () => {
+    const [m, n] = symbols('m n');
+    expect(sympyStr(new ZeroArray(m, n).at(sympify(1), sympify(2)))).toBe('0');
+  });
   it("test_zero_array:84", () => {
     expect(sympyStr(new ZeroArray().doit())).toBe('0');
   });

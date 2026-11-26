@@ -18,18 +18,15 @@ describe("doctests of sympy.combinatorics.schur_number", () => {
   //   SchurNumber(6).lower_bound()
   //   => 536
   it.todo("SchurNumber(6).lower_bound()");
-  // a primitive result that no library call returned
-  //   schur_partition(2)
-  //   => [[1, 2]]
-  it.todo("schur_partition(2)");
-  // a primitive result that no library call returned
-  //   schur_partition(5)
-  //   => [[3, 2], [5], [1, 4]]
-  it.todo("schur_partition(5)");
-  // a primitive result that no library call returned
-  //   schur_partition(8)
-  //   => [[3, 2], [6, 5, 8], [1, 4, 7]]
-  it.todo("schur_partition(8)");
+  it("schur_partition(2)", () => {
+    expect(sympyStr(schurPartition(2))).toBe('[[1, 2]]');
+  });
+  it("schur_partition(5)", () => {
+    expect(sympyStr(schurPartition(5))).toBe('[[3, 2], [5], [1, 4]]');
+  });
+  it("schur_partition(8)", () => {
+    expect(sympyStr(schurPartition(8))).toBe('[[3, 2], [6, 5, 8], [1, 4, 7]]');
+  });
 });
 
 describe("sympy/combinatorics/tests/test_schur_number.py", () => {
@@ -42,10 +39,9 @@ describe("sympy/combinatorics/tests/test_schur_number.py", () => {
   it("test_schur_partition:21", () => {
     expect(() => schurPartition(0)).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert schur_partition(2) == [[1, 2]]
-  //   => [[1, 2]]
-  it.todo("test_schur_partition:22");
+  it("test_schur_partition:22", () => {
+    expect(sympyStr(schurPartition(2))).toBe('[[1, 2]]');
+  });
   it("test_schur_partition:42", () => {
     const x = new Sym('x');
     expect(() => schurPartition(x)).toThrow(RangeError);

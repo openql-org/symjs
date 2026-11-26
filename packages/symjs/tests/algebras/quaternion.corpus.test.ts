@@ -611,13 +611,9 @@ describe("sympy/algebras/tests/test_quaternion.py", () => {
     const w = new Sym('w');
     expect(sympyStr(Quaternion(w, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { realField: true }).isZeroQuaternion())).toBe('None');
   });
-  // a result object that did not come from the library
-  //   assert q1.to_axis_angle() == ((2 * sqrt(29)/29,
-  //                                      3 * sqrt(29)/29,
-  //                                      4 * sqrt(29)/29),
-  //                                      2 * acos(sqrt(30)/30))
-  //   => ((2*sqrt(29)/29, 3*sqrt(29)/29, 4*sqrt(29)/29), 2*acos(sqrt(30)/30))
-  it.todo("test_quaternion_conversions:280");
+  it("test_quaternion_conversions:280", () => {
+    expect(sympyMatches(Quaternion(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { realField: true }).toAxisAngle(), '((2*sqrt(29)/29, 3*sqrt(29)/29, 4*sqrt(29)/29), 2*acos(sqrt(30)/30))')).toBe(true);
+  });
   it("test_quaternion_conversions:285", () => {
     expect(sympyStr(Quaternion(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { realField: true }).toRotationMatrix())).toBe('Matrix([[-2/3, 2/15, 11/15], [2/3, -1/3, 2/3], [1/3, 14/15, 2/15]])');
   });
@@ -631,11 +627,10 @@ describe("sympy/algebras/tests/test_quaternion.py", () => {
   //                                                  [0,           0,          1]])
   //   => Matrix([[cos(theta), -sin(theta), 0], [sin(theta), cos(theta), 0], [0, 0, 1]])
   it.todo("test_quaternion_conversions:300");
-  // a result object that did not come from the library
-  //   assert q2.to_axis_angle() == ((0, 0, sin(theta/2)/Abs(sin(theta/2))),
-  //                                      2*acos(cos(theta/2)))
-  //   => ((0, 0, sin(theta/2)/Abs(sin(theta/2))), 2*acos(cos(theta/2)))
-  it.todo("test_quaternion_conversions:305");
+  it("test_quaternion_conversions:305", () => {
+    const theta = new Sym('theta', { real: true });
+    expect(sympyMatches(Quaternion(fn('cos', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), theta])], { evaluate: false }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), fn('sin', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), theta])], { evaluate: false }), { realField: true }).toAxisAngle(), '((0, 0, sin(theta/2)/Abs(sin(theta/2))), 2*acos(cos(theta/2)))')).toBe(true);
+  });
   // a callback parameter outside its callback
   //   assert trigsimp(q2.to_rotation_matrix((1, 1, 1))) == Matrix([
   //                  [cos(theta), -sin(theta), 0, sin(theta) - cos(theta) + 1],
@@ -689,10 +684,10 @@ describe("sympy/algebras/tests/test_quaternion.py", () => {
     const v1 = Quaternion.rotatePoint([1, 1, 1], [[new Mul([Rational.of(2n, 29n, { gcd: 1n }), new Pow(Rational.of(29n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 29n, { gcd: 1n }), new Pow(Rational.of(29n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(4n, 29n, { gcd: 1n }), new Pow(Rational.of(29n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])], new Mul([Rational.of(2n, 1n, { gcd: 1n }), fn('acos', [new Mul([Rational.of(1n, 30n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])], { evaluate: false })])]);
     expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1/5, 1, 7/5)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert trigsimp(q.to_euler('zyz'), inverse=True) == (phi, 0, 0)
-  //   => (phi, 0, 0)
-  it.todo("test_to_euler_iss24504:393");
+  it("test_to_euler_iss24504:393", () => {
+    const phi = new Sym('phi');
+    expect(sympyStr([trigsimp(new Mul([Rational.of(2n, 1n, { gcd: 1n }), fn('atan2', [fn('sin', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), phi])], { evaluate: false }), fn('cos', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), phi])], { evaluate: false })])]), { old: false, deep: false, inverse: true }), trigsimp(new Mul([Rational.of(2n, 1n, { gcd: 1n }), fn('atan2', [Rational.of(0n, 1n, { gcd: 1n }), new Pow(new Add([new Pow(fn('cos', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), phi])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('sin', [new Mul([Rational.of(1n, 2n, { gcd: 1n }), phi])], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))])]), { old: false, deep: false, inverse: true }), trigsimp(Rational.of(0n, 1n, { gcd: 1n }), { old: false, deep: false, inverse: true })], 't')).toBe('(phi, 0, 0)');
+  });
   it("test_to_euler_numerical_singilarities:400", () => {
     const v1 = Quaternion(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), { realField: true }).toEuler('zyz');
     expect(sympyMatches([at(v1, 0), at(v1, 2), at(v1, 2)], '(pi/2, 0, 0)')).toBe(true);

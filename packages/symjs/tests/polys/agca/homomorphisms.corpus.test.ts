@@ -166,18 +166,14 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
   it("test_operations:32", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert 2*f == f*2 == homomorphism(F, F, [[2, 0], [0, 2]])
-  //   => Matrix([                       
-  //   [2, 0], : QQ[x]**2 -> QQ[x]**2
-  //   [0, 2]])                       
-  it.todo("test_operations:33");
-  // the arguments do not type-check against the public API
-  //   assert 2*f == f*2 == homomorphism(F, F, [[2, 0], [0, 2]])
-  //   => Matrix([                       
-  //   [2, 0], : QQ[x]**2 -> QQ[x]**2
-  //   [0, 2]])                       
-  it.todo("test_operations:33 (2)");
+  it("test_operations:33", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])]).mul(Rational.of(2n, 1n, { gcd: 1n })))).toBe('Matrix([                       \n[2, 0], : QQ[x]**2 -> QQ[x]**2\n[0, 2]])                       ');
+  });
+  it("test_operations:33 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])]).mul(Rational.of(2n, 1n, { gcd: 1n })))).toBe('Matrix([                       \n[2, 0], : QQ[x]**2 -> QQ[x]**2\n[0, 2]])                       ');
+  });
   it("test_operations:34", () => {
     const x = new Sym('x');
     expect(sympyStr(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])]).div(Rational.of(2n, 1n, { gcd: 1n })))).toBe('Matrix([                       \n[1/2,   0], : QQ[x]**2 -> QQ[x]**2\n[  0, 1/2]])                       ');

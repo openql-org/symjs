@@ -166,10 +166,10 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
   it("test_funcmatrix:47 (2)", () => {
     expect(sympyStr(Rational.of(3n, 1n, { gcd: 1n }))).toBe('3');
   });
-  // the arguments do not type-check against the public API
-  //   assert Matrix(X) == Matrix(3, 3, lambda i, j: i - j)
-  //   => Matrix([[0, -1, -2], [1, 0, -1], [2, 1, 0]])
-  it.todo("test_funcmatrix:48");
+  it("test_funcmatrix:48", () => {
+    const [i, j] = symbols('i j');
+    expect(sympyStr(FunctionMatrix(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Lambda([i, j], new Add([i, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), j])]))).asExplicit())).toBe('Matrix([[0, -1, -2], [1, 0, -1], [2, 1, 0]])');
+  });
   // a callback parameter outside its callback
   //   assert X.replace(lambda x: True, lambda x: x) == X
   //   => FunctionMatrix(3, 3, Lambda((_i, _j), KroneckerDelta(_i, _j)))

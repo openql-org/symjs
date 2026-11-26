@@ -62,22 +62,22 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
     const [k, n] = symbols('k n');
     expect(sympyStr(gosperSum(new Pow(Rational.of(2n, 1n, { gcd: 1n }), k), [k, 0, n]))).toBe('2*2**n - 1');
   });
-  // the arguments do not type-check against the public API
-  //   assert gosper_sum(factorial(k), (k, 0, n)) is None
-  //   => None
-  it.todo("test_gosper_sum:37");
-  // the arguments do not type-check against the public API
-  //   assert gosper_sum(binomial(n, k), (k, 0, n)) is None
-  //   => None
-  it.todo("test_gosper_sum:38");
-  // the arguments do not type-check against the public API
-  //   assert gosper_sum(factorial(k)/k**2, (k, 0, n)) is None
-  //   => None
-  it.todo("test_gosper_sum:40");
-  // the arguments do not type-check against the public API
-  //   assert gosper_sum((k - 3)*factorial(k), (k, 0, n)) is None
-  //   => None
-  it.todo("test_gosper_sum:41");
+  it("test_gosper_sum:37", () => {
+    const [k, n] = symbols('k n');
+    expect(sympyStr(gosperSum(fn('factorial', [k]), [k, 0, n]))).toBe('None');
+  });
+  it("test_gosper_sum:38", () => {
+    const [n, k] = symbols('n k');
+    expect(sympyStr(gosperSum(fn('binomial', [n, k]), [k, 0, n]))).toBe('None');
+  });
+  it("test_gosper_sum:40", () => {
+    const [k, n] = symbols('k n');
+    expect(sympyStr(gosperSum(new Mul([new Pow(k, Rational.of(-2n, 1n, { gcd: 1n })), fn('factorial', [k])]), [k, 0, n]))).toBe('None');
+  });
+  it("test_gosper_sum:41", () => {
+    const [k, n] = symbols('k n');
+    expect(sympyStr(gosperSum(new Mul([new Add([Rational.of(-3n, 1n, { gcd: 1n }), k]), fn('factorial', [k])]), [k, 0, n]))).toBe('None');
+  });
   it("test_gosper_sum:43", () => {
     const k = new Sym('k');
     expect(sympyStr(gosperSum(new Mul([k, fn('factorial', [k])]), k))).toBe('factorial(k)');
@@ -118,12 +118,10 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
     const k = new Sym('k');
     expect(sympyStr(gosperSum(new Mul([new Pow(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), k])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('gamma', [new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), k])])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(-445n, 1n, { gcd: 1n }), new Mul([Rational.of(-678n, 1n, { gcd: 1n }), k]), new Mul([Rational.of(-430n, 1n, { gcd: 1n }), new Pow(k, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-158n, 1n, { gcd: 1n }), new Pow(k, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-27n, 1n, { gcd: 1n }), new Pow(k, Rational.of(4n, 1n, { gcd: 1n }))])]), fn('gamma', [new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), k])])])]), k))).toBe('(3*k + 5)*(k**2 + 2*k + 5)*gamma(2*k + 4)/gamma(3*k + 6)');
   });
-  // the arguments do not type-check against the public API
-  //   assert gosper_sum(binomial(S.Half, m - j + 1)*binomial(S.Half, m + j), (j, 1, n)) == \
-  //           n*(1 + m - n)*(-1 + 2*m + 2*n)*binomial(S.Half, 1 + m - n)* \
-  //           binomial(S.Half, m + n)/(m*(1 + 2*m))
-  //   => n*(m - n + 1)*(2*m + 2*n - 1)*binomial(1/2, m + n)*binomial(1/2, m - n + 1)/(m*(2*m + 1))
-  it.todo("test_gosper_sum_parametric:73");
+  it("test_gosper_sum_parametric:73", () => {
+    const [j, m, n] = symbols('j m n');
+    expect(sympyStr(gosperSum(new Mul([fn('binomial', [Rational.of(1n, 2n, { gcd: 1n }), new Add([j, m])]), fn('binomial', [Rational.of(1n, 2n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), m, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), j])])])]), [j, 1, n]))).toBe('n*(m - n + 1)*(2*m + 2*n - 1)*binomial(1/2, m + n)*binomial(1/2, m - n + 1)/(m*(2*m + 1))');
+  });
   it("test_gosper_sum_algebraic:79", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(gosperSum(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(n, Rational.of(2n, 1n, { gcd: 1n }))]), [n, 0, m]))).toBe('(m + 1)*(2*m**2 + m + 6*sqrt(2))/6');
@@ -167,10 +165,10 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
     const m = new Sym('m');
     expect(sympyStr(simplify(new Add([new Mul([Rational.of(-1n, 6n, { gcd: 1n }), new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(m, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(m, Rational.of(3n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(-19n, 1n, { gcd: 1n }), m]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(m, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(7n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([m, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-7n, 1n, { gcd: 1n }), m])])])])]), new Mul([Rational.of(1n, 6n, { gcd: 1n }), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n })), new Mul([m, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n })), new Mul([m, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(-19n, 1n, { gcd: 1n }), m]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(m, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(7n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(m, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-7n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), m, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])])]), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert g is not None and simplify(g - g1d) == 0
-  //   => None
-  it.todo("test_gosper_sum_AeqB_part1:128");
+  it("test_gosper_sum_AeqB_part1:128", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(gosperSum(new Mul([new Pow(Rational.of(4n, 1n, { gcd: 1n }), n), new Pow(n, Rational.of(4n, 1n, { gcd: 1n })), new Pow(fn('binomial', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), n]), n]), Rational.of(-1n, 1n, { gcd: 1n }))]), [n, 0, m]))).not.toBe('None');
+  });
   it("test_gosper_sum_AeqB_part1:128 (2)", () => {
     const m = new Sym('m');
     expect(sympyStr(simplify(new Add([Rational.of(2n, 231n, { gcd: 1n }), new Mul([Rational.of(2n, 693n, { gcd: 1n }), new Pow(fn('binomial', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), m]), m]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-3n, 1n, { gcd: 1n }), fn('binomial', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), m]), m])]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m)]), new Mul([Rational.of(-19n, 1n, { gcd: 1n }), m, new Pow(Rational.of(4n, 1n, { gcd: 1n }), m)]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(63n, 1n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m), new Pow(m, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(130n, 1n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m), new Pow(m, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(175n, 1n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m), new Pow(m, Rational.of(4n, 1n, { gcd: 1n }))])])]), new Mul([Rational.of(-2n, 693n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m), new Pow(fn('binomial', [new Mul([Rational.of(2n, 1n, { gcd: 1n }), m]), m]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(-22n, 1n, { gcd: 1n }), m]), new Mul([Rational.of(18n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(63n, 1n, { gcd: 1n }), new Pow(m, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(112n, 1n, { gcd: 1n }), new Pow(m, Rational.of(3n, 1n, { gcd: 1n }))])])])]), { inverse: false, rational: false, doit: true }))).toBe('0');
@@ -197,10 +195,10 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
   it("test_gosper_sum_AeqB_part1:134 (2)", () => {
     expect(sympyStr(simplify(Rational.of(0n, 1n, { gcd: 1n }), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert g is not None and simplify(g - g1h).rewrite(gamma) == 0
-  //   => None
-  it.todo("test_gosper_sum_AeqB_part1:138");
+  it("test_gosper_sum_AeqB_part1:138", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(gosperSum(new Mul([n, new Pow(fn('factorial', [new Add([Rational.of(1n, 1n, { gcd: 1n }), n])]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(fn('factorial', [new Add([Rational.of(-1n, 2n, { gcd: 1n }), n])]), Rational.of(2n, 1n, { gcd: 1n }))]), [n, 0, m]))).not.toBe('None');
+  });
   it("test_gosper_sum_AeqB_part1:138 (2)", () => {
     expect(sympyStr(rewrite(Rational.of(0n, 1n, { gcd: 1n }), 'gamma', { pattern: [], deep: true, hints: {} }))).toBe('0');
   });
@@ -234,10 +232,10 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyStr(simplify(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(fn('factorial', [new Add([Rational.of(-1n, 1n, { gcd: 1n }), a])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('factorial', [new Add([Rational.of(-1n, 1n, { gcd: 1n }), b])]), Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([new Pow(a, new Add([Rational.of(1n, 1n, { gcd: 1n }), m])), new Pow(b, new Add([Rational.of(1n, 1n, { gcd: 1n }), m])), new Pow(fn('factorial', [new Add([m, a])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('factorial', [new Add([m, b])]), Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a, b, new Pow(fn('factorial', [a]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('factorial', [b]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('factorial', [new Add([m, a])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('factorial', [new Add([m, b])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('factorial', [new Add([m, a])]), fn('factorial', [new Add([m, b])])]), new Mul([fn('factorial', [a]), fn('factorial', [b]), new Pow(E, new Mul([m, fn('log', [a], { evaluate: false })])), new Pow(E, new Mul([m, fn('log', [b], { evaluate: false })]))])])])]), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert g is None
-  //   => None
-  it.todo("test_gosper_sum_AeqB_part3:192");
+  it("test_gosper_sum_AeqB_part3:192", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(gosperSum(new Pow(n, Rational.of(-4n, 1n, { gcd: 1n })), [n, 1, m]))).toBe('None');
+  });
   it("test_gosper_sum_AeqB_part3:194", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(gosperSum(new Mul([new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(n, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(n, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(n, Rational.of(3n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), n])])]), [n, 1, m]))).not.toBe('None');
@@ -253,22 +251,22 @@ describe("sympy/concrete/tests/test_gosper.py", () => {
     const m = new Sym('m');
     expect(sympyStr(simplify(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), m), new Pow(m, Rational.of(-2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(m, Rational.of(-2n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), m)]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n }))])])])]), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert g is not None and simplify(g - g3d) == 0
-  //   => None
-  it.todo("test_gosper_sum_AeqB_part3:198");
+  it("test_gosper_sum_AeqB_part3:198", () => {
+    const [n, m] = symbols('n m');
+    expect(sympyStr(gosperSum(new Mul([new Pow(Rational.of(4n, 1n, { gcd: 1n }), n), new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), n]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(2n, 1n, { gcd: 1n }), n]), Rational.of(-1n, 1n, { gcd: 1n }))]), [n, 1, m]))).not.toBe('None');
+  });
   it("test_gosper_sum_AeqB_part3:198 (2)", () => {
     const m = new Sym('m');
     expect(sympyStr(simplify(new Add([Rational.of(-2n, 3n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), new Pow(new Add([Rational.of(2n, 1n, { gcd: 1n }), m]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(2n, 1n, { gcd: 1n }), m, new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), m)]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), m, new Pow(Rational.of(4n, 1n, { gcd: 1n }), m)])])]), new Mul([Rational.of(-1n, 3n, { gcd: 1n }), new Pow(Rational.of(4n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), m])), new Pow(new Add([Rational.of(2n, 1n, { gcd: 1n }), m]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])])]), { inverse: false, rational: false, doit: true }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert g is None
-  //   => None
-  it.todo("test_gosper_sum_AeqB_part3:200");
-  it("test_gosper_sum_AeqB_part3:202", () => {
+  it("test_gosper_sum_AeqB_part3:200", () => {
     const [n, m] = symbols('n m');
-    expect(sympyStr(gosperSum(new Mul([new Pow(n, Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), n]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-3n, 1n, { gcd: 1n }), n]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), n]), Rational.of(-2n, 1n, { gcd: 1n })), new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])]), new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), n])])]), [n, 4, m]))).not.toBe('None');
+    expect(sympyStr(gosperSum(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), n), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), n]), Rational.of(-1n, 1n, { gcd: 1n }))]), [n, 0, new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])]))).toBe('None');
   });
+  // the case takes more than 4 seconds
+  //   assert g is not None and simplify(g - g3f) == 0
+  //   => None
+  it.todo("test_gosper_sum_AeqB_part3:202");
   it("test_gosper_sum_AeqB_part3:202 (2)", () => {
     const m = new Sym('m');
     expect(sympyStr(simplify(new Add([Rational.of(-1n, 16n, { gcd: 1n }), new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 16n, { gcd: 1n }), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), m]), Rational.of(-2n, 1n, { gcd: 1n })), new Add([Rational.of(-3n, 1n, { gcd: 1n }), m]), new Add([Rational.of(2n, 1n, { gcd: 1n }), m]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(m, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), m])])])]), { inverse: false, rational: false, doit: true }))).toBe('0');

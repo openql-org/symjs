@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Prufer } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.prufer", () => {
   // a primitive result that no library call returned
@@ -19,14 +19,12 @@ describe("doctests of sympy.combinatorics.prufer", () => {
   //   b.tree_repr
   //   => [[0, 1], [1, 3], [2, 3]]
   it.todo("b.tree_repr");
-  // a primitive result that no library call returned
-  //   Prufer.edges([1, 2, 3], [2, 4, 5]) # a T
-  //   => ([[0, 1], [1, 2], [1, 3], [3, 4]], 5)
-  it.todo("Prufer.edges([1, 2, 3], [2, 4, 5]) # a T");
-  // a primitive result that no library call returned
-  //   Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]) # a K
-  //   => ([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)
-  it.todo("Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]) # a K");
+  it("Prufer.edges([1, 2, 3], [2, 4, 5]) # a T", () => {
+    expect(sympyMatches(Prufer.edges([1, 2, 3], [2, 4, 5]), '([[0, 1], [1, 2], [1, 3], [3, 4]], 5)')).toBe(true);
+  });
+  it("Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]) # a K", () => {
+    expect(sympyMatches(Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]), '([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)')).toBe(true);
+  });
   // a primitive result that no library call returned
   //   b.tree_repr
   //   => [[0, 2], [0, 1], [1, 3]]
@@ -71,18 +69,16 @@ describe("doctests of sympy.combinatorics.prufer", () => {
   //   a.prufer_repr
   //   => [0, 0]
   it.todo("a.prufer_repr (2)");
-  // a primitive result that no library call returned
-  //   Prufer.to_prufer([[0, 1], [0, 2], [0, 3]], 4)
-  //   => [0, 0]
-  it.todo("Prufer.to_prufer([[0, 1], [0, 2], [0, 3]], 4)");
+  it("Prufer.to_prufer([[0, 1], [0, 2], [0, 3]], 4)", () => {
+    expect(sympyStr(Prufer.toPrufer([[0, 1], [0, 2], [0, 3]], 4))).toBe('[0, 0]');
+  });
   // a primitive result that no library call returned
   //   a.tree_repr
   //   => [[0, 1], [0, 2], [2, 3]]
   it.todo("a.tree_repr");
-  // a primitive result that no library call returned
-  //   Prufer.to_tree([0, 2])
-  //   => [[0, 1], [0, 2], [2, 3]]
-  it.todo("Prufer.to_tree([0, 2])");
+  it("Prufer.to_tree([0, 2])", () => {
+    expect(sympyStr(Prufer.toTree([0, 2]))).toBe('[[0, 1], [0, 2], [2, 3]]');
+  });
   // a primitive result that no library call returned
   //   Prufer([[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]).tree_repr
   //   => [[0, 3], [1, 3], [2, 3], [3, 4], [4, 5]]
@@ -130,11 +126,9 @@ describe("sympy/combinatorics/tests/test_prufer.py", () => {
   //   assert a.prufer_repr == [4, 1, 4, 0]
   //   => [4, 1, 4, 0]
   it.todo("test_prufer:19");
-  // a primitive result that no library call returned
-  //   assert Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]) == \
-  //           ([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)
-  //   => ([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)
-  it.todo("test_prufer:21");
+  it("test_prufer:21", () => {
+    expect(sympyMatches(Prufer.edges([0, 1, 2, 3], [1, 4, 5], [1, 4, 6]), '([[0, 1], [1, 2], [1, 4], [2, 3], [4, 5], [4, 6]], 7)')).toBe(true);
+  });
   it("test_prufer:23", () => {
     expect(sympyStr(new Prufer([0, 0, 0, 0]).size)).toBe('1296');
   });

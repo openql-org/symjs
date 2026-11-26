@@ -110,18 +110,18 @@ describe("doctests of sympy.holonomic.holonomic", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(add(Rational.of(-1n, 1n, { gcd: 1n }), x, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(add(Rational.of(-1n, 1n, { gcd: 1n }), x), Rational.of(2n, 1n, { gcd: 1n })), add(pow(add(Rational.of(-1n, 1n, { gcd: 1n }), x), Rational.of(-1n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(add(Rational.of(-1n, 1n, { gcd: 1n }), x), Rational.of(-2n, 1n, { gcd: 1n })), fn('log', [x], { evaluate: false })))))))).toBe('log(x)');
   });
-  // a result object that did not come from the library
-  //   HolonomicFunction(Dx - 1, x, 0, [1]).to_sequence()
-  //   => [(HolonomicSequence((-1) + (n + 1)Sn, n), u(0) = 1, 0)]
-  it.todo("HolonomicFunction(Dx - 1, x, 0, [1]).to_sequence()");
-  // a result object that did not come from the library
-  //   HolonomicFunction((1 + x)*Dx**2 + Dx, x, 0, [0, 1]).to_sequence()
-  //   => [(HolonomicSequence((n**2) + (n**2 + n)Sn, n), u(0) = 0, u(1) = 1, u(2) = -1/2, 2)]
-  it.todo("HolonomicFunction((1 + x)*Dx**2 + Dx, x, 0, [0, 1]).to_sequence()");
-  // a result object that did not come from the library
-  //   HolonomicFunction(-S(1)/2 + x*Dx, x, 0, {S(1)/2: [1]}).to_sequence()
-  //   => [(HolonomicSequence((n), n), u(0) = 1, 1/2, 1)]
-  it.todo("HolonomicFunction(-S(1)/2 + x*Dx, x, 0, {S(1)/2: [1]}).to_sequence()");
+  it("HolonomicFunction(Dx - 1, x, 0, [1]).to_sequence()", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(1n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((-1) + (n + 1)Sn, n), u(0) = 1, 0)]');
+  });
+  it("HolonomicFunction((1 + x)*Dx**2 + Dx, x, 0, [0, 1]).to_sequence()", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), add(Rational.of(1n, 1n, { gcd: 1n }), x)], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((n**2) + (n**2 + n)Sn, n), u(0) = 0, u(1) = 1, u(2) = -1/2, 2)]');
+  });
+  it("HolonomicFunction(-S(1)/2 + x*Dx, x, 0, {S(1)/2: [1]}).to_sequence()", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(-1n, 2n, { gcd: 1n }), x], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), new Map([[Rational.of(1n, 2n, { gcd: 1n }), [Rational.of(1n, 1n, { gcd: 1n })]]])).toSequence(true), 'lt')).toBe('[(HolonomicSequence((n), n), u(0) = 1, 1/2, 1)]');
+  });
   it("expr_to_holonomic(sin(x))", () => {
     const x = new Sym('x');
     expect(sympyStr(exprToHolonomic(fn('sin', [x], { evaluate: false }), {}))).toBe('HolonomicFunction((1) + (1)*Dx**2, x, 0, [0, 1])');
@@ -138,14 +138,14 @@ describe("doctests of sympy.holonomic.holonomic", () => {
     const x = new Sym('x');
     expect(sympyStr(fromMeijerg(meijerg([], [], [Rational.of(1n, 2n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })], mul(Rational.of(1n, 4n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))))))).toBe('HolonomicFunction((1) + (1)*Dx**2, x, 0, [0, 1/sqrt(pi)])');
   });
-  // the arguments do not type-check against the public API
-  //   R
-  //   => Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]
-  it.todo("R");
-  // the arguments do not type-check against the public API
-  //   R
-  //   => Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]
-  it.todo("R (2)");
+  it("R", () => {
+    const x = new Sym('x');
+    expect(sympyStr(at(DifferentialOperators(ZZ.oldPolyRing(x), 'Dx'), 0))).toBe('Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]');
+  });
+  it("R (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(at(DifferentialOperators(ZZ.oldPolyRing(x), 'Dx'), 0))).toBe('Univariate Differential Operator Algebra in intermediate Dx over the base ring ZZ[x]');
+  });
 });
 
 describe("sympy/holonomic/tests/test_holonomic.py", () => {
@@ -333,34 +333,34 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
   //   assert p == q
   //   => [(HolonomicSequence((2*n) + (3*n**4 - 6*n**3 - 3*n**2 + 6*n)Sn + (n**3 + 3*n**2 + 2*n)Sn**2, n), 0, 1)]
   it.todo("test_to_Sequence:261");
-  // a result object that did not come from the library
-  //   assert p == q
-  //   => [(HolonomicSequence((-1) + (n + 1)Sn, n), u(0) = 1, 0)]
-  it.todo("test_to_Sequence_Initial_Coniditons:271");
-  // a result object that did not come from the library
-  //   assert p == q
-  //   => [(HolonomicSequence((1) + (n**2 + 3*n + 2)Sn**2, n), u(0) = 0, u(1) = 1, 0)]
-  it.todo("test_to_Sequence_Initial_Coniditons:274");
-  // a result object that did not come from the library
-  //   assert p == q
-  //   => [(HolonomicSequence((n) + (1)Sn**2 + (n**2 + 7*n + 12)Sn**4, n), u(0) = 2, u(1) = 3, u(2) = -1, u(3) = -1/2, u(4) = 1/12, 1)]
-  it.todo("test_to_Sequence_Initial_Coniditons:277");
+  it("test_to_Sequence_Initial_Coniditons:271", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(1n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((-1) + (n + 1)Sn, n), u(0) = 1, 0)]');
+  });
+  it("test_to_Sequence_Initial_Coniditons:274", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((1) + (n**2 + 3*n + 2)Sn**2, n), u(0) = 0, u(1) = 1, 0)]');
+  });
+  it("test_to_Sequence_Initial_Coniditons:277", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), Rational.of(1n, 1n, { gcd: 1n })], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((n) + (1)Sn**2 + (n**2 + 7*n + 12)Sn**4, n), u(0) = 2, u(1) = 3, u(2) = -1, u(3) = -1/2, u(4) = 1/12, 1)]');
+  });
   // a result object that did not come from the library
   //   assert p == q
   //   => [(HolonomicSequence((1) + (n + 1)Sn + (n**5 - 5*n**3 + 4*n)Sn**2, n), 0, 3)]
   it.todo("test_to_Sequence_Initial_Coniditons:280");
-  // a result object that did not come from the library
-  //   assert p.to_sequence() == q
-  //   => [(HolonomicSequence((n**2) + (n**2 + 2*n)Sn**2, n), u(0) = 0, u(1) = 0, u(2) = C_2, 0, 1)]
-  it.todo("test_to_Sequence_Initial_Coniditons:284");
-  // a result object that did not come from the library
-  //   assert p.to_sequence() == q
-  //   => [(HolonomicSequence((n + 2) + (n + 2)Sn**2, n), u(0) = C_0, u(1) = 0, 1, 0)]
-  it.todo("test_to_Sequence_Initial_Coniditons:287");
-  // a result object that did not come from the library
-  //   assert p == q
-  //   => [(HolonomicSequence((2*n**2 - 2*n) + (n**3 + 2*n**2 - n - 2)Sn**2, n), u(0) = 0, u(1) = 1 + 2/sqrt(pi), u(2) = 0, u(3) = C_3, 0, 2)]
-  it.todo("test_to_Sequence_Initial_Coniditons:290");
+  it("test_to_Sequence_Initial_Coniditons:284", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Add([x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((n**2) + (n**2 + 2*n)Sn**2, n), u(0) = 0, u(1) = 0, u(2) = C_2, 0, 1)]');
+  });
+  it("test_to_Sequence_Initial_Coniditons:287", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Add([x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(0n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((n + 2) + (n + 2)Sn**2, n), u(0) = C_0, u(1) = 0, 1, 0)]');
+  });
+  it("test_to_Sequence_Initial_Coniditons:290", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new HolonomicFunction(new DifferentialOperator([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), x], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, Rational.of(0n, 1n, { gcd: 1n }), [Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(pi, Rational.of(-1n, 2n, { gcd: 1n }))])]), Rational.of(0n, 1n, { gcd: 1n })]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((2*n**2 - 2*n) + (n**3 + 2*n**2 - n - 2)Sn**2, n), u(0) = 0, u(1) = 1 + 2/sqrt(pi), u(2) = 0, u(3) = C_3, 0, 2)]');
+  });
   // the arguments do not type-check against the public API
   //   assert p == q
   //   => x - x**3/3 + x**5/10 - x**7/42 + x**9/216 + O(x**10)
@@ -923,15 +923,15 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('besselj', [Rational.of(1n, 2n, { gcd: 1n }), x])]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), fn('besselj', [Rational.of(-1n, 2n, { gcd: 1n }), x])]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(pi, Rational.of(-1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(-1n, 2n, { gcd: 1n })), fn('sin', [new Add([x, new Mul([Rational.of(1n, 4n, { gcd: 1n }), pi])])], { evaluate: false })])])))).toBe('0');
   });
-  // the arguments do not type-check against the public API
+  // an equivalent form that the declared symbols do not confirm
   //   assert h1 == h2
   //   => HolonomicFunction((-mu/sd**2 + x/sd**2) + (1)*Dx, x)
   it.todo("test_gaussian:772");
-  // the arguments do not type-check against the public API
+  // an equivalent form that the declared symbols do not confirm
   //   assert h1 == h2
   //   => HolonomicFunction((a + x*(-a - b + 2) - 1) + (x**2 - x)*Dx, x)
   it.todo("test_beta:784");
-  // the arguments do not type-check against the public API
+  // an equivalent form that the declared symbols do not confirm
   //   assert h1 == h2
   //   => HolonomicFunction((-a + 1 + x/b) + (x)*Dx, x)
   it.todo("test_gamma:796");

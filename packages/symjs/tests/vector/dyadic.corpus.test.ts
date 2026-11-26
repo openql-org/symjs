@@ -8,35 +8,35 @@ import { Dyadic, Rational, Sym, Vector, simplify } from '../../src';
 import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.vector.dyadic", () => {
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   D1.dot(D2)
   //   => (N.i|N.j)
   it.todo("D1.dot(D2)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   D1.dot(N.j)
   //   => N.i
   it.todo("D1.dot(N.j)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   d.cross(N.j)
   //   => (N.i|N.k)
   it.todo("d.cross(N.j)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   d.cross(N.j)
   //   => (N.i|N.k)
   it.todo("d.cross(N.j) (2)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   D1.dot(D2)
   //   => (N.i|N.j)
   it.todo("D1.dot(D2) (2)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   D1.dot(N.j)
   //   => N.i
   it.todo("D1.dot(N.j) (2)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   d.to_matrix(N)
   //   => Matrix([[1, 0, 0], [2, 0, 0], [0, 0, 0]])
   it.todo("d.to_matrix(N)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   d.to_matrix(N, P)
   //   => Matrix([[cos(q), -sin(q), 0], [2*cos(q), -2*sin(q), 0], [0, 0, 0]])
   it.todo("d.to_matrix(N, P)");
@@ -76,12 +76,12 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert d3 == A.i.outer(A.j)
   //   => (A.i|A.j)
   it.todo("test_dyadic:33");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert v1 | v2 == v1.outer(v2) == a * (A.i|A.i) + (a*b) * (A.i|A.j) +\
   //              - (A.k|A.i) - b * (A.k|A.j)
   //   => a*(A.i|A.i) + a*b*(A.i|A.j) + (-1)*(A.k|A.i) + (-b)*(A.k|A.j)
   it.todo("test_dyadic:36");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert v1 | v2 == v1.outer(v2) == a * (A.i|A.i) + (a*b) * (A.i|A.j) +\
   //              - (A.k|A.i) - b * (A.k|A.j)
   //   => a*(A.i|A.i) + a*b*(A.i|A.j) + (-1)*(A.k|A.i) + (-b)*(A.k|A.j)
@@ -102,15 +102,15 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert d1 / 2. == 0.5 * d1
   //   => 0.5*(A.i|A.i)
   it.todo("test_dyadic:41");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.dot(0 * d1) == Vector.zero
   //   => 0
   it.todo("test_dyadic:43");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1 & d2 == Dyadic.zero
   //   => 0
   it.todo("test_dyadic:44");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.dot(A.i) == A.i == d1 & A.i
   //   => A.i
   it.todo("test_dyadic:45");
@@ -118,31 +118,31 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert d1.dot(A.i) == A.i == d1 & A.i
   //   => A.i
   it.todo("test_dyadic:45 (2)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.cross(Vector.zero) == Dyadic.zero
   //   => 0
   it.todo("test_dyadic:47");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.cross(A.i) == Dyadic.zero
   //   => 0
   it.todo("test_dyadic:48");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1 ^ A.j == d1.cross(A.j)
   //   => (A.i|A.k)
   it.todo("test_dyadic:49");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.cross(A.k) == - A.i | A.j
   //   => (-1)*(A.i|A.j)
   it.todo("test_dyadic:50");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d2.cross(A.i) == - A.j | A.k == d2 ^ A.i
   //   => (-1)*(A.j|A.k)
   it.todo("test_dyadic:51");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d2.cross(A.i) == - A.j | A.k == d2 ^ A.i
   //   => (-1)*(A.j|A.k)
   it.todo("test_dyadic:51 (2)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert A.i ^ d1 == Dyadic.zero
   //   => 0
   it.todo("test_dyadic:53");
@@ -150,7 +150,7 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert A.j.cross(d1) == - A.k | A.i == A.j ^ d1
   //   => (-1)*(A.k|A.i)
   it.todo("test_dyadic:54");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert A.j.cross(d1) == - A.k | A.i == A.j ^ d1
   //   => (-1)*(A.k|A.i)
   it.todo("test_dyadic:54 (2)");
@@ -181,11 +181,11 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert A.j & d2 == A.j
   //   => A.j
   it.todo("test_dyadic:60");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.dot(d3) == d1 & d3 == A.i | A.j == d3
   //   => (A.i|A.j)
   it.todo("test_dyadic:62");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.dot(d3) == d1 & d3 == A.i | A.j == d3
   //   => (A.i|A.j)
   it.todo("test_dyadic:62 (2)");
@@ -193,7 +193,7 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert d1.dot(d3) == d1 & d3 == A.i | A.j == d3
   //   => (A.i|A.j)
   it.todo("test_dyadic:62 (3)");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d3 & d1 == Dyadic.zero
   //   => 0
   it.todo("test_dyadic:63");
@@ -210,21 +210,21 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   it("test_dyadic:78", () => {
     expect(sympyStr(simplify(Dyadic.zero))).toBe('0');
   });
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.to_matrix(A) == Matrix([[1, 0, 0], [0, 0, 0], [0, 0, 0]])
   //   => Matrix([[1, 0, 0], [0, 0, 0], [0, 0, 0]])
   it.todo("test_dyadic:80");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d1.to_matrix(A, B) == Matrix([[cos(q), -sin(q), 0],
   //                                            [0, 0, 0],
   //                                            [0, 0, 0]])
   //   => Matrix([[cos(q), -sin(q), 0], [0, 0, 0], [0, 0, 0]])
   it.todo("test_dyadic:81");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d3.to_matrix(A) == Matrix([[0, 1, 0], [0, 0, 0], [0, 0, 0]])
   //   => Matrix([[0, 1, 0], [0, 0, 0], [0, 0, 0]])
   it.todo("test_dyadic:84");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert d4.to_matrix(A) == Matrix([[a * d, a * e, a * f],
   //                                         [b * d, b * e, b * f],
   //                                         [c * d, c * e, c * f]])
@@ -233,7 +233,7 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   it("test_dyadic:96", () => {
     expect(sympyStr(simplify(Rational.of(0n, 1n, { gcd: 1n })))).toBe('0');
   });
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert (N.i & test1 & N.i) != (x + y) / (x * y)
   //   => (x + y)/(x*y)
   it.todo("test_dyadic_simplify:105");
@@ -241,11 +241,11 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert test1.simplify() == simplify(test1)
   //   => ((x + y)/(x*y))*(N.i|N.i)
   it.todo("test_dyadic_simplify:107");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert (N.i & test1 & N.i) == (x + y) / (x * y)
   //   => (x + y)/(x*y)
   it.todo("test_dyadic_simplify:108");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert (N.i & test2 & N.i) == (A**2 * s**4 / (4 * pi * k * m**3))
   //   => A**2*s**4/(4*pi*k*m**3)
   it.todo("test_dyadic_simplify:112");
@@ -253,7 +253,7 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   //   assert (N.i & test3 & N.i) == 0
   //   => 0
   it.todo("test_dyadic_simplify:116");
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert (N.i & test4 & N.i) == -2 * y
   //   => -2*y
   it.todo("test_dyadic_simplify:120");

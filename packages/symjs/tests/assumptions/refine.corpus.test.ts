@@ -25,10 +25,10 @@ describe("doctests of sympy.assumptions.refine", () => {
     const x = new Sym('x');
     expect(sympyStr(refine(Q.positive(x), Q.real(x)))).toBe('Q.positive(x)');
   });
-  // the arguments do not type-check against the public API
-  //   refine_Pow((-1)**x, Q.real(x))
-  //   => None
-  it.todo("refine_Pow((-1)**x, Q.real(x))");
+  it("refine_Pow((-1)**x, Q.real(x))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(refinePow(pow(Rational.of(-1n, 1n, { gcd: 1n }), x), Q.real(x)))).toBe('None');
+  });
   it("refine_Pow((-1)**x, Q.even(x))", () => {
     const x = new Sym('x');
     expect(sympyStr(refinePow(pow(Rational.of(-1n, 1n, { gcd: 1n }), x), Q.even(x)))).toBe('1');
@@ -53,10 +53,10 @@ describe("doctests of sympy.assumptions.refine", () => {
     const x = new Sym('x');
     expect(sympyStr(refinePow(pow(Rational.of(-1n, 1n, { gcd: 1n }), add(Rational.of(3n, 1n, { gcd: 1n }), x)), true))).toBe('(-1)**(x + 1)');
   });
-  // the arguments do not type-check against the public API
-  //   refine_abs(Abs(x), Q.real(x))
-  //   => None
-  it.todo("refine_abs(Abs(x), Q.real(x))");
+  it("refine_abs(Abs(x), Q.real(x))", () => {
+    const x = new Sym('x');
+    expect(sympyStr(refineAbs(fn('abs', [x], { evaluate: false }), Q.real(x)))).toBe('None');
+  });
   it("refine_abs(Abs(x), Q.positive(x))", () => {
     const x = new Sym('x');
     expect(sympyStr(refineAbs(fn('abs', [x], { evaluate: false }), Q.positive(x)))).toBe('x');

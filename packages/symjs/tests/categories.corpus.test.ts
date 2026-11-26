@@ -44,10 +44,10 @@ describe("sympy/categories/tests/test_drawing.py", () => {
     const unique = new Sym('unique');
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)]]))).get(1, 0))).toBe('Object("C")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 1] is None
-  //   => None
-  it.todo("test_DiagramGrid:107");
+  it("test_DiagramGrid:107", () => {
+    const unique = new Sym('unique');
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)]]))).get(1, 1))).toBe('None');
+  });
   it("test_DiagramGrid:108", () => {
     const unique = new Sym('unique');
     expect(sympyStr(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)]]))).toBe('{NamedMorphism(Object("A"), Object("B"), "f"): EmptySet, NamedMorphism(Object("B"), Object("C"), "g"): EmptySet, CompositeMorphism((NamedMorphism(Object("A"), Object("B"), "f"), NamedMorphism(Object("B"), Object("C"), "g"))): {unique}}');
@@ -64,10 +64,9 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:119", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A'), 'l_A'), EmptySet]]))).get(0, 1))).toBe('Object("B")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:120");
+  it("test_DiagramGrid:120", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A'), 'l_A'), EmptySet]]))).get(1, 0))).toBe('None');
+  });
   it("test_DiagramGrid:121", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A'), 'l_A'), EmptySet]]))).get(1, 1))).toBe('Object("C")');
   });
@@ -89,17 +88,15 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:132", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('A'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('B'), 'k'), EmptySet]]))).get(0, 2))).toBe('Object("D")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:133");
+  it("test_DiagramGrid:133", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('A'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('B'), 'k'), EmptySet]]))).get(1, 0))).toBe('None');
+  });
   it("test_DiagramGrid:134", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('A'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('B'), 'k'), EmptySet]]))).get(1, 1))).toBe('Object("C")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 2] is None
-  //   => None
-  it.todo("test_DiagramGrid:135");
+  it("test_DiagramGrid:135", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('A'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('B'), 'k'), EmptySet]]))).get(1, 2))).toBe('None');
+  });
   it("test_DiagramGrid:136", () => {
     expect(sympyStr(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('A'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('B'), 'k'), EmptySet]]))).toBe('{NamedMorphism(Object("A"), Object("B"), "f"): EmptySet, NamedMorphism(Object("B"), Object("C"), "g"): EmptySet, NamedMorphism(Object("D"), Object("A"), "h"): EmptySet, NamedMorphism(Object("D"), Object("B"), "k"): EmptySet}');
   });
@@ -123,28 +120,24 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:153", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(0, 1))).toBe('Object("B")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 2] is None
-  //   => None
-  it.todo("test_DiagramGrid:154");
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:155");
+  it("test_DiagramGrid:154", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(0, 2))).toBe('None');
+  });
+  it("test_DiagramGrid:155", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(1, 0))).toBe('None');
+  });
   it("test_DiagramGrid:156", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(1, 1))).toBe('Object("C")');
   });
   it("test_DiagramGrid:157", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(1, 2))).toBe('Object("D")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[2, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:158");
-  // the arguments do not type-check against the public API
-  //   assert grid[2, 1] is None
-  //   => None
-  it.todo("test_DiagramGrid:159");
+  it("test_DiagramGrid:158", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(2, 0))).toBe('None');
+  });
+  it("test_DiagramGrid:159", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(2, 1))).toBe('None');
+  });
   it("test_DiagramGrid:160", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'k'), EmptySet]]))).get(2, 2))).toBe('Object("E")');
   });
@@ -178,10 +171,9 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:216", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'j'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'k'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'l'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).height)).toBe('4');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:217");
+  it("test_DiagramGrid:217", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'j'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'k'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'l'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 0))).toBe('None');
+  });
   it("test_DiagramGrid:218", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'j'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'k'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'l'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 1))).toBe('Object("A")');
   });
@@ -206,10 +198,9 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:225", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'j'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'k'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'l'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(2, 2))).toBe('Object("D\'")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[3, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:226");
+  it("test_DiagramGrid:226", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'j'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'k'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'l'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(3, 0))).toBe('None');
+  });
   it("test_DiagramGrid:227", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B'), 'j'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'k'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'l'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(3, 1))).toBe('Object("E")');
   });
@@ -225,34 +216,30 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:267", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).height)).toBe('3');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:268");
+  it("test_DiagramGrid:268", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(0, 0))).toBe('None');
+  });
   it("test_DiagramGrid:269", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(0, 1))).toBe('Object("A5")');
   });
   it("test_DiagramGrid:270", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(0, 2))).toBe('Object("A6")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 3] is None
-  //   => None
-  it.todo("test_DiagramGrid:271");
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:272");
+  it("test_DiagramGrid:271", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(0, 3))).toBe('None');
+  });
+  it("test_DiagramGrid:272", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(1, 0))).toBe('None');
+  });
   it("test_DiagramGrid:273", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(1, 1))).toBe('Object("A1")');
   });
   it("test_DiagramGrid:274", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(1, 2))).toBe('Object("A2")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 3] is None
-  //   => None
-  it.todo("test_DiagramGrid:275");
+  it("test_DiagramGrid:275", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(1, 3))).toBe('None');
+  });
   it("test_DiagramGrid:276", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A3'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A4'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A6'), 'f5'), EmptySet], [NamedMorphism(new SymObject('A5'), new SymObject('A7'), 'f6'), EmptySet], [NamedMorphism(new SymObject('A6'), new SymObject('A8'), 'f7'), EmptySet], [NamedMorphism(new SymObject('A7'), new SymObject('A8'), 'f8'), EmptySet], [NamedMorphism(new SymObject('A1'), new SymObject('A5'), 'f9'), EmptySet], [NamedMorphism(new SymObject('A2'), new SymObject('A6'), 'f10'), EmptySet], [NamedMorphism(new SymObject('A3'), new SymObject('A7'), 'f11'), EmptySet], [NamedMorphism(new SymObject('A4'), new SymObject('A8'), 'f11'), EmptySet]]))).get(2, 0))).toBe('Object("A7")');
   });
@@ -355,10 +342,10 @@ describe("sympy/categories/tests/test_drawing.py", () => {
     const unique = new Sym('unique');
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'm1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'm2'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('D'), 's1'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 's2'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('A'), 'g'), finiteSet(unique)]]))).get(1, 1))).toBe('Object("D")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 2] is None
-  //   => None
-  it.todo("test_DiagramGrid:342");
+  it("test_DiagramGrid:342", () => {
+    const unique = new Sym('unique');
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'm1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'm2'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('D'), 's1'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 's2'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('A'), 'g'), finiteSet(unique)]]))).get(1, 2))).toBe('None');
+  });
   it("test_DiagramGrid:347", () => {
     const unique = new Sym('unique');
     expect(sympyMatches(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'm1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'm2'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('D'), 's1'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 's2'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('A'), 'g'), finiteSet(unique)]]), '{NamedMorphism(Object("E"), Object("A"), "g"): {unique}, NamedMorphism(Object("A"), Object("B"), "m1"): EmptySet, NamedMorphism(Object("A"), Object("C"), "m2"): EmptySet, NamedMorphism(Object("B"), Object("D"), "s1"): EmptySet, NamedMorphism(Object("C"), Object("D"), "s2"): EmptySet, NamedMorphism(Object("E"), Object("B"), "f1"): EmptySet, NamedMorphism(Object("E"), Object("C"), "f2"): EmptySet}')).toBe(true);
@@ -415,7 +402,7 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[0, 2] == B
   //   => Object("B")
   it.todo("test_DiagramGrid:369");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[1, 0] is None
   //   => None
   it.todo("test_DiagramGrid:370");
@@ -437,24 +424,21 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:407", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).height)).toBe('3');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 0] is None
-  //   => None
-  it.todo("test_DiagramGrid:408");
+  it("test_DiagramGrid:408", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 0))).toBe('None');
+  });
   it("test_DiagramGrid:409", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 1))).toBe('Object("A")');
   });
   it("test_DiagramGrid:410", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 2))).toBe('Object("A\'")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 3] is None
-  //   => None
-  it.todo("test_DiagramGrid:411");
-  // the arguments do not type-check against the public API
-  //   assert grid[0, 4] is None
-  //   => None
-  it.todo("test_DiagramGrid:412");
+  it("test_DiagramGrid:411", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 3))).toBe('None');
+  });
+  it("test_DiagramGrid:412", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(0, 4))).toBe('None');
+  });
   it("test_DiagramGrid:413", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(1, 0))).toBe('Object("C")');
   });
@@ -467,20 +451,18 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid:416", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(1, 3))).toBe('Object("C\'")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 4] is None
-  //   => None
-  it.todo("test_DiagramGrid:417");
+  it("test_DiagramGrid:417", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(1, 4))).toBe('None');
+  });
   it("test_DiagramGrid:418", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(2, 0))).toBe('Object("D")');
   });
   it("test_DiagramGrid:419", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(2, 1))).toBe('Object("E")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[2, 2] is None
-  //   => None
-  it.todo("test_DiagramGrid:420");
+  it("test_DiagramGrid:420", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(2, 2))).toBe('None');
+  });
   it("test_DiagramGrid:421", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('E'), 'i'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'j'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'k'), EmptySet], [NamedMorphism(new SymObject('C\''), new SymObject('D\''), 'l'), EmptySet], [NamedMorphism(new SymObject('D\''), new SymObject('E\''), 'm'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'o'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('B\''), 'p'), EmptySet], [NamedMorphism(new SymObject('C'), new SymObject('C\''), 'q'), EmptySet], [NamedMorphism(new SymObject('D'), new SymObject('D\''), 'r'), EmptySet], [NamedMorphism(new SymObject('E'), new SymObject('E\''), 's'), EmptySet]]))).get(2, 3))).toBe('Object("D\'")');
   });
@@ -505,7 +487,7 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[0, 1] == B
   //   => Object("B")
   it.todo("test_DiagramGrid:436");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[0, 2] is None
   //   => None
   it.todo("test_DiagramGrid:437");
@@ -517,11 +499,11 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[0, 4] == B_
   //   => Object("B'")
   it.todo("test_DiagramGrid:439");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[0, 5] is None
   //   => None
   it.todo("test_DiagramGrid:440");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[1, 0] is None
   //   => None
   it.todo("test_DiagramGrid:441");
@@ -533,7 +515,7 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[1, 2] == D
   //   => Object("D")
   it.todo("test_DiagramGrid:443");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[1, 3] is None
   //   => None
   it.todo("test_DiagramGrid:444");
@@ -545,11 +527,11 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[1, 5] == D_
   //   => Object("D'")
   it.todo("test_DiagramGrid:446");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 0] is None
   //   => None
   it.todo("test_DiagramGrid:447");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 1] is None
   //   => None
   it.todo("test_DiagramGrid:448");
@@ -557,11 +539,11 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[2, 2] == E
   //   => Object("E")
   it.todo("test_DiagramGrid:449");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 3] is None
   //   => None
   it.todo("test_DiagramGrid:450");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 4] is None
   //   => None
   it.todo("test_DiagramGrid:451");
@@ -587,7 +569,7 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[0, 1] == B
   //   => Object("B")
   it.todo("test_DiagramGrid:462");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[0, 2] is None
   //   => None
   it.todo("test_DiagramGrid:463");
@@ -599,11 +581,11 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[0, 4] == B_
   //   => Object("B'")
   it.todo("test_DiagramGrid:465");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[0, 5] is None
   //   => None
   it.todo("test_DiagramGrid:466");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[1, 0] is None
   //   => None
   it.todo("test_DiagramGrid:467");
@@ -615,7 +597,7 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[1, 2] == D
   //   => Object("D")
   it.todo("test_DiagramGrid:469");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[1, 3] is None
   //   => None
   it.todo("test_DiagramGrid:470");
@@ -627,11 +609,11 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[1, 5] == D_
   //   => Object("D'")
   it.todo("test_DiagramGrid:472");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 0] is None
   //   => None
   it.todo("test_DiagramGrid:473");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 1] is None
   //   => None
   it.todo("test_DiagramGrid:474");
@@ -639,11 +621,11 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   //   assert grid[2, 2] == E
   //   => Object("E")
   it.todo("test_DiagramGrid:475");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 3] is None
   //   => None
   it.todo("test_DiagramGrid:476");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert grid[2, 4] is None
   //   => None
   it.todo("test_DiagramGrid:477");
@@ -732,18 +714,18 @@ describe("sympy/categories/tests/test_drawing.py", () => {
     const unique = new Sym('unique');
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g')]), finiteSet(unique)]]))).get(1, 0))).toBe('Object("C")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 1] is None
-  //   => None
-  it.todo("test_DiagramGrid:518");
+  it("test_DiagramGrid:518", () => {
+    const unique = new Sym('unique');
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g')]), finiteSet(unique)]]))).get(1, 1))).toBe('None');
+  });
   it("test_DiagramGrid:519", () => {
     const unique = new Sym('unique');
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g')]), finiteSet(unique)]]))).get(1, 2))).toBe('Object("C\'")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 3] is None
-  //   => None
-  it.todo("test_DiagramGrid:520");
+  it("test_DiagramGrid:520", () => {
+    const unique = new Sym('unique');
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g')]), finiteSet(unique)]]))).get(1, 3))).toBe('None');
+  });
   it("test_DiagramGrid:521", () => {
     const unique = new Sym('unique');
     expect(sympyStr(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), EmptySet], [NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A\''), new SymObject('B\''), 'f'), NamedMorphism(new SymObject('B\''), new SymObject('C\''), 'g')]), finiteSet(unique)]]))).toBe('{NamedMorphism(Object("A"), Object("B"), "f"): EmptySet, NamedMorphism(Object("B"), Object("C"), "g"): EmptySet, NamedMorphism(Object("A\'"), Object("B\'"), "f"): EmptySet, NamedMorphism(Object("B\'"), Object("C\'"), "g"): EmptySet, CompositeMorphism((NamedMorphism(Object("A"), Object("B"), "f"), NamedMorphism(Object("B"), Object("C"), "g"))): {unique}, CompositeMorphism((NamedMorphism(Object("A\'"), Object("B\'"), "f"), NamedMorphism(Object("B\'"), Object("C\'"), "g"))): {unique}}');
@@ -820,14 +802,12 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid_pseudopod:596", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(1, 2))).toBe('Object("A\'")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 3] is None
-  //   => None
-  it.todo("test_DiagramGrid_pseudopod:597");
-  // the arguments do not type-check against the public API
-  //   assert grid[1, 4] is None
-  //   => None
-  it.todo("test_DiagramGrid_pseudopod:598");
+  it("test_DiagramGrid_pseudopod:597", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(1, 3))).toBe('None');
+  });
+  it("test_DiagramGrid_pseudopod:598", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(1, 4))).toBe('None');
+  });
   it("test_DiagramGrid_pseudopod:599", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(2, 0))).toBe('Object("D\'")');
   });
@@ -837,14 +817,12 @@ describe("sympy/categories/tests/test_drawing.py", () => {
   it("test_DiagramGrid_pseudopod:601", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(2, 2))).toBe('Object("B\'")');
   });
-  // the arguments do not type-check against the public API
-  //   assert grid[2, 3] is None
-  //   => None
-  it.todo("test_DiagramGrid_pseudopod:602");
-  // the arguments do not type-check against the public API
-  //   assert grid[2, 4] is None
-  //   => None
-  it.todo("test_DiagramGrid_pseudopod:603");
+  it("test_DiagramGrid_pseudopod:602", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(2, 3))).toBe('None');
+  });
+  it("test_DiagramGrid_pseudopod:603", () => {
+    expect(sympyStr(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).get(2, 4))).toBe('None');
+  });
   it("test_DiagramGrid_pseudopod:608", () => {
     expect(sympyStr(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f1'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C'), 'f2'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D'), 'f3'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E'), 'f4'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('A\''), 'f5'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('B\''), 'f6'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('C\''), 'f7'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('D\''), 'f8'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('E\''), 'f9'), EmptySet], [NamedMorphism(new SymObject('A'), new SymObject('F'), 'f10'), EmptySet]]))).toBe('{NamedMorphism(Object("A"), Object("B"), "f1"): EmptySet, NamedMorphism(Object("A"), Object("C"), "f2"): EmptySet, NamedMorphism(Object("A"), Object("D"), "f3"): EmptySet, NamedMorphism(Object("A"), Object("E"), "f4"): EmptySet, NamedMorphism(Object("A"), Object("A\'"), "f5"): EmptySet, NamedMorphism(Object("A"), Object("B\'"), "f6"): EmptySet, NamedMorphism(Object("A"), Object("C\'"), "f7"): EmptySet, NamedMorphism(Object("A"), Object("D\'"), "f8"): EmptySet, NamedMorphism(Object("A"), Object("E\'"), "f9"): EmptySet, NamedMorphism(Object("A"), Object("F"), "f10"): EmptySet}');
   });

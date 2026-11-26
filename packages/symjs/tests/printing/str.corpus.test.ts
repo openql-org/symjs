@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Float, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, exp, factor, finiteSet, float, fn, groebner, integral, interval, isUnsolved, not, oo, pi, pprintUseUnicode, precedence, rationalFromString, rootof, round, series, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Float, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, exp, factor, finiteSet, float, fn, groebner, integral, interval, isUnsolved, not, oo, pi, pprintUseUnicode, precedence, rationalFromString, rootof, round, series, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
 import { pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -580,16 +580,22 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr(Triangle(Point(0, 0), Point(1, 0), Point(0, 1)), sympy_integers=True) == \
-  //           'Triangle(Point2D(S(0), S(0)), Point2D(S(1), S(0)), Point2D(S(0), S(1)))'
-  //   => Triangle(Point2D(S(0), S(0)), Point2D(S(1), S(0)), Point2D(S(0), S(1)))
-  it.todo("test_Geometry:174");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Ellipse(Point(1, 2), 3, 4), sympy_integers=True) == \
-  //           'Ellipse(Point2D(S(1), S(2)), S(3), S(4))'
-  //   => Ellipse(Point2D(S(1), S(2)), S(3), S(4))
-  it.todo("test_Geometry:176");
+  it("test_Geometry:174", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Triangle(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })), { sympyIntegers: true }))).toBe('Triangle(Point2D(S(0), S(0)), Point2D(S(1), S(0)), Point2D(S(0), S(1)))');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Geometry:176", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Ellipse(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })), { sympyIntegers: true }))).toBe('Ellipse(Point2D(S(1), S(2)), S(3), S(4))');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Heaviside:185", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -734,10 +740,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(Lambda(((x, y),), x+y)) == "Lambda(((x, y),), x + y)"
-  //   => Lambda(((x, y),), x + y)
-  it.todo("test_Lambda:237");
+  it("test_Lambda:237", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(Lambda([Tuple(x, y)], new Add([x, y])))).toBe('Lambda(((x, y),), x + y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Limit:241", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -801,12 +812,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr(M) == "Matrix([\n[x,     1],\n[y, x + y]])"
-  //   => Matrix([
-  //   [x,     1],
-  //   [y, x + y]])
-  it.todo("test_Matrix_str:256");
+  it("test_Matrix_str:256", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n })], [y, new Add([x, y])]]), {}))).toBe('Matrix([\n[x,     1],\n[y, x + y]])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Matrix_str:258", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -815,10 +829,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(M) == sstr(M) == "Matrix([[1]])"
-  //   => Matrix([[1]])
-  it.todo("test_Matrix_str:258 (2)");
+  it("test_Matrix_str:258 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })]]), {}))).toBe('Matrix([[1]])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Matrix_str:260", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -827,10 +845,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(M) == sstr(M) ==  "Matrix([[1, 2]])"
-  //   => Matrix([[1, 2]])
-  it.todo("test_Matrix_str:260 (2)");
+  it("test_Matrix_str:260 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]), {}))).toBe('Matrix([[1, 2]])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Matrix_str:262", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -839,18 +861,26 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(M) == sstr(M) == "Matrix(0, 0, [])"
-  //   => Matrix(0, 0, [])
-  it.todo("test_Matrix_str:262 (2)");
+  it("test_Matrix_str:262 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Matrix.zeros(0, 0), {}))).toBe('Matrix(0, 0, [])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   // a callback parameter outside its callback
   //   assert str(M) == sstr(M) == "Matrix(0, 1, [])"
   //   => Matrix(0, 1, [])
   it.todo("test_Matrix_str:264");
-  // the arguments do not type-check against the public API
-  //   assert str(M) == sstr(M) == "Matrix(0, 1, [])"
-  //   => Matrix(0, 1, [])
-  it.todo("test_Matrix_str:264 (2)");
+  it("test_Matrix_str:264 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Matrix.zeros(0, 1), {}))).toBe('Matrix(0, 1, [])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Mul:268", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -1418,16 +1448,24 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(Poly((x + y)**3, (x + y), expand=False)
-  //                   ) == "Poly((x + y)**3, x + y, domain='ZZ')"
-  //   => Poly((x + y)**3, x + y, domain='ZZ')
-  it.todo("test_Poly:423");
-  // the arguments do not type-check against the public API
-  //   assert str(Poly((x - 1)**2, (x - 1), expand=False)
-  //                   ) == "Poly((x - 1)**2, x - 1, domain='ZZ')"
-  //   => Poly((x - 1)**2, x - 1, domain='ZZ')
-  it.todo("test_Poly:425");
+  it("test_Poly:423", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(Poly.fromExpr(new Pow(new Add([x, y]), Rational.of(3n, 1n, { gcd: 1n })), [new Add([x, y])], { expand: false }))).toBe('Poly((x + y)**3, x + y, domain=\'ZZ\')');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Poly:425", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(Poly.fromExpr(new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n })), [new Add([Rational.of(-1n, 1n, { gcd: 1n }), x])], { expand: false }))).toBe('Poly((x - 1)**2, x - 1, domain=\'ZZ\')');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Poly:428", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2064,10 +2102,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(Pow(S(2), -1.0, evaluate=False)) == '2**(-1.0)'
-  //   => 2**(-1.0)
-  it.todo("test_Pow:541");
+  it("test_Pow:541", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(Pow(Rational.of(2n, 1n, { gcd: 1n }), new Float(-1), { evaluate: false }))).toBe('2**(-1.0)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_sqrt:545", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2363,23 +2405,42 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr(Rational(2, 3), sympy_integers=True) == "S(2)/3"
-  //   => S(2)/3
-  it.todo("test_Rational:603");
-  // the arguments do not type-check against the public API
-  //   assert sstr(x**Rational(2, 3), sympy_integers=True) == "x**(S(2)/3)"
-  //   => x**(S(2)/3)
-  it.todo("test_Rational:605");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Eq(x, Rational(2, 3)), sympy_integers=True) == "Eq(x, S(2)/3)"
-  //   => Eq(x, S(2)/3)
-  it.todo("test_Rational:606");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Limit(x, x, Rational(7, 2)), sympy_integers=True) == \
-  //           "Limit(x, x, S(7)/2, dir='+')"
-  //   => Limit(x, x, S(7)/2, dir='+')
-  it.todo("test_Rational:607");
+  it("test_Rational:603", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Rational.of(2n, 3n, { gcd: 1n }), { sympyIntegers: true }))).toBe('S(2)/3');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:605", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Pow(x, Rational.of(2n, 3n, { gcd: 1n })), { sympyIntegers: true }))).toBe('x**(S(2)/3)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:606", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(Relational(x, Rational.of(2n, 3n, { gcd: 1n }), '==', { evaluate: false }), { sympyIntegers: true }))).toBe('Eq(x, S(2)/3)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Rational:607", () => {
+    const x = new Sym('x');
+    const sym1 = new Sym('+');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Limit([x, x, Rational.of(7n, 2n, { gcd: 1n }), sym1], '+'), { sympyIntegers: true }))).toBe('Limit(x, x, S(7)/2, dir=\'+\')');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Float:613", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -2440,22 +2501,38 @@ describe("sympy/printing/tests/test_str.py", () => {
   //   assert str((pi**400 - (pi**400).round(1)).n(2)) == '-0.e+88'
   //   => -0.e+88
   it.todo("test_Float:622");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Float("100"), full_prec=False, min=-2, max=2) == '1.0e+2'
-  //   => 1.0e+2
-  it.todo("test_Float:623");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Float("100"), full_prec=False, min=-2, max=3) == '100.0'
-  //   => 100.0
-  it.todo("test_Float:624");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Float("0.1"), full_prec=False, min=-2, max=3) == '0.1'
-  //   => 0.1
-  it.todo("test_Float:625");
-  // the arguments do not type-check against the public API
-  //   assert sstr(Float("0.099"), min=-2, max=3) == '9.90000000000000e-2'
-  //   => 9.90000000000000e-2
-  it.todo("test_Float:626");
+  it("test_Float:623", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Float({ man: 25n, exp: 2n }, 53), { fullPrec: false, min: -2, max: 2 }))).toBe('1.0e+2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Float:624", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Float({ man: 25n, exp: 2n }, 53), { fullPrec: false, min: -2, max: 3 }))).toBe('100.0');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Float:625", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Float({ man: 3602879701896397n, exp: -55n }, 53), { fullPrec: false, min: -2, max: 3 }))).toBe('0.1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Float:626", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Float({ man: 3566850904877433n, exp: -55n }, 53), { min: -2, max: 3 }))).toBe('9.90000000000000e-2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Relational:630", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -2640,12 +2717,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr(M) == "Matrix([\n[x,     1],\n[y, x + y]])"
-  //   => Matrix([
-  //   [x,     1],
-  //   [y, x + y]])
-  it.todo("test_SparseMatrix:684");
+  it("test_SparseMatrix:684", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new MutableSparseMatrix(2, 2, [[x, Rational.of(1n, 1n, { gcd: 1n })], [y, new Add([x, y])]]), {}))).toBe('Matrix([\n[x,     1],\n[y, x + y]])');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   // the arguments do not type-check against the public API
   //   assert str(summation(cos(3*z), (z, x, y))) == "Sum(cos(3*z), (z, x, y))"
   //   => Sum(cos(3*z), (z, x, y))
@@ -3023,14 +3103,25 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr(F.convert(x/(x + y))) == sstr(x/(x + y))
-  //   => x/(x + y)
-  it.todo("test_PrettyPoly:964");
-  // the arguments do not type-check against the public API
-  //   assert sstr(R.convert(x + y)) == sstr(x + y)
-  //   => x + y
-  it.todo("test_PrettyPoly:965");
+  it("test_PrettyPoly:964", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = new FracField([x, y], QQ, 'lex');
+      expect(text(sstr(v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(new Add([x, y]))), {}))).toBe('x/(x + y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyPoly:965", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([x, y]), [])), {}))).toBe('x + y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_categories:980", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -3371,10 +3462,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(Xor(y, x, evaluate=False)) == "x ^ y"
-  //   => x ^ y
-  it.todo("test_Xor:1047");
+  it("test_Xor:1047", () => {
+    const [y, x] = symbols('y x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(Xor(y, x))).toBe('x ^ y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Complement:1050", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -3560,10 +3656,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(m) == "M"
-  //   => M
-  it.todo("test_diffgeom:1156");
+  it("test_diffgeom:1156", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(new Manifold('M', 2))).toBe('M');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_diffgeom:1158", () => {
     const unicode = pprintUseUnicode(false);
     try {

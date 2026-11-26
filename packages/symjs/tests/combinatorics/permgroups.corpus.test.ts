@@ -54,14 +54,12 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("G.order() == H.order()", () => {
     expect(sympyStr(Rational.of(4n, 1n, { gcd: 1n }).equals(4))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   G.abelian_invariants()
-  //   => [2]
-  it.todo("G.abelian_invariants()");
-  // a primitive result that no library call returned
-  //   G.abelian_invariants()
-  //   => [7]
-  it.todo("G.abelian_invariants() (2)");
+  it("G.abelian_invariants()", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 1]), new Perm([1, 0, 2])]).abelianInvariants())).toBe('[2]');
+  });
+  it("G.abelian_invariants() (2)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 6, 0])]).abelianInvariants())).toBe('[7]');
+  });
   // a primitive result that no library call returned
   //   G.base
   //   => [0, 2]
@@ -101,14 +99,12 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("G.is_subgroup(A)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 2, 0, 4]), new Perm([2, 0, 1, 3, 4]), new Perm([2, 1, 4, 3, 0])]).isSubgroup(PermutationGroup([new Perm([1, 2, 0, 3, 4]), new Perm([1, 2, 3, 4, 0])])))).toBe('True');
   });
-  // a result object that did not come from the library
-  //   S3.conjugacy_class(Permutation(0, 1, 2))
-  //   => {Permutation(0, 2, 1), Permutation(0, 1, 2)}
-  it.todo("S3.conjugacy_class(Permutation(0, 1, 2))");
-  // a result object that did not come from the library
-  //   SymmetricGroup(3).conjugacy_classes()
-  //   => [{Permutation(2)}, {Permutation(0, 2, 1), Permutation(0, 1, 2)}, {Permutation(1, 2), Permutation(0, 2), Permutation(2)(0, 1)}]
-  it.todo("SymmetricGroup(3).conjugacy_classes()");
+  it("S3.conjugacy_class(Permutation(0, 1, 2))", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([1, 2, 0]), new Perm([1, 0, 2])]).conjugacyClass(new Perm([1, 2, 0])), '{Permutation(0, 2, 1), Permutation(0, 1, 2)}')).toBe(true);
+  });
+  it("SymmetricGroup(3).conjugacy_classes()", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([1, 2, 0]), new Perm([1, 0, 2])]).conjugacyClasses(), '[{Permutation(2)}, {Permutation(0, 2, 1), Permutation(0, 1, 2)}, {Permutation(1, 2), Permutation(0, 2), Permutation(2)(0, 1)}]')).toBe(true);
+  });
   it("G.contains(G[0]) # trivial check", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 2, 1, 3, 4]), new Perm([0, 2, 3, 1, 4])]).contains(new Perm([0, 2, 1, 3, 4])))).toBe('True');
   });
@@ -292,18 +288,15 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("G.max_div", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 2, 1, 3])]).maxDiv)).toBe('2');
   });
-  // a primitive result that no library call returned
-  //   D.minimal_block([0, 5])
-  //   => [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]
-  it.todo("D.minimal_block([0, 5])");
-  // a primitive result that no library call returned
-  //   D.minimal_block([0, 1])
-  //   => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-  it.todo("D.minimal_block([0, 1])");
-  // a primitive result that no library call returned
-  //   DihedralGroup(6).minimal_blocks()
-  //   => [[0, 1, 0, 1, 0, 1], [0, 1, 2, 0, 1, 2]]
-  it.todo("DihedralGroup(6).minimal_blocks()");
+  it("D.minimal_block([0, 5])", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]), new Perm([9, 8, 7, 6, 5, 4, 3, 2, 1, 0])]).minimalBlock([0, 5]))).toBe('[0, 1, 2, 3, 4, 0, 1, 2, 3, 4]');
+  });
+  it("D.minimal_block([0, 1])", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]), new Perm([9, 8, 7, 6, 5, 4, 3, 2, 1, 0])]).minimalBlock([0, 1]))).toBe('[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]');
+  });
+  it("DihedralGroup(6).minimal_blocks()", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 0]), new Perm([5, 4, 3, 2, 1, 0])]).minimalBlocks())).toBe('[[0, 1, 0, 1, 0, 1], [0, 1, 2, 0, 1, 2]]');
+  });
   it("G.minimal_blocks()", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
@@ -313,14 +306,12 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
   it("G.is_subgroup(AlternatingGroup(5))", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 0]), new Perm([4, 3, 1, 0, 2])]).isSubgroup(PermutationGroup([new Perm([1, 2, 0, 3, 4]), new Perm([1, 2, 3, 4, 0])])))).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   G.orbit(0)
-  //   => {0, 1, 2}
-  it.todo("G.orbit(0)");
-  // a primitive result that no library call returned
-  //   G.orbit([0, 4], 'union')
-  //   => {0, 1, 2, 3, 4, 5, 6}
-  it.todo("G.orbit([0, 4], 'union')");
+  it("G.orbit(0)", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 4, 5, 6, 3])]).orbit(0))).toBe('{0, 1, 2}');
+  });
+  it("G.orbit([0, 4], 'union')", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([1, 2, 0, 4, 5, 6, 3])]).orbit([0, 4], 'union'), '{0, 1, 2, 3, 4, 5, 6}')).toBe(true);
+  });
   it("G.orbit_rep(0, 4)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3, 4]), new Perm([1, 2, 3, 4, 0])]).orbitRep(0, 4))).toBe('(0 4 1 2 3)');
   });
@@ -328,10 +319,9 @@ describe("doctests of sympy.combinatorics.perm_groups", () => {
     const v1 = PermutationGroup([new Perm([1, 2, 3, 4, 5, 0]), new Perm([5, 4, 3, 2, 1, 0])]).orbitTransversal(0);
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[Permutation(5), Permutation(0, 1, 2, 3, 4, 5), Permutation(0, 5)(1, 4)(2, 3), Permutation(0, 2, 4)(1, 3, 5), Permutation(5)(0, 4)(1, 3), Permutation(0, 3)(1, 4)(2, 5)]');
   });
-  // a primitive result that no library call returned
-  //   G.orbits()
-  //   => [{0, 2, 3, 4, 6}, {1, 5}]
-  it.todo("G.orbits()");
+  it("G.orbits()", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([6, 5, 3, 2, 0, 1, 4]), new Perm([2, 5, 6, 4, 3, 1, 0])]).orbits(), '[{0, 2, 3, 4, 6}, {1, 5}]')).toBe(true);
+  });
   it("G.degree (2)", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 0, 2])]).degree)).toBe('3');
   });
@@ -739,17 +729,15 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   //   assert rk == i
   //   => 47
   it.todo("test_coset_rank:200 (48)");
-  // the arguments do not type-check against the public API
-  //   assert G.coset_unrank(48) is None
-  //   => None
-  it.todo("test_coset_rank:204");
+  it("test_coset_rank:204", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(48))).toBe('None');
+  });
   it("test_coset_rank:205", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 5, 7, 0, 2, 4, 6]), new Perm([1, 3, 0, 2, 5, 7, 4, 6])]).cosetUnrank(9))).toBe('(0 1 3 7 6 4)(2 5)');
   });
-  // the arguments do not type-check against the public API
-  //   assert G.coset_rank(c) is None
-  //   => None
-  it.todo("test_coset_factor:213");
+  it("test_coset_factor:213", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 1])]).cosetRank(new Perm([2, 1, 0])))).toBe('None');
+  });
   it("test_coset_factor:218", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5]), new Perm([2, 1, 3, 4, 5, 0])]).order())).toBe('360');
   });
@@ -768,14 +756,12 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_coset_factor:234", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   assert g.orbit(0) == {0, 1, 2}
-  //   => {0, 1, 2}
-  it.todo("test_orbits:241");
-  // a primitive result that no library call returned
-  //   assert g.orbits() == [{0, 1, 2}]
-  //   => [{0, 1, 2}]
-  it.todo("test_orbits:242");
+  it("test_orbits:241", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([2, 0, 1]), new Perm([2, 1, 0])]).orbit(0), '{0, 1, 2}')).toBe(true);
+  });
+  it("test_orbits:242", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([2, 0, 1]), new Perm([2, 1, 0])]).orbits(), '[{0, 1, 2}]')).toBe(true);
+  });
   it("test_orbits:243", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1]), new Perm([2, 1, 0])]).isTransitive())).toBe('True');
   });
@@ -786,12 +772,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
     const v1 = PermutationGroup([new Perm([2, 0, 1]), new Perm([2, 1, 0])]).orbitTransversal(0);
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[Permutation(2), Permutation(0, 2, 1), Permutation(0, 1, 2)]');
   });
-  // a primitive result that no library call returned
-  //   assert g.orbit_transversal(0, True) == \
-  //           [(0, Permutation([0, 1, 2])), (2, Permutation([2, 0, 1])),
-  //           (1, Permutation([1, 2, 0]))]
-  //   => [(0, Permutation(2)), (2, Permutation(0, 2, 1)), (1, Permutation(0, 1, 2))]
-  it.todo("test_orbits:247");
+  it("test_orbits:247", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([2, 0, 1]), new Perm([2, 1, 0])]).orbitTransversal(0, true), '[(0, Permutation(2)), (2, Permutation(0, 2, 1)), (1, Permutation(0, 1, 2))]')).toBe(true);
+  });
   it("test_orbits:258", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 0]), new Perm([5, 4, 3, 2, 1, 0])]).identity)).toBe('(5)');
   });
@@ -985,10 +968,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_direct_product:401", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8])]).degree)).toBe('12');
   });
-  // a primitive result that no library call returned
-  //   assert len(G.orbits()) == 3
-  //   => 3
-  it.todo("test_direct_product:402");
+  it("test_direct_product:402", () => {
+    expect(pyLen(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8])]).orbits())).toBe(3);
+  });
   it("test_direct_product:403", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8])]).isAbelian)).toBe('True');
   });
@@ -1001,18 +983,15 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_orbit_rep:414", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert G.schreier_vector(23) == v
-  //   => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-  it.todo("test_schreier_vector:421");
-  // a primitive result that no library call returned
-  //   assert H.schreier_vector(2) == [0, 1, -1, 0, 0, 1, 0, 0]
-  //   => [0, 1, -1, 0, 0, 1, 0, 0]
-  it.todo("test_schreier_vector:423");
-  // a primitive result that no library call returned
-  //   assert L.schreier_vector(1) == [1, -1, 0, 0]
-  //   => [1, -1, 0, 0]
-  it.todo("test_schreier_vector:425");
+  it("test_schreier_vector:421", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 0])]).schreierVector(23))).toBe('[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]');
+  });
+  it("test_schreier_vector:423", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 6, 7, 0]), new Perm([7, 6, 5, 4, 3, 2, 1, 0])]).schreierVector(2))).toBe('[0, 1, -1, 0, 0, 1, 0, 0]');
+  });
+  it("test_schreier_vector:425", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]).schreierVector(1))).toBe('[1, -1, 0, 0]');
+  });
   // an upstream private random fixture
   //   assert D.random_pr(_random_prec=_random_prec) == \
   //           Permutation([0, 5, 4, 3, 2, 1])
@@ -1035,30 +1014,24 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_is_alt_sym:502", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a primitive result that no library call returned
-  //   assert S.minimal_block([0, 1]) == [0, 0, 0, 0, 0, 0]
-  //   => [0, 0, 0, 0, 0, 0]
-  it.todo("test_minimal_block:511");
-  // a primitive result that no library call returned
-  //   assert Tetra.pgroup.minimal_block([0, 1]) == [0, 0, 0, 0]
-  //   => [0, 0, 0, 0]
-  it.todo("test_minimal_block:513");
-  // a primitive result that no library call returned
-  //   assert P1.minimal_block([0, 2]) == [0, 1, 0, 1, 0, 1]
-  //   => [0, 1, 0, 1, 0, 1]
-  it.todo("test_minimal_block:517");
-  // a primitive result that no library call returned
-  //   assert P2.minimal_block([0, 2]) == [0, 1, 0, 1, 0, 1]
-  //   => [0, 1, 0, 1, 0, 1]
-  it.todo("test_minimal_block:518");
-  // a primitive result that no library call returned
-  //   assert P.minimal_blocks() == [[0, 1, 0, 1, 0, 1], [0, 1, 2, 0, 1, 2]]
-  //   => [[0, 1, 0, 1, 0, 1], [0, 1, 2, 0, 1, 2]]
-  it.todo("test_minimal_blocks:523");
-  // a primitive result that no library call returned
-  //   assert P.minimal_blocks() == [[0]*5]
-  //   => [[0, 0, 0, 0, 0]]
-  it.todo("test_minimal_blocks:526");
+  it("test_minimal_block:511", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 0]), new Perm([1, 0, 2, 3, 4, 5])]).minimalBlock([0, 1]))).toBe('[0, 0, 0, 0, 0, 0]');
+  });
+  it("test_minimal_block:513", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 3, 1]), new Perm([1, 2, 0, 3]), new Perm([3, 1, 0, 2]), new Perm([3, 0, 2, 1]), new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]).minimalBlock([0, 1]))).toBe('[0, 0, 0, 0]');
+  });
+  it("test_minimal_block:517", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 5, 4, 3, 2, 1]), new Perm([1, 2, 3, 4, 5, 0])]).minimalBlock([0, 2]))).toBe('[0, 1, 0, 1, 0, 1]');
+  });
+  it("test_minimal_block:518", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 0]), new Perm([0, 5, 4, 3, 2, 1])]).minimalBlock([0, 2]))).toBe('[0, 1, 0, 1, 0, 1]');
+  });
+  it("test_minimal_blocks:523", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 5, 4, 3, 2, 1]), new Perm([1, 2, 3, 4, 5, 0])]).minimalBlocks())).toBe('[[0, 1, 0, 1, 0, 1], [0, 1, 2, 0, 1, 2]]');
+  });
+  it("test_minimal_blocks:526", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 0]), new Perm([1, 0, 2, 3, 4])]).minimalBlocks())).toBe('[[0, 0, 0, 0, 0]]');
+  });
   it("test_minimal_blocks:529", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
@@ -1087,10 +1060,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_transitivity_degree:567", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3, 4]), new Perm([1, 2, 3, 4, 0])]).transitivityDegree)).toBe('3');
   });
-  // a primitive result that no library call returned
-  //   assert S.schreier_sims_random(base, strong_gens, 5) == (base, strong_gens)
-  //   => ([0, 1], [Permutation(0, 1, 2), Permutation(2)(0, 1), Permutation(1, 2)])
-  it.todo("test_schreier_sims_random:577");
+  it("test_schreier_sims_random:577", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([1, 2, 0]), new Perm([1, 0, 2])]).schreierSimsRandom([0, 1], [new Perm([1, 2, 0]), new Perm([1, 0, 2]), new Perm([0, 2, 1])], 5), '([0, 1], [Permutation(0, 1, 2), Permutation(2)(0, 1), Permutation(1, 2)])')).toBe(true);
+  });
   // an upstream private random fixture
   //   assert D.schreier_sims_random([], D.generators, 2,
   //              _random_prec=_random_prec) == (base, strong_gens)
@@ -1309,16 +1281,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
     const v1 = PermutationGroup([new Perm([1, 2, 0, 3, 4]), new Perm([1, 2, 3, 4, 0])]).cosetTransversal(PermutationGroup([new Perm([1, 2, 0, 3, 4]), new Perm([0, 2, 1, 4, 3])]));
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8), at(v1, 9)])).toBe('[Permutation(4), Permutation(2, 3, 4), Permutation(2, 4, 3), Permutation(1, 2, 4), Permutation(4)(1, 2, 3), Permutation(1, 3)(2, 4), Permutation(0, 1, 2, 3, 4), Permutation(0, 1, 2, 4, 3), Permutation(0, 1, 3, 2, 4), Permutation(0, 2, 4, 1, 3)]');
   });
-  // a primitive result that no library call returned
-  //   assert G.coset_table(H) == \
-  //           [[0, 0, 0, 0, 1, 2, 3, 3, 0, 0], [4, 5, 2, 5, 6, 0, 7, 7, 1, 1],
-  //            [5, 4, 5, 1, 0, 6, 8, 8, 6, 6], [3, 3, 3, 3, 7, 8, 0, 0, 3, 3],
-  //            [2, 1, 4, 4, 4, 4, 9, 9, 4, 4], [1, 2, 1, 2, 5, 5, 10, 10, 5, 5],
-  //            [6, 6, 6, 6, 2, 1, 11, 11, 2, 2], [9, 10, 8, 10, 11, 3, 1, 1, 7, 7],
-  //            [10, 9, 10, 7, 3, 11, 2, 2, 11, 11], [8, 7, 9, 9, 9, 9, 4, 4, 9, 9],
-  //            [7, 8, 7, 8, 10, 10, 5, 5, 10, 10], [11, 11, 11, 11, 8, 7, 6, 6, 8, 8]]
-  //   => [[0, 0, 0, 0, 1, 2, 3, 3, 0, 0], [4, 5, 2, 5, 6, 0, 7, 7, 1, 1], [5, 4, 5, 1, 0, 6, 8, 8, 6, 6], [3, 3, 3, 3, 7, 8, 0, 0, 3, 3], [2, 1, 4, 4, 4, 4, 9, 9, 4, 4], [1, 2, 1, 2, 5, 5, 10, 10, 5, 5], [6, 6, 6, 6, 2, 1, 11, 11, 2, 2], [9, 10, 8, 10, 11, 3, 1, 1, 7, 7], [10, 9, 10, 7, 3, 11, 2, 2, 11, 11], [8, 7, 9, 9, 9, 9, 4, 4, 9, 9], [7, 8, 7, 8, 10, 10, 5, 5, 10, 10], [11, 11, 11, 11, 8, 7, 6, 6, 8, 8]]
-  it.todo("test_coset_table:838");
+  it("test_coset_table:838", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7]), new Perm([1, 2, 0, 3, 4, 5, 6, 7]), new Perm([4, 1, 7, 3, 2, 5, 6, 0]), new Perm([0, 1, 2, 3, 4, 6, 5, 7]), new Perm([7, 1, 2, 3, 4, 5, 6, 0])]).cosetTable(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7]), new Perm([7, 1, 2, 3, 4, 5, 6, 0])])))).toBe('[[0, 0, 0, 0, 1, 2, 3, 3, 0, 0], [4, 5, 2, 5, 6, 0, 7, 7, 1, 1], [5, 4, 5, 1, 0, 6, 8, 8, 6, 6], [3, 3, 3, 3, 7, 8, 0, 0, 3, 3], [2, 1, 4, 4, 4, 4, 9, 9, 4, 4], [1, 2, 1, 2, 5, 5, 10, 10, 5, 5], [6, 6, 6, 6, 2, 1, 11, 11, 2, 2], [9, 10, 8, 10, 11, 3, 1, 1, 7, 7], [10, 9, 10, 7, 3, 11, 2, 2, 11, 11], [8, 7, 9, 9, 9, 9, 4, 4, 9, 9], [7, 8, 7, 8, 10, 10, 5, 5, 10, 10], [11, 11, 11, 11, 8, 7, 6, 6, 8, 8]]');
+  });
   it("test_subgroup:850", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 3, 2, 0])]).isSubgroup(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([2, 1, 3, 0])])))).toBe('True');
   });
@@ -1485,53 +1450,42 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_dihedral:1113", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 6, 5, 4, 3, 2, 1]), new Perm([2, 1, 0, 6, 5, 4, 3]), new Perm([1, 2, 3, 4, 5, 6, 0])]).isDihedral)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [2, 3, 4]
-  //   => [2, 3, 4]
-  it.todo("test_abelian_invariants:1118");
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [2, 2]
-  //   => [2, 2]
-  it.todo("test_abelian_invariants:1120");
+  it("test_abelian_invariants:1118", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 0, 2, 3, 4, 5, 6, 7, 8]), new Perm([0, 1, 3, 4, 2, 5, 6, 7, 8]), new Perm([0, 1, 2, 3, 4, 6, 7, 8, 5])]).abelianInvariants())).toBe('[2, 3, 4]');
+  });
+  it("test_abelian_invariants:1120", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 3, 4, 1, 5, 6]), new Perm([0, 2, 1, 3, 4, 5, 6]), new Perm([0, 1, 2, 3, 4, 6, 5])]).abelianInvariants())).toBe('[2, 2]');
+  });
   it("test_abelian_invariants:1122", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [3]
-  //   => [3]
-  it.todo("test_abelian_invariants:1124");
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [2, 2]
-  //   => [2, 2]
-  it.todo("test_abelian_invariants:1126");
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [7]
-  //   => [7]
-  it.todo("test_abelian_invariants:1129");
-  // a primitive result that no library call returned
-  //   assert S.abelian_invariants() == [3]
-  //   => [3]
-  it.todo("test_abelian_invariants:1132");
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [3]
-  //   => [3]
-  it.todo("test_abelian_invariants:1134");
-  // a primitive result that no library call returned
-  //   assert G.abelian_invariants() == [2, 4]
-  //   => [2, 4]
-  it.todo("test_abelian_invariants:1136");
-  // a primitive result that no library call returned
-  //   assert S.abelian_invariants() == [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
-  //   => [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
-  it.todo("test_abelian_invariants:1139");
-  // a primitive result that no library call returned
-  //   assert S.abelian_invariants() == [3, 3, 3, 3]
-  //   => [3, 3, 3, 3]
-  it.todo("test_abelian_invariants:1141");
-  // a primitive result that no library call returned
-  //   assert S.abelian_invariants() == [5, 5, 5]
-  //   => [5, 5, 5]
-  it.todo("test_abelian_invariants:1143");
+  it("test_abelian_invariants:1124", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([0, 2, 3, 1])]).abelianInvariants())).toBe('[3]');
+  });
+  it("test_abelian_invariants:1126", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([3, 2, 1, 0])]).abelianInvariants())).toBe('[2, 2]');
+  });
+  it("test_abelian_invariants:1129", () => {
+    expect(sympyStr(PermutationGroup([new Perm([0, 2, 3, 4, 5, 6, 7, 1])]).abelianInvariants())).toBe('[7]');
+  });
+  it("test_abelian_invariants:1132", () => {
+    expect(sympyStr(PermutationGroup([new Perm([4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3])]).abelianInvariants())).toBe('[3]');
+  });
+  it("test_abelian_invariants:1134", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3]), new Perm([2, 1, 3, 0])]).abelianInvariants())).toBe('[3]');
+  });
+  it("test_abelian_invariants:1136", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 0, 2, 3, 4, 5, 6, 7]), new Perm([2, 3, 4, 5, 6, 7, 0, 1])]).abelianInvariants())).toBe('[2, 4]');
+  });
+  it("test_abelian_invariants:1139", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([2, 3, 0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([4, 5, 6, 7, 0, 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 16, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 16, 17, 18, 19, 24, 25, 26, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 24, 26, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 24, 25, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 28])]).abelianInvariants())).toBe('[2, 2, 2, 2, 2, 2, 2, 2, 2, 2]');
+  });
+  it("test_abelian_invariants:1141", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([3, 4, 5, 6, 7, 8, 0, 1, 2, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 0, 1, 2, 3, 4, 5, 6, 7, 8, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 27])]).abelianInvariants())).toBe('[3, 3, 3, 3]');
+  });
+  it("test_abelian_invariants:1143", () => {
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), new Perm([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 0, 1, 2, 3, 4, 25, 26, 27, 28, 29]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 25])]).abelianInvariants())).toBe('[5, 5, 5]');
+  });
   it("test_composition_series:1151", () => {
     const v1 = PermutationGroup([new Perm([0, 2, 3, 1]), new Perm([0, 2, 1, 3])]);
     const v2 = v1.compositionSeries();
@@ -1571,10 +1525,9 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_is_symmetric:1180", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a result object that did not come from the library
-  //   assert S.conjugacy_class(x) == C
-  //   => {Permutation(0, 3, 1), Permutation(1, 3, 2), Permutation(1, 2, 3), Permutation(0, 3, 2), Permutation(3)(0, 2, 1), Permutation(3)(0, 1, 2), Permutation(0, 1, 3), Permutation(0, 2, 3)}
-  it.todo("test_conjugacy_class:1189");
+  it("test_conjugacy_class:1189", () => {
+    expect(sympyMatches(PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([1, 0, 2, 3])]).conjugacyClass(new Perm([0, 2, 3, 1])), '{Permutation(0, 3, 1), Permutation(1, 3, 2), Permutation(1, 2, 3), Permutation(0, 3, 2), Permutation(3)(0, 2, 1), Permutation(3)(0, 1, 2), Permutation(0, 1, 3), Permutation(0, 2, 3)}')).toBe(true);
+  });
   it("test_coset_class:1208", () => {
     const sym0 = new Sym('+');
     expect(sympyStr(new Coset(new Perm([0, 2, 1]), PermutationGroup([new Perm([0, 2, 1]), new Perm([1, 0, 2])]), SymmetricPermutationGroup(3), sym0).isRightCoset)).toBe('True');

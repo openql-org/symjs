@@ -197,10 +197,9 @@ describe("doctests of sympy.sets.fancysets", () => {
   it("c2", () => {
     expect(sympyStr(ComplexRegion(new SetOp('Union', [ProductSet(interval(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), false, false), interval(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), false, false)), ProductSet(interval(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), false, false), interval(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), false, false))]), false))).toBe('CartesianComplexRegion(Union(ProductSet(Interval(2, 3), Interval(4, 6)), ProductSet(Interval(4, 6), Interval(1, 8))))');
   });
-  // the arguments do not type-check against the public API
-  //   c2  # unit Disk
-  //   => PolarComplexRegion(ProductSet(Interval(0, 1), Interval.Ropen(0, 2*pi)))
-  it.todo("c2  # unit Disk");
+  it("c2  # unit Disk", () => {
+    expect(sympyStr(ComplexRegion(ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pi), false, false)), true))).toBe('PolarComplexRegion(ProductSet(Interval(0, 1), Interval.Ropen(0, 2*pi)))');
+  });
   it("intersection", () => {
     expect(sympyStr(Intersection(new PolarComplexRegion(ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pi), false, true))), new PolarComplexRegion(ProductSet(interval(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), false, false), interval(Rational.of(0n, 1n, { gcd: 1n }), pi, false, false)))))).toBe('PolarComplexRegion(ProductSet(Interval(0, 1), Interval(0, pi)))');
   });
@@ -288,7 +287,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(Integers, x))).toBe('(-oo < x) & (x < oo) & Eq(floor(x), x)');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(ValueError, lambda: ImageSet(x, S.Integers))
   //   => None
   it.todo("test_ImageSet:97");
@@ -1093,10 +1092,9 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Range_set:344 (2)", () => {
     expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }))).toBe('2');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Range(builtin_range(1)))
-  //   => None
-  it.todo("test_Range_set:348");
+  it("test_Range_set:348", () => {
+    expect(() => Range.of(Tuple(Rational.of(0n, 1n, { gcd: 1n })), undefined, 1)).toThrow(TypeError);
+  });
   it("test_Range_set:353", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(Range.of(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), x))).toBe('(x >= 1) & (x <= 3) & Eq(Mod(x, 1), 0)');
@@ -1105,10 +1103,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(Range.of(oo, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n })), x))).toBe('(x >= 3) & (x < oo) & Eq(Mod(x - 1, -2), 0)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(inf))
-  //   => None
-  it.todo("test_Range_symbolic:369");
+  it("test_Range_symbolic:369", () => {
+    const inf = new Sym('inf', { infinite: true });
+    expect(() => Range.of(inf, undefined, 1)).toThrow(RangeError);
+  });
   it("test_Range_symbolic:370", () => {
     const inf = new Sym('inf', { infinite: true });
     expect(() => Range.of(inf, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }))).toThrow(RangeError);
@@ -1177,14 +1175,14 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Range_symbolic:387", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // the generated test does not reproduce the replay
-  //   raises(TypeError, lambda: 1 in ipr)
-  //   => None
-  it.todo("test_Range_symbolic:390");
-  // the generated test does not reproduce the replay
-  //   raises(TypeError, lambda: -1 in inr)
-  //   => None
-  it.todo("test_Range_symbolic:391");
+  it("test_Range_symbolic:390", () => {
+    const i = new Sym('i', { integer: true, positive: true });
+    expect(() => Range.of(Rational.of(0n, 1n, { gcd: 1n }), i, Rational.of(1n, 1n, { gcd: 1n })).hasElement(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_Range_symbolic:391", () => {
+    const i = new Sym('i', { integer: true, positive: true });
+    expect(() => Range.of(Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), i]), Rational.of(-1n, 1n, { gcd: 1n })).hasElement(Rational.of(-1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_Range_symbolic:392", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
@@ -1194,14 +1192,14 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Range_symbolic:394", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // the generated test does not reproduce the replay
-  //   raises(TypeError, lambda: x in xr)
-  //   => None
-  it.todo("test_Range_symbolic:396");
-  // the generated test does not reproduce the replay
-  //   raises(TypeError, lambda: 1 in sr)
-  //   => None
-  it.todo("test_Range_symbolic:397");
+  it("test_Range_symbolic:396", () => {
+    const x = new Sym('x');
+    expect(() => Range.of(x, new Add([Rational.of(5n, 1n, { gcd: 1n }), x]), Rational.of(5n, 1n, { gcd: 1n })).hasElement(x)).toThrow(TypeError);
+  });
+  it("test_Range_symbolic:397", () => {
+    const [x, y, t] = symbols('x y t');
+    expect(() => Range.of(x, y, t).hasElement(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_Range_symbolic:403", () => {
     const [x, y, t] = symbols('x y t');
     expect(sympyStr(Intersection(Range.of(x, y, t), Integers))).toBe('Range(x, y, t)');
@@ -1845,10 +1843,9 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_range_interval_intersection:533", () => {
     expect(sympyStr(Intersection(interval(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), false, false), Naturals0))).toBe('Range(0, 6, 1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert Range(-100, 100).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:541");
+  it("test_range_is_finite_set:541", () => {
+    expect(sympyStr(Range.of(Rational.of(-100n, 1n, { gcd: 1n }), Rational.of(100n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
   it("test_range_is_finite_set:542", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
@@ -1858,60 +1855,57 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_range_is_finite_set:544", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert Range(oo, -oo).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:545");
-  // the arguments do not type-check against the public API
-  //   assert Range(0, 0).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:546");
-  // the arguments do not type-check against the public API
-  //   assert Range(oo, oo).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:547");
-  // the arguments do not type-check against the public API
-  //   assert Range(-oo, -oo).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:548");
-  // the arguments do not type-check against the public API
-  //   assert Range(n, n + 49).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:551");
-  // the arguments do not type-check against the public API
-  //   assert Range(n, 0).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:552");
-  // the arguments do not type-check against the public API
-  //   assert Range(-3, n + 7).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:553");
-  // the arguments do not type-check against the public API
-  //   assert Range(n, m).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:554");
-  // the arguments do not type-check against the public API
-  //   assert Range(n + m, m - n).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:555");
-  // the arguments do not type-check against the public API
-  //   assert Range(n, n + m + n).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:556");
+  it("test_range_is_finite_set:545", () => {
+    expect(sympyStr(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:546", () => {
+    expect(sympyStr(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:547", () => {
+    expect(sympyStr(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:548", () => {
+    expect(sympyStr(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:551", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(Range.of(n, new Add([Rational.of(49n, 1n, { gcd: 1n }), n]), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:552", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(Range.of(n, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:553", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(Range.of(Rational.of(-3n, 1n, { gcd: 1n }), new Add([Rational.of(7n, 1n, { gcd: 1n }), n]), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:554", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(Range.of(n, m, Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:555", () => {
+    const m = new Sym('m', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(Range.of(new Add([m, n]), new Add([m, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), n])]), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:556", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(Range.of(n, new Add([m, new Mul([Rational.of(2n, 1n, { gcd: 1n }), n])]), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
   it("test_range_is_finite_set:557", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
   it("test_range_is_finite_set:558", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert Range(n, -oo).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:559");
-  // the arguments do not type-check against the public API
-  //   assert Range(oo, n).is_finite_set is True
-  //   => True
-  it.todo("test_range_is_finite_set:560");
+  it("test_range_is_finite_set:559", () => {
+    expect(sympyStr(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
+  it("test_range_is_finite_set:560", () => {
+    expect(sympyStr(Range.of(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isFiniteSet)).toBe('True');
+  });
   it("test_Range_is_iterable:564", () => {
     expect(sympyStr(Range.of(Rational.of(-100n, 1n, { gcd: 1n }), Rational.of(100n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })).isIterable)).toBe('True');
   });
@@ -2791,10 +2785,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Rationals:1272", () => {
     expect(sympyStr(contains(Rationals, new Float(0.5)))).toBe('Contains(0.5, Rationals)');
   });
-  // the generated test does not reproduce the replay
-  //   raises(TypeError, lambda: x in S.Rationals)
-  //   => None
-  it.todo("test_Rationals:1277");
+  it("test_Rationals:1277", () => {
+    const x = new Sym('x');
+    expect(() => Rationals.hasElement(x)).toThrow(TypeError);
+  });
   it("test_Rationals:1279", () => {
     expect(sympyStr(Reals)).toBe('Reals');
   });

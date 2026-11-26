@@ -31,14 +31,14 @@ describe("sympy/calculus/tests/test_euler.py", () => {
     const t = new Sym('t');
     expect(() => eulerEquations(new Pow(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Rational.of(2n, 1n, { gcd: 1n })), new AppliedUndef('x', [Rational.of(0n, 1n, { gcd: 1n })]))).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert euler(D(x(t), t)**2/2, {x(t)}) == [Eq(-D(x(t), t, t), 0)]
-  //   => [Eq(-Derivative(x(t), (t, 2)), 0)]
-  it.todo("test_euler_interface:18");
-  // the arguments do not type-check against the public API
-  //   assert euler(D(x(t), t)**2/2, x(t), {t}) == [Eq(-D(x(t), t, t), 0)]
-  //   => [Eq(-Derivative(x(t), (t, 2)), 0)]
-  it.todo("test_euler_interface:19");
+  it("test_euler_interface:18", () => {
+    const t = new Sym('t');
+    expect(sympyStr([at(eulerEquations(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Rational.of(2n, 1n, { gcd: 1n }))]), [new AppliedUndef('x', [t])], []), 0)])).toBe('[Eq(-Derivative(x(t), (t, 2)), 0)]');
+  });
+  it("test_euler_interface:19", () => {
+    const t = new Sym('t');
+    expect(sympyStr([at(eulerEquations(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Rational.of(2n, 1n, { gcd: 1n }))]), [new AppliedUndef('x', [t])], [t]), 0)])).toBe('[Eq(-Derivative(x(t), (t, 2)), 0)]');
+  });
   it("test_euler_pendulum:26", () => {
     const t = new Sym('t');
     expect(sympyStr([at(eulerEquations(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(derivative(new AppliedUndef('x', [t]), [[t, 1]]), Rational.of(2n, 1n, { gcd: 1n }))]), fn('cos', [new AppliedUndef('x', [t])], { evaluate: false })]), [new AppliedUndef('x', [t])], [t]), 0)])).toBe('[Eq(-sin(x(t)) - Derivative(x(t), (t, 2)), 0)]');

@@ -678,21 +678,21 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const v1 = asRealImag(fn('erf', [x]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erf(re(x) - I*im(x))/2 + erf(re(x) + I*im(x))/2, -I*(-erf(re(x) - I*im(x)) + erf(re(x) + I*im(x)))/2)', [x], { fn: '.as_real_imag', input: 'erf(x)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert erf(x).as_real_imag(deep=False) == \
-  //           (erf(re(x) - I*im(x))/2 + erf(re(x) + I*im(x))/2,
-  //            -I*(-erf(re(x) - I*im(x)) + erf(re(x) + I*im(x)))/2)
-  //   => (erf(re(x) - I*im(x))/2 + erf(re(x) + I*im(x))/2, -I*(-erf(re(x) - I*im(x)) + erf(re(x) + I*im(x)))/2)
-  it.todo("test_erf:97");
+  it("test_erf:97", () => {
+    const x = new Sym('x');
+    const v1 = asRealImag(fn('erf', [x]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erf(re(x) - I*im(x))/2 + erf(re(x) + I*im(x))/2, -I*(-erf(re(x) - I*im(x)) + erf(re(x) + I*im(x)))/2)', [x], { fn: '.as_real_imag', input: 'erf(x)' })).toBe(true);
+  });
   it("test_erf:101", () => {
     const w = new Sym('w', { real: true });
     const v1 = asRealImag(fn('erf', [w]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erf(w), 0)', [w], { fn: '.as_real_imag', input: 'erf(w)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert erf(w).as_real_imag(deep=False) == (erf(w), 0)
-  //   => (erf(w), 0)
-  it.todo("test_erf:102");
+  it("test_erf:102", () => {
+    const w = new Sym('w', { real: true });
+    const v1 = asRealImag(fn('erf', [w]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erf(w), 0)', [w], { fn: '.as_real_imag', input: 'erf(w)' })).toBe(true);
+  });
   it("test_erf:104", () => {
     const v1 = asRealImag(fn('erf', [I]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(0, -I*erf(I))', [], { fn: '.as_real_imag', input: 'erf(I)' })).toBe(true);
@@ -834,21 +834,21 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const v1 = asRealImag(fn('erfc', [x]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfc(re(x) - I*im(x))/2 + erfc(re(x) + I*im(x))/2, -I*(-erfc(re(x) - I*im(x)) + erfc(re(x) + I*im(x)))/2)', [x], { fn: '.as_real_imag', input: 'erfc(x)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert erfc(x).as_real_imag(deep=False) == \
-  //           (erfc(re(x) - I*im(x))/2 + erfc(re(x) + I*im(x))/2,
-  //            -I*(-erfc(re(x) - I*im(x)) + erfc(re(x) + I*im(x)))/2)
-  //   => (erfc(re(x) - I*im(x))/2 + erfc(re(x) + I*im(x))/2, -I*(-erfc(re(x) - I*im(x)) + erfc(re(x) + I*im(x)))/2)
-  it.todo("test_erfc:185");
+  it("test_erfc:185", () => {
+    const x = new Sym('x');
+    const v1 = asRealImag(fn('erfc', [x]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfc(re(x) - I*im(x))/2 + erfc(re(x) + I*im(x))/2, -I*(-erfc(re(x) - I*im(x)) + erfc(re(x) + I*im(x)))/2)', [x], { fn: '.as_real_imag', input: 'erfc(x)' })).toBe(true);
+  });
   it("test_erfc:189", () => {
     const w = new Sym('w', { real: true });
     const v1 = asRealImag(fn('erfc', [w]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfc(w), 0)', [w], { fn: '.as_real_imag', input: 'erfc(w)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert erfc(w).as_real_imag(deep=False) == (erfc(w), 0)
-  //   => (erfc(w), 0)
-  it.todo("test_erfc:190");
+  it("test_erfc:190", () => {
+    const w = new Sym('w', { real: true });
+    const v1 = asRealImag(fn('erfc', [w]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfc(w), 0)', [w], { fn: '.as_real_imag', input: 'erfc(w)' })).toBe(true);
+  });
   // the error class ArgumentIndexError is not public
   //   raises(ArgumentIndexError, lambda: erfc(x).fdiff(2))
   //   => None
@@ -969,21 +969,21 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const v1 = asRealImag(fn('erfi', [x]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfi(re(x) - I*im(x))/2 + erfi(re(x) + I*im(x))/2, -I*(-erfi(re(x) - I*im(x)) + erfi(re(x) + I*im(x)))/2)', [x], { fn: '.as_real_imag', input: 'erfi(x)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert erfi(x).as_real_imag(deep=False) == \
-  //           (erfi(re(x) - I*im(x))/2 + erfi(re(x) + I*im(x))/2,
-  //            -I*(-erfi(re(x) - I*im(x)) + erfi(re(x) + I*im(x)))/2)
-  //   => (erfi(re(x) - I*im(x))/2 + erfi(re(x) + I*im(x))/2, -I*(-erfi(re(x) - I*im(x)) + erfi(re(x) + I*im(x)))/2)
-  it.todo("test_erfi:254");
+  it("test_erfi:254", () => {
+    const x = new Sym('x');
+    const v1 = asRealImag(fn('erfi', [x]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfi(re(x) - I*im(x))/2 + erfi(re(x) + I*im(x))/2, -I*(-erfi(re(x) - I*im(x)) + erfi(re(x) + I*im(x)))/2)', [x], { fn: '.as_real_imag', input: 'erfi(x)' })).toBe(true);
+  });
   it("test_erfi:258", () => {
     const w = new Sym('w', { real: true });
     const v1 = asRealImag(fn('erfi', [w]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfi(w), 0)', [w], { fn: '.as_real_imag', input: 'erfi(w)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert erfi(w).as_real_imag(deep=False) == (erfi(w), 0)
-  //   => (erfi(w), 0)
-  it.todo("test_erfi:259");
+  it("test_erfi:259", () => {
+    const w = new Sym('w', { real: true });
+    const v1 = asRealImag(fn('erfi', [w]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(erfi(w), 0)', [w], { fn: '.as_real_imag', input: 'erfi(w)' })).toBe(true);
+  });
   // the error class ArgumentIndexError is not public
   //   raises(ArgumentIndexError, lambda: erfi(x).fdiff(2))
   //   => None
@@ -1153,10 +1153,9 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_erfcinv:346", () => {
     expect(sympyStr(isInfinite(oo))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert erfcinv(2, evaluate=False).is_infinite is True
-  //   => True
-  it.todo("test_erfcinv:347");
+  it("test_erfcinv:347", () => {
+    expect(sympyStr(isInfinite(fn('erfcinv', [Rational.of(2n, 1n, { gcd: 1n })])))).toBe('True');
+  });
   it("test_erfcinv:350", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -1493,25 +1492,22 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_si:618", () => {
     expect(sympyStr(fn('Si', [S.NegativeInfinity], { evaluate: true }))).toBe('-pi/2');
   });
-  // the arguments do not type-check against the public API
-  //   assert Si(x).nseries(x, n=8) == \
-  //           x - x**3/18 + x**5/600 - x**7/35280 + O(x**8)
-  //   => x - x**3/18 + x**5/600 - x**7/35280 + O(x**8)
-  it.todo("test_si:646");
-  // the arguments do not type-check against the public API
-  //   assert Shi(x).nseries(x, n=8) == \
-  //           x + x**3/18 + x**5/600 + x**7/35280 + O(x**8)
-  //   => x + x**3/18 + x**5/600 + x**7/35280 + O(x**8)
-  it.todo("test_si:648");
-  // the arguments do not type-check against the public API
-  //   assert Si(sin(x)).nseries(x, n=5) == x - 2*x**3/9 + O(x**5)
-  //   => x - 2*x**3/9 + O(x**5)
-  it.todo("test_si:650");
-  // the arguments do not type-check against the public API
-  //   assert Si(x).nseries(x, 1, n=3) == \
-  //           Si(1) + (x - 1)*sin(1) + (x - 1)**2*(-sin(1)/2 + cos(1)/2) + O((x - 1)**3, (x, 1))
-  //   => Si(1) + (x - 1)*sin(1) + (x - 1)**2*(-sin(1)/2 + cos(1)/2) + O((x - 1)**3, (x, 1))
-  it.todo("test_si:651");
+  it("test_si:646", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('Si', [x]), x, sympify(0), 8, { dir: '+', cdir: 0 }))).toBe('x - x**3/18 + x**5/600 - x**7/35280 + O(x**8)');
+  });
+  it("test_si:648", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('Shi', [x]), x, sympify(0), 8, { dir: '+', cdir: 0 }))).toBe('x + x**3/18 + x**5/600 + x**7/35280 + O(x**8)');
+  });
+  it("test_si:650", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('Si', [fn('sin', [x], { evaluate: false })]), x, sympify(0), 5, { dir: '+', cdir: 0 }))).toBe('x - 2*x**3/9 + O(x**5)');
+  });
+  it("test_si:651", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('Si', [x]), x, Rational.of(1n, 1n, { gcd: 1n }), 3, { dir: '+', cdir: 0 }))).toBe('Si(1) + (x - 1)*sin(1) + (x - 1)**2*(-sin(1)/2 + cos(1)/2) + O((x - 1)**3, (x, 1))');
+  });
   it("test_si:654", () => {
     const x = new Sym('x');
     expect(sympyStr(series(fn('Si', [x]), x, oo, 6, '+', {}))).toBe('-(-6/x**4 + x**(-2) + O(x**(-6), (x, oo)))*sin(x) - (24/x**5 - 2/x**3 + 1/x + O(x**(-6), (x, oo)))*cos(x) + pi/2');
@@ -1579,16 +1575,14 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_ci:684", () => {
     expect(sympyStr(fn('Ci', [S.NegativeInfinity], { evaluate: true }))).toBe('I*pi');
   });
-  // the arguments do not type-check against the public API
-  //   assert Ci(x).nseries(x, n=4) == \
-  //           EulerGamma + log(x) - x**2/4 + O(x**4)
-  //   => EulerGamma + log(x) - x**2/4 + O(x**4)
-  it.todo("test_ci:699");
-  // the arguments do not type-check against the public API
-  //   assert Chi(x).nseries(x, n=4) == \
-  //           EulerGamma + log(x) + x**2/4 + O(x**4)
-  //   => EulerGamma + log(x) + x**2/4 + O(x**4)
-  it.todo("test_ci:701");
+  it("test_ci:699", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('Ci', [x]), x, sympify(0), 4, { dir: '+', cdir: 0 }))).toBe('EulerGamma + log(x) - x**2/4 + O(x**4)');
+  });
+  it("test_ci:701", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('Chi', [x]), x, sympify(0), 4, { dir: '+', cdir: 0 }))).toBe('EulerGamma + log(x) + x**2/4 + O(x**4)');
+  });
   it("test_ci:704", () => {
     const x = new Sym('x');
     expect(sympyStr(series(fn('Ci', [x]), x, oo, 6, '+', {}))).toBe('-(-6/x**4 + x**(-2) + O(x**(-6), (x, oo)))*cos(x) + (24/x**5 - 2/x**3 + 1/x + O(x**(-6), (x, oo)))*sin(x)');
@@ -1676,21 +1670,21 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const v1 = asRealImag(fn('fresnels', [z]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnels(re(z) - I*im(z))/2 + fresnels(re(z) + I*im(z))/2, -I*(-fresnels(re(z) - I*im(z)) + fresnels(re(z) + I*im(z)))/2)', [z], { fn: '.as_real_imag', input: 'fresnels(z)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert fresnels(z).as_real_imag(deep=False) == (fresnels(re(z) - I*im(z))/2 +
-  //                       fresnels(re(z) + I*im(z))/2,
-  //                       -I*(-fresnels(re(z) - I*im(z)) + fresnels(re(z) + I*im(z)))/2)
-  //   => (fresnels(re(z) - I*im(z))/2 + fresnels(re(z) + I*im(z))/2, -I*(-fresnels(re(z) - I*im(z)) + fresnels(re(z) + I*im(z)))/2)
-  it.todo("test_fresnel:752");
+  it("test_fresnel:752", () => {
+    const z = new Sym('z');
+    const v1 = asRealImag(fn('fresnels', [z]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnels(re(z) - I*im(z))/2 + fresnels(re(z) + I*im(z))/2, -I*(-fresnels(re(z) - I*im(z)) + fresnels(re(z) + I*im(z)))/2)', [z], { fn: '.as_real_imag', input: 'fresnels(z)' })).toBe(true);
+  });
   it("test_fresnel:756", () => {
     const w = new Sym('w', { real: true });
     const v1 = asRealImag(fn('fresnels', [w]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnels(w), 0)', [w], { fn: '.as_real_imag', input: 'fresnels(w)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert fresnels(w).as_real_imag(deep=True) == (fresnels(w), 0)
-  //   => (fresnels(w), 0)
-  it.todo("test_fresnel:757");
+  it("test_fresnel:757", () => {
+    const w = new Sym('w', { real: true });
+    const v1 = asRealImag(fn('fresnels', [w]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnels(w), 0)', [w], { fn: '.as_real_imag', input: 'fresnels(w)' })).toBe(true);
+  });
   it("test_fresnel:759", () => {
     const v1 = asRealImag(fn('fresnels', [new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])])]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnels(2 + 3*I)/2 + fresnels(2 - 3*I)/2, -I*(fresnels(2 + 3*I) - fresnels(2 - 3*I))/2)', [], { fn: '.as_real_imag', input: 'fresnels(2 + 3*I)' })).toBe(true);
@@ -1753,12 +1747,11 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const v1 = asRealImag(fn('fresnelc', [z]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnelc(re(z) - I*im(z))/2 + fresnelc(re(z) + I*im(z))/2, -I*(-fresnelc(re(z) - I*im(z)) + fresnelc(re(z) + I*im(z)))/2)', [z], { fn: '.as_real_imag', input: 'fresnelc(z)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert fresnelc(z).as_real_imag(deep=False) == \
-  //           (fresnelc(re(z) - I*im(z))/2 + fresnelc(re(z) + I*im(z))/2,
-  //            -I*(-fresnelc(re(z) - I*im(z)) + fresnelc(re(z) + I*im(z)))/2)
-  //   => (fresnelc(re(z) - I*im(z))/2 + fresnelc(re(z) + I*im(z))/2, -I*(-fresnelc(re(z) - I*im(z)) + fresnelc(re(z) + I*im(z)))/2)
-  it.todo("test_fresnel:797");
+  it("test_fresnel:797", () => {
+    const z = new Sym('z');
+    const v1 = asRealImag(fn('fresnelc', [z]));
+    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnelc(re(z) - I*im(z))/2 + fresnelc(re(z) + I*im(z))/2, -I*(-fresnelc(re(z) - I*im(z)) + fresnelc(re(z) + I*im(z)))/2)', [z], { fn: '.as_real_imag', input: 'fresnelc(z)' })).toBe(true);
+  });
   it("test_fresnel:801", () => {
     const v1 = asRealImag(fn('fresnelc', [new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])])]));
     expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(fresnelc(2 - 3*I)/2 + fresnelc(2 + 3*I)/2, -I*(fresnelc(2 + 3*I) - fresnelc(2 - 3*I))/2)', [], { fn: '.as_real_imag', input: 'fresnelc(2 + 3*I)' })).toBe(true);

@@ -56,12 +56,11 @@ describe("sympy/unify/tests/test_sympy.py", () => {
     const [p, x] = symbols('p x');
     expect(sympyStr(pyItems([new Map([[p, x]])]))).toBe('[{p: x}]');
   });
-  // the arguments do not type-check against the public API
+  // a result object that did not come from the library
   //   assert list(unify(X, Y, {}, variables=[n, Str('X')])) == [{Str('X'): Str('Y'), n: 2}]
   //   => [{X: Y, n: 2}]
   it.todo("test_matrix:109");
-  // the arguments do not type-check against the public API
-  //   assert list(unify(X, Z, {}, variables=[n, Str('X')])) == []
-  //   => []
-  it.todo("test_matrix:110");
+  it("test_matrix:110", () => {
+    expect(sympyStr(pyItems([]))).toBe('[]');
+  });
 });

@@ -136,10 +136,11 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), [x], { domain: 'GF(3)', pure: false })).convert(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).floordiv(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), [x], { domain: 'GF(3)', pure: false })).convert(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))))).toBe('x**2 + 1');
   });
-  // the arguments do not type-check against the public API
-  //   assert 2/(a**2 + 1) == a**2 - a + 1
-  //   => x**2 - x + 1
-  it.todo("test_FiniteExtension:50");
+  it("test_FiniteExtension:50", () => {
+    const x = new Sym('x');
+    const v1 = new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), [x], { domain: 'GF(3)', pure: false })).convert(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []));
+    expect(sympyStr(v1.ext.convert(Rational.of(2n, 1n, { gcd: 1n })).div(v1))).toBe('x**2 - x + 1');
+  });
   it("test_FiniteExtension:51", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), [x], { domain: 'GF(3)', pure: false })).convert(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])).div(Rational.of(2n, 1n, { gcd: 1n })))).toBe('-x**2 - 1');
@@ -234,10 +235,10 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), [x], { domain: 'ZZ', pure: false })).exquo(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])), new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), []))))).toBe('x + 1');
   });
-  // the arguments do not type-check against the public API
-  //   assert K1.convert(x2) == x1
-  //   => x
-  it.todo("test_FiniteExtension_convert:121");
+  it("test_FiniteExtension_convert:121", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), [x], { domain: 'ZZ', pure: false })).convert(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(x, []))))).toBe('x');
+  });
   it("test_FiniteExtension_convert:122", () => {
     const x = new Sym('x');
     expect(sympyStr(QQ.polyRing(x).convert(new FiniteExtension(Poly.from(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(x, [])).asExpr()))).toBe('x');

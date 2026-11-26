@@ -5,130 +5,94 @@
 
 import { describe, expect, it } from 'vitest';
 import { Rational, egyptianFraction } from '../../src';
+import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.ntheory.egyptian_fraction", () => {
-  // a primitive result that no library call returned
-  //   egyptian_fraction(Rational(3, 7))
-  //   => [3, 11, 231]
-  it.todo("egyptian_fraction(Rational(3, 7))");
-  // a primitive result that no library call returned
-  //   egyptian_fraction((3, 7), "Graham Jewett")
-  //   => [7, 8, 9, 56, 57, 72, 3192]
-  it.todo("egyptian_fraction((3, 7), \"Graham Jewett\")");
-  // a primitive result that no library call returned
-  //   egyptian_fraction((3, 7), "Takenouchi")
-  //   => [4, 7, 28]
-  it.todo("egyptian_fraction((3, 7), \"Takenouchi\")");
-  // a primitive result that no library call returned
-  //   egyptian_fraction((3, 7), "Golomb")
-  //   => [3, 15, 35]
-  it.todo("egyptian_fraction((3, 7), \"Golomb\")");
-  // a primitive result that no library call returned
-  //   egyptian_fraction((11, 5), "Golomb")
-  //   => [1, 2, 3, 4, 9, 234, 1118, 2580]
-  it.todo("egyptian_fraction((11, 5), \"Golomb\")");
+  it("egyptian_fraction(Rational(3, 7))", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(3n, 7n, { gcd: 1n })))).toBe('[3, 11, 231]');
+  });
+  it("egyptian_fraction((3, 7), \"Graham Jewett\")", () => {
+    expect(sympyStr(egyptianFraction([3, 7], 'Graham Jewett'))).toBe('[7, 8, 9, 56, 57, 72, 3192]');
+  });
+  it("egyptian_fraction((3, 7), \"Takenouchi\")", () => {
+    expect(sympyStr(egyptianFraction([3, 7], 'Takenouchi'))).toBe('[4, 7, 28]');
+  });
+  it("egyptian_fraction((3, 7), \"Golomb\")", () => {
+    expect(sympyStr(egyptianFraction([3, 7], 'Golomb'))).toBe('[3, 15, 35]');
+  });
+  it("egyptian_fraction((11, 5), \"Golomb\")", () => {
+    expect(sympyStr(egyptianFraction([11, 5], 'Golomb'))).toBe('[1, 2, 3, 4, 9, 234, 1118, 2580]');
+  });
 });
 
 describe("sympy/ntheory/tests/test_egyptian_fraction.py", () => {
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(4, 17)) == [5, 29, 1233, 3039345]
-  //   => [5, 29, 1233, 3039345]
-  it.todo("test_egyptian_fraction:15");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(7, 13), "Greedy") == [2, 26]
-  //   => [2, 26]
-  it.todo("test_egyptian_fraction:16");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(23, 101), "Greedy") == \
-  //           [5, 37, 1438, 2985448, 40108045937720]
-  //   => [5, 37, 1438, 2985448, 40108045937720]
-  it.todo("test_egyptian_fraction:17");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(18, 23), "Takenouchi") == \
-  //           [2, 6, 12, 35, 276, 2415]
-  //   => [2, 6, 12, 35, 276, 2415]
-  it.todo("test_egyptian_fraction:19");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(5, 6), "Graham Jewett") == \
-  //           [6, 7, 8, 9, 10, 42, 43, 44, 45, 56, 57, 58, 72, 73, 90, 1806, 1807,
-  //            1808, 1892, 1893, 1980, 3192, 3193, 3306, 5256, 3263442, 3263443,
-  //            3267056, 3581556, 10192056, 10650056950806]
-  //   => [6, 7, 8, 9, 10, 42, 43, 44, 45, 56, 57, 58, 72, 73, 90, 1806, 1807, 1808, 1892, 1893, 1980, 3192, 3193, 3306, 5256, 3263442, 3263443, 3267056, 3581556, 10192056, 10650056950806]
-  it.todo("test_egyptian_fraction:21");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(5, 6), "Golomb") == [2, 6, 12, 20, 30]
-  //   => [2, 6, 12, 20, 30]
-  it.todo("test_egyptian_fraction:25");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(5, 121), "Golomb") == [25, 1225, 3577, 7081, 11737]
-  //   => [25, 1225, 3577, 7081, 11737]
-  it.todo("test_egyptian_fraction:26");
+  it("test_egyptian_fraction:15", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(4n, 17n, { gcd: 1n })))).toBe('[5, 29, 1233, 3039345]');
+  });
+  it("test_egyptian_fraction:16", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(7n, 13n, { gcd: 1n }), 'Greedy'))).toBe('[2, 26]');
+  });
+  it("test_egyptian_fraction:17", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(23n, 101n, { gcd: 1n }), 'Greedy'))).toBe('[5, 37, 1438, 2985448, 40108045937720]');
+  });
+  it("test_egyptian_fraction:19", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(18n, 23n, { gcd: 1n }), 'Takenouchi'))).toBe('[2, 6, 12, 35, 276, 2415]');
+  });
+  it("test_egyptian_fraction:21", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(5n, 6n, { gcd: 1n }), 'Graham Jewett'))).toBe('[6, 7, 8, 9, 10, 42, 43, 44, 45, 56, 57, 58, 72, 73, 90, 1806, 1807, 1808, 1892, 1893, 1980, 3192, 3193, 3306, 5256, 3263442, 3263443, 3267056, 3581556, 10192056, 10650056950806]');
+  });
+  it("test_egyptian_fraction:25", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(5n, 6n, { gcd: 1n }), 'Golomb'))).toBe('[2, 6, 12, 20, 30]');
+  });
+  it("test_egyptian_fraction:26", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(5n, 121n, { gcd: 1n }), 'Golomb'))).toBe('[25, 1225, 3577, 7081, 11737]');
+  });
   it("test_egyptian_fraction:27", () => {
     expect(() => egyptianFraction(Rational.of(-4n, 9n, { gcd: 1n }))).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(8, 3), "Golomb") == [1, 2, 3, 4, 5, 6, 7,
-  //                                                              14, 574, 2788, 6460,
-  //                                                              11590, 33062, 113820]
-  //   => [1, 2, 3, 4, 5, 6, 7, 14, 574, 2788, 6460, 11590, 33062, 113820]
-  it.todo("test_egyptian_fraction:28");
-  // a primitive result that no library call returned
-  //   assert egyptian_fraction(Rational(355, 113)) == [1, 2, 3, 4, 5, 6, 7, 8, 9,
-  //                                                        10, 11, 12, 27, 744, 893588,
-  //                                                        1251493536607,
-  //                                                        20361068938197002344405230]
-  //   => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 27, 744, 893588, 1251493536607, 20361068938197002344405230]
-  it.todo("test_egyptian_fraction:31");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (2)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (3)");
-  // a primitive result that no library call returned
-  //   assert d == [3, 4, 12]
-  //   => [3, 4, 12]
-  it.todo("test_input:44");
-  // a primitive result that no library call returned
-  //   assert d == [3, 4, 12]
-  //   => [3, 4, 12]
-  it.todo("test_input:44 (2)");
-  // a primitive result that no library call returned
-  //   assert d == [3, 4, 12]
-  //   => [3, 4, 12]
-  it.todo("test_input:44 (3)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (4)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (5)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (6)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (7)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (8)");
-  // a primitive result that no library call returned
-  //   assert d == [2, 6]
-  //   => [2, 6]
-  it.todo("test_input:46 (9)");
-  // a primitive result that no library call returned
-  //   assert d == [1, 2, 6] and all(i.is_Integer for i in d)
-  //   => [1, 2, 6]
-  it.todo("test_input:49");
+  it("test_egyptian_fraction:28", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(8n, 3n, { gcd: 1n }), 'Golomb'))).toBe('[1, 2, 3, 4, 5, 6, 7, 14, 574, 2788, 6460, 11590, 33062, 113820]');
+  });
+  it("test_egyptian_fraction:31", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(355n, 113n, { gcd: 1n })))).toBe('[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 27, 744, 893588, 1251493536607, 20361068938197002344405230]');
+  });
+  it("test_input:46", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Greedy'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (2)", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(2n, 3n, { gcd: 1n }), 'Greedy'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (3)", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Greedy'))).toBe('[2, 6]');
+  });
+  it("test_input:44", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Graham Jewett'))).toBe('[3, 4, 12]');
+  });
+  it("test_input:44 (2)", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(2n, 3n, { gcd: 1n }), 'Graham Jewett'))).toBe('[3, 4, 12]');
+  });
+  it("test_input:44 (3)", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Graham Jewett'))).toBe('[3, 4, 12]');
+  });
+  it("test_input:46 (4)", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Takenouchi'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (5)", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(2n, 3n, { gcd: 1n }), 'Takenouchi'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (6)", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Takenouchi'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (7)", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Golomb'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (8)", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(2n, 3n, { gcd: 1n }), 'Golomb'))).toBe('[2, 6]');
+  });
+  it("test_input:46 (9)", () => {
+    expect(sympyStr(egyptianFraction([2, 3], 'Golomb'))).toBe('[2, 6]');
+  });
+  it("test_input:49", () => {
+    expect(sympyStr(egyptianFraction(Rational.of(5n, 3n, { gcd: 1n })))).toBe('[1, 2, 6]');
+  });
 });

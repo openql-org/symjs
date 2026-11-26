@@ -29,7 +29,7 @@ describe("sympy/core/tests/test_traversal.py", () => {
     const v7 = Basic(v6);
     expect(sympyStr(pyItems([Basic(v4, v7), v4, v2, v1, v3, v7, v6, v5]))).toBe('[Basic(Basic(Basic(Basic()), Basic()), Basic(Basic(Basic()))), Basic(Basic(Basic()), Basic()), Basic(Basic()), Basic(), Basic(), Basic(Basic(Basic())), Basic(Basic()), Basic()]');
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert list(preorder_traversal(('abc', ('d', 'ef')))) == [
   //           ('abc', ('d', 'ef')), 'abc', ('d', 'ef'), 'd', 'ef']
   //   => [('abc', ('d', 'ef')), 'abc', ('d', 'ef'), 'd', 'ef']

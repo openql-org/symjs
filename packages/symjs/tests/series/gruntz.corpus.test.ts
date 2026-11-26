@@ -550,7 +550,7 @@ describe("sympy/series/tests/test_gruntz.py", () => {
   //   assert gruntz(gamma(Rational(1, 7) + 1/x), x, oo) == gamma(Rational(1, 7))
   //   => gamma(1/7)
   it.todo("test_intractable:420");
-  // the arguments do not type-check against the public API
+  // the case takes more than 4 seconds
   //   assert gruntz(log(x**x)/log(gamma(x)), x, oo) == 1
   //   => 1
   it.todo("test_intractable:421");

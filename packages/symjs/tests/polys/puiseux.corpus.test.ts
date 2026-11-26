@@ -161,10 +161,11 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   //   assert R2.zero_monom == R1.zero_monom == (0, 0)
   //   => (0, 0)
   it.todo("test_puiseux_ring_attributes:39 (2)");
-  // the arguments do not type-check against the public API
-  //   assert R2.monomial_mul((1, 2), (3, 4)) == (4, 6)
-  //   => (4, 6)
-  it.todo("test_puiseux_ring_attributes:40");
+  it("test_puiseux_ring_attributes:40", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PuiseuxRing([x, y], QQ).monomialMul([1, 2], [3, 4]);
+    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4, 6)')).toBe(true);
+  });
   it("test_puiseux_ring_methods:46", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).ringNew(new Map([[[1, 2], 3]])))).toBe('3*x*y**2');
@@ -189,14 +190,14 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).fromPoly(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, []))))).not.toBe('y');
   });
-  // the arguments do not type-check against the public API
-  //   assert R2.from_dict({(1, 2): QQ(3)}) == 3*px2*py2**2
-  //   => 3*x*y**2
-  it.todo("test_puiseux_ring_methods:52");
-  // the arguments do not type-check against the public API
-  //   assert R2.from_dict({(QQ(1,2), 2): QQ(3)}) == 3*px2**QQ(1,2)*py2**2
-  //   => 3*x**(1/2)*y**2
-  it.todo("test_puiseux_ring_methods:53");
+  it("test_puiseux_ring_methods:52", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict(new Map([[[1, 2], rational(3)]])))).toBe('3*x*y**2');
+  });
+  it("test_puiseux_ring_methods:53", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PuiseuxRing([x, y], QQ).fromDict(new Map([[[rational(1, 2), 2], rational(3)]])))).toBe('3*x**(1/2)*y**2');
+  });
   // the arguments do not type-check against the public API
   //   assert R2.from_int(3) == 3*R2.one
   //   => 3
@@ -253,10 +254,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   it("test_puiseux_poly:72", () => {
     expect(sympyStr(at(puiseuxRing('x', QQ), 1))).not.toBe('2.0');
   });
-  // the arguments do not type-check against the public API
-  //   assert px2**QQ(1,2) != px1
-  //   => x
-  it.todo("test_puiseux_poly:73");
+  it("test_puiseux_poly:73", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 2)))).not.toBe('x');
+  });
   it("test_puiseux_poly_normalization:78", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).truediv(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x**(-1) + x');
@@ -269,26 +270,26 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(2))).toBe('x**(1/3)');
   });
-  // the arguments do not type-check against the public API
-  //   assert (x**QQ(1,6))**2 == x**QQ(1,3) == R({(QQ(1,3),): 1})
-  //   => x**(1/3)
-  it.todo("test_puiseux_poly_normalization:79 (2)");
+  it("test_puiseux_poly_normalization:79 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 3)))).toBe('x**(1/3)');
+  });
   it("test_puiseux_poly_normalization:80", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(-2))).toBe('x**(-1/3)');
   });
-  // the arguments do not type-check against the public API
-  //   assert (x**QQ(1,6))**(-2) == x**(-QQ(1,3)) == R({(-QQ(1,3),): 1})
-  //   => x**(-1/3)
-  it.todo("test_puiseux_poly_normalization:80 (2)");
-  // the arguments do not type-check against the public API
-  //   assert (x**QQ(1,6))**QQ(1,2) == x**QQ(1,12) == R({(QQ(1,12),): 1})
-  //   => x**(1/12)
-  it.todo("test_puiseux_poly_normalization:81");
-  // the arguments do not type-check against the public API
-  //   assert (x**QQ(1,6))**QQ(1,2) == x**QQ(1,12) == R({(QQ(1,12),): 1})
-  //   => x**(1/12)
-  it.todo("test_puiseux_poly_normalization:81 (2)");
+  it("test_puiseux_poly_normalization:80 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(-1, 3)))).toBe('x**(-1/3)');
+  });
+  it("test_puiseux_poly_normalization:81", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 2)))).toBe('x**(1/12)');
+  });
+  it("test_puiseux_poly_normalization:81 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 12)))).toBe('x**(1/12)');
+  });
   it("test_puiseux_poly_normalization:82", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(6))).toBe('x');
@@ -300,10 +301,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x**(1/2)');
   });
-  // the arguments do not type-check against the public API
-  //   assert x**QQ(1,6) * x**QQ(1,3) == x**QQ(1,2) == R({(QQ(1,2),): 1})
-  //   => x**(1/2)
-  it.todo("test_puiseux_poly_normalization:83 (2)");
+  it("test_puiseux_poly_normalization:83 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 2)))).toBe('x**(1/2)');
+  });
   it("test_puiseux_poly_normalization:84", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x');
@@ -334,10 +335,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   it("test_puiseux_poly_monoms:95", () => {
     expect(sympyMatches([[Rational.of(-1n, 3n, { gcd: 1n })]], '[(MPQ(-1,3),)]')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert p[(QQ(1,6),)] == 1
-  //   => 1
-  it.todo("test_puiseux_poly_monoms:97");
+  it("test_puiseux_poly_monoms:97", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).getitem([rational(1, 6)]))).toBe('1');
+  });
   it("test_puiseux_poly_monoms:98", () => {
     const x = new Sym('x');
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).getitem([sympify(1)])).toThrow(RangeError);
@@ -349,10 +350,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).ringNew(new Map([[[rational(1, 6)], rational(1)]])))).toBe('x**(1/6)');
   });
-  // the arguments do not type-check against the public API
-  //   assert PuiseuxPoly.from_dict({(QQ(1,6),): 1}, R) == p
-  //   => x**(1/6)
-  it.todo("test_puiseux_poly_monoms:101");
+  it("test_puiseux_poly_monoms:101", () => {
+    const x = new Sym('x');
+    expect(sympyStr(PuiseuxPoly.fromDict(new Map([[[rational(1, 6)], 1]]), new PuiseuxRing([x], QQ)))).toBe('x**(1/6)');
+  });
   it("test_puiseux_poly_repr:106", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -361,14 +362,25 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert repr(x**QQ(1,2)) == 'x**(1/2)'
-  //   => x**(1/2)
-  it.todo("test_puiseux_poly_repr:107");
-  // the arguments do not type-check against the public API
-  //   assert repr(1/x) == 'x**(-1)'
-  //   => x**(-1)
-  it.todo("test_puiseux_poly_repr:108");
+  it("test_puiseux_poly_repr:107", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyRepr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 2)))).toBe('x**(1/2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_puiseux_poly_repr:108", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+      expect(pyRepr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).truediv(v1))).toBe('x**(-1)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_puiseux_poly_repr:109", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -418,10 +430,11 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).add(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('2*x**(-1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert 1/x + 1/x == 2/x == R({(-1,): 2})
-  //   => 2*x**(-1)
-  it.todo("test_puiseux_poly_unify:118 (2)");
+  it("test_puiseux_poly_unify:118 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).truediv(v1))).toBe('2*x**(-1)');
+  });
   it("test_puiseux_poly_unify:119", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -527,14 +540,15 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
     expect(sympyStr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).add(v1))).toBe('2 + x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert p + QQ(1,2) == QQ(1,2) + p == x**2 + QQ(3,2)
-  //   => 3/2 + x**2
-  it.todo("test_puiseux_poly_arit:140");
-  // the arguments do not type-check against the public API
-  //   assert p + QQ(1,2) == QQ(1,2) + p == x**2 + QQ(3,2)
-  //   => 3/2 + x**2
-  it.todo("test_puiseux_poly_arit:140 (2)");
+  it("test_puiseux_poly_arit:140", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).add(rational(1, 2)))).toBe('3/2 + x**2');
+  });
+  it("test_puiseux_poly_arit:140 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).add(v1))).toBe('3/2 + x**2');
+  });
   // the printed result differs (false)
   //   assert p - p == 0
   //   => 0
@@ -548,30 +562,33 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
     expect(sympyStr(v1.ring.ringNew(Rational.of(-1n, 1n, { gcd: 1n })).add(v1))).toBe('x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert p - QQ(1,2) == -QQ(1,2) + p == x**2 + QQ(1,2)
-  //   => 1/2 + x**2
-  it.todo("test_puiseux_poly_arit:143");
-  // the arguments do not type-check against the public API
-  //   assert p - QQ(1,2) == -QQ(1,2) + p == x**2 + QQ(1,2)
-  //   => 1/2 + x**2
-  it.todo("test_puiseux_poly_arit:143 (2)");
-  // the arguments do not type-check against the public API
-  //   assert 1 - p == -p + 1 == -x**2
-  //   => -1*x**2
-  it.todo("test_puiseux_poly_arit:144");
+  it("test_puiseux_poly_arit:143", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).sub(rational(1, 2)))).toBe('1/2 + x**2');
+  });
+  it("test_puiseux_poly_arit:143 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(-1, 2)).add(v1))).toBe('1/2 + x**2');
+  });
+  it("test_puiseux_poly_arit:144", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).sub(v1))).toBe('-1*x**2');
+  });
   it("test_puiseux_poly_arit:144 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })]]).add(Rational.of(1n, 1n, { gcd: 1n })))).toBe('-1*x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert QQ(1,2) - p == -p + QQ(1,2) == -x**2 - QQ(1,2)
-  //   => -1/2 + -1*x**2
-  it.todo("test_puiseux_poly_arit:145");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1,2) - p == -p + QQ(1,2) == -x**2 - QQ(1,2)
-  //   => -1/2 + -1*x**2
-  it.todo("test_puiseux_poly_arit:145 (2)");
+  it("test_puiseux_poly_arit:145", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).sub(v1))).toBe('-1/2 + -1*x**2');
+  });
+  it("test_puiseux_poly_arit:145 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })]]).add(rational(1, 2)))).toBe('-1/2 + -1*x**2');
+  });
   it("test_puiseux_poly_arit:146", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('1 + 2*x**2 + x**4');
@@ -594,14 +611,15 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(Rational.of(2n, 1n, { gcd: 1n })))).toBe('2 + 2*x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert p * QQ(1,2) == QQ(1,2) * p == QQ(1,2)*x**2 + QQ(1,2)
-  //   => 1/2 + 1/2*x**2
-  it.todo("test_puiseux_poly_arit:149");
-  // the arguments do not type-check against the public API
-  //   assert p * QQ(1,2) == QQ(1,2) * p == QQ(1,2)*x**2 + QQ(1,2)
-  //   => 1/2 + 1/2*x**2
-  it.todo("test_puiseux_poly_arit:149 (2)");
+  it("test_puiseux_poly_arit:149", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(rational(1, 2)))).toBe('1/2 + 1/2*x**2');
+  });
+  it("test_puiseux_poly_arit:149 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).mul(v1))).toBe('1/2 + 1/2*x**2');
+  });
   it("test_puiseux_poly_arit:150", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 2n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 2n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x');
@@ -618,15 +636,15 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([y], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: x + None)
   //   => None
   it.todo("test_puiseux_poly_arit:154");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: x - None)
   //   => None
   it.todo("test_puiseux_poly_arit:155");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: x * None)
   //   => None
   it.todo("test_puiseux_poly_arit:156");
@@ -646,10 +664,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })]]).truediv(Rational.of(1n, 1n, { gcd: 1n })))).toBe('-1 + x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert p / QQ(1,2) == 2*p == 2*x**2 - 2
-  //   => -2 + 2*x**2
-  it.todo("test_puiseux_poly_div:167");
+  it("test_puiseux_poly_div:167", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })]]).truediv(rational(1, 2)))).toBe('-2 + 2*x**2');
+  });
   it("test_puiseux_poly_div:167 (2)", () => {
     const x = new Sym('x');
     const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(-1n, 1n, { gcd: 1n })]]);
@@ -663,27 +681,31 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).sub(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('-1*x**(-1) + x');
   });
-  // the arguments do not type-check against the public API
-  //   assert 2 / x == 2*x**-1 == R({(-1,): 2})
-  //   => 2*x**(-1)
-  it.todo("test_puiseux_poly_div:169");
+  it("test_puiseux_poly_div:169", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).truediv(v1))).toBe('2*x**(-1)');
+  });
   it("test_puiseux_poly_div:169 (2)", () => {
     const x = new Sym('x');
     const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
     expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).mul(v1))).toBe('2*x**(-1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert QQ(1,2) / x == QQ(1,2)*x**-1 == 1/(2*x) == 1/x/2 == R({(-1,): QQ(1,2)})
-  //   => 1/2*x**(-1)
-  it.todo("test_puiseux_poly_div:170");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1,2) / x == QQ(1,2)*x**-1 == 1/(2*x) == 1/x/2 == R({(-1,): QQ(1,2)})
-  //   => 1/2*x**(-1)
-  it.todo("test_puiseux_poly_div:170 (2)");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1,2) / x == QQ(1,2)*x**-1 == 1/(2*x) == 1/x/2 == R({(-1,): QQ(1,2)})
-  //   => 1/2*x**(-1)
-  it.todo("test_puiseux_poly_div:170 (3)");
+  it("test_puiseux_poly_div:170", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).truediv(v1))).toBe('1/2*x**(-1)');
+  });
+  it("test_puiseux_poly_div:170 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).mul(v1))).toBe('1/2*x**(-1)');
+  });
+  it("test_puiseux_poly_div:170 (3)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(2n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).truediv(v1))).toBe('1/2*x**(-1)');
+  });
   it("test_puiseux_poly_div:170 (4)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).truediv(Rational.of(2n, 1n, { gcd: 1n })))).toBe('1/2*x**(-1)');
@@ -704,7 +726,7 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).truediv(new PuiseuxRing([y], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: x / None)
   //   => None
   it.todo("test_puiseux_poly_div:175");
@@ -731,61 +753,68 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert x**QQ(1,2) == R({(QQ(1,2),): 1})
-  //   => x**(1/2)
-  it.todo("test_puiseux_poly_pow:185");
+  it("test_puiseux_poly_pow:185", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 2)))).toBe('x**(1/2)');
+  });
   it("test_puiseux_poly_pow:186", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(-1))).toBe('x**(-1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert x**-1 == 1/x == R({(-1,): 1})
-  //   => x**(-1)
-  it.todo("test_puiseux_poly_pow:186 (2)");
-  // the arguments do not type-check against the public API
-  //   assert x**-QQ(1,2) == 1/x**QQ(1,2) == R({(-QQ(1,2),): 1})
-  //   => x**(-1/2)
-  it.todo("test_puiseux_poly_pow:187");
-  // the arguments do not type-check against the public API
-  //   assert x**-QQ(1,2) == 1/x**QQ(1,2) == R({(-QQ(1,2),): 1})
-  //   => x**(-1/2)
-  it.todo("test_puiseux_poly_pow:187 (2)");
+  it("test_puiseux_poly_pow:186 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).truediv(v1))).toBe('x**(-1)');
+  });
+  it("test_puiseux_poly_pow:187", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(-1, 2)))).toBe('x**(-1/2)');
+  });
+  it("test_puiseux_poly_pow:187 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 2n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).truediv(v1))).toBe('x**(-1/2)');
+  });
   it("test_puiseux_poly_pow:188", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(2n, 1n, { gcd: 1n })]]).pow(-1))).toBe('1/2*x**(-1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert (2*x)**-1 == 1/(2*x) == QQ(1,2)/x == QQ(1,2)*x**-1 == R({(-1,): QQ(1,2)})
-  //   => 1/2*x**(-1)
-  it.todo("test_puiseux_poly_pow:188 (2)");
-  // the arguments do not type-check against the public API
-  //   assert (2*x)**-1 == 1/(2*x) == QQ(1,2)/x == QQ(1,2)*x**-1 == R({(-1,): QQ(1,2)})
-  //   => 1/2*x**(-1)
-  it.todo("test_puiseux_poly_pow:188 (3)");
-  // the arguments do not type-check against the public API
-  //   assert (2*x)**-1 == 1/(2*x) == QQ(1,2)/x == QQ(1,2)*x**-1 == R({(-1,): QQ(1,2)})
-  //   => 1/2*x**(-1)
-  it.todo("test_puiseux_poly_pow:188 (4)");
-  // the arguments do not type-check against the public API
-  //   assert 2/x**2 == 2*x**-2 == R({(-2,): 2})
-  //   => 2*x**(-2)
-  it.todo("test_puiseux_poly_pow:189");
+  it("test_puiseux_poly_pow:188 (2)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(2n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(1n, 1n, { gcd: 1n })).truediv(v1))).toBe('1/2*x**(-1)');
+  });
+  it("test_puiseux_poly_pow:188 (3)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).truediv(v1))).toBe('1/2*x**(-1)');
+  });
+  it("test_puiseux_poly_pow:188 (4)", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(rational(1, 2)).mul(v1))).toBe('1/2*x**(-1)');
+  });
+  it("test_puiseux_poly_pow:189", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).truediv(v1))).toBe('2*x**(-2)');
+  });
   it("test_puiseux_poly_pow:189 (2)", () => {
     const x = new Sym('x');
     const v1 = new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
     expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).mul(v1))).toBe('2*x**(-2)');
   });
-  // the arguments do not type-check against the public API
-  //   assert 2/xz**2 == 2*xz**-2 == Rz({(-2,): 2})
-  //   => 2*x**(-2)
-  it.todo("test_puiseux_poly_pow:190");
+  it("test_puiseux_poly_pow:190", () => {
+    const x = new Sym('x');
+    const v1 = new PuiseuxRing([x], ZZ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
+    expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).truediv(v1))).toBe('2*x**(-2)');
+  });
   it("test_puiseux_poly_pow:190 (2)", () => {
     const x = new Sym('x');
     const v1 = new PuiseuxRing([x], ZZ).fromDict([[[Rational.of(-2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]);
     expect(sympyStr(v1.ring.ringNew(Rational.of(2n, 1n, { gcd: 1n })).mul(v1))).toBe('2*x**(-2)');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: x**None)
   //   => None
   it.todo("test_puiseux_poly_pow:191");
@@ -793,14 +822,14 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(-1)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: (x + 1)**QQ(1,2))
-  //   => None
-  it.todo("test_puiseux_poly_pow:193");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: (2*x)**QQ(1,2))
-  //   => None
-  it.todo("test_puiseux_poly_pow:194");
+  it("test_puiseux_poly_pow:193", () => {
+    const x = new Sym('x');
+    expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).pow(rational(1, 2))).toThrow(RangeError);
+  });
+  it("test_puiseux_poly_pow:194", () => {
+    const x = new Sym('x');
+    expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(2n, 1n, { gcd: 1n })]]).pow(rational(1, 2))).toThrow(RangeError);
+  });
   it("test_puiseux_poly_pow:195", () => {
     const x = new Sym('x');
     expect(() => new PuiseuxRing([x], ZZ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(2n, 1n, { gcd: 1n })]]).pow(-1)).toThrow(RangeError);

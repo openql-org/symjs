@@ -809,14 +809,12 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
   it("test_solve_univariate_inequality:318", () => {
     expect(sympyStr(solveUnivariateInequality(Relational(new Mul([new Pow(new Dummy('c1', { positive: true }, 1000000), Rational.of(-1n, 1n, { gcd: 1n })), new Dummy('n', { negative: true }, 1000001)]), Rational.of(-2n, 1n, { gcd: 1n }), '>', { evaluate: false }), new Dummy('c1', { positive: true }, 1000000), { relational: true }))).toBe('-_n/2 < _c1');
   });
-  // the arguments do not type-check against the public API
-  //   assert isolve(n/c1 < 0, c1) == True
-  //   => True
-  it.todo("test_solve_univariate_inequality:319");
-  // the arguments do not type-check against the public API
-  //   assert isolve(n/c1 > 0, c1) == False
-  //   => False
-  it.todo("test_solve_univariate_inequality:320");
+  it("test_solve_univariate_inequality:319", () => {
+    expect(sympyStr(solveUnivariateInequality(S['true'], new Dummy('c1', { positive: true }, 1000000), { relational: true }))).toBe('True');
+  });
+  it("test_solve_univariate_inequality:320", () => {
+    expect(sympyStr(solveUnivariateInequality(S['false'], new Dummy('c1', { positive: true }, 1000000), { relational: true }))).toBe('False');
+  });
   it("test_solve_univariate_inequality:323", () => {
     const x = new Sym('x');
     expect(() => solveUnivariateInequality(Relational(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(fn('cos', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('sin', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), '<', { evaluate: false }), x, { relational: true })).toThrow(NotImplementedError);

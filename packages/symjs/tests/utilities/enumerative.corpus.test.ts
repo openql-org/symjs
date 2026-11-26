@@ -20,11 +20,11 @@ describe("doctests of sympy.utilities.enumerative", () => {
   it("m.count_partitions([2,2])", () => {
     expect(sympyStr(new MultisetPartitionTraverser().countPartitions([2, 2]))).toBe('9');
   });
-  // a primitive result that no library call returned
+  // the arguments do not type-check against the public API
   //   list_visitor(s, 'abc')  # for multiset 'a b b c'
   //   => [['a', 'b', 'b', 'c']]
   it.todo("list_visitor(s, 'abc')  # for multiset 'a b b c'");
-  // a primitive result that no library call returned
+  // the generated test does not reproduce the replay
   //   list_visitor(s, [1, 2, 3])  # for multiset '1 2 2 3
   //   => [[1, 2, 2], [3]]
   it.todo("list_visitor(s, [1, 2, 3])  # for multiset '1 2 2 3");

@@ -62,14 +62,22 @@ describe("sympy/printing/tests/test_mathml.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert mml == '<true/>'
-  //   => <true/>
-  it.todo("test_content_mathml_constants:262");
-  // the arguments do not type-check against the public API
-  //   assert mml == '<false/>'
-  //   => <false/>
-  it.todo("test_content_mathml_constants:265");
+  it("test_content_mathml_constants:262", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(mathml(true, {}))).toBe('<true/>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_content_mathml_constants:265", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(mathml(false, {}))).toBe('<false/>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_content_mathml_constants:268", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -880,11 +888,15 @@ describe("sympy/printing/tests/test_mathml.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert mathml(IndexedBase(a/b), printer='presentation') == \
-  //           '<mrow><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow>'
-  //   => <mrow><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow>
-  it.todo("test_print_Indexed:1717");
+  it("test_print_Indexed:1717", () => {
+    const [a, b] = symbols('a b');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(mathml(new IndexedBase(new Mul([a, new Pow(b, Rational.of(-1n, 1n, { gcd: 1n }))]), {}), { printer: 'presentation' }))).toBe('<mrow><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_print_Indexed:1719", () => {
     const [a, b] = symbols('a b');
     const unicode = pprintUseUnicode(false);

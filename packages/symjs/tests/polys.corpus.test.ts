@@ -110,14 +110,12 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
   it("test_PythonRational__add__:72", () => {
     expect(sympyStr(rational(3, 2).add(rational(3, 2)))).toBe('3');
   });
-  // the arguments do not type-check against the public API
-  //   assert 1 + QQ(1, 2) == QQ(3, 2)
-  //   => 3/2
-  it.todo("test_PythonRational__add__:74");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1, 2) + 1 == QQ(3, 2)
-  //   => 3/2
-  it.todo("test_PythonRational__add__:75");
+  it("test_PythonRational__add__:74", () => {
+    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).add(rational(1, 2)))).toBe('3/2');
+  });
+  it("test_PythonRational__add__:75", () => {
+    expect(sympyStr(rational(1, 2).add(Rational.of(1n, 1n, { gcd: 1n })))).toBe('3/2');
+  });
   it("test_PythonRational__sub__:78", () => {
     expect(sympyStr(rational(-1, 2).sub(rational(1, 2)))).toBe('-1');
   });
@@ -136,14 +134,12 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
   it("test_PythonRational__sub__:84", () => {
     expect(sympyStr(rational(3, 2).sub(rational(3, 2)))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert 1 - QQ(1, 2) == QQ( 1, 2)
-  //   => 1/2
-  it.todo("test_PythonRational__sub__:86");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1, 2) - 1 == QQ(-1, 2)
-  //   => -1/2
-  it.todo("test_PythonRational__sub__:87");
+  it("test_PythonRational__sub__:86", () => {
+    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).sub(rational(1, 2)))).toBe('1/2');
+  });
+  it("test_PythonRational__sub__:87", () => {
+    expect(sympyStr(rational(1, 2).sub(Rational.of(1n, 1n, { gcd: 1n })))).toBe('-1/2');
+  });
   it("test_PythonRational__mul__:90", () => {
     expect(sympyStr(rational(-1, 2).mul(rational(1, 2)))).toBe('-1/4');
   });
@@ -162,14 +158,12 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
   it("test_PythonRational__mul__:96", () => {
     expect(sympyStr(rational(3, 2).mul(rational(3, 2)))).toBe('9/4');
   });
-  // the arguments do not type-check against the public API
-  //   assert 2 * QQ(1, 2) == QQ(1)
-  //   => 1
-  it.todo("test_PythonRational__mul__:98");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1, 2) * 2 == QQ(1)
-  //   => 1
-  it.todo("test_PythonRational__mul__:99");
+  it("test_PythonRational__mul__:98", () => {
+    expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }).mul(rational(1, 2)))).toBe('1');
+  });
+  it("test_PythonRational__mul__:99", () => {
+    expect(sympyStr(rational(1, 2).mul(Rational.of(2n, 1n, { gcd: 1n })))).toBe('1');
+  });
   it("test_PythonRational__truediv__:102", () => {
     expect(sympyStr(rational(-1, 2).div(rational(1, 2)))).toBe('-1');
   });
@@ -188,19 +182,17 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
   it("test_PythonRational__truediv__:108", () => {
     expect(sympyStr(rational(3, 2).div(rational(3, 2)))).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   assert 2 / QQ(1, 2) == QQ(4)
-  //   => 4
-  it.todo("test_PythonRational__truediv__:110");
-  // the arguments do not type-check against the public API
-  //   assert QQ(1, 2) / 2 == QQ(1, 4)
-  //   => 1/4
-  it.todo("test_PythonRational__truediv__:111");
+  it("test_PythonRational__truediv__:110", () => {
+    expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }).div(rational(1, 2)))).toBe('4');
+  });
+  it("test_PythonRational__truediv__:111", () => {
+    expect(sympyStr(rational(1, 2).div(Rational.of(2n, 1n, { gcd: 1n })))).toBe('1/4');
+  });
   // the generated test does not reproduce the replay
   //   raises(ZeroDivisionError, lambda: QQ(1, 2) / QQ(0))
   //   => None
   it.todo("test_PythonRational__truediv__:113");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(ZeroDivisionError, lambda: QQ(1, 2) / 0)
   //   => None
   it.todo("test_PythonRational__truediv__:114");

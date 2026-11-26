@@ -50,10 +50,10 @@ describe("doctests of sympy.tensor.array.array_comprehension", () => {
     const [j, i, k] = symbols('j i k');
     expect(sympyMatches([at(ArrayComprehension(add(j, mul(Rational.of(10n, 1n, { gcd: 1n }), i)), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n }), add(Rational.of(3n, 1n, { gcd: 1n }), k)]).shape, 0), at(ArrayComprehension(add(j, mul(Rational.of(10n, 1n, { gcd: 1n }), i)), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n }), add(Rational.of(3n, 1n, { gcd: 1n }), k)]).shape, 1)], '(4, k + 3)')).toBe(true);
   });
-  // a result object that did not come from the library
-  //   a.tolist()
-  //   => [[11, 12, 13], [21, 22, 23], [31, 32, 33], [41, 42, 43]]
-  it.todo("a.tolist()");
+  it("a.tolist()", () => {
+    const [j, i] = symbols('j i');
+    expect(sympyStr(ArrayComprehension(add(j, mul(Rational.of(10n, 1n, { gcd: 1n }), i)), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]).tolist())).toBe('[[11, 12, 13], [21, 22, 23], [31, 32, 33], [41, 42, 43]]');
+  });
   it("a.tomatrix()", () => {
     const [j, i] = symbols('j i');
     expect(sympyStr(ArrayComprehension(add(j, mul(Rational.of(10n, 1n, { gcd: 1n }), i)), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]).tomatrix())).toBe('Matrix([[11, 12, 13], [21, 22, 23], [31, 32, 33], [41, 42, 43]])');
@@ -88,10 +88,10 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
     const [i, j] = symbols('i j');
     expect(sympyStr(ArrayComprehension(new Mul([i, j]), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [j, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).isShapeNumeric)).toBe('True');
   });
-  // a result object that did not come from the library
-  //   assert a.tolist() == [[2, 3, 4], [4, 6, 8], [6, 9, 12]]
-  //   => [[2, 3, 4], [4, 6, 8], [6, 9, 12]]
-  it.todo("test_array_comprehension:17");
+  it("test_array_comprehension:17", () => {
+    const [i, j] = symbols('i j');
+    expect(sympyStr(ArrayComprehension(new Mul([i, j]), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [j, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).tolist())).toBe('[[2, 3, 4], [4, 6, 8], [6, 9, 12]]');
+  });
   it("test_array_comprehension:18", () => {
     const [i, j] = symbols('i j');
     expect(sympyStr(ArrayComprehension(new Mul([i, j]), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [j, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).tomatrix())).toBe('Matrix([[2, 3, 4], [4, 6, 8], [6, 9, 12]])');

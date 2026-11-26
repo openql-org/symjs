@@ -77,10 +77,9 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
   it("test_parabola_geom:53", () => {
     expect(sympyStr(Parabola(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Line2D(Point2D(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }))).ambientDimension)).toBe('2');
   });
-  // the arguments do not type-check against the public API
-  //   assert pa2 == pa3
-  //   => Parabola(Point2D(0, 0), Line2D(Point2D(4, 0), Point2D(4, 9)))
-  it.todo("test_parabola_geom:54");
+  it("test_parabola_geom:54", () => {
+    expect(sympyStr(Parabola(undefined, Line2D(Point2D(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('Parabola(Point2D(0, 0), Line2D(Point2D(4, 0), Point2D(4, 9)))');
+  });
   it("test_parabola_geom:55", () => {
     expect(sympyStr(Parabola(Point2D(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), { evaluate: false }), Line2D(Point2D(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }))))).not.toBe('Parabola(Point2D(3, 7), Line2D(Point2D(4, 0), Point2D(4, 9)))');
   });

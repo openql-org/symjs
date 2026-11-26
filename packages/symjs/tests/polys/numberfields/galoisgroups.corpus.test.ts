@@ -86,18 +86,18 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
   //   assert field_isomorphism(K.ext, L.ext) is not None
   //   => None
   it.todo("test_tschirnhausen_transformation:33 (4)");
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S1TransitiveSubgroups.S1: 'S1'>, True)
-  it.todo("test_galois_group:97");
+  it("test_galois_group:97", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(x, undefined, { byName: true }), '(<S1TransitiveSubgroups.S1: \'S1\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (2)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S2TransitiveSubgroups.S2: \'S2\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S3TransitiveSubgroups.A3: 'A3'>, True)
-  it.todo("test_galois_group:97 (3)");
+  it("test_galois_group:97 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S3TransitiveSubgroups.A3: \'A3\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (4)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S3TransitiveSubgroups.S3: \'S3\'>, False)')).toBe(true);
@@ -106,38 +106,38 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S4TransitiveSubgroups.C4: \'C4\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S4TransitiveSubgroups.V: 'V'>, True)
-  it.todo("test_galois_group:97 (6)");
+  it("test_galois_group:97 (6)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), undefined, { byName: true }), '(<S4TransitiveSubgroups.V: \'V\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (7)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S4TransitiveSubgroups.D4: \'D4\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S4TransitiveSubgroups.A4: 'A4'>, True)
-  it.todo("test_galois_group:97 (8)");
+  it("test_galois_group:97 (8)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S4TransitiveSubgroups.A4: \'A4\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (9)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S4TransitiveSubgroups.S4: \'S4\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S5TransitiveSubgroups.C5: 'C5'>, True)
-  it.todo("test_galois_group:97 (10)");
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S5TransitiveSubgroups.D5: 'D5'>, True)
-  it.todo("test_galois_group:97 (11)");
+  it("test_galois_group:97 (10)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S5TransitiveSubgroups.C5: \'C5\'>, True)')).toBe(true);
+  });
+  it("test_galois_group:97 (11)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S5TransitiveSubgroups.D5: \'D5\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (12)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S5TransitiveSubgroups.M20: \'M20\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S5TransitiveSubgroups.A5: 'A5'>, True)
-  it.todo("test_galois_group:97 (13)");
+  it("test_galois_group:97 (13)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(20n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S5TransitiveSubgroups.A5: \'A5\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (14)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S5TransitiveSubgroups.S5: \'S5\'>, False)')).toBe(true);
@@ -154,10 +154,10 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.D6: \'D6\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S6TransitiveSubgroups.A4: 'A4'>, True)
-  it.todo("test_galois_group:97 (18)");
+  it("test_galois_group:97 (18)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), '(<S6TransitiveSubgroups.A4: \'A4\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (19)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.G18: \'G18\'>, False)')).toBe(true);
@@ -166,10 +166,10 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.A4xC2: \'A4 x C2\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S6TransitiveSubgroups.S4p: 'S4+'>, True)
-  it.todo("test_galois_group:97 (21)");
+  it("test_galois_group:97 (21)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), '(<S6TransitiveSubgroups.S4p: \'S4+\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (22)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(-4n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-7n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.S4m: \'S4-\'>, False)')).toBe(true);
@@ -182,26 +182,26 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.S4xC2: \'S4 x C2\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S6TransitiveSubgroups.PSL2F5: 'PSL2(F5)'>, True)
-  it.todo("test_galois_group:97 (25)");
+  it("test_galois_group:97 (25)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(25n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(10n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(140n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(170n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(175n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), '(<S6TransitiveSubgroups.PSL2F5: \'PSL2(F5)\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (26)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(25n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-3019n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(140n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(175n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.PGL2F5: \'PGL2(F5)\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S6TransitiveSubgroups.G36p: 'G36+'>, True)
-  it.todo("test_galois_group:97 (27)");
+  it("test_galois_group:97 (27)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), '(<S6TransitiveSubgroups.G36p: \'G36+\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (28)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.G72: \'G72\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T, by_name=True) == (G, alt)
-  //   => (<S6TransitiveSubgroups.A6: 'A6'>, True)
-  it.todo("test_galois_group:97 (29)");
+  it("test_galois_group:97 (29)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(-20n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(24n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S6TransitiveSubgroups.A6: \'A6\'>, True)')).toBe(true);
+  });
   it("test_galois_group:97 (30)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.S6: \'S6\'>, False)')).toBe(true);
@@ -242,26 +242,26 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(galoisGroup(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))])), 0))).toBe('PermutationGroup([\n    (0 1 2 3 4 5)])');
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T/2, by_name=True) == (G, alt)
-  //   => (<S1TransitiveSubgroups.S1: 'S1'>, True)
-  it.todo("test_galois_group_not_monic_over_ZZ:123");
+  it("test_galois_group_not_monic_over_ZZ:123", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), undefined, { byName: true }), '(<S1TransitiveSubgroups.S1: \'S1\'>, True)')).toBe(true);
+  });
   it("test_galois_group_not_monic_over_ZZ:123 (2)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S2TransitiveSubgroups.S2: \'S2\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T/2, by_name=True) == (G, alt)
-  //   => (<S3TransitiveSubgroups.A3: 'A3'>, True)
-  it.todo("test_galois_group_not_monic_over_ZZ:123 (3)");
+  it("test_galois_group_not_monic_over_ZZ:123 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(-1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S3TransitiveSubgroups.A3: \'A3\'>, True)')).toBe(true);
+  });
   it("test_galois_group_not_monic_over_ZZ:123 (4)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S4TransitiveSubgroups.C4: \'C4\'>, False)')).toBe(true);
   });
-  // a primitive result that no library call returned
-  //   assert galois_group(T/2, by_name=True) == (G, alt)
-  //   => (<S5TransitiveSubgroups.C5: 'C5'>, True)
-  it.todo("test_galois_group_not_monic_over_ZZ:123 (5)");
+  it("test_galois_group_not_monic_over_ZZ:123 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(galoisGroup(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 2n, { gcd: 1n }), x])]), undefined, { byName: true }), '(<S5TransitiveSubgroups.C5: \'C5\'>, True)')).toBe(true);
+  });
   it("test_galois_group_not_monic_over_ZZ:123 (6)", () => {
     const x = new Sym('x');
     expect(sympyMatches([at(galoisGroup(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))])]), undefined, { byName: true }), 0), isUnsolved(false)], '(<S6TransitiveSubgroups.C6: \'C6\'>, False)')).toBe(true);

@@ -532,37 +532,30 @@ describe("sympy/tensor/array/tests/test_arrayop.py", () => {
 });
 
 describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
-  // the arguments do not type-check against the public API
-  //   assert len(arr_with_no_elements) == 0
-  //   => 0
-  it.todo("test_ndim_array_initiation:18");
+  it("test_ndim_array_initiation:18", () => {
+    expect(pyLen(new Array([], [0]))).toBe(0);
+  });
   it("test_ndim_array_initiation:19", () => {
     expect(sympyStr(Array([], [0]).rank())).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ImmutableDenseNDimArray([0], shape=(0,)))
-  //   => None
-  it.todo("test_ndim_array_initiation:21");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ImmutableDenseNDimArray([1, 2, 3], shape=(0,)))
-  //   => None
-  it.todo("test_ndim_array_initiation:22");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ImmutableDenseNDimArray([], shape=()))
-  //   => None
-  it.todo("test_ndim_array_initiation:23");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ImmutableSparseNDimArray([0], shape=(0,)))
-  //   => None
-  it.todo("test_ndim_array_initiation:25");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ImmutableSparseNDimArray([1, 2, 3], shape=(0,)))
-  //   => None
-  it.todo("test_ndim_array_initiation:26");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ImmutableSparseNDimArray([], shape=()))
-  //   => None
-  it.todo("test_ndim_array_initiation:27");
+  it("test_ndim_array_initiation:21", () => {
+    expect(() => new Array([0], [0])).toThrow(RangeError);
+  });
+  it("test_ndim_array_initiation:22", () => {
+    expect(() => new Array([1, 2, 3], [0])).toThrow(RangeError);
+  });
+  it("test_ndim_array_initiation:23", () => {
+    expect(() => new Array([], [])).toThrow(RangeError);
+  });
+  it("test_ndim_array_initiation:25", () => {
+    expect(() => new ImmutableSparseNDimArray([0], [0])).toThrow(RangeError);
+  });
+  it("test_ndim_array_initiation:26", () => {
+    expect(() => new ImmutableSparseNDimArray([1, 2, 3], [0])).toThrow(RangeError);
+  });
+  it("test_ndim_array_initiation:27", () => {
+    expect(() => new ImmutableSparseNDimArray([], [])).toThrow(RangeError);
+  });
   it("test_ndim_array_initiation:30", () => {
     expect(pyLen(new Array([23]))).toBe(1);
   });

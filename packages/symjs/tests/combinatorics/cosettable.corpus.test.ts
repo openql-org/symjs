@@ -347,7 +347,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert c.omega == [0, 1, 2, 3]
   //   => [0, 1, 2, 3]
   it.todo("test_scan_1:123");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, None, None, None],
   //                       [None, identity, None, None]]
   //   => [[<identity>, None, None, None], [None, <identity>, None, None]]
@@ -363,13 +363,13 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [None, 1, None, None]]
   //   => [[1, None, None, None], [2, 0, None, None], [None, 1, None, None]]
   it.todo("test_modified_methods:736");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, None, None, None],
   //                       [identity, identity, None, None],
   //                       [None, identity, None, None]]
   //   => [[<identity>, None, None, None], [<identity>, <identity>, None, None], [None, <identity>, None, None]]
   it.todo("test_modified_methods:739");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, None, None],
   //                        [identity, identity, None, None],
   //                        [identity, identity, None, None]]
@@ -381,7 +381,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [0, 1, None, None]]
   //   => [[1, 2, None, None], [2, 0, None, None], [0, 1, None, None]]
   it.todo("test_modified_methods:747");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, None, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, None]]
@@ -400,7 +400,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [None, None, 2, None]]
   //   => [[1, 2, None, 1], [2, 0, 0, None], [0, 1, None, 3], [None, None, 2, None]]
   it.todo("test_modified_methods:760");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, None, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, identity],
@@ -414,7 +414,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [3, 3, 2, None]]
   //   => [[1, 2, None, 1], [2, 0, 0, None], [0, 1, None, 3], [3, 3, 2, None]]
   it.todo("test_modified_methods:770");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, None, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, identity],
@@ -428,7 +428,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [3, 3, 2, 0]]
   //   => [[1, 2, 3, 1], [2, 0, 0, None], [0, 1, None, 3], [3, 3, 2, 0]]
   it.todo("test_modified_methods:780");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, None, identity],
@@ -443,7 +443,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [None, None, None, 2]]
   //   => [[1, 2, 3, 1], [2, 0, 0, None], [0, 1, 4, 3], [3, 3, 2, 0], [None, None, None, 2]]
   it.todo("test_modified_methods:790");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
   //                       [identity, identity, a_0, None],
   //                       [identity, identity, identity, identity],
@@ -455,7 +455,7 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //   assert C.table == [[1, 2, 3, 1], [2, 0, 0, 4], [0, 1, 4, 3], [3, 3, 2, 0], [None, None, 1, 2]]
   //   => [[1, 2, 3, 1], [2, 0, 0, 4], [0, 1, 4, 3], [3, 3, 2, 0], [None, None, 1, 2]]
   it.todo("test_modified_methods:802");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
   //                       [identity, identity, a_0, a_0*a_1**-1],
   //                       [identity, identity, identity, identity],

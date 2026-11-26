@@ -411,12 +411,10 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.eye(2, x))).toBe('PolyMatrix([\n[1, 0],\n[0, 1]], ring=QQ[x])');
   });
-  // a primitive result that no library call returned
-  //   assert M.rref() == (PolyMatrix.eye(2, x), (0, 1))
-  //   => (PolyMatrix([
-  //   [1, 0],
-  //   [0, 1]], ring=QQ[x]), (0, 1))
-  it.todo("test_polymatrix_rref:175");
+  it("test_polymatrix_rref:175", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).rref(), '(PolyMatrix([\n[1, 0],\n[0, 1]], ring=QQ[x]), (0, 1))')).toBe(true);
+  });
   it("test_polymatrix_rref:176", () => {
     const x = new Sym('x');
     expect(() => PolyMatrix.fromList(2, 1, [1, 2], [], new PolyMatrixRing(ZZ, [x])).rref()).toThrow(RangeError);

@@ -146,7 +146,7 @@ describe("sympy/polys/tests/test_partfrac.py", () => {
     const [x, y] = symbols('x y');
     expect(() => apart(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(2n, 1n, { gcd: 1n }), y]), Rational.of(-1n, 1n, { gcd: 1n }))]), undefined, { full: false })).toThrow(NotImplementedError);
   });
-  // the arguments do not type-check against the public API
+  // a callback parameter outside its callback
   //   assert apart(M) == Matrix([
   //           [1/x - 1/(x + 1), (x + 1)**(-2)],
   //           [1/(2*x) - (S.Half)/(x + 2), 1/(x + 1) - 1/(x + 2)],
@@ -173,14 +173,14 @@ describe("sympy/polys/tests/test_partfrac.py", () => {
     const x = new Sym('x');
     expect(sympyStr(factor(new Mul([x, new Pow(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([I, x])]), Rational.of(-1n, 1n, { gcd: 1n }))]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('x/((x - 2)*(x + I))');
   });
-  // the arguments do not type-check against the public API
-  //   assert apart(f, x, extension={sqrt(2)}) == g
-  //   => 1/(2*(x - sqrt(2) + 1)) - 1/(2*(x - sqrt(2) - 1)) + 1/(2*(x + 1 + sqrt(2))) - 1/(2*(x - 1 + sqrt(2))) + 1/(2*(x + 1)**2) + 1/(2*(x - 1)**2)
-  it.todo("test_apart_extension:119");
-  // the arguments do not type-check against the public API
-  //   assert apart(f, x, extension={sqrt(2)}) == g
-  //   => 1/(2*(x - sqrt(2) + 1)) - 1/(2*(x - sqrt(2) - 1)) + 1/(2*(x + 1 + sqrt(2))) - 1/(2*(x - 1 + sqrt(2))) + 1/(2*(x + 1)**2) + 1/(2*(x - 1)**2)
-  it.todo("test_apart_extension_xfail:124");
+  it("test_apart_extension:119", () => {
+    const x = new Sym('x');
+    expect(sympyStr(apart(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n }))]), x, { extension: [new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))] }))).toBe('1/(2*(x - sqrt(2) + 1)) - 1/(2*(x - sqrt(2) - 1)) + 1/(2*(x + 1 + sqrt(2))) - 1/(2*(x - 1 + sqrt(2))) + 1/(2*(x + 1)**2) + 1/(2*(x - 1)**2)');
+  });
+  it("test_apart_extension_xfail:124", () => {
+    const x = new Sym('x');
+    expect(sympyStr(apart(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n }))]), x, { extension: [new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))] }))).toBe('1/(2*(x - sqrt(2) + 1)) - 1/(2*(x - sqrt(2) - 1)) + 1/(2*(x + 1 + sqrt(2))) - 1/(2*(x - 1 + sqrt(2))) + 1/(2*(x + 1)**2) + 1/(2*(x - 1)**2)');
+  });
   it("test_apart_full:130", () => {
     const x = new Sym('x');
     expect(sympyStr(apart(new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(-1n, 1n, { gcd: 1n })), undefined, { full: false }))).toBe('1/(x**2 + 1)');

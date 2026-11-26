@@ -6,11 +6,11 @@
 import { describe, it } from 'vitest';
 
 describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => {
-  // the arguments do not type-check against the public API
+  // no library call
   //   raises(TypeError, lambda: intervalMembership(True))
   //   => None
   it.todo("test_creation:10");
-  // the arguments do not type-check against the public API
+  // no library call
   //   raises(TypeError, lambda: intervalMembership(True, True, True))
   //   => None
   it.todo("test_creation:11");

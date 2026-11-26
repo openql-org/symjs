@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Perm, PermutationGroup, isUnsolved } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { pyLen, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.group_constructs", () => {
   it("G.order()", () => {
@@ -20,10 +20,9 @@ describe("sympy/combinatorics/tests/test_group_constructs.py", () => {
   it("test_direct_product_n:10", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8])]).degree)).toBe('12');
   });
-  // a primitive result that no library call returned
-  //   assert len(G.orbits()) == 3
-  //   => 3
-  it.todo("test_direct_product_n:11");
+  it("test_direct_product_n:11", () => {
+    expect(pyLen(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8])]).orbits())).toBe(3);
+  });
   it("test_direct_product_n:12", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 8])]).isAbelian)).toBe('True');
   });

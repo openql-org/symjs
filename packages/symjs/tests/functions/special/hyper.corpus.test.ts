@@ -304,11 +304,10 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //   raises(TypeError, lambda: meijerg(((1,), (2,)), (3,), (4,), z))
   //   => None
   it.todo("test_meijer:134");
-  // the arguments do not type-check against the public API
-  //   assert meijerg(((1, 2), (3,)), ((4,), (5,)), z) == \
-  //           meijerg(Tuple(1, 2), Tuple(3), Tuple(4), Tuple(5), z)
-  //   => meijerg(((1, 2), (3,)), ((4,), (5,)), z)
-  it.todo("test_meijer:136");
+  it("test_meijer:136", () => {
+    const z = new Sym('z');
+    expect(sympyStr(meijerg([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n })], z))).toBe('meijerg(((1, 2), (3,)), ((4,), (5,)), z)');
+  });
   it("test_meijer:140", () => {
     expect(sympyMatches([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], '(1, 2)')).toBe(true);
   });
@@ -353,14 +352,14 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //   assert meijerg([1, 2], [3], [4], [5], z).delta == S.Half
   //   => 1/2
   it.todo("test_meijer:154");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: meijerg(((3, 1), (2,)), ((oo,), (2, 0)), x))
-  //   => None
-  it.todo("test_meijer:164");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: meijerg(((3, 1), (2,)), ((1,), (2, 0)), x))
-  //   => None
-  it.todo("test_meijer:165");
+  it("test_meijer:164", () => {
+    const x = new Sym('x');
+    expect(() => meijerg([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [oo], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], x)).toThrow(RangeError);
+  });
+  it("test_meijer:165", () => {
+    const x = new Sym('x');
+    expect(() => meijerg([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], x)).toThrow(RangeError);
+  });
   it("test_meijer:170", () => {
     const z = new Sym('z');
     expect(sympyStr(testDerivativeNumerically(meijerg([new Add([new Float({ man: 6268557144125757n, exp: -51n }, 53), new Mul([new Float({ man: -885800733539461n, exp: -51n }, 53), I])])], [new Add([new Float({ man: 174275017497929n, exp: -46n }, 53), new Mul([new Float({ man: 2439559474594783n, exp: -50n }, 53), I])])], [], [new Add([new Float({ man: 5138242032879201n, exp: -51n }, 53), new Mul([new Float({ man: 144004964815285n, exp: -48n }, 53), I])]), new Add([new Float({ man: 6548488053058525n, exp: -51n }, 53), new Mul([new Float({ man: 10553861056369n, exp: -50n }, 53), I])])], z), z))).toBe('True');

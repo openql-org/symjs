@@ -60,14 +60,14 @@ describe("sympy/integrals/tests/test_deltafunctions.py", () => {
     const v1 = DiracDelta(x);
     expect(sympyMatches([v1, at(changeMul(new Mul([y, new Pow(v1, Rational.of(2n, 1n, { gcd: 1n }))]), x), 1)], '(DiracDelta(x), y*DiracDelta(x))')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert deltaintegrate(x, x) is None
-  //   => None
-  it.todo("test_deltaintegrate:26");
-  // the arguments do not type-check against the public API
-  //   assert deltaintegrate(x + DiracDelta(x), x) is None
-  //   => None
-  it.todo("test_deltaintegrate:27");
+  it("test_deltaintegrate:26", () => {
+    const x = new Sym('x');
+    expect(sympyStr(deltaintegrate(x, x))).toBe('None');
+  });
+  it("test_deltaintegrate:27", () => {
+    const x = new Sym('x');
+    expect(sympyStr(deltaintegrate(new Add([x, DiracDelta(x)]), x))).toBe('None');
+  });
   it("test_deltaintegrate:28", () => {
     const x = new Sym('x');
     expect(sympyStr(deltaintegrate(DiracDelta(x), x))).toBe('Heaviside(x)');

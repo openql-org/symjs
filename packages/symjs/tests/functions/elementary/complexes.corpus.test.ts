@@ -313,7 +313,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   it("test_re:81", () => {
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
-    expect(equivalent(sympyStr(fn('re', [new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: true })), '(a**2 + b**2)**(1/4)*cos(atan2(b, a)/2)', [a, b], { fn: 're', input: 'sqrt(a + I*b)' })).toBe(true);
+    expect(sympyStr(fn('re', [new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: true }))).toBe('(a**2 + b**2)**(1/4)*cos(atan2(b, a)/2)');
   });
   it("test_re:83", () => {
     const a = new Sym('a', { real: true });
@@ -323,7 +323,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   it("test_re:85", () => {
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
-    expect(equivalent(sympyStr(fn('re', [new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: true })), '(a**2 + b**2)**(1/4)*cos(atan2(b, a)/2)/2 + 1/2', [a, b], { fn: 're', input: 'sqrt(a + I*b)/2 + 1/2' })).toBe(true);
+    expect(sympyStr(fn('re', [new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: true }))).toBe('(a**2 + b**2)**(1/4)*cos(atan2(b, a)/2)/2 + 1/2');
   });
   it("test_re:88", () => {
     const x = new Sym('x');
@@ -348,14 +348,12 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(fn('re', [new MatrixSymbol('A', n, m)], { evaluate: true }))).toBe('(1/2)*Adjoint(A.T) + (1/2)*A');
   });
-  // the arguments do not type-check against the public API
-  //   assert re(A) == Matrix([[1, 2],[0, 0]])
-  //   => Matrix([[1, 2], [0, 0]])
-  it.todo("test_re:105");
-  // the arguments do not type-check against the public API
-  //   assert re(A) == ImmutableMatrix([[1, 3],[0, 0]])
-  //   => Matrix([[1, 3], [0, 0]])
-  it.todo("test_re:108");
+  it("test_re:105", () => {
+    expect(sympyStr(at(Matrix.of([[new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), I])]]).asRealImag(), 0))).toBe('Matrix([[1, 2], [0, 0]])');
+  });
+  it("test_re:108", () => {
+    expect(sympyStr(at(Matrix.of([[new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I])])], [Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]]).asRealImag(), 0))).toBe('Matrix([[1, 3], [0, 0]])');
+  });
   it("test_re:111", () => {
     expect(sympyStr(new MutableSparseMatrix(5, 5, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n })]]).sub(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n })]])))).toBe('Matrix([[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]])');
   });
@@ -473,7 +471,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   it("test_im:178", () => {
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
-    expect(equivalent(sympyStr(fn('im', [new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: true })), '(a**2 + b**2)**(1/4)*sin(atan2(b, a)/2)', [a, b], { fn: 'im', input: 'sqrt(a + I*b)' })).toBe(true);
+    expect(sympyStr(fn('im', [new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: true }))).toBe('(a**2 + b**2)**(1/4)*sin(atan2(b, a)/2)');
   });
   it("test_im:180", () => {
     const a = new Sym('a', { real: true });
@@ -483,7 +481,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   it("test_im:182", () => {
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
-    expect(equivalent(sympyStr(fn('im', [new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: true })), '(a**2 + b**2)**(1/4)*sin(atan2(b, a)/2)/2', [a, b], { fn: 'im', input: 'sqrt(a + I*b)/2 + 1/2' })).toBe(true);
+    expect(sympyStr(fn('im', [new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: true }))).toBe('(a**2 + b**2)**(1/4)*sin(atan2(b, a)/2)/2');
   });
   it("test_im:185", () => {
     const x = new Sym('x');
@@ -508,14 +506,12 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(fn('im', [new MatrixSymbol('A', n, m)], { evaluate: true }))).toBe('-(I/2)*(-Adjoint(A.T) + A)');
   });
-  // the arguments do not type-check against the public API
-  //   assert im(A) == Matrix([[4, 0],[0, -3]])
-  //   => Matrix([[4, 0], [0, -3]])
-  it.todo("test_im:203");
-  // the arguments do not type-check against the public API
-  //   assert im(A) == ImmutableMatrix([[3, -2],[0, 2]])
-  //   => Matrix([[3, -2], [0, 2]])
-  it.todo("test_im:206");
+  it("test_im:203", () => {
+    expect(sympyStr(at(Matrix.of([[new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), I])]]).asRealImag(), 1))).toBe('Matrix([[4, 0], [0, -3]])');
+  });
+  it("test_im:206", () => {
+    expect(sympyStr(at(Matrix.of([[new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I])])], [Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]]).asRealImag(), 1))).toBe('Matrix([[3, -2], [0, 2]])');
+  });
   it("test_im:211", () => {
     expect(sympyStr(new MutableSparseMatrix(5, 5, [[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]))).toBe('Matrix([[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]])');
   });
@@ -825,13 +821,13 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   it("test_as_real_imag:348", () => {
     const x = new Sym('x');
     const v1 = asRealImag(new Pow(x, Rational.of(1n, 2n, { gcd: 1n })));
-    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '((re(x)**2 + im(x)**2)**(1/4)*cos(atan2(im(x), re(x))/2), (re(x)**2 + im(x)**2)**(1/4)*sin(atan2(im(x), re(x))/2))', [x], { fn: '.as_real_imag', input: 'sqrt(x)' })).toBe(true);
+    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('((re(x)**2 + im(x)**2)**(1/4)*cos(atan2(im(x), re(x))/2), (re(x)**2 + im(x)**2)**(1/4)*sin(atan2(im(x), re(x))/2))');
   });
   it("test_as_real_imag:354", () => {
     const a = new Sym('a', { real: true });
     const b = new Sym('b', { real: true });
     const v1 = asRealImag(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([a, new Mul([I, b])]), Rational.of(1n, 2n, { gcd: 1n }))])]));
-    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '((a**2 + b**2)**(1/4)*cos(atan2(b, a)/2)/2 + 1/2, (a**2 + b**2)**(1/4)*sin(atan2(b, a)/2)/2)', [a, b], { fn: '.as_real_imag', input: 'sqrt(a + I*b)/2 + 1/2' })).toBe(true);
+    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('((a**2 + b**2)**(1/4)*cos(atan2(b, a)/2)/2 + 1/2, (a**2 + b**2)**(1/4)*sin(atan2(b, a)/2)/2)');
   });
   it("test_as_real_imag:360", () => {
     const a = new Sym('a', { real: true });
@@ -968,10 +964,10 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     expect(sympyStr(abs(new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))))).toBe('x**2*Abs(x)');
   });
   it("test_Abs:424", () => {
-    expect(equivalent(sympyStr(abs(new Pow(I, I))), 'exp(-pi/2)', [], { fn: 'Abs', input: 'I**I' })).toBe(true);
+    expect(sympyStr(abs(new Pow(I, I)))).toBe('exp(-pi/2)');
   });
   it("test_Abs:425", () => {
-    expect(equivalent(sympyStr(abs(new Pow(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])))), '68921*exp(-7*atan(5/4))', [], { fn: 'Abs', input: '(4 + 5*I)**(6 + 7*I)' })).toBe(true);
+    expect(sympyStr(abs(new Pow(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]))))).toBe('68921*exp(-7*atan(5/4))');
   });
   it("test_Abs:427", () => {
     const y = new Sym('y', { real: true });
@@ -979,7 +975,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   });
   it("test_Abs:429", () => {
     const y = new Sym('y');
-    expect(equivalent(sympyStr(abs(new Pow(I, y))), 'exp(-pi*im(y)/2)', [y], { fn: 'Abs', input: 'I**y' })).toBe(true);
+    expect(sympyStr(abs(new Pow(I, y)))).toBe('exp(-pi*im(y)/2)');
   });
   it("test_Abs:432", () => {
     const x = new Sym('x', { imaginary: true });
@@ -1420,10 +1416,10 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('arg', [x], { evaluate: false }), x, sympify(0), 6, { dir: '+', cdir: 0 }))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert arg(x).nseries(x, n=0) == Order(1)
-  //   => O(1)
-  it.todo("test_arg_leading_term_and_series:682");
+  it("test_arg_leading_term_and_series:682", () => {
+    const x = new Sym('x');
+    expect(sympyStr(nseries(fn('arg', [x], { evaluate: false }), x, sympify(0), 0, { dir: '+', cdir: 0 }))).toBe('O(1)');
+  });
   it("test_adjoint:688", () => {
     const a = new Sym('a', { antihermitian: true });
     expect(sympyStr(adjoint(a))).toBe('-a');
@@ -1532,7 +1528,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('conjugate', [fn('conjugate', [x], { evaluate: false })], { evaluate: true }))).toBe('x');
   });
-  // cannot format function conjugate(xx) { 	const x = (0,__vite_ssr_import_8__.sympify)(xx); 	if (x instanceof __vite_ssr_import_6__.Order) return transformOrder(x, "conjugate", conjugate); 	if (x instanceof __vite_ssr_import_6__.Piecewise) return (0,__vite_ssr_import_2__.piecewise)(...x.pairs.map(([value, condition]) => [conjugate(value), condition])); 	if (x instanceof __vite_ssr_import_6__.ExtensionExpr) { 		const r = x.conjugateSelf(); 		if (r !== undefined) return r; 	}; 	if ((0,__vite_ssr_import_5__.isReal)(x)) return x; 	if (isI(x)) return (0,__vite_ssr_import_8__.neg)(__vite_ssr_import_6__.S.I); 	// SymPy Symbol._eval_conjugate: an imaginary symbol is its negated conjugate 	if (x instanceof __vite_ssr_import_6__.Sym && x.assumptions.imaginary === true) return (0,__vite_ssr_import_8__.neg)(x); 	if (x instanceof __vite_ssr_import_6__.Add) return (0,__vite_ssr_import_8__.add)(...x.args.map(conjugate)); 	if (x instanceof __vite_ssr_import_6__.Mul) return (0,__vite_ssr_import_8__.mul)(...x.args.map(conjugate)); 	if (x instanceof __vite_ssr_import_6__.Pow) { 		// SymPy Pow._eval_conjugate 		const [b, e] = x.args; 		if ((0,__vite_ssr_import_5__.isIntegerQ)(e) === true) return (0,__vite_ssr_import_8__.pow)(conjugate(b), e); 		if ((0,__vite_ssr_import_5__.isPositive)(b) === true) return (0,__vite_ssr_import_8__.pow)(b, conjugate(e)); 	}; 	if (x instanceof __vite_ssr_import_6__.Fn) { 		switch (x.name) { 			case "conjugate": return (0,__vite_ssr_import_3__.first)(x.args); 			// conjugate(transpose(A)) = adjoint(A) and conjugate(adjoint(A)) = transpose(A) 			case "transpose": return adjoint((0,__vite_ssr_import_3__.first)(x.args)); 			case "adjoint": return transpose((0,__vite_ssr_import_3__.first)(x.args)); 			case "sin": 			case "cos": 			case "tan": 			case "sinh": 			case "cosh": 			case "tanh": return fn(x.name, [conjugate((0,__vite_ssr_import_3__.first)(x.args))]); 			default: { 				if (conjugateCommutes.has(x.name)) return fn(x.name, x.args.map(conjugate)); 				const rule = conjugateRules[x.name]; 				if (rule) return rule(x.args); 				break; 			} 		} 	}; 	return new __vite_ssr_import_6__.Fn("conjugate", [x]); }
+  // cannot format function conjugate(xx) { 	const x = (0,__vite_ssr_import_10__.sympify)(xx); 	if (x instanceof __vite_ssr_import_8__.Order) return transformOrder(x, "conjugate", conjugate); 	if (x instanceof __vite_ssr_import_8__.Piecewise) return (0,__vite_ssr_import_2__.piecewise)(...x.pairs.map(([value, condition]) => [conjugate(value), condition])); 	if (x instanceof __vite_ssr_import_8__.ExtensionExpr) { 		const r = x.conjugateSelf(); 		if (r !== undefined) return r; 	}; 	// SymPy Expr._eval_conjugate: an extended real expression is its own conjugate 	if ((0,__vite_ssr_import_7__.isReal)(x) || (0,__vite_ssr_import_4__.fact)(x, "extended_real") === true) return x; 	if (isI(x)) return (0,__vite_ssr_import_10__.neg)(__vite_ssr_import_8__.S.I); 	// SymPy Symbol._eval_conjugate: an imaginary symbol is its negated conjugate 	if (x instanceof __vite_ssr_import_8__.Sym && x.assumptions.imaginary === true) return (0,__vite_ssr_import_10__.neg)(x); 	if (x instanceof __vite_ssr_import_8__.Add) return (0,__vite_ssr_import_10__.add)(...x.args.map(conjugate)); 	if (x instanceof __vite_ssr_import_8__.Mul) return (0,__vite_ssr_import_10__.mul)(...x.args.map(conjugate)); 	if (x instanceof __vite_ssr_import_8__.Pow) { 		// SymPy Pow._eval_conjugate 		const [b, e] = x.args; 		if ((0,__vite_ssr_import_7__.isIntegerQ)(e) === true) return (0,__vite_ssr_import_10__.pow)(conjugate(b), e); 		if ((0,__vite_ssr_import_7__.isPositive)(b) === true) return (0,__vite_ssr_import_10__.pow)(b, conjugate(e)); 	}; 	if (x instanceof __vite_ssr_import_8__.Fn) { 		switch (x.name) { 			case "conjugate": return (0,__vite_ssr_import_5__.first)(x.args); 			// conjugate(transpose(A)) = adjoint(A) and conjugate(adjoint(A)) = transpose(A) 			case "transpose": return adjoint((0,__vite_ssr_import_5__.first)(x.args)); 			case "adjoint": return transpose((0,__vite_ssr_import_5__.first)(x.args)); 			case "sin": 			case "cos": 			case "tan": 			case "sinh": 			case "cosh": 			case "tanh": return fn(x.name, [conjugate((0,__vite_ssr_import_5__.first)(x.args))]); 			default: { 				if (conjugateCommutes.has(x.name)) return fn(x.name, x.args.map(conjugate)); 				const rule = conjugateRules[x.name]; 				if (rule) return rule(x.args); 				break; 			} 		} 	}; 	return new __vite_ssr_import_8__.Fn("conjugate", [x]); }
   //   assert conjugate(x).inverse() == conjugate
   //   => conjugate
   it.todo("test_conjugate:724");

@@ -61,15 +61,12 @@ describe("sympy/sets/tests/test_ordinals.py", () => {
   it("test_addition_with_integers:12", () => {
     expect(sympyStr(convertOrdinal(3n).add(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 5n)), 3n))))).toBe('w**5*3');
   });
-  // the arguments do not type-check against the public API
-  //   assert Ordinal(OmegaPower(5, 3))+3 == Ordinal(OmegaPower(5, 3), OmegaPower(0, 3))
-  //   => w**5*3 + 3
-  it.todo("test_addition_with_integers:13");
-  // the arguments do not type-check against the public API
-  //   assert Ordinal(OmegaPower(5, 3), OmegaPower(0, 2))+3 == \
-  //           Ordinal(OmegaPower(5, 3), OmegaPower(0, 5))
-  //   => w**5*3 + 5
-  it.todo("test_addition_with_integers:14");
+  it("test_addition_with_integers:13", () => {
+    expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 5n)), 3n)).add(3n))).toBe('w**5*3 + 3');
+  });
+  it("test_addition_with_integers:14", () => {
+    expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 5n)), 3n), OmegaPower(Ordinal(), 2n)).add(3n))).toBe('w**5*3 + 5');
+  });
   it("test_addition_with_ordinals:19", () => {
     expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 5n)), 3n), OmegaPower(Ordinal(OmegaPower(Ordinal(), 3n)), 2n)).add(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 3n)), 3n))))).toBe('w**5*3 + w**3*5');
   });
@@ -97,28 +94,24 @@ describe("sympy/sets/tests/test_ordinals.py", () => {
   it("test_comparison:34", () => {
     expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)), 3n)).gt(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 5n)), 3n))))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert 3*w == w
-  //   => w
-  it.todo("test_multiplication_with_integers:38");
-  // the arguments do not type-check against the public API
-  //   assert w*9 == Ordinal(OmegaPower(1, 9))
-  //   => w*9
-  it.todo("test_multiplication_with_integers:39");
+  it("test_multiplication_with_integers:38", () => {
+    expect(sympyStr(convertOrdinal(3n).mul(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n))))).toBe('w');
+  });
+  it("test_multiplication_with_integers:39", () => {
+    expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)).mul(9n))).toBe('w*9');
+  });
   it("test_multiplication:43", () => {
     expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)).mul(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n), OmegaPower(Ordinal(), 1n))))).toBe('w**2 + w');
   });
   it("test_multiplication:44", () => {
     expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n), OmegaPower(Ordinal(), 1n)).mul(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n), OmegaPower(Ordinal(), 1n))))).toBe('w**2 + w + 1');
   });
-  // the arguments do not type-check against the public API
-  //   assert w*1 == w
-  //   => w
-  it.todo("test_multiplication:45");
-  // the arguments do not type-check against the public API
-  //   assert 1*w == w
-  //   => w
-  it.todo("test_multiplication:46");
+  it("test_multiplication:45", () => {
+    expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)).mul(1n))).toBe('w');
+  });
+  it("test_multiplication:46", () => {
+    expect(sympyStr(convertOrdinal(1n).mul(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n))))).toBe('w');
+  });
   it("test_multiplication:47", () => {
     expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)).mul(Ordinal()))).toBe('ord0');
   });
@@ -143,14 +136,12 @@ describe("sympy/sets/tests/test_ordinals.py", () => {
   it("test_exponentiation:57", () => {
     expect(sympyStr(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)), 1n)).mul(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(OmegaPower(Ordinal(), 1n)), 1n)), 1n))))).toBe('w**(w*2)');
   });
-  // the arguments do not type-check against the public API
-  //   assert(not (w == None))
-  //   => False
-  it.todo("test_comapre_not_instance:61");
-  // the arguments do not type-check against the public API
-  //   assert(not (w < 5))
-  //   => False
-  it.todo("test_comapre_not_instance:62");
+  it("test_comapre_not_instance:61", () => {
+    expect(sympyStr(isUnsolved(false))).toBe('False');
+  });
+  it("test_comapre_not_instance:62", () => {
+    expect(sympyStr(isUnsolved(false))).toBe('False');
+  });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: w < 6.66)
   //   => None

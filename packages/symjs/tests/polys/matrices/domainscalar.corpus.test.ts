@@ -12,7 +12,7 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   //   raises(TypeError, lambda: DomainScalar(ZZ(1), QQ))
   //   => None
   it.todo("test_DomainScalar___new__:10");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: DomainScalar(ZZ(1), 1))
   //   => None
   it.todo("test_DomainScalar___new__:11");
@@ -55,7 +55,7 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   it("test_DomainScalar_mul:74", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).mul(new DomainScalar(QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ)))).toBe('MPQ(2,1)');
   });
-  // the arguments do not type-check against the public API
+  // a result object that did not come from the library
   //   assert A * dm == dm
   //   => DomainMatrix([[1, 2], [3, 4]], (2, 2), ZZ)
   it.todo("test_DomainScalar_mul:75");

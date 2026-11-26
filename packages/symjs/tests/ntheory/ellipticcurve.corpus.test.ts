@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { EllipticCurve, EllipticCurvePoint, Rational } from '../../src';
-import { at, pyLen, sympyStr } from '../sympy-str';
+import { at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.ntheory.elliptic_curve", () => {
   it("e2.characteristic", () => {
@@ -20,10 +20,9 @@ describe("doctests of sympy.ntheory.elliptic_curve", () => {
   it("e2.order", () => {
     expect(sympyStr(new EllipticCurve(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), 19).order)).toBe('19');
   });
-  // a result object that did not come from the library
-  //   e2.points()
-  //   => {(4, 0), (3, 1), (2, 0), (1, 4), (3, 0), (0, 2), (2, 2)}
-  it.todo("e2.points()");
+  it("e2.points()", () => {
+    expect(sympyMatches(new EllipticCurve(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), 5).points(), '{(4, 0), (3, 1), (2, 0), (1, 4), (3, 0), (0, 2), (2, 2)}')).toBe(true);
+  });
   it("(e3(1, -3) * 3).order()", () => {
     expect(sympyStr(new EllipticCurvePoint(Rational.of(664n, 169n, { gcd: 1n }), Rational.of(17811n, 2197n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), new EllipticCurve(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), 0)).order())).toBe('oo');
   });

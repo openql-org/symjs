@@ -449,30 +449,30 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const [y, b, a, x] = symbols('y b a x');
     expect(sympyStr(at(preprocessRoots(Poly.from(new Add([y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), b]), new Mul([a, y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[y,a,b]', pure: false })), 1))).toBe('Poly(a*y*x**2 - b + y, x, domain=\'ZZ[y,a,b]\')');
   });
-  // the generated test does not reproduce the replay
-  //   assert coeff == 1/c
-  //   => 1/c
-  it.todo("test_roots_preprocessing:356");
-  // the generated test does not reproduce the replay
-  //   assert poly == Poly(x**3 + x**2 + x + a, x)
-  //   => Poly(x**3 + x**2 + x + a, x, domain='ZZ[a]')
-  it.todo("test_roots_preprocessing:357");
-  // the generated test does not reproduce the replay
-  //   assert coeff == 1/c
-  //   => 1/c
-  it.todo("test_roots_preprocessing:363");
-  // the generated test does not reproduce the replay
-  //   assert poly == Poly(x**3 + x**2 + a, x)
-  //   => Poly(x**3 + x**2 + a, x, domain='ZZ[a]')
-  it.todo("test_roots_preprocessing:364");
-  // the generated test does not reproduce the replay
-  //   assert coeff == 1/c
-  //   => 1/c
-  it.todo("test_roots_preprocessing:370");
-  // the generated test does not reproduce the replay
-  //   assert poly == Poly(x**3 + x + a, x)
-  //   => Poly(x**3 + x + a, x, domain='ZZ[a]')
-  it.todo("test_roots_preprocessing:371");
+  it("test_roots_preprocessing:356", () => {
+    const [a, c, x] = symbols('a c x');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([c, x]), new Mul([new Pow(c, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 0))).toBe('1/c');
+  });
+  it("test_roots_preprocessing:357", () => {
+    const [a, c, x] = symbols('a c x');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([c, x]), new Mul([new Pow(c, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 1))).toBe('Poly(x**3 + x**2 + x + a, x, domain=\'ZZ[a]\')');
+  });
+  it("test_roots_preprocessing:363", () => {
+    const [a, c, x] = symbols('a c x');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([new Pow(c, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 0))).toBe('1/c');
+  });
+  it("test_roots_preprocessing:364", () => {
+    const [a, c, x] = symbols('a c x');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([new Pow(c, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 1))).toBe('Poly(x**3 + x**2 + a, x, domain=\'ZZ[a]\')');
+  });
+  it("test_roots_preprocessing:370", () => {
+    const [a, c, x] = symbols('a c x');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([c, x]), new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 0))).toBe('1/c');
+  });
+  it("test_roots_preprocessing:371", () => {
+    const [a, c, x] = symbols('a c x');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([c, x]), new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 1))).toBe('Poly(x**3 + x + a, x, domain=\'ZZ[a]\')');
+  });
   it("test_roots_preprocessing:377", () => {
     const [a, c, x] = symbols('a c x');
     expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 0))).toBe('1/c');
@@ -481,10 +481,10 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const [a, c, x] = symbols('a c x');
     expect(sympyStr(at(preprocessRoots(Poly.from(new Add([a, new Mul([new Pow(c, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ[a,c]', pure: false })), 1))).toBe('Poly(x**3 + a, x, domain=\'ZZ[a]\')');
   });
-  // the generated test does not reproduce the replay
-  //   assert coeff == 20*E*J/(F*L**2)
-  //   => 20*E*J/(F*L**2)
-  it.todo("test_roots_preprocessing:394");
+  it("test_roots_preprocessing:394", () => {
+    const [F, x, E, J, L] = symbols('F x E J L');
+    expect(sympyStr(at(preprocessRoots(Poly.from(new Add([new Mul([Rational.of(633n, 160000n, { gcd: 1n }), new Pow(F, Rational.of(8n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-21601054687500000000n, 1n, { gcd: 1n }), new Pow(E, Rational.of(8n, 1n, { gcd: 1n })), new Pow(J, Rational.of(8n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-16n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4269543750000000n, 1n, { gcd: 1n }), new Pow(E, Rational.of(6n, 1n, { gcd: 1n })), new Pow(F, Rational.of(2n, 1n, { gcd: 1n })), new Pow(J, Rational.of(6n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-12n, 1n, { gcd: 1n })), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-27633173750n, 1n, { gcd: 1n }), new Pow(E, Rational.of(4n, 1n, { gcd: 1n })), new Pow(F, Rational.of(4n, 1n, { gcd: 1n })), new Pow(J, Rational.of(4n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-8n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(14840215n, 1n, { gcd: 1n }), new Pow(E, Rational.of(3n, 1n, { gcd: 1n })), new Pow(F, Rational.of(5n, 1n, { gcd: 1n })), new Pow(J, Rational.of(3n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(16194716250000n, 1n, { gcd: 1n }), new Pow(E, Rational.of(5n, 1n, { gcd: 1n })), new Pow(F, Rational.of(3n, 1n, { gcd: 1n })), new Pow(J, Rational.of(5n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-10n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(508232812500000000n, 1n, { gcd: 1n }), F, x, new Pow(E, Rational.of(7n, 1n, { gcd: 1n })), new Pow(J, Rational.of(7n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-14n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1153n, 80n, { gcd: 1n }), E, J, new Pow(F, Rational.of(7n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(54794n, 5n, { gcd: 1n }), new Pow(E, Rational.of(2n, 1n, { gcd: 1n })), new Pow(F, Rational.of(6n, 1n, { gcd: 1n })), new Pow(J, Rational.of(2n, 1n, { gcd: 1n })), new Pow(L, Rational.of(-4n, 1n, { gcd: 1n })), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))])]), [x], { domain: 'ZZ(E,F,J,L)', pure: false })), 0))).toBe('20*E*J/(F*L**2)');
+  });
   // the printed result differs (false)
   //   assert poly == 633*x**8 - 115300*x**7 + 4383520*x**6 + 296804300*x**5 - 27633173750*x**4 + \
   //           809735812500*x**3 - 10673859375000*x**2 + 63529101562500*x - 135006591796875
@@ -727,7 +727,7 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
   //   assert roots(eq) == {-1 + sqrt(2): 1, -2 + 2*sqrt(2): 1, -sqrt(2) + 1: 1}
   //   => {-1 + sqrt(2): 1, -2 + 2*sqrt(2): 1, 1 - sqrt(2): 1}
   it.todo("test_roots0:559");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert roots(eq) == {-sqrt(2) + 1: 1, -2 + 2*sqrt(2): 1, -1 + sqrt(2): 1,
   //                            -4 + 4*sqrt(2): 1, -3 + 3*sqrt(2): 1}
   //   => {1 - sqrt(2): 1, -2 + 2*sqrt(2): 1, -1 + sqrt(2): 1, -4 + 4*sqrt(2): 1, -3 + 3*sqrt(2): 1}
@@ -830,15 +830,15 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
   it("test_roots_preprocessed:643 (16)", () => {
     expect(sympyStr(Lt(new Float({ man: 21n, exp: -42n }, 53), new Float(1e-10)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert roots(x**2 - 2*x + 1, strict=False) == {1: 2}
   //   => {1: 2}
   it.todo("test_roots_strict:647");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert roots(x**2 - 2*x + 1, strict=True) == {1: 2}
   //   => {1: 2}
   it.todo("test_roots_strict:648");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert roots(x**6 - 2*x**5 - x**2 + 3*x - 2, strict=False) == {2: 1}
   //   => {2: 1}
   it.todo("test_roots_strict:650");
@@ -869,11 +869,11 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const v1 = rootFactors(new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), Rational.of(2n, 1n, { gcd: 1n })));
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[x + 1, x + 1, x - 1, x - 1, x - I, x - I, x + I, x + I]');
   });
-  // the arguments do not type-check against the public API
-  //   assert root_factors(Poly(x**4 - 1, x), filter='Z') == \
-  //           [Poly(x + 1, x), Poly(x - 1, x), Poly(x**2 + 1, x)]
-  //   => [Poly(x + 1, x, domain='ZZ'), Poly(x - 1, x, domain='ZZ'), Poly(x**2 + 1, x, domain='ZZ')]
-  it.todo("test_root_factors:689");
+  it("test_root_factors:689", () => {
+    const x = new Sym('x');
+    const v1 = rootFactors(Poly.from(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false }), undefined, 'Z');
+    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[Poly(x + 1, x, domain=\'ZZ\'), Poly(x - 1, x, domain=\'ZZ\'), Poly(x**2 + 1, x, domain=\'ZZ\')]');
+  });
   it("test_root_factors:691", () => {
     const x = new Sym('x');
     const v1 = x;
@@ -893,7 +893,7 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
   //   assert len(roots(Poly(y**3 + y**2*sqrt(x) + y + x, y, composite=True))) == 3
   //   => 3
   it.todo("test_roots_composite:735");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(PolynomialError, lambda: roots(eq))
   //   => None
   it.todo("test_issue_19113:740");

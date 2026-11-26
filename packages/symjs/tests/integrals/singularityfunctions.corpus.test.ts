@@ -31,14 +31,14 @@ describe("doctests of sympy.integrals.singularityfunctions", () => {
 });
 
 describe("sympy/integrals/tests/test_singularityfunctions.py", () => {
-  // the arguments do not type-check against the public API
-  //   assert singularityintegrate(x, x) is None
-  //   => None
-  it.todo("test_singularityintegrate:11");
-  // the arguments do not type-check against the public API
-  //   assert singularityintegrate(x + SingularityFunction(x, 9, 1), x) is None
-  //   => None
-  it.todo("test_singularityintegrate:12");
+  it("test_singularityintegrate:11", () => {
+    const x = new Sym('x');
+    expect(sympyStr(singularityintegrate(x, x))).toBe('None');
+  });
+  it("test_singularityintegrate:12", () => {
+    const x = new Sym('x');
+    expect(sympyStr(singularityintegrate(new Add([x, SingularityFunction(x, Rational.of(9n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))]), x))).toBe('None');
+  });
   it("test_singularityintegrate:14", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(Rational.of(4n, 1n, { gcd: 1n }).mul(new Mul([Rational.of(1n, 4n, { gcd: 1n }), SingularityFunction(x, a, Rational.of(4n, 1n, { gcd: 1n }))])))).toBe('SingularityFunction(x, a, 4)');

@@ -682,10 +682,14 @@ describe("sympy/matrices/expressions/tests/test_indexing.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('W', k, l), i, new Dummy('i_1', {}, 1000000)), MatrixElement(new MatrixSymbol('X', l, m), new Dummy('i_1', {}, 1000000), new Dummy('i_2', {}, 1000001)), MatrixElement(new MatrixSymbol('Z', m, n), new Dummy('i_2', {}, 1000001), j)]), [new Dummy('i_1', {}, 1000000), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), l])], [new Dummy('i_2', {}, 1000001), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])])))).toBe('W*X*Z');
   });
-  // the generated test does not reproduce the replay
-  //   assert MatrixExpr.from_index_summation(expr._entry(i, j), i) == expr
-  //   => Z.T*X.T*W.T
-  it.todo("test_matrix_expression_to_indices:203");
+  it("test_matrix_expression_to_indices:203", () => {
+    const [j, i] = symbols('j i');
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('W', k, l), j, new Dummy('i_2', {}, 1000000)), MatrixElement(new MatrixSymbol('X', l, m), new Dummy('i_2', {}, 1000000), new Dummy('i_1', {}, 1000001)), MatrixElement(new MatrixSymbol('Z', m, n), new Dummy('i_1', {}, 1000001), i)]), [new Dummy('i_1', {}, 1000001), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])], [new Dummy('i_2', {}, 1000000), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), l])]), i))).toBe('Z.T*X.T*W.T');
+  });
   it("test_matrix_expression_to_indices:209", () => {
     const [i, j] = symbols('i j');
     const k = new Sym('k', { integer: true });
@@ -710,26 +714,37 @@ describe("sympy/matrices/expressions/tests/test_indexing.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(fromIndexSummation(Sum(new Mul([new Add([MatrixElement(new MatrixSymbol('X', l, m), new Dummy('i_1', {}, 1000000), new Dummy('i_2', {}, 1000001)), MatrixElement(new MatrixSymbol('Y', l, m), new Dummy('i_1', {}, 1000000), new Dummy('i_2', {}, 1000001))]), MatrixElement(new MatrixSymbol('W', k, l), i, new Dummy('i_1', {}, 1000000)), MatrixElement(new MatrixSymbol('Z', m, n), new Dummy('i_2', {}, 1000001), j)]), [new Dummy('i_1', {}, 1000000), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), l])], [new Dummy('i_2', {}, 1000001), Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])])))).toBe('W*(X + Y)*Z');
   });
-  // the generated test does not reproduce the replay
-  //   assert MatrixExpr.from_index_summation(expr, a) == W*X*Z
-  //   => W*X*Z
-  it.todo("test_matrix_expression_from_index_summation:243");
-  // the generated test does not reproduce the replay
-  //   assert MatrixExpr.from_index_summation(expr, a) == W*X*Z
-  //   => W*X*Z
-  it.todo("test_matrix_expression_from_index_summation:245");
-  // the generated test does not reproduce the replay
-  //   assert MatrixSymbol.from_index_summation(expr, a) == A.T*B*C
-  //   => A.T*B*C
-  it.todo("test_matrix_expression_from_index_summation:247");
-  // the generated test does not reproduce the replay
-  //   assert MatrixSymbol.from_index_summation(expr, a) == A.T*B.T*C
-  //   => A.T*B.T*C
-  it.todo("test_matrix_expression_from_index_summation:249");
-  // the generated test does not reproduce the replay
-  //   assert MatrixSymbol.from_index_summation(expr, a) == A.T*B.T*C
-  //   => A.T*B.T*C
-  it.todo("test_matrix_expression_from_index_summation:251");
+  it("test_matrix_expression_from_index_summation:243", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('W', k, l), a, b), MatrixElement(new MatrixSymbol('X', l, m), b, c), MatrixElement(new MatrixSymbol('Z', m, n), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), l])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])]), a))).toBe('W*X*Z');
+  });
+  it("test_matrix_expression_from_index_summation:245", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    const m = new Sym('m', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('W', k, l), a, b), MatrixElement(new MatrixSymbol('X', l, m), b, c), MatrixElement(new MatrixSymbol('Z', m, n), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), l])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])]), a))).toBe('W*X*Z');
+  });
+  it("test_matrix_expression_from_index_summation:247", () => {
+    const [b, a, c, d] = symbols('b a c d');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('A', k, k), b, a), MatrixElement(new MatrixSymbol('B', k, k), b, c), MatrixElement(new MatrixSymbol('C', k, k), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), a))).toBe('A.T*B*C');
+  });
+  it("test_matrix_expression_from_index_summation:249", () => {
+    const [b, a, c, d] = symbols('b a c d');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('A', k, k), b, a), MatrixElement(new MatrixSymbol('B', k, k), c, b), MatrixElement(new MatrixSymbol('C', k, k), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), a))).toBe('A.T*B.T*C');
+  });
+  it("test_matrix_expression_from_index_summation:251", () => {
+    const [b, a, c, d] = symbols('b a c d');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('A', k, k), b, a), MatrixElement(new MatrixSymbol('B', k, k), c, b), MatrixElement(new MatrixSymbol('C', k, k), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), a))).toBe('A.T*B.T*C');
+  });
   it("test_matrix_expression_from_index_summation:253", () => {
     const [a, b] = symbols('a b');
     const k = new Sym('k', { integer: true });
@@ -755,22 +770,26 @@ describe("sympy/matrices/expressions/tests/test_indexing.py", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyStr(fromIndexSummation(Sum(new Mul([new Add([MatrixElement(new MatrixSymbol('A', k, k), a, b), MatrixElement(new MatrixSymbol('B', k, k), b, a)]), MatrixElement(new MatrixSymbol('C', k, k), b, c)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), a))).toBe('(A + B.T)*C');
   });
-  // the generated test does not reproduce the replay
-  //   assert MatrixExpr.from_index_summation(expr, a) == A**3
-  //   => A**3
-  it.todo("test_matrix_expression_from_index_summation:263");
-  // the generated test does not reproduce the replay
-  //   assert MatrixExpr.from_index_summation(expr, a) == A**2*B
-  //   => A**2*B
-  it.todo("test_matrix_expression_from_index_summation:265");
-  // the arguments do not type-check against the public API
-  //   assert MatrixExpr.from_index_summation(expr, None) == trace(A)
-  //   => Trace(A)
-  it.todo("test_matrix_expression_from_index_summation:270");
-  // the generated test does not reproduce the replay
-  //   assert MatrixExpr.from_index_summation(expr, b) == trace(A)*B*C
-  //   => Trace(A)*B*C
-  it.todo("test_matrix_expression_from_index_summation:272");
+  it("test_matrix_expression_from_index_summation:263", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('A', k, k), a, b), MatrixElement(new MatrixSymbol('A', k, k), b, c), MatrixElement(new MatrixSymbol('A', k, k), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), a))).toBe('A**3');
+  });
+  it("test_matrix_expression_from_index_summation:265", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('A', k, k), a, b), MatrixElement(new MatrixSymbol('A', k, k), b, c), MatrixElement(new MatrixSymbol('B', k, k), c, d)]), [b, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), a))).toBe('A**2*B');
+  });
+  it("test_matrix_expression_from_index_summation:270", () => {
+    const a = new Sym('a');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(MatrixElement(new MatrixSymbol('A', k, k), a, a), [a, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])])))).toBe('Trace(A)');
+  });
+  it("test_matrix_expression_from_index_summation:272", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(fromIndexSummation(Sum(new Mul([MatrixElement(new MatrixSymbol('A', k, k), a, a), MatrixElement(new MatrixSymbol('B', k, k), b, c), MatrixElement(new MatrixSymbol('C', k, k), c, d)]), [a, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])], [c, Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), k])]), b))).toBe('Trace(A)*B*C');
+  });
   it("test_matrix_expression_from_index_summation:278", () => {
     const [a, b, c, d] = symbols('a b c d');
     const k = new Sym('k', { integer: true });

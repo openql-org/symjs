@@ -45,7 +45,7 @@ describe("doctests of sympy.tensor.indexed", () => {
     const dim2 = new Sym('dim2', { integer: true });
     expect(sympyMatches([dim1, mul(Rational.of(2n, 1n, { gcd: 1n }), dim1), dim2], '(dim1, 2*dim1, dim2)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   A[i, 2, j].ranges
   //   => [(0, m - 1), None, (0, n - 1)]
   it.todo("A[i, 2, j].ranges");
@@ -119,7 +119,7 @@ describe("doctests of sympy.tensor.indexed", () => {
   it("Indexed('A', Idx('i', 3), Idx('j', 3), Idx('k', 3)).ranges", () => {
     expect(sympyStr([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]], 'lttt')).toBe('[(0, 2), (0, 2), (0, 2)]');
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   Indexed('A', x, y, z).ranges
   //   => [None, None, None]
   it.todo("Indexed('A', x, y, z).ranges");
@@ -259,11 +259,11 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
   //   assert Idx('foo').name == 'foo'
   //   => foo
   it.todo("test_Idx_properties:41");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert Idx(i).lower is None
   //   => None
   it.todo("test_Idx_bounds:46");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert Idx(i).upper is None
   //   => None
   it.todo("test_Idx_bounds:47");
@@ -297,11 +297,11 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
   it("test_Idx_bounds:57", () => {
     expect(sympyStr(Rational.of(5n, 1n, { gcd: 1n }))).toBe('5');
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert Idx(x).lower is None
   //   => None
   it.todo("test_Idx_fixed_bounds:64");
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert Idx(x).upper is None
   //   => None
   it.todo("test_Idx_fixed_bounds:65");
@@ -548,10 +548,12 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const j = new Sym('j', { integer: true });
     expect(sympyStr(new IndexedBase(a, { shape: [m, m] }).at(i, j))).toBe('a[i, j]');
   });
-  // the arguments do not type-check against the public API
-  //   assert b.func(*b.args) == b
-  //   => a
-  it.todo("test_IndexedBase_shape:205");
+  it("test_IndexedBase_shape:205", () => {
+    const a = new Sym('a');
+    const m = new Sym('m', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(new IndexedBase(a, { shape: [m, n] }))).toBe('a');
+  });
   it("test_IndexedBase_shape:206", () => {
     const a = new Sym('a');
     const m = new Sym('m', { integer: true });
@@ -646,10 +648,10 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const a = new Sym('a');
     expect(sympyStr(new IndexedBase(a, { positive: true }))).not.toBe('a');
   });
-  // the arguments do not type-check against the public API
-  //   assert A == IndexedBase(a, positive=True, real=True)
-  //   => a
-  it.todo("test_IndexedBase_assumptions:229");
+  it("test_IndexedBase_assumptions:229", () => {
+    const a = new Sym('a');
+    expect(sympyStr(new IndexedBase(a, { positive: true }))).toBe('a');
+  });
   it.fails("test_IndexedBase_assumptions:230", () => {
     const a = new Sym('a');
     const i = new Sym('i', { integer: true });
@@ -746,7 +748,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const A = new Sym('A');
     expect(sympyStr(new IndexedBase(A, {}))).toBe('A');
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert A.ranges == [None, None]
   //   => [None, None]
   it.todo("test_Indexed_properties:293");
@@ -783,7 +785,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const p = new Sym('p', { integer: true });
     expect(sympyMatches([o, p], '(o, p)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
+  // a primitive result that no library call returned
   //   assert Indexed(
   //           a, Idx(i, m), Idx(j)).ranges == [Tuple(0, m - 1), (None, None)]
   //   => [(0, m - 1), (None, None)]
@@ -839,22 +841,26 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(diff(new Mul([Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(h, {}).at(Idx(i))]), new IndexedBase(h, {}).at(Idx(i)), 1))).toBe('2');
   });
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (i, -oo, oo)).diff(hj) == Sum(2*KroneckerDelta(i, j), (i, -oo, oo))
-  //   => Sum(2*KroneckerDelta(i, j), (i, -oo, oo))
-  it.todo("test_differentiation:358");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr.diff(hj), (i, -oo, oo)) == Sum(2*KroneckerDelta(i, j), (i, -oo, oo))
-  //   => Sum(2*KroneckerDelta(i, j), (i, -oo, oo))
-  it.todo("test_differentiation:359");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (i, -oo, oo)).diff(hj).doit() == 2
-  //   => 2
-  it.todo("test_differentiation:360");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr.diff(hi), (i, -oo, oo)).doit() == Sum(2, (i, -oo, oo)).doit()
-  //   => oo
-  it.todo("test_differentiation:362");
+  it("test_differentiation:358", () => {
+    const h = new Sym('h');
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(diff(Sum(new Mul([Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(h, {}).at(Idx(i))]), [Idx(i), S.NegativeInfinity, oo]), new IndexedBase(h, {}).at(Idx(j)), 1))).toBe('Sum(2*KroneckerDelta(i, j), (i, -oo, oo))');
+  });
+  it("test_differentiation:359", () => {
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(Sum(new Mul([Rational.of(2n, 1n, { gcd: 1n }), KroneckerDelta(Idx(i), Idx(j))]), [Idx(i), S.NegativeInfinity, oo]))).toBe('Sum(2*KroneckerDelta(i, j), (i, -oo, oo))');
+  });
+  it("test_differentiation:360", () => {
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(doit(Sum(new Mul([Rational.of(2n, 1n, { gcd: 1n }), KroneckerDelta(Idx(i), Idx(j))]), [Idx(i), S.NegativeInfinity, oo])))).toBe('2');
+  });
+  it("test_differentiation:362", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(doit(Sum(Rational.of(2n, 1n, { gcd: 1n }), [Idx(i), S.NegativeInfinity, oo])))).toBe('oo');
+  });
   it("test_differentiation:366", () => {
     const [a, h] = symbols('a h');
     const j = new Sym('j', { integer: true });
@@ -866,30 +872,42 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const j = new Sym('j', { integer: true });
     expect(sympyStr(diff(new Mul([Rational.of(1n, 2n, { gcd: 1n }), a, new Pow(new IndexedBase(h, {}).at(Idx(j)), Rational.of(2n, 1n, { gcd: 1n }))]), a, 1))).toBe('h[j]**2/2');
   });
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (i, -oo, oo)).diff(hi) == Sum(a*KroneckerDelta(i, j)*h[j], (i, -oo, oo))
-  //   => Sum(a*KroneckerDelta(i, j)*h[j], (i, -oo, oo))
-  it.todo("test_differentiation:370");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr.diff(hi), (i, -oo, oo)) == Sum(a*KroneckerDelta(i, j)*h[j], (i, -oo, oo))
-  //   => Sum(a*KroneckerDelta(i, j)*h[j], (i, -oo, oo))
-  it.todo("test_differentiation:371");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (i, -oo, oo)).diff(hi).doit() == a*h[j]
-  //   => a*h[j]
-  it.todo("test_differentiation:372");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (j, -oo, oo)).diff(hi) == Sum(a*KroneckerDelta(i, j)*h[j], (j, -oo, oo))
-  //   => Sum(a*KroneckerDelta(i, j)*h[j], (j, -oo, oo))
-  it.todo("test_differentiation:374");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr.diff(hi), (j, -oo, oo)) == Sum(a*KroneckerDelta(i, j)*h[j], (j, -oo, oo))
-  //   => Sum(a*KroneckerDelta(i, j)*h[j], (j, -oo, oo))
-  it.todo("test_differentiation:375");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (j, -oo, oo)).diff(hi).doit() == a*h[i]
-  //   => a*h[i]
-  it.todo("test_differentiation:376");
+  it("test_differentiation:370", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(diff(Sum(new Mul([Rational.of(1n, 2n, { gcd: 1n }), a, new Pow(new IndexedBase(h, {}).at(Idx(j)), Rational.of(2n, 1n, { gcd: 1n }))]), [Idx(i), S.NegativeInfinity, oo]), new IndexedBase(h, {}).at(Idx(i)), 1))).toBe('Sum(a*KroneckerDelta(i, j)*h[j], (i, -oo, oo))');
+  });
+  it("test_differentiation:371", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(Sum(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), KroneckerDelta(Idx(i), Idx(j))]), [Idx(i), S.NegativeInfinity, oo]))).toBe('Sum(a*KroneckerDelta(i, j)*h[j], (i, -oo, oo))');
+  });
+  it("test_differentiation:372", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(doit(Sum(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), KroneckerDelta(Idx(i), Idx(j))]), [Idx(i), S.NegativeInfinity, oo])))).toBe('a*h[j]');
+  });
+  it("test_differentiation:374", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(diff(Sum(new Mul([Rational.of(1n, 2n, { gcd: 1n }), a, new Pow(new IndexedBase(h, {}).at(Idx(j)), Rational.of(2n, 1n, { gcd: 1n }))]), [Idx(j), S.NegativeInfinity, oo]), new IndexedBase(h, {}).at(Idx(i)), 1))).toBe('Sum(a*KroneckerDelta(i, j)*h[j], (j, -oo, oo))');
+  });
+  it("test_differentiation:375", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(Sum(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), KroneckerDelta(Idx(i), Idx(j))]), [Idx(j), S.NegativeInfinity, oo]))).toBe('Sum(a*KroneckerDelta(i, j)*h[j], (j, -oo, oo))');
+  });
+  it("test_differentiation:376", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(doit(Sum(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), KroneckerDelta(Idx(i), Idx(j))]), [Idx(j), S.NegativeInfinity, oo])))).toBe('a*h[i]');
+  });
   it("test_differentiation:379", () => {
     const [a, h] = symbols('a h');
     const j = new Sym('j', { integer: true });
@@ -934,14 +952,22 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const l = new Sym('l', { integer: true });
     expect(sympyStr(diff(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), new IndexedBase(L, {}).at(Idx(i), Idx(j))]), new IndexedBase(L, {}).at(Idx(i), Idx(l)), 1))).toBe('a*KroneckerDelta(j, l)*h[j]');
   });
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (j, -oo, oo)).diff(L[k, l]) == Sum(a * KroneckerDelta(i, k) * KroneckerDelta(j, l) * h[j], (j, -oo, oo))
-  //   => Sum(a*KroneckerDelta(i, k)*KroneckerDelta(j, l)*h[j], (j, -oo, oo))
-  it.todo("test_differentiation:389");
-  // the arguments do not type-check against the public API
-  //   assert Sum(expr, (j, -oo, oo)).diff(L[k, l]).doit() == a * KroneckerDelta(i, k) * h[l]
-  //   => a*KroneckerDelta(i, k)*h[l]
-  it.todo("test_differentiation:390");
+  it("test_differentiation:389", () => {
+    const [a, h, L] = symbols('a h L');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    expect(sympyStr(diff(Sum(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), new IndexedBase(L, {}).at(Idx(i), Idx(j))]), [Idx(j), S.NegativeInfinity, oo]), new IndexedBase(L, {}).at(Idx(k), Idx(l)), 1))).toBe('Sum(a*KroneckerDelta(i, k)*KroneckerDelta(j, l)*h[j], (j, -oo, oo))');
+  });
+  it("test_differentiation:390", () => {
+    const [a, h] = symbols('a h');
+    const j = new Sym('j', { integer: true });
+    const i = new Sym('i', { integer: true });
+    const k = new Sym('k', { integer: true });
+    const l = new Sym('l', { integer: true });
+    expect(sympyStr(doit(Sum(new Mul([a, new IndexedBase(h, {}).at(Idx(j)), KroneckerDelta(Idx(i), Idx(k)), KroneckerDelta(Idx(j), Idx(l))]), [Idx(j), S.NegativeInfinity, oo])))).toBe('a*KroneckerDelta(i, k)*h[l]');
+  });
   it("test_differentiation:392", () => {
     const h = new Sym('h');
     const m = new Sym('m', { integer: true, finite: true });

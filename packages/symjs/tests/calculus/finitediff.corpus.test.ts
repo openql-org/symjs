@@ -66,10 +66,9 @@ describe("doctests of sympy.calculus.finite_diff", () => {
   it("foo[4]  # the same as res[4]", () => {
     expect(sympyStr([Rational.of(1n, 12n, { gcd: 1n }), Rational.of(-2n, 3n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), Rational.of(-1n, 12n, { gcd: 1n })])).toBe('[1/12, -2/3, 0, 2/3, -1/12]');
   });
-  // a result object that did not come from the library
-  //   res
-  //   => [[[1, 0, 0, 0], [1/2, 1/2, 0, 0], [3/8, 3/4, -1/8, 0], [5/16, 15/16, -5/16, 1/16]], [[0, 0, 0, 0], [-1, 1, 0, 0], [-1, 1, 0, 0], [-23/24, 7/8, 1/8, -1/24]]]
-  it.todo("res");
+  it("res", () => {
+    expect(sympyStr(finiteDiffWeights(1, [Rational.of(-1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(3n, 2n, { gcd: 1n }), Rational.of(5n, 2n, { gcd: 1n })], Rational.of(0n, 1n, { gcd: 1n })))).toBe('[[[1, 0, 0, 0], [1/2, 1/2, 0, 0], [3/8, 3/4, -1/8, 0], [5/16, 15/16, -5/16, 1/16]], [[0, 0, 0, 0], [-1, 1, 0, 0], [-1, 1, 0, 0], [-23/24, 7/8, 1/8, -1/24]]]');
+  });
 });
 
 describe("sympy/calculus/tests/test_finite_diff.py", () => {

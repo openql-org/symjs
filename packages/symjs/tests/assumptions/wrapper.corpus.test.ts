@@ -38,10 +38,10 @@ describe("sympy/assumptions/tests/test_wrapper.py", () => {
     const y = new Sym('y');
     expect(sympyStr(isPositive(y))).toBe('None');
   });
-  // the arguments do not type-check against the public API
-  //   assert AssumptionsWrapper(y, Q.positive(y)).is_positive
-  //   => True
-  it.todo("test_AssumptionsWrapper:19");
+  it("test_AssumptionsWrapper:19", () => {
+    const y = new Sym('y');
+    expect(sympyStr(new AssumptionsWrapper(y, Q.positive(y)).isPositive)).toBe('True');
+  });
   it("test_is_infinite:26", () => {
     const x = new Sym('x', { infinite: true });
     expect(sympyStr(isInfinite(x))).toBe('True');

@@ -95,14 +95,12 @@ describe("doctests of sympy.combinatorics.graycode", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   get_subset_from_bitstring(['a', 'b', 'c', 'd'], '0011')
-  //   => ['c', 'd']
-  it.todo("get_subset_from_bitstring(['a', 'b', 'c', 'd'], '0011')");
-  // a primitive result that no library call returned
-  //   get_subset_from_bitstring(['c', 'a', 'c', 'c'], '1100')
-  //   => ['c', 'a']
-  it.todo("get_subset_from_bitstring(['c', 'a', 'c', 'c'], '1100')");
+  it("get_subset_from_bitstring(['a', 'b', 'c', 'd'], '0011')", () => {
+    expect(sympyStr(getSubsetFromBitstring(['a', 'b', 'c', 'd'], '0011'))).toBe('[\'c\', \'d\']');
+  });
+  it("get_subset_from_bitstring(['c', 'a', 'c', 'c'], '1100')", () => {
+    expect(sympyStr(getSubsetFromBitstring(['c', 'a', 'c', 'c'], '1100'))).toBe('[\'c\', \'a\']');
+  });
   it("gray_to_bin('100')", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -196,15 +194,12 @@ describe("sympy/combinatorics/tests/test_graycode.py", () => {
   it("test_graycode:50", () => {
     expect(pyLen(randomBitstring(5))).toBe(5);
   });
-  // a primitive result that no library call returned
-  //   assert get_subset_from_bitstring(
-  //           ['a', 'b', 'c', 'd'], '0011') == ['c', 'd']
-  //   => ['c', 'd']
-  it.todo("test_graycode:53");
-  // the arguments do not type-check against the public API
-  //   assert get_subset_from_bitstring('abcd', '1001') == ['a', 'd']
-  //   => ['a', 'd']
-  it.todo("test_graycode:55");
+  it("test_graycode:53", () => {
+    expect(sympyStr(getSubsetFromBitstring(['a', 'b', 'c', 'd'], '0011'))).toBe('[\'c\', \'d\']');
+  });
+  it("test_graycode:55", () => {
+    expect(sympyStr(getSubsetFromBitstring(['a', 'b', 'c', 'd'], '1001'))).toBe('[\'a\', \'d\']');
+  });
   // a primitive result that no library call returned
   //   assert list(graycode_subsets(['a', 'b', 'c'])) == \
   //           [[], ['c'], ['b', 'c'], ['b'], ['a', 'b'], ['a', 'b', 'c'],

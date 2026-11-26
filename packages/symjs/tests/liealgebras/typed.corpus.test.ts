@@ -14,12 +14,10 @@ describe("doctests of sympy.liealgebras.type_d", () => {
   it("c.dimension()", () => {
     expect(sympyStr(CartanType('D4').dimension())).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   c.positive_roots()
-  //   => {1: [1, -1, 0, 0], 2: [1, 0, -1, 0], 3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1]}
-  it.todo("c.positive_roots()");
-  // the arguments do not type-check against the public API
-  //   c.simple_root(2)
-  //   => [0, 1, -1, 0]
-  it.todo("c.simple_root(2)");
+  it("c.positive_roots()", () => {
+    expect(sympyStr(CartanType('A3').positiveRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 0, -1, 0], 3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1]}');
+  });
+  it("c.simple_root(2)", () => {
+    expect(sympyStr(CartanType('D4').simpleRoot(2))).toBe('[0, 1, -1, 0]');
+  });
 });

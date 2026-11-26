@@ -21,11 +21,10 @@ describe("sympy/liealgebras/tests/test_type_A.py", () => {
   it("test_type_A:10", () => {
     expect(sympyStr(CartanType('A3').dimension())).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(1) == [1, -1, 0, 0]
-  //   => [1, -1, 0, 0]
-  it.todo("test_type_A:11");
-  // a primitive result that no library call returned
+  it("test_type_A:11", () => {
+    expect(sympyStr(CartanType('A3').simpleRoot(1))).toBe('[1, -1, 0, 0]');
+  });
+  // the arguments do not type-check against the public API
   //   assert c.highest_root() == [1, 0, 0, -1]
   //   => [1, 0, 0, -1]
   it.todo("test_type_A:12");
@@ -41,11 +40,9 @@ describe("sympy/liealgebras/tests/test_type_A.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert c.positive_roots() == {1: [1, -1, 0, 0], 2: [1, 0, -1, 0],
-  //               3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1]}
-  //   => {1: [1, -1, 0, 0], 2: [1, 0, -1, 0], 3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1]}
-  it.todo("test_type_A:16");
+  it("test_type_A:16", () => {
+    expect(sympyStr(CartanType('A3').positiveRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 0, -1, 0], 3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1]}');
+  });
 });
 
 describe("sympy/liealgebras/tests/test_type_B.py", () => {
@@ -58,15 +55,14 @@ describe("sympy/liealgebras/tests/test_type_B.py", () => {
   it("test_type_B:9", () => {
     expect(sympyStr(CartanType('B3').roots())).toBe('18');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(3) == [0, 0, 1]
-  //   => [0, 0, 1]
-  it.todo("test_type_B:10");
+  it("test_type_B:10", () => {
+    expect(sympyStr(CartanType('B3').simpleRoot(3))).toBe('[0, 0, 1]');
+  });
   // a function that did not come from the library
   //   assert c.basis() == 3
   //   => 3
   it.todo("test_type_B:11");
-  // the arguments do not type-check against the public API
+  // an equivalent form that the declared symbols do not confirm
   //   assert c.lie_algebra() == "so(6)"
   //   => so(6)
   it.todo("test_type_B:12");
@@ -78,12 +74,9 @@ describe("sympy/liealgebras/tests/test_type_B.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert c.positive_roots() ==  {1: [1, -1, 0], 2: [1, 1, 0], 3: [1, 0, -1],
-  //               4: [1, 0, 1], 5: [0, 1, -1], 6: [0, 1, 1], 7: [1, 0, 0],
-  //               8: [0, 1, 0], 9: [0, 0, 1]}
-  //   => {1: [1, -1, 0], 2: [1, 1, 0], 3: [1, 0, -1], 4: [1, 0, 1], 5: [0, 1, -1], 6: [0, 1, 1], 7: [1, 0, 0], 8: [0, 1, 0], 9: [0, 0, 1]}
-  it.todo("test_type_B:15");
+  it("test_type_B:15", () => {
+    expect(sympyStr(CartanType('B3').positiveRoots())).toBe('{1: [1, -1, 0], 2: [1, 1, 0], 3: [1, 0, -1], 4: [1, 0, 1], 5: [0, 1, -1], 6: [0, 1, 1], 7: [1, 0, 0], 8: [0, 1, 0], 9: [0, 0, 1]}');
+  });
 });
 
 describe("sympy/liealgebras/tests/test_type_C.py", () => {
@@ -93,10 +86,9 @@ describe("sympy/liealgebras/tests/test_type_C.py", () => {
   it("test_type_C:8", () => {
     expect(sympyStr(CartanType('C4').dimension())).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(4) == [0, 0, 0, 2]
-  //   => [0, 0, 0, 2]
-  it.todo("test_type_C:9");
+  it("test_type_C:9", () => {
+    expect(sympyStr(CartanType('C4').simpleRoot(4))).toBe('[0, 0, 0, 2]');
+  });
   it("test_type_C:10", () => {
     expect(sympyStr(CartanType('C4').roots())).toBe('32');
   });
@@ -118,15 +110,9 @@ describe("sympy/liealgebras/tests/test_type_C.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert c.positive_roots() == {1: [1, -1, 0, 0], 2: [1, 1, 0, 0],
-  //               3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1],
-  //               6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0],
-  //               9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1],
-  //               12: [0, 0, 1, 1], 13: [2, 0, 0, 0], 14: [0, 2, 0, 0], 15: [0, 0, 2, 0],
-  //               16: [0, 0, 0, 2]}
-  //   => {1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1], 13: [2, 0, 0, 0], 14: [0, 2, 0, 0], 15: [0, 0, 2, 0], 16: [0, 0, 0, 2]}
-  it.todo("test_type_C:17");
+  it("test_type_C:17", () => {
+    expect(sympyStr(CartanType('C4').positiveRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1], 13: [2, 0, 0, 0], 14: [0, 2, 0, 0], 15: [0, 0, 2, 0], 16: [0, 0, 0, 2]}');
+  });
 });
 
 describe("sympy/liealgebras/tests/test_type_D.py", () => {
@@ -144,17 +130,12 @@ describe("sympy/liealgebras/tests/test_type_D.py", () => {
   it("test_type_D:12", () => {
     expect(sympyStr(CartanType('D4').roots())).toBe('24');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(3) == [0, 0, 1, -1]
-  //   => [0, 0, 1, -1]
-  it.todo("test_type_D:13");
-  // a primitive result that no library call returned
-  //   assert c.positive_roots() == {1: [1, -1, 0, 0], 2: [1, 1, 0, 0],
-  //               3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1],
-  //               7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1],
-  //               11: [0, 0, 1, -1], 12: [0, 0, 1, 1]}
-  //   => {1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1]}
-  it.todo("test_type_D:16");
+  it("test_type_D:13", () => {
+    expect(sympyStr(CartanType('D4').simpleRoot(3))).toBe('[0, 0, 1, -1]');
+  });
+  it("test_type_D:16", () => {
+    expect(sympyStr(CartanType('D4').positiveRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1]}');
+  });
 });
 
 describe("sympy/liealgebras/tests/test_type_E.py", () => {
@@ -164,10 +145,9 @@ describe("sympy/liealgebras/tests/test_type_E.py", () => {
   it("test_type_E:11", () => {
     expect(sympyStr(CartanType('E6').dimension())).toBe('8');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(6) == [0, 0, 0, -1, 1, 0, 0, 0]
-  //   => [0, 0, 0, -1, 1, 0, 0, 0]
-  it.todo("test_type_E:12");
+  it("test_type_E:12", () => {
+    expect(sympyStr(CartanType('E6').simpleRoot(6))).toBe('[0, 0, 0, -1, 1, 0, 0, 0]');
+  });
   it("test_type_E:13", () => {
     expect(sympyStr(CartanType('E6').roots())).toBe('72');
   });
@@ -197,18 +177,15 @@ describe("sympy/liealgebras/tests/test_type_F.py", () => {
   it("test_type_F:9", () => {
     expect(sympyStr(CartanType('F4').dimension())).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(1) == [1, -1, 0, 0]
-  //   => [1, -1, 0, 0]
-  it.todo("test_type_F:10");
-  // a primitive result that no library call returned
-  //   assert c.simple_root(2) == [0, 1, -1, 0]
-  //   => [0, 1, -1, 0]
-  it.todo("test_type_F:11");
-  // a primitive result that no library call returned
-  //   assert c.simple_root(3) == [0, 0, 0, 1]
-  //   => [0, 0, 0, 1]
-  it.todo("test_type_F:12");
+  it("test_type_F:10", () => {
+    expect(sympyStr(CartanType('F4').simpleRoot(1))).toBe('[1, -1, 0, 0]');
+  });
+  it("test_type_F:11", () => {
+    expect(sympyStr(CartanType('F4').simpleRoot(2))).toBe('[0, 1, -1, 0]');
+  });
+  it("test_type_F:12", () => {
+    expect(sympyStr(CartanType('F4').simpleRoot(3))).toBe('[0, 0, 0, 1]');
+  });
   it("test_type_F:13", () => {
     expect(sympyStr([at(CartanType('F4').simpleRoot(4), 3), at(CartanType('F4').simpleRoot(4), 3), at(CartanType('F4').simpleRoot(4), 3), at(CartanType('F4').simpleRoot(4), 3)])).toBe('[-1/2, -1/2, -1/2, -1/2]');
   });
@@ -226,26 +203,18 @@ describe("sympy/liealgebras/tests/test_type_F.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert c.positive_roots() == {1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0],
-  //               4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0],
-  //               8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1],
-  //               12: [0, 0, 1, 1], 13: [1, 0, 0, 0], 14: [0, 1, 0, 0], 15: [0, 0, 1, 0],
-  //               16: [0, 0, 0, 1], 17: [S.Half, S.Half, S.Half, S.Half], 18: [S.Half, -S.Half, S.Half, S.Half],
-  //               19: [S.Half, S.Half, -S.Half, S.Half], 20: [S.Half, S.Half, S.Half, -S.Half], 21: [S.Half, S.Half, -S.Half, -S.Half],
-  //               22: [S.Half, -S.Half, S.Half, -S.Half], 23: [S.Half, -S.Half, -S.Half, S.Half], 24: [S.Half, -S.Half, -S.Half, -S.Half]}
-  //   => {1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1], 13: [1, 0, 0, 0], 14: [0, 1, 0, 0], 15: [0, 0, 1, 0], 16: [0, 0, 0, 1], 17: [1/2, 1/2, 1/2, 1/2], 18: [1/2, -1/2, 1/2, 1/2], 19: [1/2, 1/2, -1/2, 1/2], 20: [1/2, 1/2, 1/2, -1/2], 21: [1/2, 1/2, -1/2, -1/2], 22: [1/2, -1/2, 1/2, -1/2], 23: [1/2, -1/2, -1/2, 1/2], 24: [1/2, -1/2, -1/2, -1/2]}
-  it.todo("test_type_F:18");
+  it("test_type_F:18", () => {
+    expect(sympyStr(CartanType('F4').positiveRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 1, 0, 0], 3: [1, 0, -1, 0], 4: [1, 0, 1, 0], 5: [1, 0, 0, -1], 6: [1, 0, 0, 1], 7: [0, 1, -1, 0], 8: [0, 1, 1, 0], 9: [0, 1, 0, -1], 10: [0, 1, 0, 1], 11: [0, 0, 1, -1], 12: [0, 0, 1, 1], 13: [1, 0, 0, 0], 14: [0, 1, 0, 0], 15: [0, 0, 1, 0], 16: [0, 0, 0, 1], 17: [1/2, 1/2, 1/2, 1/2], 18: [1/2, -1/2, 1/2, 1/2], 19: [1/2, 1/2, -1/2, 1/2], 20: [1/2, 1/2, 1/2, -1/2], 21: [1/2, 1/2, -1/2, -1/2], 22: [1/2, -1/2, 1/2, -1/2], 23: [1/2, -1/2, -1/2, 1/2], 24: [1/2, -1/2, -1/2, -1/2]}');
+  });
 });
 
 describe("sympy/liealgebras/tests/test_type_G.py", () => {
   it("test_type_G:8", () => {
     expect(sympyStr(CartanType('G2').cartanMatrix())).toBe('Matrix([[2, -1], [-3, 2]])');
   });
-  // a primitive result that no library call returned
-  //   assert c.simple_root(2) == [1, -2, 1]
-  //   => [1, -2, 1]
-  it.todo("test_type_G:9");
+  it("test_type_G:9", () => {
+    expect(sympyStr(CartanType('G2').simpleRoot(2))).toBe('[1, -2, 1]');
+  });
   it("test_type_G:10", () => {
     expect(sympyStr(CartanType('G2').basis())).toBe('14');
   });
@@ -255,9 +224,7 @@ describe("sympy/liealgebras/tests/test_type_G.py", () => {
   it("test_type_G:12", () => {
     expect(sympyStr(CartanType('G2').dimension())).toBe('3');
   });
-  // a primitive result that no library call returned
-  //   assert c.positive_roots() == {1: [0, 1, -1], 2: [1, -2, 1], 3: [1, -1, 0],
-  //               4: [1, 0, 1], 5: [1, 1, -2], 6: [2, -1, -1]}
-  //   => {1: [0, 1, -1], 2: [1, -2, 1], 3: [1, -1, 0], 4: [1, 0, 1], 5: [1, 1, -2], 6: [2, -1, -1]}
-  it.todo("test_type_G:15");
+  it("test_type_G:15", () => {
+    expect(sympyStr(CartanType('G2').positiveRoots())).toBe('{1: [0, 1, -1], 2: [1, -2, 1], 3: [1, -1, 0], 4: [1, 0, 1], 5: [1, 1, -2], 6: [2, -1, -1]}');
+  });
 });

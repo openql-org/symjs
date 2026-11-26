@@ -15,36 +15,30 @@ describe("doctests of sympy.polys.orderings", () => {
 });
 
 describe("sympy/polys/tests/test_orderings.py", () => {
-  // a primitive result that no library call returned
-  //   assert lex((1, 2, 3)) == (1, 2, 3)
-  //   => (1, 2, 3)
-  it.todo("test_lex_order:13");
-  // a primitive result that no library call returned
-  //   assert lex((1, 2, 3)) == lex((1, 2, 3))
-  //   => (1, 2, 3)
-  it.todo("test_lex_order:16");
+  it("test_lex_order:13", () => {
+    expect(sympyStr(lex.key([1, 2, 3]), 't')).toBe('(1, 2, 3)');
+  });
+  it("test_lex_order:16", () => {
+    expect(sympyStr(lex.key([1, 2, 3]), 't')).toBe('(1, 2, 3)');
+  });
   it("test_lex_order:26", () => {
     expect(sympyStr(lex.isGlobal)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert grlex((1, 2, 3)) == (6, (1, 2, 3))
-  //   => (6, (1, 2, 3))
-  it.todo("test_grlex_order:31");
-  // a primitive result that no library call returned
-  //   assert grlex((1, 2, 3)) == grlex((1, 2, 3))
-  //   => (6, (1, 2, 3))
-  it.todo("test_grlex_order:34");
+  it("test_grlex_order:31", () => {
+    expect(sympyStr(grlex.key([1, 2, 3]), 'tt')).toBe('(6, (1, 2, 3))');
+  });
+  it("test_grlex_order:34", () => {
+    expect(sympyStr(grlex.key([1, 2, 3]), 'tt')).toBe('(6, (1, 2, 3))');
+  });
   it("test_grlex_order:53", () => {
     expect(sympyStr(grlex.isGlobal)).toBe('True');
   });
-  // a primitive result that no library call returned
-  //   assert grevlex((1, 2, 3)) == (6, (-3, -2, -1))
-  //   => (6, (-3, -2, -1))
-  it.todo("test_grevlex_order:56");
-  // a primitive result that no library call returned
-  //   assert grevlex((1, 2, 3)) == grevlex((1, 2, 3))
-  //   => (6, (-3, -2, -1))
-  it.todo("test_grevlex_order:59");
+  it("test_grevlex_order:56", () => {
+    expect(sympyStr(grevlex.key([1, 2, 3]), 'tt')).toBe('(6, (-3, -2, -1))');
+  });
+  it("test_grevlex_order:59", () => {
+    expect(sympyStr(grevlex.key([1, 2, 3]), 'tt')).toBe('(6, (-3, -2, -1))');
+  });
   it("test_grevlex_order:78", () => {
     expect(sympyStr(grevlex.isGlobal)).toBe('True');
   });

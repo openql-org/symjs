@@ -191,12 +191,26 @@ it('converts the corpora', async () => {
       valueOf.set(r.node, v);
     }
   };
+  /** A library value and a public result with the same items (the harness copies arrays, maps and sets). */
+  const sameItems = (lib: unknown, pv: unknown): boolean => {
+    if (Array.isArray(pv)) return Array.isArray(lib) && lib.length === pv.length && pv.every((x, i) => sameItems(lib[i], x));
+    if (pv instanceof Map) return lib instanceof Map && lib.size === pv.size && [...pv].every(([k, v], i) => { const e = [...lib][i]; return e !== undefined && sameItems(e[0], k) && sameItems(e[1], v); });
+    if (pv instanceof Set) return lib instanceof Set && lib.size === pv.size && [...pv].every((x, i) => sameItems([...lib][i], x));
+    return tr.unwrap(lib) === tr.unwrap(pv);
+  };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
   const fromLibrary = (pv: unknown): unknown => {
     if (pv instanceof Map || pv instanceof Set || Array.isArray(pv)) {
-      if (Array.isArray(pv)) return pv.map(fromLibrary);
-      if (pv instanceof Map) return new Map([...pv].map(([k, v]) => [fromLibrary(k), fromLibrary(v)]));
-      return new Set([...pv].map(fromLibrary));
+      try {
+        if (Array.isArray(pv)) return pv.map(fromLibrary);
+        if (pv instanceof Map) return new Map([...pv].map(([k, v]) => [fromLibrary(k), fromLibrary(v)]));
+        return new Set([...pv].map(fromLibrary));
+      } catch (e) {
+        // a container whose items no call returned one by one: the last call that returned the whole container
+        const whole = e instanceof P.Unprintable ? [...tr.results].reverse().find((r) => sameItems(tr.unwrap(r.value), pv)) : undefined;
+        if (whole === undefined) throw e;
+        return new P.ResultOf(whole.node);
+      }
     }
     const objectLike = (typeof pv === 'object' && pv !== null) || typeof pv === 'function';
     const found = lastCall.get(objectLike ? tr.unwrap(pv) : pv) ?? (!objectLike && absent(pv) ? lastAbsent : undefined);

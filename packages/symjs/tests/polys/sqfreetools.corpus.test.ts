@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, GF, I, Mul, NotImplementedError, Poly, PolyRing, Pow, PythonMPQ, QQ, Rational, Sym, ZZ, add, expand, isUnsolved, minimalPolynomial, mul, pow, symbols, xreplace } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { at, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.sqfreetools", () => {
   it("dmp_norm(p, 1, K) == N", () => {
@@ -19,22 +19,22 @@ describe("doctests of sympy.polys.sqfreetools", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(expand(mul(add(x, y, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), add(x, y, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))), {}))).toBe('x**2 + 2*x*y + y**2 - 2');
   });
-  // a result object that did not come from the library
-  //   R.dmp_sqf_list(f)
-  //   => (1, [(x + y, 2), (x, 3)])
-  it.todo("R.dmp_sqf_list(f)");
-  // a result object that did not come from the library
-  //   R.dmp_sqf_list(f, all=True)
-  //   => (1, [(1, 1), (x + y, 2), (x, 3)])
-  it.todo("R.dmp_sqf_list(f, all=True)");
-  // a result object that did not come from the library
-  //   R.dmp_sqf_list_include(f)
-  //   => [(1, 1), (x + y, 2), (x, 3)]
-  it.todo("R.dmp_sqf_list_include(f)");
-  // a result object that did not come from the library
-  //   R.dmp_sqf_list_include(f, all=True)
-  //   => [(1, 1), (x + y, 2), (x, 3)]
-  it.todo("R.dmp_sqf_list_include(f, all=True)");
+  it("R.dmp_sqf_list(f)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfList(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(pow(x, Rational.of(3n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(2n, 1n, { gcd: 1n }), y, pow(x, Rational.of(4n, 1n, { gcd: 1n })))), []))), '(1, [(x + y, 2), (x, 3)])')).toBe(true);
+  });
+  it("R.dmp_sqf_list(f, all=True)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfList(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(pow(x, Rational.of(3n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(2n, 1n, { gcd: 1n }), y, pow(x, Rational.of(4n, 1n, { gcd: 1n })))), [])), true), '(1, [(1, 1), (x + y, 2), (x, 3)])')).toBe(true);
+  });
+  it("R.dmp_sqf_list_include(f)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfListInclude(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(pow(x, Rational.of(3n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(2n, 1n, { gcd: 1n }), y, pow(x, Rational.of(4n, 1n, { gcd: 1n })))), []))), '[(1, 1), (x + y, 2), (x, 3)]')).toBe(true);
+  });
+  it("R.dmp_sqf_list_include(f, all=True)", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfListInclude(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(pow(x, Rational.of(3n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(2n, 1n, { gcd: 1n }), y, pow(x, Rational.of(4n, 1n, { gcd: 1n })))), [])), true), '[(1, 1), (x + y, 2), (x, 3)]')).toBe(true);
+  });
   it("g == x*y - I*x + y**2 - 2*I*y - 1", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], QQ.algebraicField(I), 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y), mul(Rational.of(-1n, 1n, { gcd: 1n }), I, x), mul(Rational.of(-2n, 1n, { gcd: 1n }), I, y)), [])).equals(new PolyRing([x, y], QQ.algebraicField(I), 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y), mul(Rational.of(-1n, 1n, { gcd: 1n }), I, x), mul(Rational.of(-2n, 1n, { gcd: 1n }), I, y)), []))))).toBe('True');
@@ -66,26 +66,26 @@ describe("doctests of sympy.polys.sqfreetools", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpSqfPart(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(x, pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(2n, 1n, { gcd: 1n }), y, pow(x, Rational.of(2n, 1n, { gcd: 1n })))), []))))).toBe('x**2 + x*y');
   });
-  // a result object that did not come from the library
-  //   R.dup_gff_list(x**5 + 2*x**4 - x**3 - 2*x**2)
-  //   => [(x, 1), (x + 2, 4)]
-  it.todo("R.dup_gff_list(x**5 + 2*x**4 - x**3 - 2*x**2)");
-  // a result object that did not come from the library
-  //   R.dup_sqf_list(f)
-  //   => (2, [(x + 1, 2), (x + 2, 3)])
-  it.todo("R.dup_sqf_list(f)");
-  // a result object that did not come from the library
-  //   R.dup_sqf_list(f, all=True)
-  //   => (2, [(1, 1), (x + 1, 2), (x + 2, 3)])
-  it.todo("R.dup_sqf_list(f, all=True)");
-  // a result object that did not come from the library
-  //   R.dup_sqf_list_include(f)
-  //   => [(2, 1), (x + 1, 2), (x + 2, 3)]
-  it.todo("R.dup_sqf_list_include(f)");
-  // a result object that did not come from the library
-  //   R.dup_sqf_list_include(f, all=True)
-  //   => [(2, 1), (x + 1, 2), (x + 2, 3)]
-  it.todo("R.dup_sqf_list_include(f, all=True)");
+  it("R.dup_gff_list(x**5 + 2*x**4 - x**3 - 2*x**2)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupGffList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })))), []))), '[(x, 1), (x + 2, 4)]')).toBe(true);
+  });
+  it("R.dup_sqf_list(f)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(16n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n }))), mul(Rational.of(16n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(50n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(56n, 1n, { gcd: 1n }), x), mul(Rational.of(76n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), []))), '(2, [(x + 1, 2), (x + 2, 3)])')).toBe(true);
+  });
+  it("R.dup_sqf_list(f, all=True)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(16n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n }))), mul(Rational.of(16n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(50n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(56n, 1n, { gcd: 1n }), x), mul(Rational.of(76n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), true), '(2, [(1, 1), (x + 1, 2), (x + 2, 3)])')).toBe(true);
+  });
+  it("R.dup_sqf_list_include(f)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfListInclude(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(16n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n }))), mul(Rational.of(16n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(50n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(56n, 1n, { gcd: 1n }), x), mul(Rational.of(76n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), []))), '[(2, 1), (x + 1, 2), (x + 2, 3)]')).toBe(true);
+  });
+  it("R.dup_sqf_list_include(f, all=True)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfListInclude(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(16n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n }))), mul(Rational.of(16n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(50n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(56n, 1n, { gcd: 1n }), x), mul(Rational.of(76n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), true), '[(2, 1), (x + 1, 2), (x + 2, 3)]')).toBe(true);
+  });
   it("g == x**2 - 2*sqrt(3)*x + 2", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], QQ.algebraicField(pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x, pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), [])).equals(new PolyRing([x], QQ.algebraicField(pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x, pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), []))))).toBe('True');
@@ -135,22 +135,26 @@ describe("doctests of sympy.polys.sqfreetools", () => {
 });
 
 describe("sympy/polys/tests/test_sqfreetools.py", () => {
-  // the arguments do not type-check against the public API
-  //   assert R.dup_sqf_part(0) == 0
-  //   => 0
-  it.todo("test_dup_sqf:15");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_sqf_p(0) is True
-  //   => True
-  it.todo("test_dup_sqf:16");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_sqf_part(7) == 1
-  //   => 1
-  it.todo("test_dup_sqf:18");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_sqf_p(7) is True
-  //   => True
-  it.todo("test_dup_sqf:19");
+  it("test_dup_sqf:15", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupSqfPart(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dup_sqf:16", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupSqfP(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('True');
+  });
+  it("test_dup_sqf:18", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupSqfPart(v1.fromExpr(Rational.of(7n, 1n, { gcd: 1n }))))).toBe('1');
+  });
+  it("test_dup_sqf:19", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyStr(v1.dupSqfP(v1.fromExpr(Rational.of(7n, 1n, { gcd: 1n }))))).toBe('True');
+  });
   it("test_dup_sqf:21", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSqfPart(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []))))).toBe('x + 1');
@@ -189,55 +193,52 @@ describe("sympy/polys/tests/test_sqfreetools.py", () => {
   it("test_dup_sqf:34", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert R.dup_sqf_list(0) == (0, [])
-  //   => (0, [])
-  it.todo("test_dup_sqf:36");
-  // the arguments do not type-check against the public API
-  //   assert R.dup_sqf_list(1) == (1, [])
-  //   => (1, [])
-  it.todo("test_dup_sqf:37");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(x) == (1, [(x, 1)])
-  //   => (1, [(x, 1)])
-  it.todo("test_dup_sqf:39");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(2*x**2) == (2, [(x, 2)])
-  //   => (2, [(x, 2)])
-  it.todo("test_dup_sqf:40");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(3*x**3) == (3, [(x, 3)])
-  //   => (3, [(x, 3)])
-  it.todo("test_dup_sqf:41");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(-x**5 + x**4 + x - 1) == \
-  //           (-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])
-  //   => (-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])
-  it.todo("test_dup_sqf:43");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(x**8 + 6*x**6 + 12*x**4 + 8*x**2) == \
-  //           ( 1, [(x, 2), (x**2 + 2, 3)])
-  //   => (1, [(x, 2), (x**2 + 2, 3)])
-  it.todo("test_dup_sqf:45");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(2*x**2 + 4*x + 2) == (2, [(x + 1, 2)])
-  //   => (2, [(x + 1, 2)])
-  it.todo("test_dup_sqf:48");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(2*x**2 + 4*x + 2) == (2, [(x + 1, 2)])
-  //   => (2, [(x + 1, 2)])
-  it.todo("test_dup_sqf:51");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(x**2 + 1) == (1, [(x + 1, 2)])
-  //   => (1, [(x + 1 mod 2, 2)])
-  it.todo("test_dup_sqf:54");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list(x**10 + 2*x**7 + 2*x**4 + x) == \
-  //           (1, [(x, 1),
-  //                (x + 1, 3),
-  //                (x + 2, 6)])
-  //   => (1, [(x, 1), (x + 1 mod 3, 3), (x + 2 mod 3, 6)])
-  it.todo("test_dup_sqf:57");
+  it("test_dup_sqf:36", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyMatches([at(v1.dupSqfList(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), 0), []], '(0, [])')).toBe(true);
+  });
+  it("test_dup_sqf:37", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(sympyMatches([at(v1.dupSqfList(v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))), 0), []], '(1, [])')).toBe(true);
+  });
+  it("test_dup_sqf:39", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []))), '(1, [(x, 1)])')).toBe(true);
+  });
+  it("test_dup_sqf:40", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))), '(2, [(x, 2)])')).toBe(true);
+  });
+  it("test_dup_sqf:41", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []))), '(3, [(x, 3)])')).toBe(true);
+  });
+  it("test_dup_sqf:43", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []))), '(-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])')).toBe(true);
+  });
+  it("test_dup_sqf:45", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '(1, [(x, 2), (x**2 + 2, 3)])')).toBe(true);
+  });
+  it("test_dup_sqf:48", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(2, [(x + 1, 2)])')).toBe(true);
+  });
+  it("test_dup_sqf:51", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupSqfList(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(2, [(x + 1, 2)])')).toBe(true);
+  });
+  it("test_dup_sqf:54", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], GF(2, true), 'lex').dupSqfList(new PolyRing([x], GF(2, true), 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))), '(1, [(x + 1 mod 2, 2)])')).toBe(true);
+  });
+  it("test_dup_sqf:57", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], GF(3, true), 'lex').dupSqfList(new PolyRing([x], GF(3, true), 'lex').fromExpr(xreplace(new Add([x, new Pow(x, Rational.of(10n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))])]), []))), '(1, [(x, 1), (x + 1 mod 3, 3), (x + 2 mod 3, 6)])')).toBe(true);
+  });
   it("test_dup_sqf:68", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSqfPart(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []))))).toBe('x**3 + 1');
@@ -253,38 +254,44 @@ describe("sympy/polys/tests/test_sqfreetools.py", () => {
   it("test_dup_sqf:72", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a result object that did not come from the library
-  //   assert R.drop(x).dup_sqf_list(res) == (45796, [(h, 3)])
-  //   => (45796, [(4*y**2 + 1, 3)])
-  it.todo("test_dup_sqf:83");
-  // a result object that did not come from the library
-  //   assert R.dup_sqf_list_include(t**3*x**2) == [(t**3, 1), (x, 2)]
-  //   => [(t**3, 1), (x, 2)]
-  it.todo("test_dup_sqf:87");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_sqf_part(0) == 0
-  //   => 0
-  it.todo("test_dmp_sqf:92");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_sqf_p(0) is True
-  //   => True
-  it.todo("test_dmp_sqf:93");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_sqf_part(7) == 1
-  //   => 1
-  it.todo("test_dmp_sqf:95");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_sqf_p(7) is True
-  //   => True
-  it.todo("test_dmp_sqf:96");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_sqf_list(3) == (3, [])
-  //   => (3, [])
-  it.todo("test_dmp_sqf:98");
-  // the arguments do not type-check against the public API
-  //   assert R.dmp_sqf_list_include(3) == [(3, 1)]
-  //   => [(3, 1)]
-  it.todo("test_dmp_sqf:99");
+  it("test_dup_sqf:83", () => {
+    const y = new Sym('y');
+    expect(sympyMatches(new PolyRing([y], ZZ, 'lex').dupSqfList(new PolyRing([y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(45796n, 1n, { gcd: 1n }), new Mul([Rational.of(549552n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2198208n, 1n, { gcd: 1n }), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2930944n, 1n, { gcd: 1n }), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))])]), []))), '(45796, [(4*y**2 + 1, 3)])')).toBe(true);
+  });
+  it("test_dup_sqf:87", () => {
+    const [x, t] = symbols('x t');
+    expect(sympyMatches(new PolyRing([x], ZZ.polyRing(t), 'lex').dupSqfListInclude(new PolyRing([x], ZZ.polyRing(t), 'lex').fromExpr(xreplace(new Mul([new Pow(t, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))), '[(t**3, 1), (x, 2)]')).toBe(true);
+  });
+  it("test_dmp_sqf:92", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpSqfPart(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('0');
+  });
+  it("test_dmp_sqf:93", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpSqfP(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))))).toBe('True');
+  });
+  it("test_dmp_sqf:95", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpSqfPart(v1.fromExpr(Rational.of(7n, 1n, { gcd: 1n }))))).toBe('1');
+  });
+  it("test_dmp_sqf:96", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyStr(v1.dmpSqfP(v1.fromExpr(Rational.of(7n, 1n, { gcd: 1n }))))).toBe('True');
+  });
+  it("test_dmp_sqf:98", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyMatches([at(v1.dmpSqfList(v1.fromExpr(Rational.of(3n, 1n, { gcd: 1n }))), 0), []], '(3, [])')).toBe(true);
+  });
+  it("test_dmp_sqf:99", () => {
+    const [x, y] = symbols('x y');
+    const v1 = new PolyRing([x, y], ZZ, 'lex');
+    expect(sympyMatches(v1.dmpSqfListInclude(v1.fromExpr(Rational.of(3n, 1n, { gcd: 1n }))), '[(3, 1)]')).toBe(true);
+  });
   it("test_dmp_sqf:102", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').dmpSqfP(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), y, new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([y, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y, z]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), z, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y, z, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))))).toBe('True');
@@ -339,59 +346,60 @@ describe("sympy/polys/tests/test_sqfreetools.py", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyStr(new PolyRing([x, y, z, t], ZZ, 'lex').dmpSqfPart(new PolyRing([x, y, z, t], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-423n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-47n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-45n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), z, new Pow(t, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(t, Rational.of(3n, 1n, { gcd: 1n })), new Pow(z, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2115n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(45n, 1n, { gcd: 1n }), new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(141n, 1n, { gcd: 1n }), x, y, new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(94n, 1n, { gcd: 1n }), t, x, y, z])]), []))))).toBe('2115*x**4*y + 45*x**3*z**3*t**2 - 45*x**3*t**2 - 423*x*y**4 - 47*x*y**3 + 141*x*y*z**3 + 94*x*y*z*t - 9*y**3*z**3*t**2 + 9*y**3*t**2 - y**2*z**3*t**2 + y**2*t**2 + 3*z**6*t**2 + 2*z**4*t**3 - 3*z**3*t**2 - 2*z*t**3');
   });
-  // a result object that did not come from the library
-  //   assert R.dmp_sqf_list(f) == (-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])
-  //   => (-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])
-  it.todo("test_dmp_sqf:125");
-  // a result object that did not come from the library
-  //   assert R.dmp_sqf_list_include(f) == [(-x**3 - x**2 - x - 1, 1), (x - 1, 2)]
-  //   => [(-x**3 - x**2 - x - 1, 1), (x - 1, 2)]
-  it.todo("test_dmp_sqf:126");
-  // a result object that did not come from the library
-  //   assert R.dmp_sqf_list(f) == (-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])
-  //   => (-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])
-  it.todo("test_dmp_sqf:131");
-  // a result object that did not come from the library
-  //   assert R.dmp_sqf_list_include(f) == [(-x**3 - x**2 - x - 1, 1), (x - 1, 2)]
-  //   => [(-x**3 - x**2 - x - 1, 1), (x - 1, 2)]
-  it.todo("test_dmp_sqf:132");
-  // a result object that did not come from the library
-  //   assert R.dmp_sqf_list_include(f) == [(-1, 1), (x - 1, 2)]
-  //   => [(-1, 1), (x - 1, 2)]
-  it.todo("test_dmp_sqf:135");
+  it("test_dmp_sqf:125", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dmpSqfList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []))), '(-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])')).toBe(true);
+  });
+  it("test_dmp_sqf:126", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dmpSqfListInclude(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []))), '[(-x**3 - x**2 - x - 1, 1), (x - 1, 2)]')).toBe(true);
+  });
+  it("test_dmp_sqf:131", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfList(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []))), '(-1, [(x**3 + x**2 + x + 1, 1), (x - 1, 2)])')).toBe(true);
+  });
+  it("test_dmp_sqf:132", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfListInclude(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []))), '[(-x**3 - x**2 - x - 1, 1), (x - 1, 2)]')).toBe(true);
+  });
+  it("test_dmp_sqf:135", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfListInclude(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []))), '[(-1, 1), (x - 1, 2)]')).toBe(true);
+  });
   it("test_dmp_sqf:138", () => {
     expect(sympyStr(isUnsolved(false))).toBe('False');
   });
-  // a result object that did not come from the library
-  //   assert R.dmp_sqf_list(f) == (1, [(x**2 + 2*x + 2, 1), (y**2 + 1, 2)])
-  //   => (1, [(x**2 + 2*x + 2, 1), (y**2 + 1, 2)])
-  it.todo("test_dmp_sqf:139");
+  it("test_dmp_sqf:139", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpSqfList(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(1, [(x**2 + 2*x + 2, 1), (y**2 + 1, 2)])')).toBe(true);
+  });
   it("test_dmp_sqf:142", () => {
     const [x, y] = symbols('x y');
     expect(() => new PolyRing([x, y], GF(2, true), 'lex').dmpSqfList(new PolyRing([x, y], GF(2, true), 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), [])))).toThrow(NotImplementedError);
   });
-  // a result object that did not come from the library
-  //   assert R.dup_gff_list(f) == [(x, 1), (x + 2, 4)]
-  //   => [(x, 1), (x + 2, 4)]
-  it.todo("test_dup_gff_list:149");
-  // a result object that did not come from the library
-  //   assert R.dup_gff_list(g) == [(x**2 - 5*x + 4, 1), (x**2 - 5*x + 4, 2), (x, 3)]
-  //   => [(x**2 - 5*x + 4, 1), (x**2 - 5*x + 4, 2), (x, 3)]
-  it.todo("test_dup_gff_list:152");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: R.dup_gff_list(0))
-  //   => None
-  it.todo("test_dup_gff_list:154");
-  // a result object that did not come from the library
-  //   assert (x**2 - 2*y**2 + 1).sqf_list() == (MPQ(1,1), [(x**2 - 2*y**2 + 1, 1)])
-  //   => (MPQ(1,1), [(x**2 - 2*y**2 + 1, 1)])
-  it.todo("test_issue_26178:158");
-  // a result object that did not come from the library
-  //   assert (x**2 - 2*z**2 + 1).sqf_list() == (MPQ(1,1), [(x**2 - 2*z**2 + 1, 1)])
-  //   => (MPQ(1,1), [(x**2 - 2*z**2 + 1, 1)])
-  it.todo("test_issue_26178:159");
-  // a result object that did not come from the library
-  //   assert (y**2 - 2*z**2 + 1).sqf_list() == (MPQ(1,1), [(y**2 - 2*z**2 + 1, 1)])
-  //   => (MPQ(1,1), [(y**2 - 2*z**2 + 1, 1)])
-  it.todo("test_issue_26178:160");
+  it("test_dup_gff_list:149", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupGffList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '[(x, 1), (x + 2, 4)]')).toBe(true);
+  });
+  it("test_dup_gff_list:152", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupGffList(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(9n, 1n, { gcd: 1n })), new Mul([Rational.of(-3132n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1504n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-744n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-20n, 1n, { gcd: 1n }), new Pow(x, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(166n, 1n, { gcd: 1n }), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(320n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(1965n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2948n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []))), '[(x**2 - 5*x + 4, 1), (x**2 - 5*x + 4, 2), (x, 3)]')).toBe(true);
+  });
+  it("test_dup_gff_list:154", () => {
+    const x = new Sym('x');
+    const v1 = new PolyRing([x], ZZ, 'lex');
+    expect(() => v1.dupGffList(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })))).toThrow(RangeError);
+  });
+  it("test_issue_26178:158", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new PolyRing([x, y, z], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])).sqfList(), '(MPQ(1,1), [(x**2 - 2*y**2 + 1, 1)])')).toBe(true);
+  });
+  it("test_issue_26178:159", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new PolyRing([x, y, z], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])).sqfList(), '(MPQ(1,1), [(x**2 - 2*z**2 + 1, 1)])')).toBe(true);
+  });
+  it("test_issue_26178:160", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyMatches(new PolyRing([x, y, z], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])).sqfList(), '(MPQ(1,1), [(y**2 - 2*z**2 + 1, 1)])')).toBe(true);
+  });
 });

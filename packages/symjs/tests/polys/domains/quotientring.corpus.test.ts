@@ -43,7 +43,7 @@ describe("sympy/polys/domains/tests/test_quotientring.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').quotientRing(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]))))).not.toBe('QQ[x]');
   });
-  // the arguments do not type-check against the public API
+  // a result object that did not come from the library
   //   assert -1 + I == x**2 + I
   //   => -1 + <x**2 + 1>
   it.todo("test_QuotientRing:38");
@@ -51,11 +51,11 @@ describe("sympy/polys/domains/tests/test_quotientring.py", () => {
   //   assert R.convert(ZZ(1), ZZ) == 1 + I
   //   => 1 + <x**2 + 1>
   it.todo("test_QuotientRing:39");
-  // the arguments do not type-check against the public API
+  // a result object that did not come from the library
   //   assert -1 + I == X**2 + I
   //   => -1 + <x**2 + 1>
   it.todo("test_QuotientRing:44");
-  // the arguments do not type-check against the public API
+  // a result object that did not come from the library
   //   assert -1 + I == Y**2 + I
   //   => -1 + <x**2 + 1>
   it.todo("test_QuotientRing:45");

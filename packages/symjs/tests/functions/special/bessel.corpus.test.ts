@@ -368,7 +368,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
     const z = new Sym('z');
     expect(sympyStr(testDerivativeNumerically(fn('hn2', [Rational.of(-2n, 1n, { gcd: 1n }), z]), z))).toBe('True');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43");
@@ -376,7 +376,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (2)");
@@ -384,7 +384,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (2)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (3)");
@@ -392,7 +392,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (3)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (4)");
@@ -400,7 +400,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (4)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (5)");
@@ -408,7 +408,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (5)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (6)");
@@ -416,7 +416,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (6)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (7)");
@@ -424,7 +424,7 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (7)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (8)");

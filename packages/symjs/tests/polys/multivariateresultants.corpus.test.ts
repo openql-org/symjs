@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, DixonResultant, IndexedBase, MacaulayResultant, Matrix, Mul, Poly, Pow, Rational, Sym, add, expand, factor, isUnsolved, mul, pow, symbols } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { at, pyLen, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.multivariate_resultants", () => {
   it("matrix.det()", () => {
@@ -50,10 +50,10 @@ describe("sympy/polys/tests/test_multivariate_resultants.py", () => {
     const [alpha, y, x] = symbols('alpha y x');
     expect(sympyStr(expand(new Add([new Mul([new Pow(new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n })), Rational.of(2n, 1n, { gcd: 1n })), new Add([y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])])]), new Mul([new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n }))]), new Mul([new Add([new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n }))]), new Mul([new Pow(new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n })), Rational.of(2n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y])]), new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n }))]), new Mul([new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n })), new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n }))])]), {}))).toBe('-x*y**2*alpha[0] - x*y**2*alpha[1] - x*y*alpha[0]*alpha[1] - x*y*alpha[1]**2 - x*alpha[0]*alpha[1]**2 + x*alpha[0] - y**2*alpha[0]*alpha[1] + y**2*alpha[1] - y*alpha[0]*alpha[1]**2 + y*alpha[1]**2');
   });
-  // a primitive result that no library call returned
-  //   assert dixon.get_max_degrees(dixon_polynomial) == [1, 2]
-  //   => [1, 2]
-  it.todo("test_get_max_degrees:56");
+  it("test_get_max_degrees:56", () => {
+    const [x, y, alpha] = symbols('x y alpha');
+    expect(sympyStr(new DixonResultant([new Add([x, y]), new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Add([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])], [x, y]).getMaxDegrees(Poly.from(new Add([new Mul([new Pow(new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n })), Rational.of(2n, 1n, { gcd: 1n })), new Add([y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])])]), new Mul([new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n }))]), new Mul([new Add([new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n }))]), new Mul([new Pow(new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n })), Rational.of(2n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y])]), new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n }))]), new Mul([new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n })), new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n }))])]), [new IndexedBase(alpha, {}).at(Rational.of(0n, 1n, { gcd: 1n })), new IndexedBase(alpha, {}).at(Rational.of(1n, 1n, { gcd: 1n }))], { domain: 'ZZ[x,y]', pure: false })))).toBe('[1, 2]');
+  });
   it("test_get_dixon_matrix:70", () => {
     expect(sympyStr(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).det())).toBe('0');
   });
@@ -171,11 +171,10 @@ describe("sympy/polys/tests/test_multivariate_resultants.py", () => {
     const [a_1_1, x, a_2_2, y, a_3_3, z, a_1_2, a_1_3, a_2_3, b_1_1, b_2_2, b_3_3, b_1_2, b_1_3, b_2_3, c_1, c_2, c_3] = symbols('a_1_1 x a_2_2 y a_3_3 z a_1_2 a_1_3 a_2_3 b_1_1 b_2_2 b_3_3 b_1_2 b_1_3 b_2_3 c_1 c_2 c_3');
     expect(sympyStr(new MacaulayResultant([new Add([new Mul([a_1_1, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([a_2_2, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([a_3_3, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([a_1_2, x, y]), new Mul([a_1_3, x, z]), new Mul([a_2_3, y, z])]), new Add([new Mul([b_1_1, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_2_2, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_3_3, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_1_2, x, y]), new Mul([b_1_3, x, z]), new Mul([b_2_3, y, z])]), new Add([new Mul([c_1, x]), new Mul([c_2, y]), new Mul([c_3, z])])], [x, y, z]).monomialsSize)).toBe('10');
   });
-  // a result object that did not come from the library
-  //   assert mac.get_row_coefficients() == [[x, y, z], [x, y, z],
-  //                                             [x * y, x * z, y * z, z ** 2]]
-  //   => [[x, y, z], [x, y, z], [x*y, x*z, y*z, z**2]]
-  it.todo("test_macaulay_example_one:261");
+  it("test_macaulay_example_one:261", () => {
+    const [a_1_1, x, a_2_2, y, a_3_3, z, a_1_2, a_1_3, a_2_3, b_1_1, b_2_2, b_3_3, b_1_2, b_1_3, b_2_3, c_1, c_2, c_3] = symbols('a_1_1 x a_2_2 y a_3_3 z a_1_2 a_1_3 a_2_3 b_1_1 b_2_2 b_3_3 b_1_2 b_1_3 b_2_3 c_1 c_2 c_3');
+    expect(sympyStr(new MacaulayResultant([new Add([new Mul([a_1_1, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([a_2_2, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([a_3_3, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([a_1_2, x, y]), new Mul([a_1_3, x, z]), new Mul([a_2_3, y, z])]), new Add([new Mul([b_1_1, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_2_2, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_3_3, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_1_2, x, y]), new Mul([b_1_3, x, z]), new Mul([b_2_3, y, z])]), new Add([new Mul([c_1, x]), new Mul([c_2, y]), new Mul([c_3, z])])], [x, y, z]).getRowCoefficients())).toBe('[[x, y, z], [x, y, z], [x*y, x*z, y*z, z**2]]');
+  });
   // a primitive result that no library call returned
   //   assert matrix.shape == (mac.monomials_size, mac.monomials_size)
   //   => (10, 10)
@@ -196,10 +195,10 @@ describe("sympy/polys/tests/test_multivariate_resultants.py", () => {
     const [a_0, y, a_2, z, a_1, x, b_0, b_1, b_2, c_0, c_4, c_1, c_2, c_3] = symbols('a_0 y a_2 z a_1 x b_0 b_1 b_2 c_0 c_4 c_1 c_2 c_3');
     expect(sympyStr(new MacaulayResultant([new Add([new Mul([a_0, y]), new Mul([a_2, z]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a_1, x])]), new Add([new Mul([b_0, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_1, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), b_2, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Mul([c_0, y]), new Mul([c_4, new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), c_1, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([c_2, z, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), c_3, x, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])])], [x, y, z]).monomialsSize)).toBe('15');
   });
-  // a result object that did not come from the library
-  //   assert len(mac.get_row_coefficients()) == mac.n
-  //   => 3
-  it.todo("test_macaulay_example_two:287");
+  it("test_macaulay_example_two:287", () => {
+    const [a_0, y, a_2, z, a_1, x, b_0, b_1, b_2, c_0, c_4, c_1, c_2, c_3] = symbols('a_0 y a_2 z a_1 x b_0 b_1 b_2 c_0 c_4 c_1 c_2 c_3');
+    expect(pyLen(new MacaulayResultant([new Add([new Mul([a_0, y]), new Mul([a_2, z]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a_1, x])]), new Add([new Mul([b_0, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b_1, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), b_2, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Mul([c_0, y]), new Mul([c_4, new Pow(z, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), c_1, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([c_2, z, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), c_3, x, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])])], [x, y, z]).getRowCoefficients())).toBe(3);
+  });
   // a primitive result that no library call returned
   //   assert matrix.shape == (mac.monomials_size, mac.monomials_size)
   //   => (15, 15)

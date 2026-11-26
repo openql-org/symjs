@@ -126,29 +126,24 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   it("RGS_rank(RGS_unrank(4, 7))", () => {
     expect(sympyStr(RGSRank([0, 0, 0, 0, 0, 1, 2]))).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   RGS_unrank(14, 4)
-  //   => [0, 1, 2, 3]
-  it.todo("RGS_unrank(14, 4)");
-  // a primitive result that no library call returned
-  //   RGS_unrank(0, 4)
-  //   => [0, 0, 0, 0]
-  it.todo("RGS_unrank(0, 4)");
+  it("RGS_unrank(14, 4)", () => {
+    expect(sympyStr(RGSUnrank(14, 4))).toBe('[0, 1, 2, 3]');
+  });
+  it("RGS_unrank(0, 4)", () => {
+    expect(sympyStr(RGSUnrank(0, 4))).toBe('[0, 0, 0, 0]');
+  });
   it("RGS_generalized(6)", () => {
     expect(sympyStr(RGSGeneralized(6))).toBe('Matrix([[1, 1, 1, 1, 1, 1, 1], [1, 2, 3, 4, 5, 6, 0], [2, 5, 10, 17, 26, 0, 0], [5, 15, 37, 77, 0, 0, 0], [15, 52, 151, 0, 0, 0, 0], [52, 203, 0, 0, 0, 0, 0], [203, 0, 0, 0, 0, 0, 0]])');
   });
-  // a primitive result that no library call returned
-  //   random_integer_partition(100, seed=[1, 1, 12, 1, 2, 1, 85, 1])
-  //   => [85, 12, 2, 1]
-  it.todo("random_integer_partition(100, seed=[1, 1, 12, 1, 2, 1, 85, 1])");
-  // a primitive result that no library call returned
-  //   random_integer_partition(10, seed=[1, 2, 3, 1, 5, 1])
-  //   => [5, 3, 1, 1]
-  it.todo("random_integer_partition(10, seed=[1, 2, 3, 1, 5, 1])");
-  // a primitive result that no library call returned
-  //   random_integer_partition(1)
-  //   => [1]
-  it.todo("random_integer_partition(1)");
+  it("random_integer_partition(100, seed=[1, 1, 12, 1, 2, 1, 85, 1])", () => {
+    expect(sympyStr(randomIntegerPartition(100, [1, 1, 12, 1, 2, 1, 85, 1]))).toBe('[85, 12, 2, 1]');
+  });
+  it("random_integer_partition(10, seed=[1, 2, 3, 1, 5, 1])", () => {
+    expect(sympyStr(randomIntegerPartition(10, [1, 2, 3, 1, 5, 1]))).toBe('[5, 3, 1, 1]');
+  });
+  it("random_integer_partition(1)", () => {
+    expect(sympyStr(randomIntegerPartition(1))).toBe('[1]');
+  });
   it("a", () => {
     expect(sympyStr(new IntegerPartition([5, 4, 3, 1, 1]))).toBe('[5, 4, 3, 1, 1]');
   });
@@ -294,15 +289,12 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
   it("test_integer_partition:96", () => {
     expect(() => randomIntegerPartition(-1)).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert random_integer_partition(1) == [1]
-  //   => [1]
-  it.todo("test_integer_partition:97");
-  // a primitive result that no library call returned
-  //   assert random_integer_partition(10, seed=[1, 3, 2, 1, 5, 1]
-  //               ) == [5, 2, 1, 1, 1]
-  //   => [5, 2, 1, 1, 1]
-  it.todo("test_integer_partition:98");
+  it("test_integer_partition:97", () => {
+    expect(sympyStr(randomIntegerPartition(1))).toBe('[1]');
+  });
+  it("test_integer_partition:98", () => {
+    expect(sympyStr(randomIntegerPartition(10, [1, 3, 2, 1, 5, 1]))).toBe('[5, 2, 1, 1, 1]');
+  });
   it("test_rgs:103", () => {
     expect(() => RGSUnrank(-1, 3)).toThrow(RangeError);
   });
@@ -324,14 +316,12 @@ describe("sympy/combinatorics/tests/test_partitions.py", () => {
   it("test_rgs:110", () => {
     expect(sympyStr(RGSEnum(1))).toBe('1');
   });
-  // a primitive result that no library call returned
-  //   assert RGS_unrank(7, 5) == [0, 0, 1, 0, 2]
-  //   => [0, 0, 1, 0, 2]
-  it.todo("test_rgs:111");
-  // a primitive result that no library call returned
-  //   assert RGS_unrank(23, 14) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 2]
-  //   => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 2]
-  it.todo("test_rgs:112");
+  it("test_rgs:111", () => {
+    expect(sympyStr(RGSUnrank(7, 5))).toBe('[0, 0, 1, 0, 2]');
+  });
+  it("test_rgs:112", () => {
+    expect(sympyStr(RGSUnrank(23, 14))).toBe('[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 2]');
+  });
   it("test_rgs:113", () => {
     expect(sympyStr(RGSRank([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 1]))).toBe('40');
   });

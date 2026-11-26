@@ -58,22 +58,24 @@ describe("doctests of sympy.polys.polyfuncs", () => {
   //   symmetrize(x**2 + y**2)
   //   => (-2*x*y + (x + y)**2, 0)
   it.todo("symmetrize(x**2 + y**2)");
-  // a result object that did not come from the library
-  //   symmetrize(x**2 + y**2, formal=True)
-  //   => (s1**2 - 2*s2, 0, [(s1, x + y), (s2, x*y)])
-  it.todo("symmetrize(x**2 + y**2, formal=True)");
+  it("symmetrize(x**2 + y**2, formal=True)", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    expect(sympyStr(symmetrize(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), [v1, v2]), 'tltt')).toBe('(s1**2 - 2*s2, 0, [(s1, x + y), (s2, x*y)])');
+  });
   // a value without provenance ([object Object] Sym)
   //   symmetrize(x**2 - y**2)
   //   => (-2*x*y + (x + y)**2, -2*y**2)
   it.todo("symmetrize(x**2 - y**2)");
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   symmetrize(x**2 - y**2, formal=True)
   //   => (s1**2 - 2*s2, -2*y**2, [(s1, x + y), (s2, x*y)])
   it.todo("symmetrize(x**2 - y**2, formal=True)");
-  // a result object that did not come from the library
-  //   viete(a*x**2 + b*x + c, [r1, r2], x)
-  //   => [(r1 + r2, -b/a), (r1*r2, c/a)]
-  it.todo("viete(a*x**2 + b*x + c, [r1, r2], x)");
+  it("viete(a*x**2 + b*x + c, [r1, r2], x)", () => {
+    const [c, a, x, b, r1, r2] = symbols('c a x b r1 r2');
+    expect(sympyStr(viete(add(c, mul(a, pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(b, x)), [r1, r2], x), 'ltt')).toBe('[(r1 + r2, -b/a), (r1*r2, c/a)]');
+  });
 });
 
 describe("sympy/polys/tests/test_polyfuncs.py", () => {
@@ -135,20 +137,19 @@ describe("sympy/polys/tests/test_polyfuncs.py", () => {
   //            y**2*(1 - a) + y**3*(b - 1))
   //   => (-2*a*x*y + a*(x + y)**2 - 3*x*y*(x + y) + (x + y)**3, y**3*(b - 1) + y**2*(1 - a))
   it.todo("test_symmetrize:42");
-  // a result object that did not come from the library
-  //   assert symmetrize(x + 1, x, y, z, formal=True, symbols=U) == \
-  //           (u0 + 1, -y - z, [(u0, x + y + z), (u1, x*y + x*z + y*z), (u2, x*y*z)])
-  //   => (u0 + 1, -y - z, [(u0, x + y + z), (u1, x*y + x*z + y*z), (u2, x*y*z)])
-  it.todo("test_symmetrize:48");
+  it("test_symmetrize:48", () => {
+    const [x, y, z, u0, u1, u2] = symbols('x y z u0 u1 u2');
+    expect(sympyStr(symmetrize(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [x, y, z], [u0, u1, u2]), 'tlttt')).toBe('(u0 + 1, -y - z, [(u0, x + y + z), (u1, x*y + x*z + y*z), (u2, x*y*z)])');
+  });
   // the arguments do not type-check against the public API
   //   assert symmetrize([1, 2, 3]) == [(1, 0), (2, 0), (3, 0)]
   //   => [(1, 0), (2, 0), (3, 0)]
   it.todo("test_symmetrize:51");
-  // the arguments do not type-check against the public API
-  //   assert symmetrize([1, 2, 3], formal=True) == ([(1, 0), (2, 0), (3, 0)], [])
-  //   => ([(1, 0), (2, 0), (3, 0)], [])
-  it.todo("test_symmetrize:52");
-  // the arguments do not type-check against the public API
+  it("test_symmetrize:52", () => {
+    const v1 = symmetrize(Rational.of(3n, 1n, { gcd: 1n }), []);
+    expect(sympyStr([[[at(symmetrize(Rational.of(1n, 1n, { gcd: 1n }), []), 0), at(v1, 1)], [at(symmetrize(Rational.of(2n, 1n, { gcd: 1n }), []), 0), at(v1, 1)], [at(v1, 0), at(v1, 1)]], []], 'tlttt')).toBe('([(1, 0), (2, 0), (3, 0)], [])');
+  });
+  // a value that depends on itself
   //   assert symmetrize([x + y, x - y]) == [(x + y, 0), (x + y, -2*y)]
   //   => [(x + y, 0), (x + y, -2*y)]
   it.todo("test_symmetrize:54");
@@ -243,11 +244,10 @@ describe("sympy/polys/tests/test_polyfuncs.py", () => {
   it("test_rational_interpolate:111", () => {
     expect(sympyStr(rationalInterpolate([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-1923885361858460n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(-5212158811973685n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(-9838050145867125n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(-15662936261217245n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n }), Rational.of(-22469424125057910n, 1n, { gcd: 1n })], [Rational.of(6n, 1n, { gcd: 1n }), Rational.of(-30073793365223685n, 1n, { gcd: 1n })], [Rational.of(7n, 1n, { gcd: 1n }), Rational.of(-38332297297028735n, 1n, { gcd: 1n })], [Rational.of(8n, 1n, { gcd: 1n }), Rational.of(-47132954289530109n, 1n, { gcd: 1n })], [Rational.of(9n, 1n, { gcd: 1n }), Rational.of(-56387719094026320n, 1n, { gcd: 1n })], [Rational.of(10n, 1n, { gcd: 1n }), Rational.of(-66026548943876885n, 1n, { gcd: 1n })]], 5))).toBe('(-12986226192544605*x**4 + 8657484128363070*x**3 - 30301194449270745*x**2 + 4328742064181535*x - 4328742064181535)/(x**3 + 9*x**2 - 3*x + 11)');
   });
-  // a result object that did not come from the library
-  //   assert viete(
-  //           a*x**2 + b*x + c, [r1, r2], x) == [(r1 + r2, -b/a), (r1*r2, c/a)]
-  //   => [(r1 + r2, -b/a), (r1*r2, c/a)]
-  it.todo("test_viete:120");
+  it("test_viete:120", () => {
+    const [c, a, x, b, r1, r2] = symbols('c a x b r1 r2');
+    expect(sympyStr(viete(new Add([c, new Mul([a, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([b, x])]), [r1, r2], x), 'ltt')).toBe('[(r1 + r2, -b/a), (r1*r2, c/a)]');
+  });
   it("test_viete:123", () => {
     const x = new Sym('x');
     expect(() => viete(Rational.of(1n, 1n, { gcd: 1n }), [], x)).toThrow(RangeError);

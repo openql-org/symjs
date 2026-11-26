@@ -20,10 +20,9 @@ describe("doctests of sympy.liealgebras.weyl_group", () => {
   it("b.element_order('r1*r4*r2')", () => {
     expect(sympyStr(new WeylGroup(CartanType('B4')).elementOrder('r1*r4*r2'))).toBe('4');
   });
-  // a primitive result that no library call returned
-  //   c.generators()
-  //   => ['r1', 'r2', 'r3', 'r4']
-  it.todo("c.generators()");
+  it("c.generators()", () => {
+    expect(sympyStr(new WeylGroup(CartanType('F4')).generators())).toBe('[\'r1\', \'r2\', \'r3\', \'r4\']');
+  });
   it("f.matrix_form('r2*r3')", () => {
     expect(sympyStr(new WeylGroup(CartanType('F4')).matrixForm('r2*r3'))).toBe('Matrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]])');
   });
@@ -33,10 +32,9 @@ describe("sympy/liealgebras/tests/test_weyl_group.py", () => {
   it("test_weyl_group:6", () => {
     expect(sympyStr(new WeylGroup(CartanType('A3')).matrixForm('r1*r2'))).toBe('Matrix([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]])');
   });
-  // a primitive result that no library call returned
-  //   assert c.generators() == ['r1', 'r2', 'r3']
-  //   => ['r1', 'r2', 'r3']
-  it.todo("test_weyl_group:8");
+  it("test_weyl_group:8", () => {
+    expect(sympyStr(new WeylGroup(CartanType('A3')).generators())).toBe('[\'r1\', \'r2\', \'r3\']');
+  });
   it("test_weyl_group:9", () => {
     expect(equivalent(sympyStr(new WeylGroup(CartanType('A3')).groupOrder()), '24.0', [], { fn: '.group_order' })).toBe(true);
   });

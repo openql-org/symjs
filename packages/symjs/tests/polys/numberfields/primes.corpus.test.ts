@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, DomainMatrix, Dummy, Poly, Pow, PowerBasis, Rational, Submodule, ZZ, primeDecomp } from '../../../src';
-import { sympyStr } from '../../sympy-str';
+import { at, pyLen, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.numberfields.primes", () => {
   // the arguments do not type-check against the public API
@@ -64,10 +64,9 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   it("test_two_elt_rep:52 (11)", () => {
     expect(sympyStr(new Submodule(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n }))]], [6, 6], ZZ, { fmt: 'sparse' }), 1n).add(new Submodule(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(Rational.of(44n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(43n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(44n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(44n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(38n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [6, 6], ZZ, { fmt: 'dense' }), 1n)))).toBe('Submodule[[11, 0, 0, 0, 0, 0], [0, 11, 0, 0, 0, 0], [0, 0, 11, 0, 0, 0], [10, 6, 7, 1, 0, 0], [7, 1, 1, 0, 1, 0], [1, 1, 5, 0, 0, 1]]');
   });
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_valuation_at_prime_ideal:60");
+  it("test_valuation_at_prime_ideal:60", () => {
+    expect(pyLen([at(primeDecomp(7, { T: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [6, 6], ZZ, { fmt: 'sparse' }), 1n), dK: Rational.of(-16807n, 1n, { gcd: 1n }) }), 0)])).toBe(1);
+  });
   // the arguments do not type-check against the public API
   //   assert v == P0.e
   //   => 6
@@ -79,10 +78,9 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   it("test_decomp_1:73", () => {
     expect(() => primeDecomp(7, {})).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_1:75");
+  it("test_decomp_1:75", () => {
+    expect(pyLen([at(primeDecomp(7, { T: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }) }), 0)])).toBe(1);
+  });
   // the arguments do not type-check against the public API
   //   assert P0.e == 6
   //   => 6
@@ -103,10 +101,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P0**6 == 7 * P0.ZK
   //   => Submodule[[7, 0, 0, 0, 0, 0], [0, 7, 0, 0, 0, 0], [0, 0, 7, 0, 0, 0], [0, 0, 0, 7, 0, 0], [0, 0, 0, 0, 7, 0], [0, 0, 0, 0, 0, 7]]
   it.todo("test_decomp_1:82");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == g_exp
-  //   => 6
-  it.todo("test_decomp_2:93");
+  it("test_decomp_2:93", () => {
+    const v1 = primeDecomp(29, { T: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }) });
+    expect(pyLen([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe(6);
+  });
   // the arguments do not type-check against the public API
   //   assert Pi.e == 1
   //   => 1
@@ -155,10 +153,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert Pi.f == f_exp
   //   => 1
   it.todo("test_decomp_2:96 (6)");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == g_exp
-  //   => 3
-  it.todo("test_decomp_2:93 (2)");
+  it("test_decomp_2:93 (2)", () => {
+    const v1 = primeDecomp(13, { T: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }) });
+    expect(pyLen([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe(3);
+  });
   // the arguments do not type-check against the public API
   //   assert Pi.e == 1
   //   => 1
@@ -183,10 +181,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert Pi.f == f_exp
   //   => 2
   it.todo("test_decomp_2:96 (9)");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == g_exp
-  //   => 2
-  it.todo("test_decomp_2:93 (3)");
+  it("test_decomp_2:93 (3)", () => {
+    const v1 = primeDecomp(11, { T: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }) });
+    expect(pyLen([at(v1, 0), at(v1, 1)])).toBe(2);
+  });
   // the arguments do not type-check against the public API
   //   assert Pi.e == 1
   //   => 1
@@ -203,10 +201,9 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert Pi.f == f_exp
   //   => 3
   it.todo("test_decomp_2:96 (11)");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == g_exp
-  //   => 1
-  it.todo("test_decomp_2:93 (4)");
+  it("test_decomp_2:93 (4)", () => {
+    expect(pyLen([at(primeDecomp(5, { T: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(5n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(6n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }) }), 0)])).toBe(1);
+  });
   // the arguments do not type-check against the public API
   //   assert Pi.e == 1
   //   => 1
@@ -259,7 +256,7 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P[0].e == 2
   //   => 2
   it.todo("test_decomp_4:121");
-  // the arguments do not type-check against the public API
+  // the printed result differs (false)
   //   assert P[0]**2 == p*ZK
   //   => Submodule[[6, 0], [3, 3]]/2
   it.todo("test_decomp_4:122");
@@ -271,7 +268,7 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P[0].e == 2
   //   => 2
   it.todo("test_decomp_4:121 (2)");
-  // the arguments do not type-check against the public API
+  // the printed result differs (false)
   //   assert P[0]**2 == p*ZK
   //   => Submodule[[14, 0], [7, 7]]/2
   it.todo("test_decomp_4:122 (2)");
@@ -291,7 +288,7 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P[0].f == 2
   //   => 2
   it.todo("test_decomp_5:146");
-  // the arguments do not type-check against the public API
+  // the printed result differs (false)
   //   assert P[0].as_submodule() == p * ZK
   //   => Submodule[[2, 0], [1, 1]]
   it.todo("test_decomp_5:147");

@@ -70,10 +70,11 @@ describe("sympy/polys/tests/test_dispersion.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-90n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(51n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])])))).toBe('4');
   });
-  // the arguments do not type-check against the public API
-  //   assert dispersion(f, None, x) == 1
-  //   => 1
-  it.todo("test_dispersion:90");
+  it("test_dispersion:90", () => {
+    const x = new Sym('x');
+    const v1 = new Mul([new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), new Add([Rational.of(2n, 1n, { gcd: 1n }), x])]);
+    expect(sympyStr(dispersion(v1, v1, x))).toBe('1');
+  });
   it("test_dispersion:95", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-90n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(51n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), x))).toBe('4');

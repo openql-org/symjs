@@ -48,14 +48,12 @@ describe("doctests of sympy.discrete.transforms", () => {
     const v1 = ifwht([19, -1, 11, -9, -7, 13, -15, 5]);
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[2, 0, 4, 0, 3, 10, 0, 0]');
   });
-  // a primitive result that no library call returned
-  //   ntt([1, 2, 3, 4], prime=3*2**8 + 1)
-  //   => [10, 643, 767, 122]
-  it.todo("ntt([1, 2, 3, 4], prime=3*2**8 + 1)");
-  // a primitive result that no library call returned
-  //   intt([1, 2, 3, 4], prime=3*2**8 + 1)
-  //   => [387, 415, 384, 353]
-  it.todo("intt([1, 2, 3, 4], prime=3*2**8 + 1)");
+  it("ntt([1, 2, 3, 4], prime=3*2**8 + 1)", () => {
+    expect(sympyStr(ntt([1, 2, 3, 4], 769))).toBe('[10, 643, 767, 122]');
+  });
+  it("intt([1, 2, 3, 4], prime=3*2**8 + 1)", () => {
+    expect(sympyStr(intt([1, 2, 3, 4], 769))).toBe('[387, 415, 384, 353]');
+  });
   it("mobius_transform([x, y, z])", () => {
     const [x, y, z] = symbols('x y z');
     const v1 = x;
@@ -98,14 +96,12 @@ describe("doctests of sympy.discrete.transforms", () => {
     const v1 = mobiusTransform([1, 2, 3, 4], { subset: false });
     expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[10, 6, 7, 4]');
   });
-  // a primitive result that no library call returned
-  //   ntt([1, 2, 3, 4], prime=3*2**8 + 1)
-  //   => [10, 643, 767, 122]
-  it.todo("ntt([1, 2, 3, 4], prime=3*2**8 + 1) (2)");
-  // a primitive result that no library call returned
-  //   intt([1, 2, 3, 4], prime=3*2**8 + 1)
-  //   => [387, 415, 384, 353]
-  it.todo("intt([1, 2, 3, 4], prime=3*2**8 + 1) (2)");
+  it("ntt([1, 2, 3, 4], prime=3*2**8 + 1) (2)", () => {
+    expect(sympyStr(ntt([1, 2, 3, 4], 769))).toBe('[10, 643, 767, 122]');
+  });
+  it("intt([1, 2, 3, 4], prime=3*2**8 + 1) (2)", () => {
+    expect(sympyStr(intt([1, 2, 3, 4], 769))).toBe('[387, 415, 384, 353]');
+  });
 });
 
 describe("sympy/discrete/tests/test_transforms.py", () => {
@@ -133,14 +129,12 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
     const x = new Sym('x', { real: true });
     expect(() => ifft([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])])).toThrow(RangeError);
   });
-  // a primitive result that no library call returned
-  //   assert ntt(ls, p) == nls
-  //   => [15, 801133602, 738493201, 334102277, 998244350, 849020224, 259751156, 12232587]
-  it.todo("test_ntt_intt:46");
-  // a primitive result that no library call returned
-  //   assert intt(nls, p) == ls + [0]*2
-  //   => [0, 1, 2, 3, 4, 5, 0, 0]
-  it.todo("test_ntt_intt:47");
+  it("test_ntt_intt:46", () => {
+    expect(sympyStr(ntt([0, 1, 2, 3, 4, 5], 998244353))).toBe('[15, 801133602, 738493201, 334102277, 998244350, 849020224, 259751156, 12232587]');
+  });
+  it("test_ntt_intt:47", () => {
+    expect(sympyStr(intt([15, 801133602, 738493201, 334102277, 998244350, 849020224, 259751156, 12232587], 998244353))).toBe('[0, 1, 2, 3, 4, 5, 0, 0]');
+  });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: ntt(x, p))
   //   => None

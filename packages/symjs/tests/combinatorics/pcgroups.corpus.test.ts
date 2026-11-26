@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Collector, FreeGroup, Matrix, Perm, PermutationGroup, Rational, linalg, symbols } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.pc_groups", () => {
   it("collector.depth(G[0])", () => {
@@ -14,10 +14,9 @@ describe("doctests of sympy.combinatorics.pc_groups", () => {
   it("collector.depth(G[1])", () => {
     expect(sympyStr(new Collector([new Perm([1, 0, 2]), new Perm([2, 0, 1])], [PermutationGroup([new Perm([1, 0, 2]), new Perm([2, 0, 1]), new Perm([1, 2, 0])]), PermutationGroup([new Perm([2, 0, 1])]), PermutationGroup([new Perm([0, 1, 2])])], [2, 3]).depth(new Perm([1, 0, 2])))).toBe('1');
   });
-  // a primitive result that no library call returned
-  //   collector.exponent_vector(G[0])
-  //   => [1, 0, 0, 0]
-  it.todo("collector.exponent_vector(G[0])");
+  it("collector.exponent_vector(G[0])", () => {
+    expect(sympyStr(new Collector([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])], [PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 2, 0, 3]), new Perm([3, 0, 2, 1])]), PermutationGroup([new Perm([2, 0, 1, 3]), new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]), PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([0, 1, 2, 3])])], [2, 3, 2, 2]).exponentVector(new Perm([1, 2, 3, 0])))).toBe('[1, 0, 0, 0]');
+  });
   it("collector.leading_exponent(G[1])", () => {
     expect(sympyStr(new Collector([new Perm([1, 0, 2]), new Perm([2, 0, 1])], [PermutationGroup([new Perm([1, 0, 2]), new Perm([2, 0, 1]), new Perm([1, 2, 0])]), PermutationGroup([new Perm([2, 0, 1])]), PermutationGroup([new Perm([0, 1, 2])])], [2, 3]).leadingExponent(new Perm([1, 0, 2])))).toBe('1');
   });
@@ -25,22 +24,22 @@ describe("doctests of sympy.combinatorics.pc_groups", () => {
     const [x0, x1] = symbols('x0 x1');
     expect(sympyStr(new Collector([new Perm([1, 0, 2]), new Perm([2, 0, 1])], [PermutationGroup([new Perm([1, 0, 2]), new Perm([2, 0, 1]), new Perm([1, 2, 0])]), PermutationGroup([new Perm([2, 0, 1])]), PermutationGroup([new Perm([0, 1, 2])])], [2, 3]).mapRelation(new FreeGroup([x0, x1]).dtype([[x1, 1], [x0, 1]])))).toBe('x1**2');
   });
-  // a primitive result that no library call returned
-  //   collector.minimal_uncollected_subword(word)
-  //   => ((x2, 2),)
-  it.todo("collector.minimal_uncollected_subword(word)");
-  // a primitive result that no library call returned
-  //   collector.subword_index(word, w)
-  //   => (0, 3)
-  it.todo("collector.subword_index(word, w)");
-  // a primitive result that no library call returned
-  //   collector.subword_index(word, w)
-  //   => (2, 9)
-  it.todo("collector.subword_index(word, w) (2)");
-  // a primitive result that no library call returned
-  //   collector.subword_index(word, w)
-  //   => (-1, -1)
-  it.todo("collector.subword_index(word, w) (3)");
+  it("collector.minimal_uncollected_subword(word)", () => {
+    const [x1, x2] = symbols('x1 x2');
+    expect(sympyMatches(new Collector([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])], [PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 2, 0, 3]), new Perm([3, 0, 2, 1])]), PermutationGroup([new Perm([2, 0, 1, 3]), new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]), PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([0, 1, 2, 3])])], [2, 3, 2, 2]).minimalUncollectedSubword(new FreeGroup([x1, x2]).dtype([[x2, 2], [x1, 7]])), '((x2, 2),)')).toBe(true);
+  });
+  it("collector.subword_index(word, w)", () => {
+    const [x1, x2] = symbols('x1 x2');
+    expect(sympyMatches(new Collector([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])], [PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 2, 0, 3]), new Perm([3, 0, 2, 1])]), PermutationGroup([new Perm([2, 0, 1, 3]), new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]), PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([0, 1, 2, 3])])], [2, 3, 2, 2]).subwordIndex(new FreeGroup([x1, x2]).dtype([[x2, 2], [x1, 7]]), new FreeGroup([x1, x2]).dtype([[x2, 2], [x1, 1]])), '(0, 3)')).toBe(true);
+  });
+  it("collector.subword_index(word, w) (2)", () => {
+    const [x1, x2] = symbols('x1 x2');
+    expect(sympyMatches(new Collector([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])], [PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 2, 0, 3]), new Perm([3, 0, 2, 1])]), PermutationGroup([new Perm([2, 0, 1, 3]), new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]), PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([0, 1, 2, 3])])], [2, 3, 2, 2]).subwordIndex(new FreeGroup([x1, x2]).dtype([[x2, 2], [x1, 7]]), new FreeGroup([x1, x2]).dtype([[x1, 7]])), '(2, 9)')).toBe(true);
+  });
+  it("collector.subword_index(word, w) (3)", () => {
+    const [x1, x2] = symbols('x1 x2');
+    expect(sympyMatches(new Collector([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])], [PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 2, 0, 3]), new Perm([3, 0, 2, 1])]), PermutationGroup([new Perm([2, 0, 1, 3]), new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]), PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([0, 1, 2, 3])])], [2, 3, 2, 2]).subwordIndex(new FreeGroup([x1, x2]).dtype([[x2, 2], [x1, 7]]), new FreeGroup([x1, x2]).dtype([[x1, 8]])), '(-1, -1)')).toBe(true);
+  });
   // a result object that did not come from the library
   //   power_rel
   //   => {x1**3: (), x0**2: ()}

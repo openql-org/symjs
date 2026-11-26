@@ -444,21 +444,23 @@ describe("sympy/solvers/tests/test_numeric.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(nsolve([new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])], [x, y], [I, I], {}))).toBe('Matrix([[1.4142135623731*I], [1.4142135623731*I]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert nsolve(x**2 - 2, 1, dict = True) == \
-  //           [{x: sqrt(2.)}]
-  //   => [{x: 1.41421356237310}]
-  it.todo("test_nsolve_dict_kwarg:120");
-  // the arguments do not type-check against the public API
-  //   assert nsolve(x**2 + 2, I, dict = True) == \
-  //           [{x: sqrt(2.)*I}]
-  //   => [{x: 1.4142135623731*I}]
-  it.todo("test_nsolve_dict_kwarg:123");
-  // the arguments do not type-check against the public API
-  //   assert nsolve([x**2 + y**2 - 5, x**2 - y**2 + 1], [x, y], [1, 1], dict = True) == \
-  //           [{x: sqrt(2.), y: sqrt(3.)}]
-  //   => [{x: 1.41421356237310, y: 1.73205080756888}]
-  it.todo("test_nsolve_dict_kwarg:126");
+  it("test_nsolve_dict_kwarg:120", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr([new Map([[v1, nsolve(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(v1, Rational.of(2n, 1n, { gcd: 1n }))]), v1, Rational.of(1n, 1n, { gcd: 1n }), {})]])])).toBe('[{x: 1.41421356237310}]');
+  });
+  it("test_nsolve_dict_kwarg:123", () => {
+    const x = new Sym('x');
+    const v1 = x;
+    expect(sympyStr([new Map([[v1, nsolve(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(v1, Rational.of(2n, 1n, { gcd: 1n }))]), v1, I, {})]])])).toBe('[{x: 1.4142135623731*I}]');
+  });
+  it("test_nsolve_dict_kwarg:126", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = nsolve([new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])], [v1, v2], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], {});
+    expect(sympyStr([new Map([[v1, v3.get(0, 0)], [v2, v3.get(1, 0)]])])).toBe('[{x: 1.41421356237310, y: 1.73205080756888}]');
+  });
   it("test_nsolve_rational:131", () => {
     const x = new Sym('x');
     const v1 = x;

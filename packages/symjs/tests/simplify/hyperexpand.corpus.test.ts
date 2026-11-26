@@ -159,18 +159,15 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(() => devisePlan(new Hyper_Function([2], []), new Hyper_Function([Rational.of(1n, 2n, { gcd: 1n })], []), z)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert ReduceOrder(2, 0) is None
-  //   => None
-  it.todo("test_reduction_operators:272");
-  // the arguments do not type-check against the public API
-  //   assert ReduceOrder(2, -1) is None
-  //   => None
-  it.todo("test_reduction_operators:273");
-  // the arguments do not type-check against the public API
-  //   assert ReduceOrder(1, S('1/2')) is None
-  //   => None
-  it.todo("test_reduction_operators:274");
+  it("test_reduction_operators:272", () => {
+    expect(sympyStr(Operator.reduceOrder(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })))).toBe('None');
+  });
+  it("test_reduction_operators:273", () => {
+    expect(sympyStr(Operator.reduceOrder(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('None');
+  });
+  it("test_reduction_operators:274", () => {
+    expect(sympyStr(Operator.reduceOrder(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))).toBe('None');
+  });
   it("test_reduction_operators:289", () => {
     expect(sympyMatches([at(new Hyper_Function([new Add([Rational.of(11n, 25n, { gcd: 1n }), new Mul([Rational.of(42n, 25n, { gcd: 1n }), I])])], [new Add([Rational.of(9n, 25n, { gcd: 1n }), new Mul([Rational.of(88n, 25n, { gcd: 1n }), I])])]).ap, 0)], '(11/25 + 42*I/25,)')).toBe(true);
   });

@@ -8,10 +8,9 @@ import { CartanType, RootSystem, pprintUseUnicode } from '../../src';
 import { sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.liealgebras.root_system", () => {
-  // a primitive result that no library call returned
-  //   c.add_as_roots([1, 0, -1, 0], [0, 0, 1, -1])
-  //   => [1, 0, 0, -1]
-  it.todo("c.add_as_roots([1, 0, -1, 0], [0, 0, 1, -1])");
+  it("c.add_as_roots([1, 0, -1, 0], [0, 0, 1, -1])", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).addAsRoots([1, 0, -1, 0], [0, 0, 1, -1]))).toBe('[1, 0, 0, -1]');
+  });
   // the arguments do not type-check against the public API
   //   c.add_as_roots([1, -1, 0, 0], [0, 0, -1, 1])
   //   => The sum of these two roots is not a root
@@ -35,14 +34,12 @@ describe("doctests of sympy.liealgebras.root_system", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   newroot
-  //   => [1, 0, -1, 0]
-  it.todo("newroot");
-  // a primitive result that no library call returned
-  //   roots
-  //   => {1: [1, -1, 0, 0], 2: [0, 1, -1, 0], 3: [0, 0, 1, -1]}
-  it.todo("roots");
+  it("newroot", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).addSimpleRoots(1, 2))).toBe('[1, 0, -1, 0]');
+  });
+  it("roots", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).simpleRoots())).toBe('{1: [1, -1, 0, 0], 2: [0, 1, -1, 0], 3: [0, 0, 1, -1]}');
+  });
 });
 
 describe("sympy/liealgebras/tests/test_root_system.py", () => {
@@ -50,10 +47,9 @@ describe("sympy/liealgebras/tests/test_root_system.py", () => {
   //   assert c.cartan_type == TypeA(3)
   //   => TypeA()
   it.todo("test_root_system:7");
-  // a primitive result that no library call returned
-  //   assert c.simple_roots() ==  {1: [1, -1, 0, 0], 2: [0, 1, -1, 0], 3: [0, 0, 1, -1]}
-  //   => {1: [1, -1, 0, 0], 2: [0, 1, -1, 0], 3: [0, 0, 1, -1]}
-  it.todo("test_root_system:8");
+  it("test_root_system:8", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).simpleRoots())).toBe('{1: [1, -1, 0, 0], 2: [0, 1, -1, 0], 3: [0, 0, 1, -1]}');
+  });
   it("test_root_system:9", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -73,20 +69,13 @@ describe("sympy/liealgebras/tests/test_root_system.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a primitive result that no library call returned
-  //   assert c.add_simple_roots(1, 2) == [1, 0, -1, 0]
-  //   => [1, 0, -1, 0]
-  it.todo("test_root_system:12");
-  // a primitive result that no library call returned
-  //   assert c.all_roots() == {1: [1, -1, 0, 0], 2: [1, 0, -1, 0],
-  //               3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1],
-  //               6: [0, 0, 1, -1], 7: [-1, 1, 0, 0], 8: [-1, 0, 1, 0],
-  //               9: [-1, 0, 0, 1], 10: [0, -1, 1, 0],
-  //               11: [0, -1, 0, 1], 12: [0, 0, -1, 1]}
-  //   => {1: [1, -1, 0, 0], 2: [1, 0, -1, 0], 3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1], 7: [-1, 1, 0, 0], 8: [-1, 0, 1, 0], 9: [-1, 0, 0, 1], 10: [0, -1, 1, 0], 11: [0, -1, 0, 1], 12: [0, 0, -1, 1]}
-  it.todo("test_root_system:13");
-  // a primitive result that no library call returned
-  //   assert c.add_as_roots([1, 0, -1, 0], [0, 0, 1, -1]) == [1, 0, 0, -1]
-  //   => [1, 0, 0, -1]
-  it.todo("test_root_system:18");
+  it("test_root_system:12", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).addSimpleRoots(1, 2))).toBe('[1, 0, -1, 0]');
+  });
+  it("test_root_system:13", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).allRoots())).toBe('{1: [1, -1, 0, 0], 2: [1, 0, -1, 0], 3: [1, 0, 0, -1], 4: [0, 1, -1, 0], 5: [0, 1, 0, -1], 6: [0, 0, 1, -1], 7: [-1, 1, 0, 0], 8: [-1, 0, 1, 0], 9: [-1, 0, 0, 1], 10: [0, -1, 1, 0], 11: [0, -1, 0, 1], 12: [0, 0, -1, 1]}');
+  });
+  it("test_root_system:18", () => {
+    expect(sympyStr(new RootSystem(CartanType('A3')).addAsRoots([1, 0, -1, 0], [0, 0, 1, -1]))).toBe('[1, 0, 0, -1]');
+  });
 });

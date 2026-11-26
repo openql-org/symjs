@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, FourierTransform, Heaviside, I, InverseFourierTransform, LaplaceTransform, MellinTransform, Mul, Pow, Rational, S, Sym, add, cosineTransform, factor, fn, fourierTransform, hankelTransform, integral, inverseCosineTransform, inverseFourierTransform, inverseHankelTransform, inverseMellinTransform, inverseSineTransform, meijerg, mellinTransform, mul, oo, pi, pow, pprintUseUnicode, rewrite, sineTransform, symbols } from '../../../src';
-import { pyStr, sympyStr } from '../../sympy-str';
+import { pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.integrals.transforms", () => {
@@ -163,62 +163,50 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const [s, x] = symbols('s x');
     expect(sympyStr(rewrite(new InverseFourierTransform(new AppliedUndef('f', [s]), s, x), 'Integral', { pattern: [], deep: true, hints: {} }))).toBe('Integral(f(s)*exp(2*I*pi*s*x), (s, -oo, oo))');
   });
-  // a result object that did not come from the library
-  //   assert MT(x**nu*Heaviside(x - 1), x, s) == \
-  //           (-1/(nu + s), (-oo, -re(nu)), True)
-  //   => (-1/(nu + s), (-oo, -re(nu)), True)
-  it.todo("test_mellin_transform:106");
-  // a result object that did not come from the library
-  //   assert MT(x**nu*Heaviside(1 - x), x, s) == \
-  //           (1/(nu + s), (-re(nu), oo), True)
-  //   => (1/(nu + s), (-re(nu), oo), True)
-  it.todo("test_mellin_transform:108");
+  it("test_mellin_transform:106", () => {
+    const [x, nu, s] = symbols('x nu s');
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(x, nu), Heaviside(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(-1/(nu + s), (-oo, -re(nu)), True)')).toBe(true);
+  });
+  it("test_mellin_transform:108", () => {
+    const [x, nu, s] = symbols('x nu s');
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(x, nu), Heaviside(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(1/(nu + s), (-re(nu), oo), True)')).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   assert MT((1 - x)**(beta - 1)*Heaviside(1 - x), x, s) == \
   //           (gamma(beta)*gamma(s)/gamma(beta + s), (0, oo), re(beta) > 0)
   //   => (gamma(beta)*gamma(s)/gamma(beta + s), (0, oo), re(beta) > 0)
   it.todo("test_mellin_transform:111");
-  // a result object that did not come from the library
-  //   assert MT((x - 1)**(beta - 1)*Heaviside(x - 1), x, s) == \
-  //           (gamma(beta)*gamma(1 - beta - s)/gamma(1 - s),
-  //               (-oo, 1 - re(beta)), re(beta) > 0)
-  //   => (gamma(beta)*gamma(-beta - s + 1)/gamma(1 - s), (-oo, 1 - re(beta)), re(beta) > 0)
-  it.todo("test_mellin_transform:113");
-  // a result object that did not come from the library
-  //   assert MT((1 + x)**(-rho), x, s) == \
-  //           (gamma(s)*gamma(rho - s)/gamma(rho), (0, re(rho)), True)
-  //   => (gamma(s)*gamma(rho - s)/gamma(rho), (0, re(rho)), True)
-  it.todo("test_mellin_transform:117");
-  // a result object that did not come from the library
-  //   assert MT(abs(1 - x)**(-rho), x, s) == (
-  //           2*sin(pi*rho/2)*gamma(1 - rho)*
-  //           cos(pi*(s - rho/2))*gamma(s)*gamma(rho-s)/pi,
-  //           (0, re(rho)), re(rho) < 1)
-  //   => (2*sin(pi*rho/2)*cos(pi*(-rho/2 + s))*gamma(s)*gamma(1 - rho)*gamma(rho - s)/pi, (0, re(rho)), re(rho) < 1)
-  it.todo("test_mellin_transform:120");
+  it("test_mellin_transform:113", () => {
+    const [x, beta, s] = symbols('x beta s');
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Add([Rational.of(-1n, 1n, { gcd: 1n }), beta])), Heaviside(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(gamma(beta)*gamma(-beta - s + 1)/gamma(1 - s), (-oo, 1 - re(beta)), re(beta) > 0)')).toBe(true);
+  });
+  it("test_mellin_transform:117", () => {
+    const [x, rho, s] = symbols('x rho s');
+    expect(sympyMatches(mellinTransform(new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), rho])), x, s), '(gamma(s)*gamma(rho - s)/gamma(rho), (0, re(rho)), True)')).toBe(true);
+  });
+  it("test_mellin_transform:120", () => {
+    const [x, rho, s] = symbols('x rho s');
+    expect(equivalent(sympyStr(mellinTransform(new Pow(fn('abs', [new Add([Rational.of(-1n, 1n, { gcd: 1n }), x])], { evaluate: false }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), rho])), x, s)), '(2*sin(pi*rho/2)*cos(pi*(-rho/2 + s))*gamma(s)*gamma(1 - rho)*gamma(rho - s)/pi, (0, re(rho)), re(rho) < 1)', [x, rho, s], { fn: 'mellin_transform', input: 'Abs(x - 1)**(-rho)' })).toBe(true);
+  });
   it("test_mellin_transform:128", () => {
     const [b, a, s] = symbols('b a s');
     expect(sympyStr(new Mul([pi, new Pow(b, new Add([Rational.of(-1n, 1n, { gcd: 1n }), a, s])), new Pow(fn('sin', [new Mul([pi, s])], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('sin', [new Mul([pi, new Add([a, s])])], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), fn('sin', [new Mul([pi, a])], { evaluate: false })]))).toBe('pi*b**(a + s - 1)*sin(pi*a)/(sin(pi*s)*sin(pi*(a + s)))');
   });
-  // a result object that did not come from the library
-  //   assert MT((x**a - bpos**a)/(x - bpos), x, s) == \
-  //           (pi*bpos**(a + s - 1)*sin(pi*a)/(sin(pi*s)*sin(pi*(a + s))),
-  //               (Max(0, -re(a)), Min(1, 1 - re(a))), True)
-  //   => (pi*b**(a + s - 1)*sin(pi*a)/(sin(pi*s)*sin(pi*(a + s))), (Max(0, -re(a)), Min(1, 1 - re(a))), True)
-  it.todo("test_mellin_transform:130");
-  // a result object that did not come from the library
-  //   assert MT(expr.subs(b, bpos), x, s) == \
-  //           (-a*(2*bpos)**(a + 2*s)*gamma(s)*gamma(-a - 2*s)/gamma(-a - s + 1),
-  //               (0, -re(a)/2), True)
-  //   => (-a*(2*b)**(a + 2*s)*gamma(s)*gamma(-a - 2*s)/gamma(-a - s + 1), (0, -re(a)/2), True)
-  it.todo("test_mellin_transform:135");
-  // a result object that did not come from the library
-  //   assert MT(expr.subs(b, bpos), x, s) == \
-  //           (2**(a + 2*s)*bpos**(a + 2*s - 1)*gamma(s)
-  //                                            *gamma(1 - a - 2*s)/gamma(1 - a - s),
-  //               (0, -re(a)/2 + S.Half), True)
-  //   => (2**(a + 2*s)*b**(a + 2*s - 1)*gamma(s)*gamma(-a - 2*s + 1)/gamma(-a - s + 1), (0, 1/2 - re(a)/2), True)
-  it.todo("test_mellin_transform:140");
+  it("test_mellin_transform:130", () => {
+    const [x, a, s] = symbols('x a s');
+    const b = new Sym('b', { positive: true });
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), b])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Pow(x, a), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(b, a)])])]), x, s), '(pi*b**(a + s - 1)*sin(pi*a)/(sin(pi*s)*sin(pi*(a + s))), (Max(0, -re(a)), Min(1, 1 - re(a))), True)')).toBe(true);
+  });
+  it("test_mellin_transform:135", () => {
+    const [x, a, s] = symbols('x a s');
+    const b = new Sym('b', { positive: true });
+    expect(equivalent(sympyStr(mellinTransform(new Pow(new Add([b, new Pow(new Add([x, new Pow(b, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))]), a), x, s)), '(-a*(2*b)**(a + 2*s)*gamma(s)*gamma(-a - 2*s)/gamma(-a - s + 1), (0, -re(a)/2), True)', [b, x, a, s], { fn: 'mellin_transform', input: '(b + sqrt(b**2 + x))**a' })).toBe(true);
+  });
+  it("test_mellin_transform:140", () => {
+    const [x, a, s] = symbols('x a s');
+    const b = new Sym('b', { positive: true });
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(new Add([x, new Pow(b, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(-1n, 2n, { gcd: 1n })), new Pow(new Add([b, new Pow(new Add([x, new Pow(b, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))]), a)]), x, s), '(2**(a + 2*s)*b**(a + 2*s - 1)*gamma(s)*gamma(-a - 2*s + 1)/gamma(-a - s + 1), (0, 1/2 - re(a)/2), True)')).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   assert MT(exp(-x), x, s) == (gamma(s), (0, oo), True)
   //   => (gamma(s), (0, oo), True)
@@ -239,23 +227,22 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
   //   assert MT(log(x + 1), x, s) == (pi/(s*sin(pi*s)), (-1, 0), True)
   //   => (pi/(s*sin(pi*s)), (-1, 0), True)
   it.todo("test_mellin_transform:152");
-  // a result object that did not come from the library
-  //   assert MT(log(1/x + 1), x, s) == (pi/(s*sin(pi*s)), (0, 1), True)
-  //   => (pi/(s*sin(pi*s)), (0, 1), True)
-  it.todo("test_mellin_transform:153");
-  // a result object that did not come from the library
-  //   assert MT(log(abs(1 - x)), x, s) == (pi/(s*tan(pi*s)), (-1, 0), True)
-  //   => (pi/(s*tan(pi*s)), (-1, 0), True)
-  it.todo("test_mellin_transform:154");
-  // a result object that did not come from the library
-  //   assert MT(log(abs(1 - 1/x)), x, s) == (pi/(s*tan(pi*s)), (0, 1), True)
-  //   => (pi/(s*tan(pi*s)), (0, 1), True)
-  it.todo("test_mellin_transform:155");
-  // a result object that did not come from the library
-  //   assert MT(erf(sqrt(x)), x, s) == \
-  //           (-gamma(s + S.Half)/(sqrt(pi)*s), (Rational(-1, 2), 0), True)
-  //   => (-gamma(s + 1/2)/(sqrt(pi)*s), (-1/2, 0), True)
-  it.todo("test_mellin_transform:158");
+  it("test_mellin_transform:153", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: false }), x, s), '(pi/(s*sin(pi*s)), (0, 1), True)')).toBe(true);
+  });
+  it("test_mellin_transform:154", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(fn('log', [fn('abs', [new Add([Rational.of(-1n, 1n, { gcd: 1n }), x])], { evaluate: false })], { evaluate: false }), x, s), '(pi/(s*tan(pi*s)), (-1, 0), True)')).toBe(true);
+  });
+  it("test_mellin_transform:155", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(fn('log', [fn('abs', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))])])], { evaluate: false })], { evaluate: false }), x, s), '(pi/(s*tan(pi*s)), (0, 1), True)')).toBe(true);
+  });
+  it("test_mellin_transform:158", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(fn('erf', [new Pow(x, Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(-gamma(s + 1/2)/(sqrt(pi)*s), (-1/2, 0), True)')).toBe(true);
+  });
   // a primitive result that no library call returned
   //   assert mt[1:] == ((0, 1), True)
   //   => ((0, 1), True)

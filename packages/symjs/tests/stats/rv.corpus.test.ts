@@ -13,14 +13,14 @@ describe("doctests of sympy.stats.rv", () => {
   //   density(D).dict
   //   => {1: 1/6, 2: 1/6, 3: 1/6, 4: 1/6, 5: 1/6, 6: 1/6}
   it.todo("density(D).dict");
-  // a result object that did not come from the library
-  //   cdf(D)
-  //   => {1: 1/6, 2: 1/3, 3: 1/2, 4: 2/3, 5: 5/6, 6: 1}
-  it.todo("cdf(D)");
-  // a result object that did not come from the library
-  //   cdf(3*D, D > 2)
-  //   => {9: 1/4, 12: 1/2, 15: 3/4, 18: 1}
-  it.todo("cdf(3*D, D > 2)");
+  it("cdf(D)", () => {
+    const D = new Sym('D');
+    expect(sympyStr(cdf(new RandomSymbol(D, new SingleFinitePSpace([D, new DieDistribution([Rational.of(6n, 1n, { gcd: 1n })])]))))).toBe('{1: 1/6, 2: 1/3, 3: 1/2, 4: 2/3, 5: 5/6, 6: 1}');
+  });
+  it("cdf(3*D, D > 2)", () => {
+    const D = new Sym('D');
+    expect(sympyStr(cdf(mul(Rational.of(3n, 1n, { gcd: 1n }), new RandomSymbol(D, new SingleFinitePSpace([D, new DieDistribution([Rational.of(6n, 1n, { gcd: 1n })])]))), Relational(new RandomSymbol(D, new SingleFinitePSpace([D, new DieDistribution([Rational.of(6n, 1n, { gcd: 1n })])])), Rational.of(2n, 1n, { gcd: 1n }), '>', { evaluate: false })))).toBe('{9: 1/4, 12: 1/2, 15: 3/4, 18: 1}');
+  });
   it("cdf(X)", () => {
     const X = new Sym('X');
     expect(sympyStr(cdf(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])]))))).toBe('Lambda(_z, erf(sqrt(2)*_z/2)/2 + 1/2)');
@@ -268,10 +268,10 @@ describe("sympy/stats/tests/test_rv.py", () => {
   it("test_given:254", () => {
     expect(sympyStr(Normal('X', Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })))).toBe('X');
   });
-  // the arguments do not type-check against the public API
-  //   assert X == A == B
-  //   => X
-  it.todo("test_given:254 (2)");
+  it("test_given:254 (2)", () => {
+    const X = new Sym('X');
+    expect(sympyStr(given(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])])), S['true'], {}))).toBe('X');
+  });
   it("test_factorial_moment:261", () => {
     const X = new Sym('X');
     expect(sympyStr(factorialMoment(new RandomSymbol(X, new SingleDiscretePSpace([X, new PoissonDistribution([Rational.of(2n, 1n, { gcd: 1n })])])), Rational.of(2n, 1n, { gcd: 1n })))).toBe('4');

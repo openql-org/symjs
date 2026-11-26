@@ -73,18 +73,15 @@ describe("doctests of sympy.calculus.accumulationbounds", () => {
     const x = new Sym('x');
     expect(sympyStr(pow(add(Rational.of(1n, 1n, { gcd: 1n }), x), Rational.of(2n, 1n, { gcd: 1n })).subs(x, AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))))).toBe('AccumBounds(0, 4)');
   });
-  // the arguments do not type-check against the public API
-  //   1 in AccumBounds(-1, 3)
-  //   => True
-  it.todo("1 in AccumBounds(-1, 3)");
-  // the arguments do not type-check against the public API
-  //   -oo in AccumBounds(1, oo)
-  //   => True
-  it.todo("-oo in AccumBounds(1, oo)");
-  // the arguments do not type-check against the public API
-  //   oo in AccumBounds(-oo, 0)
-  //   => True
-  it.todo("oo in AccumBounds(-oo, 0)");
+  it("1 in AccumBounds(-1, 3)", () => {
+    expect(sympyStr(asInstance(AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), AccumBoundsNode).contains(Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+  });
+  it("-oo in AccumBounds(1, oo)", () => {
+    expect(sympyStr(asInstance(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), oo), AccumBoundsNode).contains(S.NegativeInfinity))).toBe('True');
+  });
+  it("oo in AccumBounds(-oo, 0)", () => {
+    expect(sympyStr(asInstance(AccumBounds(S.NegativeInfinity, Rational.of(0n, 1n, { gcd: 1n })), AccumBoundsNode).contains(oo))).toBe('True');
+  });
   // the arguments do not type-check against the public API
   //   AccumBounds(1, 3).delta
   //   => 2
@@ -682,25 +679,22 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
     const c = new Sym('c');
     expect(() => Ge(AccumBounds(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })), c)).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert (1 in B(1, 2)) == S.true
-  //   => True
-  it.todo("test_contains_AccumBounds:307");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: a in B(1, 2))
-  //   => None
-  it.todo("test_contains_AccumBounds:308");
+  it("test_contains_AccumBounds:307", () => {
+    expect(sympyStr(asInstance(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), AccumBoundsNode).contains(Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+  });
+  it("test_contains_AccumBounds:308", () => {
+    const a = new Sym('a', { real: true });
+    expect(() => asInstance(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), AccumBoundsNode).contains(a)).toThrow(TypeError);
+  });
   it("test_contains_AccumBounds:310", () => {
     expect(() => asInstance(AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })), AccumBoundsNode).contains(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(fn('cos', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(fn('sin', [Rational.of(1n, 1n, { gcd: 1n })], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]))).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert (-oo in B(1, oo)) == S.true
-  //   => True
-  it.todo("test_contains_AccumBounds:312");
-  // the arguments do not type-check against the public API
-  //   assert (oo in B(-oo, 0)) == S.true
-  //   => True
-  it.todo("test_contains_AccumBounds:313");
+  it("test_contains_AccumBounds:312", () => {
+    expect(sympyStr(asInstance(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), oo), AccumBoundsNode).contains(S.NegativeInfinity))).toBe('True');
+  });
+  it("test_contains_AccumBounds:313", () => {
+    expect(sympyStr(asInstance(AccumBounds(S.NegativeInfinity, Rational.of(0n, 1n, { gcd: 1n })), AccumBoundsNode).contains(oo))).toBe('True');
+  });
   it("test_contains_AccumBounds:316", () => {
     expect(sympyStr(mul(Rational.of(0n, 1n, { gcd: 1n }), AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))))).toBe('0');
   });

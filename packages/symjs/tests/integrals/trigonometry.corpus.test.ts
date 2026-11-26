@@ -27,18 +27,18 @@ describe("doctests of sympy.integrals.trigonometry", () => {
 });
 
 describe("sympy/integrals/tests/test_trigonometry.py", () => {
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(Rational(1), x) == x
-  //   => x
-  it.todo("test_trigintegrate_odd:9");
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(x, x) is None
-  //   => None
-  it.todo("test_trigintegrate_odd:10");
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(x**2, x) is None
-  //   => None
-  it.todo("test_trigintegrate_odd:11");
+  it("test_trigintegrate_odd:9", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigintegrate(Rational.of(1n, 1n, { gcd: 1n }), x))).toBe('x');
+  });
+  it("test_trigintegrate_odd:10", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigintegrate(x, x))).toBe('None');
+  });
+  it("test_trigintegrate_odd:11", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigintegrate(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), x))).toBe('None');
+  });
   it("test_trigintegrate_odd:13", () => {
     const x = new Sym('x');
     expect(sympyStr(trigintegrate(fn('sin', [x], { evaluate: false }), x))).toBe('-cos(x)');
@@ -155,18 +155,18 @@ describe("sympy/integrals/tests/test_trigonometry.py", () => {
     const x = new Sym('x');
     expect(sympyStr(trigintegrate(new Mul([fn('sec', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x))).toBe('-log(cos(x))');
   });
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(sin(x)*csc(x), x) == x
-  //   => x
-  it.todo("test_trigintegrate_mixed:83");
+  it("test_trigintegrate_mixed:83", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigintegrate(new Mul([fn('csc', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x))).toBe('x');
+  });
   it("test_trigintegrate_mixed:84", () => {
     const x = new Sym('x');
     expect(sympyStr(trigintegrate(new Mul([fn('cot', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x))).toBe('sin(x)');
   });
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(cos(x)*sec(x), x) == x
-  //   => x
-  it.todo("test_trigintegrate_mixed:86");
+  it("test_trigintegrate_mixed:86", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigintegrate(new Mul([fn('cos', [x], { evaluate: false }), fn('sec', [x], { evaluate: false })]), x))).toBe('x');
+  });
   it("test_trigintegrate_mixed:87", () => {
     const x = new Sym('x');
     expect(sympyStr(trigintegrate(new Mul([fn('cos', [x], { evaluate: false }), fn('csc', [x], { evaluate: false })]), x))).toBe('log(sin(x))');
@@ -183,16 +183,19 @@ describe("sympy/integrals/tests/test_trigonometry.py", () => {
     const x = new Sym('x');
     expect(sympyStr(trigintegrate(new Mul([new Pow(fn('cos', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), fn('cot', [x], { evaluate: false })]), x))).toBe('log(sin(x)) - sin(x)**2/2');
   });
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(cos(x)**n, x) is None
-  //   => None
-  it.todo("test_trigintegrate_symbolic:96");
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(sin(x)**n, x) is None
-  //   => None
-  it.todo("test_trigintegrate_symbolic:97");
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(cot(x)**n, x) is None
-  //   => None
-  it.todo("test_trigintegrate_symbolic:98");
+  it("test_trigintegrate_symbolic:96", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(trigintegrate(new Pow(fn('cos', [x], { evaluate: false }), n), x))).toBe('None');
+  });
+  it("test_trigintegrate_symbolic:97", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(trigintegrate(new Pow(fn('sin', [x], { evaluate: false }), n), x))).toBe('None');
+  });
+  it("test_trigintegrate_symbolic:98", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(trigintegrate(new Pow(fn('cot', [x], { evaluate: false }), n), x))).toBe('None');
+  });
 });

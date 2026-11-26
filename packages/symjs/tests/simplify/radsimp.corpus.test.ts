@@ -236,18 +236,18 @@ describe("doctests of sympy.simplify.radsimp", () => {
     const [a, b] = symbols('a b');
     expect(sympyStr(collectSqrt(add(mul(a, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(a, pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(b, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(b, pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))))).toBe('sqrt(3)*a + sqrt(5)*b + sqrt(2)*(a + b)');
   });
-  // a result object that did not come from the library
-  //   collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5, evaluate=False)
-  //   => ((sqrt(3)*a, sqrt(5)*b, sqrt(2)*(a + b)), 3)
-  it.todo("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5, evaluate=False)");
-  // a result object that did not come from the library
-  //   collect_sqrt(a*sqrt(2) + b, evaluate=False)
-  //   => ((b, sqrt(2)*a), 1)
-  it.todo("collect_sqrt(a*sqrt(2) + b, evaluate=False)");
-  // a result object that did not come from the library
-  //   collect_sqrt(a + b, evaluate=False)
-  //   => ((a + b,), 0)
-  it.todo("collect_sqrt(a + b, evaluate=False)");
+  it("collect_sqrt(a*r2 + b*r2 + a*r3 + b*r5, evaluate=False)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyMatches(collectSqrt(add(mul(a, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(a, pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(b, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(b, pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), { evaluate: false }), '((sqrt(3)*a, sqrt(5)*b, sqrt(2)*(a + b)), 3)')).toBe(true);
+  });
+  it("collect_sqrt(a*sqrt(2) + b, evaluate=False)", () => {
+    const [b, a] = symbols('b a');
+    expect(sympyMatches(collectSqrt(add(b, mul(a, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), { evaluate: false }), '((b, sqrt(2)*a), 1)')).toBe(true);
+  });
+  it("collect_sqrt(a + b, evaluate=False)", () => {
+    const [a, b] = symbols('a b');
+    expect(sympyMatches(collectSqrt(add(a, b), { evaluate: false }), '((a + b,), 0)')).toBe(true);
+  });
   it("rad_rationalize(sqrt(3), 1 + sqrt(2)/3)", () => {
     const v1 = radRationalize(pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(1n, 3n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))));
     expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-sqrt(3) + sqrt(6)/3, -7/9)')).toBe(true);
@@ -480,10 +480,10 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(collect(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x, y]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), x, { distributeOrderTerm: true }))).toBe('x**4 + x**3*(4*y + 4) + x**2*(6*y**2 + 12*y + 6) + x*(4*y**3 + 12*y**2 + 12*y + 4) + y**4 + 4*y**3 + 6*y**2 + 4*y + 1');
   });
-  // the arguments do not type-check against the public API
-  //   assert collect(expr, expr.free_symbols) == expr
-  //   => x + y
-  it.todo("test_collect_1:194");
+  it("test_collect_1:194", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(collect(new Add([x, y]), [y, x], { distributeOrderTerm: true }))).toBe('x + y');
+  });
   it("test_collect_1:195", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(collect(new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), fn('sin', [x], { evaluate: false })]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), new Mul([x, new Pow(E, x)]), new Mul([y, fn('sin', [x], { evaluate: false })])]), x, { exact: null, distributeOrderTerm: true }))).toBe('x*exp(x) + 3*x + (y + 2)*sin(x)');
@@ -585,14 +585,16 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   //           (a + 1)**3
   //   => x**3 + 3*x**2*(a + 1) + 3*x*(a + 1)**2 + (a + 1)**3
   it.todo("test_collect_func:282");
-  // the arguments do not type-check against the public API
-  //   assert collect(f, x, evaluate=False) == {
-  //           S.One: a**3 + 3*a**2 + 3*a + 1,
-  //           x: 3*a**2 + 6*a + 3, x**2: 3*a + 3,
-  //           x**3: 1
-  //       }
-  //   => {1: a**3 + 3*a**2 + 3*a + 1, x: 3*a**2 + 6*a + 3, x**2: 3*a + 3, x**3: 1}
-  it.todo("test_collect_func:285");
+  it("test_collect_func:285", () => {
+    const [x, a] = symbols('x a');
+    const p = new Sym('p', { polar: true });
+    const v1 = new Pow(p, x).mul(new Pow(p, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])));
+    const v2 = new Pow(x, Rational.of(3n, 1n, { gcd: 1n }));
+    const v3 = x;
+    const v4 = new Pow(x, Rational.of(2n, 1n, { gcd: 1n }));
+    const v5 = collect(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(a, Rational.of(3n, 1n, { gcd: 1n })), v2, new Mul([Rational.of(3n, 1n, { gcd: 1n }), a]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), v3]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(a, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), v4]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), a, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x, new Pow(a, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), a, x])]), x, { distributeOrderTerm: true, evaluate: false });
+    expect(sympyMatches(new Map([[v1, v5.get(v1)], [v2, v5.get(v2)], [v3, v5.get(v3)], [v4, v5.get(v4)]]), '{1: a**3 + 3*a**2 + 3*a + 1, x: 3*a**2 + 6*a + 3, x**2: 3*a + 3, x**3: 1}')).toBe(true);
+  });
   // a callback parameter outside its callback
   //   assert collect(f, x, factor, evaluate=False) == {
   //           S.One: (a + 1)**3, x: 3*(a + 1)**2,
@@ -611,20 +613,18 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     const [a, x, b, c, d] = symbols('a x b c d');
     expect(sympyStr(collect(new Add([new Mul([a, x]), new Mul([b, x]), new Mul([c, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([d, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), O(new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), x, Rational.of(0n, 1n, { gcd: 1n }))]), x, { distributeOrderTerm: true }))).toBe('x*(a + b) + x**2*(c + d) + O(x**3)');
   });
-  // the arguments do not type-check against the public API
-  //   assert collect(f, x, distribute_order_term=False) == g
-  //   => x*(a + b) + x**2*(c + d) + O(x**3)
-  it.todo("test_collect_order:307");
+  it("test_collect_order:307", () => {
+    const [a, x, b, c, d] = symbols('a x b c d');
+    expect(sympyStr(collect(new Add([new Mul([a, x]), new Mul([b, x]), new Mul([c, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([d, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), O(new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), x, Rational.of(0n, 1n, { gcd: 1n }))]), x, { distributeOrderTerm: false }))).toBe('x*(a + b) + x**2*(c + d) + O(x**3)');
+  });
   it("test_collect_order:311", () => {
     const [b, a] = symbols('b a');
     expect(sympyStr(collect(new Add([new Mul([b, fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(b, Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 6n, { gcd: 1n }), new Pow(b, Rational.of(3n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 720n, { gcd: 1n }), new Pow(b, Rational.of(6n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 5040n, { gcd: 1n }), new Pow(b, Rational.of(7n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(1n, 24n, { gcd: 1n }), new Pow(b, Rational.of(4n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(1n, 120n, { gcd: 1n }), new Pow(b, Rational.of(5n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(1n, 40320n, { gcd: 1n }), new Pow(b, Rational.of(8n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(1n, 362880n, { gcd: 1n }), new Pow(b, Rational.of(9n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), O(new Pow(b, Rational.of(10n, 1n, { gcd: 1n })), b, Rational.of(0n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), [fn('sin', [a], { evaluate: false }), fn('cos', [a], { evaluate: false })], { distributeOrderTerm: true }))).toBe('(1 - b**2/2 + b**4/24 - b**6/720 + b**8/40320 + O(b**10))*sin(a) + (b - b**3/6 + b**5/120 - b**7/5040 + b**9/362880 + O(b**10))*cos(a)');
   });
-  // the arguments do not type-check against the public API
-  //   assert collect(f, [sin(a), cos(a)], distribute_order_term=False) == \
-  //           sin(a)*cos(b).series(b, 0, 10).removeO() + \
-  //           cos(a)*sin(b).series(b, 0, 10).removeO() + O(b**10)
-  //   => (b**9/362880 - b**7/5040 + b**5/120 - b**3/6 + b)*cos(a) + (b**8/40320 - b**6/720 + b**4/24 - b**2/2 + 1)*sin(a) + O(b**10)
-  it.todo("test_collect_order:313");
+  it("test_collect_order:313", () => {
+    const [b, a] = symbols('b a');
+    expect(sympyStr(collect(new Add([new Mul([b, fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(b, Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 6n, { gcd: 1n }), new Pow(b, Rational.of(3n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 720n, { gcd: 1n }), new Pow(b, Rational.of(6n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(-1n, 5040n, { gcd: 1n }), new Pow(b, Rational.of(7n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(1n, 24n, { gcd: 1n }), new Pow(b, Rational.of(4n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(1n, 120n, { gcd: 1n }), new Pow(b, Rational.of(5n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), new Mul([Rational.of(1n, 40320n, { gcd: 1n }), new Pow(b, Rational.of(8n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), new Mul([Rational.of(1n, 362880n, { gcd: 1n }), new Pow(b, Rational.of(9n, 1n, { gcd: 1n })), fn('cos', [a], { evaluate: false })]), O(new Pow(b, Rational.of(10n, 1n, { gcd: 1n })), b, Rational.of(0n, 1n, { gcd: 1n })), fn('sin', [a], { evaluate: false })]), [fn('sin', [a], { evaluate: false }), fn('cos', [a], { evaluate: false })], { distributeOrderTerm: false }))).toBe('(b**9/362880 - b**7/5040 + b**5/120 - b**3/6 + b)*cos(a) + (b**8/40320 - b**6/720 + b**4/24 - b**2/2 + 1)*sin(a) + O(b**10)');
+  });
   it("test_rcollect:319", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rcollect(new Mul([new Pow(new Add([x, y]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([x, y, new Mul([x, y]), new Mul([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])])]), y))).toBe('(x + y*(x**2 + x + 1))/(x + y)');
@@ -907,10 +907,13 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     const x = new Sym('x');
     expect(sympyStr(collect(new Pow(E, new Mul([Rational.of(3n, 4n, { gcd: 1n }), x])), new Pow(E, x), { distributeOrderTerm: true }))).toBe('exp(3*x/4)');
   });
-  // the arguments do not type-check against the public API
-  //   assert collected == {a**2: b + 1, 1/a: 7 + 1/b}
-  //   => {a**2: b + 1, 1/a: 7 + 1/b}
-  it.todo("test_issue_19719:493");
+  it("test_issue_19719:493", () => {
+    const [a, b] = symbols('a b');
+    const v1 = new Pow(a, Rational.of(-1n, 1n, { gcd: 1n }));
+    const v2 = new Pow(a, Rational.of(2n, 1n, { gcd: 1n }));
+    const v3 = collect(new Add([new Mul([v1, new Add([Rational.of(7n, 1n, { gcd: 1n }), new Pow(b, Rational.of(-1n, 1n, { gcd: 1n }))])]), new Mul([v2, new Add([Rational.of(1n, 1n, { gcd: 1n }), b])])]), [new Pow(a, Rational.of(2n, 1n, { gcd: 1n })), new Pow(a, Rational.of(-1n, 1n, { gcd: 1n }))], { distributeOrderTerm: true, evaluate: false });
+    expect(sympyMatches(new Map([[v1, v3.get(v1)], [v2, v3.get(v2)]]), '{a**2: b + 1, 1/a: 7 + 1/b}')).toBe(true);
+  });
   it("test_issue_21355:497", () => {
     const x = new Sym('x');
     expect(sympyStr(radsimp(new Pow(new Add([x, new Pow(new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(-1n, 1n, { gcd: 1n })), { symbolic: true }))).toBe('1/(x + sqrt(x**2))');
