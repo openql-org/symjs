@@ -553,19 +553,19 @@ export function findSubstitutions(f: ExprLike, x: Sym, u: Sym): [Expr, Expr, Exp
   const e = sympify(f), results: [Expr, Expr, Expr][] = [];
   const seen = new Set<string>();
   for (const candidate of preorderTraversal(e)) {
-    if (candidate.equals(x) || !candidate.has(x) || seen.has(candidate.key)) continue;
+    if (candidate.key === x.key || !candidate.has(x) || seen.has(candidate.key)) continue;
     seen.add(candidate.key);
-    let derivative: Expr;
+    let transformed: Expr;
     try {
-      derivative = manualDiff(candidate, x);
+      const derivative = manualDiff(candidate, x);
+      if (isZero(derivative)) continue;
+      transformed = cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
     } catch (error) {
-      // a user-defined node without a derivative is not a substitution
-      if (error instanceof NotImplementedError) continue;
+      // a node without a derivative (user extensions) or outside scalar arithmetic (vectors) is not a substitution
+      if (error instanceof NotImplementedError || error instanceof TypeError) continue;
       throw error;
     }
-    if (isZero(derivative)) continue;
-    const transformed = cancel(manualSubs(cancel(mul(e, pow(derivative, -1))), candidate, u));
-    if (transformed.has(x) || transformed.equals(subs(e, [[x, u]]))) continue;
+    if (transformed.has(x) || transformed.key === subs(e, [[x, u]]).key) continue;
     const [coefficient, integrand] = asIndependent(transformed, [u], { asAdd: false });
     results.push([candidate, coefficient, integrand]);
   }
