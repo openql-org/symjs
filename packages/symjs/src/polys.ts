@@ -200,7 +200,7 @@ export const factorPoly = _factorPoly_;
  * @deprecated Use {@link div}.
  * @param f - The function or expression to transform.
  * @param g - The second function.
- * @param gens - The gens.
+ * @param gensIn - The generators, as an array or separate arguments.
  * @returns The polynomial quotient and remainder.
  * @see SymPy `sympy.polys.polytools.div`
  * @example
