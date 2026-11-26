@@ -27,6 +27,7 @@ import { expand } from '../simplify/expand';
 import { radsimp } from '../simplify/sqrtdenest';
 import { Eq } from '../core/logic';
 import { and, or } from '../core/boolalg';
+import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
 type Factor = { expr: Expr; ground: boolean };
 
@@ -343,7 +344,18 @@ export function solvePolySystem(eqs: readonly ExprLike[], gens: readonly Sym[], 
  * @returns The polynomial solution tuples, with inconsistency distinguished when requested.
  * @see SymPy `sympy.solvers.polysys.solve_poly_system`
  */
-export function solvePolySystem(eqs: readonly ExprLike[], gens: readonly Sym[], opts: { distinguishInconsistent?: boolean; rationalOnly?: boolean; strict?: boolean } = {}): Expr[][] | NoMatchResult {
+/**
+ * Solves a system of polynomial equations, with the generators as separate arguments (SymPy
+ * `solve_poly_system(seq, *gens)`).
+ *
+ * @param eqs - The equations to solve simultaneously.
+ * @param gens - Generators of the equations in seq for which we want the solutions.
+ * @returns The solution tuples in generator order.
+ * @see SymPy `sympy.solvers.polysys.solve_poly_system`
+ */
+export function solvePolySystem(eqs: readonly ExprLike[], ...gens: Sym[]): Expr[][];
+export function solvePolySystem(eqs: readonly ExprLike[], ...args: Variadic<Sym, { distinguishInconsistent?: boolean; rationalOnly?: boolean; strict?: boolean }>): Expr[][] | NoMatchResult {
+  const [gens, opts = {}] = splitVariadic(args, isSym);
   const system = eqs.map((e) => expand(sympify(e))).filter((e) => !(e instanceof Rational && e.isZero));
   const sols = solveReduced(system, gens, opts.rationalOnly ?? false, opts.strict ?? false, true);
   if (sols instanceof NoMatchResult) return opts.distinguishInconsistent ? sols : [];
@@ -491,7 +503,7 @@ function backSubstitute(system: Expr[], gens: readonly Sym[], rationalOnly: bool
  * @remarks SymPy returns `[(0, 0, 1), (0, 1, 0), (1, 0, 0)]`.
  *
  * @param polys - Listing all the equations that are needed to be solved.
- * @param gens - Generators of the equations in polys for which we want the solutions.
+ * @param gensIn - The generators in the desired order, as an array or separate arguments (SymPy `solve_triangulated(polys, *gens)`).
  * @returns The solution tuples in generator order.
  * @see SymPy `sympy.solvers.polysys.solve_triangulated`
  * @example
@@ -500,9 +512,11 @@ function backSubstitute(system: Expr[], gens: readonly Sym[], rationalOnly: bool
  *
  * const [x, y, z] = symbols('x y z');
  * solveTriangulated([ex`x**2 + y + z - 1`, ex`x + y**2 + z - 1`, ex`x + y + z**2 - 1`], [x, y, z]); // => [[0, 0, 1], [0, 1, 0], [1, 0, 0]]
+ * solveTriangulated([ex`x**2 + y + z - 1`, ex`x + y**2 + z - 1`, ex`x + y + z**2 - 1`], x, y, z); // => [[0, 0, 1], [0, 1, 0], [1, 0, 0]]
  * ```
  */
-export function solveTriangulated(polys: readonly ExprLike[], gens: readonly Sym[]): Expr[][] {
+export function solveTriangulated(polys: readonly ExprLike[], ...gensIn: (Sym | readonly Sym[])[]): Expr[][] {
+  const gens = gensIn.flat();
   const G = [...groebner(polys, gens).exprs].reverse();
   const rationalRoots = (f: Expr, x: Sym): Expr[] => Poly.from(f, [x]).groundRoots().map(([r]) => r);
   const degreeIn = (f: Expr, x: Sym): number => Poly.from(f, [x]).degree();

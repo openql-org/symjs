@@ -66,7 +66,7 @@ const { Poly } = sj;
 const [x, y, z] = symbols('x y z');
 const E = sj.parse;
 const show = (r: unknown): string => (Array.isArray(r) ? `[${r.map(show).join(', ')}]` : String(r));
-const F = (e: string, opts: Parameters<typeof sj.factor>[1] = {}) => String(sj.factor(E(e), opts));
+const F = (e: string, opts: sj.FactorOptions = {}) => String(sj.factor(E(e), opts));
 const P = (e: string, ...g: sj.Expr[]) => Poly.from(parse(e), g);
 const R = (p: number, q = 1) => sj.Rational.of(BigInt(p), BigInt(q));
 const f = P('2*x**3 - 3*x + 1', x);
@@ -766,7 +766,7 @@ describe('minimal polynomials, line integrals and ITE conditions', () => {
 
 describe('factor on expressions (SymPy _symbolic_factor) and factor_list', () => {
   const p = new Sym('p', { positive: true });
-  const G = (e: string, opts: Parameters<typeof sj.factor>[1] = {}) => String(sj.factor(parse(e, { symbols: { p } }), opts));
+  const G = (e: string, opts: sj.FactorOptions = {}) => String(sj.factor(parse(e, { symbols: { p } }), opts));
   it.each([
     ['1/x + 1/y', '(x + y)/(x*y)'],
     ['m + n*m', 'm*(n + 1)'],

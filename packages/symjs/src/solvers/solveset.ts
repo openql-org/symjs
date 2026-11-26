@@ -28,6 +28,7 @@ import { asNumerDenom, asRealImag } from '../core/methods';
 import { integerLog } from '../core/numberutils';
 import { compareKeys, sortKey } from '../printing/sortkey';
 import { Eq, Ne } from '../core/logic';
+import { isExpr, splitVariadic, type Variadic } from '../core/variadic';
 
 /**
  * Tests whether substitution at a point keeps every subexpression finite.
@@ -307,7 +308,18 @@ export function nonlinsolve(system: readonly ExprLike[], symbols: readonly Expr[
  * @returns Tuples in variable order, or the solution set when requested.
  * @see SymPy `sympy.solvers.solveset.nonlinsolve`
  */
-export function nonlinsolve(system: readonly ExprLike[], targets: readonly Expr[], options?: { asSet: true }): SetExpr | Expr[][] {
+/**
+ * Solves a nonlinear system over the complex numbers, with the unknowns as separate arguments
+ * (SymPy `nonlinsolve(system, *symbols)`).
+ *
+ * @param system - The target system of equations.
+ * @param symbols - The unknowns in the desired order.
+ * @returns Tuples in variable order.
+ * @see SymPy `sympy.solvers.solveset.nonlinsolve`
+ */
+export function nonlinsolve(system: readonly ExprLike[], ...symbols: Expr[]): Expr[][];
+export function nonlinsolve(system: readonly ExprLike[], ...args: Variadic<Expr, { asSet: true }>): SetExpr | Expr[][] {
+  const [targets, options] = splitVariadic(args, isExpr);
   if (system.length === 1 && targets.length === 1) {
     const target = at(targets, 0);
     const equation = sympify(at(system, 0));

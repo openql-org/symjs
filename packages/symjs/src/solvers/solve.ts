@@ -48,6 +48,7 @@ import { asNumerDenom, asRealImag, isConstantTruth, isPolynomial } from '../core
 import { expandFunc } from '../functions/special/special';
 import { perfectPower } from '../ntheory/factor';
 import { powdenest } from '../simplify/powsimp';
+import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
 const isZeroE = (e: Expr): boolean => {
   if (e instanceof Rational) return e.isZero;
@@ -1880,7 +1881,19 @@ export function solveUndeterminedCoeffs(e: ExprLike, coeffs: readonly Expr[], sy
  * @returns Assignments in coefficient order.
  * @see SymPy `sympy.solvers.solvers.solve_undetermined_coeffs`
  */
-export function solveUndeterminedCoeffs(e: ExprLike, coeffs: readonly Expr[], symsIn: readonly Sym[] = [], options?: { strict: true }): Expr[][] | NoMatchResult {
+/**
+ * Solves for the coefficients that make an expression vanish identically in the unknowns, given as
+ * separate arguments (SymPy `solve_undetermined_coeffs(equ, coeffs, *syms)`).
+ *
+ * @param e - The expression to evaluate.
+ * @param coeffs - The coefficients in the order of the corresponding unknowns.
+ * @param syms - The unknowns in the desired order.
+ * @returns The coefficient solutions.
+ * @see SymPy `sympy.solvers.solvers.solve_undetermined_coeffs`
+ */
+export function solveUndeterminedCoeffs(e: ExprLike, coeffs: readonly Expr[], ...syms: Sym[]): Expr[][];
+export function solveUndeterminedCoeffs(e: ExprLike, coeffs: readonly Expr[], ...args: Variadic<Sym, { strict: true }>): Expr[][] | NoMatchResult {
+  const [symsIn, options] = splitVariadic(args, isSym);
   if (!coeffs.every((v) => v instanceof Sym)) {
     const targets = coeffs.map((v, i): [Expr, Sym] => [v, new Dummy(`c${i}`)]);
     const replaced = targets.reduce((f, [v, d]) => replaceTarget(f, v, d), asEquation(e));

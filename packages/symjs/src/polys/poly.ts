@@ -371,6 +371,14 @@ export function rootsDict(ex: ExprLike, x: Sym, opts: RootOptions & { multiple?:
   return ordered([...m.keys()]).flatMap((r) => Array.from({ length: getOrThrow(m, r) }, () => r));
 }
 
+/** The generator of a polynomial in one generator (SymPy roots without a generator). */
+function onlyGenerator(ex: ExprLike): Sym {
+  const free = [...sympify(ex).freeSymbols()];
+  const [x] = free;
+  if (free.length !== 1 || !(x instanceof Sym)) throw new PolynomialError('roots: give the generator of a polynomial that is not in exactly one symbol');
+  return x;
+}
+
 /**
  * The roots of a univariate polynomial in radicals, with their
  * multiplicities. Roots that have no expression in radicals are left out (see
@@ -398,7 +406,27 @@ export function rootsDict(ex: ExprLike, x: Sym, opts: RootOptions & { multiple?:
  * roots(ex`x**2 - 1`, x, { multiple: true }); // => [-1, 1]
  * ```
  */
-export function rootsInRadicals(ex: ExprLike, x: Sym, opts: RootOptions & { multiple: true }): Expr[];
+export function rootsInRadicals(ex: ExprLike, x: Sym | undefined, opts: RootOptions & { multiple: true }): Expr[];
+/**
+ * The roots of a univariate polynomial in radicals with their multiplicities, its generator found as
+ * in SymPy's `roots(f)`.
+ *
+ * @param ex - A polynomial expression in one generator.
+ * @param opts - Controls `multiple` (multiple).
+ * @throws PolynomialError when the expression is not a polynomial in exactly one generator.
+ * @see SymPy `sympy.polys.polyroots.roots`
+ */
+export function rootsInRadicals(ex: ExprLike, opts: RootOptions & { multiple: true }): Expr[];
+/**
+ * The roots of a univariate polynomial in radicals with their multiplicities, its generator found as
+ * in SymPy's `roots(f)`.
+ *
+ * @param ex - A polynomial expression in one generator.
+ * @param opts - Controls `multiple` (multiple).
+ * @throws PolynomialError when the expression is not a polynomial in exactly one generator.
+ * @see SymPy `sympy.polys.polyroots.roots`
+ */
+export function rootsInRadicals(ex: ExprLike, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
 /**
  * The roots of a univariate polynomial in radicals, with their
  * multiplicities. Roots that have no expression in radicals are left out (see
@@ -409,8 +437,10 @@ export function rootsInRadicals(ex: ExprLike, x: Sym, opts: RootOptions & { mult
  * @param opts - Controls `multiple` (multiple).
  * @see SymPy `sympy.polys.polyroots.roots`
  */
-export function rootsInRadicals(ex: ExprLike, x: Sym, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
-export function rootsInRadicals(ex: ExprLike, x: Sym, opts: RootOptions & { multiple?: boolean } = {}): ExprMap<number> | Expr[] {
+export function rootsInRadicals(ex: ExprLike, x?: Sym, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
+export function rootsInRadicals(ex: ExprLike, xOrOpts?: Sym | (RootOptions & { multiple?: boolean }), optsIn: RootOptions & { multiple?: boolean } = {}): ExprMap<number> | Expr[] {
+  const x = xOrOpts instanceof Sym ? xOrOpts : onlyGenerator(ex);
+  const opts = xOrOpts instanceof Sym || xOrOpts === undefined ? optsIn : xOrOpts;
   // SymPy roots leaves out the factors without roots in radicals (strict raises instead)
   const { multiple, ...rest } = opts;
   const options: FindRootOptions = { ...rest, omitUnsolvable: true };

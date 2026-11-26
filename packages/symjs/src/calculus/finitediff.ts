@@ -13,6 +13,7 @@ import { SubsNode } from '../core/subsnode';
 import { add, mul, pow, sympify } from '../core/ops';
 import { freeSymbols, rebuild, subs } from '../core/traverse';
 import { derivative as impl_derivative } from '../core/undef';
+import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
 /**
  * Fornberg weights: delta[m][n][nu] for derivative order m using the first n+1 points.
@@ -167,14 +168,17 @@ function replaceSubs(e: Expr, points: ExprLike | readonly ExprLike[], wrt: Sym |
   return r;
 }
 
+const isSymbolOrCount = (v: unknown): v is Sym | number => isSym(v) || typeof v === 'number';
+
 /**
  * The
  * derivative of expr with respect to the symbols (a symbol and a count, or
  * several symbols), with every derivative replaced by a finite difference.
  *
  * @param ex - The expression to transform.
- * @param symbols - The differentiation variables with optional repetition counts.
- * @param opts - `points` gives the stencil or spacing, `x0` its center, and `wrt` the variable to discretize.
+ * @param args - The differentiation variables with optional repetition counts (an array, or separate
+ *   arguments as in SymPy), then the options: `points` gives the stencil or spacing, `x0` its center,
+ *   and `wrt` the variable to discretize.
  * @returns The finite-difference approximation.
  * @throws RangeError when a multiplicity has no preceding variable or the differentiation variable is ambiguous.
  * @see SymPy `sympy.calculus.finite_diff.differentiate_finite`
@@ -183,9 +187,11 @@ function replaceSubs(e: Expr, points: ExprLike | readonly ExprLike[], wrt: Sym |
  * import { differentiateFinite, ex, expand, symbols } from '@symjs/symjs';
  *
  * differentiateFinite(ex`x**2`, [symbols('x')[0]]).expand(); // => 2*x
+ * differentiateFinite(ex`x**2`, symbols('x')[0]).expand(); // => 2*x
  * ```
  */
-export function differentiateFinite(ex: ExprLike, symbols: readonly (Sym | number)[] = [], opts: { points?: ExprLike | readonly ExprLike[]; x0?: ExprLike; wrt?: Sym } = {}): Expr {
+export function differentiateFinite(ex: ExprLike, ...args: Variadic<Sym | number, { points?: ExprLike | readonly ExprLike[]; x0?: ExprLike; wrt?: Sym }>): Expr {
+  const [symbols, opts = {}] = splitVariadic(args, isSymbolOrCount);
   const e = sympify(ex);
   const points = opts.points ?? 1;
   const vc: [Expr, number][] = [];

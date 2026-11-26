@@ -21,6 +21,7 @@ import { cancel, fraction } from './rational';
 import { at, defined, expectType, first, last } from '../core/guard';
 import { lcm as ilcm } from '../core/numbers';
 import { compareKeys, sortKey } from '../printing/sortkey';
+import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
 const isZero = (e: Expr) => e instanceof Rational && e.isZero;
 
@@ -184,8 +185,7 @@ function minimalSolution(eqs: readonly Expr[], vars: readonly Sym[]): Map<string
  *
  * @param exprIn - The input expression.
  * @param G - A Gröbner basis of the prime ideal.
- * @param generators - The polynomial generators in order.
- * @param opts - `order` sets the monomial order, `domain` the coefficient domain and `quick` the search strategy.
+ * @param args - The generators (an array, or separate arguments as in SymPy), then the options (`order`, `quick`, `domain`).
  * @returns An equivalent reduced fraction.
  * @throws RangeError when finite-field reduction requires a univariate basis or the ideal does not support the requested reduction.
  * @see SymPy `sympy.simplify.ratsimp.ratsimpmodprime`
@@ -196,7 +196,8 @@ function minimalSolution(eqs: readonly Expr[], vars: readonly Sym[]): Map<string
  * ratsimpmodprime(ex`x**2`, [ex`x**2 - 1`], [symbols('x')[0]]); // => 1
  * ```
  */
-export function ratsimpmodprime(exprIn: ExprLike, G: readonly ExprLike[], generators: readonly Sym[] = [], opts: { order?: MonomialOrder; quick?: boolean; domain?: string } = {}): Expr {
+export function ratsimpmodprime(exprIn: ExprLike, G: readonly ExprLike[], ...args: Variadic<Sym, { order?: MonomialOrder; quick?: boolean; domain?: string }>): Expr {
+  const [generators, opts = {}] = splitVariadic(args, isSym);
   const order = opts.order ?? 'grevlex';
   const quick = opts.quick ?? true;
   const Gs = G.map(sympify);

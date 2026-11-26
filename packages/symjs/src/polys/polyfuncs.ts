@@ -33,13 +33,14 @@ function elementary(gens: readonly Expr[], k: number): Expr {
   return add(...terms);
 }
 
+const isSymList = (v: unknown): v is readonly Sym[] => Array.isArray(v);
+
 /**
  * Symmetric part in terms of s1, s2, ... and the non-symmetric remainder.
  * Returns [symmetric, remainder, [(s_k, e_k)]].
  *
  * @param fIn - Polynomial to operate on.
- * @param gensIn - Polynomial generators in the desired order.
- * @param symbols - Symbols naming the generators, in order.
+ * @param args - The generators (an array, or separate arguments as in SymPy `symmetrize(F, *gens)`); with an array, an array of symbols naming the elementary polynomials may follow.
  * @returns Symmetric part in terms of s1, s2,.
  * @throws RangeError when there are too few replacement symbols.
  * @see SymPy `sympy.polys.polyfuncs.symmetrize`
@@ -51,7 +52,9 @@ function elementary(gens: readonly Expr[], k: number): Expr {
  * symmetrize(ex`x**2 + y**2`); // => [s1**2 - 2*s2, 0, [[s1, x + y], [s2, x*y]]]
  * ```
  */
-export function symmetrize(fIn: ExprLike, gensIn: readonly Sym[] = [], symbols?: readonly Sym[]): [Expr, Expr, [Sym, Expr][]] {
+export function symmetrize(fIn: ExprLike, ...args: (Sym | readonly Sym[] | undefined)[]): [Expr, Expr, [Sym, Expr][]] {
+  const [first, second] = args;
+  const [gensIn, symbols] = isSymList(first) && (second === undefined || isSymList(second)) ? [first, second] : [args.flatMap((a) => (isSymList(a) ? a : a === undefined ? [] : [a])), undefined];
   const fe = sympify(fIn);
   const gens = gensIn.length ? [...gensIn] : sortGens([...fe.freeSymbols()]);
   const n = gens.length;

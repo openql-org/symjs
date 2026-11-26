@@ -20,6 +20,7 @@ import { Poly, sortGens, type PolyConstructionOptions } from './sympoly';
 import { matrixFglmBasis, type FglmRing } from './fglmtools';
 import type { OrderLike, PolyRing } from './rings';
 import { ComputationFailed } from './polyerrors';
+import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
 /** A supported monomial order for Gröbner basis calculations. */
 export type MonomialOrder = 'lex' | 'grlex' | 'grevlex';
@@ -413,6 +414,21 @@ function clearDenoms(g: SP, vars: readonly Expr[], overQQ: boolean): SP {
   return out;
 }
 
+/**
+ * The generators and options of SymPy's `groebner(F, *gens, order=...)`: the generators as an array
+ * followed by the order and the options, or as separate arguments followed by options with `order`.
+ */
+export type GroebnerArgs = Variadic<Sym, GroebnerOptions & { order?: MonomialOrder }> | [gens: readonly Sym[], order: MonomialOrder, opts?: GroebnerOptions];
+
+const hasPositionalOrder = (args: GroebnerArgs): args is [readonly Sym[], MonomialOrder, GroebnerOptions?] => typeof args[1] === 'string';
+
+/** The generators, order and options of {@link GroebnerArgs}. @internal */
+export function groebnerArgs(args: GroebnerArgs): [Sym[], MonomialOrder, GroebnerOptions] {
+  if (hasPositionalOrder(args)) return [[...args[0]], args[1], args[2] ?? {}];
+  const [gens, { order = 'lex', ...opts } = {}] = splitVariadic(args, isSym);
+  return [gens, order, opts];
+}
+
 /** Reduced Groebner basis of polynomials (SymPy groebner). */
 export function groebner(F: readonly ExprLike[], generators: readonly Sym[], order: MonomialOrder = 'lex', opts: GroebnerOptions = {}, coefficientBasis?: CoefficientGroebner): GroebnerBasis {
   if (opts.method !== undefined && !['buchberger', 'f5b'].includes(opts.method)) throw new RangeError(`unknown Gröbner basis method: ${opts.method}`);
@@ -471,8 +487,7 @@ impl.polyReduce = (f, g, gens) => {
  *
  * @param f - Polynomial to operate on.
  * @param G - Basis polynomials.
- * @param gens - Polynomial generators in the desired order.
- * @param order - Monomial order used to compare terms.
+ * @param args - The generators in the desired order and the monomial order: `[x, y], 'grevlex'`, or as in SymPy `x, y, { order: 'grevlex' }`.
  * @returns The quotient list and remainder.
  * @see SymPy `sympy.polys.polytools.reduced`
  * @remarks SymPy returns `([2*x, 1], x**2 + y**2 + y)` with tuples for the fixed-length groups.
@@ -482,9 +497,11 @@ impl.polyReduce = (f, g, gens) => {
  *
  * const [x, y] = symbols('x y');
  * reduced(ex`2*x**4 - x**2 + y**3 + y**2`, [ex`x**3 - x`, ex`y**3 - y`], [x, y]); // => [[2*x, 1], x**2 + y**2 + y]
+ * reduced(ex`2*x**4 - x**2 + y**3 + y**2`, [ex`x**3 - x`, ex`y**3 - y`], x, y); // => [[2*x, 1], x**2 + y**2 + y]
  * ```
  */
-export function reduced(f: ExprLike, G: readonly ExprLike[], gens: readonly Sym[], order: MonomialOrder = 'lex'): [Expr[], Expr] {
+export function reduced(f: ExprLike, G: readonly ExprLike[], ...args: GroebnerArgs): [Expr[], Expr] {
+  const [gens, order] = groebnerArgs(args);
   const [qs, r] = divide(
     fromExpr(sympify(f), gens),
     G.map((g) => fromExpr(sympify(g), gens)),
@@ -504,11 +521,11 @@ export function leadingMonomial(f: ExprLike, gens: readonly Sym[], order: Monomi
  * Does the system F have finitely many solutions?
  *
  * @param F - Input polynomials.
- * @param gens - Polynomial generators in the desired order.
- * @param order - Monomial order used to compare terms.
+ * @param args - The generators in the desired order and the monomial order: `[x, y], 'grevlex'`, or as in SymPy `x, y, { order: 'grevlex' }`.
  * @returns Whether the ideal has dimension zero.
  * @see SymPy `sympy.polys.polytools.is_zero_dimensional`
  */
-export function isZeroDimensional(F: readonly ExprLike[], gens: readonly Sym[], order: MonomialOrder = 'lex'): boolean {
+export function isZeroDimensional(F: readonly ExprLike[], ...args: GroebnerArgs): boolean {
+  const [gens, order] = groebnerArgs(args);
   return groebner(F, gens, order).isZeroDimensional;
 }

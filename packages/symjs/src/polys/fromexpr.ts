@@ -12,6 +12,7 @@ import type { Expr, ExprLike } from '../core/nodes';
 import { Dummy } from '../core/nodes';
 import { add, mul, sympify } from '../core/ops';
 import { Poly, PolificationFailed, inferDomain } from './sympoly';
+import { isExpr, splitVariadic, type Variadic } from '../core/variadic';
 
 /** The options SymPy returns with a polynomial: generators and domain. */
 export interface PolyOptions {
@@ -25,12 +26,12 @@ export interface PolyOptions {
  * Converts an expression to a polynomial and determines its generators and coefficient domain.
  *
  * @param expr - Expression to convert.
- * @param gens - Polynomial generators in the desired order.
- * @param opts - Controls `domain` (the coefficient domain).
+ * @param args - The generators (an array, or separate arguments as in SymPy), then the options (`domain`).
  * @returns The polynomial and resolved options.
  * @see SymPy `sympy.polys.polytools.poly_from_expr`
  */
-export function polyFromExpr(expr: ExprLike, gens: readonly Expr[] = [], opts: { domain?: string } = {}): [Poly, PolyOptions] {
+export function polyFromExpr(expr: ExprLike, ...args: Variadic<Expr, { domain?: string }>): [Poly, PolyOptions] {
+  const [gens, opts = {}] = splitVariadic(args, isExpr);
   const p = Poly.from(expr, gens.length ? gens : undefined, opts);
   return [p, { gens: [...p.gens], domain: p.domain }];
 }
@@ -39,13 +40,13 @@ export function polyFromExpr(expr: ExprLike, gens: readonly Expr[] = [], opts: {
  * Converts several expressions using shared generators and a single coefficient domain.
  *
  * @param exprs - Expressions to convert, with a common generator order.
- * @param gens - Polynomial generators in the desired order.
- * @param opts - Controls `domain` (the coefficient domain).
+ * @param args - The generators (an array, or separate arguments as in SymPy), then the options (`domain`).
  * @returns The polynomial list and resolved options.
  * @throws PolificationFailed when the input cannot be converted to polynomial form.
  * @see SymPy `sympy.polys.polytools.parallel_poly_from_expr`
  */
-export function parallelPolyFromExpr(exprs: readonly ExprLike[], gens: readonly Expr[] = [], opts: { domain?: string } = {}): [Poly[], PolyOptions] {
+export function parallelPolyFromExpr(exprs: readonly ExprLike[], ...args: Variadic<Expr, { domain?: string }>): [Poly[], PolyOptions] {
+  const [gens, opts = {}] = splitVariadic(args, isExpr);
   const es = exprs.map((e) => sympify(e));
   // common generators: those of the polynomial of all expressions together
   const g = gens.length ? [...gens] : [...Poly.from(add(...es.map((e, i) => mul(e, new Dummy(`w${i}`)))), undefined).gens.filter((v) => !(v instanceof Dummy))];

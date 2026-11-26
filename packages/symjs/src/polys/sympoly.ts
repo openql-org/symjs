@@ -17,6 +17,7 @@ import type { NoMatchResult } from '../core/truth';
 import { NoMatch, isNoMatch } from '../core/truth';
 import { asContentPrimitive, asRealImag, isPolynomial } from '../core/methods';
 import { at, defined, expectType, first, getOrThrow, pair } from '../core/guard';
+import { isExpr, splitVariadic, type Variadic } from '../core/variadic';
 import { isIntegerQ, isPositive, isReal } from '../core/assumptions';
 import { factorModP } from './zassenhaus';
 import type { ExprLike } from '../core/nodes';
@@ -3403,7 +3404,18 @@ export function factorListExpr(e: Expr, gens: readonly Expr[] | undefined, opts:
  * @see SymPy `sympy.polys.polytools.factor_list`
  */
 export function factorListExpr(e: Expr, gens?: readonly Expr[], opts?: FactorListOptions): FactorList | FactorListFrac;
-export function factorListExpr(e: Expr, gens: readonly Expr[] = [], opts: FactorListOptions = {}): FactorList | FactorListFrac {
+/**
+ * Factors an expression into its content and irreducible factors with multiplicities, with the
+ * generators as separate arguments (SymPy `factor_list(f, *gens)`).
+ *
+ * @param e - Expression to convert.
+ * @param gens - Polynomial generators in the desired order.
+ * @returns The content and the factors with their multiplicities.
+ * @see SymPy `sympy.polys.polytools.factor_list`
+ */
+export function factorListExpr(e: Expr, ...gens: Expr[]): FactorList;
+export function factorListExpr(e: Expr, ...args: Variadic<Expr, FactorListOptions>): FactorList | FactorListFrac {
+  const [gens, opts = {}] = splitVariadic(args, isExpr);
   const [numer, denom] = fraction(together(e));
   if (opts.gaussian) {
     const [cp, fp] = factorListOverGaussian(numer, gens);
@@ -3944,7 +3956,7 @@ export function degree(f: Poly | ExprLike, gen?: Expr | number): number {
  *
  * @param f - Dividend polynomial.
  * @param g - Divisor polynomial.
- * @param gens - Polynomial generators in the desired order.
+ * @param gensIn - Polynomial generators in the desired order, as an array or separate arguments (SymPy `div(f, g, *gens)`).
  * @returns The quotient and remainder.
  * @throws PolynomialError when the inputs cannot be expressed as polynomials in a common generator.
  * @see SymPy `sympy.polys.polytools.div`
@@ -3956,10 +3968,11 @@ export function degree(f: Poly | ExprLike, gen?: Expr | number): number {
  * div(ex`x**2 + 1`, ex`2*x - 4`); // => [x/2 + 1, 5]
  * ```
  */
-export function polyDiv(f: Poly | ExprLike, g: Poly | ExprLike, gens?: readonly Expr[]): [Expr, Expr] {
+export function polyDiv(f: Poly | ExprLike, g: Poly | ExprLike, ...gensIn: (Expr | readonly Expr[])[]): [Expr, Expr] {
   const a = toExpr(f);
   const b = toExpr(g);
-  const v = gens ?? varsFor(a, b);
+  const gens = gensIn.flat();
+  const v = gens.length ? gens : varsFor(a, b);
   if (v.length === 0) throw new PolynomialError('div: polynomials in some generator expected');
   const [q, r] = Poly.from(a, v).div(Poly.from(b, v));
   return [q.asExpr(), r.asExpr()];
@@ -4131,12 +4144,19 @@ function rationalResultant(left: UPoly, right: UPoly): Rational {
   return S.Zero;
 }
 
+/** The first generator of the polynomial of an expression (SymPy uses it when no generator is given). */
+function firstGenerator(e: Expr): Sym {
+  const [x] = Poly.from(e).gens;
+  if (!(x instanceof Sym)) throw new PolynomialError('a polynomial in a symbol is required');
+  return x;
+}
+
 /**
  * Eliminates the variable using the pseudo-remainder sequence of the two polynomials.
  *
  * @param f - Polynomial to operate on.
  * @param g - Second polynomial operand.
- * @param x - Polynomial generator.
+ * @param xIn - Polynomial generator (default: the first generator of `f + g`).
  * @returns The resultant with respect to the elimination variable.
  * @see SymPy `sympy.polys.polytools.resultant`
  * @example
@@ -4147,7 +4167,8 @@ function rationalResultant(left: UPoly, right: UPoly): Rational {
  * resultant(ex`x**2 + 1`, ex`x**2 - 1`, x); // => 4
  * ```
  */
-export function resultant(f: ExprLike, g: ExprLike, x: Sym): Expr {
+export function resultant(f: ExprLike, g: ExprLike, xIn?: Sym): Expr {
+  const x = xIn ?? firstGenerator(add(sympify(f), sympify(g)));
   let a = Poly.from(f, [x]);
   let b = Poly.from(g, [x]);
   if (a.isZero || b.isZero) return S.Zero;
@@ -4180,7 +4201,7 @@ export function resultant(f: ExprLike, g: ExprLike, x: Sym): Expr {
  * Computes the discriminant of the polynomial.
  *
  * @param f - Polynomial to operate on.
- * @param x - Polynomial generator.
+ * @param xIn - Polynomial generator (default: the first generator of `f`).
  * @returns The discriminant value.
  * @see SymPy `sympy.polys.polytools.discriminant`
  * @example
@@ -4191,7 +4212,8 @@ export function resultant(f: ExprLike, g: ExprLike, x: Sym): Expr {
  * discriminant(ex`x**2 + 2*x + 3`, x); // => -8
  * ```
  */
-export function discriminant(f: ExprLike, x: Sym): Expr {
+export function discriminant(f: ExprLike, xIn?: Sym): Expr {
+  const x = xIn ?? firstGenerator(sympify(f));
   const p = Poly.from(f, [x]);
   const n = p.degree();
   const r = resultant(p.asExpr(), diff(p.asExpr(), x), x);
@@ -4270,6 +4292,9 @@ export function formalCoefficientDomain(coeffs: readonly Expr[]): string | undef
   return gens.size ? `${rational ? 'QQ' : 'ZZ'}[${sortGens([...gens.values()]).map(str).join(',')}]` : undefined;
 }
 
+/** Options of {@link factor}. */
+export type FactorOptions = PolynomialDomainOptions & { deep?: boolean; gaussian?: boolean; fraction?: boolean; gens?: readonly Expr[]; expand?: boolean };
+
 /**
  * Factors an expression into irreducibles over the rationals, or over the domain
  * the options select. To factor an integer into primes, use `factorint`.
@@ -4278,10 +4303,10 @@ export function formalCoefficientDomain(coeffs: readonly Expr[]): string | undef
  * sums are factored as polynomials, so large or symbolic exponents are kept.
  *
  * @param ex - The expression to factor.
- * @param opts - The coefficient domain (`modulus`, `extension`, `gaussian`,
- *   `domain`), `deep` to factor subexpressions, `fraction: false` to keep
- *   rational expressions apart, `gens` to factor as a polynomial in the given
- *   generators.
+ * @param args - The generators to factor as a polynomial in (an array, or separate arguments as in
+ *   SymPy's `factor(f, x, y)`), then the options: the coefficient domain (`modulus`, `extension`,
+ *   `gaussian`, `domain`), `deep` to factor subexpressions, `fraction: false` to keep rational
+ *   expressions apart, `gens` for the generators.
  * @returns The factored expression.
  * @throws OptionError when `modulus` and `domain` are both given.
  * @see SymPy `sympy.polys.polytools.factor`
@@ -4292,6 +4317,7 @@ export function formalCoefficientDomain(coeffs: readonly Expr[]): string | undef
  * factor(ex`2*x**5 + 2*x**4*y + 4*x**3 + 4*x**2*y + 2*x + 2*y`); // => 2*(x + y)*(x**2 + 1)**2
  * factor(ex`x**2 + 1`); // => x**2 + 1
  * factor(ex`x**2 + 1`, { modulus: 2 }); // => (x + 1)**2
+ * factor(ex`x**2*y - y`, ex`x`); // => y*(x - 1)*(x + 1)
  * factor(ex`x**2 + 1`, { gaussian: true }); // => (x - I)*(x + I)
  * factor(ex`x**2 - 2`, { extension: sqrt(2) }); // => (x - sqrt(2))*(x + sqrt(2))
  * factor(ex`(x**2 - 1)/(x**2 + 4*x + 4)`); // => (x - 1)*(x + 1)/(x + 2)**2
@@ -4299,7 +4325,9 @@ export function formalCoefficientDomain(coeffs: readonly Expr[]): string | undef
  * factor(ex`5*x + 3*exp(2 - 7*x)`, { deep: true, fraction: false }); // => 5*x + 3*exp(2)*exp(-7*x)
  * ```
  */
-export function factor(ex: ExprLike, opts: PolynomialDomainOptions & { deep?: boolean; gaussian?: boolean; fraction?: boolean; gens?: readonly Expr[]; expand?: boolean } = {}): Expr {
+export function factor(ex: ExprLike, ...args: Variadic<Expr, FactorOptions>): Expr {
+  const [gens, given = {}] = splitVariadic(args, isExpr);
+  const opts: FactorOptions = gens.length ? { ...given, gens } : given;
   const e = sympify(ex);
   if (e instanceof Concrete && e.kind2 === 'Sum') return factorConcreteSum(e, factor);
   if (e instanceof Rel) return new Rel(e.op, factor(e.lhs, opts), factor(e.rhs, opts));

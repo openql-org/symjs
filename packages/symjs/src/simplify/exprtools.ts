@@ -17,6 +17,7 @@ import { Concrete } from '../concrete/node';
 import { Dummy } from '../core/nodes';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
 import { at, cast, first, getOrThrow } from '../core/guard';
+import { isExpr, splitVariadic, type Variadic } from '../core/variadic';
 
 const isNumber = (e: Expr): e is Rational | Float => e instanceof Rational || e instanceof Float;
 const isOneE = (e: Expr) => e instanceof Rational && e.isOne;
@@ -495,8 +496,7 @@ function factorsExpr(f: Map<string, [Expr, Expr]>): Expr {
  * Collect terms sharing a numeric (or given) factor.
  *
  * @param exprIn - The input expression.
- * @param varsIn - The vars in.
- * @param opts - `numbers` enables collection of numeric constants.
+ * @param args - The terms to collect (an array, or separate arguments as in SymPy), then the options (`numbers`).
  * @returns The sum grouped by common constant factors.
  * @see SymPy `sympy.simplify.radsimp.collect_const`
  * @example
@@ -507,7 +507,8 @@ function factorsExpr(f: Map<string, [Expr, Expr]>): Expr {
  * collectConst(ex`x - y - z`); // => x - (y + z)
  * ```
  */
-export function collectConst(exprIn: ExprLike, varsIn: readonly Expr[] = [], opts: { numbers?: boolean } = {}): Expr {
+export function collectConst(exprIn: ExprLike, ...args: Variadic<Expr, { numbers?: boolean }>): Expr {
+  const [varsIn, opts = {}] = splitVariadic(args, isExpr);
   let expr = sympify(exprIn);
   const numbers = opts.numbers ?? true;
   if (!(expr instanceof Add)) return expr;

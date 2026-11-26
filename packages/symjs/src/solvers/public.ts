@@ -29,7 +29,7 @@ import { _linsolve } from '../polys/matrices/linsolve';
  * @remarks SymPy returns `Matrix([[c, 0, 1], [0, 1, 1], [1, -1, 0]])`.
  *
  * @param eqs - The equations to solve simultaneously.
- * @param syms - The unknowns in the desired order.
+ * @param symsIn - The unknowns in the desired order, as an array or separate arguments (SymPy `linear_eq_to_matrix(equations, *symbols)`).
  * @returns The coefficient matrix and the right-hand-side column.
  * @throws NonlinearError when an equation is nonlinear in the unknowns.
  * @throws RangeError when the unknown list is empty or contains duplicates.
@@ -46,7 +46,8 @@ import { _linsolve } from '../polys/matrices/linsolve';
  * //   [1, -1, 0]])
  * ```
  */
-export function linearEqToMatrix(eqs: readonly ExprLike[], syms: readonly Sym[]): [Matrix, Matrix] {
+export function linearEqToMatrix(eqs: readonly ExprLike[], ...symsIn: (Sym | readonly Sym[])[]): [Matrix, Matrix] {
+  const syms = symsIn.flat();
   if (!syms.length) throw new RangeError('linearEqToMatrix: symbols are required');
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linearEqToMatrix: duplicate symbols');
   const rows = eqs.map((eq) => {
@@ -124,7 +125,7 @@ export function linsolveAugmented(augmented: Matrix, syms: readonly Sym[]): Expr
  * Solves an augmented linear system, retaining assignments for determined variables.
  *
  * @param augmented - The matrix of coefficients followed by the right-hand side.
- * @param syms - The unknowns in the desired order.
+ * @param symsIn - The unknowns in the desired order, as an array or separate arguments (SymPy `solve_linear_system(system, *symbols)`).
  * @returns A map assigning solved variables, or `EmptySet` for an inconsistent system.
  * @see SymPy `sympy.solvers.solvers.solve_linear_system`
  * @example
@@ -135,7 +136,8 @@ export function linsolveAugmented(augmented: Matrix, syms: readonly Sym[]): Expr
  * solveLinearSystem(Matrix.of([[1, 4, 2], [-2, 1, 14]]), [x, y]); // => {x: -6, y: 2}
  * ```
  */
-export function solveLinearSystem(augmented: Matrix, syms: readonly Sym[]): Map<Sym, Expr> | typeof EmptySet {
+export function solveLinearSystem(augmented: Matrix, ...symsIn: (Sym | readonly Sym[])[]): Map<Sym, Expr> | typeof EmptySet {
+  const syms = symsIn.flat();
   const result = linsolveAugmented(augmented, syms);
   return Array.isArray(result) ? new Map(syms.flatMap((s, i): [Sym, Expr][] => at(result, i).equals(s) ? [] : [[s, at(result, i)]])) : result;
 }

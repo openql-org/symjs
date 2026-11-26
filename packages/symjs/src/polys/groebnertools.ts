@@ -14,7 +14,7 @@
 
 import { at, defined } from '../core/guard';
 import { Dummy } from '../core/nodes';
-import type { Expr, ExprLike, Sym } from '../core/nodes';
+import type { Expr, ExprLike } from '../core/nodes';
 import { groundGcd, groundLcm, groundQuo } from './compatibility';
 import { monomialDivides, monomialLcm, monomialLdiv, monomialMul } from './monomial';
 import type { MonomialKey } from './orderings';
@@ -24,7 +24,7 @@ import { PolyRing } from './rings';
 import { GF } from './domains/finitefield';
 import { constructDomain } from './constructor';
 import { Poly } from './sympoly';
-import { GroebnerBasis, groebner, type GroebnerOptions, type MonomialOrder } from './groebner';
+import { GroebnerBasis, groebner, groebnerArgs, type GroebnerArgs } from './groebner';
 
 /** A signature: a monomial and the index of an input polynomial. */
 export type Signature = readonly [Monom, number];
@@ -525,9 +525,9 @@ export function groebnerInRing(seq: readonly PolyElement[], ring: PolyRing, meth
  * Computes a reduced Gröbner basis using the supplied coefficient domain when specified.
  *
  * @param F - Input polynomials.
- * @param gens - Polynomial generators in the desired order.
- * @param order - Monomial order used to compare terms.
- * @param opts - Coefficient-domain settings, the basis `method`, and `polys` to yield polynomial objects.
+ * @param args - The generators in the desired order, the monomial order and the options (coefficient-domain
+ *   settings, the basis `method`, and `polys` to yield polynomial objects): `[x, y], 'grevlex', opts`, or as
+ *   in SymPy `x, y, { order: 'grevlex', ...opts }`.
  * @returns The basis polynomials.
  * @see SymPy `sympy.polys.polytools.groebner`
  * @example
@@ -536,9 +536,11 @@ export function groebnerInRing(seq: readonly PolyElement[], ring: PolyRing, meth
  *
  * const [x, y] = symbols('x y');
  * groebner([ex`x*y - 2*y`, ex`-x**2 + 2*y**2`], [x, y]).exprs; // => [x**2 - 2*y**2, x*y - 2*y, y**3 - 2*y]
+ * groebner([ex`x*y - 2*y`, ex`-x**2 + 2*y**2`], x, y, { order: 'grevlex' }).exprs; // => [y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]
  * ```
  */
-export function groebnerWithDomain(F: readonly ExprLike[], gens: readonly Sym[], order: MonomialOrder = 'lex', opts: GroebnerOptions = {}): GroebnerBasis {
+export function groebnerWithDomain(F: readonly ExprLike[], ...args: GroebnerArgs): GroebnerBasis {
+  const [gens, order, opts] = groebnerArgs(args);
   return groebner(F, gens, order, opts, (polys, generators, ordering, options) => {
     const extension = options.extension === true ? true : undefined;
     const domain = options.modulus === undefined ? options.domain ?? constructDomain(polys.flatMap((p) => p.coeffs()), { extension, field: options.field })[0]

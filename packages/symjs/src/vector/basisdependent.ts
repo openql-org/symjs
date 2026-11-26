@@ -24,7 +24,7 @@ import { add, mul, sympify } from '../core/ops';
 import { ExprMap } from '../core/exprmap';
 import { defined } from '../core/guard';
 import { Matrix } from '../matrices/matrix';
-import { factor } from '../polys/sympoly';
+import { factor, type FactorOptions } from '../polys/sympoly';
 import { trigsimp } from '../simplify/trigsimp';
 import type { TrigsimpOptions } from '../simplify/trigsimp';
 import { doit } from '../calculus/doit';
@@ -165,7 +165,7 @@ export abstract class BasisDependent extends ExtensionExpr {
    * @returns The vector or dyadic with factored coefficients.
    * @see SymPy `sympy.vector.basisdependent.BasisDependent.factor`
    */
-  factor(opts: Parameters<typeof factor>[1] = {}): Expr {
+  factor(opts: FactorOptions = {}): Expr {
     return this.mapComponents((v) => factor(v, opts));
   }
 

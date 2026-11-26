@@ -1669,12 +1669,34 @@ export class ConditionSet extends SetExpr {
  * @see SymPy `sympy.sets.sets.imageset`
  * @example
  * ```ts
- * import { Integers, ex, imageset } from '@symjs/symjs';
+ * import { Integers, Lambda, ex, imageset, symbols } from '@symjs/symjs';
+ *
+ * const [x] = symbols('x');
  * imageset(ex`x`, ex`5 - 2*x`, Integers); // => ImageSet(Lambda(x, 2*x + 1), Integers)
+ * imageset(Lambda(x, ex`5 - 2*x`), Integers); // => ImageSet(Lambda(x, 2*x + 1), Integers)
  * ```
  */
-export function imageSet(v: Expr, exprIn: ExprLike, base: SetExpr): SetExpr {
-  const expr = sympify(exprIn);
+export function imageSet(v: Expr, exprIn: ExprLike, base: SetExpr): SetExpr;
+/**
+ * The image of a set under a function of one variable, given as SymPy's `imageset(Lambda(x, f), set)`.
+ *
+ * @param lambda - The mapping.
+ * @param base - The domain of the mapping.
+ * @returns The set of all values the mapping attains.
+ * @throws RangeError when the mapping does not have exactly one variable.
+ * @see SymPy `sympy.sets.sets.imageset`
+ */
+export function imageSet(lambda: LambdaNode, base: SetExpr): SetExpr;
+export function imageSet(vIn: Expr, exprOrBase: ExprLike | SetExpr, baseIn?: SetExpr): SetExpr {
+  if (baseIn === undefined) {
+    if (!(vIn instanceof LambdaNode) || !(exprOrBase instanceof SetExpr)) throw new TypeError('imageset: give a variable, an expression and a set, or a Lambda and a set');
+    const [variable, ...others] = vIn.variables;
+    if (variable === undefined || others.length) throw new RangeError('imageset: the Lambda must have one variable');
+    return imageSet(variable, vIn.expr, exprOrBase);
+  }
+  if (exprOrBase instanceof SetExpr) throw new TypeError('imageset: the expression must not be a set');
+  const [v, base] = [vIn, baseIn];
+  const expr = sympify(exprOrBase);
   const r = setFunction(v, expr, base);
   if (r !== undefined && !(r instanceof ImageSet)) return r;
   const [v2, e2, b2] = r instanceof ImageSet ? [r.variable, r.expr, r.base] : [v, expr, base];

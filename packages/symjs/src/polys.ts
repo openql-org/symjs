@@ -39,6 +39,7 @@ export {
   sqfList,
   toRationalCoeffs,
 } from './polys/sympoly';
+export type { FactorOptions } from './polys/sympoly';
 
 export { rootsInRadicals as roots, type RootOptions } from './polys/poly';
 export { dictFromExpr, parallelDictFromExpr } from './polys/polyutils';
