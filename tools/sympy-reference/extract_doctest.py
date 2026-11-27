@@ -2034,6 +2034,27 @@ def write_corpus(dst, corpus, categories):
         (destination / obsolete).unlink(missing_ok=True)
 
 
+def uncollected_doctests(mod, finder):
+    """Docstring examples that DocTestFinder does not collect (functions replaced by a dispatch
+    decorator, dispatcher classes, functions defined inside functions), parsed from the source so that
+    every example with output in the module is extracted."""
+    try:
+        tree = ast.parse(inspect.getsource(mod))
+    except (OSError, TypeError, SyntaxError):
+        return []
+    collected = {inspect.cleandoc(t.docstring) for t in finder.find(mod) if t.docstring}
+    parser = doctest.DocTestParser()
+    out = []
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        doc = ast.get_docstring(node) or ""
+        if not doc or doc in collected or not any(ex.want.strip() for ex in parser.get_examples(doc)):
+            continue
+        out.append(parser.get_doctest(doc, {}, f"{mod.__name__}.{node.name}", getattr(mod, "__file__", None), node.lineno))
+    return out
+
+
 def main(dst, baseline_path=None, refresh=False, only=()):
     selected = {c for item in only for c in item.split(",") if c}
     categories = selected or set(MODULES.values())
@@ -2071,7 +2092,7 @@ def main(dst, baseline_path=None, refresh=False, only=()):
         except Exception:
             continue
         extra_public = subpackage_public(modname)
-        for test in finder.find(mod):
+        for test in finder.find(mod) + uncollected_doctests(mod, finder):
             # randomized algorithms (Schreier-Sims, random group elements) give reproducible receivers
             random.seed(0)
             sympy.core.random.seed(0)

@@ -41,6 +41,16 @@ class ExtractTests(unittest.TestCase):
                 audit = json.loads((directory / summary["auditFile"]).read_text())
                 self.assertEqual(audit["omitted"], omitted if name == "core" else [])
 
+    def test_examples_that_doctest_finder_misses_are_collected_from_the_source(self):
+        # dispatch-wrapped functions, dispatcher classes and nested functions keep their docstrings only in the source
+        finder = doctest.DocTestFinder(exclude_empty=True)
+        expected = {"sympy.calculus.accumulationbounds": {"_eval_is_ge": 3, "_eval_is_le": 3},
+                    "sympy.core.kind": {"KindDispatcher": 6}, "sympy.integrals.meijerint": {"_clean": 2}}
+        for module, names in expected.items():
+            tests = extract.uncollected_doctests(importlib.import_module(module), finder)
+            self.assertEqual({t.name.rsplit(".", 1)[1]: sum(bool(e.want.strip()) for e in t.examples) for t in tests}, names)
+        self.assertEqual(extract.uncollected_doctests(importlib.import_module("sympy.core.add"), finder), [])
+
     def test_serializes_hypergeometric_bases_and_differential_operators(self):
         from sympy.simplify.hyperexpand import FormulaCollection, Hyper_Function, G_Function, reduce_order_meijer
         from sympy.functions.special.hyper import HyperRep_power1
@@ -149,7 +159,8 @@ class ExtractTests(unittest.TestCase):
                 target = Path(tmp) / "doctest"
                 with patch.dict(extract.MODULES, {module: "test"}, clear=True), \
                         patch.object(extract, "ONLY", []), \
-                        patch.object(doctest.DocTestFinder, "find", return_value=tests):
+                        patch.object(doctest.DocTestFinder, "find", return_value=tests), \
+                        patch.object(extract, "uncollected_doctests", return_value=[]):
                     extract.main(target)
                 corpus = read_doctest(target)
         finally:
@@ -439,14 +450,16 @@ class ExtractTests(unittest.TestCase):
                 target = Path(tmp) / "doctest"
                 with patch.dict(extract.MODULES, {m: "test" for m in examples}, clear=True), \
                         patch.object(extract, "ONLY", []), \
-                        patch.object(doctest.DocTestFinder, "find", side_effect=find):
+                        patch.object(doctest.DocTestFinder, "find", side_effect=find), \
+                        patch.object(extract, "uncollected_doctests", return_value=[]):
                     extract.main(target)
                 corpus = read_doctest(target)
                 # The normal expansion command uses the destination as its own
                 # baseline; loading it before writing must preserve all records.
                 with patch.dict(extract.MODULES, {m: "test" for m in examples}, clear=True), \
                         patch.object(extract, "ONLY", []), \
-                        patch.object(doctest.DocTestFinder, "find", side_effect=find):
+                        patch.object(doctest.DocTestFinder, "find", side_effect=find), \
+                        patch.object(extract, "uncollected_doctests", return_value=[]):
                     extract.main(target, target)
                 replayed = read_doctest(target)
                 self.assertEqual(replayed["cases"], corpus["cases"])
