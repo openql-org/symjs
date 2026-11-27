@@ -652,8 +652,12 @@
  "sympy.utilities.tests.test_iterables:test_sift:216 #e7bd9469965fc24c17d2",
  "sympy.utilities.tests.test_iterables:test_topological_sort:265 #0092175f756b00f144c2",
  "sympy.utilities.tests.test_iterables:test_uniq:721 #ddce358217edd3630133",
+ "sympy.vector.dyadic:: #d74154d9ea65f9fabb43",
  "sympy.vector.tests.test_coordsysrect:test_transformation_equations:341 #8bce07a0e2b7c82ad03a",
  "sympy.vector.tests.test_coordsysrect:test_transformation_equations:342 #067f171fa134d6d19fcb",
  "sympy.vector.tests.test_coordsysrect:test_transformation_equations:343 #416a9bd0569dc7fa60b8",
+ "sympy.vector.tests.test_coordsysrect:test_vector_with_orientation:205 #3369a237c670f00bc15c",
+ "sympy.vector.tests.test_coordsysrect:test_vector_with_orientation:247 #bb0a8b50253d21a60a26",
+ "sympy.vector.tests.test_dyadic:test_dyadic:81 #86be4f3ecab47f3ab1ef",
  "sympy.vector.tests.test_vector:test_vector_dot:267 #b2cb3f61a83ab4c1b6aa"
 ]

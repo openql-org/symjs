@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, Circle, Float, Ge, GeometryError, Le, Line, Line2D, Line3D, Mod, Mul, Plane, Point, Point2D, Point3D, Pow, Rational, Ray, Ray2D, Ray3D, Relational, S, Segment, Segment2D, Segment3D, Sym, Undecidable, add, asEquation, exprEquals, fn, intersection, mul, oo, pi, piecewise, pprintUseUnicode, solveSystem, symbols } from '../../src';
-import { at, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.geometry.line", () => {
@@ -226,20 +226,18 @@ describe("doctests of sympy.geometry.line", () => {
   it("P.p2 in L", () => {
     expect(sympyStr(Line3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { evaluate: false })).contains(Point3D(Rational.of(4n, 29n, { gcd: 1n }), Rational.of(6n, 29n, { gcd: 1n }), Rational.of(8n, 29n, { gcd: 1n }), { evaluate: false })))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   l1.is_perpendicular(s1)
-  //   => True
-  it.todo("l1.is_perpendicular(s1)");
+  it("l1.is_perpendicular(s1)", () => {
+    expect(sympyStr(asInstance(Line2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Line2D).isPerpendicular(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D)))).toBe('True');
+  });
   it("p3 in s1", () => {
     expect(sympyStr(Segment2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).contains(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('True');
   });
   it("l1.perpendicular_segment(Point(4, 0))", () => {
     expect(sympyStr(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).perpendicularSegment(Point2D(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('Segment2D(Point2D(4, 0), Point2D(2, 2))');
   });
-  // the arguments do not type-check against the public API
-  //   l1.is_perpendicular(s1)
-  //   => True
-  it.todo("l1.is_perpendicular(s1) (2)");
+  it("l1.is_perpendicular(s1) (2)", () => {
+    expect(sympyStr(asInstance(Line3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Line3D).isPerpendicular(asInstance(Segment3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(2n, 3n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), { evaluate: false }), Point3D)), Segment3D)))).toBe('True');
+  });
   it("p3 in s1 (2)", () => {
     expect(sympyStr(Segment3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(2n, 3n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), { evaluate: false })).contains(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('True');
   });
@@ -490,18 +488,15 @@ describe("doctests of sympy.geometry.line", () => {
   it("s1.midpoint (2)", () => {
     expect(sympyStr(Segment3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false })).midpoint)).toBe('Point3D(2, 3/2, 3/2)');
   });
-  // the arguments do not type-check against the public API
-  //   s1.perpendicular_bisector()
-  //   => Line2D(Point2D(3, 3), Point2D(-3, 9))
-  it.todo("s1.perpendicular_bisector()");
-  // the arguments do not type-check against the public API
-  //   s1.perpendicular_bisector(p3)
-  //   => Segment2D(Point2D(5, 1), Point2D(3, 3))
-  it.todo("s1.perpendicular_bisector(p3)");
-  // the arguments do not type-check against the public API
-  //   s1.plot_interval()
-  //   => [t, 0, 1]
-  it.todo("s1.plot_interval()");
+  it("s1.perpendicular_bisector()", () => {
+    expect(sympyStr(asInstance(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).perpendicularBisector(), Line2D))).toBe('Line2D(Point2D(3, 3), Point2D(-3, 9))');
+  });
+  it("s1.perpendicular_bisector(p3)", () => {
+    expect(sympyStr(asInstance(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).perpendicularBisector(asInstance(Point2D(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D))).toBe('Segment2D(Point2D(5, 1), Point2D(3, 3))');
+  });
+  it("s1.plot_interval()", () => {
+    expect(sympyStr(asItems(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).plotInterval()))).toBe('[t, 0, 1]');
+  });
   it("Segment((1, 0), (1, 1)) # tuples are interpreted as pts (2)", () => {
     expect(sympyStr(Segment([1, 0], [1, 1]))).toBe('Segment2D(Point2D(1, 0), Point2D(1, 1))');
   });
@@ -827,10 +822,9 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_2d:243", () => {
     expect(sympyStr(Le(Rational.of(-446507251138849n, 1125899906842624n, { gcd: 1n }), 1))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert s1.plot_interval() == [t, 0, 1]
-  //   => [t, 0, 1]
-  it.todo("test_basic_properties_2d:247");
+  it("test_basic_properties_2d:247", () => {
+    expect(sympyStr(asItems(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(2000n, 1n, { gcd: 1n }), Rational.of(2000n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).plotInterval()))).toBe('[t, 0, 1]');
+  });
   it("test_basic_properties_2d:248", () => {
     expect(sympyStr(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2000n, 1n, { gcd: 1n }), Rational.of(2000n, 1n, { gcd: 1n }), { evaluate: false })).plotInterval())).toBe('[t, -5, 5]');
   });
@@ -1420,10 +1414,10 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_is_parallel:657", () => {
     expect(sympyStr(Line3D(Point3D(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).isParallel(Line3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(4n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert Line.is_perpendicular(l1, l1_1)
-  //   => True
-  it.todo("test_is_perpendicular:668");
+  it("test_is_perpendicular:668", () => {
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(asInstance(asInstance(asInstance(Line2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Line2D).direction, Point2D).dot(asInstance(asInstance(Line2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x1]), x1, { evaluate: false }), Point2D)), Line2D).direction, Point2D)), Rational).isZero)).toBe('True');
+  });
   // a primitive result that no library call returned
   //   assert Line.is_perpendicular(l1, l2) is False
   //   => False
@@ -1431,16 +1425,12 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_is_perpendicular:671", () => {
     expect(sympyStr(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).perpendicularSegment(Point2D(Rational.of(66267330400139n, 70368744177664n, { gcd: 1n }), Rational.of(66267330400139n, 70368744177664n, { gcd: 1n }), { evaluate: false })))).toBe('Point2D(66267330400139/70368744177664, 66267330400139/70368744177664)');
   });
-  // the arguments do not type-check against the public API
-  //   assert Line3D.is_perpendicular(Line3D(Point3D(0, 0, 0), Point3D(1, 0, 0)),
-  //                                      Line3D(Point3D(0, 0, 0), Point3D(0, 1, 0))) is True
-  //   => True
-  it.todo("test_is_perpendicular:673");
-  // the arguments do not type-check against the public API
-  //   assert Line3D.is_perpendicular(Line3D(Point3D(0, 0, 0), Point3D(1, 0, 0)),
-  //                                      Line3D(Point3D(0, 1, 0), Point3D(1, 1, 0))) is False
-  //   => False
-  it.todo("test_is_perpendicular:675");
+  it("test_is_perpendicular:673", () => {
+    expect(sympyStr(asInstance(asInstance(asInstance(Line3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Line3D).direction, Point3D).dot(asInstance(asInstance(Line3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Line3D).direction, Point3D)), Rational).isZero)).toBe('True');
+  });
+  it("test_is_perpendicular:675", () => {
+    expect(sympyStr(asInstance(asInstance(asInstance(Line3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Line3D).direction, Point3D).dot(asInstance(asInstance(Line3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Line3D).direction, Point3D)), Rational).isZero)).toBe('False');
+  });
   // a primitive result that no library call returned
   //   assert Line3D.is_perpendicular(Line3D(Point3D(0, 0, 0), Point3D(1, 1, 1)),
   //                                      Line3D(Point3D(x1, x1, x1), Point3D(y1, y1, y1))) is False
@@ -1472,18 +1462,15 @@ describe("sympy/geometry/tests/test_line.py", () => {
     const x1 = new Sym('x1', { real: true });
     expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([Rational.of(1n, 1n, { gcd: 1n }), x1]), { evaluate: false })).projection(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('Point2D(x1, 1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert Segment(Point(-2, 2), Point(0, 4)).projection(r1) == Segment(Point(-1, 3), Point(0, 4))
-  //   => Segment2D(Point2D(-1, 3), Point2D(0, 4))
-  it.todo("test_projection:719");
-  // the arguments do not type-check against the public API
-  //   assert Segment(Point(0, 4), Point(-2, 2)).projection(r1) == Segment(Point(0, 4), Point(-1, 3))
-  //   => Segment2D(Point2D(0, 4), Point2D(-1, 3))
-  it.todo("test_projection:720");
-  // the arguments do not type-check against the public API
-  //   assert s2.projection(s1) == EmptySet
-  //   => EmptySet
-  it.todo("test_projection:721");
+  it("test_projection:719", () => {
+    expect(sympyStr(asInstance(asInstance(Segment2D(asInstance(Point2D(Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).projection(asInstance(Ray2D(asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Ray2D)), Segment2D))).toBe('Segment2D(Point2D(-1, 3), Point2D(0, 4))');
+  });
+  it("test_projection:720", () => {
+    expect(sympyStr(asInstance(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).projection(asInstance(Ray2D(asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Ray2D)), Segment2D))).toBe('Segment2D(Point2D(0, 4), Point2D(-1, 3))');
+  });
+  it("test_projection:721", () => {
+    expect(sympyStr(asInstance(Segment2D(asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D).projection(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D)))).toBe('EmptySet');
+  });
   it("test_projection:722", () => {
     const x1 = new Sym('x1', { real: true });
     expect(sympyStr(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).projection(Point2D(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x1]), x1, { evaluate: false })))).toBe('Point2D(0, 0)');
@@ -1542,10 +1529,10 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_perpendicular_bisector:761", () => {
     expect(sympyStr(Line2D(Point2D(Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(-1n, 2n, { gcd: 1n }), Rational.of(3n, 2n, { gcd: 1n }), { evaluate: false })).equals(Line2D(Point2D(Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(3n, 2n, { gcd: 1n }), Rational.of(-1n, 2n, { gcd: 1n }), { evaluate: false }))))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Line((1, 1), 1))
-  //   => None
-  it.todo("test_raises:768");
+  it("test_raises:768", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Line([1, 1], 1)).toThrow(TypeError);
+  });
   it("test_raises:769", () => {
     expect(() => Line(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))).toThrow(RangeError);
   });
@@ -1560,17 +1547,17 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_raises:772", () => {
     expect(() => Line3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Line3D((1, 1), 1))
-  //   => None
-  it.todo("test_raises:773");
+  it("test_raises:773", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Line3D([1, 1], 1)).toThrow(TypeError);
+  });
   it("test_raises:774", () => {
     expect(() => Line3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Ray((1, 1), 1))
-  //   => None
-  it.todo("test_raises:775");
+  it("test_raises:775", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Ray([1, 1], 1)).toThrow(TypeError);
+  });
   it("test_raises:776", () => {
     expect(() => Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })).projection(Circle(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Rational.of(1n, 1n, { gcd: 1n })))).toThrow(GeometryError);
   });
@@ -1697,32 +1684,27 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_bisectors:844", () => {
     expect(sympyStr(Line3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).bisectors(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
   });
-  // the arguments do not type-check against the public API
-  //   assert a(*l1).bisectors(b(*l2)) == ans
-  //   => [Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]
-  it.todo("test_bisectors:844 (2)");
+  it("test_bisectors:844 (2)", () => {
+    expect(sympyStr(asItems(asInstance(Line3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Line3D).bisectors(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
+  });
   it("test_bisectors:844 (3)", () => {
     expect(sympyStr(Line3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).bisectors(Ray2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
   });
-  // the arguments do not type-check against the public API
-  //   assert a(*l1).bisectors(b(*l2)) == ans
-  //   => [Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]
-  it.todo("test_bisectors:844 (4)");
-  // the arguments do not type-check against the public API
-  //   assert a(*l1).bisectors(b(*l2)) == ans
-  //   => [Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]
-  it.todo("test_bisectors:844 (5)");
-  // the arguments do not type-check against the public API
-  //   assert a(*l1).bisectors(b(*l2)) == ans
-  //   => [Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]
-  it.todo("test_bisectors:844 (6)");
+  it("test_bisectors:844 (4)", () => {
+    expect(sympyStr(asItems(asInstance(Segment3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Segment3D).bisectors(asInstance(Line2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Line2D))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
+  });
+  it("test_bisectors:844 (5)", () => {
+    expect(sympyStr(asItems(asInstance(Segment3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Segment3D).bisectors(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
+  });
+  it("test_bisectors:844 (6)", () => {
+    expect(sympyStr(asItems(asInstance(Segment3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Segment3D).bisectors(asInstance(Ray2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Ray2D))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
+  });
   it("test_bisectors:844 (7)", () => {
     expect(sympyStr(Ray3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).bisectors(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
   });
-  // the arguments do not type-check against the public API
-  //   assert a(*l1).bisectors(b(*l2)) == ans
-  //   => [Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]
-  it.todo("test_bisectors:844 (8)");
+  it("test_bisectors:844 (8)", () => {
+    expect(sympyStr(asItems(asInstance(Ray3D(asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D), asInstance(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point3D)), Ray3D).bisectors(asInstance(Segment2D(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Segment2D))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
+  });
   it("test_bisectors:844 (9)", () => {
     expect(sympyStr(Ray3D(Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })).bisectors(Ray2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(1, 0, 1)), Line3D(Point3D(0, 0, 0), Point3D(-1, 0, 1))]');
   });

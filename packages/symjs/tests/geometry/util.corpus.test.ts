@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Circle, Dummy, E, Line2D, Line3D, Mul, Point2D, Point3D, Polygon, Pow, Rational, Ray2D, Segment2D, Sym, Triangle, add, areCoplanar, areSimilar, centroid, closestPoints, convexHull, exprEquals, farthestPoints, find, fn, idiff, intersection, mul, pow, simplify, symbols } from '../../src';
-import { sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.geometry.util", () => {
@@ -129,10 +129,10 @@ describe("sympy/geometry/tests/test_util.py", () => {
   it("test_intersection:42", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: intersection(Point(0, 0), 3))
-  //   => None
-  it.todo("test_intersection:43");
+  it("test_intersection:43", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => intersection(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), 3)).toThrow(TypeError);
+  });
   it("test_intersection:44", () => {
     expect(sympyStr(intersection(Segment2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })), Segment2D(Point2D(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })), Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })), { pairwise: true }))).toBe('[Point2D(0, 0), Segment2D(Point2D(0, 0), Point2D(1, 0))]');
   });
@@ -142,10 +142,10 @@ describe("sympy/geometry/tests/test_util.py", () => {
   it("test_intersection:54", () => {
     expect(sympyStr(intersection(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })), Segment2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })), Segment2D(Point2D(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })), Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false })), { pairwise: true }))).toBe('[Point2D(0, 0), Segment2D(Point2D(0, 0), Point2D(1, 0))]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: convex_hull(Point(0, 0), 3))
-  //   => None
-  it.todo("test_convex_hull:80");
+  it("test_convex_hull:80", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => convexHull(asInstance(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), 3)).toThrow(TypeError);
+  });
   it("test_convex_hull:82", () => {
     expect(sympyMatches(convexHull([1, -1], [1, -2], [3, -1], [-5, -2], [15, -4], { polygon: false }), '([Point2D(-5, -2), Point2D(1, -1), Point2D(3, -1), Point2D(15, -4)], [Point2D(-5, -2), Point2D(15, -4)])')).toBe(true);
   });

@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Float, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, exp, factor, finiteSet, float, fn, groebner, integral, interval, not, oo, pi, pprintUseUnicode, precedence, rationalFromString, rootof, round, series, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
-import { pyStr, sympyStr, text } from '../sympy-str';
+import { AccumBounds, Add, And, AppliedFunction, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MatrixTranspose, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, not, oo, pi, pprintUseUnicode, precedence, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
+import { asInstance, pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
   it("sstr(Eq(a + b, 0))", () => {
@@ -380,10 +380,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr({1: x**2, 2: y*x}) == "{1: x**2, 2: x*y}"
-  //   => {1: x**2, 2: x*y}
-  it.todo("test_dict:116");
+  it("test_dict:116", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Map<Rational, Expr>([[Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))], [Rational.of(2n, 1n, { gcd: 1n }), new Mul([x, y])]]), {}))).toBe('{1: x**2, 2: x*y}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Dict:120", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -402,10 +407,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sstr(Dict({1: x**2, 2: y*x})) == "{1: x**2, 2: x*y}"
-  //   => {1: x**2, 2: x*y}
-  it.todo("test_Dict:123");
+  it("test_Dict:123", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Map<Rational, Expr>([[Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))], [Rational.of(2n, 1n, { gcd: 1n }), new Mul([x, y])]]), {}))).toBe('{1: x**2, 2: x*y}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Dummy:128", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2605,16 +2615,27 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(
-  //           RootSum(f, Lambda(z, z), auto=False)) == "RootSum(x**5 + 2*x - 1)"
-  //   => RootSum(x**5 + 2*x - 1)
-  it.todo("test_RootSum:649");
-  // the arguments do not type-check against the public API
-  //   assert str(RootSum(f, Lambda(
-  //           z, z**2), auto=False)) == "RootSum(x**5 + 2*x - 1, Lambda(z, z**2))"
-  //   => RootSum(x**5 + 2*x - 1, Lambda(z, z**2))
-  it.todo("test_RootSum:651");
+  it("test_RootSum:649", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = Poly.from(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]));
+      const v2 = x;
+      expect(pyStr(asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda([v2], v2), Lambda), { auto: false, quadratic: false }), RootSumNode))).toBe('RootSum(x**5 + 2*x - 1)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_RootSum:651", () => {
+    const [x, z] = symbols('x z');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = Poly.from(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]));
+      expect(pyStr(asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda([z], new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))), Lambda), { auto: false, quadratic: false }), RootSumNode))).toBe('RootSum(x**5 + 2*x - 1, Lambda(z, z**2))');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_GroebnerBasis:656", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -2726,10 +2747,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(summation(cos(3*z), (z, x, y))) == "Sum(cos(3*z), (z, x, y))"
-  //   => Sum(cos(3*z), (z, x, y))
-  it.todo("test_Sum:688");
+  it("test_Sum:688", () => {
+    const [z, x, y] = symbols('z x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(asInstance(doitConcrete(asInstance(Sum(asInstance(fn('cos', [new Mul([Rational.of(3n, 1n, { gcd: 1n }), z])], { evaluate: false }), AppliedFunction), [z, x, y]), Concrete)), Concrete))).toBe('Sum(cos(3*z), (z, x, y))');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Sum:689", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -3029,10 +3055,10 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: sstr(S(4), method="garbage"))
-  //   => None
-  it.todo("test_settings:926");
+  it("test_settings:926", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => sstr(Rational.of(4n, 1n, { gcd: 1n }), { method: 'garbage' })).toThrow(TypeError);
+  });
   it("test_RandomDomain:932", () => {
     const x1 = new Sym('x1');
     const unicode = pprintUseUnicode(false);
@@ -3561,14 +3587,25 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert str(expr) == 'Lambda(_d, sin(_d)).(X.T*X)'
-  //   => Lambda(_d, sin(_d)).(X.T*X)
-  it.todo("test_MatrixExpressions:1095");
-  // the arguments do not type-check against the public API
-  //   assert str(expr) == 'Lambda(x, 1/x).(n*X)'
-  //   => Lambda(x, 1/x).(n*X)
-  it.todo("test_MatrixExpressions:1099");
+  it("test_MatrixExpressions:1095", () => {
+    const n = new Sym('n', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(asInstance(asInstance(MatMul(asInstance(Transpose(new MatrixSymbol('X', n, n)), MatrixTranspose), new MatrixSymbol('X', n, n)), MatMul).applyfunc(sin), ElementwiseApplyFunction))).toBe('Lambda(_d, sin(_d)).(X.T*X)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_MatrixExpressions:1099", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(asInstance(asInstance(MatMul(n, new MatrixSymbol('X', n, n)), MatMul).applyfunc(asInstance(Lambda([x], new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))), Lambda)), ElementwiseApplyFunction))).toBe('Lambda(x, 1/x).(n*X)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Subs_printing:1103", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);

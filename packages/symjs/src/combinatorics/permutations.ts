@@ -442,8 +442,10 @@ export interface PermutationOptions {
   size?: number;
 }
 
+/** An integer of a permutation's array or cycle form: a number, a bigint or an integer expression. */
+export type PermutationInt = number | bigint | Expr;
 /** A single argument of Permutation(...): array form, cyclic form, a Cycle or a Permutation. */
-export type PermutationInput = Permutation | Cycle | readonly number[] | readonly (readonly number[])[];
+export type PermutationInput = Permutation | Cycle | readonly PermutationInt[] | readonly (readonly PermutationInt[])[];
 
 /** Options of Permutation.random: a seed or a generator of numbers in [0, 1). */
 export interface RandomOptions {

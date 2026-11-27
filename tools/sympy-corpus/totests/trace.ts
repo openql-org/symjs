@@ -91,9 +91,13 @@ function note(n: Node): Node {
 
 const isObjectLike = (v: unknown): v is object => (typeof v === 'object' && v !== null) || typeof v === 'function';
 
+/** The object that each node produced (its runtime class narrows the printed program's types). */
+export const valueAt = new WeakMap<Node, object>();
+
 /** Values the library returns to the replay are wrapped so that later uses are recorded. */
 function wrapOut(v: unknown, n: Node): unknown {
   if (!isObjectLike(v)) return v;
+  valueAt.set(n, targetOf.get(v) ?? v);
   if (targetOf.has(v)) return v;
   // plain containers are left as they are; their items are registered by identity
   if (Array.isArray(v) || v instanceof Map) {
@@ -111,6 +115,7 @@ function registerItems(v: unknown[] | Map<unknown, unknown>, n: Node): void {
   nodeOf.set(v, n);
   const item = (x: unknown, m: Node): void => {
     if (!isObjectLike(x)) return;
+    valueAt.set(m, targetOf.get(x) ?? x);
     if ((Array.isArray(x) || x instanceof Map) && !targetOf.has(x)) registerItems(x, m);
     else setNode(x, m);
   };

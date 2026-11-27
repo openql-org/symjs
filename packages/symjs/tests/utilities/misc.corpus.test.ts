@@ -83,7 +83,7 @@ describe("doctests of sympy.utilities.misc", () => {
   it("replace('foo', {'oo': 'ar', 'f': 'b'})", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(replaceString('foo', new Map([['oo', 'ar'], ['f', 'b']])))).toBe('bar');
+      expect(text(replaceString('foo', new Map<string, string>([['oo', 'ar'], ['f', 'b']])))).toBe('bar');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -123,7 +123,7 @@ describe("doctests of sympy.utilities.misc", () => {
   it("translate(abc, {'abc': 'x', 'a': 'y'})", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(translate('abc', new Map([['abc', 'x'], ['a', 'y']])))).toBe('x');
+      expect(text(translate('abc', new Map<string, string>([['abc', 'x'], ['a', 'y']])))).toBe('x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -198,7 +198,7 @@ describe("sympy/utilities/tests/test_misc.py", () => {
   it("test_translate:22", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(translate('abc', new Map([['abc', 'x'], ['a', 'y']])))).toBe('x');
+      expect(text(translate('abc', new Map<string, string>([['abc', 'x'], ['a', 'y']])))).toBe('x');
     } finally {
       pprintUseUnicode(unicode);
     }

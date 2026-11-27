@@ -574,13 +574,13 @@ function rewriteTractable(e: Expr, x: Sym, limitinf: (g: Expr) => Expr | undefin
  * @param e - Expression to evaluate.
  * @param z - Limit variable.
  * @param z0 - Point approached by the limit variable.
- * @param dir - Side from which the variable approaches the point.
+ * @param dir - Side from which the variable approaches the point (`'+'`, the default, or `'-'`).
  * @param budget - Maximum number of recursive steps.
  * @returns The limiting value in the specified direction.
  * @throws GruntzError when the limit cannot be decided within the computation budget.
  * @see SymPy `sympy.series.gruntz.gruntz`
  */
-export function gruntz(e: Expr, z: Sym, z0: Expr, dir: '+' | '-', budget?: number): Expr {
+export function gruntz(e: Expr, z: Sym, z0: Expr, dir: '+' | '-' = '+', budget?: number): Expr {
   const p = new Dummy('p', { positive: true });
   let e0: Expr;
   if (z0 instanceof Special && z0.name === 'oo') e0 = xreplace(e, [[z, p]]);

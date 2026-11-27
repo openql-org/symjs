@@ -526,10 +526,11 @@ describe("sympy/printing/tests/test_repr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: srepr(x, method="garbage"))
-  //   => None
-  it.todo("test_settins:230");
+  it("test_settins:230", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => srepr(x, { method: 'garbage' })).toThrow(TypeError);
+  });
   it("test_Mul:49", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);

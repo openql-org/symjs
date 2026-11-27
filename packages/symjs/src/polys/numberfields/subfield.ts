@@ -122,6 +122,7 @@ function powerBasisRepresentation(aIn: AlgebraicInput, bIn: AlgebraicInput): Rat
  *
  * @param aIn - Generator of the source field.
  * @param bIn - Generator of the target field.
+ * @param _options - SymPy's `fast` choice of algorithm; the embedding is found by factoring either way.
  * @returns The image coefficients in descending powers, or `NoMatch` if no embedding is found.
  * @see SymPy `sympy.polys.numberfields.subfield.field_isomorphism`
  * @example
@@ -132,7 +133,7 @@ function powerBasisRepresentation(aIn: AlgebraicInput, bIn: AlgebraicInput): Rat
  * fieldIsomorphism(ex`I*sqrt(3)`, ex`I*sqrt(3)/2`); // => [2, 0]
  * ```
  */
-export function fieldIsomorphism(aIn: AlgebraicInput, bIn: AlgebraicInput): Rational[] | NoMatchResult {
+export function fieldIsomorphism(aIn: AlgebraicInput, bIn: AlgebraicInput, _options: { fast?: boolean } = {}): Rational[] | NoMatchResult {
   const direct = powerBasisRepresentation(aIn, bIn);
   return isNoMatch(direct) ? rootInField(value(aIn), value(bIn)) : direct;
 }

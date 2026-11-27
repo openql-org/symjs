@@ -169,38 +169,30 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:116", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=True) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:118");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:119");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=True) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:120");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:121");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=False) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:123");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:124");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=False) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:125");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:126");
+  it("test_field_isomorphism:118", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:119", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:120", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:121", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:123", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:124", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:125", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:126", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
   it("test_field_isomorphism:130", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
@@ -213,38 +205,30 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:133", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:135");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=True) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:136");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:137");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=True) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:138");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:140");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=False) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:141");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 9/2, 0]
-  it.todo("test_field_isomorphism:142");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=False) == pos_coeffs
-  //   => [1/2, 0, -9/2, 0]
-  it.todo("test_field_isomorphism:143");
+  it("test_field_isomorphism:135", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:136", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:137", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:138", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:140", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:141", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -9/2, 0]');
+  });
+  it("test_field_isomorphism:142", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 9/2, 0]');
+  });
+  it("test_field_isomorphism:143", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -9/2, 0]');
+  });
   it("test_field_isomorphism:150", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
@@ -257,38 +241,30 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:153", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:155");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:156");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=True) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:157");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=True) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:158");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:160");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:161");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=False) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:162");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=False) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:163");
+  it("test_field_isomorphism:155", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:156", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:157", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:158", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:160", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:161", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:162", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:163", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -11/2, 0]');
+  });
   it("test_field_isomorphism:167", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
@@ -301,38 +277,30 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:170", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=True) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:172");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=True) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:173");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:174");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=True) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:175");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=False) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:177");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=False) == pos_coeffs
-  //   => [1/2, 0, -11/2, 0]
-  it.todo("test_field_isomorphism:178");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:179");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=False) == neg_coeffs
-  //   => [-1/2, 0, 11/2, 0]
-  it.todo("test_field_isomorphism:180");
+  it("test_field_isomorphism:172", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:173", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:174", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:175", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:177", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:178", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -11/2, 0]');
+  });
+  it("test_field_isomorphism:179", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
+  it("test_field_isomorphism:180", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 11/2, 0]');
+  });
   it("test_field_isomorphism:187", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
@@ -345,38 +313,30 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:190", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=True) == neg_coeffs
-  //   => [-3/2, 0, 33/2, -8]
-  it.todo("test_field_isomorphism:192");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=True) == neg_coeffs
-  //   => [-3/2, 0, 33/2, -8]
-  it.todo("test_field_isomorphism:193");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=True) == pos_coeffs
-  //   => [3/2, 0, -33/2, -8]
-  it.todo("test_field_isomorphism:194");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=True) == pos_coeffs
-  //   => [3/2, 0, -33/2, -8]
-  it.todo("test_field_isomorphism:195");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=False) == neg_coeffs
-  //   => [-3/2, 0, 33/2, -8]
-  it.todo("test_field_isomorphism:197");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=False) == neg_coeffs
-  //   => [-3/2, 0, 33/2, -8]
-  it.todo("test_field_isomorphism:198");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=False) == pos_coeffs
-  //   => [3/2, 0, -33/2, -8]
-  it.todo("test_field_isomorphism:199");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=False) == pos_coeffs
-  //   => [3/2, 0, -33/2, -8]
-  it.todo("test_field_isomorphism:200");
+  it("test_field_isomorphism:192", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-3/2, 0, 33/2, -8]');
+  });
+  it("test_field_isomorphism:193", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-3/2, 0, 33/2, -8]');
+  });
+  it("test_field_isomorphism:194", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[3/2, 0, -33/2, -8]');
+  });
+  it("test_field_isomorphism:195", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[3/2, 0, -33/2, -8]');
+  });
+  it("test_field_isomorphism:197", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-3/2, 0, 33/2, -8]');
+  });
+  it("test_field_isomorphism:198", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-3/2, 0, 33/2, -8]');
+  });
+  it("test_field_isomorphism:199", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[3/2, 0, -33/2, -8]');
+  });
+  it("test_field_isomorphism:200", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(-8n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[3/2, 0, -33/2, -8]');
+  });
   it("test_field_isomorphism:209", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
@@ -389,38 +349,30 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:212", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=True) == pos_1_coeffs
-  //   => [1/2, 0, -5/2, 1]
-  it.todo("test_field_isomorphism:214");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=True) == neg_5_coeffs
-  //   => [-5/2, 0, 49/2, 1]
-  it.todo("test_field_isomorphism:215");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=True) == pos_5_coeffs
-  //   => [5/2, 0, -49/2, 1]
-  it.todo("test_field_isomorphism:216");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=True) == neg_1_coeffs
-  //   => [-1/2, 0, 5/2, 1]
-  it.todo("test_field_isomorphism:217");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, p, fast=False) == pos_1_coeffs
-  //   => [1/2, 0, -5/2, 1]
-  it.todo("test_field_isomorphism:219");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, q, fast=False) == neg_5_coeffs
-  //   => [-5/2, 0, 49/2, 1]
-  it.todo("test_field_isomorphism:220");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, r, fast=False) == pos_5_coeffs
-  //   => [5/2, 0, -49/2, 1]
-  it.todo("test_field_isomorphism:221");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(a, s, fast=False) == neg_1_coeffs
-  //   => [-1/2, 0, 5/2, 1]
-  it.todo("test_field_isomorphism:222");
+  it("test_field_isomorphism:214", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[1/2, 0, -5/2, 1]');
+  });
+  it("test_field_isomorphism:215", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-5/2, 0, 49/2, 1]');
+  });
+  it("test_field_isomorphism:216", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[5/2, 0, -49/2, 1]');
+  });
+  it("test_field_isomorphism:217", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: true }))).toBe('[-1/2, 0, 5/2, 1]');
+  });
+  it("test_field_isomorphism:219", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[1/2, 0, -5/2, 1]');
+  });
+  it("test_field_isomorphism:220", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-5/2, 0, 49/2, 1]');
+  });
+  it("test_field_isomorphism:221", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[5/2, 0, -49/2, 1]');
+  });
+  it("test_field_isomorphism:222", () => {
+    expect(sympyStr(fieldIsomorphism(new AlgebraicNumber(add(Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), { fast: false }))).toBe('[-1/2, 0, 5/2, 1]');
+  });
   it("test_field_isomorphism:228", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('True');
   });
@@ -430,22 +382,18 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_field_isomorphism:231", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(add(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(sqrt(2), sqrt(3), fast=True) is None
-  //   => None
-  it.todo("test_field_isomorphism:233");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(sqrt(3), sqrt(2), fast=True) is None
-  //   => None
-  it.todo("test_field_isomorphism:234");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(sqrt(2), sqrt(3), fast=False) is None
-  //   => None
-  it.todo("test_field_isomorphism:236");
-  // the arguments do not type-check against the public API
-  //   assert field_isomorphism(sqrt(3), sqrt(2), fast=False) is None
-  //   => None
-  it.todo("test_field_isomorphism:237");
+  it("test_field_isomorphism:233", () => {
+    expect(sympyStr(fieldIsomorphism(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), { fast: true }))).toBe('None');
+  });
+  it("test_field_isomorphism:234", () => {
+    expect(sympyStr(fieldIsomorphism(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), { fast: true }))).toBe('None');
+  });
+  it("test_field_isomorphism:236", () => {
+    expect(sympyStr(fieldIsomorphism(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), { fast: false }))).toBe('None');
+  });
+  it("test_field_isomorphism:237", () => {
+    expect(sympyStr(fieldIsomorphism(new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), { fast: false }))).toBe('None');
+  });
   it("test_field_isomorphism:242", () => {
     expect(sympyStr(isIsomorphismPossible(new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {}), new AlgebraicNumber(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n })), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], {})))).toBe('False');
   });

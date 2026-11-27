@@ -75,7 +75,7 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [u, x, y] = symbols('u x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(new LineOver1DRangeSeries(fn('cos', [new Mul([u, x])], { evaluate: false }), [x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y])], undefined, { params: new Map([[u, 1], [y, 1]]) }))).toBe('interactive cartesian line: cos(u*x) for x over (-u, 3*y) and parameters (u, y)');
+      expect(pyStr(new LineOver1DRangeSeries(fn('cos', [new Mul([u, x])], { evaluate: false }), [x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y])], undefined, { params: new Map<Sym, number>([[u, 1], [y, 1]]) }))).toBe('interactive cartesian line: cos(u*x) for x over (-u, 3*y) and parameters (u, y)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -102,7 +102,7 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [u, x, y] = symbols('u x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(new Parametric2DLineSeries(fn('cos', [new Mul([u, x])], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y])], undefined, { params: new Map([[u, 1], [y, 1]]) }))).toBe('interactive parametric cartesian line: (cos(u*x), sin(x)) for x over (-u, 3*y) and parameters (u, y)');
+      expect(pyStr(new Parametric2DLineSeries(fn('cos', [new Mul([u, x])], { evaluate: false }), fn('sin', [x], { evaluate: false }), [x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y])], undefined, { params: new Map<Sym, number>([[u, 1], [y, 1]]) }))).toBe('interactive parametric cartesian line: (cos(u*x), sin(x)) for x over (-u, 3*y) and parameters (u, y)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -129,7 +129,7 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const [u, x, y] = symbols('u x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(pyStr(new Parametric3DLineSeries(fn('cos', [new Mul([u, x])], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y])], undefined, { params: new Map([[u, 1], [y, 1]]) }))).toBe('interactive 3D parametric cartesian line: (cos(u*x), sin(x), x) for x over (-u, 3*y) and parameters (u, y)');
+      expect(pyStr(new Parametric3DLineSeries(fn('cos', [new Mul([u, x])], { evaluate: false }), fn('sin', [x], { evaluate: false }), x, [x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y])], undefined, { params: new Map<Sym, number>([[u, 1], [y, 1]]) }))).toBe('interactive 3D parametric cartesian line: (cos(u*x), sin(x), x) for x over (-u, 3*y) and parameters (u, y)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -210,15 +210,14 @@ describe("sympy/plotting/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(() => new List2DSeries([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], undefined, { useCm: true, colorFunc: fn('sin', [x], { evaluate: false }) })).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: List2DSeries(lambda t: t, lambda t: t))
-  //   => None
-  it.todo("test_expr_is_lambda_function:1390");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda : ImplicitSeries(lambda t: np.sin(t),
-  //           ("x", -5, 5), ("y", -6, 6)))
-  //   => None
-  it.todo("test_expr_is_lambda_function:1391");
+  it("test_expr_is_lambda_function:1390", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new List2DSeries(() => undefined, () => undefined)).toThrow(TypeError);
+  });
+  it("test_expr_is_lambda_function:1391", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new ImplicitSeries(null, ['x', -5, 5], ['y', -6, 6])).toThrow(TypeError);
+  });
   it("test_symbolic_plotting_ranges:1656", () => {
     const [x, a, b] = symbols('x a b');
     expect(() => new LineOver1DRangeSeries(fn('sin', [x], { evaluate: false }), [x, a, b], undefined, { params: new Map([[a, 1]]), n: 10 })).toThrow(RangeError);

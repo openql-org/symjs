@@ -270,11 +270,11 @@ describe("sympy/functions/special/tests/test_tensor_functions.py", () => {
   });
   it("test_kronecker_delta:49", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(subs(KroneckerDelta(i, j), new Map([[symbol('i'), Rational.of(1n, 1n, { gcd: 1n })], [symbol('j'), Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('0');
+    expect(sympyStr(subs(KroneckerDelta(i, j), new Map<Sym, Rational>([[symbol('i'), Rational.of(1n, 1n, { gcd: 1n })], [symbol('j'), Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('0');
   });
   it("test_kronecker_delta:50", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(subs(KroneckerDelta(i, j), new Map([[symbol('i'), Rational.of(3n, 1n, { gcd: 1n })], [symbol('j'), Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('1');
+    expect(sympyStr(subs(KroneckerDelta(i, j), new Map<Sym, Rational>([[symbol('i'), Rational.of(3n, 1n, { gcd: 1n })], [symbol('j'), Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('1');
   });
   it("test_kronecker_delta:52", () => {
     const [i, j] = symbols('i j');

@@ -102,10 +102,10 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_creation:18", () => {
     expect(sympyStr(new MutableSparseMatrix(2, 2, new Map([[[0, 0], [1, 2]]])))).toBe('Matrix([[1, 0], [2, 0]])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: SparseMatrix(1, 2))
-  //   => None
-  it.todo("test_sparse_matrix:29");
+  it("test_sparse_matrix:29", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableSparseMatrix(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_sparse_matrix:35", () => {
     expect(sympyStr(new MutableSparseMatrix(new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('Matrix([[1, 0], [0, 1]])');
   });
@@ -525,10 +525,10 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   //   raises(ValueError, lambda: SparseMatrix(1.4, 2, lambda i, j: 0))
   //   => None
   it.todo("test_errors:581");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: SparseMatrix([1, 2, 3], [1, 2]))
-  //   => None
-  it.todo("test_errors:582");
+  it.fails("test_errors:582", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableSparseMatrix([1, 2, 3], [1, 2])).toThrow(TypeError);
+  });
   it("test_errors:583", () => {
     expect(() => new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).get(1, 2)).toThrow(RangeError);
   });
@@ -546,10 +546,10 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_errors:588", () => {
     expect(() => new MutableSparseMatrix(2, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).get(1, 2)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: SparseMatrix([1, 2, 3]).cross(1))
-  //   => None
-  it.todo("test_errors:590");
+  it("test_errors:590", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => cross(new MutableSparseMatrix(3, 1, [[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_errors:591", () => {
     expect(() => new MutableSparseMatrix(1, 2, [[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]).get(1, 1)).toThrow(RangeError);
   });

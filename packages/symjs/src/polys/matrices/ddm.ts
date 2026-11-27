@@ -9,11 +9,11 @@
  */
 
 import { at, defined } from '../../core/guard';
-import type { Expr } from '../../core/nodes';
+import type { Expr, ExprLike } from '../../core/nodes';
 import type { Domain } from '../domains';
 import type { DenseRows } from './dense';
 import { ddmBerk, ddmIadd, ddmIdet, ddmIinv, ddmIluSolve, ddmIluSplit, ddmImatmul, ddmImul, ddmIneg, ddmIrmul, ddmIrref, ddmIrrefDen, ddmIsub, ddmTranspose, usePartialPivot } from './dense';
-import { convertFrom, elemEq, elemRepr, elemStr, exquo } from './domainops';
+import { convertFrom, elemEq, element, elemRepr, elemStr, exquo } from './domainops';
 import { DMBadInputError, DMDomainError, DMNonSquareMatrixError, DMShapeError } from './exceptions';
 import type { SDM } from './sdm';
 
@@ -82,7 +82,7 @@ export class DDM {
    * @throws DMBadInputError when the entries do not match the specified matrix shape.
    */
   constructor(
-    rowslist: readonly (readonly Expr[])[],
+    rowslist: readonly (readonly ExprLike[])[],
     shape: Shape,
     /**
      * The coefficient domain.
@@ -93,7 +93,7 @@ export class DDM {
   ) {
     const [m, n] = shape;
     if (rowslist.length !== m || rowslist.some((row) => row.length !== n)) throw new DMBadInputError('Inconsistent row-list/shape');
-    this.data = rowslist.map((row) => [...row]);
+    this.data = rowslist.map((row) => row.map(element));
     this.shape = [m, n];
     this.rows = m;
     this.cols = n;
@@ -164,7 +164,7 @@ export class DDM {
    * @returns The matrix with the given rows.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.from_list`
    */
-  static fromList(rowslist: readonly (readonly Expr[])[], shape: Shape, domain: Domain): DDM {
+  static fromList(rowslist: readonly (readonly ExprLike[])[], shape: Shape, domain: Domain): DDM {
     return new DDM(rowslist, shape, domain);
   }
   /**
@@ -205,7 +205,7 @@ export class DDM {
    * @throws DMBadInputError when the entries do not match the specified matrix shape.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.from_list_flat`
    */
-  static fromListFlat(flat: readonly Expr[], shape: Shape, domain: Domain): DDM {
+  static fromListFlat(flat: readonly ExprLike[], shape: Shape, domain: Domain): DDM {
     const [rows, cols] = shape;
     if (flat.length !== rows * cols) throw new DMBadInputError('Inconsistent flat-list shape');
     return new DDM(
@@ -242,9 +242,9 @@ export class DDM {
    * @returns The matrix reconstructed from its nonzero entries and their positions.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.from_flat_nz`
    */
-  static fromFlatNz(elements: readonly Expr[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): DDM {
+  static fromFlatNz(elements: readonly ExprLike[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): DDM {
     const [indices, shape] = data;
-    return DDM.fromDok(new Map(indices.map((ij, k) => [ij, at(elements, k)] as const)), shape, domain);
+    return DDM.fromDok(new Map(indices.map((ij, k) => [ij, element(at(elements, k))] as const)), shape, domain);
   }
   /**
    * The nonzero elements as row -> column -> element.
@@ -637,10 +637,10 @@ export class DDM {
    * @returns The matrix with the specified diagonal.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.diag`
    */
-  static diag(values: readonly Expr[], domain: Domain): DDM {
+  static diag(values: readonly ExprLike[], domain: Domain): DDM {
     const n = values.length;
     const z = DDM.zeros([n, n], domain);
-    values.forEach((v, i) => z.setitem(i, i, v));
+    values.forEach((v, i) => z.setitem(i, i, element(v)));
     return z;
   }
   /**

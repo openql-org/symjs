@@ -41,6 +41,12 @@ export interface RrefOptions {
   iszerofunc?: (e: Expr) => boolean;
 }
 
+/** Options of the determinant-based operations (cofactorMatrix, adjugate). */
+export interface DeterminantOptions {
+  /** SymPy's determinant algorithm. */
+  method?: 'bareiss' | 'berkowitz' | 'bird' | 'laplace' | 'lu';
+}
+
 /** Matrix operations implemented in the linear algebra module, which imports this one. @internal */
 export const matrixHooks: { rref?: (m: Matrix, opts: RrefOptions) => [Matrix, number[]] } = {};
 
@@ -831,10 +837,11 @@ export class Matrix {
 
   /**
    * Matrix of cofactors.
+   * @param _options - SymPy's determinant `method`; the cofactors are the same for every method.
    * @returns The resulting matrix.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.cofactorMatrix`
    */
-  cofactorMatrix(): Matrix {
+  cofactorMatrix(_options: DeterminantOptions = {}): Matrix {
     return Matrix.fromFunction(this.rows, this.cols, (i, j) => {
       const m = this.minor(i, j).det();
       return (i + j) % 2 === 0 ? m : mul(-1, m);
@@ -843,11 +850,12 @@ export class Matrix {
 
   /**
    * Adjugate (classical adjoint): transpose of the cofactor matrix.
+   * @param _options - SymPy's determinant `method`; the adjugate is the same for every method.
    * @returns The resulting matrix.
    * @throws NonSquareMatrixError when the matrix is not square.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.adjugate`
    */
-  adjugate(): Matrix {
+  adjugate(_options: DeterminantOptions = {}): Matrix {
     if (!this.isSquare) throw new NonSquareMatrixError('adjugate: matrix must be square');
     if (this.rows === 1) return Matrix.of([[1]]);
     return this.cofactorMatrix().transpose();

@@ -27,7 +27,7 @@ describe("doctests of sympy.printing.dot", () => {
   it("print(attrprint({'color': 'blue', 'shape': 'ellipse'}))", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(attrprint(new Map([['color', 'blue'], ['shape', 'ellipse']])))).toBe('"color"="blue", "shape"="ellipse"');
+      expect(text(attrprint(new Map<string, string>([['color', 'blue'], ['shape', 'ellipse']])))).toBe('"color"="blue", "shape"="ellipse"');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -56,11 +56,11 @@ describe("doctests of sympy.printing.dot", () => {
     expect(sympyMatches(purestr(new MatrixSymbol('x', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), { withArgs: true }), '("MatrixSymbol(Str(\'x\'), Integer(2), Integer(2))", ("Str(\'x\')", \'Integer(2)\', \'Integer(2)\'))')).toBe(true);
   });
   it("styleof(Basic(S(1)), styles)", () => {
-    expect(sympyStr(styleof(Basic(Rational.of(1n, 1n, { gcd: 1n })), [['Basic', new Map([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'blue\', \'shape\': \'ellipse\'}');
+    expect(sympyStr(styleof(Basic(Rational.of(1n, 1n, { gcd: 1n })), [['Basic', new Map<string, string>([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'blue\', \'shape\': \'ellipse\'}');
   });
   it("styleof(x + 1, styles)  # this is an Expr", () => {
     const x = new Sym('x');
-    expect(sympyStr(styleof(add(Rational.of(1n, 1n, { gcd: 1n }), x), [['Basic', new Map([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'black\', \'shape\': \'ellipse\'}');
+    expect(sympyStr(styleof(add(Rational.of(1n, 1n, { gcd: 1n }), x), [['Basic', new Map<string, string>([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'black\', \'shape\': \'ellipse\'}');
   });
   it("code", () => {
     const x = new Sym('x');
@@ -118,16 +118,16 @@ describe("sympy/printing/tests/test_dot.py", () => {
     expect(sympyMatches(purestr(Float.fromPrec({ man: 1n, exp: 1n }, 53), { withArgs: true }), '("Float(\'2.0\', precision=53)", ())')).toBe(true);
   });
   it("test_styleof:27", () => {
-    expect(sympyStr(styleof(Basic(Rational.of(1n, 1n, { gcd: 1n })), [['Basic', new Map([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'blue\', \'shape\': \'ellipse\'}');
+    expect(sympyStr(styleof(Basic(Rational.of(1n, 1n, { gcd: 1n })), [['Basic', new Map<string, string>([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'blue\', \'shape\': \'ellipse\'}');
   });
   it("test_styleof:29", () => {
     const x = new Sym('x');
-    expect(sympyStr(styleof(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [['Basic', new Map([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'black\', \'shape\': \'ellipse\'}');
+    expect(sympyStr(styleof(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [['Basic', new Map<string, string>([['color', 'blue'], ['shape', 'ellipse']])], ['Expr', new Map([['color', 'black']])]]))).toBe('{\'color\': \'black\', \'shape\': \'ellipse\'}');
   });
   it("test_attrprint:33", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(attrprint(new Map([['color', 'blue'], ['shape', 'ellipse']])))).toBe('"color"="blue", "shape"="ellipse"');
+      expect(text(attrprint(new Map<string, string>([['color', 'blue'], ['shape', 'ellipse']])))).toBe('"color"="blue", "shape"="ellipse"');
     } finally {
       pprintUseUnicode(unicode);
     }

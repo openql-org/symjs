@@ -115,7 +115,7 @@ describe("sympy/polys/agca/tests/test_ideals.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').ideal(x).mul(y))).toBe('<x*y>');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert R.convert(x)*J == S
   //   => <x*y>
   it.todo("test_ideal_operations:29");

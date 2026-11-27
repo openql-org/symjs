@@ -738,6 +738,7 @@ describe('Permutation', () => {
     expect(() => new Permutation(2n ** 60n)).toThrow('value 1152921504606846976 is too large');
     // options without a size
     expect(new Permutation([1, 0], {}).arrayForm).toEqual([1, 0]);
+    expect(new Permutation([Rational.of(1n), 0n, 2]).arrayForm).toEqual([1, 0, 2]);
   });
 
   it('subtraction below rank 0 wraps around', () => {

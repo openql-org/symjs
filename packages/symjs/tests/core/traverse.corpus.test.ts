@@ -109,11 +109,11 @@ describe("sympy/core/tests/test_traversal.py", () => {
     const v6 = new Mul([v2, v5]);
     expect(sympyStr(pyItems([v1, v2, v3, v4, v5, v6, new Add([v1, v6])]))).toBe('[z, w, x, y, x + y, w*(x + y), w*(x + y) + z]');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert list(postorder_traversal(expr, keys=default_sort_key)) == expected
   //   => [x, 1, x, x < 1, (x, x < 1), 2, x, x**2, True, (x**2, True), Piecewise((x, x < 1), (x**2, True))]
   it.todo("test_postorder_traversal:78");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert list(postorder_traversal(
   //           [expr], keys=default_sort_key)) == expected + [[expr]]
   //   => [x, 1, x, x < 1, (x, x < 1), 2, x, x**2, True, (x**2, True), Piecewise((x, x < 1), (x**2, True)), [Piecewise((x, x < 1), (x**2, True))]]

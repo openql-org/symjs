@@ -120,7 +120,7 @@ describe("doctests of sympy.polys.galoistools", () => {
     expect(sympyStr(gfFrobeniusMonomialBase([1, 0, 2, 1], Rational.of(5n, 1n, { gcd: 1n }), ZZ))).toBe('[[1], [4, 4, 2], [1, 2]]');
   });
   it("gf_from_dict({10: ZZ(4), 4: ZZ(33), 0: ZZ(-1)}, 5, ZZ)", () => {
-    expect(sympyStr(gfFromDict(new Map([[10, 4], [4, 33], [0, -1]]), Rational.of(5n, 1n, { gcd: 1n }), ZZ))).toBe('[4, 0, 0, 0, 0, 0, 3, 0, 0, 0, 4]');
+    expect(sympyStr(gfFromDict(new Map<number, number>([[10, 4], [4, 33], [0, -1]]), Rational.of(5n, 1n, { gcd: 1n }), ZZ))).toBe('[4, 0, 0, 0, 0, 0, 3, 0, 0, 0, 4]');
   });
   it("gf_from_int_poly([7, -2, 3], 5)", () => {
     expect(sympyStr(gfFromIntPoly([7, -2, 3], Rational.of(5n, 1n, { gcd: 1n })))).toBe('[2, 3, 3]');
@@ -348,13 +348,13 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfNormal([11, 22, 17, 1, 0], Rational.of(11n, 1n, { gcd: 1n }), ZZ))).toBe('[6, 1, 0]');
   });
   it("test_gf_from_to_dict:106", () => {
-    expect(sympyStr(gfFromDict(new Map([[11, 12], [6, 2], [0, 25]]), Rational.of(11n, 1n, { gcd: 1n }), ZZ))).toBe('[1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3]');
+    expect(sympyStr(gfFromDict(new Map<number, number>([[11, 12], [6, 2], [0, 25]]), Rational.of(11n, 1n, { gcd: 1n }), ZZ))).toBe('[1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3]');
   });
   it("test_gf_from_to_dict:107", () => {
     expect(sympyMatches(gfToDict([1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3], Rational.of(11n, 1n, { gcd: 1n })), '{11: 1, 6: 2, 0: 3}')).toBe(true);
   });
   it("test_gf_from_to_dict:113", () => {
-    expect(sympyStr(gfFromDict(new Map([[11, -5], [4, 0], [3, 1], [0, 12]]), Rational.of(11n, 1n, { gcd: 1n }), ZZ))).toBe('[6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]');
+    expect(sympyStr(gfFromDict(new Map<number, number>([[11, -5], [4, 0], [3, 1], [0, 12]]), Rational.of(11n, 1n, { gcd: 1n }), ZZ))).toBe('[6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]');
   });
   it("test_gf_from_to_dict:114", () => {
     expect(sympyMatches(gfToDict([6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1], Rational.of(11n, 1n, { gcd: 1n })), '{11: -5, 3: 1, 0: 1}')).toBe(true);

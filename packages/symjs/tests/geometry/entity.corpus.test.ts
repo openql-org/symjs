@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Circle, GeometryEntity, Line2D, Matrix, Mul, NotImplementedError, Point, Point2D, Pow, Rational, RegularPolygon, Segment2D, Sym, Triangle, add, exprEquals, mul, pi, pow, subs, symbols } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { asInstance, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.geometry.entity", () => {
   it("t2.encloses(t)", () => {
@@ -102,11 +102,10 @@ describe("sympy/geometry/tests/test_entity.py", () => {
   //   raises(ValueError, lambda: Point(1, 2).subs(1))
   //   => None
   it.todo("test_subs:62");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Point(1, 1).subs((Point(1, 1), Point(1,
-  //              2)), 1, 2))
-  //   => None
-  it.todo("test_subs:63");
+  it("test_subs:63", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).subs([asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D), asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)], 1, 2)).toThrow(TypeError);
+  });
   it("test_transform:68", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).toArray())).toBe('[[1, 0, 0], [0, 2, 0], [0, -4, 1]]');
   });
@@ -116,10 +115,11 @@ describe("sympy/geometry/tests/test_entity.py", () => {
     const y = new Sym('y', { real: true });
     expect(sympyStr(Circle(Point2D(x, y, { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })).reflect(Line2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), b, { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), new Add([b, m]), { evaluate: false }))))).toBe('Circle(Point2D((m*(-b + y) - m*(b + m*x - y) + x)/(m**2 + 1), b + (b + m*x + m*(m*(-b + y) + x) - y)/(m**2 + 1)), -3)');
   });
-  // the arguments do not type-check against the public API
-  //   assert c.area == -cr.area
-  //   => 9*pi
-  it.todo("test_reflect_entity_overrides:83");
+  it("test_reflect_entity_overrides:83", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(asInstance(asInstance(Circle(asInstance(Point2D(x, y, { evaluate: false }), Point2D), Rational.of(3n, 1n, { gcd: 1n })), Circle).area, Mul))).toBe('9*pi');
+  });
   it("test_reflect_entity_overrides:91", () => {
     expect(sympyStr(Point2D(new Add([Rational.of(32673483339058138679974622817n, 48072071973299067116336979706n, { gcd: 1n }), new Mul([Rational.of(15398588634240928436362356889n, 48072071973299067116336979706n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-5766378816676319133873446057n, 24036035986649533558168489853n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Rational.of(53838450789975386250210425763n, 24036035986649533558168489853n, { gcd: 1n }), new Mul([Rational.of(-5766378816676319133873446057n, 24036035986649533558168489853n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 4n, { gcd: 1n }), new Pow(new Add([Rational.of(10n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-6761141281832323314556223925n, 96144143946598134232673959412n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))])]), { evaluate: false }))).toBe('Point2D(-5766378816676319133873446057*sqrt(2)*sqrt(sqrt(5) + 5)/24036035986649533558168489853 + 32673483339058138679974622817/48072071973299067116336979706 + 15398588634240928436362356889*sqrt(5)/48072071973299067116336979706, -5766378816676319133873446057*sqrt(5)/24036035986649533558168489853 - 6761141281832323314556223925*sqrt(2)*sqrt(sqrt(5) + 5)/96144143946598134232673959412 + sqrt(2*sqrt(5) + 10)/4 + 53838450789975386250210425763/24036035986649533558168489853)');
   });

@@ -727,11 +727,11 @@ export class PermutationGroupNode extends ExtensionExpr {
 
   /**
    * Returns the rank of g in the Schreier-Sims ordering of the elements (NoMatch when g is not an element).
-   * @param g - The permutation to factor or test.
+   * @param g - The permutation to factor or test (a Permutation, Cycle or array form).
    * @returns The rank of g in the Schreier-Sims ordering of the elements (NoMatch when g is not an element).
    * @see SymPy `sympy.combinatorics.perm_groups.PermutationGroup.coset_rank`
    */
-  cosetRank(g: Permutation): bigint | NoMatchResult {
+  cosetRank(g: Permutation | Cycle | readonly number[]): bigint | NoMatchResult {
     const factors = this.cosetFactor(g, true);
     if (!factors.length) return NoMatch;
     const { transversals, basicOrbits } = this.#ensureBsgs();

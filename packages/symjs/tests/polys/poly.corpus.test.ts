@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, E, Float, I, Lt, Mul, Poly, Pow, Rational, Sym, UnsolvableFactorError, Wild, add, fn, match, mul, nroots, pow, powsimp, preprocessRoots, rootFactors, roots, rootsBinomial, rootsCubic, rootsCyclotomic, rootsQuadratic, rootsQuintic, symbols } from '../../src';
-import { at, pyItems, pyLen, strItems, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, at, pyItems, pyLen, strItems, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.polys.polyroots", () => {
@@ -49,10 +49,11 @@ describe("doctests of sympy.polys.polyroots", () => {
 });
 
 describe("sympy/polys/tests/test_polyroots.py", () => {
-  // the arguments do not type-check against the public API
-  //   assert roots_linear(Poly(2*x + 1, x)) == [Rational(-1, 2)]
-  //   => [-1/2]
-  it.todo("test_roots_linear:51");
+  it("test_roots_linear:51", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false });
+    expect(sympyStr(asItems(roots(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), { multiple: true, skipQuintic: true })))).toBe('[-1/2]');
+  });
   it("test_roots_quadratic:55", () => {
     const x = new Sym('x');
     expect(sympyStr(rootsQuadratic(Poly.from(new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })))).toBe('[0, 0]');
@@ -172,10 +173,11 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rootsCubic(Poly.from(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), true))).toBe('[2/3 + 2*sqrt(13)*cos(acos(8*sqrt(13)/169)/3)/3, -2*sqrt(13)*sin(-acos(8*sqrt(13)/169)/3 + pi/6)/3 + 2/3, -2*sqrt(13)*cos(-acos(8*sqrt(13)/169)/3 + pi/3)/3 + 2/3]');
   });
-  // the arguments do not type-check against the public API
-  //   assert roots_quartic(Poly(x**4, x)) == [0, 0, 0, 0]
-  //   => [0, 0, 0, 0]
-  it.todo("test_roots_quartic:191");
+  it("test_roots_quartic:191", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), [x], { domain: 'ZZ', pure: false });
+    expect(sympyStr(asItems(roots(asInstance(v1.asExpr(), Pow), asInstance(v1.gen, Sym), { multiple: true, skipQuintic: true })))).toBe('[0, 0, 0, 0]');
+  });
   it("test_roots_quintic:259", () => {
     const x = new Sym('x');
     expect(pyLen(rootsQuintic(Poly.from(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })))).toBe(5);

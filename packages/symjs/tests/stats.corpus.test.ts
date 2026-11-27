@@ -5472,7 +5472,7 @@ describe("sympy/stats/tests/test_finite_rv.py", () => {
     expect(sympyStr(finiteSet(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })))).toBe('{1, 2, 3}');
   });
   it("test_FiniteRV:458", () => {
-    expect(() => FiniteRV('F', new Map([[1, Rational.of(1n, 2n, { gcd: 1n })], [2, Rational.of(1n, 2n, { gcd: 1n })], [3, Rational.of(1n, 2n, { gcd: 1n })]]), { check: true })).toThrow(RangeError);
+    expect(() => FiniteRV('F', new Map<number, Rational>([[1, Rational.of(1n, 2n, { gcd: 1n })], [2, Rational.of(1n, 2n, { gcd: 1n })], [3, Rational.of(1n, 2n, { gcd: 1n })]]), { check: true })).toThrow(RangeError);
   });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: FiniteRV('F', {1: S.Half, 2: Rational(-1, 2), 3: S.One}, check=True))

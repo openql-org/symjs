@@ -86,10 +86,11 @@ describe("sympy/printing/tests/test_mathml.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: mathml(x, method="garbage"))
-  //   => None
-  it.todo("test_content_settings:570");
+  it("test_content_settings:570", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => mathml(x, { method: 'garbage' })).toThrow(TypeError);
+  });
   it("test_content_mathml_logic:574", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -400,11 +401,11 @@ describe("sympy/printing/tests/test_mathml.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: mathml(x, printer='presentation',
-  //                                        method="garbage"))
-  //   => None
-  it.todo("test_presentation_settings:1216");
+  it("test_presentation_settings:1216", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => mathml(x, { printer: 'presentation', method: 'garbage' })).toThrow(TypeError);
+  });
   it("test_mat_delim_print:1259", () => {
     const unicode = pprintUseUnicode(false);
     try {

@@ -25,7 +25,7 @@ import { EXRAW } from '../domains/expressionrawdomain';
 import { Poly } from '../sympoly';
 import type { Shape, Slice } from './ddm';
 import { DDM } from './ddm';
-import { canonicalUnit, cofactors, convertFrom, denom, domainOfExprs, elemEq, elemStr, gcd, hasAssocRing, isNegative, isQQ, isZZ, lcm, quo, rat } from './domainops';
+import { canonicalUnit, cofactors, convertFrom, denom, domainOfExprs, elemEq, element, elemStr, gcd, hasAssocRing, isNegative, isQQ, isZZ, lcm, quo, rat } from './domainops';
 import { DomainScalar } from './domainscalar';
 import { DMBadInputError, DMDomainError, DMFormatError, DMNonInvertibleMatrixError, DMNonSquareMatrixError, DMNotAField, DMShapeError } from './exceptions';
 import type { RrefMethod } from './rref';
@@ -33,12 +33,12 @@ import { dmRref, dmRrefDen } from './rref';
 import { SDM } from './sdm';
 
 /** The rows of a dense DomainMatrix or the dict of rows of a sparse one. */
-export type DomainMatrixRows = readonly (readonly Expr[])[] | ReadonlyMap<number, ReadonlyMap<number, Expr>>;
+export type DomainMatrixRows = readonly (readonly ExprLike[])[] | ReadonlyMap<number, ReadonlyMap<number, ExprLike>>;
 
 /** A characteristic polynomial factor (coefficients from the highest degree) with its multiplicity. */
 export type DomainFactor = [Expr[], number];
 
-const isRows = (r: DomainMatrixRows): r is readonly (readonly Expr[])[] => Array.isArray(r);
+const isRows = (r: DomainMatrixRows): r is readonly (readonly ExprLike[])[] => Array.isArray(r);
 const range = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
 
 /**
@@ -436,7 +436,7 @@ export class DomainMatrix {
    * @returns The matrix filled in row-major order.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_list_flat`
    */
-  static fromListFlat(elements: readonly Expr[], shape: Shape, domain: Domain): DomainMatrix {
+  static fromListFlat(elements: readonly ExprLike[], shape: Shape, domain: Domain): DomainMatrix {
     return new DomainMatrix(DDM.fromListFlat(elements, shape, domain));
   }
   /**
@@ -1163,13 +1163,14 @@ export class DomainMatrix {
    * @throws DMNonSquareMatrixError when the matrix is not square.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.eval_poly`
    */
-  evalPoly(p: readonly Expr[]): DomainMatrix {
+  evalPoly(p: readonly ExprLike[]): DomainMatrix {
+    const coeffs = p.map(element);
     if (!this.isSquare) throw new DMNonSquareMatrixError('Matrix must be square');
-    if (!p.length) return DomainMatrix.zeros(this.shape, this.domain);
+    if (!coeffs.length) return DomainMatrix.zeros(this.shape, this.domain);
     const I = DomainMatrix.eye(this.shape, this.domain);
-    if (p.length === 1) return I.rscalarmul(first(p));
-    let pA = I.rscalarmul(first(p));
-    for (const pi of p.slice(1)) pA = opAdd(opMul(this, pA), I.rscalarmul(pi));
+    if (coeffs.length === 1) return I.rscalarmul(first(coeffs));
+    let pA = I.rscalarmul(first(coeffs));
+    for (const pi of coeffs.slice(1)) pA = opAdd(opMul(this, pA), I.rscalarmul(pi));
     return pA;
   }
   /**
@@ -1183,13 +1184,14 @@ export class DomainMatrix {
    * @throws DMDomainError when the coefficient domains are incompatible with the operation.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.eval_poly_mul`
    */
-  evalPolyMul(p: readonly Expr[], B: DomainMatrix): DomainMatrix {
+  evalPolyMul(p: readonly ExprLike[], B: DomainMatrix): DomainMatrix {
+    const coeffs = p.map(element);
     if (!this.isSquare) throw new DMNonSquareMatrixError('Matrix must be square');
     if (B.shape[0] !== this.shape[1]) throw new DMShapeError('Matrices are not aligned');
     if (!this.domain.equals(B.domain)) throw new DMDomainError('Matrices must have the same domain');
-    if (!p.length) return DomainMatrix.zeros(B.shape, B.domain);
-    let pAB = B.rscalarmul(first(p));
-    for (const pi of p.slice(1)) pAB = opAdd(opMul(this, pAB), B.rscalarmul(pi));
+    if (!coeffs.length) return DomainMatrix.zeros(B.shape, B.domain);
+    let pAB = B.rscalarmul(first(coeffs));
+    for (const pi of coeffs.slice(1)) pAB = opAdd(opMul(this, pAB), B.rscalarmul(pi));
     return pAB;
   }
   /**
@@ -1331,7 +1333,7 @@ export class DomainMatrix {
    * @returns The matrix with the specified diagonal.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.diag`
    */
-  static diag(diagonal: readonly Expr[], domain: Domain, shape?: Shape): DomainMatrix {
+  static diag(diagonal: readonly ExprLike[], domain: Domain, shape?: Shape): DomainMatrix {
     return new DomainMatrix(SDM.diag(diagonal, domain, shape));
   }
   /**

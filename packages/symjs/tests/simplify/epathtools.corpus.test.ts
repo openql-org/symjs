@@ -164,10 +164,10 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
   //   assert epath("/*/[1]", expr, func) == [((x, 1, t), 4), ((3, y, 4), z**2)]
   //   => [((x, 1, t), 4), ((3, y, 4), z**2)]
   it.todo("test_epath_apply:61");
-  // the arguments do not type-check against the public API
-  //   assert epath("/*/[2]", expr, list) == expr
-  //   => [((x, 1, t), 2), ((3, y, 4), z)]
-  it.todo("test_epath_apply:62");
+  it("test_epath_apply:62", () => {
+    const [x, t, y, z] = symbols('x t y z');
+    expect(sympyMatches(epath('/*/[2]', [[[x, 1, t], 2], [[3, y, 4], z]], (_p0) => undefined), '[((x, 1, t), 2), ((3, y, 4), z)]')).toBe(true);
+  });
   // a value that depends on itself
   //   assert epath("/*/[0]/int", expr, func) == [((x, 1, t), 2), ((9, y, 16), z)]
   //   => [((x, 1, t), 2), ((9, y, 16), z)]

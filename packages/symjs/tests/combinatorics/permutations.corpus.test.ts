@@ -156,14 +156,12 @@ describe("doctests of sympy.combinatorics.permutations", () => {
   it("Permutation([1, 0])*b", () => {
     expect(sympyStr(new Perm([1, 0]).mul(new Perm([0, 2, 1])))).toBe('(0 2 1)');
   });
-  // the arguments do not type-check against the public API
-  //   [0, 1]*a # no change: 2-element identity
-  //   => (2)(0 1)
-  it.todo("[0, 1]*a # no change: 2-element identity");
-  // the arguments do not type-check against the public API
-  //   [[0, 1]]*a # exchange first two elements
-  //   => (2)
-  it.todo("[[0, 1]]*a # exchange first two elements");
+  it("[0, 1]*a # no change: 2-element identity", () => {
+    expect(sympyStr(new Perm([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]).mul(new Perm([1, 0, 2])))).toBe('(2)(0 1)');
+  });
+  it("[[0, 1]]*a # exchange first two elements", () => {
+    expect(sympyStr(new Perm([[Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]).mul(new Perm([1, 0, 2])))).toBe('(2)');
+  });
   it("Permutation([0, 2, 1])", () => {
     expect(sympyStr(new Perm([0, 2, 1]))).toBe('(1 2)');
   });
@@ -1332,10 +1330,10 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_mul:370", () => {
     expect(sympyStr(Perm.rmul(new Perm([0, 2, 1, 3]), [3, 1, 2, 0]))).toBe('(0 3)(1 2)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Permutation.rmul(b, c))
-  //   => None
-  it.todo("test_mul:371");
+  it("test_mul:371", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Perm.rmul([0, 1, 3, 2], [3, 1, 2, 0])).toThrow(TypeError);
+  });
   it("test_args:386", () => {
     expect(sympyStr(new Perm(new Perm([3, 2, 0, 1, 5, 4])))).toBe('(0 3 1 2)(4 5)');
   });

@@ -26,6 +26,7 @@ export {
 export { MutableDenseMatrix, MutableMatrix } from './matrices/mutable';
 export { ImmutableSparseMatrix, MutableSparseMatrix, SparseMatrix } from './matrices/sparse';
 export { banded } from './matrices/sparsetools';
+export type { DeterminantOptions, RrefOptions } from './matrices/matrix';
 export type { BandedArgs, BandedDiagonals, BandedOptions, BandedValue } from './matrices/sparsetools';
 export type { MatrixPosition, SparseData, SparseMatrixArgs, SparseValue } from './matrices/sparse';
 // SymPy ImmutableDenseMatrix is ImmutableMatrix

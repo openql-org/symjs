@@ -434,7 +434,7 @@ describe("doctests of sympy.matrices.solvers", () => {
   });
   it("sol_unique", () => {
     const [tau1, tau0] = symbols('tau1 tau0');
-    expect(sympyStr(Matrix.of([[add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(-3n, 1n, { gcd: 1n }), tau1), mul(Rational.of(-2n, 1n, { gcd: 1n }), tau0))], [tau0], [add(Rational.of(5n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), tau1))], [tau1]]).xreplace(new Map([[tau0, 0], [tau1, 0]])))).toBe('Matrix([[2], [0], [5], [0]])');
+    expect(sympyStr(Matrix.of([[add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(-3n, 1n, { gcd: 1n }), tau1), mul(Rational.of(-2n, 1n, { gcd: 1n }), tau0))], [tau0], [add(Rational.of(5n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), tau1))], [tau1]]).xreplace(new Map<Sym, number>([[tau0, 0], [tau1, 0]])))).toBe('Matrix([[2], [0], [5], [0]])');
   });
   it("sol (2)", () => {
     expect(sympyStr(at(gaussJordanSolve(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(6n, 1n, { gcd: 1n })], [Rational.of(9n, 1n, { gcd: 1n })]])), 0))).toBe('Matrix([[-1], [2], [0]])');
@@ -1910,22 +1910,22 @@ describe("sympy/matrices/tests/test_determinant.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).adjugate())).toBe('Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert e.adjugate(method='bareiss') == adj
-  //   => Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])
-  it.todo("test_adjugate:192");
-  // the arguments do not type-check against the public API
-  //   assert e.adjugate(method='berkowitz') == adj
-  //   => Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])
-  it.todo("test_adjugate:193");
-  // the arguments do not type-check against the public API
-  //   assert e.adjugate(method='bird') == adj
-  //   => Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])
-  it.todo("test_adjugate:194");
-  // the arguments do not type-check against the public API
-  //   assert e.adjugate(method='laplace') == adj
-  //   => Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])
-  it.todo("test_adjugate:195");
+  it("test_adjugate:192", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).adjugate({ method: 'bareiss' }))).toBe('Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])');
+  });
+  it("test_adjugate:193", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).adjugate({ method: 'berkowitz' }))).toBe('Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])');
+  });
+  it("test_adjugate:194", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).adjugate({ method: 'bird' }))).toBe('Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])');
+  });
+  it("test_adjugate:195", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).adjugate({ method: 'laplace' }))).toBe('Matrix([[4, -8, 4, 0], [76, -14*x - 68, 14*x - 8, 24 - 4*x], [-122, 17*x + 142, 4 - 21*x, 8*x - 48], [48, -4*x - 72, 8*x, 24 - 4*x]])');
+  });
   it("test_adjugate:198", () => {
     expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })]]).adjugate()).toThrow(NonSquareMatrixError);
   });
@@ -1973,22 +1973,22 @@ describe("sympy/matrices/tests/test_determinant.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).cofactorMatrix())).toBe('Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert e.cofactor_matrix(method="bareiss") == cm
-  //   => Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])
-  it.todo("test_cofactor_and_minors:243");
-  // the arguments do not type-check against the public API
-  //   assert e.cofactor_matrix(method="berkowitz") == cm
-  //   => Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])
-  it.todo("test_cofactor_and_minors:244");
-  // the arguments do not type-check against the public API
-  //   assert e.cofactor_matrix(method="bird") == cm
-  //   => Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])
-  it.todo("test_cofactor_and_minors:245");
-  // the arguments do not type-check against the public API
-  //   assert e.cofactor_matrix(method="laplace") == cm
-  //   => Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])
-  it.todo("test_cofactor_and_minors:246");
+  it("test_cofactor_and_minors:243", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).cofactorMatrix({ method: 'bareiss' }))).toBe('Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])');
+  });
+  it("test_cofactor_and_minors:244", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).cofactorMatrix({ method: 'berkowitz' }))).toBe('Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])');
+  });
+  it("test_cofactor_and_minors:245", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).cofactorMatrix({ method: 'bird' }))).toBe('Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])');
+  });
+  it("test_cofactor_and_minors:246", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]).cofactorMatrix({ method: 'laplace' }))).toBe('Matrix([[4, 76, -122, 48], [-8, -14*x - 68, 17*x + 142, -4*x - 72], [4, 14*x - 8, 4 - 21*x, 8*x], [0, 24 - 4*x, 8*x - 48, 24 - 4*x]])');
+  });
   it("test_cofactor_and_minors:248", () => {
     const x = new Sym('x');
     expect(() => linalg.cofactor(Matrix.of([[x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n })], [Rational.of(12n, 1n, { gcd: 1n }), Rational.of(13n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n }), Rational.of(14n, 1n, { gcd: 1n })]]), 4, 5)).toThrow(RangeError);
@@ -3979,7 +3979,7 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   });
   it("test_subs:1085", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x, Rational.of(2n, 1n, { gcd: 1n })], [new Add([x, y]), Rational.of(4n, 1n, { gcd: 1n })]]).subs(new Map([[x, -1], [y, -2]])))).toBe('Matrix([[-1, 2], [-3, 4]])');
+    expect(sympyStr(Matrix.of([[x, Rational.of(2n, 1n, { gcd: 1n })], [new Add([x, y]), Rational.of(4n, 1n, { gcd: 1n })]]).subs(new Map<Sym, number>([[x, -1], [y, -2]])))).toBe('Matrix([[-1, 2], [-3, 4]])');
   });
   it("test_subs:1087", () => {
     const [x, y] = symbols('x y');
@@ -3994,7 +3994,7 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   });
   it("test_xreplace:1096", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x, Rational.of(2n, 1n, { gcd: 1n })], [new Add([x, y]), Rational.of(4n, 1n, { gcd: 1n })]]).xreplace(new Map([[x, -1], [y, -2]])))).toBe('Matrix([[-1, 2], [-3, 4]])');
+    expect(sympyStr(Matrix.of([[x, Rational.of(2n, 1n, { gcd: 1n })], [new Add([x, y]), Rational.of(4n, 1n, { gcd: 1n })]]).xreplace(new Map<Sym, number>([[x, -1], [y, -2]])))).toBe('Matrix([[-1, 2], [-3, 4]])');
   });
   it("test_xreplace:1099", () => {
     expect(sympyStr(Matrix.of([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]]))).toBe('Matrix([[2, 0], [0, 2]])');
@@ -4211,7 +4211,7 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Matrix.of([[new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([x, y])], [new Mul([x, fn('sin', [y], { evaluate: false })]), new Mul([x, fn('cos', [y], { evaluate: false })])]]).diff(x))).toBe('Matrix([[2*x, y], [sin(y), cos(y)]])');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert Matrix([
   //           [x, -x, x**2],
   //           [exp(x), 1/x - exp(-x), x + 1/x]]).limit(x, oo) == \
@@ -4449,14 +4449,14 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_creation_args:1528", () => {
     expect(sympyStr(Matrix.zeros(3, 4).map(() => S.One))).toBe('Matrix([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Matrix(5))
-  //   => None
-  it.todo("test_creation_args:1529");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Matrix(1, 2))
-  //   => None
-  it.todo("test_creation_args:1530");
+  it("test_creation_args:1529", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableDenseMatrix(Rational.of(5n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_creation_args:1530", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new MutableDenseMatrix(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   // a function that did not come from the library
   //   raises(ValueError, lambda: Matrix([1, [2]]))
   //   => None
@@ -4791,10 +4791,10 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_errors:1933", () => {
     expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).minorSubmatrix(4, 5)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Matrix([1, 2, 3]).cross(1))
-  //   => None
-  it.todo("test_errors:1934");
+  it("test_errors:1934", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => cross(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_errors:1935", () => {
     expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]).dot(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
   });
@@ -4804,10 +4804,10 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it.fails("test_errors:1937", () => {
     expect(() => dot(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.col(), false, 'maths')).toThrow(ShapeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Matrix([1, 2]).dot('a'))
-  //   => None
-  it.todo("test_errors:1938");
+  it("test_errors:1938", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]).dot('a')).toThrow(TypeError);
+  });
   it.fails("test_errors:1939", () => {
     expect(() => dot(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.col(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), false, 'maths')).toThrow(ShapeError);
   });

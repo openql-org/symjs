@@ -11,6 +11,7 @@ it('refines unresolved embedding enclosures and preserves evaluation errors',()=
   try {
     spy.mockImplementationOnce(()=>{throw new RangeError('precision insufficient');});
     expect(String(fieldIsomorphism(r,s))).toBe('1,-2');
+    expect(String(fieldIsomorphism(r,s,{ fast: false }))).toBe('1,-2');
     spy.mockImplementationOnce(()=>{throw new TypeError('invalid algebraic interval');});
     expect(()=>fieldIsomorphism(r,s)).toThrow(TypeError);
   } finally {spy.mockRestore();}

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Cbrt, E, Float, Lt, Mul, Pow, Rational, S, Sqrt, Sym, diff, exp2, expandLog, expm1, fma, fn, hypot, isFinite, isinf, isnan, log10, log1p, log2, nan, oo, pi, symbols, zoo } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { asInstance, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.codegen.cfunctions", () => {
@@ -101,14 +101,14 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   it("test_expm1:24", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 4505879075n, exp: -120n }, 53), new Float(1e-22)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert expm1(x).is_real
-  //   => True
-  it.todo("test_expm1:27");
-  // the arguments do not type-check against the public API
-  //   assert expm1(x).is_finite
-  //   => True
-  it.todo("test_expm1:28");
+  it("test_expm1:27", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(asInstance(expm1(x), expm1).isReal)).toBe('True');
+  });
+  it("test_expm1:28", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(asInstance(expm1(x), expm1).isFinite)).toBe('True');
+  });
   it("test_expm1:31", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(new Mul([Rational.of(42n, 1n, { gcd: 1n }), new Pow(E, new Mul([Rational.of(42n, 1n, { gcd: 1n }), x]))]).sub(new Mul([Rational.of(42n, 1n, { gcd: 1n }), new Pow(E, new Mul([Rational.of(42n, 1n, { gcd: 1n }), x]))])))).toBe('0');
@@ -141,41 +141,39 @@ describe("sympy/codegen/tests/test_cfunctions.py", () => {
   it("test_log1p:50", () => {
     expect(sympyStr(Lt(Rational.of(0n, 1n, { gcd: 1n }), new Float(1e-100)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert log1p(-2**Rational(-1, 2)).is_real
-  //   => True
-  it.todo("test_log1p:53");
+  it("test_log1p:53", () => {
+    expect(sympyStr(asInstance(log1p(new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), log1p).isReal)).toBe('True');
+  });
   it("test_log1p:55", () => {
     expect(sympyStr(isFinite(zoo))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert log1p(pi).is_finite
-  //   => True
-  it.todo("test_log1p:56");
-  // the arguments do not type-check against the public API
-  //   assert not log1p(x).is_positive
-  //   => None
-  it.todo("test_log1p:58");
-  // the arguments do not type-check against the public API
-  //   assert log1p(Symbol('y', positive=True)).is_positive
-  //   => True
-  it.todo("test_log1p:59");
-  // the arguments do not type-check against the public API
-  //   assert not log1p(x).is_zero
-  //   => None
-  it.todo("test_log1p:61");
-  // the arguments do not type-check against the public API
-  //   assert log1p(Symbol('z', zero=True)).is_zero
-  //   => True
-  it.todo("test_log1p:62");
-  // the arguments do not type-check against the public API
-  //   assert not log1p(x).is_nonnegative
-  //   => None
-  it.todo("test_log1p:64");
-  // the arguments do not type-check against the public API
-  //   assert log1p(Symbol('o', nonnegative=True)).is_nonnegative
-  //   => True
-  it.todo("test_log1p:65");
+  it("test_log1p:56", () => {
+    expect(sympyStr(asInstance(log1p(pi), log1p).isFinite)).toBe('True');
+  });
+  it("test_log1p:58", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(asInstance(log1p(x), log1p).isPositive)).toBe('None');
+  });
+  it("test_log1p:59", () => {
+    const y = new Sym('y', { positive: true });
+    expect(sympyStr(asInstance(log1p(y), log1p).isPositive)).toBe('True');
+  });
+  it("test_log1p:61", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(asInstance(log1p(x), log1p).isZero)).toBe('None');
+  });
+  it("test_log1p:62", () => {
+    const z = new Sym('z', { zero: true });
+    expect(sympyStr(asInstance(log1p(z), log1p).isZero)).toBe('True');
+  });
+  it("test_log1p:64", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(asInstance(log1p(x), log1p).isNonNegative)).toBe('None');
+  });
+  it("test_log1p:65", () => {
+    const o = new Sym('o', { nonnegative: true });
+    expect(sympyStr(asInstance(log1p(o), log1p).isNonNegative)).toBe('True');
+  });
   it("test_log1p:68", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(new Mul([Rational.of(42n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(42n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n }))]).sub(new Mul([Rational.of(42n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(42n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n }))])))).toBe('0');

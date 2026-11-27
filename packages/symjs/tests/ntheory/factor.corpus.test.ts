@@ -17129,7 +17129,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
   it("test_visual_io:550", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(smoothnessP(new Map([[2, 2], [31, 1]]), { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+      expect(text(smoothnessP(new Map<number, number>([[2, 2], [31, 1]]), { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -17137,7 +17137,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
   it("test_visual_io:551", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(smoothnessP(new Map([[2, 2], [31, 1]]), { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+      expect(text(smoothnessP(new Map<number, number>([[2, 2], [31, 1]]), { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -17201,7 +17201,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     }
   });
   it("test_visual_io:553", () => {
-    expect(sympyStr(smoothnessP(new Map([[2, 2], [31, 1]]), { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
+    expect(sympyStr(smoothnessP(new Map<number, number>([[2, 2], [31, 1]]), { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
   it("test_visual_io:553 (2)", () => {
     expect(sympyStr(smoothnessP('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5', { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
@@ -17217,10 +17217,10 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(smoothnessP(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(Rational.of(31n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))]), { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
   it("test_visual_io:559", () => {
-    expect(sympyStr(factorint(new Map([[2, 2], [31, 1]]), { visual: true }))).toBe('2**2*31**1');
+    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), { visual: true }))).toBe('2**2*31**1');
   });
   it("test_visual_io:560", () => {
-    expect(sympyStr(factorint(new Map([[2, 2], [31, 1]]), { visual: true }))).toBe('2**2*31**1');
+    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), { visual: true }))).toBe('2**2*31**1');
   });
   it("test_visual_io:559 (2)", () => {
     expect(sympyStr(factorint(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(Rational.of(31n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))]), { visual: true }))).toBe('2**2*31**1');
@@ -17235,7 +17235,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(factorint(Rational.of(124n, 1n, { gcd: 1n }), { visual: true }))).toBe('2**2*31**1');
   });
   it("test_visual_io:562", () => {
-    expect(sympyStr(factorint(new Map([[2, 2], [31, 1]]), { visual: false }))).toBe('{2: 2, 31: 1}');
+    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), { visual: false }))).toBe('{2: 2, 31: 1}');
   });
   it("test_visual_io:562 (2)", () => {
     expect(sympyStr(factorint(new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new Pow(Rational.of(31n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))]), { visual: false }))).toBe('{2: 2, 31: 1}');

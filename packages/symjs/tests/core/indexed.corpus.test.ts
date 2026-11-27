@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, Float, Ge, Gt, Idx, IndexException, Indexed, IndexedBase, KroneckerDelta, Le, Lt, Mul, Pow, Range, Rational, Relational, S, Subs, Sum, Sym, Tuple, add, coeff, derivative, diff, doit, dummyEq, fn, getContractionStructure, getIndices, isConstantTruth, isIntegerValued, isNonnegative, isNonzero, isReal, iterable, log, mul, oo, pprintUseUnicode, ranges, shape, symbol, symbols } from '../../src';
-import { sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, sympyMatches, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.tensor.indexed", () => {
   it("M[i, j]", () => {
@@ -292,18 +292,33 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(isIntegerValued(Idx(i)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert Idx(i).name == 'i'
-  //   => i
-  it.todo("test_Idx_properties:39");
-  // the arguments do not type-check against the public API
-  //   assert Idx(i + 2).name == 'i + 2'
-  //   => i + 2
-  it.todo("test_Idx_properties:40");
-  // the arguments do not type-check against the public API
-  //   assert Idx('foo').name == 'foo'
-  //   => foo
-  it.todo("test_Idx_properties:41");
+  it("test_Idx_properties:39", () => {
+    const i = new Sym('i', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(asInstance(Idx(i), Idx).name)).toBe('i');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Idx_properties:40", () => {
+    const i = new Sym('i', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(asInstance(Idx(new Add([Rational.of(2n, 1n, { gcd: 1n }), i])), Idx).name)).toBe('i + 2');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Idx_properties:41", () => {
+    const foo = new Sym('foo', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(asInstance(Idx(foo), Idx).name)).toBe('foo');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   // a primitive result that no library call returned
   //   assert Idx(i).lower is None
   //   => None
@@ -510,14 +525,17 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(Idx(i).func(i))).toBe('i');
   });
-  // the arguments do not type-check against the public API
-  //   assert ii.func(*ii.args) == ii
-  //   => i
-  it.todo("test_Idx_func_args:161");
-  // the arguments do not type-check against the public API
-  //   assert ii.func(*ii.args) == ii
-  //   => i
-  it.todo("test_Idx_func_args:163");
+  it("test_Idx_func_args:161", () => {
+    const i = new Sym('i', { integer: true });
+    const a = new Sym('a', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Idx(i, [Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), a])]), Idx).func(i, [0, new Add([Rational.of(-1n, 1n, { gcd: 1n }), a])]), Idx))).toBe('i');
+  });
+  it("test_Idx_func_args:163", () => {
+    const i = new Sym('i', { integer: true });
+    const a = new Sym('a', { integer: true });
+    const b = new Sym('b', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Idx(i, [a, b]), Idx).func(i, [a, b]), Idx))).toBe('i');
+  });
   it("test_Idx_subs:168", () => {
     const i = new Sym('i', { integer: true });
     const a = new Sym('a', { integer: true });
@@ -744,10 +762,13 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const j = new Sym('j', { integer: true });
     expect(sympyStr(new Indexed([symbol('A'), i, j]))).toBe('A[i, j]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: Indexed(A, i, j))
-  //   => None
-  it.todo("test_Indexed_constructor:265");
+  it("test_Indexed_constructor:265", () => {
+    const A = new Sym('A');
+    const i = new Sym('i', { integer: true });
+    const j = new Sym('j', { integer: true });
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new Indexed(asInstance(new IndexedBase(A, {}).at(i, j), Indexed), i, j)).toThrow(TypeError);
+  });
   it("test_Indexed_constructor:266", () => {
     expect(() => new Indexed([symbol('A')])).toThrow(IndexException);
   });
@@ -1138,10 +1159,16 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i = new Sym('i', { integer: true });
     expect(() => Idx(i, [Rational.of(0n, 1n, { gcd: 1n }), n]).subs(n, new Float(1.5))).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert Idx("i", m).name == 'i'
-  //   => i
-  it.todo("test_issue_18604:434");
+  it("test_issue_18604:434", () => {
+    const m = new Sym('m');
+    const i = new Sym('i', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(asInstance(Idx(i, [Rational.of(0n, 1n, { gcd: 1n }), new Add([Rational.of(-1n, 1n, { gcd: 1n }), m])]), Idx).name)).toBe('i');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_issue_18604:435", () => {
     expect(sympyStr(Rational.of(0n, 1n, { gcd: 1n }))).toBe('0');
   });

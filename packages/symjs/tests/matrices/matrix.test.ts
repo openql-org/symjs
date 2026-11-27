@@ -167,6 +167,12 @@ describe('linear algebra', () => {
     expect(s(Matrix.of([[5]]).adjugate())).toBe('Matrix([[1]])');
   });
 
+  it('adjugate and cofactorMatrix accept a determinant method', () => {
+    const m = Matrix.of([[1, 2], [3, 4]]);
+    expect(s(m.adjugate({ method: 'bareiss' }))).toBe('Matrix([[4, -2], [-3, 1]])');
+    expect(s(m.cofactorMatrix({ method: 'berkowitz' }))).toBe('Matrix([[4, -3], [-2, 1]])');
+  });
+
   it('dagger', () => {
     expect(s(Matrix.row(1, I).dagger())).toBe('Matrix([[1], [-I]])');
   });

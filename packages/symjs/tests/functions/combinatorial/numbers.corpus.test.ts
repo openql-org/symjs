@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { AccumBounds, Add, ArgumentIndexError, CRootOf, Dummy, E, Float, Ge, Gt, I, ImageSet, Integers, Intersection, Le, Lt, Mod, Mul, NotImplementedError, Poly, Pow, Product, Rational, Relational, S, Sum, Sym, add, asLeadingTerm, bell, binomialMod, cancel, catalan, ceiling, combsimp, diff, discreteLog, divisorSigma, doit, dummyEq, expand, expandFunc, factor, fdiff, ff, firstMotzkins, floor, fn, frac, genocchi, interval, isComposite, isEven, isFinite, isIntegerValued, isMotzkin, isNegative, isNonnegative, isNonpositive, isOdd, isPositive, isPrime, isPrimitiveRoot, isQuadResidue, isReal, isZero, isprime, jacobiSymbol, kroneckerSymbol, legendreSymbol, limit, mobius, motzkin, motzkinNumbersInRange, mul, nC, nD, nOrder, nP, nT, nseries, nthrootMod, oo, partition, pi, piecewise, polynomialCongruence, pow, pprintUseUnicode, primenu, primeomega, primepi, primitiveRoot, quadraticCongruence, quadraticResidues, reducedTotient, rewrite, rf, series, simplify, sqrtMod, stirling, subfactorial, symbols, totient, udivisorSigma, unchanged } from '../../../src';
-import { pyStr, sympyStr } from '../../sympy-str';
+import { asInstance, pyStr, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.functions.elementary.integers", () => {
@@ -3552,14 +3552,12 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(isNegative(fn('genocchi', [new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])])])))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert g0.is_positive is False
-  //   => False
-  it.todo("test_genocchi:507");
-  // the arguments do not type-check against the public API
-  //   assert g0.is_negative is False
-  //   => False
-  it.todo("test_genocchi:508");
+  it("test_genocchi:507", () => {
+    expect(sympyStr(asInstance(fn('genocchi', [Rational.of(0n, 1n, { gcd: 1n })]), Rational).isPositive)).toBe('False');
+  });
+  it("test_genocchi:508", () => {
+    expect(sympyStr(asInstance(fn('genocchi', [Rational.of(0n, 1n, { gcd: 1n })]), Rational).isNegative)).toBe('False');
+  });
   it("test_genocchi:509", () => {
     expect(sympyStr(isEven(fn('genocchi', [Rational.of(0n, 1n, { gcd: 1n })])))).toBe('True');
   });
@@ -5432,19 +5430,19 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     expect(sympyStr(totient(Rational.of(91n, 1n, { gcd: 1n })))).toBe('72');
   });
   it("test_totient:902 (2)", () => {
-    expect(sympyStr(totient(new Map([[Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(13n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('72');
+    expect(sympyStr(totient(new Map<Rational, Rational>([[Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(13n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('72');
   });
   it("test_totient:903", () => {
     expect(sympyStr(totient(Rational.of(646n, 1n, { gcd: 1n })))).toBe('288');
   });
   it("test_totient:903 (2)", () => {
-    expect(sympyStr(totient(new Map([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('288');
+    expect(sympyStr(totient(new Map<Rational, Rational>([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('288');
   });
   it("test_totient:904", () => {
     expect(sympyStr(totient(Rational.of(49096n, 1n, { gcd: 1n })))).toBe('21888');
   });
   it("test_totient:904 (2)", () => {
-    expect(sympyStr(totient(new Map([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('21888');
+    expect(sympyStr(totient(new Map<Rational, Rational>([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('21888');
   });
   it("test_totient:909", () => {
     expect(sympyStr(totient(Rational.of(1n, 1n, { gcd: 1n })))).toBe('1');
@@ -5614,25 +5612,25 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     expect(sympyStr(reducedTotient(Rational.of(91n, 1n, { gcd: 1n })))).toBe('12');
   });
   it("test_reduced_totient:931 (2)", () => {
-    expect(sympyStr(reducedTotient(new Map([[Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(13n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('12');
+    expect(sympyStr(reducedTotient(new Map<Rational, Rational>([[Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(13n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('12');
   });
   it("test_reduced_totient:932", () => {
     expect(sympyStr(reducedTotient(Rational.of(646n, 1n, { gcd: 1n })))).toBe('144');
   });
   it("test_reduced_totient:932 (2)", () => {
-    expect(sympyStr(reducedTotient(new Map([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('144');
+    expect(sympyStr(reducedTotient(new Map<Rational, Rational>([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('144');
   });
   it("test_reduced_totient:933", () => {
     expect(sympyStr(reducedTotient(Rational.of(44n, 1n, { gcd: 1n })))).toBe('10');
   });
   it("test_reduced_totient:933 (2)", () => {
-    expect(sympyStr(reducedTotient(new Map([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(11n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('10');
+    expect(sympyStr(reducedTotient(new Map<Rational, Rational>([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(11n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('10');
   });
   it("test_reduced_totient:934", () => {
     expect(sympyStr(reducedTotient(Rational.of(49096n, 1n, { gcd: 1n })))).toBe('2736');
   });
   it("test_reduced_totient:934 (2)", () => {
-    expect(sympyStr(reducedTotient(new Map([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('2736');
+    expect(sympyStr(reducedTotient(new Map<Rational, Rational>([[Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(17n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(19n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('2736');
   });
   it("test_reduced_totient:939", () => {
     expect(sympyStr(reducedTotient(Rational.of(1n, 1n, { gcd: 1n })))).toBe('1');
@@ -7228,10 +7226,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_PR_14617:1151 (4)", () => {
     expect(sympyStr(nT([], Rational.of(1n, 1n, { gcd: 1n })))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: catalan(n, k))
-  //   => None
-  it.todo("test_issue_8496:1158");
+  it("test_issue_8496:1158", () => {
+    const [n, k] = symbols('n k');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => catalan(n, k)).toThrow(TypeError);
+  });
   it("test_issue_8601:1166", () => {
     expect(sympyStr(fn('catalan', [Rational.of(-1n, 1n, { gcd: 1n })], { evaluate: true }))).toBe('-1/2');
   });
@@ -7294,94 +7293,94 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     expect(() => firstMotzkins(112.8)).toThrow(RangeError);
   });
   it("test_nD_derangements:1206", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 4]]), {}))).toBe('1');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 4]]), {}))).toBe('1');
   });
   it("test_nD_derangements:1206 (2)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 4]]), { brute: false }))).toBe('1');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 4]]), { brute: false }))).toBe('1');
   });
   it("test_nD_derangements:1206 (3)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 3], [2, 1]]), {}))).toBe('4');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 3], [2, 1]]), {}))).toBe('4');
   });
   it("test_nD_derangements:1206 (4)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 3], [2, 1]]), { brute: false }))).toBe('4');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 3], [2, 1]]), { brute: false }))).toBe('4');
   });
   it("test_nD_derangements:1206 (5)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 2], [2, 2]]), {}))).toBe('6');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 2], [2, 2]]), {}))).toBe('6');
   });
   it("test_nD_derangements:1206 (6)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 2], [2, 2]]), { brute: false }))).toBe('6');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 2], [2, 2]]), { brute: false }))).toBe('6');
   });
   it("test_nD_derangements:1206 (7)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 2], [2, 1], [3, 1]]), {}))).toBe('12');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 2], [2, 1], [3, 1]]), {}))).toBe('12');
   });
   it("test_nD_derangements:1206 (8)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 2], [2, 1], [3, 1]]), { brute: false }))).toBe('12');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 2], [2, 1], [3, 1]]), { brute: false }))).toBe('12');
   });
   it("test_nD_derangements:1206 (9)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 1], [2, 1], [3, 1], [4, 1]]), {}))).toBe('24');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 1], [2, 1], [3, 1], [4, 1]]), {}))).toBe('24');
   });
   it("test_nD_derangements:1206 (10)", () => {
-    expect(sympyStr(nD(new Map([[0, 4], [1, 1], [2, 1], [3, 1], [4, 1]]), { brute: false }))).toBe('24');
+    expect(sympyStr(nD(new Map<number, number>([[0, 4], [1, 1], [2, 1], [3, 1], [4, 1]]), { brute: false }))).toBe('24');
   });
   it("test_nD_derangements:1206 (11)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 3], [2, 2]]), {}))).toBe('24');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 3], [2, 2]]), {}))).toBe('24');
   });
   it("test_nD_derangements:1206 (12)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 3], [2, 2]]), { brute: false }))).toBe('24');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 3], [2, 2]]), { brute: false }))).toBe('24');
   });
   it("test_nD_derangements:1206 (13)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 3], [2, 1], [3, 1]]), {}))).toBe('61');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 3], [2, 1], [3, 1]]), {}))).toBe('61');
   });
   it("test_nD_derangements:1206 (14)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 3], [2, 1], [3, 1]]), { brute: false }))).toBe('61');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 3], [2, 1], [3, 1]]), { brute: false }))).toBe('61');
   });
   it("test_nD_derangements:1206 (15)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 2], [2, 2], [3, 1]]), {}))).toBe('126');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 2], [2, 2], [3, 1]]), {}))).toBe('126');
   });
   it("test_nD_derangements:1206 (16)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 2], [2, 2], [3, 1]]), { brute: false }))).toBe('126');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 2], [2, 2], [3, 1]]), { brute: false }))).toBe('126');
   });
   it("test_nD_derangements:1206 (17)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 2], [2, 1], [3, 1], [4, 1]]), {}))).toBe('315');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 2], [2, 1], [3, 1], [4, 1]]), {}))).toBe('315');
   });
   it("test_nD_derangements:1206 (18)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 2], [2, 1], [3, 1], [4, 1]]), { brute: false }))).toBe('315');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 2], [2, 1], [3, 1], [4, 1]]), { brute: false }))).toBe('315');
   });
   it("test_nD_derangements:1206 (19)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]), {}))).toBe('780');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]), {}))).toBe('780');
   });
   it("test_nD_derangements:1206 (20)", () => {
-    expect(sympyStr(nD(new Map([[0, 3], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]), { brute: false }))).toBe('780');
+    expect(sympyStr(nD(new Map<number, number>([[0, 3], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]), { brute: false }))).toBe('780');
   });
   it("test_nD_derangements:1206 (21)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 2], [2, 2], [3, 2]]), {}))).toBe('297');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 2], [2, 2], [3, 2]]), {}))).toBe('297');
   });
   it("test_nD_derangements:1206 (22)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 2], [2, 2], [3, 2]]), { brute: false }))).toBe('297');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 2], [2, 2], [3, 2]]), { brute: false }))).toBe('297');
   });
   it("test_nD_derangements:1206 (23)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 2], [2, 2], [3, 1], [4, 1]]), {}))).toBe('772');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 2], [2, 2], [3, 1], [4, 1]]), {}))).toBe('772');
   });
   it("test_nD_derangements:1206 (24)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 2], [2, 2], [3, 1], [4, 1]]), { brute: false }))).toBe('772');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 2], [2, 2], [3, 1], [4, 1]]), { brute: false }))).toBe('772');
   });
   it("test_nD_derangements:1206 (25)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 2], [2, 1], [3, 1], [4, 1], [5, 1]]), {}))).toBe('2033');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 2], [2, 1], [3, 1], [4, 1], [5, 1]]), {}))).toBe('2033');
   });
   it("test_nD_derangements:1206 (26)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 2], [2, 1], [3, 1], [4, 1], [5, 1]]), { brute: false }))).toBe('2033');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 2], [2, 1], [3, 1], [4, 1], [5, 1]]), { brute: false }))).toBe('2033');
   });
   it("test_nD_derangements:1206 (27)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]]), {}))).toBe('5430');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]]), {}))).toBe('5430');
   });
   it("test_nD_derangements:1206 (28)", () => {
-    expect(sympyStr(nD(new Map([[0, 2], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]]), { brute: false }))).toBe('5430');
+    expect(sympyStr(nD(new Map<number, number>([[0, 2], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1]]), { brute: false }))).toBe('5430');
   });
   it("test_nD_derangements:1206 (29)", () => {
-    expect(sympyStr(nD(new Map([[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]]), {}))).toBe('14833');
+    expect(sympyStr(nD(new Map<number, number>([[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]]), {}))).toBe('14833');
   });
   it("test_nD_derangements:1206 (30)", () => {
-    expect(sympyStr(nD(new Map([[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]]), { brute: false }))).toBe('14833');
+    expect(sympyStr(nD(new Map<number, number>([[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]]), { brute: false }))).toBe('14833');
   });
   it("test_nD_derangements:1215", () => {
     expect(sympyStr(nD('1112233456', { brute: true }))).toBe('16356');
@@ -7414,20 +7413,20 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     expect(sympyStr(nD('0123', {}))).toBe('9');
   });
   it("test_nD_derangements:1224", () => {
-    expect(sympyStr(nD(undefined, { m: new Map([[0, 1], [1, 1], [2, 1], [3, 1]]) }))).toBe('3');
+    expect(sympyStr(nD(undefined, { m: new Map<number, number>([[0, 1], [1, 1], [2, 1], [3, 1]]) }))).toBe('3');
   });
   it("test_nD_derangements:1225", () => {
     expect(sympyStr(nD(undefined, { m: [0, 1, 2, 3] }))).toBe('3');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: nD(m=0))
-  //   => None
-  it.todo("test_nD_derangements:1226");
+  it("test_nD_derangements:1226", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => nD(undefined, { m: Rational.of(0n, 1n, { gcd: 1n }) })).toThrow(TypeError);
+  });
   it("test_nD_derangements:1227", () => {
     expect(() => nD(Rational.of(-1n, 1n, { gcd: 1n }))).toThrow(TypeError);
   });
   it("test_nD_derangements:1228", () => {
-    expect(sympyStr(nD(new Map([[-1, 1], [-2, 1]]), {}))).toBe('1');
+    expect(sympyStr(nD(new Map<number, number>([[-1, 1], [-2, 1]]), {}))).toBe('1');
   });
   it("test_nD_derangements:1229", () => {
     expect(sympyStr(nD(undefined, { m: new Map([[0, 3]]) }))).toBe('0');
@@ -7445,10 +7444,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     expect(() => nD(new Map([[1, -1]]), {})).toThrow(RangeError);
   });
   it("test_nD_derangements:1234", () => {
-    expect(() => nD(undefined, { m: new Map([[-1, 1], [2, 1]]) })).toThrow(RangeError);
+    expect(() => nD(undefined, { m: new Map<number, number>([[-1, 1], [2, 1]]) })).toThrow(RangeError);
   });
   it("test_nD_derangements:1235", () => {
-    expect(() => nD(undefined, { m: new Map([[1, -1], [2, 1]]) })).toThrow(RangeError);
+    expect(() => nD(undefined, { m: new Map<number, number>([[1, -1], [2, 1]]) })).toThrow(RangeError);
   });
   it("test_nD_derangements:1236", () => {
     expect(() => nD(undefined, { m: [-1, 2] })).toThrow(RangeError);
@@ -8903,18 +8902,18 @@ describe("sympy/functions/elementary/tests/test_integers.py", () => {
     const r = new Sym('r', { real: true });
     expect(sympyStr(Relational(frac(r), new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), '!=', { evaluate: true }))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert frac(p_i, evaluate=False).is_zero
-  //   => True
-  it.todo("test_frac:567");
+  it("test_frac:567", () => {
+    const p_i = new Sym('p_i', { integer: true, positive: true });
+    expect(sympyStr(asInstance(frac(p_i), Rational).isZero)).toBe('True');
+  });
   it("test_frac:568", () => {
     const p_i = new Sym('p_i', { integer: true, positive: true });
     expect(sympyStr(isFinite(frac(p_i)))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert frac(p_i, evaluate=False).is_integer
-  //   => True
-  it.todo("test_frac:569");
+  it("test_frac:569", () => {
+    const p_i = new Sym('p_i', { integer: true, positive: true });
+    expect(sympyStr(asInstance(frac(p_i), Rational).isInteger)).toBe('True');
+  });
   it("test_frac:570", () => {
     const p_i = new Sym('p_i', { integer: true, positive: true });
     expect(sympyStr(isReal(frac(p_i)))).toBe('True');

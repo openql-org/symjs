@@ -5,22 +5,24 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, Float, I, MatrixSymbol, Mul, Pow, Rational, Sym, add, fn, hyper, isMul, isPositive, isPow, mul, pi, pow, powdenest, powsimp, pprintUseUnicode, signsimp, simplify, subs, symbols } from '../../src';
-import { at, pyStr, sympyStr } from '../sympy-str';
+import { asInstance, at, pyStr, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.simplify.powsimp", () => {
-  // the arguments do not type-check against the public API
-  //   powdenest((x**(2*a/3))**(3*x))
-  //   => (x**(2*a/3))**(3*x)
-  it.todo("powdenest((x**(2*a/3))**(3*x))");
+  it("powdenest((x**(2*a/3))**(3*x))", () => {
+    const [x, a] = symbols('x a');
+    const v1 = asInstance(mul(Rational.of(3n, 1n, { gcd: 1n }), x), Mul);
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(x, asInstance(mul(Rational.of(2n, 3n, { gcd: 1n }), a), Mul)), Pow), v1), Pow).base, Pow), v1), Pow), { force: false }), Pow))).toBe('(x**(2*a/3))**(3*x)');
+  });
   it("powdenest(exp(3*x*log(2)))", () => {
     const x = new Sym('x');
     expect(sympyStr(powdenest(new Pow(E, mul(Rational.of(3n, 1n, { gcd: 1n }), x, fn('log', [Rational.of(2n, 1n, { gcd: 1n })], { evaluate: false }))), { force: false }))).toBe('2**(3*x)');
   });
-  // the arguments do not type-check against the public API
-  //   powdenest(sqrt(x**2))
-  //   => sqrt(x**2)
-  it.todo("powdenest(sqrt(x**2))");
+  it("powdenest(sqrt(x**2))", () => {
+    const x = new Sym('x');
+    const v1 = Rational.of(1n, 2n, { gcd: 1n });
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(x, Rational.of(2n, 1n, { gcd: 1n })), Pow), v1), Pow).base, Pow), v1), Pow), { force: false }), Pow))).toBe('sqrt(x**2)');
+  });
   it("powdenest(sqrt(p**2))", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(powdenest(p, { force: false }))).toBe('p');
@@ -43,31 +45,40 @@ describe("doctests of sympy.simplify.powsimp", () => {
     const [a, b] = symbols('a b');
     expect(sympyStr(powdenest(mul(pow(a, Rational.of(3n, 1n, { gcd: 1n })), pow(b, Rational.of(3n, 1n, { gcd: 1n }))), { force: false }))).toBe('a**3*b**3');
   });
-  // the arguments do not type-check against the public API
-  //   powdenest(((x**(2*i))**(3*y))**x)
-  //   => ((x**(2*i))**(3*y))**x
-  it.todo("powdenest(((x**(2*i))**(3*y))**x)");
-  // the arguments do not type-check against the public API
-  //   powdenest(((x**(2*i))**(3*y))**x, force=True)
-  //   => x**(6*i*x*y)
-  it.todo("powdenest(((x**(2*i))**(3*y))**x, force=True)");
-  // the arguments do not type-check against the public API
-  //   powdenest(((x**(2*a/3))**(3*y/i))**x)
-  //   => ((x**(2*a/3))**(3*y/i))**x
-  it.todo("powdenest(((x**(2*a/3))**(3*y/i))**x)");
+  it("powdenest(((x**(2*i))**(3*y))**x)", () => {
+    const [x, y] = symbols('x y');
+    const i = new Sym('i', { integer: true });
+    const v1 = asInstance(mul(Rational.of(3n, 1n, { gcd: 1n }), y), Mul);
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(x, asInstance(mul(Rational.of(2n, 1n, { gcd: 1n }), i), Mul)), Pow), v1), Pow).base, Pow), v1), Pow), x), Pow).base, Pow), x), Pow), { force: false }), Pow))).toBe('((x**(2*i))**(3*y))**x');
+  });
+  it("powdenest(((x**(2*i))**(3*y))**x, force=True)", () => {
+    const [x, y] = symbols('x y');
+    const i = new Sym('i', { integer: true });
+    const v1 = asInstance(mul(Rational.of(3n, 1n, { gcd: 1n }), y), Mul);
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(x, asInstance(mul(Rational.of(2n, 1n, { gcd: 1n }), i), Mul)), Pow), v1), Pow).base, Pow), v1), Pow), x), Pow).base, Pow), x), Pow), { force: true }), Pow))).toBe('x**(6*i*x*y)');
+  });
+  it("powdenest(((x**(2*a/3))**(3*y/i))**x)", () => {
+    const [x, a, y] = symbols('x a y');
+    const i = new Sym('i', { integer: true });
+    const v1 = asInstance(mul(Rational.of(3n, 1n, { gcd: 1n }), y, asInstance(pow(i, Rational.of(-1n, 1n, { gcd: 1n })), Pow)), Mul);
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(x, asInstance(mul(Rational.of(2n, 3n, { gcd: 1n }), a), Mul)), Pow), v1), Pow).base, Pow), v1), Pow), x), Pow).base, Pow), x), Pow), { force: false }), Pow))).toBe('((x**(2*a/3))**(3*y/i))**x');
+  });
   it("powdenest((x**(2*i)*y**(4*i))**z, force=True)", () => {
     const [x, y, z] = symbols('x y z');
     const i = new Sym('i', { integer: true });
     expect(sympyStr(powdenest(pow(mul(pow(x, mul(Rational.of(2n, 1n, { gcd: 1n }), i)), pow(y, mul(Rational.of(4n, 1n, { gcd: 1n }), i))), z), { force: true }))).toBe('(x*y**2)**(2*i*z)');
   });
-  // the arguments do not type-check against the public API
-  //   powdenest((x**i)**y, force=True)
-  //   => x**(i*y)
-  it.todo("powdenest((x**i)**y, force=True)");
-  // the arguments do not type-check against the public API
-  //   powdenest((n**i)**x, force=True)
-  //   => (n**i)**x
-  it.todo("powdenest((n**i)**x, force=True)");
+  it("powdenest((x**i)**y, force=True)", () => {
+    const [x, y] = symbols('x y');
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(x, i), Pow), y), Pow).base, Pow), y), Pow), { force: true }), Pow))).toBe('x**(i*y)');
+  });
+  it("powdenest((n**i)**x, force=True)", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { negative: true });
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(powdenest(asInstance(pow(asInstance(asInstance(pow(asInstance(pow(n, i), Pow), x), Pow).base, Pow), x), Pow), { force: true }), Pow))).toBe('(n**i)**x');
+  });
   it("powsimp(x**y*x**z*y**z, combine='all')", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(powsimp(mul(pow(x, y), pow(x, z), pow(y, z)), { combine: 'all' }))).toBe('x**(y + z)*y**z');
@@ -348,23 +359,23 @@ describe("sympy/simplify/tests/test_powsimp.py", () => {
   it("test_powsimp_negated_base:133", () => {
     const a = new Sym('a');
     const p = new Sym('p', { positive: true });
-    expect(sympyStr(subs(new Pow(Rational.of(-1n, 1n, { gcd: 1n }), a), new Map([[p, Rational.of(2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]])))).toBe('I');
+    expect(sympyStr(subs(new Pow(Rational.of(-1n, 1n, { gcd: 1n }), a), new Map<Sym, Rational>([[p, Rational.of(2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]])))).toBe('I');
   });
   it("test_powsimp_negated_base:134", () => {
     const a = new Sym('a');
     const p = new Sym('p', { positive: true });
-    expect(sympyStr(subs(new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(p, Rational.of(2n, 1n, { gcd: 1n }))]), a), new Map([[p, Rational.of(2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]])))).toBe('2*I');
+    expect(sympyStr(subs(new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(p, Rational.of(2n, 1n, { gcd: 1n }))]), a), new Map<Sym, Rational>([[p, Rational.of(2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]])))).toBe('2*I');
   });
   it("test_powsimp_negated_base:137", () => {
     const a = new Sym('a');
     const p = new Sym('p', { positive: true });
-    expect(sympyStr(subs(new Pow(Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a])), new Map([[p, Rational.of(-2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]])))).toBe('-I');
+    expect(sympyStr(subs(new Pow(Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), a])), new Map<Sym, Rational>([[p, Rational.of(-2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]])))).toBe('-I');
   });
   it("test_powsimp_negated_base:138", () => {
     const a = new Sym('a');
     const n = new Sym('n', { negative: true });
     const p = new Sym('p', { positive: true });
-    expect(equivalent(sympyStr(subs(new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(n, Rational.of(2n, 1n, { gcd: 1n }))]), a), new Map([[p, Rational.of(-2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]]))), 'I*(-n)', [n, a, p], { fn: '.subs', input: '(-n**2)**a' })).toBe(true);
+    expect(equivalent(sympyStr(subs(new Pow(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(n, Rational.of(2n, 1n, { gcd: 1n }))]), a), new Map<Sym, Rational>([[p, Rational.of(-2n, 1n, { gcd: 1n })], [a, Rational.of(1n, 2n, { gcd: 1n })]]))), 'I*(-n)', [n, a, p], { fn: '.subs', input: '(-n**2)**a' })).toBe(true);
   });
   it("test_powsimp_negated_base:141", () => {
     const [x, a] = symbols('x a');

@@ -19,10 +19,10 @@ describe("doctests of sympy.calculus.euler", () => {
 });
 
 describe("sympy/calculus/tests/test_euler.py", () => {
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: euler())
-  //   => None
-  it.todo("test_euler_interface:13");
+  it("test_euler_interface:13", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => eulerEquations()).toThrow(TypeError);
+  });
   it("test_euler_interface:15", () => {
     const [t, y] = symbols('t y');
     expect(() => eulerEquations(new Mul([derivative(new AppliedUndef('x', [t]), [[t, 1]]), new AppliedUndef('x', [y])]), [new AppliedUndef('x', [t]), new AppliedUndef('x', [y])], [])).toThrow(RangeError);
