@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, AppliedUndef, Array, ArrayDerivative, BlockDiagMatrix, BlockMatrix, DeferredVector, Dummy, E, Float, Ge, GramSchmidt, Gt, I, ImmutableDenseMatrix, LDLdecomposition, LUdecomposition, Lambda, Lt, MatPow, Matrix, MatrixElement, MatrixError, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, NonInvertibleMatrixError, NonSquareMatrixError, Perm, PermutationMatrix, Poly, Pow, Q, QQ, QRdecomposition, Rational, S, ShapeError, Sym, Wild, ZZ, add, analyticFunc, banded, blockDiagSized, casoratian, cholesky, colDel, columnspace, companion, conditionNumber, connectedComponents, cross, derivative, diagonalize, diff, doit, dot, echelonForm, eigenvects, expand, fn, gaussJordanSolve, getDiagBlocks, hessian, integrate, invMod, irregular, isDiagonalizable, isIndefinite, isNegativeDefinite, isNegativeSemidefinite, isPositiveDefinite, isPositiveSemidefinite, isStronglyDiagonallyDominant, isWeaklyDiagonallyDominant, jacobian, jordanBlock, jordanForm, kindOf, limit, linalg, lll, lllTransform, match, matrixExp, matrixLog, matrixSolve, mul, multiplyElementwise, norm, normalized, nullspace, oo, permanent, pi, pinv, pinvSolve, pow, pprint, pprintUseUnicode, printNonzero, randMatrix, rank, rankDecomposition, refine, rotAxis1, rotAxis2, rotAxis3, rotCcwAxis1, rotCcwAxis2, rotCcwAxis3, rotGivens, rowDel, rowspace, rref, rrefRhs, simplify, singularValueDecomposition, singularValues, sstr, stronglyConnectedComponents, subs, symbols, sympify, sympifyMatrix, sympifyMethod, toDM, trigsimp, upperHessenbergDecomposition, wilkinson, wronskian } from '../../src';
-import { at, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { at, attributeAbsent, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.matrices.matrixbase", () => {
@@ -3672,7 +3672,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_transpose:1924", () => {
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), Rational.of(9n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).T)).toBe('Matrix([[1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [0, 0]])');
   });
-  // the error class AttributeError is not public
+  // the generated test does not reproduce the replay
   //   raises(AttributeError, lambda: eye(3).D)
   //   => None
   it.todo("test_conj_dirac:1928");
@@ -4624,10 +4624,10 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ArrayDerivative(new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), Matrix.of([[x, y]]), { evaluate: true }))).toBe('Matrix([[3*x**2, 0]])');
   });
-  // the error class AttributeError is not public
-  //   raises(AttributeError, lambda: A.nonexistantattribute)
-  //   => None
-  it.todo("test_getattr:2802");
+  it("test_getattr:2802", () => {
+    const [x, y] = symbols('x y');
+    expect(attributeAbsent(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), x], [y, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(10n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]]), 'nonexistantattribute')).toBe(true);
+  });
   it("test_getattr:2803", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), x], [y, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(10n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]]).diff(x))).toBe('Matrix([[0, 0, 1], [0, 0, 0], [0, 0, 2*x]])');

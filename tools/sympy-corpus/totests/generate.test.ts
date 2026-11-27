@@ -111,7 +111,11 @@ function testFile(c: CorpusCase): string | undefined {
 const SLOW_SECONDS = 4;
 
 /** Python exceptions and the JS errors symjs throws for them. */
-const RAISES: Readonly<Record<string, string>> = { ValueError: 'RangeError', ZeroDivisionError: 'RangeError', IndexError: 'RangeError', KeyError: 'RangeError' };
+/** Python's built-in exceptions as the JavaScript errors symjs throws for them (Exception: any error). */
+const RAISES: Readonly<Record<string, string>> = {
+  ValueError: 'RangeError', ZeroDivisionError: 'RangeError', IndexError: 'RangeError', KeyError: 'RangeError',
+  AttributeError: 'TypeError', AssertionError: 'TypeError', TokenError: 'SyntaxError', Exception: 'Error',
+};
 
 const caseId = (c: CorpusCase): string => `${c.module}:${c.test ?? ''}:${c.line ?? ''} #${createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0, 20)}`;
 
@@ -316,7 +320,7 @@ it('converts the corpora', async () => {
     if (c.raises !== undefined && !passing && tr.thrown !== undefined) {
       // Python's raises (isinstance) and toThrow (instanceof) accept a subclass of the expected error
       const expectedClass = RAISES[c.raises] ?? c.raises;
-      const E: unknown = ['RangeError', 'TypeError'].includes(expectedClass) ? globalThis[expectedClass as 'RangeError'] : tr.quiet(() => tr.unwrap(Reflect.get(sj, expectedClass) ?? Reflect.get(parsingModule, expectedClass)));
+      const E: unknown = ['RangeError', 'TypeError', 'SyntaxError', 'Error'].includes(expectedClass) ? globalThis[expectedClass as 'RangeError'] : tr.quiet(() => tr.unwrap(Reflect.get(sj, expectedClass) ?? Reflect.get(parsingModule, expectedClass)));
       if (typeof E === 'function' && tr.thrown.error instanceof E && observation !== undefined && 'error' in observation && observation['error'] === tr.thrown.error) passing = true;
     }
     let realValue: unknown;
@@ -333,7 +337,18 @@ it('converts the corpora', async () => {
     try {
       const thrown = tr.thrown;
       const libraryError = thrown !== undefined && observation !== undefined && 'error' in observation && observation['error'] === thrown.error;
-      if (c.raises !== undefined) {
+      const attribute = c.raises === 'AttributeError' && /^\.\w+$/.test(c.fn) && !c.args?.length ? c.fn.slice(1).replace(/_([a-z])/g, (_, ch: string) => ch.toUpperCase()) : undefined;
+      if (attribute !== undefined) {
+        // Python's AttributeError on reading an attribute: the property is absent (or its getter throws)
+        const last = libraryError ? thrown.node : tr.results.at(-1)?.node;
+        const receiver = last?.k === 'get' && last.name === attribute ? last.obj : last;
+        if (receiver === undefined) throw new P.Unprintable('no library call');
+        const r = new P.ResultOf(receiver);
+        p.count(r);
+        const e = p.expr(r);
+        p.helpers.add('attributeAbsent');
+        body = p.finish([...p.lines, `expect(attributeAbsent(${e}, ${P.quote(attribute)})).toBe(true);`]);
+      } else if (c.raises !== undefined) {
         // the call that is expected to raise: the one that threw, or for a case that did not raise, the last call
         const node = libraryError ? thrown.node : tr.results.at(-1)?.node;
         if (node === undefined) throw new P.Unprintable('no library call');

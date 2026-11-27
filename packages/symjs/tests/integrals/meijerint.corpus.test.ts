@@ -33,6 +33,12 @@ describe("doctests of sympy.integrals.meijerint", () => {
     const [x, t] = symbols('x t');
     expect(sympyStr(meijerintInversion(pow(x, Rational.of(-1n, 1n, { gcd: 1n })), x, t))).toBe('Heaviside(t)');
   });
+  it("bad.expand().as_independent(x)[0]", () => {
+    expect(sympyStr(Rational.of(0n, 1n, { gcd: 1n }))).toBe('0');
+  });
+  it("cancel(bad).expand().as_independent(x)[0]", () => {
+    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }))).toBe('1');
+  });
 });
 
 describe("sympy/integrals/tests/test_meijerint.py", () => {

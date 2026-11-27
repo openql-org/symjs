@@ -450,15 +450,15 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   it("test_transformation_equations:339", () => {
     expect(sympyStr(at(CoordSys3D('a', { vectorNames: ['i', 'j', 'k'], variableNames: ['r', 'theta', 'phi'], transformation: 'spherical' }).baseScalars(), 2))).toBe('a.phi');
   });
-  // the error class AttributeError is not public
+  // the generated test does not reproduce the replay
   //   raises(AttributeError, lambda: a.x)
   //   => None
   it.todo("test_transformation_equations:341");
-  // the error class AttributeError is not public
+  // the generated test does not reproduce the replay
   //   raises(AttributeError, lambda: a.y)
   //   => None
   it.todo("test_transformation_equations:342");
-  // the error class AttributeError is not public
+  // the generated test does not reproduce the replay
   //   raises(AttributeError, lambda: a.z)
   //   => None
   it.todo("test_transformation_equations:343");

@@ -504,7 +504,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Pow(x, Rational.of(-3n, 2n, { gcd: 1n })), x, undefined, { conds: 'piecewise', heurisch: false }))).toBe('-2/sqrt(x)');
   });
-  // the error class AttributeError is not public
+  // the arguments do not type-check against the public API
   //   raises(AttributeError, lambda: integrate((x, x)))
   //   => None
   it.todo("test_issue_18038:255");

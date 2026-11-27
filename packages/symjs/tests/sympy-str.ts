@@ -99,6 +99,15 @@ export function at(items: readonly unknown[], index: number): unknown {
   return v;
 }
 
+/** Python's AttributeError on reading an attribute: the property is absent, or reading it throws. */
+export function attributeAbsent(v: unknown, name: string): boolean {
+  try {
+    return Reflect.get(Object(v), name) === undefined;
+  } catch {
+    return true;
+  }
+}
+
 /** Python's str() of a result: a string is itself, anything else prints like sympyStr. */
 export function pyStr(v: unknown, brackets = ''): string {
   return typeof v === 'string' ? v : sympyStr(v, brackets);

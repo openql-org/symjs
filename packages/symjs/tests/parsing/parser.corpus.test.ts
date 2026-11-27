@@ -1496,14 +1496,12 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it.fails("test_repeated_fail:102 (7)", () => {
     expect(() => parse('0x1.1[1]', {})).toThrow(TypeError);
   });
-  // the error class TokenError is not public
-  //   raises((TokenError, SyntaxError), lambda: parse_expr(text))
-  //   => None
-  it.todo("test_repeated_fail:107");
-  // the error class TokenError is not public
-  //   raises((TokenError, SyntaxError), lambda: parse_expr(text))
-  //   => None
-  it.todo("test_repeated_fail:107 (2)");
+  it("test_repeated_fail:107", () => {
+    expect(() => parse('0.1[', {})).toThrow(SyntaxError);
+  });
+  it("test_repeated_fail:107 (2)", () => {
+    expect(() => parse('0.1[1', {})).toThrow(SyntaxError);
+  });
   it("test_repeated_fail:107 (3)", () => {
     expect(() => parse('0.1[]', {})).toThrow(SyntaxError);
   });
@@ -1530,14 +1528,12 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_no_globals:170", () => {
     expect(sympyStr(parse('__builtins__', {}))).toBe('__builtins__');
   });
-  // the error class TokenError is not public
-  //   raises(TokenError, lambda: parse_expr('(()'))
-  //   => None
-  it.todo("test_issue_2515:174");
-  // the error class TokenError is not public
-  //   raises(TokenError, lambda: parse_expr('"""'))
-  //   => None
-  it.todo("test_issue_2515:175");
+  it("test_issue_2515:174", () => {
+    expect(() => parse('(()', {})).toThrow(SyntaxError);
+  });
+  it("test_issue_2515:175", () => {
+    expect(() => parse('"""', {})).toThrow(SyntaxError);
+  });
   it("test_issue_7663:181", () => {
     expect(sympyStr(parse('2*(x+1)', { evaluate: false }))).toBe('2*(x + 1)');
   });
@@ -1861,10 +1857,9 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_functional_exponent:256", () => {
     expect(sympyStr(parse('a^y(x)', { transformations: ['functionExponentiation'] }))).toBe('a**y(x)');
   });
-  // the error class TokenError is not public
-  //   raises(TokenError, lambda: parse_expr('(1,2),(3,4]',transformations=transformations))
-  //   => None
-  it.todo("test_match_parentheses_implicit_multiplication:262");
+  it("test_match_parentheses_implicit_multiplication:262", () => {
+    expect(() => parse('(1,2),(3,4]', { transformations: ['implicitMultiplication'] })).toThrow(SyntaxError);
+  });
   it("test_convert_equals_signs:270", () => {
     expect(sympyStr(parse('1*2=x', { convertEqualsSigns: true }))).toBe('Eq(2, x)');
   });

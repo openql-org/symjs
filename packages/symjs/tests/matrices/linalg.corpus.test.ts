@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, AppliedUndef, Array, ArrayDerivative, BlockDiagMatrix, BlockMatrix, DeferredVector, Dummy, E, Float, Ge, GramSchmidt, Gt, I, ImmutableDenseMatrix, LDLdecomposition, LUdecomposition, LUdecompositionSimple, Lambda, Lt, MatPow, Matrix, MatrixElement, MatrixError, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableSparseMatrix, NonInvertibleMatrixError, NonSquareMatrixError, NotImplementedError, O, Perm, PermutationMatrix, Poly, Pow, Q, QRdecomposition, Rational, S, ShapeError, Sym, Wild, add, analyticFunc, blockDiagSized, casoratian, cholesky, choleskySolve, colDel, columnspace, conditionNumber, connectedComponents, connectedComponentsDecomposition, cross, derivative, diagonalSolve, diagonalize, diff, doit, dot, echelonForm, eigenvects, elementaryColOp, elementaryRowOp, expand, expandMul, flatten, fn, gaussJordanSolve, getDiagBlocks, hessian, integrate, irregular, isDiagonalizable, isEchelon, isIndefinite, isNegativeDefinite, isNegativeSemidefinite, isPositiveDefinite, isPositiveSemidefinite, jacobian, jordanForm, limit, linalg, lowerTriangularSolve, match, matrixExp, matrixLog, matrixSolve, mul, multiplyElementwise, norm, normalized, nullspace, oo, permanent, pi, pinv, pinvSolve, pow, pprint, pprintUseUnicode, randMatrix, rank, rankDecomposition, refine, rotAxis1, rotAxis2, rotAxis3, rotCcwAxis1, rotCcwAxis2, rotCcwAxis3, rowDel, rowspace, rref, rrefRhs, simplify, singularValueDecomposition, singularValues, sstr, stronglyConnectedComponents, stronglyConnectedComponentsDecomposition, subs, symbols, sympifyMatrix, trigsimp, upperHessenbergDecomposition, upperTriangularSolve, wronskian } from '../../src';
-import { at, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { at, attributeAbsent, pyLen, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.matrices.eigen", () => {
@@ -4031,7 +4031,7 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
   it("test_conjugate:1148", () => {
     expect(sympyStr(Matrix.of([[Rational.of(0n, 1n, { gcd: 1n }), I, Rational.of(5n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]]).H)).toBe('Matrix([[0, 1], [-I, 2], [5, 0]])');
   });
-  // the error class AttributeError is not public
+  // the generated test does not reproduce the replay
   //   raises(AttributeError, lambda: eye(3).D)
   //   => None
   it.todo("test_conj_dirac:1154");
@@ -5051,10 +5051,10 @@ describe("sympy/matrices/tests/test_matrices.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ArrayDerivative(new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), Matrix.of([[x, y]]), { evaluate: true }))).toBe('Matrix([[3*x**2, 0]])');
   });
-  // the error class AttributeError is not public
-  //   raises(AttributeError, lambda: A.nonexistantattribute)
-  //   => None
-  it.todo("test_getattr:2074");
+  it("test_getattr:2074", () => {
+    const [x, y] = symbols('x y');
+    expect(attributeAbsent(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), x], [y, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(10n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]]), 'nonexistantattribute')).toBe(true);
+  });
   it("test_getattr:2075", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), x], [y, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(10n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]]).diff(x))).toBe('Matrix([[0, 0, 1], [0, 0, 0], [0, 0, 2*x]])');

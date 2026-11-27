@@ -108,6 +108,24 @@ describe("doctests of sympy.calculus.accumulationbounds", () => {
   it("AccumBounds(1, 3).min", () => {
     expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }))).toBe('1');
   });
+  it("AccumBounds(1, 3) > AccumBounds(4, oo)", () => {
+    expect(sympyStr(Gt(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), AccumBounds(Rational.of(4n, 1n, { gcd: 1n }), oo)))).toBe('False');
+  });
+  it("AccumBounds(1, 4) > AccumBounds(3, 4)", () => {
+    expect(sympyStr(Gt(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })), AccumBounds(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }))))).toBe('AccumBounds(1, 4) > AccumBounds(3, 4)');
+  });
+  it("AccumBounds(1, oo) > -1", () => {
+    expect(sympyStr(Gt(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), oo), Rational.of(-1n, 1n, { gcd: 1n })))).toBe('True');
+  });
+  it("AccumBounds(1, 3) >= AccumBounds(4, oo)", () => {
+    expect(sympyStr(Ge(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), AccumBounds(Rational.of(4n, 1n, { gcd: 1n }), oo)))).toBe('False');
+  });
+  it("AccumBounds(1, 4) >= AccumBounds(3, 4)", () => {
+    expect(sympyStr(Ge(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })), AccumBounds(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }))))).toBe('AccumBounds(1, 4) >= AccumBounds(3, 4)');
+  });
+  it("AccumBounds(1, oo) >= 1", () => {
+    expect(sympyStr(Ge(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), oo), Rational.of(1n, 1n, { gcd: 1n })))).toBe('True');
+  });
 });
 
 describe("sympy/calculus/tests/test_accumulationbounds.py", () => {

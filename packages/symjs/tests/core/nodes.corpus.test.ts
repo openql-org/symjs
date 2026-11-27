@@ -311,6 +311,10 @@ describe("doctests of sympy.core.operations", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(mul(x, y).equals(mul(x, y)))).toBe('True');
   });
+  // argument type AssocOpDispatcher
+  //   add.register_handlerclass((Add, NewAdd), NewAdd)
+  //   => None
+  it.todo("add.register_handlerclass((Add, NewAdd), NewAdd)");
 });
 
 describe("doctests of sympy.core.singleton", () => {
@@ -388,7 +392,7 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_Dummy:46", () => {
     expect(sympyStr(new Dummy('Dummy', {}))).not.toBe('_Dummy_180639107372966');
   });
-  // the error class AssertionError is not public
+  // the arguments do not type-check against the public API
   //   raises(AssertionError, lambda: Dummy(dummy_index=1))
   //   => None
   it.todo("test_Dummy_force_dummy_index:50");

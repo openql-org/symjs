@@ -2344,7 +2344,7 @@ describe("sympy/core/tests/test_assumptions.py", () => {
   it("test_special_assumptions:1052", () => {
     expect(sympyStr(exprEquals(new Add([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(new Add([new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(0n, 1n, { gcd: 1n })))).toBe('True');
   });
-  // the error class InconsistentAssumptions is not public
+  // the generated test does not reproduce the replay
   //   raises(InconsistentAssumptions, lambda: Symbol('x', real=True,
   //              commutative=False))
   //   => None
@@ -2410,11 +2410,11 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(isReal(new Mul([new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])])])))).toBe('None');
   });
-  // the error class InconsistentAssumptions is not public
+  // the arguments do not type-check against the public API
   //   raises(InconsistentAssumptions, lambda: Dummy(zero=True, finite=False))
   //   => None
   it.todo("test_issue_8075:1115");
-  // the error class InconsistentAssumptions is not public
+  // the arguments do not type-check against the public API
   //   raises(InconsistentAssumptions, lambda: Dummy(zero=True, infinite=True))
   //   => None
   it.todo("test_issue_8075:1116");
@@ -2538,7 +2538,7 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const c = new Sym('c', { complex: true });
     expect(sympyStr(isFinite(c))).toBe('True');
   });
-  // the error class InconsistentAssumptions is not public
+  // the arguments do not type-check against the public API
   //   raises(InconsistentAssumptions, lambda: Dummy(complex=True, finite=False))
   //   => None
   it.todo("test_issue_16579:1211");
