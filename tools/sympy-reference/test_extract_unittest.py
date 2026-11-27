@@ -50,6 +50,17 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual([(c["fn"], c["kwargs"]) for c in cases], [("pretty", {"use_unicode": {"t": "Js", "v": True}, "wrap_line": {"t": "Js", "v": False}})])
         self.assertEqual([e["reason"] for e in events if "reason" in e], ["not-exported-api"])
 
+    def test_membership_and_singleton_identity_are_recorded(self):
+        corpus = self.extract('''
+            def test_f():
+                x = Symbol("x", real=True)
+                assert x in S.Reals
+                assert (x - x) is S.Zero
+                assert oo - oo is S.NaN
+        ''')
+        self.assertEqual([(c["src"], c["op"]) for c in corpus["cases"]],
+                         [("assert x in S.Reals", "truthy"), ("assert (x - x) is S.Zero", "=="), ("assert oo - oo is S.NaN", "==")])
+
     def test_tensor_state_is_captured_before_mutation(self):
         corpus = self.extract('''
             from sympy.tensor.tensor import TensorIndexType, TensorHead, tensor_indices

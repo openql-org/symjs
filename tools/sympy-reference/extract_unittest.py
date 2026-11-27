@@ -343,6 +343,9 @@ class Instrument(ast.NodeTransformer):
             elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE)):
                 # an order comparison: the relation itself is measured and must be true
                 rhs, op = ast.Constant(True), "truthy"
+            elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In):
+                # x in items: the membership is measured and must be true
+                rhs, op = ast.Constant(True), "truthy"
             elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.NotIn):
                 # x not in items: the membership is measured and must be false
                 lhs = ast.copy_location(ast.Compare(lhs.left, [ast.In()], lhs.comparators), lhs)
@@ -976,6 +979,9 @@ class Capture:
             self.omit(site, record["reason"], record.get("detail"))
         elif op in ("truthy", "falsy") and not (projected is None or isinstance(projected, (bool, sympy.logic.boolalg.BooleanAtom))):
             self.omit(site, "python-runtime-api" if default_truth(projected) else "non-boolean-assertion")
+        elif op == "is" and isinstance(type(rhs), sympy.core.singleton.Singleton):
+            # x is S.NaN: SymPy's singletons are unique, so identity is equality
+            self.finish(site, record, "==", rhs)
         elif op == "is" and not (isinstance(rhs, type) or any(rhs is v for v in (True, False, None))):
             self.omit(site, "unsupported-assertion", "is:" + type(rhs).__name__)
         elif projection in ("str", "repr") and python_representation(value):

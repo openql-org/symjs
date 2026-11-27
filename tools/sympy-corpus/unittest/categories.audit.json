@@ -1,9 +1,6 @@
 {"omitted":[
 {"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_morphisms","line":62,"src":"assert isinstance(u2, NamedMorphism)","reason":"python-runtime-api","count":1},
-{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":115,"src":"assert g * f in d2.premises.keys()","reason":"unsupported-assertion","detail":"Compare:In","count":1},
 {"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":123,"src":"assert hash(d1) == hash(d11)","reason":"not-exported-api","count":1},
-{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":158,"src":"assert f in d.premises","reason":"unsupported-assertion","detail":"Compare:In","count":1},
-{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":159,"src":"assert g in d.premises","reason":"unsupported-assertion","detail":"Compare:In","count":1},
 {"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_GrowableGrid","line":11,"src":"assert grid.width == 1","reason":"unserializable-input","detail":"_GrowableGrid","count":1},
 {"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_GrowableGrid","line":12,"src":"assert grid.height == 2","reason":"unserializable-input","detail":"_GrowableGrid","count":1},
 {"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_GrowableGrid","line":15,"src":"assert grid[0, 0] is None","reason":"unserializable-input","detail":"_GrowableGrid","count":1},

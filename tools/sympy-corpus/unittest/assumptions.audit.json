@@ -1,7 +1,4 @@
 {"omitted":[
-{"module":"sympy.assumptions.tests.test_assumptions_2","category":"assumptions","test":"test_global","line":26,"src":"assert (x > 0) in global_assumptions","reason":"unsupported-assertion","detail":"Compare:In","count":1},
-{"module":"sympy.assumptions.tests.test_assumptions_2","category":"assumptions","test":"test_global","line":31,"src":"assert (x > 0) in global_assumptions","reason":"unsupported-assertion","detail":"Compare:In","count":1},
-{"module":"sympy.assumptions.tests.test_assumptions_2","category":"assumptions","test":"test_global","line":32,"src":"assert (y > 0) in global_assumptions","reason":"unsupported-assertion","detail":"Compare:In","count":1},
 {"module":"sympy.assumptions.tests.test_matrices","category":"assumptions","test":"test_invertible_fullrank","line":46,"src":"assert ask(Q.invertible(X), Q.fullrank(X)) is True","reason":"marked-xfail","count":1},
 {"module":"sympy.assumptions.tests.test_matrices","category":"assumptions","test":"test_non_trivial_implies","line":209,"src":"assert ask(Q.lower_triangular(X+Y), Q.lower_triangular(X) &\n               Q.lower_triangular(Y)) is True","reason":"marked-xfail","count":1},
 {"module":"sympy.assumptions.tests.test_matrices","category":"assumptions","test":"test_non_trivial_implies","line":211,"src":"assert ask(Q.triangular(X), Q.lower_triangular(X)) is True","reason":"marked-xfail","count":1},
@@ -277,9 +274,6 @@
 {"module":"sympy.assumptions.tests.test_query","category":"assumptions","test":"test_known_facts_consistent","line":2290,"src":"assert get_all_known_facts() == clauses","reason":"marked-slow","count":1},
 {"module":"sympy.assumptions.tests.test_query","category":"assumptions","test":"test_known_facts_consistent","line":2294,"src":"assert get_known_facts_dict() == mapping","reason":"marked-slow","count":1},
 {"module":"sympy.assumptions.tests.test_query","category":"assumptions","test":"test_issue_7246_failing","line":2354,"src":"assert ask(Q.positive(acos(x)), Q.zero(x)) is True","reason":"marked-xfail","count":1},
-{"module":"sympy.assumptions.tests.test_refine","category":"assumptions","test":"test_atan2","line":119,"src":"assert refine(atan2(y, x), Q.zero(y) & Q.zero(x)) is nan","reason":"unsupported-assertion","detail":"is:NaN","count":1},
-{"module":"sympy.assumptions.tests.test_refine","category":"assumptions","test":"test_re","line":124,"src":"assert refine(re(x), Q.imaginary(x)) is S.Zero","reason":"unsupported-assertion","detail":"is:Zero","count":1},
-{"module":"sympy.assumptions.tests.test_refine","category":"assumptions","test":"test_im","line":134,"src":"assert refine(im(x), Q.real(x)) is S.Zero","reason":"unsupported-assertion","detail":"is:Zero","count":1},
 {"module":"sympy.assumptions.tests.test_refine","category":"assumptions","test":"test_func_args","line":193,"src":"assert x.my_member == refine(x).my_member","reason":"Python test class sympy.assumptions.tests.test_refine.test_func_args.<locals>.MyClass requires Python method execution","count":1},
 {"module":"sympy.assumptions.tests.test_refine","category":"assumptions","test":"test_eval_refine","line":208,"src":"assert refine(mock_obj)","reason":"Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution","count":1},
 {"module":"sympy.assumptions.tests.test_rel_queries","category":"assumptions","test":"test_lra_satask","line":29,"src":"assert raises(ValueError, lambda: lra_satask(Q.gt(x, 0), False))","reason":"not-exported-api","count":1},
