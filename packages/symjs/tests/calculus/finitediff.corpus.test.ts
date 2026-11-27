@@ -197,7 +197,7 @@ describe("sympy/calculus/tests/test_finite_diff.py", () => {
   it("test_finite_diff_weights:101", () => {
     expect(sympyStr([rational(5, 7168), rational(-49, 5120), rational(245, 3072), rational(-1225, 1024), rational(1225, 1024), rational(-245, 3072), rational(49, 5120), rational(-5, 7168)])).toBe('[5/7168, -49/5120, 245/3072, -1225/1024, 1225/1024, -245/3072, 49/5120, -5/7168]');
   });
-  it.fails("test_finite_diff_weights:108", () => {
+  it("test_finite_diff_weights:108", () => {
     expect(() => finiteDiffWeights(-1, [rational(1), rational(2)], 1)).toThrow(RangeError);
   });
   // the arguments do not type-check against the public API

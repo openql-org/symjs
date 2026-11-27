@@ -19,6 +19,7 @@ import { truthAnd, truthOr } from '../core/truth';
 
 /** SymPy _process_limits for discrete set limits, with its change of variable. */
 concreteHooks.processLimit = (f, k, domain) => {
+  if (!(domain instanceof SetExpr)) throw new RangeError('A discrete limit requires both lower and upper bounds');
   if (domain instanceof Interval) throw new TypeError('Use Range for a discrete limit');
   if (!(domain instanceof Range)) throw new NotImplementedError('Expecting a Range limit');
   const lo = inf(domain), hi = sup(domain), step = abs(domain.step);

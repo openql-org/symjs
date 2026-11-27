@@ -739,10 +739,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Rational_new:354", () => {
     expect(sympyStr(rational(109943212936596175505913298521620533097335915961174408408712911656578469374718859347550214371967627157n, 34996011596528190789960035633881941845650710894291398982812329702559247987190014771576210832368861184n).evalf(100, {}))).toBe('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068');
   });
-  it.fails("test_Rational_new:355", () => {
+  it("test_Rational_new:355", () => {
     expect(() => rationalFromString('3**3')).toThrow(TypeError);
   });
-  it.fails("test_Rational_new:356", () => {
+  it("test_Rational_new:356", () => {
     expect(() => rationalFromString('1/2 + 2/3')).toThrow(TypeError);
   });
   it("test_Rational_new:365", () => {
@@ -775,7 +775,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_issue_24543:382", () => {
     expect(sympyStr(Rational.of(1n, 200n, {}))).toBe('1/200');
   });
-  it.fails("test_Number_new:400", () => {
+  it("test_Number_new:400", () => {
     expect(() => SymNumber('cos')).toThrow(RangeError);
   });
   // a value without provenance ([object Object] FnClass)
@@ -1020,7 +1020,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Float:558", () => {
     expect(sympyStr(float(new Float(0.125), 22))).not.toBe('0.125');
   });
-  it.fails("test_Float:561", () => {
+  it("test_Float:561", () => {
     expect(() => Float(new Float(0.125), '')).toThrow(RangeError);
   });
   it("test_Float:564", () => {
@@ -1035,22 +1035,22 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Float:567", () => {
     expect(sympyStr(float(' .3e2'))).toBe('30.0000000000000');
   });
-  it.fails("test_Float:569", () => {
+  it("test_Float:569", () => {
     expect(() => float('1  2')).toThrow(RangeError);
   });
   it("test_Float:572", () => {
     expect(sympyStr(float('1_23.4_56'))).toBe('123.456000000000');
   });
-  it.fails("test_Float:575", () => {
+  it("test_Float:575", () => {
     expect(() => float('1_')).toThrow(RangeError);
   });
-  it.fails("test_Float:576", () => {
+  it("test_Float:576", () => {
     expect(() => float('1__2')).toThrow(RangeError);
   });
-  it.fails("test_Float:577", () => {
+  it("test_Float:577", () => {
     expect(() => float('_1')).toThrow(RangeError);
   });
-  it.fails("test_Float:578", () => {
+  it("test_Float:578", () => {
     expect(() => float('_inf')).toThrow(RangeError);
   });
   it("test_Float:581", () => {
@@ -1065,16 +1065,16 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Float:584", () => {
     expect(sympyStr(float('2.0', ''))).toBe('2.0');
   });
-  it.fails("test_Float:586", () => {
+  it("test_Float:586", () => {
     expect(() => float('12.3d-4', '')).toThrow(RangeError);
   });
-  it.fails("test_Float:587", () => {
+  it("test_Float:587", () => {
     expect(() => Float(new Float(12.3), '')).toThrow(RangeError);
   });
-  it.fails("test_Float:588", () => {
+  it("test_Float:588", () => {
     expect(() => float('.')).toThrow(RangeError);
   });
-  it.fails("test_Float:589", () => {
+  it("test_Float:589", () => {
     expect(() => float('-.')).toThrow(RangeError);
   });
   it("test_Float:592", () => {

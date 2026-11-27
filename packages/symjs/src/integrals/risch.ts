@@ -400,7 +400,32 @@ export class DifferentialExtension extends DiffExtension {
    * @returns The formatted text.
    */
   override toString(): string {
-    return `DifferentialExtension({fa=${String(this.fa)}, fd=${String(this.fd)}, D=[${this.D.map(String).join(', ')}]})`;
+    return `DifferentialExtension({fa=${this.printPoly(this.fa)}, fd=${this.printPoly(this.fd)}, D=[${this.D.map(p => this.printPoly(p)).join(', ')}]})`;
+  }
+
+  private printPoly(p: KPoly): string {
+    return String(Poly.from(p.asExpr(), [p.gen]));
+  }
+
+  /**
+   * Formats the ordered attributes of the differential tower.
+   *
+   * @returns The constructor representation of the extension.
+   * @see SymPy `sympy.integrals.risch.DifferentialExtension.__repr__`
+   */
+  repr(): string {
+    const list = (items: readonly unknown[]) => `[${items.map(String).join(', ')}]`;
+    const quote = (s: string) => `'${s}'`;
+    const fields = {
+      f: this.f, x: this.x, T: list(this.T), D: list(this.D.map(p => this.printPoly(p))),
+      fa: this.printPoly(this.fa), fd: this.printPoly(this.fd), Tfuncs: list(this.Tfuncs),
+      backsubs: list(this.backsubs.map(([from, to]) => `(${String(from)}, ${String(to)})`)),
+      exts: list(this.exts.map(k => k === 'none' ? 'None' : quote(k))),
+      extargs: list(this.extargs.map((arg, i) => this.exts[i] === 'none' ? 'None' : arg)),
+      cases: list(this.cases.map(quote)), case: quote(this.case), t: this.t, d: this.printPoly(this.d),
+      newf: this.newf, level: this.level, dummy: this.dummy ? 'True' : 'False',
+    };
+    return `DifferentialExtension(dict(${list(Object.entries(fields).map(([k, v]) => `('${k}', ${String(v)})`))}))`;
   }
 }
 

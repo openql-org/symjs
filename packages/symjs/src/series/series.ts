@@ -351,6 +351,7 @@ export function series(ex: ExprLike, variable?: Sym | SeriesOptions, x0x: ExprLi
     const options = x0x;
     return series(ex, variable, options.x0 ?? 0, options.n ?? n, options.dir ?? dir, { ...opts, ...options });
   }
+  if (!Number.isInteger(n)) throw new TypeError('Series order must be an integer');
   if (!['+', '-'].includes(dir)) throw new RangeError('Series direction must be + or -');
   const original = sympify(ex);
   const free = [...original.freeSymbols()].filter((v) => v instanceof Sym);
@@ -470,6 +471,8 @@ export function series(ex: ExprLike, variable?: Sym | SeriesOptions, x0x: ExprLi
     // raises PoleError for a complex g (exp(I/x))
     if (err instanceof EssentialSingularity && e instanceof Pow && isE(e.base) && isReal(err.coeff) !== false) return e;
     if (err instanceof EssentialSingularity) return essentialSeries(e, x, x0, n, dir, err);
+    if (err instanceof SeriesError && err.message === 'essential singularity') throw new PoleError(err.message);
+    if (err instanceof SeriesError && err.message === 'non-rational exponent' && e instanceof Pow && e.exp instanceof Special) throw new PoleError('Cannot expand a power with an infinite exponent');
     if (err instanceof SeriesError && err.message === 'non-rational exponent' && atZero && dir === '+') {
       const generalized = binomialSeries(shifted, t, n);
       if (generalized !== undefined) return subs(generalized, [[t, x]]);
@@ -844,7 +847,7 @@ export function asLeadingTerm(ex: ExprLike, x: Sym, opts: { cdir?: ExprLike; log
     const directed = subs(u, [[x, mul(ray.equals(S.Zero) ? S.One : ray, t)]]);
     if (isPositive(directed) === true) return S.Zero;
     if (isNegative(directed) === true) return S.Pi;
-    throw new NotImplementedError(`cannot expand ${String(e)} around 0`);
+    throw new PoleError(`cannot expand ${String(e)} around 0`);
   }
   if (e instanceof Piecewise) {
     const branch = e.pairs.find(([, condition]) => subs(condition, [[x, S.Zero]]) === S.true);
@@ -891,6 +894,7 @@ function directionalLeadingTerm(e: Expr, x: Sym): Expr {
     const [coefficient, exponent] = leadterm(e, x);
     return mul(coefficient, pow(x, exponent));
   } catch (error) {
+    if (error instanceof EssentialSingularity) throw new PoleError(error.message);
     if (!(error instanceof SeriesError) || !(e instanceof Fn) || e.name === 'arg') throw error;
     const value = impl.limit(e, x, S.Zero, '+');
     if (value instanceof Limit || value instanceof Special || value.key === S.Zero.key || value.has(x)) throw error;
@@ -918,7 +922,6 @@ export function getn(ex: ExprLike): Expr | undefined {
   }
   throw new NotImplementedError(`not sure of order of ${b.toString()}`);
 }
-
 
 /** Leading terms of a sum as x -> 0 with their order terms (SymPy extract_leading_order). */
 export function extractLeadingOrder(ex: ExprLike, x: Sym): [Expr, Expr][] {

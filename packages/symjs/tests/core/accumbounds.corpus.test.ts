@@ -190,7 +190,7 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds:52", () => {
     expect(sympyStr(rational(1).div(AccumBounds(rational(-1), rational(1))))).toBe('AccumBounds(-oo, oo)');
   });
-  it.fails("test_AccumBounds:59", () => {
+  it("test_AccumBounds:59", () => {
     const c = new Sym('c');
     expect(() => AccumBounds(rational(0), c)).toThrow(RangeError);
   });
@@ -772,7 +772,7 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_intersection_AccumBounds:327", () => {
     expect(sympyStr(asInstance(AccumBounds(rational(0), rational(1)), AccumBoundsNode).intersection(asInstance(AccumBounds(rational(2), rational(3)), AccumBoundsNode)))).toBe('EmptySet');
   });
-  it.fails("test_intersection_AccumBounds:328", () => {
+  it("test_intersection_AccumBounds:328", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(AccumBounds(0, 3), AccumBoundsNode).intersection(1)).toThrow(TypeError);
   });

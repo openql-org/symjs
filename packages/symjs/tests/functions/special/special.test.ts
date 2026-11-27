@@ -10,7 +10,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import * as sj from '../../../src';
 
-
 import { acosh, asec, asech, atan, atan2, beta, binomial, catalan, ceiling, diff, digamma, E, E1, erf, erf2, erf2inv, erfc, erfcinv, erfi, erfinv, evalf, expandFunc, factorial, factorial2, ff, Float, float, fresnelc, fresnels, harmonic, LambertW, Li, li, lowergamma, Max, Min, NotImplementedError, parse, polygamma, pow, Rational, Rem, rf, S, subfactorial, Sym, symbols, toComplex, trigamma, uppergamma, zeta } from '../../../src';
 import { impl } from '../../../src/core/nodes';
 
@@ -1193,4 +1192,16 @@ it('keeps atan2 symbolic at negative infinity when Heaviside is unavailable', ()
   } finally {
     if (heaviside) Object.defineProperty(impl, 'heaviside', heaviside);
   }
+});
+
+it('resolves the integer offset before evaluating a held rounding function', () => {
+  for (const [name, sign, expected] of [['floor', '-', 2], ['ceiling', '+', 4]] as const) {
+    const argument = sj.parse(`log(8)/log(2) ${sign} exp(-1000)`);
+    expect(sj.fn(name, [argument], { evaluate: false }).evalf().toNumber()).toBe(expected);
+  }
+});
+
+it('rounds both components of a held complex floor', () => {
+  const argument = sj.add(1, sj.I);
+  expect(String(sj.fn('floor', [argument], { evaluate: false }).evalf())).toBe('1.0 + 1.0*I');
 });

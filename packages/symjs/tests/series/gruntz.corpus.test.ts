@@ -586,11 +586,11 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(gruntz(new Pow(x, new Mul([rational(-1), pi])), x, rational(0), '-'))).toBe('oo*sign((-1)**(-pi))');
   });
-  it.fails("test_issue_7391_8166:482", () => {
+  it("test_issue_7391_8166:482", () => {
     const x = new Sym('x', { real: true });
     expect(() => gruntz(new AppliedUndef('f', [x]), x, rational(4))).toThrow(RangeError);
   });
-  it.fails("test_issue_7391_8166:483", () => {
+  it("test_issue_7391_8166:483", () => {
     const x = new Sym('x', { real: true });
     expect(() => gruntz(new Mul([x, new Pow(new Add([new Pow(x, rational(2)), new Pow(new AppliedUndef('f', [x]), rational(4))]), rational(-1)), new Pow(new AppliedUndef('f', [x]), rational(2))]), x, rational(0))).toThrow(RangeError);
   });

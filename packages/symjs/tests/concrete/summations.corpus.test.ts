@@ -540,7 +540,7 @@ describe("sympy/concrete/tests/test_products.py", () => {
   //   raises(ValueError, lambda: Product(n, k, 1, 10))
   //   => None
   it.todo("test_simple_products:198");
-  it.fails("test_simple_products:199", () => {
+  it("test_simple_products:199", () => {
     const n = new Sym('n', { integer: true });
     const k = new Sym('k', { integer: true });
     expect(() => Product(n, [k, rational(1)])).toThrow(RangeError);
@@ -1349,7 +1349,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   it("test_euler_maclaurin:466 (4)", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 2068881034262347n, exp: -174n }, 53), Float.fromPrec({ man: 2353168376580401n, exp: -174n }, 53)))).toBe('True');
   });
-  it.fails("test_euler_maclaurin:468", () => {
+  it("test_euler_maclaurin:468", () => {
     const [x, k] = symbols('x k');
     expect(() => eulerMaclaurin(asInstance(Sum(rational(1), [x, rational(0), rational(1)], [k, rational(0), rational(1)]), Concrete))).toThrow(RangeError);
   });
@@ -1511,7 +1511,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   //   raises(ValueError, lambda: Sum(x, x))
   //   => None
   it.todo("test_sum_reconstruct:584");
-  it.fails("test_sum_reconstruct:585", () => {
+  it("test_sum_reconstruct:585", () => {
     const x = new Sym('x');
     expect(() => Sum(x, [x, rational(1)])).toThrow(RangeError);
   });

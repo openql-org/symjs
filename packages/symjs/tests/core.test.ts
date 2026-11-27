@@ -34,3 +34,10 @@ it('Derivative computes the derivative with a last argument { evaluate: true }',
   // the options object must be the last argument
   expect(() => sj.Derivative(sj.ex`x**2`, { evaluate: true }, x)).toThrow(TypeError);
 });
+
+it('infers a unique differentiation variable and checks symbol classes', () => {
+  const x = sj.symbol('x');
+  expect(sj.diff(x.pow(2)).equals(x.mul(2))).toBe(true);
+  // @ts-expect-error Only a symbolic function class can replace the Symbol constructor.
+  expect(() => sj.symbols('x', { cls: Number })).toThrow(TypeError);
+});

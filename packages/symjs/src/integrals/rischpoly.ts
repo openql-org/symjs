@@ -455,7 +455,7 @@ export function fracIn(f: Expr | readonly [KPoly, KPoly], t: Sym, opts: { cancel
   const [n, d] = asNumerDenom(e);
   const fa = KPoly.tryOf(n, t);
   const fd = KPoly.tryOf(d, t);
-  if (fa === undefined || fd === undefined) throw new PolynomialError(`Could not turn ${String(e)} into a fraction in ${t.name}.`);
+  if (fa === undefined || fd === undefined) throw new RangeError(`Could not turn ${String(e)} into a fraction in ${t.name}.`);
   return opts.cancel === true ? kCancel(fa, fd) : [fa, fd];
 }
 

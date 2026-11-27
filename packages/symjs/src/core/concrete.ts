@@ -219,6 +219,7 @@ function withProcessedLimits(kind: 'Sum' | 'Product', fIn: ExprLike, limits: rea
   if (f instanceof Rel && f.op === 'Eq') return impl.rebuild(f, [withProcessedLimits(kind, f.lhs, limits), withProcessedLimits(kind, f.rhs, limits)]);
   const args: Expr[] = [];
   for (const limit of limits) {
+    if (limit instanceof Rel) throw new TypeError(`A relational expression cannot be used as a ${kind} limit`);
     const k = limit[0];
     if (!(k instanceof Sym || k instanceof UndefFn || k instanceof Derivative || (k instanceof ExtensionExpr && k.name === 'Indexed'))) throw new RangeError('Invalid limit variable');
     if (limit.length === 2) {

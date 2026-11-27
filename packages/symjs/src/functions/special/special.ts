@@ -33,7 +33,7 @@ import { numAdd, numMul } from '../../core/num';
 import { derivative } from '../../core/undef';
 import { SubsNode } from '../../core/subsnode';
 import { Concrete } from '../../core/concrete';
-import { evalMp, MpSpecialValue, mpFn2, mpFns } from '../../numeric/mpeval';
+import { evalMp, MpSpecialValue, mpExprFns, mpFn2, mpFns } from '../../numeric/mpeval';
 import * as F from '../../numeric/mpf';
 import * as M from '../../numeric/mpfun';
 import type { Mpc } from '../../numeric/mpfun';
@@ -47,7 +47,7 @@ import { impl } from '../../core/nodes';
 import { c as cx, cadd, cdiv, cexp, clog, cLambertW, cmul, cpow, csin } from '../../numeric/complex';
 import { numericFns } from '../../numeric/evalf';
 import { compareKeys, sortKey } from '../../printing/sortkey';
-import { expandMul } from '../../simplify/expand';
+import { expand_log, expandMul } from '../../simplify/expand';
 import { conjugateCommutes, cos, cosh, evaluators, fn, forEachEntry, log, re, sin, sinh } from '../elementary/elementary';
 
 // ---------------------------------------------------------------------------
@@ -747,6 +747,16 @@ function evalFloorCeil(name: 'floor' | 'ceiling', x: Expr): Expr | undefined {
     }
   }
   return x.freeSymbols().size === 0 ? integerPart(x, name) : undefined;
+}
+
+// A held floor or ceiling of a sum can lose a small summand when rounded at the target precision.
+for (const name of ['floor', 'ceiling'] as const) {
+  mpExprFns[name] = (call) => {
+    const argument = at(call.args, 0);
+    if (!(argument instanceof Add) || !argument.isNumber) return undefined;
+    const rounded = evalFloorCeil(name, expand_log(argument));
+    return rounded instanceof Rational ? [F.fromInt(rounded.p), F.ZERO] : undefined;
+  };
 }
 
 /** An integer-valued Float as its Integer. */

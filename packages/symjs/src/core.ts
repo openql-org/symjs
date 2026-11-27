@@ -323,6 +323,7 @@ function diffSteps(e: ExprNode, variables: readonly DiffVariable[]): [ExprNode, 
       steps.push([v, 1]);
       counted = false;
     } else {
+      if (typeof v === 'function') throw new TypeError('Cannot differentiate with respect to an unapplied function');
       const last = steps.at(-1);
       if (last === undefined || counted) throw new RangeError('diff: a count must follow a variable');
       last[1] = v;
@@ -850,7 +851,6 @@ import { BoolOp as _BoolOp_ } from './core/boolalg';
 import { and as _and_ } from './core/boolalg';
 import { or as _or_ } from './core/boolalg';
 import { not as _not_ } from './core/boolalg';
-
 
 /**
  * Alias for {@link NumberSymbol}.

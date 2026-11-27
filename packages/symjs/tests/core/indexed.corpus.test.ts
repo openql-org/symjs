@@ -827,7 +827,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
   //   assert A.ranges == [None, None]
   //   => [None, None]
   it.todo("test_Indexed_properties:293");
-  it.fails("test_Indexed_properties:294", () => {
+  it("test_Indexed_properties:294", () => {
     const A = new Sym('A');
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
@@ -849,7 +849,7 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyMatches(shape(new IndexedBase(A, {}).at(Idx(i, [rational(0), new Add([rational(-1), m])]), Idx(j, [rational(0), new Add([rational(-1), n])]))), '(m, n)')).toBe(true);
   });
-  it.fails("test_Indexed_properties:300", () => {
+  it("test_Indexed_properties:300", () => {
     const A = new Sym('A');
     const i = new Sym('i', { integer: true });
     const m = new Sym('m', { integer: true });

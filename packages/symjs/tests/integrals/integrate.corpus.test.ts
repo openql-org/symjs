@@ -504,7 +504,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Pow(x, rational(-3, 2)), x, undefined, { conds: 'piecewise', heurisch: false }))).toBe('-2/sqrt(x)');
   });
-  it.fails("test_issue_18038:255", () => {
+  it("test_issue_18038:255", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => integrate([x, x])).toThrow(TypeError);
@@ -1294,7 +1294,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const [x, y] = symbols('x y');
     expect(() => asSum(asInstance(integral(new Pow(new Add([x, y]), rational(2)), [x, rational(0), rational(1)]), Integral), rational(0), 'midpoint', { evaluate: true })).toThrow(RangeError);
   });
-  it.fails("test_as_sum_raises:886", () => {
+  it("test_as_sum_raises:886", () => {
     const x = new Sym('x');
     expect(() => asInstance(integral(x, [x]), Integral).asSum(rational(3))).toThrow(RangeError);
   });

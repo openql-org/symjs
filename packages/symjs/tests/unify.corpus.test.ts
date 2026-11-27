@@ -8,7 +8,7 @@ import { Add, Basic, Rational, Sym, rational, symbols, usympy } from '../src';
 import { pyItems, sympyStr } from './sympy-str';
 
 describe("sympy/unify/tests/test_sympy.py", () => {
-  it.fails("test_deconstruct:16", () => {
+  it("test_deconstruct:16", () => {
     expect(sympyStr(usympy.deconstruct(Basic(rational(1), rational(2), rational(3)), []))).toBe('<class \'sympy.core.basic.Basic\'>[1, 2, 3]');
   });
   it("test_deconstruct:18", () => {
@@ -22,15 +22,15 @@ describe("sympy/unify/tests/test_sympy.py", () => {
     const x = new Sym('x');
     expect(sympyStr(usympy.deconstruct(x, [x]))).toBe('Variable(x)');
   });
-  it.fails("test_deconstruct:21", () => {
+  it("test_deconstruct:21", () => {
     const x = new Sym('x');
     expect(sympyStr(usympy.deconstruct(new Add([rational(1), x]), []))).toBe('<class \'sympy.core.add.Add\'>[1, x]');
   });
-  it.fails("test_deconstruct:22", () => {
+  it("test_deconstruct:22", () => {
     const x = new Sym('x');
     expect(sympyStr(usympy.deconstruct(new Add([rational(1), x]), [x]))).toBe('<class \'sympy.core.add.Add\'>[1, Variable(x)]');
   });
-  it.fails("test_nested:33", () => {
+  it("test_nested:33", () => {
     expect(sympyStr(usympy.deconstruct(Basic(rational(1), Basic(rational(2)), rational(3)), []))).toBe('<class \'sympy.core.basic.Basic\'>[1, <class \'sympy.core.basic.Basic\'>[2], 3]');
   });
   it("test_unify:40", () => {

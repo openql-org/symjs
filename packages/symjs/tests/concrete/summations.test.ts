@@ -17,6 +17,8 @@ const Pplain = parse;
 it('keeps empty, unsupported reversed and Hurwitz series distinct', () => {
   const [x, y] = sj.symbols('x y');
   const t = sj.symbol('t', { positive: true });
+  // @ts-expect-error The operation requires a Sum.
+  expect(() => eulerMaclaurin(x)).toThrow(TypeError);
   expect(() => sj.summation(1)).toThrow(RangeError);
   expect(sj.summation(x.mul(y), [x, sj.S.NegativeInfinity, sj.oo], [y, 1, 0])).toBe(sj.S.Zero);
   expect(String(sj.summation(sj.sin(x.pow(2)), [x, sj.oo, 0]))).toBe('Sum(sin(x**2), (x, oo, 0))');
@@ -331,7 +333,7 @@ describe('summations: convergence where SymPy 1.14 raises', () => {
 
 describe('summations: errors', () => {
   it('eulerMaclaurin needs a single limit (SymPy raises ValueError)', () => {
-    expect(() => eulerMaclaurin(concExpr(Sum(Pplain('k'), [k, 1, n], [n, 1, 3])))).toThrow(TypeError);
+    expect(() => eulerMaclaurin(concExpr(Sum(Pplain('k'), [k, 1, n], [n, 1, 3])))).toThrow(RangeError);
   });
 });
 
@@ -617,7 +619,6 @@ describe('the root test (SymPy Sum.is_convergent)', () => {
     expect(isConvergent(concExpr(Sum(sj.pow(sj.S.Half, sj.floor(sj.mul(n, sj.S.Half))), [n, 1, oo])))).toBe(true);
   });
 });
-
 
 it('extracts central scalar factors from constant noncommutative products', () => {
   const A = new sj.Sym('A', { commutative: false });

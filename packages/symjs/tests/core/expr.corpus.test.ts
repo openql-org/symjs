@@ -4402,7 +4402,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const v1 = fraction(together(new Mul([rational(1, 2), new Add([rational(1), x])])));
     expect(equivalent(sympyStr(mul(at(v1, 0), pow(at(v1, 1), -1))), '(x + 1)/2', [x], { fn: '.normal', input: '(x + 1)/2' })).toBe(true);
   });
-  it.fails("test_expr:2233", () => {
+  it("test_expr:2233", () => {
     const x = new Sym('x');
     expect(() => series(fn('tan', [x], { evaluate: false }), x, rational(2), NaN, '+', {})).toThrow(TypeError);
   });

@@ -71,3 +71,6 @@ describe('apply_finite_diff and differentiate_finite', () => {
   });
 });
 
+it('rejects negative and fractional derivative orders', () => {
+  for (const order of [-1, 1.5]) expect(() => sj.finiteDiffWeights(order, [x, y])).toThrow(RangeError);
+});

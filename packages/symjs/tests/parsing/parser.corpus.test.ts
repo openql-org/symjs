@@ -93,7 +93,7 @@ describe("sympy/parsing/tests/test_implicit_multiplication_application.py", () =
   it("test_implicit_application:68 (3)", () => {
     expect(() => parse('2x', { transformations: ['implicitApplication'] })).toThrow(SyntaxError);
   });
-  it.fails("test_implicit_application:70", () => {
+  it("test_implicit_application:70", () => {
     expect(() => parse('sin**2(x)', { transformations: ['implicitApplication'] })).toThrow(TypeError);
   });
   it("test_function_exponentiation:85", () => {
@@ -1475,25 +1475,25 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_rationalize:80", () => {
     expect(equivalent(sympyStr(parse('0.123', {})), '123/1000', [], { fn: 'parse_expr', input: '\'0.123\'' })).toBe(true);
   });
-  it.fails("test_repeated_fail:102", () => {
+  it("test_repeated_fail:102", () => {
     expect(() => parse('1[1]', {})).toThrow(TypeError);
   });
-  it.fails("test_repeated_fail:102 (2)", () => {
+  it("test_repeated_fail:102 (2)", () => {
     expect(() => parse('.1e1[1]', {})).toThrow(TypeError);
   });
-  it.fails("test_repeated_fail:102 (3)", () => {
+  it("test_repeated_fail:102 (3)", () => {
     expect(() => parse('0x1[1]', {})).toThrow(TypeError);
   });
-  it.fails("test_repeated_fail:102 (4)", () => {
+  it("test_repeated_fail:102 (4)", () => {
     expect(() => parse('1.1j[1]', {})).toThrow(TypeError);
   });
-  it.fails("test_repeated_fail:102 (5)", () => {
+  it("test_repeated_fail:102 (5)", () => {
     expect(() => parse('1.1[1 + 1]', {})).toThrow(TypeError);
   });
-  it.fails("test_repeated_fail:102 (6)", () => {
+  it("test_repeated_fail:102 (6)", () => {
     expect(() => parse('0.1[[1]]', {})).toThrow(TypeError);
   });
-  it.fails("test_repeated_fail:102 (7)", () => {
+  it("test_repeated_fail:102 (7)", () => {
     expect(() => parse('0x1.1[1]', {})).toThrow(TypeError);
   });
   it("test_repeated_fail:107", () => {
@@ -1899,16 +1899,16 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_issue_24288:290", () => {
     expect(equivalent(sympyStr(parse('1 < 2 <= 3 < 4', { evaluate: false })), '(2 <= 3) & (1 < 2) & (3 < 4)', [], { fn: 'parse_expr', input: '\'1 < 2 <= 3 < 4\'' })).toBe(true);
   });
-  it.fails("test_issue_24288:293", () => {
+  it("test_issue_24288:293", () => {
     expect(() => parse('1 in 2', { evaluate: false })).toThrow(RangeError);
   });
-  it.fails("test_issue_24288:294", () => {
+  it("test_issue_24288:294", () => {
     expect(() => parse('1 is 2', { evaluate: false })).toThrow(RangeError);
   });
-  it.fails("test_issue_24288:295", () => {
+  it("test_issue_24288:295", () => {
     expect(() => parse('1 not in 2', { evaluate: false })).toThrow(RangeError);
   });
-  it.fails("test_issue_24288:296", () => {
+  it("test_issue_24288:296", () => {
     expect(() => parse('1 is not 2', { evaluate: false })).toThrow(RangeError);
   });
   it("test_split_symbols_numeric:306", () => {

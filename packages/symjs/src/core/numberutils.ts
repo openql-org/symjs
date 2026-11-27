@@ -65,7 +65,7 @@ export function rationalFromString(s0: string): Rational {
     return Rational.of(a.p * b.q, a.q * b.p);
   }
   const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(s.replace(/_/g, ''));
-  if (!m || (m[2] === '' && (m[3] ?? '') === '')) throw new SyntaxError(`Invalid number: ${s0}`);
+  if (!m || (m[2] === '' && (m[3] ?? '') === '')) throw new TypeError(`Invalid number: ${s0}`);
   const intPart = m[2] || '0';
   const frac = m[3] ?? '';
   const exp = Number(m[4] ?? '0') - frac.length;
@@ -156,7 +156,7 @@ export function expandSymbolNames(spec: string): string[] {
     let empty = false;
     for (const t of split) {
       if (t.includes(':')) {
-        if (t.endsWith(':')) throw new SyntaxError('missing end range');
+        if (t.endsWith(':')) throw new RangeError('missing end range');
         const [a, b] = pair(t.split(':'));
         if (/[0-9]$/.test(b)) {
           const lo = a ? Number(a) : 0;

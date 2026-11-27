@@ -581,7 +581,7 @@ describe("sympy/functions/special/tests/test_delta_functions.py", () => {
   //   assert Heaviside(I*x).is_Function is True
   //   => True
   it.todo("test_heaviside:113");
-  it.fails("test_heaviside:115", () => {
+  it("test_heaviside:115", () => {
     const x = new Sym('x');
     expect(() => fdiff(Heaviside(x, rational(1, 2)), 2)).toThrow(ArgumentIndexError);
   });

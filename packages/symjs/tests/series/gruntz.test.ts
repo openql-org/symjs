@@ -53,9 +53,10 @@ describe('gruntz: limits as in SymPy 1.14', () => {
   it('raises GruntzError for what it cannot decide', () => {
     // several arguments depending on x, an unknown growth, a symbolic sign, no nonzero term
     // (and a Bessel function whose argument has no limit by the algorithm: SymPy returns the Limit)
-    for (const e of ['polygamma(x, x)', 'uppergamma(x, 1)/gamma(x)', 'exp(x*y)', 'x**y + x', 'x**I + x', 'x*(1 - cos(1/x)**2 - sin(1/x)**2)', 'f(x)', 'besseli(0, x*sin(x) + 2*x)*exp(-2*x)']) {
+    for (const e of ['polygamma(x, x)', 'uppergamma(x, 1)/gamma(x)', 'exp(x*y)', 'x**y + x', 'x**I + x', 'x*(1 - cos(1/x)**2 - sin(1/x)**2)', 'besseli(0, x*sin(x) + 2*x)*exp(-2*x)']) {
       expect(() => gruntz(P(e), x, oo, '+')).toThrow(GruntzError);
     }
+    expect(() => gruntz(P('f(x)'), x, oo, '+')).toThrow(RangeError);
     expect(() => new Gruntz(3).limitinf(P('exp(exp(x))/exp(x)'), x)).toThrow('too many steps');
     // SymPy: NotImplementedError (Result depends on the sign of sign(y))
     expect(() => gruntz(P('exp(x*y)'), x, oo, '+')).toThrow(SignUnknownError);

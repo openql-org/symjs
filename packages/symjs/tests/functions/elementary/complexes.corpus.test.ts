@@ -1415,11 +1415,11 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('arg', [x], { evaluate: false }), x, { cdir: rational(-1) }))).toBe('pi');
   });
-  it.fails("test_arg_leading_term_and_series:678", () => {
+  it("test_arg_leading_term_and_series:678", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('arg', [new Add([I, x])], { evaluate: false }), x, { cdir: rational(1) })).toThrow(PoleError);
   });
-  it.fails("test_arg_leading_term_and_series:679", () => {
+  it("test_arg_leading_term_and_series:679", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('arg', [x], { evaluate: false }), x, { cdir: I })).toThrow(PoleError);
   });

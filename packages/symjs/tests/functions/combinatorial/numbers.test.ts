@@ -517,8 +517,8 @@ it('counts multiset combinations, permutations, derangements and partitions', ()
   expect(sj.nD(undefined, { m: [1, 1, 1] })).toBe(2n);
   expect(sj.nD(undefined, { m: new Map([[1, 3]]) })).toBe(2n);
   expect(sj.nD(new Map([['a', 2], ['b', 2]]))).toBe(1n);
-  expect(() => sj.nD()).toThrow(TypeError);
-  expect(() => sj.nD('abc', { n: 3 })).toThrow(TypeError);
+  expect(() => sj.nD()).toThrow(RangeError);
+  expect(() => sj.nD('abc', { n: 3 })).toThrow(RangeError);
   expect(() => sj.nD(3)).toThrow(TypeError);
   expect(() => sj.nD(3n)).toThrow(TypeError);
   expect(() => sj.nD(sj.Rational.of(3))).toThrow(TypeError);

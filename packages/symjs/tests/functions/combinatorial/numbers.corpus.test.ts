@@ -7430,13 +7430,13 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nD_derangements:1229", () => {
     expect(sympyStr(nD(undefined, { m: new Map([[0, 3]]) }))).toBe('0');
   });
-  it.fails("test_nD_derangements:1230", () => {
+  it("test_nD_derangements:1230", () => {
     expect(() => nD('123', { n: rational(3) })).toThrow(RangeError);
   });
-  it.fails("test_nD_derangements:1231", () => {
+  it("test_nD_derangements:1231", () => {
     expect(() => nD('123', { m: [1, 2] })).toThrow(RangeError);
   });
-  it.fails("test_nD_derangements:1232", () => {
+  it("test_nD_derangements:1232", () => {
     expect(() => nD(undefined, { n: rational(0), m: [1, 2] })).toThrow(RangeError);
   });
   it("test_nD_derangements:1233", () => {

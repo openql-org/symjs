@@ -10,6 +10,7 @@
  * of a node), unified, and turned back.
  */
 
+import { BasicNode } from '../core/basic';
 import { BoolOp } from '../core/boolalg';
 import { ExprMap } from '../core/exprmap';
 import type { Expr, ExprLike } from '../core/nodes';
@@ -20,6 +21,11 @@ import { setClass } from '../printing/sets';
 import { basicNew, funcName } from '../strategies/util';
 import type { Term } from './core';
 import { Compound, CondVariable, Variable, unify as unifyTerms } from './core';
+
+const coreHeads = new Map<object, string>([
+  [BasicNode, 'sympy.core.basic.Basic'], [Add, 'sympy.core.add.Add'],
+  [Mul, 'sympy.core.mul.Mul'], [Pow, 'sympy.core.power.Pow'],
+]);
 
 /**
  * The operator of a deconstructed node: its SymPy class (`type(expr)`),
@@ -44,7 +50,9 @@ export class ExprOp {
    * @returns The formatted text.
    */
   toString(): string {
-    return funcName(this.template);
+    const name = funcName(this.template);
+    const qualified = coreHeads.get(this.template.constructor);
+    return qualified?.endsWith(`.${name}`) ? `<class '${qualified}'>` : name;
   }
 }
 

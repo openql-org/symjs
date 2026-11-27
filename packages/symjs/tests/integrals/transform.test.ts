@@ -46,7 +46,6 @@ describe('Integral.principal_value', () => {
   });
 });
 
-
 const [y, t, n] = symbols('y t n');
 const I01 = (lo: number, hi: number) => new Integral([x, x, Rational.of(lo), Rational.of(hi)]);
 
@@ -124,7 +123,7 @@ describe('Integral.as_sum (SymPy 1.14)', () => {
     // I.as_sum(n, 'right') -> 8*(n**3/3 + n**2/2 + n/6)/n**3
     // (symjs evaluates the Sum to an equal expression in another form)
     expect(sstr(simplify(add(asSum(I, n, 'right'), mul(-1, parse('8*(n**3/3 + n**2/2 + n/6)/n**3')))))).toBe('0');
-    expect(() => asSum(new Integral([x, x]), 4)).toThrow(TypeError);
+    expect(() => asSum(new Integral([x, x]), 4)).toThrow(RangeError);
   });
 });
 
@@ -140,7 +139,6 @@ describe('Curve and line_integrate (SymPy 1.14)', () => {
     expect(y).toBeDefined();
   });
 });
-
 
 describe('as_sum, euler_maclaurin and nsolve bisection', () => {
   it('match SymPy', async () => {

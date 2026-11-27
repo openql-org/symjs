@@ -8,7 +8,6 @@ import { describe, expect, it } from 'vitest';
 import { inspect } from 'node:util';
 import * as sj from '../../src';
 
-
 import { Rational } from '../../src';
 import { InvariantError } from '../../src/core/errors';
 import {
@@ -27,6 +26,12 @@ import { add, mul, pow } from '../../src/core/ops';
 import * as nodes from '../../src/core/nodes';
 
 const [x, y] = sj.symbols('x y');
+
+it('rejects three positional arguments to subs', () => {
+  const b = sj.Basic();
+  // @ts-expect-error SymPy accepts one or two positional arguments.
+  expect(() => b.subs(b, sj.Basic(b), sj.Basic(b, b))).toThrow(TypeError);
+});
 
 const { I, oo, nan, pi } = sj;
 
@@ -214,7 +219,6 @@ describe('fromiter and the Add/Mul kinds of extension nodes', () => {
     expect(lam.asRealImagSelf()).toBe(undefined);
   });
 });
-
 
 it('lets an extension specify free symbols independently of its displayed arguments', () => {
   class BoundBox extends Box {
@@ -500,4 +504,9 @@ describe('Float construction (SymPy Float(num, dps))', () => {
     expect(s(sj.Float.fromPrec(0.5, 100))).toBe('0.50000000000000000000000000000');
     expect(sj.Float.fromPrec(0.5).prec).toBe(53);
   });
+});
+
+it('exposes basic search operands and requires a name for an explicit dummy index', () => {
+  expect(sj.Basic(x, y).searchArgs()).toEqual([x, y]);
+  expect(() => new sj.Dummy(undefined, {}, 7)).toThrow(TypeError);
 });

@@ -5,6 +5,7 @@
  * @file Tensor products and shapes of array-like objects (SymPy tensor.functions).
  */
 
+import { IndexException } from '../core/errors';
 import { Expr, ExtensionExpr, Integral, S, impl, type ExprLike } from '../core/nodes';
 import { at, cast } from '../core/guard';
 import { callableClass } from '../core/callable';
@@ -54,7 +55,8 @@ const hasShape = (x: unknown): x is { readonly shape: readonly Dimension[] } => 
  *
  * @param expr - Symbolic expression on which to operate.
  * @returns The lengths of the axes in order.
- * @throws NoShapeError when the index ranges do not specify all dimensions or the object has no registered shape.
+ * @throws NoShapeError when the object has no registered shape.
+ * @throws IndexException when the index ranges do not specify all dimensions.
  * @see SymPy `sympy.tensor.functions.shape`
  * @remarks SymPy prints the one-dimensional shape as `(2,)`.
  * @example
@@ -68,7 +70,7 @@ export function shape(expr: unknown): Dimension[] {
   if (expr instanceof Matrix) return [expr.rows, expr.cols];
   if (expr instanceof Indexed && expr.base instanceof IndexedBase && !isNoMatch(expr.base.shape)) return [...expr.base.shape];
   if (expr instanceof Indexed) return expr.indices.map((i) => {
-    if (!(i instanceof IdxNode) || isNoMatch(i.lower)) throw new NoShapeError('index ranges do not define a shape');
+    if (!(i instanceof IdxNode) || isNoMatch(i.lower)) throw new IndexException('index ranges do not define a shape');
     return add(cast(i.upper, Expr), mul(-1, i.lower), 1);
   });
   if (hasShape(expr)) return [...expr.shape];

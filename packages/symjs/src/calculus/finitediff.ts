@@ -31,6 +31,7 @@ import { isSym, splitVariadic, type Variadic } from '../core/variadic';
  * ```
  */
 export function finiteDiffWeights(order: number, xs: readonly Expr[], x0: ExprLike = 1): Expr[][][] {
+  if (!Number.isInteger(order) || order < 0) throw new RangeError('Derivative order must be a nonnegative integer');
   const X0 = sympify(x0);
   const M = order;
   const N = xs.length - 1;

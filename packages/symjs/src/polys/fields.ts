@@ -18,6 +18,7 @@ import { fraction } from '../simplify/rational';
 import { intArg } from './compatibility';
 import { CoercionFailed, ZZ } from './domains';
 import type { Domain } from './domains';
+import { GaussianDomain } from './domains/gaussiandomains';
 import { lex } from './orderings';
 import type { MonomialOrdering } from './orderings';
 import { PolyElement, PolyRing, ringHooks, sring } from './rings';
@@ -391,7 +392,8 @@ export class FracElement {
    */
   toString(): string {
     const n = String(this.numer), d = String(this.denom);
-    if (this.denom.equals(1)) return n;
+    // Gaussian ground elements print both components, including the denominator's unit.
+    if (this.denom.equals(1) && !(this.field.domain instanceof GaussianDomain)) return n;
     const numerator = this.numer.length > 1 ? `(${n})` : n;
     const denominator = this.denom.isGenerator || this.denom.isGround ? d : `(${d})`;
     return `${numerator}/${denominator}`;

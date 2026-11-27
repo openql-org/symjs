@@ -11,10 +11,11 @@
  * the others.
  */
 
+import { ArgumentIndexError } from '../../core/errors';
 import type { DefinedFunction, FunctionDefinition } from '../../core/defun';
 import type { Expr, ExprLike, RelOp } from '../../core/nodes';
 import { DefinedFunctionCall, defineFunction } from '../../core/defun';
-import { Add, Dummy, Mul, Rational, S, Sym, impl } from '../../core/nodes';
+import { Add, Dummy, Mul, Rational, S, Sym, impl, registerHeadResolver } from '../../core/nodes';
 import { isNegative, isNonNegative, isNonZero, isPositive, isReal, isZero } from '../../core/assumptions';
 import { add, couldExtractMinusSign, mul, neg, pow, splitCoeff, sub } from '../../core/ops';
 import { at, first, getOrThrow } from '../../core/guard';
@@ -94,6 +95,8 @@ class RealDistributionCall extends DefinedFunctionCall {
   }
 }
 
+registerHeadResolver(RealDistributionCall, (call) => call.name === 'Heaviside' ? Heaviside : DiracDelta);
+
 const heavisideDefinition: FunctionDefinition = {
   nargs: [1, 2],
   eval: (x: Expr, h0?: Expr) => {
@@ -106,7 +109,7 @@ const heavisideDefinition: FunctionDefinition = {
     return new RealDistributionCall('Heaviside', [x, H0], heavisideDefinition);
   },
   fdiff: (args, i) => {
-    if (i !== 0) throw new RangeError('Heaviside has a derivative only in its first argument');
+    if (i !== 0) throw new ArgumentIndexError('Heaviside has a derivative only in its first argument');
     return DiracDelta(at(args, 0));
   },
   rewrite: {
@@ -324,9 +327,7 @@ export function DiracDelta(x: ExprLike, k?: ExprLike): Expr {
  * SingularityFunction(4, 1, 5); // => 243
  * ```
  */
-export function SingularityFunction(variable: ExprLike, offset: ExprLike, exponent: ExprLike): Expr {
-  return singularityDef(variable, offset, exponent);
-}
+export const SingularityFunction: (variable: ExprLike, offset: ExprLike, exponent: ExprLike) => Expr = singularityDef;
 
 /**
  * True when e is an application of Heaviside.

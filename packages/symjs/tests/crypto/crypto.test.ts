@@ -89,6 +89,7 @@ describe('classical ciphers', () => {
     expect(() => C.encodeMorse('A', 'A')).toThrow(RangeError);
     expect(C.decodeMorse('-.-|.|-.--||.--|---|..-|.-.|-')).toBe('KEY WOURT');
     expect(C.decodeMorse('|-.-||.-|')).toBe('K A');
+    expect(() => C.decodeMorse('.....----')).toThrow(RangeError);
     expect(C.morseChar.get('.-')).toBe('A');
     expect(C.charMorse.get('A')).toBe('.-');
   });
