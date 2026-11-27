@@ -5,107 +5,107 @@
 
 import { describe, expect, it } from 'vitest';
 import { DDM, DMBadInputError, DMDomainError, DMShapeError, EXRAW, Matrix, Poly, PythonMPQ, QQ, Rational, S, SDM, Sym, ZZ, oo, rational, rref, sdmBerk, sdmIrref } from '../../../src';
-import { at, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, at, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.matrices.sdm", () => {
   it("A.add(B)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {1: 2, 0: 3}, 1: {0: 1, 1: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ)))).toBe('{0: {1: 2, 0: 3}, 1: {0: 1, 1: 4}}');
   });
   it("A.charpoly()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).charpoly(), '[MPQ(1,1), MPQ(-5,1), MPQ(-2,1)]')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).charpoly(), '[MPQ(1,1), MPQ(-5,1), MPQ(-2,1)]')).toBe(true);
   });
   it("A.convert_to(QQ)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).convertTo(QQ))).toBe('{0: {1: 2}, 1: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).convertTo(QQ))).toBe('{0: {1: 2}, 1: {0: 1}}');
   });
   it("A.det()", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).det())).toBe('-2');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).det())).toBe('-2');
   });
   it("SDM.from_ddm(ddm).to_ddm() == ddm", () => {
-    expect(sympyStr(new DDM([[QQ.fromSympy(Rational.of(1n, 2n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 4n, { gcd: 1n }))]], [2, 2], QQ).equals(new DDM([[QQ.fromSympy(Rational.of(1n, 2n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 4n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('True');
+    expect(sympyStr(new DDM([[QQ.fromSympy(rational(1, 2)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(3, 4))]], [2, 2], QQ).equals(new DDM([[QQ.fromSympy(rational(1, 2)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(3, 4))]], [2, 2], QQ)))).toBe('True');
   });
   it("A == SDM.from_dod(A.to_dod(), A.shape, A.domain)", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ)))).toBe('True');
   });
   it("A == SDM.from_dok(A.to_dok(), A.shape, A.domain)", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ)))).toBe('True');
   });
   it("A == A.from_list_flat(A.to_list_flat(), A.shape, A.domain)", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ)))).toBe('True');
   });
   it("A.hstack(B)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).hstack(SDM.fromList([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2, 2: 5, 3: 6}, 1: {0: 3, 1: 4, 2: 7, 3: 8}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).hstack(SDM.fromList([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2, 2: 5, 3: 6}, 1: {0: 3, 1: 4, 2: 7, 3: 8}}');
   });
   it("A.hstack(B, C)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).hstack(SDM.fromList([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))]], [2, 2], ZZ), SDM.fromList([[ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(10n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2, 2: 5, 3: 6, 4: 9, 5: 10}, 1: {0: 3, 1: 4, 2: 7, 3: 8, 4: 11, 5: 12}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).hstack(SDM.fromList([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8))]], [2, 2], ZZ), SDM.fromList([[ZZ.fromSympy(rational(9)), ZZ.fromSympy(rational(10))], [ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(12))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2, 2: 5, 3: 6, 4: 9, 5: 10}, 1: {0: 3, 1: 4, 2: 7, 3: 8, 4: 11, 5: 12}}');
   });
   it("A.inv()", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).inv())).toBe('{0: {0: -2, 1: 1}, 1: {0: 3/2, 1: -1/2}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).inv())).toBe('{0: {0: -2, 1: 1}, 1: {0: 3/2, 1: -1/2}}');
   });
   it("A.lu()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).lu(), '(SDM({0: {0: MPQ(1,1)}, 1: {0: MPQ(3,1), 1: MPQ(1,1)}}, (2, 2), QQ), SDM({0: {0: MPQ(1,1), 1: MPQ(2,1)}, 1: {1: MPQ(-2,1)}}, (2, 2), QQ), [])')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).lu(), '(SDM({0: {0: MPQ(1,1)}, 1: {0: MPQ(3,1), 1: MPQ(1,1)}}, (2, 2), QQ), SDM({0: {0: MPQ(1,1), 1: MPQ(2,1)}, 1: {1: MPQ(-2,1)}}, (2, 2), QQ), [])')).toBe(true);
   });
   it("A.lu_solve(b)", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).luSolve(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 1], QQ)))).toBe('{1: {0: 1/2}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).luSolve(SDM.fromList([[QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(2))]], [2, 1], QQ)))).toBe('{1: {0: 1/2}}');
   });
   it("A.matmul(B)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 8}, 1: {0: 2, 1: 3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)))).toBe('{0: {0: 8}, 1: {0: 2, 1: 3}}');
   });
   it("A.mul(ZZ(3))", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).mul(Rational.of(3n, 1n, { gcd: 1n })))).toBe('{0: {1: 6}, 1: {0: 3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).mul(rational(3)))).toBe('{0: {1: 6}, 1: {0: 3}}');
   });
   it("A.neg()", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).neg())).toBe('{0: {1: -2}, 1: {0: -1}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).neg())).toBe('{0: {1: -2}, 1: {0: -1}}');
   });
   it("A.nnz()", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).nnz())).toBe('2');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).nnz())).toBe('2');
   });
   it("A.nullspace()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).nullspace(), '(SDM({0: {1: MPQ(1,1), 0: MPQ(-2,1)}}, (1, 2), QQ), [1])')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(2)), QQ.fromSympy(rational(4))]], [2, 2], QQ).nullspace(), '(SDM({0: {1: MPQ(1,1), 0: MPQ(-2,1)}}, (1, 2), QQ), [1])')).toBe(true);
   });
   it("A.rref()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).rref(), '(SDM({0: {0: MPQ(1,1), 1: MPQ(2,1)}}, (2, 2), QQ), [0])')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(2)), QQ.fromSympy(rational(4))]], [2, 2], QQ).rref(), '(SDM({0: {0: MPQ(1,1), 1: MPQ(2,1)}}, (2, 2), QQ), [0])')).toBe(true);
   });
   it("A.rref_den()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).rrefDen(), '(SDM({0: {1: MPQ(2,1), 0: MPQ(1,1)}}, (2, 2), QQ), MPQ(1,1), [0])')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(2)), QQ.fromSympy(rational(4))]], [2, 2], QQ).rrefDen(), '(SDM({0: {1: MPQ(2,1), 0: MPQ(1,1)}}, (2, 2), QQ), MPQ(1,1), [0])')).toBe(true);
   });
   it("A.scc()", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ).scc())).toBe('[[0], [1]]');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).scc())).toBe('[[0], [1]]');
   });
   it("A.sub(B)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).sub(SDM.fromList([[ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {1: 2, 0: -3}, 1: {0: 1, 1: -4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).sub(SDM.fromList([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ)))).toBe('{0: {1: 2, 0: -3}, 1: {0: 1, 1: -4}}');
   });
   it("A.to_ddm()", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDdm())).toBe('[[0, 2], [0, 0]]');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toDdm())).toBe('[[0, 2], [0, 0]]');
   });
   it("A.to_dfm_or_ddm()", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDfmOrDdm())).toBe('[[0, 2], [0, 0]]');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toDfmOrDdm())).toBe('[[0, 2], [0, 0]]');
   });
   it("A.to_dod()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDod(), '{0: {1: MPQ(2,1)}, 1: {0: MPQ(3,1)}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toDod(), '{0: {1: MPQ(2,1)}, 1: {0: MPQ(3,1)}}')).toBe(true);
   });
   it("A.to_dok()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toDok(), '{(0, 1): MPQ(2,1), (1, 0): MPQ(3,1)}', 'tt')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toDok(), '{(0, 1): MPQ(2,1), (1, 0): MPQ(3,1)}', 'tt')).toBe(true);
   });
   it("A == A.from_flat_nz(elements, data, A.domain)", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ)))).toBe('True');
   });
   it("A.to_list()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toList(), '[[MPQ(0,1), MPQ(2,1)], [MPQ(0,1), MPQ(0,1)]]')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toList(), '[[MPQ(0,1), MPQ(2,1)], [MPQ(0,1), MPQ(0,1)]]')).toBe(true);
   });
   it("A.to_list_flat()", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toListFlat(), '[MPQ(0,1), MPQ(2,1), MPQ(3,1), MPQ(0,1)]')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toListFlat(), '[MPQ(0,1), MPQ(2,1), MPQ(3,1), MPQ(0,1)]')).toBe(true);
   });
   it("A == A.from_list_flat(A.to_list_flat(), A.shape, A.domain) (2)", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).equals(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ)))).toBe('True');
   });
   it("A.transpose()", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).transpose())).toBe('{1: {0: 2}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).transpose())).toBe('{1: {0: 2}}');
   });
   it("A.vstack(B)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).vstack(SDM.fromList([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}, 2: {0: 5, 1: 6}, 3: {0: 7, 1: 8}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).vstack(SDM.fromList([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}, 2: {0: 5, 1: 6}, 3: {0: 7, 1: 8}}');
   });
   it("A.vstack(B, C)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).vstack(SDM.fromList([[ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(6n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))]], [2, 2], ZZ), SDM.fromList([[ZZ.fromSympy(Rational.of(9n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(10n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(11n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(12n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}, 2: {0: 5, 1: 6}, 3: {0: 7, 1: 8}, 4: {0: 9, 1: 10}, 5: {0: 11, 1: 12}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).vstack(SDM.fromList([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8))]], [2, 2], ZZ), SDM.fromList([[ZZ.fromSympy(rational(9)), ZZ.fromSympy(rational(10))], [ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(12))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 2}, 1: {0: 3, 1: 4}, 2: {0: 5, 1: 6}, 3: {0: 7, 1: 8}, 4: {0: 9, 1: 10}, 5: {0: 11, 1: 12}}');
   });
   it("sdm_berk(M, 2, ZZ)", () => {
     expect(sympyStr(sdmBerk(new Map([[0, new Map<number, number>([[0, 1], [1, 2]])], [1, new Map<number, number>([[0, 3], [1, 4]])]]), 2, ZZ))).toBe('{0: 1, 1: -5, 2: -2}');
@@ -113,7 +113,7 @@ describe("doctests of sympy.polys.matrices.sdm", () => {
   it("Matrix([[1, 2], [3, 4]]).charpoly()", () => {
     const lambda = new Sym('lambda');
     const v1 = lambda;
-    expect(sympyStr(Poly.from(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]).charpoly(v1), [v1], { pure: true }))).toBe('PurePoly(lambda**2 - 5*lambda - 2, lambda, domain=\'ZZ\')');
+    expect(sympyStr(Poly.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]).charpoly(v1), [v1], { pure: true }))).toBe('PurePoly(lambda**2 - 5*lambda - 2, lambda, domain=\'ZZ\')');
   });
   it("A", () => {
     expect(sympyStr(new SDM(new Map([[0, new Map([[1, rational(1, 2)]])]]), [2, 2], QQ))).toBe('{0: {1: 1/2}}');
@@ -130,14 +130,15 @@ describe("doctests of sympy.polys.matrices.sdm", () => {
     expect(sympyStr(SDM.eye([2, 2], QQ))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("A (2)", () => {
-    expect(sympyStr(SDM.fromDdm(new DDM([[QQ.fromSympy(Rational.of(1n, 2n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 4n, { gcd: 1n }))]], [2, 2], QQ)))).toBe('{0: {0: 1/2}, 1: {1: 3/4}}');
+    expect(sympyStr(SDM.fromDdm(new DDM([[QQ.fromSympy(rational(1, 2)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(3, 4))]], [2, 2], QQ)))).toBe('{0: {0: 1/2}, 1: {1: 3/4}}');
   });
   it("A (3)", () => {
     expect(sympyStr(SDM.fromDod(new Map([[0, new Map([[1, rational(2)]])], [1, new Map([[0, rational(3)]])]]), [2, 2], QQ))).toBe('{0: {1: 2}, 1: {0: 3}}');
   });
-  it("A (4)", () => {
-    expect(sympyStr(SDM.fromDok(new Map([[[0, 1], rational(2)], [[1, 0], rational(3)]]), [2, 2], QQ))).toBe('{0: {1: 2}, 1: {0: 3}}');
-  });
+  // the arguments do not type-check against the public API
+  //   A
+  //   => {0: {1: 2}, 1: {0: 3}}
+  it.todo("A (4)");
   it("A (5)", () => {
     expect(sympyStr(SDM.fromList([[rational(1, 2), rational(0)], [rational(0), rational(3, 4)]], [2, 2], QQ))).toBe('{0: {0: 1/2}, 1: {1: 3/4}}');
   });
@@ -148,10 +149,10 @@ describe("doctests of sympy.polys.matrices.sdm", () => {
     expect(sympyStr(SDM['new'](new Map([[0, new Map([[1, rational(2)]])]]), [2, 2], QQ))).toBe('{0: {1: 2}}');
   });
   it("A_null", () => {
-    expect(sympyStr(at(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).nullspaceFromRref([0]), 0))).toBe('{0: {1: 1, 0: -2}}');
+    expect(sympyStr(at(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).nullspaceFromRref([0]), 0))).toBe('{0: {1: 1, 0: -2}}');
   });
   it("elements", () => {
-    expect(sympyMatches(at(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).toFlatNz(), 0), '[MPQ(2,1), MPQ(3,1)]')).toBe(true);
+    expect(sympyMatches(at(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(0))]], [2, 2], QQ).toFlatNz(), 0), '[MPQ(2,1), MPQ(3,1)]')).toBe(true);
   });
   it("A (8)", () => {
     expect(sympyStr(SDM.zeros([2, 3], QQ))).toBe('{}');
@@ -163,10 +164,10 @@ describe("doctests of sympy.polys.matrices.sdm", () => {
     expect(sympyStr(at(sdmIrref(new Map([[0, new Map<number, Rational>([[0, rational(1)], [1, rational(2)]])], [1, new Map<number, Rational>([[0, rational(3)], [1, rational(4)]])]]), QQ), 1))).toBe('[0, 1]');
   });
   it("Mrref", () => {
-    expect(sympyStr(at(rref(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]), {}), 0))).toBe('Matrix([[1, 0], [0, 1]])');
+    expect(sympyStr(at(rref(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), {}), 0))).toBe('Matrix([[1, 0], [0, 1]])');
   });
   it("pivots (2)", () => {
-    expect(sympyStr(at(rref(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]), {}), 1), 't')).toBe('(0, 1)');
+    expect(sympyStr(at(rref(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), {}), 1), 't')).toBe('(0, 1)');
   });
   // the arguments do not type-check against the public API
   //   A_rref
@@ -187,7 +188,7 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_SDM:21", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
   it("test_SDM:24", () => {
     expect(() => new SDM(new Map([[5, new Map([[1, 0]])]]), [2, 2], ZZ)).toThrow(DMBadInputError);
@@ -212,7 +213,7 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(() => SDM.fromList([[0, 1]], [2, 2], ZZ)).toThrow(DMBadInputError);
   });
   it("test_SDM_to_list:61", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).toList())).toBe('[[0, 1], [0, 0]]');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toList())).toBe('[[0, 1], [0, 0]]');
   });
   it("test_SDM_to_list:64", () => {
     expect(sympyStr([])).toBe('[]');
@@ -221,46 +222,46 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(SDM.fromList([[], []], [2, 0], ZZ).toList())).toBe('[[], []]');
   });
   it("test_SDM_to_list_flat:72", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).toListFlat())).toBe('[0, 1, 0, 0]');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toListFlat())).toBe('[0, 1, 0, 0]');
   });
   it("test_SDM_to_dok:77", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).toDok(), 't')).toBe('{(0, 1): 1}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toDok(), 't')).toBe('{(0, 1): 1}');
   });
   it("test_SDM_from_ddm:83", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_SDM_from_ddm:84", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
   it("test_SDM_to_ddm:91", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).toDdm())).toBe('[[0, 1], [0, 0]]');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toDdm())).toBe('[[0, 1], [0, 0]]');
   });
   it("test_SDM_to_sdm:96", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).toSdm())).toBe('{0: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toSdm())).toBe('{0: {1: 1}}');
   });
   it("test_SDM_getitem:101", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(0, 0))).toBe('0');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(0, 0))).toBe('0');
   });
   it("test_SDM_getitem:102", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(0, 1))).toBe('1');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(0, 1))).toBe('1');
   });
   it("test_SDM_getitem:103", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(1, 0))).toBe('0');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(1, 0))).toBe('0');
   });
   it("test_SDM_getitem:104", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(-2, -2))).toBe('0');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(-2, -2))).toBe('0');
   });
   it("test_SDM_getitem:105", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(-2, -1))).toBe('1');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(-2, -1))).toBe('1');
   });
   it("test_SDM_getitem:106", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(-1, -2))).toBe('0');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(-1, -2))).toBe('0');
   });
   it("test_SDM_getitem:107", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(2, 0)).toThrow(RangeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(2, 0)).toThrow(RangeError);
   });
   it("test_SDM_getitem:108", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).getitem(0, 2)).toThrow(RangeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).getitem(0, 2)).toThrow(RangeError);
   });
   it("test_SDM_setitem:123", () => {
     expect(sympyStr(new SDM(new Map([[0, new Map([[1, 1]])]]), [2, 2], ZZ))).toBe('{0: {1: 1}}');
@@ -268,134 +269,132 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_setitem:126", () => {
     expect(sympyStr(new SDM(new Map([[0, new Map([[1, 1]])]]), [2, 2], ZZ))).toBe('{0: {1: 1}}');
   });
-  // the arguments do not type-check against the public API
-  //   raises(IndexError, lambda: A.setitem(2, 0, ZZ(1)))
-  //   => None
-  it.todo("test_SDM_setitem:127");
-  // the arguments do not type-check against the public API
-  //   raises(IndexError, lambda: A.setitem(0, 2, ZZ(1)))
-  //   => None
-  it.todo("test_SDM_setitem:128");
+  it("test_SDM_setitem:127", () => {
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).setitem(2, 0, 1)).toThrow(RangeError);
+  });
+  it("test_SDM_setitem:128", () => {
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).setitem(0, 2, 1)).toThrow(RangeError);
+  });
   it("test_SDM_extract_slice:134", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([1], [1]))).toBe('{0: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1], [1]))).toBe('{0: {0: 4}}');
   });
   it("test_SDM_extract:140", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([1], [1]))).toBe('{0: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1], [1]))).toBe('{0: {0: 4}}');
   });
   it("test_SDM_extract:142", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([1, 0], [1, 0]))).toBe('{0: {0: 4, 1: 3}, 1: {0: 2, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1, 0], [1, 0]))).toBe('{0: {0: 4, 1: 3}, 1: {0: 2, 1: 1}}');
   });
   it("test_SDM_extract:144", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([1, 1], [1, 1]))).toBe('{0: {0: 4, 1: 4}, 1: {0: 4, 1: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1, 1], [1, 1]))).toBe('{0: {0: 4, 1: 4}, 1: {0: 4, 1: 4}}');
   });
   it("test_SDM_extract:146", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([-1], [-1]))).toBe('{0: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([-1], [-1]))).toBe('{0: {0: 4}}');
   });
   it("test_SDM_extract:150", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([0, 1, 0], [0, 0]))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).extract([0, 1, 0], [0, 0]))).toBe('{}');
   });
   it("test_SDM_extract:153", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([], []))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([], []))).toBe('{}');
   });
   it("test_SDM_extract:154", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([1], []))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1], []))).toBe('{}');
   });
   it("test_SDM_extract:155", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([], [1]))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([], [1]))).toBe('{}');
   });
   it("test_SDM_extract:157", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([2], [0])).toThrow(RangeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([2], [0])).toThrow(RangeError);
   });
   it("test_SDM_extract:158", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([0], [2])).toThrow(RangeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([0], [2])).toThrow(RangeError);
   });
   it("test_SDM_extract:159", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([-3], [0])).toThrow(RangeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([-3], [0])).toThrow(RangeError);
   });
   it("test_SDM_extract:160", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).extract([0], [-3])).toThrow(RangeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([0], [-3])).toThrow(RangeError);
   });
   it("test_SDM_zeros:165", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_SDM_zeros:166", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
   it("test_SDM_ones:171", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
   it("test_SDM_ones:172", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 2], QQ).shape, '(1, 2)')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(1))]], [1, 2], QQ).shape, '(1, 2)')).toBe(true);
   });
   it("test_SDM_eye:177", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_SDM_eye:178", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
   it("test_SDM_diag:184", () => {
     expect(sympyStr(SDM.diag([1, 2], ZZ, [2, 3]))).toBe('{0: {0: 1}, 1: {1: 2}}');
   });
   it("test_SDM_transpose:190", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).transpose())).toBe('{0: {0: 1, 1: 3}, 1: {0: 2, 1: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).transpose())).toBe('{0: {0: 1, 1: 3}, 1: {0: 2, 1: 4}}');
   });
   it("test_SDM_transpose:194", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).transpose())).toBe('{1: {0: 2}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).transpose())).toBe('{1: {0: 2}}');
   });
   it("test_SDM_transpose:198", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [1, 2], ZZ).transpose())).toBe('{1: {0: 2}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [1, 2], ZZ).transpose())).toBe('{1: {0: 2}}');
   });
   it("test_SDM_mul:204", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).mul(Rational.of(2n, 1n, { gcd: 1n })))).toBe('{0: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).mul(rational(2)))).toBe('{0: {0: 4}}');
   });
   it("test_SDM_mul:207", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).mul(rational(1, 2))).toThrow(TypeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).mul(rational(1, 2))).toThrow(TypeError);
   });
   it.fails("test_SDM_mul:208", () => {
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => new PythonMPQ(1n, 2n).mul(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ))).toThrow(TypeError);
+    expect(() => new PythonMPQ(1n, 2n).mul(asInstance(SDM.fromList([[asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)]], [2, 2], ZZ), SDM))).toThrow(TypeError);
   });
   it("test_SDM_mul_elementwise:215", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).mulElementwise(SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 8}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).mulElementwise(SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)))).toBe('{0: {0: 8}}');
   });
   it("test_SDM_mul_elementwise:216", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).mulElementwise(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 8}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).mulElementwise(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)))).toBe('{0: {0: 8}}');
   });
   it("test_SDM_mul_elementwise:221", () => {
-    expect(() => SDM.fromList([[QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).mulElementwise(SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ))).toThrow(DMDomainError);
+    expect(() => SDM.fromList([[QQ.fromSympy(rational(2)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).mulElementwise(SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ))).toThrow(DMDomainError);
   });
   it("test_SDM_mul_elementwise:222", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 1], ZZ).mulElementwise(SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ))).toThrow(DMShapeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(1))]], [1, 1], ZZ).mulElementwise(SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ))).toThrow(DMShapeError);
   });
   it("test_SDM_matmul:228", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)))).toBe('{0: {0: 4}}');
   });
   it("test_SDM_matmul:228 (2)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)))).toBe('{0: {0: 4}}');
   });
   it("test_SDM_matmul:231", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).matmul(SDM.fromList([[QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ))).toThrow(DMDomainError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).matmul(SDM.fromList([[QQ.fromSympy(rational(2)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ))).toThrow(DMDomainError);
   });
   it("test_SDM_matmul:235", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 7, 1: 10}, 1: {0: 15, 1: 22}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ)))).toBe('{0: {0: 7, 1: 10}, 1: {0: 15, 1: 22}}');
   });
   it("test_SDM_matmul:235 (2)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 7, 1: 10}, 1: {0: 15, 1: 22}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ)))).toBe('{0: {0: 7, 1: 10}, 1: {0: 15, 1: 22}}');
   });
   it("test_SDM_matmul:242", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 3], ZZ)))).toBe('{0: {0: 8}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [3, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 3], ZZ)))).toBe('{0: {0: 8}}');
   });
   it("test_SDM_matmul:243", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 3], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 2], ZZ)))).toBe('{0: {0: 8}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 3], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [3, 2], ZZ)))).toBe('{0: {0: 8}}');
   });
   it("test_SDM_matmul:248", () => {
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 3], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ))).toThrow(DMShapeError);
+    expect(() => SDM.fromList([[ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 3], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ))).toThrow(DMShapeError);
   });
   it("test_SDM_matmul:252", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 1], ZZ)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(1))]], [1, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(-1))]], [2, 1], ZZ)))).toBe('{}');
   });
   it("test_SDM_matmul:252 (2)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 1], ZZ)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(1))]], [1, 2], ZZ).matmul(SDM.fromList([[ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(-1))]], [2, 1], ZZ)))).toBe('{}');
   });
   it("test_matmul_exraw:269", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -405,17 +404,17 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (2)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (3)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (4)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (5)", () => {
     expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
@@ -423,71 +422,71 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (6)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (7)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (8)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (9)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (10)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (11)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (12)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (13)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (14)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (15)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (16)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (17)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (18)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (19)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, v1], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (20)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (21)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -495,13 +494,13 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(SDM.fromList([[v1, v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (22)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (23)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (24)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (25)", () => {
     expect(sympyStr(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
@@ -509,275 +508,275 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (26)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (27)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (28)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (29)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (30)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (31)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (32)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (33)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (34)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (35)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (36)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (37)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (38)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan}}');
   });
   it("test_matmul_exraw:269 (39)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (40)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (41)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (42)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
   });
   it("test_matmul_exraw:269 (43)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: -1}}');
   });
   it("test_matmul_exraw:269 (44)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
   });
   it("test_matmul_exraw:269 (45)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (46)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(-1))], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(-1))], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (47)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (48)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (49)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (50)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (51)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (52)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (53)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (54)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (55)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (56)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (57)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (58)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo}}');
   });
   it("test_matmul_exraw:269 (59)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (60)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (61)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (62)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (63)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan}}');
   });
   it("test_matmul_exraw:269 (64)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (65)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (66)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (67)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (68)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo}}');
   });
   it("test_matmul_exraw:269 (69)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (70)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (71)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(0))], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(0))], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (72)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (73)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (74)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (75)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (76)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (77)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (78)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (79)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (80)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (81)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (82)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
   });
   it("test_matmul_exraw:269 (83)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: -1}}');
   });
   it("test_matmul_exraw:269 (84)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
   });
   it("test_matmul_exraw:269 (85)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (86)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (87)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (88)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan}}');
   });
   it("test_matmul_exraw:269 (89)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (90)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (91)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (92)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (93)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (94)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (95)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (96)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, EXRAW.fromSympy(rational(1))], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, EXRAW.fromSympy(rational(1))], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (97)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (98)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (99)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (100)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (101)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -787,17 +786,17 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (102)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, oo], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, oo], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (103)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, oo], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, oo], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (104)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, oo], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[v1, oo], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (105)", () => {
     expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
@@ -805,53 +804,53 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (106)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, oo], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (107)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (108)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (109)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (110)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (111)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[v1, oo], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (112)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (113)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (114)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (115)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (116)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[v1, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[v1, oo], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (117)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (118)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (119)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (120)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (121)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -859,13 +858,13 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(SDM.fromList([[v1, oo], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[v2, oo], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (122)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (123)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (124)", () => {
-    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (125)", () => {
     expect(sympyStr(SDM.fromList([[S.NegativeInfinity, oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[S.NegativeInfinity, oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
@@ -873,1199 +872,1199 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (126)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (127)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (128)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (129)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (130)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (131)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (132)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: 2, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: 2, 1: oo}}');
   });
   it("test_matmul_exraw:269 (133)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (134)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
   });
   it("test_matmul_exraw:269 (135)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (136)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (137)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (138)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (139)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (140)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (141)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (142)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -2, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -2, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (143)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (144)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
   });
   it("test_matmul_exraw:269 (145)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (146)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (147)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (148)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (149)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (150)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (151)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (152)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 2}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 2}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (153)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (154)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (155)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (156)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (157)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 2}, 1: {0: 2, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 2}, 1: {0: 2, 1: 2}}');
   });
   it("test_matmul_exraw:269 (158)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 1}, 1: {0: 1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 1}, 1: {0: 1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (159)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
   });
   it("test_matmul_exraw:269 (160)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (161)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (162)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 2}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 2}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (163)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (164)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (165)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (166)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (167)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: 2}, 1: {0: -2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {1: 2}, 1: {0: -2}}');
   });
   it("test_matmul_exraw:269 (168)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {0: -1, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {0: -1, 1: -1}}');
   });
   it("test_matmul_exraw:269 (169)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (170)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (171)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (172)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 2}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 2}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (173)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (174)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (175)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (176)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (177)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (178)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (179)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (180)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (181)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (182)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 2, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 2, 1: 1}}');
   });
   it("test_matmul_exraw:269 (183)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 1}}');
   });
   it("test_matmul_exraw:269 (184)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (185)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (186)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (187)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (188)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}}');
   });
   it("test_matmul_exraw:269 (189)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (190)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (191)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (192)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -2, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -2, 1: 1}}');
   });
   it("test_matmul_exraw:269 (193)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -1}}');
   });
   it("test_matmul_exraw:269 (194)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (195)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (196)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (197)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (198)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (199)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (200)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (201)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (202)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -2}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -2}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (203)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (204)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (205)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (206)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (207)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: -2}, 1: {0: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {1: -2}, 1: {0: 2}}');
   });
   it("test_matmul_exraw:269 (208)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {0: 1, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {0: 1, 1: -1}}');
   });
   it("test_matmul_exraw:269 (209)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (210)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (211)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (212)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -2}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -2}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (213)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -1}}');
   });
   it("test_matmul_exraw:269 (214)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (215)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (216)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (217)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -2}, 1: {0: -2, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -2}, 1: {0: -2, 1: 2}}');
   });
   it("test_matmul_exraw:269 (218)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -1}, 1: {0: -1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -1}, 1: {0: -1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (219)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
   });
   it("test_matmul_exraw:269 (220)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (221)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (222)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -2}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -2}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (223)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (224)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (225)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (226)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (227)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (228)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (229)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (230)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (231)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (232)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: 2, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: 2, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (233)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (234)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
   });
   it("test_matmul_exraw:269 (235)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (236)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (237)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (238)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (239)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (240)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (241)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (242)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -2, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -2, 1: oo}}');
   });
   it("test_matmul_exraw:269 (243)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (244)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
   });
   it("test_matmul_exraw:269 (245)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (246)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (247)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (248)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (249)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (250)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(-1)), oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (251)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (252)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (253)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (254)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (255)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (256)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (257)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (258)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
   });
   it("test_matmul_exraw:269 (259)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (260)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (261)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (262)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (263)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (264)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (265)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (266)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (267)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (268)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
   });
   it("test_matmul_exraw:269 (269)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (270)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (271)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (272)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (273)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (274)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (275)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (276)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (277)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (278)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (279)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (280)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (281)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (282)", () => {
-    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)), '{0: {0: 1, 1: 1}, 1: {0: 1, 1: 2}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)), '{0: {0: 1, 1: 1}, 1: {0: 1, 1: 2}}')).toBe(true);
   });
   it("test_matmul_exraw:269 (283)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (284)", () => {
-    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)), '{0: {0: 1, 1: -1}, 1: {0: -1, 1: 2}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)), '{0: {0: 1, 1: -1}, 1: {0: -1, 1: 2}}')).toBe(true);
   });
   it("test_matmul_exraw:269 (285)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (286)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (287)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (288)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (289)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (290)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (291)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (292)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: 1}, 1: {0: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: 1}, 1: {0: -1}}');
   });
   it("test_matmul_exraw:269 (293)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -1}, 1: {1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -1}, 1: {1: -1}}');
   });
   it("test_matmul_exraw:269 (294)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -1}, 1: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -1}, 1: {0: 1}}');
   });
   it("test_matmul_exraw:269 (295)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (296)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (297)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (298)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (299)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (300)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (301)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (302)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (303)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (304)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (305)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (306)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (307)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{1: {0: 1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{1: {0: 1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (308)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (309)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{1: {0: -1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{1: {0: -1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (310)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (311)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (312)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (313)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (314)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (315)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (316)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (317)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{1: {0: -1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{1: {0: -1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (318)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (319)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{1: {0: 1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{1: {0: 1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (320)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (321)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (322)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (323)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (324)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (325)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (326)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (327)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (328)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (329)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (330)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (331)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (332)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -1}, 1: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: -1}, 1: {0: 1}}');
   });
   it("test_matmul_exraw:269 (333)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -1}, 1: {1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -1}, 1: {1: -1}}');
   });
   it("test_matmul_exraw:269 (334)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: 1}, 1: {0: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: 1}, 1: {0: -1}}');
   });
   it("test_matmul_exraw:269 (335)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -1, 1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (336)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (337)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (338)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (339)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (340)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (341)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (342)", () => {
-    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)), '{0: {0: 1, 1: -1}, 1: {0: -1, 1: 2}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)), '{0: {0: 1, 1: -1}, 1: {0: -1, 1: 2}}')).toBe(true);
   });
   it("test_matmul_exraw:269 (343)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (344)", () => {
-    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)), '{0: {0: 1, 1: 1}, 1: {0: 1, 1: 2}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)), '{0: {0: 1, 1: 1}, 1: {0: 1, 1: 2}}')).toBe(true);
   });
   it("test_matmul_exraw:269 (345)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (346)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (347)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (348)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (349)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (350)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (351)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (352)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (353)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (354)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (355)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (356)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (357)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (358)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
   });
   it("test_matmul_exraw:269 (359)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (360)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (361)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (362)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (363)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (364)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (365)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (366)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (367)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (368)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
   });
   it("test_matmul_exraw:269 (369)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (370)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (371)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (372)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (373)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (374)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (375)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(0)), oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (376)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (377)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (378)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (379)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (380)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (381)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (382)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
   });
   it("test_matmul_exraw:269 (383)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (384)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -2, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -2, 1: oo}}');
   });
   it("test_matmul_exraw:269 (385)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (386)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (387)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (388)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (389)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (390)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (391)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (392)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
   });
   it("test_matmul_exraw:269 (393)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: 1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (394)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: 2, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: 2, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (395)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (396)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (397)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (398)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (399)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (400)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (401)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (402)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (403)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (404)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -2}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -2}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (405)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (406)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (407)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
   });
   it("test_matmul_exraw:269 (408)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -1}, 1: {0: -1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -1}, 1: {0: -1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (409)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -2}, 1: {0: -2, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -2}, 1: {0: -2, 1: 2}}');
   });
   it("test_matmul_exraw:269 (410)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (411)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (412)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (413)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -1}}');
   });
   it("test_matmul_exraw:269 (414)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -2}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -2}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (415)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (416)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (417)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (418)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {0: 1, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {1: -1}, 1: {0: 1, 1: -1}}');
   });
   it("test_matmul_exraw:269 (419)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: -2}, 1: {0: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {1: -2}, 1: {0: 2}}');
   });
   it("test_matmul_exraw:269 (420)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (421)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (422)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (423)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (424)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -2}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -2}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (425)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (426)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (427)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (428)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (429)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (430)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (431)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (432)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (433)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -1}}');
   });
   it("test_matmul_exraw:269 (434)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -2, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: -2, 1: 1}}');
   });
   it("test_matmul_exraw:269 (435)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (436)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (437)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (438)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}}');
   });
   it("test_matmul_exraw:269 (439)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (440)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (441)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (442)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (443)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 1}}');
   });
   it("test_matmul_exraw:269 (444)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 2, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {0: 2, 1: 1}}');
   });
   it("test_matmul_exraw:269 (445)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (446)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (447)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (448)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (449)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (450)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (451)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (452)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (453)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 1}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (454)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 2}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: 2}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (455)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (456)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (457)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{}');
   });
   it("test_matmul_exraw:269 (458)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {0: -1, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {1: 1}, 1: {0: -1, 1: -1}}');
   });
   it("test_matmul_exraw:269 (459)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {1: 2}, 1: {0: -2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {1: 2}, 1: {0: -2}}');
   });
   it("test_matmul_exraw:269 (460)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (461)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (462)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (463)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (464)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 2}, 1: {1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: 2}, 1: {1: 1}}');
   });
   it("test_matmul_exraw:269 (465)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 1, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (466)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (467)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2}, 1: {1: 2}}');
   });
   it("test_matmul_exraw:269 (468)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 1}, 1: {0: 1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 1}, 1: {0: 1, 1: 1}}');
   });
   it("test_matmul_exraw:269 (469)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 2}, 1: {0: 2, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: 2}, 1: {0: 2, 1: 2}}');
   });
   it("test_matmul_exraw:269 (470)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: 2, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (471)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (472)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (473)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 1}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (474)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 2}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: 2}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (475)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (476)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (477)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (478)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (479)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (480)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (481)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (482)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {1: -oo}}');
   });
   it("test_matmul_exraw:269 (483)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: nan}, 1: {0: -1, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (484)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -2, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -2, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (485)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: -oo, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (486)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (487)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (488)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (489)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {1: nan}}');
   });
   it("test_matmul_exraw:269 (490)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (491)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (492)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {1: oo}}');
   });
   it("test_matmul_exraw:269 (493)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: 1, 1: oo}}');
   });
   it("test_matmul_exraw:269 (494)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: 2, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: 2, 1: oo}}');
   });
   it("test_matmul_exraw:269 (495)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (496)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (497)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (498)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (499)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (500)", () => {
-    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[EXRAW.fromSympy(rational(1)), oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (501)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -2075,17 +2074,17 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (502)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, v1], [v1, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [v2, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, v1], [v1, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [v2, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (503)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, v1], [v1, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [v2, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, v1], [v1, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [v2, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (504)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, v1], [v1, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [v2, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, v1], [v1, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [v2, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (505)", () => {
     expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
@@ -2093,53 +2092,53 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (506)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, v1], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, v1], [EXRAW.fromSympy(rational(-1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [EXRAW.fromSympy(rational(-1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (507)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (508)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (509)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (510)", () => {
-    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (511)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, v1], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, v1], [EXRAW.fromSympy(rational(0)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [EXRAW.fromSympy(rational(0)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (512)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (513)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (514)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (515)", () => {
-    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (516)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, v1], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, v1], [EXRAW.fromSympy(rational(1)), v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [EXRAW.fromSympy(rational(1)), v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (517)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (518)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (519)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(S.NegativeInfinity)], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (520)", () => {
-    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (521)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -2147,13 +2146,13 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(SDM.fromList([[oo, v1], [oo, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, v2], [oo, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (522)", () => {
-    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (523)", () => {
-    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (524)", () => {
-    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (525)", () => {
     expect(sympyStr(SDM.fromList([[oo, S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, S.NegativeInfinity], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
@@ -2161,233 +2160,233 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_matmul_exraw:269 (526)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (527)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (528)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (529)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (530)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (531)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (532)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (533)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (534)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (535)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (536)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (537)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (538)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan}}');
   });
   it("test_matmul_exraw:269 (539)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (540)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (541)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (542)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
   });
   it("test_matmul_exraw:269 (543)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: -1}}');
   });
   it("test_matmul_exraw:269 (544)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo}}');
   });
   it("test_matmul_exraw:269 (545)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: -oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (546)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (547)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (548)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (549)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (550)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(-1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: -oo}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (551)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (552)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (553)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (554)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (555)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (556)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (557)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (558)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo}}');
   });
   it("test_matmul_exraw:269 (559)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (560)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (561)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (562)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (563)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan}}');
   });
   it("test_matmul_exraw:269 (564)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (565)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (566)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (567)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (568)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo}}');
   });
   it("test_matmul_exraw:269 (569)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (570)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (571)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (572)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (573)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (574)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (575)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(0))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (576)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
     const v2 = EXRAW.fromSympy(S.NegativeInfinity);
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (577)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (578)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (579)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (580)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (581)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (582)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
   });
   it("test_matmul_exraw:269 (583)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: -1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: -1}}');
   });
   it("test_matmul_exraw:269 (584)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo}}');
   });
   it("test_matmul_exraw:269 (585)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: -oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (586)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (587)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (588)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan}}');
   });
   it("test_matmul_exraw:269 (589)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: 1}}');
   });
   it("test_matmul_exraw:269 (590)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (591)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (592)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (593)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 1}}');
   });
   it("test_matmul_exraw:269 (594)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: 2}}');
   });
   it("test_matmul_exraw:269 (595)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (596)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (597)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (598)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (599)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (600)", () => {
-    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, EXRAW.fromSympy(rational(1))], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (601)", () => {
     const v1 = EXRAW.fromSympy(S.NegativeInfinity);
@@ -2395,129 +2394,129 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(SDM.fromList([[oo, oo], [v1, v1]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [v2, v2]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (602)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (603)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (604)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(S.NegativeInfinity), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (605)", () => {
     expect(sympyStr(SDM.fromList([[oo, oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [S.NegativeInfinity, oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (606)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (607)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (608)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (609)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: -oo}}');
   });
   it("test_matmul_exraw:269 (610)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(-1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: -oo, 1: nan}}');
   });
   it("test_matmul_exraw:269 (611)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (612)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (613)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (614)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (615)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(0)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: nan, 1: oo}, 1: {0: nan, 1: nan}}');
   });
   it("test_matmul_exraw:269 (616)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (617)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (618)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (619)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (620)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [EXRAW.fromSympy(rational(1)), oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (621)", () => {
     expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(S.NegativeInfinity)]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (622)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(Rational.of(-1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(rational(-1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (623)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(rational(0))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: nan}, 1: {0: nan, 1: oo}}');
   });
   it("test_matmul_exraw:269 (624)", () => {
-    expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
+    expect(sympyStr(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, EXRAW.fromSympy(rational(1))]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_matmul_exraw:269 (625)", () => {
     expect(sympyStr(SDM.fromList([[oo, oo], [oo, oo]], [2, 2], EXRAW).matmul(SDM.fromList([[oo, oo], [oo, oo]], [2, 2], EXRAW)))).toBe('{0: {0: oo, 1: oo}, 1: {0: oo, 1: oo}}');
   });
   it("test_SDM_add:276", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {1: 6}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {1: 6}}')).toBe(true);
   });
   it("test_SDM_add:276 (2)", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {1: 1, 0: 1}, 1: {1: 6}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)), '{0: {1: 1, 0: 1}, 1: {1: 6}}')).toBe(true);
   });
   it("test_SDM_add:276 (3)", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {1: 6}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {1: 6}}')).toBe(true);
   });
   it("test_SDM_add:276 (4)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 1}, 1: {1: 6}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 1}, 1: {1: 6}}');
   });
   it("test_SDM_add:281", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {0: -2, 1: 3}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {0: -2, 1: 3}}')).toBe(true);
   });
   it("test_SDM_add:281 (2)", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {1: 1, 0: 1}, 1: {0: -2, 1: 3}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)), '{0: {1: 1, 0: 1}, 1: {0: -2, 1: 3}}')).toBe(true);
   });
   it("test_SDM_add:281 (3)", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {0: -2, 1: 3}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)), '{0: {0: 1, 1: 1}, 1: {0: -2, 1: 3}}')).toBe(true);
   });
   it("test_SDM_add:281 (4)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 1}, 1: {0: -2, 1: 3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).add(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ)))).toBe('{0: {0: 1, 1: 1}, 1: {0: -2, 1: 3}}');
   });
   it("test_SDM_add:283", () => {
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], ZZ).add([])).toThrow(TypeError);
+    expect(() => asInstance(SDM.fromList([[asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)]], [2, 2], ZZ), SDM).add([])).toThrow(TypeError);
   });
   it("test_SDM_sub:290", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).sub(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)))).toBe('{0: {1: 1, 0: -1}, 1: {0: 4}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).sub(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)))).toBe('{0: {1: 1, 0: -1}, 1: {0: 4}}');
   });
   it("test_SDM_sub:290 (2)", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).sub(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(-2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ)), '{0: {0: -1, 1: 1}, 1: {0: 4}}')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).sub(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ)), '{0: {0: -1, 1: 1}, 1: {0: 4}}')).toBe(true);
   });
   it("test_SDM_sub:292", () => {
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).sub([])).toThrow(TypeError);
+    expect(() => asInstance(SDM.fromList([[asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)], [asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(3)), Rational)]], [2, 2], ZZ), SDM).sub([])).toThrow(TypeError);
   });
   it("test_SDM_neg:298", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).neg())).toBe('{0: {1: -1}, 1: {0: -2, 1: -3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).neg())).toBe('{0: {1: -1}, 1: {0: -2, 1: -3}}');
   });
   it("test_SDM_neg:298 (2)", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).neg())).toBe('{0: {1: -1}, 1: {0: -2, 1: -3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).neg())).toBe('{0: {1: -1}, 1: {0: -2, 1: -3}}');
   });
   it("test_SDM_convert_to:305", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).convertTo(QQ))).toBe('{0: {1: 1}, 1: {0: 2, 1: 3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).convertTo(QQ))).toBe('{0: {1: 1}, 1: {0: 2, 1: 3}}');
   });
   it("test_SDM_convert_to:306", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
   it("test_SDM_convert_to:309", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n }))]], [2, 2], ZZ).convertTo(ZZ))).toBe('{0: {1: 1}, 1: {0: 2, 1: 3}}');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))]], [2, 2], ZZ).convertTo(ZZ))).toBe('{0: {1: 1}, 1: {0: 2, 1: 3}}');
   });
   it("test_SDM_convert_to:310", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
@@ -2551,51 +2550,51 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   //   => {0: {1: 2}}
   it.todo("test_SDM_applyfunc:336");
   it("test_SDM_inv:342", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).inv())).toBe('{0: {0: -2, 1: 1}, 1: {0: 3/2, 1: -1/2}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).inv())).toBe('{0: {0: -2, 1: 1}, 1: {0: 3/2, 1: -1/2}}');
   });
   it("test_SDM_det:347", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).det())).toBe('-2');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).det())).toBe('-2');
   });
   it("test_SDM_lu:357", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [2, 2], QQ))).toBe('{0: {0: 1}, 1: {0: 3, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(1))]], [2, 2], QQ))).toBe('{0: {0: 1}, 1: {0: 3, 1: 1}}');
   });
   it("test_SDM_lu_solve:364", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).matmul(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(1n, 2n, { gcd: 1n }))]], [2, 1], QQ)))).toBe('{0: {0: 1}, 1: {0: 2}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).matmul(SDM.fromList([[QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(1, 2))]], [2, 1], QQ)))).toBe('{0: {0: 1}, 1: {0: 2}}');
   });
   it("test_SDM_lu_solve:365", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).luSolve(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))]], [2, 1], QQ)))).toBe('{1: {0: 1/2}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).luSolve(SDM.fromList([[QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(2))]], [2, 1], QQ)))).toBe('{1: {0: 1/2}}');
   });
   it("test_SDM_charpoly:370", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], ZZ).charpoly())).toBe('[1, -5, -2]');
+    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).charpoly())).toBe('[1, -5, -2]');
   });
   it("test_SDM_nullspace:376", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(-1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [1, 2], QQ))).toBe('{0: {0: -1, 1: 1}}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(-1)), QQ.fromSympy(rational(1))]], [1, 2], QQ))).toBe('{0: {0: -1, 1: 1}}');
   });
   it("test_SDM_rref:385", () => {
-    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 2], QQ).rref(), '(SDM({0: {0: MPQ(1,1)}, 1: {1: MPQ(1,1)}}, (2, 2), QQ), [0, 1])')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).rref(), '(SDM({0: {0: MPQ(1,1)}, 1: {1: MPQ(1,1)}}, (2, 2), QQ), [0, 1])')).toBe(true);
   });
   it("test_SDM_rref:391", () => {
-    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))]], [2, 3], ZZ).rref(), '(SDM({0: {0: MPQ(1,1), 2: MPQ(4,3)}, 1: {1: MPQ(1,1), 2: MPQ(1,3)}}, (2, 3), QQ), [0, 1])')).toBe(true);
+    expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(4))]], [2, 3], ZZ).rref(), '(SDM({0: {0: MPQ(1,1), 2: MPQ(4,3)}, 1: {1: MPQ(1,1), 2: MPQ(1,3)}}, (2, 3), QQ), [0, 1])')).toBe(true);
   });
   it("test_SDM_particular:397", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).particular())).toBe('{}');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).particular())).toBe('{}');
   });
   it("test_SDM_is_zero_matrix:403", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [2, 2], QQ).isZeroMatrix())).toBe('False');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [2, 2], QQ).isZeroMatrix())).toBe('False');
   });
   it("test_SDM_is_zero_matrix:404", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [1, 2], QQ).isZeroMatrix())).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))]], [1, 2], QQ).isZeroMatrix())).toBe('True');
   });
   it("test_SDM_is_upper:414", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 4], QQ).isUpper())).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2)), QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(6)), QQ.fromSympy(rational(7))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(8)), QQ.fromSympy(rational(9))]], [3, 4], QQ).isUpper())).toBe('True');
   });
   it("test_SDM_is_upper:415", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(8n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [3, 4], QQ).isUpper())).toBe('False');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2)), QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(6)), QQ.fromSympy(rational(7))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(7)), QQ.fromSympy(rational(8)), QQ.fromSympy(rational(9))]], [3, 4], QQ).isUpper())).toBe('False');
   });
   it("test_SDM_is_lower:427", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [4, 3], QQ).isLower())).toBe('True');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(2)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(6)), QQ.fromSympy(rational(8))], [QQ.fromSympy(rational(4)), QQ.fromSympy(rational(7)), QQ.fromSympy(rational(9))]], [4, 3], QQ).isLower())).toBe('True');
   });
   it("test_SDM_is_lower:428", () => {
-    expect(sympyStr(SDM.fromList([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(6n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(8n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(9n, 1n, { gcd: 1n }))]], [4, 3], QQ).isLower())).toBe('False');
+    expect(sympyStr(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(2)), QQ.fromSympy(rational(5)), QQ.fromSympy(rational(7))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(6)), QQ.fromSympy(rational(8))], [QQ.fromSympy(rational(4)), QQ.fromSympy(rational(7)), QQ.fromSympy(rational(9))]], [4, 3], QQ).isLower())).toBe('False');
   });
 });

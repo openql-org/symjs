@@ -145,29 +145,49 @@ it('converts the corpora', async () => {
   for (const [name, v] of Object.entries(sj)) {
     if (typeof v !== 'function') continue;
     const proto: unknown = Reflect.get(v, 'prototype');
-    if (typeof proto !== 'object' || proto === null || exportedClasses.has(proto)) continue;
-    // a class, or a callable class (Mul) whose prototype is its class's
-    if (/^class[\s{]/.test(Function.prototype.toString.call(v)) || Object.getPrototypeOf(proto) !== Object.prototype) exportedClasses.set(proto, name);
+    if (typeof proto !== 'object' || proto === null) continue;
+    // a class, or a callable class (Mul) whose prototype is its class's; an alias (RealNumber) gives way to the class's own name
+    const isClass = /^class[\s{]/.test(Function.prototype.toString.call(v)) || Object.getPrototypeOf(proto) !== Object.prototype;
+    const own = name === Reflect.get(v, 'name') || `${name}Node` === Reflect.get(v, 'name');
+    if (isClass && (!exportedClasses.has(proto) || own)) exportedClasses.set(proto, name);
   }
   /** The exported class of the value a node produced (an exported ancestor could be broader than the static type). */
   const classOf = (n: TraceNode): string | undefined => {
     const v = tr.valueAt.get(n);
     if (Array.isArray(v)) return '[]';
+    if (v instanceof Map) return 'Map';
     return v === undefined ? undefined : exportedClasses.get(Object.getPrototypeOf(v) as object);
   };
-  /** The type that values share: one primitive type, or the nearest exported class of every object. */
+  /**
+   * The type of values: a primitive type, the nearest exported class shared by objects, an array of
+   * such a type, or a union of these.
+   */
   const typeName = (values: unknown[]): string | undefined => {
-    const real = values.map((v) => (v instanceof tr.Snap ? tr.valueAt.get(v.node) ?? v : tr.unwrap(v)));
-    const kinds = new Set(real.map((v) => typeof v));
-    if (kinds.size === 1 && ['number', 'bigint', 'string', 'boolean'].includes([...kinds][0]!)) return [...kinds][0];
-    if (real.some((v) => typeof v !== 'object' || v === null)) return undefined;
-    const first = real[0];
-    for (let proto: unknown = first === undefined ? null : Object.getPrototypeOf(first); typeof proto === 'object' && proto !== null; proto = Object.getPrototypeOf(proto)) {
-      const name = exportedClasses.get(proto);
-      const p: object = proto;
-      if (name !== undefined && real.every((v) => typeof v === 'object' && v !== null && Object.prototype.isPrototypeOf.call(p, v))) return name;
+    const real = values.map((v) => (v instanceof tr.Snap ? tr.valueAt.get(v.node) ?? v : v instanceof P.ResultOf ? valueOf.get(v.node) : tr.unwrap(v)));
+    if (real.some((v) => v === null || v === undefined || typeof v === 'function' || typeof v === 'symbol')) return undefined;
+    const parts = new Set<string>();
+    for (const v of real) if (['number', 'bigint', 'string', 'boolean'].includes(typeof v)) parts.add(typeof v);
+    const arrays = real.filter((v): v is unknown[] => Array.isArray(v));
+    if (arrays.length > 0) {
+      const item = typeName(arrays.flat());
+      if (item === undefined) return undefined;
+      parts.add(item.includes('|') ? `(${item})[]` : `${item}[]`);
     }
-    return undefined;
+    const objects = real.filter((v): v is object => typeof v === 'object' && v !== null && !Array.isArray(v));
+    if (objects.length > 0) {
+      let shared: string | undefined;
+      for (let proto: unknown = Object.getPrototypeOf(objects[0]); typeof proto === 'object' && proto !== null; proto = Object.getPrototypeOf(proto)) {
+        const name = exportedClasses.get(proto);
+        const p: object = proto;
+        if (name !== undefined && objects.every((v) => Object.prototype.isPrototypeOf.call(p, v))) {
+          shared = name;
+          break;
+        }
+      }
+      if (shared === undefined) return undefined;
+      parts.add(shared);
+    }
+    return parts.size > 0 ? [...parts].join(' | ') : undefined;
   };
 
   const gaps = JSON.parse(readFileSync(`${ROOT}tools/sympy-corpus/unittest-known-gaps.json`, 'utf8')) as { timeouts: string[] };
@@ -176,9 +196,11 @@ it('converts the corpora', async () => {
   const unreproduced = new Set<string>(existsSync(UNREPRODUCED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(UNREPRODUCED, 'utf8')) as string[] : []);
   // cases whose values are checked against their runtime classes: those that do not type-check otherwise;
   // rejected: the TypeError cases whose call the public types reject as well (marked @ts-expect-error)
-  const narrowing = (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {}) as { narrowed?: string[]; rejected?: string[] };
+  // numbers: the cases whose integers are written as number literals (the API takes Python ints as numbers)
+  const narrowing = (existsSync(NARROWED) && !process.env['CORPUS_RECHECK_TYPES'] ? JSON.parse(readFileSync(NARROWED, 'utf8')) : {}) as { narrowed?: string[]; rejected?: string[]; numbers?: string[] };
   const narrowed = new Set<string>(narrowing.narrowed ?? []);
   const rejected = new Set<string>(narrowing.rejected ?? []);
+  const numbered = new Set<string>(narrowing.numbers ?? []);
 
   const isJsList = (v: unknown): boolean => v instanceof H.JsList || (v instanceof H.JsTuple && v.isList);
   /** The public value of a harness result and the bracket kinds of its arrays (preorder). */
@@ -369,7 +391,7 @@ it('converts the corpora', async () => {
       const raw = { ...replay, post: undefined, brackets: undefined };
       tr.record(() => H.runCase(raw as never, (ev) => { observation = ev as Record<string, unknown>; }));
     }
-    const p = new P.Program({ typeName, ...(narrowed.has(id) ? { narrow: classOf } : {}) });
+    const p = new P.Program({ typeName, ...(narrowed.has(id) ? { narrow: classOf } : {}), numbers: numbered.has(id) });
     let body: string[];
     try {
       const thrown = tr.thrown;
@@ -553,6 +575,24 @@ it('converts the corpora', async () => {
       if (outside.length > 0) console.log(`type errors outside the cases:\n${outside.join('\n')}`);
       return { bad, log };
     };
+    /** Cases whose conversion again did not give a test: they keep their first test (and its type error). */
+    const unconverted = new Set<string>();
+    /** Convert cases again in place. */
+    const reconvert = (ids: readonly string[]): void => {
+      for (const id of ids) {
+        for (const list of out.values()) {
+          const at = list.findIndex((g) => g.id === id);
+          if (at < 0) continue;
+          const [first] = list.splice(at, 1);
+          converted.get(id)?.again();
+          const again = list.pop();
+          const kept = again === undefined || (again.kind === 'todo' && first?.kind !== 'todo') ? first : again;
+          if (kept !== again) unconverted.add(id);
+          if (kept !== undefined) list.splice(at, 0, kept);
+          break;
+        }
+      }
+    };
     let { bad, log } = writeAndCheck();
     // a case with a type error is converted again with its values checked against their runtime classes
     const retry = [...bad].filter((id) => !narrowed.has(id));
@@ -560,25 +600,26 @@ it('converts the corpora', async () => {
       for (const id of retry) {
         narrowed.add(id);
         if (converted.get(id)?.typeError) rejected.add(id);
-        for (const list of out.values()) {
-          const at = list.findIndex((g) => g.id === id);
-          if (at < 0) continue;
-          list.splice(at, 1);
-          converted.get(id)?.again();
-          const again = list.pop();
-          if (again !== undefined) list.splice(at, 0, again);
-          break;
-        }
       }
+      reconvert(retry);
       ({ bad, log } = writeAndCheck());
       console.log(`narrowed: ${retry.length}, type errors after narrowing: ${[...bad].filter((id) => retry.includes(id)).length}`);
     }
+    // then with its integers written as numbers
+    const retryNumbers = [...bad].filter((id) => narrowed.has(id) && !numbered.has(id));
+    if (retryNumbers.length > 0) {
+      for (const id of retryNumbers) numbered.add(id);
+      reconvert(retryNumbers);
+      ({ bad, log } = writeAndCheck());
+      console.log(`with numbers: ${retryNumbers.length}, type errors after: ${[...bad].filter((id) => retryNumbers.includes(id)).length}`);
+    }
+    for (const id of unconverted) bad.add(id);
     // cases whose arguments the public types reject are written as it.todo by the next run
     // CORPUS_TYPE_LOG names a file for each type error of a case with its message
     const typeLog = process.env['CORPUS_TYPE_LOG'];
     if (typeLog) writeFileSync(typeLog, log.join('\n') + '\n');
     writeFileSync(TYPE_ERRORS, JSON.stringify([...new Set([...typeErrors, ...bad])].sort(), null, 1) + '\n');
-    writeFileSync(NARROWED, JSON.stringify({ narrowed: [...narrowed].sort(), rejected: [...rejected].sort() }, null, 1) + '\n');
+    writeFileSync(NARROWED, JSON.stringify({ narrowed: [...narrowed].sort(), rejected: [...rejected].sort(), numbers: [...numbered].sort() }, null, 1) + '\n');
     console.log(`type errors: ${bad.size}`);
     writeFileSync(`${ROOT}node_modules/.corpus-ranges.json`, JSON.stringify([...ranges]));
   } else if (process.env['SHOW']) {

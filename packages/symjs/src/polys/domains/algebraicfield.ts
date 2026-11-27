@@ -404,7 +404,7 @@ export class AlgebraicField extends Domain {
    * @returns The field with the additional generators adjoined.
    * @see SymPy `sympy.polys.domains.algebraicfield.AlgebraicField.algebraic_field`
    */
-  override algebraicField(...exts: ExprLike[]): Domain {
+  override algebraicField(...exts: (ExprLike | AlgebraicNumber)[]): AlgebraicField {
     return new AlgebraicField(this.baseDomain, ...this.origExt, ...exts);
   }
   /**

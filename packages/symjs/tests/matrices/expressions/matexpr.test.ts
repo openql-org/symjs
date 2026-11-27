@@ -44,6 +44,10 @@ describe('matrix expression traversal and unevaluated operations', () => {
     expect(hasNode(Trace(X), (e) => e.equals(X))).toBe(true);
     expect(hasNode(Trace(X), (e) => e.equals(Y))).toBe(false);
   });
+  it('takes SymPy\'s exponent argument of Inverse, -1', () => {
+    expect(s(Inverse(X, -1))).toBe(s(Inverse(X)));
+    expect(() => Inverse(X, 2)).toThrow(RangeError);
+  });
   it('preserves inverses of rectangular products and unmatched product inverses', () => {
     expect(s(M(MatMul(A, B)).evalInverse())).toBe('(A*B)**(-1)');
     expect(s(M(MatMul(Inverse(MatMul(X, Y)), Z)).doit({ deep: false }))).toBe('(X*Y)**(-1)*Z');

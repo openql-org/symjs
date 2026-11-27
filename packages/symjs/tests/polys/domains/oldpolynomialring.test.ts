@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 import { expect, it } from 'vitest';
-import { QQ, ZZ, GF, PolynomialRingBase, CoercionFailed } from '../../../src/polys';
+import { QQ, ZZ, GF, PolynomialRingBase, CoercionFailed, type Domain } from '../../../src/polys';
 import { Sym, parse as p, str } from '../../../src/core';
 const x = new Sym('x'), y = new Sym('y');
 it('creates polynomial presentations with explicit coefficient fields and orders', () => {
@@ -70,7 +70,7 @@ it('matches SymPy fraction fields over finite, polynomial, rational and algebrai
   const { readFileSync } = await import('node:fs');
   const { ZZ, sqrt } = await import('../../../src');
   const references: { fields: { domain: string; expression: string; expected: string }[] } = JSON.parse(readFileSync(new URL('../agca/local.references.json', import.meta.url), 'utf8'));
-  const domains = new Map([['GF(5)', GF(5)], ['ZZ[y]', ZZ.polyRing(y)], ['QQ(y)', QQ.fracField(y)], ['QQ<sqrt(2)>', QQ.algebraicField(sqrt(2))]]);
+  const domains = new Map<string, Domain>([['GF(5)', GF(5)], ['ZZ[y]', ZZ.polyRing(y)], ['QQ(y)', QQ.fracField(y)], ['QQ<sqrt(2)>', QQ.algebraicField(sqrt(2))]]);
   for (const reference of references.fields) {
     const K = domains.get(reference.domain);
     if (!K) throw new RangeError('missing coefficient domain');

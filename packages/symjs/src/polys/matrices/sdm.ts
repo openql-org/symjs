@@ -122,14 +122,15 @@ export class SDM {
    * @throws RangeError when a row or column index is out of bounds.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.setitem`
    */
-  setitem(iIn: number, jIn: number, value: Expr): void {
+  setitem(iIn: number, jIn: number, value: ExprLike): void {
+    const v = element(value);
     const [m, n] = this.shape;
     if (!(-m <= iIn && iIn < m && -n <= jIn && jIn < n)) throw new RangeError('index out of range');
     const [i, j] = [(iIn + m) % m, (jIn + n) % n];
-    if (!this.domain.isZero(value)) {
+    if (!this.domain.isZero(v)) {
       const row = this.data.get(i);
-      if (row) row.set(j, value);
-      else this.data.set(i, new Map([[j, value]]));
+      if (row) row.set(j, v);
+      else this.data.set(i, new Map([[j, v]]));
       return;
     }
     const row = this.data.get(i);

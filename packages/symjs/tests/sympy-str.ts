@@ -25,6 +25,16 @@ const isInstanceOf = <T>(v: unknown, cls: { readonly prototype: T }): v is T => 
 type ItemsOf<T> = [Extract<T, readonly unknown[]>] extends [never] ? readonly unknown[] : Extract<T, readonly unknown[]>;
 const isItems = <T>(v: T): v is T & ItemsOf<T> => Array.isArray(v);
 
+/** The map members of a type (a result typed as a map or an absent result). */
+type MapOf<T> = [Extract<T, ReadonlyMap<unknown, unknown>>] extends [never] ? ReadonlyMap<unknown, unknown> : Extract<T, ReadonlyMap<unknown, unknown>>;
+const isMap = <T>(v: T): v is T & MapOf<T> => v instanceof Map;
+
+/** The value as a map (a generated test narrows a result typed as a map or an absent result). */
+export function asMap<T>(v: T): MapOf<T> {
+  if (!isMap(v)) throw new TypeError('asMap: the value is not a map');
+  return v;
+}
+
 /** The value as an array (a generated test narrows a result typed as an array or an absent result). */
 export function asItems<T>(v: T): ItemsOf<T> {
   if (!isItems(v)) throw new TypeError('asItems: the value is not an array');

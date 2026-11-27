@@ -3224,9 +3224,11 @@ export class InverseNode extends MatPowNode {
 /**
  * An unevaluated inverse.
  * @param mat - The matrix operand.
+ * @param exp - The exponent, -1 (SymPy's `exp` argument).
  * @returns The resulting matrix expression.
  * @throws TypeError when a matrix operand is required.
  * @throws NonSquareMatrixError when the matrix is not square.
+ * @throws RangeError when the exponent is not -1.
  * @see SymPy `sympy.matrices.expressions.inverse.Inverse`
  * @example
  * ```ts
@@ -3234,7 +3236,10 @@ export class InverseNode extends MatPowNode {
  * Inverse(MatrixSymbol('A', 3, 3)); // => A**(-1)
  * ```
  */
-export const Inverse = /* @__PURE__ */ callableClass(InverseNode, (mat: MatArg): InverseNode => InverseNode.create(mat));
+export const Inverse = /* @__PURE__ */ callableClass(InverseNode, (mat: MatArg, exp: ExprLike = -1): InverseNode => {
+  if (!sympify(exp).equals(S.NegOne)) throw new RangeError('Inverse: the exponent must be -1');
+  return InverseNode.create(mat);
+});
 export type Inverse = InverseNode;
 
 // ---------------------------------------------------------------------------

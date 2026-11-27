@@ -161,7 +161,7 @@ export class DomainMatrix {
    * @param value - Replacement entry in the coefficient domain.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.__setitem__`
    */
-  setitem(i: number, j: number, value: Expr): void {
+  setitem(i: number, j: number, value: ExprLike): void {
     this.rep.setitem(i, j, value);
   }
   /**

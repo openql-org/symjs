@@ -55,7 +55,7 @@ describe("doctests of sympy.categories.diagram_drawing", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map<NamedMorphism, SetExpr>([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))).height)).toBe('2');
   });
   it("grid.morphisms", () => {
-    expect(sympyStr(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))).toBe('{NamedMorphism(Object("A"), Object("B"), "f"): EmptySet, NamedMorphism(Object("B"), Object("C"), "g"): EmptySet}');
+    expect(sympyStr(new Map<NamedMorphism, SetExpr>([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))).toBe('{NamedMorphism(Object("A"), Object("B"), "f"): EmptySet, NamedMorphism(Object("B"), Object("C"), "g"): EmptySet}');
   });
   it("grid.width", () => {
     expect(sympyStr(new DiagramGrid(Diagram(new Map<NamedMorphism, SetExpr>([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))).width)).toBe('2');

@@ -119,9 +119,9 @@ export class DDM {
    * @throws RangeError when a row or column index is out of bounds.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.setitem`
    */
-  setitem(i: number, j: number, value: Expr): void {
+  setitem(i: number, j: number, value: ExprLike): void {
     if (!Number.isInteger(j) || j < -this.cols || j >= this.cols) throw new RangeError('column index out of range');
-    at(this.data, i)[j < 0 ? j + this.cols : j] = value;
+    at(this.data, i)[j < 0 ? j + this.cols : j] = element(value);
   }
   /**
    * The submatrix of a row slice and a column slice.

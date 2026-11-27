@@ -111,10 +111,10 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
     expect(sympyStr(rational(3, 2).add(rational(3, 2)))).toBe('3');
   });
   it("test_PythonRational__add__:74", () => {
-    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).add(rational(1, 2)))).toBe('3/2');
+    expect(sympyStr(rational(1).add(rational(1, 2)))).toBe('3/2');
   });
   it("test_PythonRational__add__:75", () => {
-    expect(sympyStr(rational(1, 2).add(Rational.of(1n, 1n, { gcd: 1n })))).toBe('3/2');
+    expect(sympyStr(rational(1, 2).add(rational(1)))).toBe('3/2');
   });
   it("test_PythonRational__sub__:78", () => {
     expect(sympyStr(rational(-1, 2).sub(rational(1, 2)))).toBe('-1');
@@ -135,10 +135,10 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
     expect(sympyStr(rational(3, 2).sub(rational(3, 2)))).toBe('0');
   });
   it("test_PythonRational__sub__:86", () => {
-    expect(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).sub(rational(1, 2)))).toBe('1/2');
+    expect(sympyStr(rational(1).sub(rational(1, 2)))).toBe('1/2');
   });
   it("test_PythonRational__sub__:87", () => {
-    expect(sympyStr(rational(1, 2).sub(Rational.of(1n, 1n, { gcd: 1n })))).toBe('-1/2');
+    expect(sympyStr(rational(1, 2).sub(rational(1)))).toBe('-1/2');
   });
   it("test_PythonRational__mul__:90", () => {
     expect(sympyStr(rational(-1, 2).mul(rational(1, 2)))).toBe('-1/4');
@@ -159,10 +159,10 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
     expect(sympyStr(rational(3, 2).mul(rational(3, 2)))).toBe('9/4');
   });
   it("test_PythonRational__mul__:98", () => {
-    expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }).mul(rational(1, 2)))).toBe('1');
+    expect(sympyStr(rational(2).mul(rational(1, 2)))).toBe('1');
   });
   it("test_PythonRational__mul__:99", () => {
-    expect(sympyStr(rational(1, 2).mul(Rational.of(2n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(rational(1, 2).mul(rational(2)))).toBe('1');
   });
   it("test_PythonRational__truediv__:102", () => {
     expect(sympyStr(rational(-1, 2).div(rational(1, 2)))).toBe('-1');
@@ -183,10 +183,10 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
     expect(sympyStr(rational(3, 2).div(rational(3, 2)))).toBe('1');
   });
   it("test_PythonRational__truediv__:110", () => {
-    expect(sympyStr(Rational.of(2n, 1n, { gcd: 1n }).div(rational(1, 2)))).toBe('4');
+    expect(sympyStr(rational(2).div(rational(1, 2)))).toBe('4');
   });
   it("test_PythonRational__truediv__:111", () => {
-    expect(sympyStr(rational(1, 2).div(Rational.of(2n, 1n, { gcd: 1n })))).toBe('1/4');
+    expect(sympyStr(rational(1, 2).div(rational(2)))).toBe('1/4');
   });
   // the generated test does not reproduce the replay
   //   raises(ZeroDivisionError, lambda: QQ(1, 2) / QQ(0))
@@ -197,16 +197,16 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
   //   => None
   it.todo("test_PythonRational__truediv__:114");
   it("test_PythonRational__pow__:117", () => {
-    expect(sympyStr(rational(1).pow(Rational.of(10n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(rational(1).pow(rational(10)))).toBe('1');
   });
   it("test_PythonRational__pow__:118", () => {
-    expect(sympyStr(rational(2).pow(Rational.of(10n, 1n, { gcd: 1n })))).toBe('1024');
+    expect(sympyStr(rational(2).pow(rational(10)))).toBe('1024');
   });
   it("test_PythonRational__pow__:120", () => {
-    expect(sympyStr(rational(1).pow(Rational.of(-10n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(rational(1).pow(rational(-10)))).toBe('1');
   });
   it("test_PythonRational__pow__:121", () => {
-    expect(sympyStr(rational(2).pow(Rational.of(-10n, 1n, { gcd: 1n })))).toBe('1/1024');
+    expect(sympyStr(rational(2).pow(rational(-10)))).toBe('1/1024');
   });
   it("test_PythonRational__eq__:124", () => {
     expect(sympyStr(rational(1, 2).equals(rational(1, 2)))).toBe('True');

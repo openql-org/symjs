@@ -52,6 +52,8 @@ describe('DDM', () => {
     expect(() => a.setitem(0, 2, q(0))).toThrow(RangeError);
     expect(() => a.setitem(0, -3, q(0))).toThrow(RangeError);
     expect(() => a.setitem(0, 0.5, q(0))).toThrow(RangeError);
+    a.setitem(1, 0, 7);
+    expect(String(a)).toBe('[[1, 5], [7, 4]]');
     expect(String(A().extractSlice([1, null], [null, 1]))).toBe('[[3]]');
     expect(String(A().transpose())).toBe('[[1, 3], [2, 4]]');
     expect(String(A().add(A()))).toBe('[[2, 4], [6, 8]]');

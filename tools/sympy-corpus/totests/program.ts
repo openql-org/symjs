@@ -43,9 +43,10 @@ export class Program {
 
   /**
    * `narrow` names the exported class to check a library value against (its runtime class), or `[]`
-   * for an array; `typeName` gives the type shared by values (the items of a map literal).
+   * for an array (`Map` for a map); `typeName` gives the type of values (the items of a map literal);
+   * `numbers` writes integers as number literals (Python ints that the public API takes as numbers).
    */
-  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[]) => string | undefined } = {}) {}
+  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[]) => string | undefined; numbers?: boolean } = {}) {}
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
@@ -121,7 +122,8 @@ export class Program {
       // TypeScript infers a map's key and value types from its first entry: items of several classes are typed
       const k = v.size > 1 ? this.options.typeName?.([...v.keys()]) : undefined;
       const x = k !== undefined ? this.options.typeName?.([...v.values()]) : undefined;
-      const type = (t: string): string => (['number', 'bigint', 'string', 'boolean'].includes(t) ? t : this.ref('index', t));
+      // the class names in a type (Expr[][] | Sym) are imported
+      const type = (t: string): string => t.replace(/[A-Za-z_$][\w$]*/g, (name) => (['number', 'bigint', 'string', 'boolean'].includes(name) ? name : this.ref('index', name)));
       const types = k !== undefined && x !== undefined ? `<${type(k)}, ${type(x)}>` : '';
       return `new Map${types}(${v.size ? `[${[...v].map(([a, b]) => `[${this.expr(a)}, ${this.expr(b)}]`).join(', ')}]` : ''})`;
     }
@@ -158,12 +160,15 @@ export class Program {
       this.active.delete(n);
     }
     // a value typed more broadly than its class (an Expr that is a Sum) is checked against its class
-    // (a static method of an exported class, Rational.of or Poly.from, is typed precisely)
-    const narrow = (n.k === 'call' || n.k === 'get' || (n.k === 'method' && n.obj.k !== 'ref')) && this.construction(n) === undefined;
+    // (Rational.of is typed precisely)
+    const narrow = (n.k === 'call' || n.k === 'get' || (n.k === 'method' && !(n.obj.k === 'ref' && n.obj.name === 'Rational'))) && this.construction(n) === undefined;
     const cls = narrow ? this.options.narrow?.(n) : undefined;
     if (cls === '[]') {
       this.helpers.add('asItems');
       text = `asItems(${text})`;
+    } else if (cls === 'Map') {
+      this.helpers.add('asMap');
+      text = `asMap(${text})`;
     } else if (cls !== undefined) {
       this.helpers.add('asInstance');
       text = `asInstance(${text}, ${this.ref('index', cls)})`;
@@ -221,10 +226,12 @@ export class Program {
       if (!isPlain(assume) || Object.values(assume).some((v) => typeof v !== 'boolean')) return undefined;
       return this.symbol(n.args[0], assume as Record<string, boolean>);
     }
-    if (n.k === 'method' && n.obj.k === 'ref' && n.obj.name === 'Rational' && n.name === 'of' && n.args.length === 2 && n.args.every((a) => typeof a === 'bigint')) {
+    // Rational.of(p, q) and Rational.of(p, q, { gcd: 1n }) (a reduced fraction)
+    const reduced = (o: unknown): boolean => isPlain(o) && Object.keys(o).length === 1 && o['gcd'] === 1n;
+    if (n.k === 'method' && n.obj.k === 'ref' && n.obj.name === 'Rational' && n.name === 'of' && (n.args.length === 2 || (n.args.length === 3 && reduced(n.args[2]))) && n.args.slice(0, 2).every((a) => typeof a === 'bigint')) {
       const [p, q] = n.args as [bigint, bigint];
       const lit = (v: bigint): string => (v >= -(2n ** 53n) && v <= 2n ** 53n ? String(v) : `${v}n`);
-      if (q === 1n && exprLike) return lit(p);
+      if (q === 1n && (exprLike || (this.options.numbers === true && p >= -(2n ** 53n) && p <= 2n ** 53n))) return lit(p);
       return `${this.ref('index', 'rational')}(${q === 1n ? lit(p) : `${lit(p)}, ${lit(q)}`})`;
     }
     return undefined;
@@ -325,8 +332,10 @@ function isPlain(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && Object.getPrototypeOf(v) === Object.prototype;
 }
 
-function member(obj: string, name: string | symbol): string {
+function member(objIn: string, name: string | symbol): string {
   if (typeof name === 'symbol') throw new Unprintable('symbol property');
+  // a number literal as a receiver: (1).div
+  const obj = /^-?[\d.]+n?$/.test(objIn) ? `(${objIn})` : objIn;
   if (/^\d+$/.test(name)) return `${obj}[${name}]`;
   return IDENT.test(name) && !RESERVED.has(name) ? `${obj}.${name}` : `${obj}[${quote(name)}]`;
 }

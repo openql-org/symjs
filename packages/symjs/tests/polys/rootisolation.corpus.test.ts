@@ -14,44 +14,44 @@ describe("doctests of sympy.polys.rootisolation", () => {
   });
   it("root.n(3)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new CRootOf(add(Rational.of(3n, 1n, { gcd: 1n }), pow(x, Rational.of(10n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x)), 9).evalf(3, {}))).toBe('0.0766 + 1.14*I');
+    expect(sympyStr(new CRootOf(add(3, pow(x, 10), mul(-2, x)), 9).evalf(3, {}))).toBe('0.0766 + 1.14*I');
   });
   it("i.center", () => {
-    expect(sympyMatches(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).center, '(MPQ(9,128), MPQ(147,128))')).toBe(true);
+    expect(sympyMatches(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).center, '(MPQ(9,128), MPQ(147,128))')).toBe(true);
   });
   it("i.conj", () => {
-    expect(sympyStr(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).conj)).toBe('False');
+    expect(sympyStr(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).conj)).toBe('False');
   });
   it("i.refine()", () => {
-    expect(sympyStr(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).refine())).toBe('(3/64, 3/32) x (9/8, 147/128)');
+    expect(sympyStr(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).refine())).toBe('(3/64, 3/32) x (9/8, 147/128)');
   });
   // the arguments do not type-check against the public API
   //   i.refine_step(2)  # 2 steps
   //   => (9/128, 3/32) x (9/8, 147/128)
   it.todo("i.refine_step(2)  # 2 steps");
   it("i.refine_size(tol)", () => {
-    expect(sympyStr(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).refineSize(rational(3, 128)))).toBe('(9/128, 21/256) x (9/8, 291/256)');
+    expect(sympyStr(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).refineSize(rational(3, 128)))).toBe('(9/128, 21/256) x (9/8, 291/256)');
   });
   it("i.is_disjoint(j)", () => {
-    expect(sympyStr(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).isDisjoint(ComplexInterval.fromRectangle([Rational.of(101n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-202n, 1n, { gcd: 1n }), Rational.of(300n, 1n, { gcd: 1n })], [Rational.of(75n, 1616n, { gcd: 1n }), Rational.of(225n, 202n, { gcd: 1n })], [Rational.of(75n, 808n, { gcd: 1n }), Rational.of(1875n, 1616n, { gcd: 1n })], false)))).toBe('False');
+    expect(sympyStr(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).isDisjoint(ComplexInterval.fromRectangle([rational(101), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-202), rational(300)], [rational(75, 1616), rational(225, 202)], [rational(75, 808), rational(1875, 1616)], false)))).toBe('False');
   });
   it("close.n(3)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new CRootOf(add(Rational.of(300n, 1n, { gcd: 1n }), mul(Rational.of(-202n, 1n, { gcd: 1n }), x), mul(Rational.of(101n, 1n, { gcd: 1n }), pow(x, Rational.of(10n, 1n, { gcd: 1n })))), 9).evalf(3, {}))).toBe('0.0771 + 1.13*I');
+    expect(sympyStr(new CRootOf(add(300, mul(-202, x), mul(101, pow(x, 10))), 9).evalf(3, {}))).toBe('0.0771 + 1.13*I');
   });
   it("root.n(3) (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new CRootOf(add(Rational.of(3n, 1n, { gcd: 1n }), pow(x, Rational.of(10n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x)), 9).evalf(3, {}))).toBe('0.0766 + 1.14*I');
+    expect(sympyStr(new CRootOf(add(3, pow(x, 10), mul(-2, x)), 9).evalf(3, {}))).toBe('0.0766 + 1.14*I');
   });
   it("R.dup_sturm(x**3 - 2*x**2 + x - 3)", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PolyRing([x], QQ, 'lex').dupSturm(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-3n, 1n, { gcd: 1n }), x, pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), []))))).toBe('[x**3 - 2*x**2 + x - 3, 3*x**2 - 4*x + 1, 2/9*x + 25/9, -2079/4]');
+    expect(sympyStr(new PolyRing([x], QQ, 'lex').dupSturm(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(-3, x, pow(x, 3), mul(-2, pow(x, 2))), []))))).toBe('[x**3 - 2*x**2 + x - 3, 3*x**2 - 4*x + 1, 2/9*x + 25/9, -2079/4]');
   });
   it("newi", () => {
-    expect(sympyStr(at(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).refineDisjoint(ComplexInterval.fromRectangle([Rational.of(101n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-202n, 1n, { gcd: 1n }), Rational.of(300n, 1n, { gcd: 1n })], [Rational.of(75n, 1616n, { gcd: 1n }), Rational.of(225n, 202n, { gcd: 1n })], [Rational.of(75n, 808n, { gcd: 1n }), Rational.of(1875n, 1616n, { gcd: 1n })], false)), 0))).toBe('(39/512, 159/2048) x (2325/2048, 4653/4096)');
+    expect(sympyStr(at(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).refineDisjoint(ComplexInterval.fromRectangle([rational(101), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-202), rational(300)], [rational(75, 1616), rational(225, 202)], [rational(75, 808), rational(1875, 1616)], false)), 0))).toBe('(39/512, 159/2048) x (2325/2048, 4653/4096)');
   });
   it("newj", () => {
-    expect(sympyStr(at(ComplexInterval.fromRectangle([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [Rational.of(3n, 64n, { gcd: 1n }), Rational.of(9n, 8n, { gcd: 1n })], [Rational.of(3n, 32n, { gcd: 1n }), Rational.of(75n, 64n, { gcd: 1n })], false).refineDisjoint(ComplexInterval.fromRectangle([Rational.of(101n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(-202n, 1n, { gcd: 1n }), Rational.of(300n, 1n, { gcd: 1n })], [Rational.of(75n, 1616n, { gcd: 1n }), Rational.of(225n, 202n, { gcd: 1n })], [Rational.of(75n, 808n, { gcd: 1n }), Rational.of(1875n, 1616n, { gcd: 1n })], false)), 1))).toBe('(3975/51712, 2025/25856) x (29325/25856, 117375/103424)');
+    expect(sympyStr(at(ComplexInterval.fromRectangle([rational(1), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-2), rational(3)], [rational(3, 64), rational(9, 8)], [rational(3, 32), rational(75, 64)], false).refineDisjoint(ComplexInterval.fromRectangle([rational(101), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(-202), rational(300)], [rational(75, 1616), rational(225, 202)], [rational(75, 808), rational(1875, 1616)], false)), 1))).toBe('(3975/51712, 2025/25856) x (29325/25856, 117375/103424)');
   });
 });
 
@@ -59,7 +59,7 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it("test_dup_sturm:15", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], QQ, 'lex');
-    expect(sympyStr(v1.dupSturm(v1.fromExpr(Rational.of(5n, 1n, { gcd: 1n }))))).toBe('[1]');
+    expect(sympyStr(v1.dupSturm(v1.fromExpr(rational(5))))).toBe('[1]');
   });
   it("test_dup_sturm:16", () => {
     const x = new Sym('x');
@@ -67,7 +67,7 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   });
   it("test_dup_sturm:19", () => {
     const x = new Sym('x');
-    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupSturm(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), []))), '[x**3 - 2*x**2 + 3*x - 5, 3*x**2 - 4*x + 3, -10/9*x + 13/3, MPQ(-3303,100)]')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupSturm(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([rational(-5), new Pow(x, rational(3)), new Mul([rational(-2), new Pow(x, rational(2))]), new Mul([rational(3), x])]), []))), '[x**3 - 2*x**2 + 3*x - 5, 3*x**2 - 4*x + 3, -10/9*x + 13/3, MPQ(-3303,100)]')).toBe(true);
   });
   it("test_dup_cauchy_upper_bound:23", () => {
     expect(() => dupCauchyUpperBound([], QQ)).toThrow(PolynomialError);
@@ -393,13 +393,13 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
     expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { fast: false }), '[(1, 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:259", () => {
-    expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { inf: Rational.of(1n, 1n, { gcd: 1n }), fast: false }), '[(1, 1)]')).toBe(true);
+    expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { inf: rational(1), fast: false }), '[(1, 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:260", () => {
-    expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { sup: Rational.of(1n, 1n, { gcd: 1n }), fast: false }), '[(1, 1)]')).toBe(true);
+    expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { sup: rational(1), fast: false }), '[(1, 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:261", () => {
-    expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { inf: Rational.of(1n, 1n, { gcd: 1n }), sup: Rational.of(1n, 1n, { gcd: 1n }), fast: false }), '[(1, 1)]')).toBe(true);
+    expect(sympyMatches(isolateRealRootsSqf([1n, -1n], { inf: rational(1), sup: rational(1), fast: false }), '[(1, 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:265", () => {
     expect(sympyStr([])).toBe('[]');
@@ -426,13 +426,13 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
     expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { inf: rational(-7, 4), fast: false }), '[(MPQ(-3,2), -1), (1, 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:276", () => {
-    expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { inf: Rational.of(-2n, 1n, { gcd: 1n }), fast: false }), '[(-2, -1), (1, 2)]')).toBe(true);
+    expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { inf: rational(-2), fast: false }), '[(-2, -1), (1, 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:277", () => {
-    expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { sup: Rational.of(2n, 1n, { gcd: 1n }), fast: false }), '[(-2, -1), (1, 2)]')).toBe(true);
+    expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { sup: rational(2), fast: false }), '[(-2, -1), (1, 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:279", () => {
-    expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { inf: Rational.of(-2n, 1n, { gcd: 1n }), sup: Rational.of(2n, 1n, { gcd: 1n }), fast: false }), '[(-2, -1), (1, 2)]')).toBe(true);
+    expect(sympyMatches(isolateRealRootsSqf([1n, 0n, -2n], { inf: rational(-2), sup: rational(2), fast: false }), '[(-2, -1), (1, 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots_sqf:284", () => {
     expect(sympyMatches(isolateRealRootsSqf([6168n, -87374n, -85n], { fast: false }), '[(-1, 0), (14, 15)]')).toBe(true);
@@ -487,13 +487,13 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
     expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { fast: false }), '[((1, 1), 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:329", () => {
-    expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { inf: Rational.of(1n, 1n, { gcd: 1n }), fast: false }), '[((1, 1), 1)]')).toBe(true);
+    expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { inf: rational(1), fast: false }), '[((1, 1), 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:330", () => {
-    expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { sup: Rational.of(1n, 1n, { gcd: 1n }), fast: false }), '[((1, 1), 1)]')).toBe(true);
+    expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { sup: rational(1), fast: false }), '[((1, 1), 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:331", () => {
-    expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { inf: Rational.of(1n, 1n, { gcd: 1n }), sup: Rational.of(1n, 1n, { gcd: 1n }), fast: false }), '[((1, 1), 1)]')).toBe(true);
+    expect(sympyMatches(isolateRealRoots([[[1n, -1n], 1]], undefined, { inf: rational(1), sup: rational(1), fast: false }), '[((1, 1), 1)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:335", () => {
     expect(sympyStr([])).toBe('[]');
@@ -520,13 +520,13 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
     expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { inf: rational(-7, 4), fast: false }), '[((MPQ(-3,2), -1), 2), ((1, 2), 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:346", () => {
-    expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { inf: Rational.of(-2n, 1n, { gcd: 1n }), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
+    expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { inf: rational(-2), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:347", () => {
-    expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { sup: Rational.of(2n, 1n, { gcd: 1n }), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
+    expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { sup: rational(2), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:349", () => {
-    expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { inf: Rational.of(-2n, 1n, { gcd: 1n }), sup: Rational.of(2n, 1n, { gcd: 1n }), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
+    expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2]], undefined, { inf: rational(-2), sup: rational(2), fast: false }), '[((-2, -1), 2), ((1, 2), 2)]')).toBe(true);
   });
   it("test_dup_isolate_real_roots:353", () => {
     expect(sympyMatches(isolateRealRoots([[[1n, 0n, -2n], 2], [[1n, -1n], 3], [[1n, 0n], 4]], undefined, { fast: false }), '[((-2, -1), 2), ((0, 0), 4), ((1, 1), 3), ((1, 2), 2)]')).toBe(true);
@@ -630,8 +630,8 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it("test_dup_isolate_real_roots_list:423", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(v1.symbols), 0), Sym)]).allCoeffs());
-    const v3 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(9n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(v1.symbols), 0), Sym)]).allCoeffs());
+    const v2 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-4), new Pow(x, rational(2))]), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(2), x]), new Mul([rational(3), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(v1.symbols), 0), Sym)]), Poly).allCoeffs());
+    const v3 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(9)), new Mul([rational(-1), new Pow(x, rational(7))]), new Mul([rational(-8), new Pow(x, rational(4))]), new Mul([rational(-8), new Pow(x, rational(5))]), new Mul([rational(-4), new Pow(x, rational(2))]), new Mul([rational(-3), new Pow(x, rational(8))]), new Mul([rational(11), new Pow(x, rational(6))]), new Mul([rational(12), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(v1.symbols), 0), Sym)]), Poly).allCoeffs());
     expect(sympyMatches(asItems(isolateRealRootsList([[asInstance(at(v2, 0), Rational), asInstance(at(v3, 1), Rational), asInstance(at(v3, 2), Rational), asInstance(at(v3, 3), Rational), asInstance(at(v3, 4), Rational), asInstance(at(v3, 5), Rational), asInstance(at(v3, 6), Rational), asInstance(at(v3, 7), Rational), asInstance(at(v2, 5), Rational), asInstance(at(v2, 5), Rational)], [asInstance(at(v2, 0), Rational), asInstance(at(v2, 1), Rational), asInstance(at(v2, 2), Rational), asInstance(at(v2, 3), Rational), asInstance(at(v2, 4), Rational), asInstance(at(v2, 5), Rational)]], { fast: false, strict: false })), '[((-2, -1), {0: 2}, [1, 0, -2]), ((0, 0), {0: 2, 1: 1}, [1, 0]), ((1, 1), {0: 3, 1: 2}, [1, -1]), ((1, 2), {0: 2}, [1, 0, -2])]')).toBe(true);
   });
   // the generated test does not reproduce the replay
@@ -650,575 +650,575 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it.todo("test_dup_isolate_real_roots_list_QQ:445");
   it("test_dup_count_real_roots:452", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(Rational.of(0n, 1n, { gcd: 1n }), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('0');
+    expect(sympyStr(Poly.from(rational(0), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('0');
   });
   it("test_dup_count_real_roots:453", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(Rational.of(7n, 1n, { gcd: 1n }), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('0');
+    expect(sympyStr(Poly.from(rational(7), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('0');
   });
   it("test_dup_count_real_roots:456", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('1');
   });
   it("test_dup_count_real_roots:457", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(Rational.of(1n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(rational(1)))).toBe('1');
   });
   it("test_dup_count_real_roots:458", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(undefined, Rational.of(0n, 1n, { gcd: 1n })))).toBe('0');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(undefined, rational(0)))).toBe('0');
   });
   it("test_dup_count_real_roots:459", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(undefined, Rational.of(1n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(undefined, rational(1)))).toBe('1');
   });
   it("test_dup_count_real_roots:460", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(rational(0), rational(1)))).toBe('1');
   });
   it("test_dup_count_real_roots:461", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(rational(0), rational(2)))).toBe('1');
   });
   it("test_dup_count_real_roots:462", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), x]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(rational(1), rational(2)))).toBe('1');
   });
   it("test_dup_count_real_roots:465", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('2');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-2), new Pow(x, rational(2))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots())).toBe('2');
   });
   it("test_dup_count_real_roots:466", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(undefined, Rational.of(0n, 1n, { gcd: 1n })))).toBe('1');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-2), new Pow(x, rational(2))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(undefined, rational(0)))).toBe('1');
   });
   it("test_dup_count_real_roots:467", () => {
     const x = new Sym('x');
-    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })))).toBe('0');
+    expect(sympyStr(Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-2), new Pow(x, rational(2))]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).countRoots(rational(-1), rational(1)))).toBe('0');
   });
   it("test_dup_count_complex_roots_1:479", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_1:480", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_1:484", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(1), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_1:485", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(1), x]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('0');
   });
   it("test_dup_count_complex_roots_2:493", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(2)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_2:494", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(2)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_2:498", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_2:499", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_2:503", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, rational(2))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_2:504", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, rational(2))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_2:508", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_2:509", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_3:517", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), new Pow(x, rational(2))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_3:518", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), new Pow(x, rational(2))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_3:522", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_3:523", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_3:527", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([rational(-1), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_3:528", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([rational(-1), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_4:536", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_4:537", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_4:541", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, rational(3))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_4:542", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, rational(3))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_4:546", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_4:547", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_4:551", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), x, new Pow(x, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_4:552", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), x, new Pow(x, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_4:556", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(2)), new Pow(x, rational(4)), new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_4:557", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(2)), new Pow(x, rational(4)), new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_4:561", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(x, rational(4))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_4:562", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Pow(x, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(x, rational(4))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_4:566", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), new Pow(x, rational(4))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_4:567", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-1), new Pow(x, rational(4))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_4:571", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('5');
   });
   it("test_dup_count_complex_roots_4:572", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_4:576", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([rational(-1), new Pow(x, rational(5))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('5');
   });
   it("test_dup_count_complex_roots_4:577", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([x, new Mul([rational(-1), new Pow(x, rational(5))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_5:585", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_5:586", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('0');
   });
   it("test_dup_count_complex_roots_5:590", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(2)), new Pow(x, rational(3))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_5:591", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(2)), new Pow(x, rational(3))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_5:595", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Pow(x, rational(4)), new Mul([rational(-2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_5:596", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Pow(x, rational(4)), new Mul([rational(-2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_5:600", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_5:601", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(3)), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('0');
   });
   it("test_dup_count_complex_roots_5:605", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(4)), new Mul([rational(2), x]), new Mul([rational(3), new Pow(x, rational(3))]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_5:606", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(4)), new Mul([rational(2), x]), new Mul([rational(3), new Pow(x, rational(3))]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_5:610", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(2)), new Pow(x, rational(4)), new Mul([rational(-2), x]), new Mul([rational(2), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_5:611", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(2)), new Pow(x, rational(4)), new Mul([rational(-2), x]), new Mul([rational(2), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_5:615", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Pow(x, rational(5)), new Mul([rational(-2), x]), new Mul([rational(-2), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('5');
   });
   it("test_dup_count_complex_roots_5:616", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Pow(x, rational(5)), new Mul([rational(-2), x]), new Mul([rational(-2), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_6:624", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(-2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_6:625", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(-2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_6:629", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(3)), new Mul([rational(-3), new Pow(x, rational(2))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_6:630", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(3)), new Mul([rational(-3), new Pow(x, rational(2))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_6:634", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(3))]), new Mul([rational(-2), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_6:635", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(3))]), new Mul([rational(-2), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_6:639", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_6:640", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(2), new Pow(x, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_6:644", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(4)), new Mul([rational(-1), new Pow(x, rational(3))]), new Mul([rational(2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_6:645", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(4)), new Mul([rational(-1), new Pow(x, rational(3))]), new Mul([rational(2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_6:649", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(2)), new Pow(x, rational(4)), new Mul([rational(-2), new Pow(x, rational(3))]), new Mul([rational(2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_6:650", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-2), new Pow(x, rational(2)), new Pow(x, rational(4)), new Mul([rational(-2), new Pow(x, rational(3))]), new Mul([rational(2), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_6:654", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Pow(x, rational(5)), new Mul([rational(-2), x]), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('5');
   });
   it("test_dup_count_complex_roots_6:655", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(3)), new Pow(x, rational(5)), new Mul([rational(-2), x]), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 2), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_7:663", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(4), new Pow(x, rational(4))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_7:664", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(4), new Pow(x, rational(4))]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_7:668", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-8), new Pow(x, rational(5)), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_7:669", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-8), new Pow(x, rational(5)), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_7:673", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-8), new Pow(x, rational(6)), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_7:674", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-8), new Pow(x, rational(6)), new Mul([rational(-2), new Pow(x, rational(4))]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_7:678", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-4), new Pow(x, rational(5)), new Mul([rational(-1), new Pow(x, rational(4))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('5');
   });
   it("test_dup_count_complex_roots_7:679", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-4), new Pow(x, rational(5)), new Mul([rational(-1), new Pow(x, rational(4))]), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_7:683", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(6)), new Mul([rational(-1), new Pow(x, rational(5))]), new Mul([rational(-4), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('6');
   });
   it("test_dup_count_complex_roots_7:684", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(6)), new Mul([rational(-1), new Pow(x, rational(5))]), new Mul([rational(-4), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_7:688", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Pow(x, rational(5)), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('5');
   });
   it("test_dup_count_complex_roots_7:689", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(4), new Pow(x, rational(4)), new Pow(x, rational(5)), new Mul([rational(4), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 3), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('1');
   });
   it("test_dup_count_complex_roots_7:693", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Pow(x, rational(6)), new Mul([rational(4), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('6');
   });
   it("test_dup_count_complex_roots_7:694", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Pow(x, rational(6)), new Mul([rational(4), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 1), Rational), asInstance(at(v1, 1), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_7:698", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-4), new Pow(x, rational(6)), new Mul([rational(-1), new Pow(x, rational(4))]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('6');
   });
   it("test_dup_count_complex_roots_7:699", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-4), new Pow(x, rational(6)), new Mul([rational(-1), new Pow(x, rational(4))]), new Mul([rational(4), new Pow(x, rational(2))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 6), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('2');
   });
   it("test_dup_count_complex_roots_7:703", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(7n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(7)), new Mul([rational(-1), new Pow(x, rational(5))]), new Mul([rational(-4), x]), new Mul([rational(4), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 7), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('7');
   });
   it("test_dup_count_complex_roots_7:704", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(7n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(7)), new Mul([rational(-1), new Pow(x, rational(5))]), new Mul([rational(-4), x]), new Mul([rational(4), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 7), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_7:708", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-4), new Pow(x, rational(8)), new Mul([rational(3), new Pow(x, rational(4))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 8), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('8');
   });
   it("test_dup_count_complex_roots_7:709", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([rational(-4), new Pow(x, rational(8)), new Mul([rational(3), new Pow(x, rational(4))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 7), Rational), asInstance(at(v1, 8), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_8:717", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(9n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(9)), new Mul([rational(-4), x]), new Mul([rational(3), new Pow(x, rational(5))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 8), Rational), asInstance(at(v1, 9), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('9');
   });
   it("test_dup_count_complex_roots_8:718", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(9n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(9)), new Mul([rational(-4), x]), new Mul([rational(3), new Pow(x, rational(5))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 9), Rational), asInstance(at(v1, 8), Rational), asInstance(at(v1, 9), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_8:722", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(11n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(9n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(11)), new Mul([rational(-6), new Pow(x, rational(5))]), new Mul([rational(-4), new Pow(x, rational(3))]), new Mul([rational(-2), new Pow(x, rational(9))]), new Mul([rational(3), new Pow(x, rational(7))]), new Mul([rational(8), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 8), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 10), Rational), asInstance(at(v1, 11), Rational)], [rational(-1), rational(-1)], [rational(1), rational(1)], false))).toBe('9');
   });
   it("test_dup_count_complex_roots_8:723", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(11n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(9n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(11)), new Mul([rational(-6), new Pow(x, rational(5))]), new Mul([rational(-4), new Pow(x, rational(3))]), new Mul([rational(-2), new Pow(x, rational(9))]), new Mul([rational(3), new Pow(x, rational(7))]), new Mul([rational(8), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 2), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 6), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 8), Rational), asInstance(at(v1, 11), Rational), asInstance(at(v1, 10), Rational), asInstance(at(v1, 11), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_implicit:732", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], undefined, undefined, false))).toBe('5');
   });
   it("test_dup_count_complex_roots_implicit:734", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
-    expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], undefined, [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], false))).toBe('3');
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
+    expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], undefined, [rational(0), rational(0)], false))).toBe('3');
   });
   it("test_dup_count_complex_roots_implicit:735", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
-    expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], undefined, false))).toBe('3');
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
+    expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], undefined, false))).toBe('3');
   });
   it("test_dup_count_complex_roots_exclude:746", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], false))).toBe('4');
   });
   it("test_dup_count_complex_roots_exclude:748", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['S']))).toBe('3');
   });
   it("test_dup_count_complex_roots_exclude:749", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['N']))).toBe('3');
   });
   it("test_dup_count_complex_roots_exclude:751", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['S', 'N']))).toBe('2');
   });
   it("test_dup_count_complex_roots_exclude:753", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['E']))).toBe('4');
   });
   it("test_dup_count_complex_roots_exclude:754", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['W']))).toBe('4');
   });
   it("test_dup_count_complex_roots_exclude:756", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['E', 'W']))).toBe('4');
   });
   it("test_dup_count_complex_roots_exclude:758", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['N', 'S', 'E', 'W']))).toBe('2');
   });
   it("test_dup_count_complex_roots_exclude:760", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['SW']))).toBe('3');
   });
   it("test_dup_count_complex_roots_exclude:761", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['SE']))).toBe('3');
   });
   it("test_dup_count_complex_roots_exclude:763", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['SW', 'SE']))).toBe('2');
   });
   it("test_dup_count_complex_roots_exclude:764", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['SW', 'SE', 'S']))).toBe('1');
   });
   it("test_dup_count_complex_roots_exclude:765", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(-1), rational(0)], [rational(1), rational(1)], ['SW', 'SE', 'S', 'N']))).toBe('0');
   });
   it("test_dup_count_complex_roots_exclude:769", () => {
     const x = new Sym('x');
-    const v1 = asItems(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }).allCoeffs());
+    const v1 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(5)), new Mul([rational(-1), x])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(new PolyRing([x], ZZ, 'lex').symbols), 0), Sym)], { domain: 'ZZ' }), Poly).allCoeffs());
     expect(sympyStr(countComplexRoots([asInstance(at(v1, 0), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 5), Rational), asInstance(at(v1, 4), Rational), asInstance(at(v1, 5), Rational)], [rational(0), rational(0)], [rational(1), rational(1)], true))).toBe('1');
   });
   // a result object that did not come from the library
@@ -1246,7 +1246,7 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it.todo("test_dup_isolate_complex_roots_sqf:790");
   it("test_dup_isolate_all_roots_sqf:799", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), x])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { all: true, fast: false });
+    const v1 = Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([rational(-1), new Pow(x, rational(3))]), new Mul([rational(2), new Pow(x, rational(2))]), new Mul([rational(4), new Pow(x, rational(4))]), new Mul([rational(5), x])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { all: true, fast: false });
     const v2 = asRealImag(at(at(at(at(v1, 1), 1), 0), 0));
     const v3 = asRealImag(at(at(at(at(v1, 1), 1), 0), 1));
     expect(sympyMatches([[[at(at(at(at(v1, 0), 0), 0), 0), at(at(at(at(v1, 0), 0), 0), 1)], [at(at(at(at(v1, 0), 1), 0), 1), at(at(at(at(v1, 0), 1), 0), 1)]], [[[at(v2, 1), at(asRealImag(at(at(at(at(v1, 1), 0), 0), 0)), 1)], [at(asRealImag(at(at(at(at(v1, 1), 0), 0), 1)), 0), at(v2, 1)]], [[at(v2, 0), at(v2, 1)], [at(v3, 0), at(v3, 1)]]]], '([(-1, 0), (0, 0)], [((0, MPQ(-5,2)), (MPQ(5,2), 0)), ((0, 0), (MPQ(5,2), MPQ(5,2)))])')).toBe(true);
@@ -1273,6 +1273,6 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it.todo("test_dup_isolate_all_roots:817");
   it("test_dup_isolate_all_roots:823", () => {
     const x = new Sym('x');
-    expect(() => Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(x, Rational.of(5n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { all: true, fast: false })).toThrow(NotImplementedError);
+    expect(() => Poly.from(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(1), x, new Pow(x, rational(4)), new Pow(x, rational(5)), new Mul([rational(-2), new Pow(x, rational(2))]), new Mul([rational(-2), new Pow(x, rational(3))])]), [])).asExpr(), [at(new PolyRing([x], ZZ, 'lex').symbols, 0)], { domain: 'ZZ' }).intervals(undefined, { all: true, fast: false })).toThrow(NotImplementedError);
   });
 });
