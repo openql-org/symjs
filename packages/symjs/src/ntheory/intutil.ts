@@ -288,16 +288,16 @@ export function pyRound(x: number): number {
 // conversion of inputs
 // ---------------------------------------------------------------------------
 
-/** The integer value of an input (SymPy as_int); throws a TypeError for a non-integer. */
+/** The integer value of an input (SymPy as_int); throws a RangeError for a non-integer. */
 export function asInt(n: IntLike, name = 'value'): bigint {
   if (typeof n === 'bigint') return n;
   if (typeof n === 'number') {
-    if (!Number.isInteger(n)) throw new TypeError(`${name} must be an integer, got ${n}`);
+    if (!Number.isInteger(n)) throw new RangeError(`${name} must be an integer, got ${n}`);
     return BigInt(n);
   }
   const e = sympify(n);
   if (e instanceof Rational && e.q === 1n) return e.p;
-  throw new TypeError(`${e.toString()} is not an integer`);
+  throw new RangeError(`${e.toString()} is not an integer`);
 }
 
 function exprInt(e: Expr, round: (x: Expr) => Expr): bigint {

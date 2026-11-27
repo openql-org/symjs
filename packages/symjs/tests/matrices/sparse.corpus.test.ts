@@ -524,7 +524,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   //   raises(ValueError, lambda: SparseMatrix(1.4, 2, lambda i, j: 0))
   //   => None
   it.todo("test_errors:581");
-  it.fails("test_errors:582", () => {
+  it("test_errors:582", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new MutableSparseMatrix([1, 2, 3], [1, 2])).toThrow(TypeError);
   });

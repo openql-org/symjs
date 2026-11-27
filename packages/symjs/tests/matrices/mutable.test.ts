@@ -6,6 +6,7 @@
 // MutableDenseMatrix constructors. Expected values are those of SymPy 1.14.
 
 import { describe, expect, it } from 'vitest';
+import { ShapeError } from '../../src/core/errors';
 import { MutableDenseMatrix } from '../../src/matrices/mutable';
 
 const s = (e: unknown): string => String(e);
@@ -58,4 +59,15 @@ describe('MutableDenseMatrix in-place methods', () => {
     expect(m).not.toBe(A);
     expect(s(m)).toBe(s(A));
   });
+});
+
+it('checks the entire destination before copying a block at a negative origin', () => {
+  const m = MutableDenseMatrix.of([[1, 2], [3, 4]]);
+  const block = MutableDenseMatrix.of([[5, 6]]);
+  m.copyinMatrix(-1, -2, block);
+  expect(String(m)).toBe('Matrix([[1, 2], [5, 6]])');
+  for (const [i, j] of [[-3, 0], [0, -3], [2, 0], [1, 1]] as const) {
+    expect(() => m.copyinMatrix(i, j, block)).toThrow(ShapeError);
+    expect(String(m)).toBe('Matrix([[1, 2], [5, 6]])');
+  }
 });

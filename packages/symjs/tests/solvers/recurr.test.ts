@@ -209,8 +209,8 @@ describe('rsolve', () => {
     expect(show(rs('y(n+1)'))).toBe('None');
   });
   it('raises like SymPy (ValueError there)', () => {
-    expect(() => rs('y(n) - y(n + 1)*y(n)')).toThrow(TypeError);
-    expect(() => rs('y(n) - y(n + 1/2)')).toThrow(TypeError);
+    expect(() => rs('y(n) - y(n + 1)*y(n)')).toThrow(RangeError);
+    expect(() => rs('y(n) - y(n + 1/2)')).toThrow(RangeError);
     expect(() => rs('y(n) - sqrt(n)*y(n + 1)')).toThrow(/polynomial or rational function expected/);
     expect(() => rs('y(n) + y(n + 1) + 2**n + cos(n)')).toThrow(/sum of hypergeometric functions/);
     expect(() => rs('y(n+1) - y(n) - 1/sqrt(n)')).toThrow(/sum of hypergeometric functions/);

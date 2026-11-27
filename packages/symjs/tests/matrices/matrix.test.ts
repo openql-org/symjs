@@ -31,6 +31,10 @@ describe('Matrix', () => {
     expect(m.isAntiSymmetric(false)).toBe('unknown');
     expect(m.isAntiSymmetric()).toBe(true);
   });
+  it('passes complex expansion hints to entries', () => {
+    const m = Matrix.of([[parse('exp(2*I*pi/3)/sqrt(3)')]]);
+    expect(String(m.expand({ complex: true }))).toBe('Matrix([[-sqrt(3)/6 + I/2]])');
+  });
   it('basic algebra', () => {
     const m = Matrix.of([[a, b], [c, d]]);
     expect(m.det().toString()).toBe('a*d - b*c');

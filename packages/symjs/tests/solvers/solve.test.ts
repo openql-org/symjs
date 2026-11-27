@@ -862,10 +862,10 @@ it('solves numeric systems with a Jacobian and arbitrary precision', () => {
   const complex = nsolve([parse('x**2 + 1')], [x], [sj.add(1, sj.S.I)]).get(0, 0).toComplex();
   expect(complex.im).toBeCloseTo(1, 13);
   expect(() => nsolve([], [], [])).toThrow(RangeError);
-  expect(() => nsolve([x], [x], [])).toThrow(RangeError);
+  expect(() => nsolve([x], [x], [])).toThrow(TypeError);
   expect(() => nsolve([x, y], [x], [1])).toThrow(RangeError);
   expect(() => nsolve([x], x as never, [1])).toThrow(RangeError);
-  expect(() => nsolve([x], [x], 1 as never)).toThrow(RangeError);
+  expect(() => nsolve([x], [x], 1 as never)).toThrow(TypeError);
   expect(() => nsolve([x], [x], [1], { solver: 'bisect' })).toThrow(TypeError);
   expect(() => nsolve(x, [x] as never, 1)).toThrow(TypeError);
   expect(() => nsolve(x, x, [1] as never)).toThrow(TypeError);
@@ -1103,4 +1103,17 @@ describe('solve of systems (SymPy result forms)', () => {
     expect(() => sj.solve([sj.ex`x + y`], [x, x])).toThrow(RangeError);
     expect(() => sj.solve(sj.ex`x + y`, [x, x])).toThrow(RangeError);
   });
+});
+
+it('returns dictionary solutions for scalar input and linear expression-valued targets', () => {
+  expect(showMaps(solve(parse('x - 2'), [x], { dict: true }))).toEqual([{ x: '2' }]);
+  const sine = parse('sin(x)');
+  const result = solve([parse('sin(x) - 3')], [sine]);
+  expect(result).toBeInstanceOf(Map);
+  if (result instanceof Map) expect(String(result.get(sine))).toBe('3');
+  expect(solve([], [x])).toEqual([]);
+});
+
+it('solves for an unknown when coefficient matching gives no solutions', () => {
+  expect(solve(parse('x*y*z - 1'), [x, y])).toMatchObject([[{ key: parse('1/(y*z)').key }, { key: y.key }]]);
 });

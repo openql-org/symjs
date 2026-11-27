@@ -24,8 +24,9 @@ import { igcdex } from '../../core/numberutils';
 import { str } from '../../printing/str';
 import { fraction } from '../../simplify/rational';
 import type { Domain } from '../domains';
-import { FractionField, IntegerRing, PolynomialRing, RationalField, RealField } from '../domains';
+import { ExpressionDomain, FractionField, IntegerRing, PolynomialRing, RationalField, RealField } from '../domains';
 import { Poly } from '../sympoly';
+import { AlgebraicField } from '../domains/algebraicfield';
 import { FiniteField } from '../domains/finitefield';
 import { GaussianIntegerRing, GaussianRationalField } from '../domains/gaussiandomains';
 import { floatToString } from '../../numeric/mpf';
@@ -277,7 +278,7 @@ export function convertFrom(K: Domain, a: Expr, K0: Domain): Expr {
 
 /** Formats an element of `K` as a string. */
 export function elemStr(K: Domain, a: Expr): string {
-  if (K instanceof FiniteField) return String(K.convert(a));
+  if (K instanceof FiniteField || K instanceof ExpressionDomain || K instanceof AlgebraicField) return String(K.convert(a));
   if (K instanceof RealField) {
     const value = cast(K.fromSympy(a), Float);
     return floatToString(value.mpf, value.prec, true);

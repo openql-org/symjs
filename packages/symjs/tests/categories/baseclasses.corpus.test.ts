@@ -259,23 +259,23 @@ describe("sympy/categories/tests/test_baseclasses.py", () => {
   it("test_morphisms:74", () => {
     expect(() => NamedMorphism(new SymObject('A'), new SymObject('B'), 'f').mul(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'))).toThrow(RangeError);
   });
-  it.fails("test_morphisms:76", () => {
+  it("test_morphisms:76", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism).compose(null)).toThrow(TypeError);
   });
-  it.fails("test_morphisms:77", () => {
+  it("test_morphisms:77", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(IdentityMorphism(new SymObject('A')), IdentityMorphism).compose(null)).toThrow(TypeError);
   });
-  it.fails("test_morphisms:78", () => {
+  it("test_morphisms:78", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism).mul(null)).toThrow(TypeError);
   });
-  it.fails("test_morphisms:79", () => {
+  it("test_morphisms:79", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(IdentityMorphism(new SymObject('A')), IdentityMorphism).mul(null)).toThrow(TypeError);
   });
-  it.fails("test_morphisms:81", () => {
+  it("test_morphisms:81", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => CompositeMorphism(asInstance(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism), null, rational(1))).toThrow(TypeError);
   });

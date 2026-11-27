@@ -295,6 +295,13 @@ function eigenvalueMultiplicities(m: Matrix): [Expr, number][] {
  * ```
  */
 export function eigenvects(m: Matrix): [Expr, number, Matrix[]][] {
+  // Cyclic reversal j ↦ -j mod n commutes with the Fourier transform.
+  // Splitting into its even and odd subspaces avoids high-degree polynomials
+  // with nested radicals. Direct elimination suffices through degree four.
+  if (m.isSquare && m.rows > 4 && m.data.some((e) => e.has(S.I))) {
+    const blocks = reversalEigenspaces(m);
+    if (blocks) return blocks;
+  }
   const fields = rationalEigenspaces(m);
   return eigenvalueMultiplicities(m).map(([v, k]) => {
     // an eigenvalue that is a root of an irreducible factor of degree >= 3 of the characteristic
@@ -304,6 +311,38 @@ export function eigenvects(m: Matrix): [Expr, number, Matrix[]][] {
     const shifted = m.sub(Matrix.eye(m.rows).scale(v));
     return [v, k, nullspace(shifted)];
   });
+}
+
+/** Eigenspaces of a matrix commuting with cyclic reversal, in full coordinates. */
+function reversalEigenspaces(m: Matrix): ReturnType<typeof eigenvects> | undefined {
+  const n = m.rows;
+  const reverse = (j: number): number => (n - j) % n;
+  if (!m.data.every((entry, k) => entry.equals(m.get(reverse(Math.floor(k / n)), reverse(k % n))))) return undefined;
+  const spaces: ReturnType<typeof eigenvects> = [];
+  for (const sign of [1, -1]) {
+    // Keep the later index of each pair so free columns retain their order.
+    const indices = range(0, n).filter((j) => sign === 1 ? j >= reverse(j) : j > reverse(j));
+    const block = Matrix.fromFunction(indices.length, indices.length, (i, j) => {
+      const row = at(indices, i);
+      const col = at(indices, j);
+      const entry = m.get(row, col);
+      return col === reverse(col) ? entry : simplify(add(entry, mul(sign, m.get(row, reverse(col)))));
+    });
+    for (const [value, multiplicity, basis] of eigenvects(block)) {
+      // A shared eigenvalue needs joint row reduction to select the canonical basis.
+      if (spaces.some(([v]) => v.equals(value))) return undefined;
+      const lifted = basis.map((v) => {
+        const entries: Expr[] = Array<Expr>(n).fill(S.Zero);
+        for (const [i, j] of indices.entries()) {
+          entries[j] = v.get(i, 0);
+          entries[reverse(j)] = mul(sign, v.get(i, 0));
+        }
+        return Matrix.col(...entries);
+      });
+      spaces.push([value, multiplicity, lifted]);
+    }
+  }
+  return spaces.sort(([a], [b]) => compareKeys(sortKey(a), sortKey(b)));
 }
 
 const isRat = (e: unknown): e is Rational => e instanceof Rational;
@@ -429,6 +468,7 @@ export function isDiagonalizable(m: Matrix, realsOnly = false): boolean {
  * ```
  */
 export function diagonalize(m: Matrix, realsOnly = false): [Matrix, Matrix] {
+  if (!m.isSquare) throw new NonSquareMatrixError('Only square matrices can be diagonalized');
   if (!isDiagonalizable(m, realsOnly)) throw new MatrixError('Matrix is not diagonalizable');
   const cols: Matrix[] = [];
   const vals: Expr[] = [];
@@ -1005,7 +1045,7 @@ export const vectorProducts: {
  */
 export function dot(a: Matrix | Expr, b: Matrix | Expr, hermitian = false, convention: 'maths' | 'physics' = 'maths'): Expr {
   if (!(a instanceof Matrix) || !(b instanceof Matrix)) return vectorProduct('dot', a, b);
-  if (a.data.length !== b.data.length) throw new RangeError('dot: dimension mismatch');
+  if (a.data.length !== b.data.length) throw new ShapeError('dot: dimension mismatch');
   let x = a.data;
   let y = b.data;
   if (hermitian && convention === 'maths') x = x.map((e) => conjugate(e));
@@ -1053,9 +1093,8 @@ export function cross(a: Matrix | Expr, b: Matrix | Expr): Matrix | Expr {
 }
 
 function threeEntries(v: Matrix): [Expr, Expr, Expr] {
-  const [x, y, z] = v.data;
-  if (x === undefined || y === undefined || z === undefined) throw new RangeError('cross: 3-vectors expected');
-  return [x, y, z];
+  if (v.data.length !== 3) throw new ShapeError('cross: 3-vectors expected');
+  return [at(v.data, 0), at(v.data, 1), at(v.data, 2)];
 }
 
 /**
@@ -1451,6 +1490,7 @@ export function jordanBlock(size: number, eigenvalue: ExprLike, band: 'upper' | 
  * ```
  */
 export function companion(p: readonly Expr[] | { allCoeffs(): Expr[]; toString(): string }): Matrix {
+  if ('isUnivariate' in p && p.isUnivariate === false) throw new RangeError(`${String(p)} must be a univariate polynomial.`);
   const coeffs = 'allCoeffs' in p ? p.allCoeffs() : p;
   if (coeffs.length < 2 || !(first(coeffs) instanceof Rational && first(coeffs).equals(1))) throw new RangeError(`${String(p)} must be a monic polynomial.`);
   const n = coeffs.length - 1;
@@ -1769,7 +1809,9 @@ export function rankDecomposition(A: Matrix): [Matrix, Matrix] {
  * @param A - The input matrix.
  * @param m - The integer modulus.
  * @returns The resulting matrix.
- * @throws TypeError when an entry is not an integer.
+ * @throws RangeError when a matrix entry is not an integer or the modulus is nonpositive.
+ * @throws TypeError when the modulus is not an integer.
+ * @throws NonSquareMatrixError when the matrix is not square.
  * @throws NonInvertibleMatrixError when the determinant is not invertible modulo the modulus.
  * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.inv_mod`
  * @remarks SymPy prints this result as `Matrix([[3, 1], [4, 2]])`.
@@ -1782,12 +1824,16 @@ export function rankDecomposition(A: Matrix): [Matrix, Matrix] {
  * ```
  */
 export function invMod(A: Matrix, m: number | bigint): Matrix {
+  if (!A.isSquare) throw new NonSquareMatrixError('inv_mod requires a square matrix');
+  if (typeof m === 'number' && !Number.isInteger(m)) throw new TypeError('inv_mod requires an integer modulus');
   const M = BigInt(m);
+  if (M <= 0n) throw new RangeError('inv_mod requires a positive modulus');
   const toInt = (e: Expr): bigint => {
-    if (!(e instanceof Rational && e.q === 1n)) throw new TypeError('inv_mod: integer matrix expected');
+    if (!(e instanceof Rational && e.q === 1n)) throw new RangeError('inv_mod: integer matrix expected');
     return ((e.p % M) + M) % M;
   };
-  const det = toInt(A.det());
+  const reduced = A.map((e) => Rational.of(toInt(e)));
+  const det = toInt(reduced.det());
   // inverse of det modulo M by the extended Euclidean algorithm
   let [r0, r1, s0, s1] = [det, M, 1n, 0n];
   while (r1 !== 0n) {
@@ -1796,7 +1842,7 @@ export function invMod(A: Matrix, m: number | bigint): Matrix {
   }
   if (r0 !== 1n) throw new NonInvertibleMatrixError(`Matrix is not invertible (mod ${M})`);
   const dinv = ((s0 % M) + M) % M;
-  return A.adjugate().map((e) => Rational.of((((toInt(e) * dinv) % M) + M) % M));
+  return reduced.adjugate().map((e) => Rational.of((((toInt(e) * dinv) % M) + M) % M));
 }
 
 /**
@@ -1843,7 +1889,9 @@ export function jordanForm(A: Matrix): [Matrix, Matrix] {
   }
   const n = A.rows;
   const counts = new Map<string, [Expr, number]>();
-  for (const v of A.eigenvals()) {
+  const eigenvalues = A.eigenvals(true, false);
+  if (eigenvalues.length !== n) throw new MatrixError('Jordan form requires all eigenvalues in radicals');
+  for (const v of eigenvalues) {
     const cur = counts.get(v.key);
     if (cur) cur[1]++;
     else counts.set(v.key, [v, 1]);

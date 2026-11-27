@@ -125,220 +125,220 @@ describe("sympy/polys/matrices/tests/test_lll.py", () => {
   it("test_lll:75 (3)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(-17)), ZZ.fromSympy(rational(-10)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(-2))]], [4, 4], ZZ, { fmt: 'dense' }).matmul(new DomainMatrix([[ZZ.fromSympy(rational(34)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-86)), ZZ.fromSympy(rational(12))], [ZZ.fromSympy(rational(-54)), ZZ.fromSympy(rational(34)), ZZ.fromSympy(rational(55)), ZZ.fromSympy(rational(678))], [ZZ.fromSympy(rational(23)), ZZ.fromSympy(rational(3498)), ZZ.fromSympy(rational(234)), ZZ.fromSympy(rational(6783))], [ZZ.fromSympy(rational(87)), ZZ.fromSympy(rational(49)), ZZ.fromSympy(rational(665)), ZZ.fromSympy(rational(11))]], [4, 4], ZZ, { fmt: 'dense' })))).toBe('DomainMatrix([[34, -1, -86, 12], [291, 43, 149, 83], [-54, 34, 55, 678], [-189, 3077, -184, -223]], (4, 4), ZZ)');
   });
-  it.fails("test_lll_linear_dependent:94", () => {
+  it("test_lll_linear_dependent:94", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:95", () => {
+  it("test_lll_linear_dependent:95", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:96", () => {
+  it("test_lll_linear_dependent:96", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:97", () => {
+  it("test_lll_linear_dependent:97", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:99", () => {
+  it("test_lll_linear_dependent:99", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:100", () => {
+  it("test_lll_linear_dependent:100", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:101", () => {
+  it("test_lll_linear_dependent:101", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:102", () => {
+  it("test_lll_linear_dependent:102", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2)), ZZ.fromSympy(rational(-3))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1)), ZZ.fromSympy(rational(-2))], [ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(-1))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [4, 4], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:94 (2)", () => {
+  it("test_lll_linear_dependent:94 (2)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:95 (2)", () => {
+  it("test_lll_linear_dependent:95 (2)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:96 (2)", () => {
+  it("test_lll_linear_dependent:96 (2)", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:97 (2)", () => {
+  it("test_lll_linear_dependent:97 (2)", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:99 (2)", () => {
+  it("test_lll_linear_dependent:99 (2)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:100 (2)", () => {
+  it("test_lll_linear_dependent:100 (2)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:101 (2)", () => {
+  it("test_lll_linear_dependent:101 (2)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:102 (2)", () => {
+  it("test_lll_linear_dependent:102 (2)", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(6))]], [4, 4], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:94 (3)", () => {
+  it("test_lll_linear_dependent:94 (3)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:95 (3)", () => {
+  it("test_lll_linear_dependent:95 (3)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:96 (3)", () => {
+  it("test_lll_linear_dependent:96 (3)", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:97 (3)", () => {
+  it("test_lll_linear_dependent:97 (3)", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:99 (3)", () => {
+  it("test_lll_linear_dependent:99 (3)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:100 (3)", () => {
+  it("test_lll_linear_dependent:100 (3)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:101 (3)", () => {
+  it("test_lll_linear_dependent:101 (3)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ)).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_linear_dependent:102 (3)", () => {
+  it("test_lll_linear_dependent:102 (3)", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(-5)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(10)), ZZ.fromSympy(rational(-4)), ZZ.fromSympy(rational(2))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMRankError);
   });
-  it.fails("test_lll_wrong_delta:109", () => {
+  it("test_lll_wrong_delta:109", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:110", () => {
+  it("test_lll_wrong_delta:110", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:111", () => {
+  it("test_lll_wrong_delta:111", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:112", () => {
+  it("test_lll_wrong_delta:112", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:114", () => {
+  it("test_lll_wrong_delta:114", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:115", () => {
+  it("test_lll_wrong_delta:115", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:116", () => {
+  it("test_lll_wrong_delta:116", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:117", () => {
+  it("test_lll_wrong_delta:117", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(-1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:109 (2)", () => {
+  it("test_lll_wrong_delta:109 (2)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:110 (2)", () => {
+  it("test_lll_wrong_delta:110 (2)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:111 (2)", () => {
+  it("test_lll_wrong_delta:111 (2)", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:112 (2)", () => {
+  it("test_lll_wrong_delta:112 (2)", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:114 (2)", () => {
+  it("test_lll_wrong_delta:114 (2)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:115 (2)", () => {
+  it("test_lll_wrong_delta:115 (2)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:116 (2)", () => {
+  it("test_lll_wrong_delta:116 (2)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:117 (2)", () => {
+  it("test_lll_wrong_delta:117 (2)", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(0))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:109 (3)", () => {
+  it("test_lll_wrong_delta:109 (3)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:110 (3)", () => {
+  it("test_lll_wrong_delta:110 (3)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:111 (3)", () => {
+  it("test_lll_wrong_delta:111 (3)", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:112 (3)", () => {
+  it("test_lll_wrong_delta:112 (3)", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:114 (3)", () => {
+  it("test_lll_wrong_delta:114 (3)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:115 (3)", () => {
+  it("test_lll_wrong_delta:115 (3)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:116 (3)", () => {
+  it("test_lll_wrong_delta:116 (3)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:117 (3)", () => {
+  it("test_lll_wrong_delta:117 (3)", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(1, 4))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:109 (4)", () => {
+  it("test_lll_wrong_delta:109 (4)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:110 (4)", () => {
+  it("test_lll_wrong_delta:110 (4)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:111 (4)", () => {
+  it("test_lll_wrong_delta:111 (4)", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:112 (4)", () => {
+  it("test_lll_wrong_delta:112 (4)", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:114 (4)", () => {
+  it("test_lll_wrong_delta:114 (4)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:115 (4)", () => {
+  it("test_lll_wrong_delta:115 (4)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:116 (4)", () => {
+  it("test_lll_wrong_delta:116 (4)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:117 (4)", () => {
+  it("test_lll_wrong_delta:117 (4)", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(1))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:109 (5)", () => {
+  it("test_lll_wrong_delta:109 (5)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:110 (5)", () => {
+  it("test_lll_wrong_delta:110 (5)", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:111 (5)", () => {
+  it("test_lll_wrong_delta:111 (5)", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:112 (5)", () => {
+  it("test_lll_wrong_delta:112 (5)", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:114 (5)", () => {
+  it("test_lll_wrong_delta:114 (5)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:115 (5)", () => {
+  it("test_lll_wrong_delta:115 (5)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:116 (5)", () => {
+  it("test_lll_wrong_delta:116 (5)", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ)).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_delta:117 (5)", () => {
+  it("test_lll_wrong_delta:117 (5)", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }).toMatrix(), rational(100))).toThrow(DMValueError);
   });
-  it.fails("test_lll_wrong_shape:123", () => {
+  it("test_lll_wrong_shape:123", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ)).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:124", () => {
+  it("test_lll_wrong_shape:124", () => {
     expect(() => lll(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ)).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:125", () => {
+  it("test_lll_wrong_shape:125", () => {
     expect(() => lll(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ)).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:126", () => {
+  it("test_lll_wrong_shape:126", () => {
     expect(() => lll(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:128", () => {
+  it("test_lll_wrong_shape:128", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ)).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:129", () => {
+  it("test_lll_wrong_shape:129", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ)).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:130", () => {
+  it("test_lll_wrong_shape:130", () => {
     expect(() => lllTransform(DomainMatrix.fromRep(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ)).toMatrix())).toThrow(DMShapeError);
   });
-  it.fails("test_lll_wrong_shape:131", () => {
+  it("test_lll_wrong_shape:131", () => {
     expect(() => lllTransform(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(1))]], [4, 3], ZZ, { fmt: 'dense' }).toMatrix())).toThrow(DMShapeError);
   });
   it.fails("test_lll_wrong_domain:137", () => {

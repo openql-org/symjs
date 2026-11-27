@@ -1256,11 +1256,11 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
   //   raises(ValueError, lambda: dsolve_system(eqs, funcs, 1))
   //   => None
   it.todo("test_dsolve_system:2286");
-  it.fails("test_dsolve_system:2287", () => {
+  it("test_dsolve_system:2287", () => {
     const x = new Sym('x');
     expect(() => dsolveSystem([Relational(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false })], [new AppliedUndef('f', [x])], x)).toThrow(RangeError);
   });
-  it.fails("test_dsolve:2305", () => {
+  it("test_dsolve:2305", () => {
     const x = new Sym('x');
     expect(() => dsolve([new Add([new Mul([rational(-1), x]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Add([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])])])).toThrow(RangeError);
   });

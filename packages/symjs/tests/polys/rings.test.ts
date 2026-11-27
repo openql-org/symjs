@@ -626,6 +626,7 @@ describe('ring elements', () => {
   it('reject invalid arithmetic', () => {
     expect(x.add(new PolyRing([]).groundNew(2)).toString()).toBe('x + 2');
     expect(() => x.add(a)).toThrow('cannot combine');
+    expect(() => x.pow(sj.Rational.of(1, 2))).toThrow(TypeError);
     expect(() => x.pow(-1)).toThrow('non-negative');
     expect(() => R.zero.pow(0)).toThrow('0**0');
     expect(() => x.div(R.zero)).toThrow('polynomial division');

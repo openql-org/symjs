@@ -23,7 +23,7 @@ import { evalf, lambdify, toComplex } from '../numeric/evalf';
 import { roots } from '../polys/poly';
 import { latex } from '../printing/latex';
 import { str } from '../printing/str';
-import { expandMul as expand } from '../simplify/expand';
+import { expand as expandExpr, expandMul as expand, type ExpandHints } from '../simplify/expand';
 
 /**
  * SymPy simplify, late-bound: the matrices entry loads it, and modules that
@@ -497,6 +497,7 @@ export class Matrix {
   }
 
   private zip(o: Matrix, f: (a: Expr, b: Expr) => Expr, op: string): Matrix {
+    if (!(o instanceof Matrix)) throw new TypeError(`Matrix ${op} requires a matrix operand`);
     if (this.rows !== o.rows || this.cols !== o.cols) {
       throw new ShapeError(`Matrix ${op}: shape mismatch ${this.rows}x${this.cols} vs ${o.rows}x${o.cols}`);
     }
@@ -705,7 +706,7 @@ export class Matrix {
    */
   hstack(...others: Matrix[]): Matrix {
     const all = [this, ...others];
-    if (all.some((m) => m.rows !== this.rows)) throw new RangeError('hstack: row count mismatch');
+    if (all.some((m) => m.rows !== this.rows)) throw new ShapeError('hstack: row count mismatch');
     return Matrix.of(Array.from({ length: this.rows }, (_, i) => all.flatMap((m) => m.row(i).data)));
   }
 
@@ -718,7 +719,7 @@ export class Matrix {
    */
   vstack(...others: Matrix[]): Matrix {
     const all = [this, ...others];
-    if (all.some((m) => m.cols !== this.cols)) throw new RangeError('vstack: column count mismatch');
+    if (all.some((m) => m.cols !== this.cols)) throw new ShapeError('vstack: column count mismatch');
     return Matrix.of(all.flatMap((m) => m.toArray()));
   }
 
@@ -938,11 +939,12 @@ export class Matrix {
   }
   /**
    * Apply core.function.expand to each entry of the matrix.
+   * @param hints - Expansion options for the entries.
    * @returns The resulting matrix.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.expand`
    */
-  expand(): Matrix {
-    return this.map(expand);
+  expand(hints?: ExpandHints): Matrix {
+    return this.map(hints ? (e) => expandExpr(e, hints) : expand);
   }
   /**
    * Simplifies each entry of the matrix.
@@ -1297,7 +1299,10 @@ export class Matrix {
     } else {
       const swaps = [...perm];
       if (backward) swaps.reverse();
-      for (const [a, b] of swaps) [order[a], order[b]] = [at(order, b), at(order, a)];
+      for (const [a, b] of swaps) {
+        if (![a, b].every((i) => Number.isInteger(i) && i >= 0 && i < n)) throw new RangeError('Permutation index out of range');
+        [order[a], order[b]] = [at(order, b), at(order, a)];
+      }
     }
     return cols ? this.slice(range(0, this.rows), order) : this.slice(order, range(0, this.cols));
   }

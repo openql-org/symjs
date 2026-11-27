@@ -241,8 +241,8 @@ describe('Range, Integers in an interval and ImageSet membership', () => {
     // SymPy's empty Range
     expect(String(Sets.range(1, 1))).toBe('Range(0, 0, 1)');
     expect(String(Sets.range(3, 1))).toBe('Range(0, 0, 1)');
-    expect(() => Sets.range(0, n('1/2'))).toThrow(TypeError);
-    expect(() => Sets.range(0, 2, 0)).toThrow(TypeError);
+    expect(() => Sets.range(0, n('1/2'))).toThrow(RangeError);
+    expect(() => Sets.range(0, 2, 0)).toThrow(RangeError);
     const r3 = Sets.range(0, 6, 2);
     expect([C(r3, 2), C(r3, 3), C(r3, 6), C(r3, -2), C(r3, n('1/2')), C(r3, n('sqrt(2)')), C(r3, x)].map(String)).toEqual(['True', 'False', 'False', 'False', 'False', 'False', 'Contains(x, Range(0, 6, 2))']);
     expect(String(C(Sets.range(5, -1, -2), 1))).toBe('True');
@@ -715,7 +715,7 @@ describe('Range with symbolic bounds (SymPy 1.14 Range)', () => {
     expect([R(i, sj.neg(sj.oo)), R(sj.neg(sj.oo), i, -1)].map(String)).toEqual(['Range(0, 0, 1)', 'Range(0, 0, 1)']);
     expect(String(R(i, sj.neg(sj.oo), -1).size)).toBe('oo');
     // a symbol that is not an integer (SymPy ValueError)
-    expect(() => R(new sj.Sym('y', { integer: false }))).toThrow(TypeError);
+    expect(() => R(new sj.Sym('y', { integer: false }))).toThrow(RangeError);
   });
 
   it('construction with infinite ends and steps (SymPy)', () => {
@@ -1124,7 +1124,7 @@ it('provides Contains metadata and product membership conditions', () => {
   const p = Sets.ProductSet(Sets.Integers, Sets.Integers);
   expect(String(Sets.contains(p, sj.Tuple(x, y)))).toBe('Contains(x, Integers) & Contains(y, Integers)');
   expect(String(Sets.asRelational(Sets.ProductSet(F(1), F(2)), sj.Tuple(x, y)))).toBe('Eq(x, 1) & Eq(y, 2)');
-  expect(() => Sets.asRelational(p, x)).toThrow(sj.NotImplementedError);
+  expect(() => Sets.asRelational(p, x)).toThrow(RangeError);
   expect(String(Sets.asRelational(new Sets.SetOp('Complement', [Sets.Reals, F(1)]), x))).toContain('Ne(x, 1)');
 });
 
@@ -1509,4 +1509,16 @@ it('leaves a numeric endpoint unordered when its evaluator is outside its domain
     return Math.log(t);
   });
   expect(Sets.realValue(positiveLog(-1))).toBeUndefined();
+});
+
+it('preserves an explicitly supplied unbounded interval when adjoining an infinite endpoint', () => {
+  const reals = new Sets.Interval(sj.S.NegativeInfinity, sj.oo, true, true);
+  expect(Sets.intersection(F(sj.neg(x)), reals).equals(Sets.intersection(F(sj.neg(x)), Sets.Reals))).toBe(true);
+  expect(String(Sets.union(reals, F(sj.oo)))).toBe('Union({oo}, Interval(-oo, oo))');
+  expect(String(Sets.union(F(sj.S.NegativeInfinity), Sets.Reals))).toBe('Union({-oo}, Reals)');
+});
+
+it('rejects a set used as a mapping expression or a scalar used as a superset', () => {
+  expect(() => Sets.imageSet(x, F(x), Sets.Integers)).toThrow(TypeError);
+  expect(() => Reflect.apply(Sets.isSubset, undefined, [Sets.Integers, x])).toThrow(RangeError);
 });

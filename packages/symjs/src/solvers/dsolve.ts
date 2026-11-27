@@ -1371,6 +1371,7 @@ export function dsolveRaw(eqIn: Expr, fx: UndefFn, hint?: string, infs?: { xi: E
     }
     return best;
   }
+  if (hint && hint !== 'default' && !ALL_HINTS.includes(hint)) throw new RangeError(`Hint not recognized: ${hint}`);
   const base = hint?.replace(/_Integral$/, '') ?? 'default';
   p.holdIntegrals = hint?.endsWith('_Integral') === true;
   if (base === '1st_homogeneous_coeff_subs_indep_div_dep' || base === '1st_homogeneous_coeff_subs_dep_div_indep') {

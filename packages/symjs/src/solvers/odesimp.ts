@@ -6,6 +6,7 @@
  * odesimp, constantsimp and constant_renumber).
  */
 
+import { NotImplementedError } from '../core/errors';
 import { Expr, Add, Constant, Derivative, Dummy, Fn, Integral, Mul, Order, Pow, Rational, Rel, S, Sym, UndefFn } from '../core/nodes';
 import type { ExprLike } from '../core/nodes';
 import { TupleNode } from '../core/containers';
@@ -101,7 +102,8 @@ export function solveIcs(sols: readonly Expr[], funcs: readonly Expr[], constant
     const c = first(constants);
     const equation = first(equations.filter((e) => e.has(c)));
     const values = solve(equation, c).filter((v) => equations.every((e) => simplify(subs(e, [[c, v]])).equals(0)));
-    if (values.length !== 1) throw new RangeError('initial conditions do not determine a unique solution');
+    if (!values.length) throw new RangeError('initial conditions do not determine a solution');
+    if (values.length > 1) throw new NotImplementedError('initial conditions do not determine a unique solution');
     return new Map([[c, first(values)]]);
   }
   const values = linsolve(equations, constants);

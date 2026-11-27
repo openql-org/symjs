@@ -368,7 +368,11 @@ describe('solving and constructions', () => {
 
   it('inv_mod errors', () => {
     expect(() => L.invMod(M([[1, 2], [3, 4]]), 2)).toThrow(NonInvertibleMatrixError);
-    expect(() => L.invMod(M([[S.Half, 2], [3, 4]]), 5)).toThrow(TypeError);
+    expect(() => L.invMod(Matrix.col(1, 2), 5)).toThrow(NonSquareMatrixError);
+    expect(() => L.invMod(Matrix.eye(2), 1.5)).toThrow(TypeError);
+    expect(() => L.invMod(Matrix.eye(2), -5n)).toThrow(RangeError);
+    expect(() => L.invMod(M([[S.Half, 0], [0, 0]]), 5)).toThrow(RangeError);
+    expect(() => L.invMod(M([[S.Half, 2], [3, 4]]), 5)).toThrow(RangeError);
   });
 
   it('permute_cols', () => {
@@ -780,4 +784,27 @@ it('accepts a monic coefficient sequence and eliminates a trigonometric zero', (
   expect(String(L.companion([S.One, S.Zero, S.One]))).toBe('Matrix([[0, -1], [1, 0]])');
   const zero = parse('sin(x)**2 + cos(x)**2 - 1');
   expect(L.rref(Matrix.col(zero))[1]).toEqual([]);
+});
+
+it('computes Fourier eigenspaces in even and odd coordinates', () => {
+  const m = sj.DFT(5).asExplicit().expand({ complex: true });
+  const spaces = L.eigenvects(m);
+  expect(spaces.map(([v, k]) => [String(v), k])).toEqual([['-1', 1], ['1', 2], ['-I', 1], ['I', 1]]);
+  expect(spaces.slice(0, 2).flatMap(([, , basis]) => basis.map(String))).toEqual([
+    'Matrix([[1 - sqrt(5)], [1], [1], [1], [1]])',
+    'Matrix([[1/2 + sqrt(5)/2], [0], [1], [1], [0]])',
+    'Matrix([[1/2 + sqrt(5)/2], [1], [0], [0], [1]])',
+  ]);
+  for (const [value, , basis] of spaces) {
+    for (const v of basis) {
+      for (const entry of m.mul(v).sub(v.scale(value)).data) {
+        const { re, im } = entry.toComplex();
+        expect(Math.hypot(re, im)).toBeLessThan(1e-12);
+      }
+    }
+  }
+  const shared = Matrix.eye(5).scale(I);
+  expect(L.eigenvects(shared)[0]?.[2].map(String)).toEqual(Array.from({ length: 5 }, (_, j) => String(Matrix.eye(5).col(j))));
+  const asymmetric = Matrix.diag(I, 1, 2, 3, 4);
+  expect(L.eigenvects(asymmetric)).toHaveLength(5);
 });

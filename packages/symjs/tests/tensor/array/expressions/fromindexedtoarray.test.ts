@@ -24,8 +24,8 @@ it('checks summation ranges and unsupported indexed operations', () => {
   expect(convertIndexedToArray(shiftedSum)).toBe(shiftedSum);
   expect(() => convertIndexedToArray(new ArrayElement(new Sym('Q'), [i, j]))).toThrow(NotImplementedError);
   expect(str(convertIndexedToArray(add(A.at(i, j), B.at(i, k))))).toBe('ArrayAdd(ArrayTensorProduct(A, OneArray(2)), PermuteDims(ArrayTensorProduct(B, OneArray(2)), (1 2)))');
-  expect(() => convertIndexedToArray(Sum(A.at(i, j), [i, 1, 1]))).toThrow(NotImplementedError);
-  expect(() => convertIndexedToArray(Sum(A.at(i, j), [i, 0, 2]))).toThrow(NotImplementedError);
+  expect(() => convertIndexedToArray(Sum(A.at(i, j), [i, 1, 1]))).toThrow(RangeError);
+  expect(() => convertIndexedToArray(Sum(A.at(i, j), [i, 0, 2]))).toThrow(RangeError);
   expect(str(convertIndexedToArray(Sum(mul(i, A.at(i, j)), [i, 0, 1])))).toContain('ArrayContraction');
   expect(str(convertIndexedToArray(sin(A.at(i, j))))).toContain('ArrayElementwiseApplyFunc');
   expect(() => convertIndexedToArray(pow(A.at(i, j), 2))).toThrow(NotImplementedError);

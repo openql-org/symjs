@@ -67,7 +67,7 @@ describe('dsolve systems', () => {
   });
   it('errors', () => {
     // SymPy: ValueError, number of equations and number of functions do not match
-    expect(() => dsolve([parse('Derivative(f(t), t) - g(t)')], [f(t), g(t)])).toThrow(TypeError);
+    expect(() => dsolve([parse('Derivative(f(t), t) - g(t)')], [f(t), g(t)])).toThrow(RangeError);
     // SymPy: KeyError (the system is not of first order in g)
     expect(() => sys('Derivative(f(t), t) + Derivative(g(t), t)', 'f(t) + g(t)')).toThrow(NotImplementedError);
   });
@@ -114,11 +114,11 @@ describe('dsolve systems', () => {
       'Eq(f(t), C1*x0(t) + C2*x0(t)*Integral(8*exp(Integral(7*t, t))*exp(Integral(12*t, t))/x0(t)**2, t))',
     );
     // a single equation that is not a differential equation
-    expect(() => dsolve(['Derivative(f(t), t)**2 - g(t)', 'g(t)**2 - t'].map((e) => parse(e)), [f(t), g(t)])).toThrow(TypeError);
+    expect(() => dsolve(['Derivative(f(t), t)**2 - g(t)', 'g(t)**2 - t'].map((e) => parse(e)), [f(t), g(t)])).toThrow(RangeError);
   });
   it('the unknown functions are those with derivatives', () => {
     // only f has a derivative, so one function for two equations
-    expect(() => dsolve([parse('Derivative(f(t), t) - g(t)'), parse('Derivative(f(t), t) + f(t)')])).toThrow(TypeError);
+    expect(() => dsolve([parse('Derivative(f(t), t) - g(t)'), parse('Derivative(f(t), t) + f(t)')])).toThrow(RangeError);
   });
 });
 

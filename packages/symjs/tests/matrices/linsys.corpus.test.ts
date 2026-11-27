@@ -194,7 +194,7 @@ describe("sympy/polys/matrices/tests/test_rref.py", () => {
   it("test_dm_dense_rref_den:615 (31)", () => {
     expect(sympyStr(ZZ_I.convert(at(new DomainMatrix([[ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(rational(0))], [ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(new Add([rational(-1), I]))]], [2, 3], ZZ_I, { fmt: 'dense' }).cancelDenom(ZZ_I.toSympy(ZZ_I['new'](rational(-1), rational(1)))), 1)))).toBe('1');
   });
-  it.fails("test_dm_dense_rref_den:614 (32)", () => {
+  it("test_dm_dense_rref_den:614 (32)", () => {
     const [a, d, b, c] = symbols('a d b c');
     expect(sympyStr(at(new DomainMatrix([[EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(rational(0)), EX.fromSympy(new Add([d, new Mul([rational(-1), b])]))], [EX.fromSympy(rational(0)), EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(new Add([a, new Mul([rational(-1), c])]))]], [2, 3], EX, { fmt: 'dense' }).cancelDenom(EX.toSympy(new Expression(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])))), 0))).toBe('DomainMatrix([[EX(a*d - b*c), EX(0), EX(-b + d)], [EX(0), EX(a*d - b*c), EX(a - c)]], (2, 3), EX)');
   });
@@ -388,7 +388,7 @@ describe("sympy/polys/matrices/tests/test_rref.py", () => {
   it("test_dm_sparse_rref_den:615 (31)", () => {
     expect(sympyStr(ZZ_I.convert(at(new DomainMatrix([[ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(rational(0))], [ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(new Add([rational(-1), I]))]], [2, 3], ZZ_I, { fmt: 'dense' }).cancelDenom(ZZ_I.toSympy(ZZ_I['new'](rational(-1), rational(1)))), 1)))).toBe('1');
   });
-  it.fails("test_dm_sparse_rref_den:614 (32)", () => {
+  it("test_dm_sparse_rref_den:614 (32)", () => {
     const [a, d, b, c] = symbols('a d b c');
     expect(sympyStr(at(new DomainMatrix([[EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(rational(0)), EX.fromSympy(new Add([d, new Mul([rational(-1), b])]))], [EX.fromSympy(rational(0)), EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(new Add([a, new Mul([rational(-1), c])]))]], [2, 3], EX, { fmt: 'dense' }).cancelDenom(EX.toSympy(new Expression(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])))), 0))).toBe('DomainMatrix([[EX(a*d - b*c), EX(0), EX(-b + d)], [EX(0), EX(a*d - b*c), EX(a - c)]], (2, 3), EX)');
   });
@@ -600,7 +600,7 @@ describe("sympy/polys/matrices/tests/test_rref.py", () => {
   it("test_ddm_rref_den:615 (34)", () => {
     expect(sympyStr(ZZ_I.convert(at(new DomainMatrix([[ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(rational(0))], [ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(new Add([rational(-1), I]))]], [2, 3], ZZ_I, { fmt: 'dense' }).cancelDenom(ZZ_I.toSympy(ZZ_I['new'](rational(-1), rational(1)))), 1)))).toBe('1');
   });
-  it.fails("test_ddm_rref_den:614 (35)", () => {
+  it("test_ddm_rref_den:614 (35)", () => {
     const [a, d, b, c] = symbols('a d b c');
     expect(sympyStr(at(new DomainMatrix([[EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(rational(0)), EX.fromSympy(new Add([d, new Mul([rational(-1), b])]))], [EX.fromSympy(rational(0)), EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(new Add([a, new Mul([rational(-1), c])]))]], [2, 3], EX, { fmt: 'dense' }).cancelDenom(EX.toSympy(new Expression(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])))), 0))).toBe('DomainMatrix([[EX(a*d - b*c), EX(0), EX(-b + d)], [EX(0), EX(a*d - b*c), EX(a - c)]], (2, 3), EX)');
   });
@@ -812,7 +812,7 @@ describe("sympy/polys/matrices/tests/test_rref.py", () => {
   it("test_sdm_rref_den:615 (34)", () => {
     expect(sympyStr(ZZ_I.convert(at(new DomainMatrix([[ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(rational(0))], [ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(new Add([rational(-1), I]))]], [2, 3], ZZ_I, { fmt: 'dense' }).cancelDenom(ZZ_I.toSympy(ZZ_I['new'](rational(-1), rational(1)))), 1)))).toBe('1');
   });
-  it.fails("test_sdm_rref_den:614 (35)", () => {
+  it("test_sdm_rref_den:614 (35)", () => {
     const [a, d, b, c] = symbols('a d b c');
     expect(sympyStr(at(new DomainMatrix([[EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(rational(0)), EX.fromSympy(new Add([d, new Mul([rational(-1), b])]))], [EX.fromSympy(rational(0)), EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(new Add([a, new Mul([rational(-1), c])]))]], [2, 3], EX, { fmt: 'dense' }).cancelDenom(EX.toSympy(new Expression(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])))), 0))).toBe('DomainMatrix([[EX(a*d - b*c), EX(0), EX(-b + d)], [EX(0), EX(a*d - b*c), EX(a - c)]], (2, 3), EX)');
   });
@@ -1024,7 +1024,7 @@ describe("sympy/polys/matrices/tests/test_rref.py", () => {
   it("test_ddm_irref_den:615 (34)", () => {
     expect(sympyStr(ZZ_I.convert(at(new DomainMatrix([[ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(rational(0))], [ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(new Add([rational(-1), I]))]], [2, 3], ZZ_I, { fmt: 'dense' }).cancelDenom(ZZ_I.toSympy(ZZ_I['new'](rational(-1), rational(1)))), 1)))).toBe('1');
   });
-  it.fails("test_ddm_irref_den:614 (35)", () => {
+  it("test_ddm_irref_den:614 (35)", () => {
     const [a, d, b, c] = symbols('a d b c');
     expect(sympyStr(at(new DomainMatrix([[EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(rational(0)), EX.fromSympy(new Add([d, new Mul([rational(-1), b])]))], [EX.fromSympy(rational(0)), EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(new Add([a, new Mul([rational(-1), c])]))]], [2, 3], EX, { fmt: 'dense' }).cancelDenom(EX.toSympy(new Expression(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])))), 0))).toBe('DomainMatrix([[EX(a*d - b*c), EX(0), EX(-b + d)], [EX(0), EX(a*d - b*c), EX(a - c)]], (2, 3), EX)');
   });
@@ -1236,7 +1236,7 @@ describe("sympy/polys/matrices/tests/test_rref.py", () => {
   it("test_sparse_sdm_rref_den:615 (34)", () => {
     expect(sympyStr(ZZ_I.convert(at(new DomainMatrix([[ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(rational(0))], [ZZ_I.fromSympy(rational(0)), ZZ_I.fromSympy(new Add([rational(-1), I])), ZZ_I.fromSympy(new Add([rational(-1), I]))]], [2, 3], ZZ_I, { fmt: 'dense' }).cancelDenom(ZZ_I.toSympy(ZZ_I['new'](rational(-1), rational(1)))), 1)))).toBe('1');
   });
-  it.fails("test_sparse_sdm_rref_den:614 (35)", () => {
+  it("test_sparse_sdm_rref_den:614 (35)", () => {
     const [a, d, b, c] = symbols('a d b c');
     expect(sympyStr(at(new DomainMatrix([[EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(rational(0)), EX.fromSympy(new Add([d, new Mul([rational(-1), b])]))], [EX.fromSympy(rational(0)), EX.fromSympy(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])), EX.fromSympy(new Add([a, new Mul([rational(-1), c])]))]], [2, 3], EX, { fmt: 'dense' }).cancelDenom(EX.toSympy(new Expression(new Add([new Mul([a, d]), new Mul([rational(-1), b, c])])))), 0))).toBe('DomainMatrix([[EX(a*d - b*c), EX(0), EX(-b + d)], [EX(0), EX(a*d - b*c), EX(a - c)]], (2, 3), EX)');
   });

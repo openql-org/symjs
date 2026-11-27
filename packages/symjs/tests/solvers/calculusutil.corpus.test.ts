@@ -422,7 +422,7 @@ describe("sympy/calculus/tests/test_util.py", () => {
   //   raises(ValueError, lambda: not_empty_in(x))
   //   => None
   it.todo("test_not_empty_in:179");
-  it.fails("test_not_empty_in:180", () => {
+  it("test_not_empty_in:180", () => {
     const x = new Sym('x');
     expect(() => notEmptyIn(interval(rational(0), rational(1), false, false), x)).toThrow(RangeError);
   });

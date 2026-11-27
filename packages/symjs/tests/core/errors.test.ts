@@ -22,3 +22,14 @@ describe('matrix error classes (SymPy sympy.matrices.exceptions)', () => {
     expect(new sj.NonInvertibleMatrixError()).toBeInstanceOf(sj.MatrixError);
   });
 });
+
+it('retains the SymPy exception name and diagnostic on specialized errors', () => {
+  for (const ErrorClass of [sj.InconsistentAssumptions, sj.ArgumentIndexError, sj.IndexException, sj.BadArgumentsError, sj.SolveFailed, sj.NotInvertible, sj.NonlinearError]) {
+    const error = new ErrorClass('diagnostic');
+    expect(error.name).toBe(ErrorClass.name);
+    expect(error.message).toBe('diagnostic');
+  }
+  expect(new sj.NonlinearError('nonlinear')).toBeInstanceOf(RangeError);
+  expect(new sj.EvalfValueError('pole').name).toBe('ValueError');
+  expect(new sj.ReorderError('A*B', 'noncommutative').message).toBe('A*B could not be reordered: noncommutative.');
+});

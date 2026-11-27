@@ -957,13 +957,13 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
   it("test_descent:480 (6)", () => {
     expect(sympyStr(rational(931).add(rational(-570)))).toBe('361');
   });
-  it.fails("test_descent:483", () => {
+  it("test_descent:483", () => {
     expect(() => descent(rational(-1), rational(-3))).toThrow(TypeError);
   });
   it("test_descent:485", () => {
     expect(() => descent(rational(0), rational(3))).toThrow(RangeError);
   });
-  it.fails("test_descent:487", () => {
+  it("test_descent:487", () => {
     expect(() => descent(rational(4), rational(3))).toThrow(TypeError);
   });
   it("test_diophantine:508", () => {

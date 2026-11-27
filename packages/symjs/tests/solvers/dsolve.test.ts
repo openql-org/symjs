@@ -539,5 +539,9 @@ it('retains the quadrature for the independent-over-dependent substitution', () 
   const equation = parse('x*Derivative(f(x),x)+2*f(x)');
   const solution = dsolve(equation,fx,{hint:'1st_homogeneous_coeff_subs_indep_div_dep_Integral'});
   expect(String(solution)).toContain('Eq(log(f(x)), C1 + Integral(');
-  expect(() => dsolve(equation,fx,{hint:'unknown_Integral'})).toThrow(NotImplementedError);
+  expect(() => dsolve(equation,fx,{hint:'unknown_Integral'})).toThrow(RangeError);
+});
+
+it('rejects a Liouville integral hint for a first-order equation', () => {
+  expect(() => dsolve(diff(fx, x), fx, { hint: 'Liouville_Integral' })).toThrow(NotImplementedError);
 });

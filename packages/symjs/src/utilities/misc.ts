@@ -257,7 +257,7 @@ function floatInteger(f: Float): bigint | undefined {
  * @param n - The value to convert.
  * @param strict - Whether the input must already represent an integer.
  * @returns The exact integer as a bigint.
- * @throws TypeError when the value cannot be converted to an integer in the requested mode.
+ * @throws RangeError when the value cannot be converted to an integer in the requested mode.
  * @see SymPy `sympy.utilities.misc.as_int`
  * @example
  * ```ts
@@ -272,7 +272,7 @@ export function asInt(n: unknown, strict = true): bigint {
   if (!strict && typeof n === 'boolean') return n ? 1n : 0n;
   const v = !strict && n instanceof Float ? floatInteger(n) : undefined;
   if (v !== undefined) return v;
-  throw new TypeError(`${String(n)} is not an integer`);
+  throw new RangeError(`${String(n)} is not an integer`);
 }
 
 /**

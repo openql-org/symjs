@@ -92,7 +92,7 @@ describe('asInt and funcName', () => {
     expect([sj.asInt(5), sj.asInt(5n), sj.asInt(sj.Rational.of(-7)), sj.asInt(new sj.Float(2), false), sj.asInt(true, false), sj.asInt(new sj.Float(1024), false)]).toEqual([5n, 5n, -7n, 2n, 1n, 1024n]);
     expect(sj.asInt(new sj.Float(1e23), false)).toBe(99999999999999991611392n);
     expect(sj.asInt(false, false)).toBe(0n);
-    for (const bad of [() => sj.asInt(2.5), () => sj.asInt(new sj.Float(2)), () => sj.asInt(new sj.Float(2.5), false), () => sj.asInt(true), () => sj.asInt(sj.sqrt(2), false)]) expect(bad).toThrow(TypeError);
+    for (const bad of [() => sj.asInt(2.5), () => sj.asInt(new sj.Float(2)), () => sj.asInt(new sj.Float(2.5), false), () => sj.asInt(true), () => sj.asInt(sj.sqrt(2), false)]) expect(bad).toThrow(RangeError);
   });
   it('funcName', () => {
     const x = new sj.Sym('x');
@@ -119,6 +119,6 @@ describe('ordinal (SymPy ordinal)', () => {
     expect([-1, 0, 1, 2, 3, 4, 11, 12, 13, 21, 100, 101, 102, 103, 104, 111, 200].map((n) => sj.ordinal(n))).toEqual([
       '-1st', '0th', '1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '100th', '101st', '102nd', '103rd', '104th', '111th', '200th',
     ]);
-    expect(() => sj.ordinal(1.5)).toThrow(TypeError);
+    expect(() => sj.ordinal(1.5)).toThrow(RangeError);
   });
 });

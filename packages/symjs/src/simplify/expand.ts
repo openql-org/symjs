@@ -554,9 +554,17 @@ export function asRealImagExpand(e: Expr): [Expr, Expr] {
     return [add(...parts.map((p) => p[0])), add(...parts.map((p) => p[1]))];
   }
   if (isReal(e) === true) return [e, S.Zero];
-  // SymPy Mul.as_real_imag of real factors times I
-  if (e instanceof Mul && e.args.filter((a) => a === S.I).length === 1 && e.args.every((a) => a === S.I || isReal(a) === true)) {
-    return [S.Zero, mul(...e.args.filter((a) => a !== S.I))];
+  if (e instanceof Mul && e.isCommutative) {
+    const real: Expr[] = [];
+    const other: Expr[] = [];
+    for (const factor of e.args) (isReal(factor) === true ? real : other).push(factor);
+    if (real.length) {
+      const coefficient = mul(...real);
+      const remainder = mul(...other);
+      if (remainder === S.I) return [S.Zero, coefficient];
+      const [r, i] = asRealImagExpand(remainder);
+      return [mul(coefficient, r), mul(coefficient, i)];
+    }
   }
   const ex = expandMul(e);
   return [re(ex), im(ex)];

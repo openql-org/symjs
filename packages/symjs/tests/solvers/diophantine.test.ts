@@ -590,7 +590,7 @@ describe('diopSolve and the solvers of each type', () => {
     expect(de(6, 3)).toBe('(-3, -1, -1)');
     expect(de(2, 7)).toBe('(-3, -1, -1)');
     // SymPy fails with a TypeError (no square root of A modulo B)
-    expect(() => D.descent(3, -13)).toThrow(RangeError);
+    expect(() => D.descent(3, -13)).toThrow(TypeError);
     const gr = (w: bigint | sj.NoMatchResult, a: number, b: number) => show(D.gaussianReduce(w as bigint, a, b));
     expect(gr(sj.sqrtMod(19, 101), 19, 101)).toBe('(1, -4)');
     expect(gr(sj.sqrtMod(11, 14), 11, 14)).toBe('(5, 1)');

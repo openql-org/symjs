@@ -132,3 +132,11 @@ it('determines constants in implicit and underdetermined solutions', () => {
   expect([...sj.solveIcs([explicit],[fx],[C1,C2],new Map([[f(0),1]])).keys()]).toEqual([C2]);
   expect(() => sj.solveIcs([parse('Eq(f(x),C1)')],[fx],[C1],new Map([[sj.Subs(sj.derivative(fx,[[x,1]]),x,0),0]]))).toThrow(RangeError);
 });
+
+it('distinguishes unique, inconsistent and ambiguous nonlinear initial values', () => {
+  const sol = parse('Eq(f(x), C1**2 + x*C1)');
+  const solve = (atZero: number, atOne: number) => sj.solveIcs([sol], [fx], [C1], new Map([[f(0), atZero], [f(1), atOne]]));
+  expect(String(solve(4, 6).get(C1))).toBe('2');
+  expect(() => solve(4, 5)).toThrow(RangeError);
+  expect(() => sj.solveIcs([sol], [fx], [C1], new Map([[f(0), 4]]))).toThrow(sj.NotImplementedError);
+});

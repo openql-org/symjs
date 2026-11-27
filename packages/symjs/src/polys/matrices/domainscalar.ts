@@ -12,7 +12,7 @@ import { first } from '../../core/guard';
 import type { Expr, ExprLike } from '../../core/nodes';
 import { Rational } from '../../core/nodes';
 import { Domain, ZZ } from '../domains';
-import { asInt, type IntLike } from '../../ntheory/intutil';
+import { sympify } from '../../core/sympify';
 import { convertFrom, div, domainOfExprs, elemEq, elemRepr, rem } from './domainops';
 
 /**
@@ -200,8 +200,10 @@ export class DomainScalar {
    * @returns The value raised to the given exponent.
    * @see SymPy `sympy.polys.matrices.domainscalar.DomainScalar.__pow__`
    */
-  pow(exponent: IntLike): DomainScalar {
-    const n = asInt(exponent, 'exponent');
+  pow(exponent: ExprLike): DomainScalar {
+    const value = sympify(exponent);
+    if (!(value instanceof Rational && value.isInteger)) throw new TypeError('DomainScalar powers require an integer exponent');
+    const n = value.p;
     const K = this.domain;
     let result = K.one;
     let base = this.element;

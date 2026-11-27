@@ -87,7 +87,7 @@ describe("sympy/matrices/expressions/tests/test_permutation.py", () => {
   it("test_PermutationMatrix_rewrite_BlockDiagMatrix:92", () => {
     expect(sympyStr(rewrite(PermutationMatrix(new Perm([3, 4, 5, 0, 1, 2])), 'BlockDiagMatrix', { pattern: [], deep: true, hints: {} }))).toBe('Matrix([[PermutationMatrix((0 3)(1 4)(2 5))]])');
   });
-  it.fails("test_MartrixPermute_basic:100", () => {
+  it("test_MartrixPermute_basic:100", () => {
     const x = new Sym('x');
     expect(() => MatrixPermute(x, new Perm([1, 0]))).toThrow(RangeError);
   });

@@ -1199,7 +1199,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v7 = solveSystem([asEquation(at(v4.data, 0)), asEquation(at(v4.data, 1)), asEquation(at(v4.data, 2)), asEquation(at(v4.data, 3)), asEquation(at(v5.data, 0)), asEquation(at(v5.data, 1)), asEquation(at(v5.data, 2)), asEquation(at(v5.data, 3))], [v1, v3, v6, v2], { check: true, rational: true });
     expect(sympyStr(new Map<Sym, Expr>([[v1, v2], [v3, at(at(v7, 0), 1)], [v6, at(at(v7, 0), 2)]]))).toBe('{a: d, b: 0, c: 0}');
   });
-  it.fails("test_solve_Matrix:738", () => {
+  it("test_solve_Matrix:738", () => {
     const [m, n] = symbols('m n');
     expect(() => solve(MatMul(rational(2), Transpose(new MatrixSymbol('A', m, n)), MatAdd(MatMul(rational(-1), new MatrixSymbol('b', m, rational(1))), MatMul(new MatrixSymbol('A', m, n), new MatrixSymbol('x', n, rational(1))))), new MatrixSymbol('x', n, rational(1)))).toThrow(RangeError);
   });
@@ -2364,11 +2364,11 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   //   raises(ValueError, lambda: nsolve(x, (-1, 1), method='bisect'))
   //   => None
   it.todo("test_nsolve:2209");
-  it.fails("test_nsolve:2210", () => {
+  it("test_nsolve:2210", () => {
     const [x, y, z] = symbols('x y z');
     expect(() => nsolve([new Add([rational(3), x, new Mul([rational(-1), y])]), new Add([x, y]), new Add([z, new Mul([rational(-1), y])])], [x, y, z], [rational(-50), rational(50)], {})).toThrow(TypeError);
   });
-  it.fails("test_nsolve:2211", () => {
+  it("test_nsolve:2211", () => {
     const [x, y] = symbols('x y');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => nsolve([new Add([x, y]), new Add([x, new Mul([rational(-1), y])])], [0, 1])).toThrow(TypeError);

@@ -432,7 +432,7 @@ export function rsolve(fIn: ExprLike, y: Expr, init?: [ExprLike, ExprLike][]): E
     }
     const k = add(first(first(dep).args), mul(-1, n));
     // SymPy raises ValueError for a product of terms y(n + k) (nonlinear) or a shift that is not an integer
-    if (dep.length > 1 || !isIntR(k)) throw new TypeError(`rsolve: '${y.name}(${n.name} + k)' expected, got '${g.toString()}'`);
+    if (dep.length > 1 || !isIntR(k)) throw new RangeError(`rsolve: '${y.name}(${n.name} + k)' expected, got '${g.toString()}'`);
     const coeff = mul(...fs.filter((t) => t !== dep[0]));
     const key = Number(k.p);
     hPart.set(key, [...(hPart.get(key) ?? []), coeff]);
@@ -441,12 +441,12 @@ export function rsolve(fIn: ExprLike, y: Expr, init?: [ExprLike, ExprLike][]): E
   let ip = add(...iPart);
   const ipTerms = expand(ip);
   if (!isZeroE(ip) && hypersimp(ip, n) === undefined && !(ipTerms instanceof Add && ipTerms.args.every((t) => hypersimp(t, n) !== undefined))) {
-    throw new TypeError(`rsolve: the independent term should be a sum of hypergeometric functions, got '${ip.toString()}'`);
+    throw new RangeError(`rsolve: the independent term should be a sum of hypergeometric functions, got '${ip.toString()}'`);
   }
   let common: Expr = S.One;
   for (const c of H.values()) {
     const [num, den] = asNumerDenom(c);
-    if (!isPolyIn(num, n) || !isPolyIn(den, n)) throw new TypeError(`rsolve: polynomial or rational function expected, got '${c.toString()}'`);
+    if (!isPolyIn(num, n) || !isPolyIn(den, n)) throw new RangeError(`rsolve: polynomial or rational function expected, got '${c.toString()}'`);
     if (!isPolyIn(c, n)) common = polyLcm(common, den);
   }
   const [iNum, iDen] = asNumerDenom(ip);

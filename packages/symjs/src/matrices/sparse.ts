@@ -68,6 +68,8 @@ function handleCreationInputs(args: SparseMatrixArgs): { rows: number; cols: num
     return fromRows(a);
   }
   if (args.length === 3 && (args[0] === null) !== (args[1] === null)) throw new RangeError('Specify both matrix dimensions or neither');
+  const firstArg: unknown = args[0];
+  if (args.length === 2 && firstArg !== null) throw new TypeError('Two arguments require null and sparse data');
   // autosizing
   const data = args.length === 2 ? args[1] : args[2];
   const dims = args.length === 3 && args[0] !== null ? { r: args[0], c: args[1] } : undefined;

@@ -13,7 +13,7 @@ import { ExtensionExpr, Rational, S } from '../../core/nodes';
 import { sympify } from '../../core/ops';
 import { KroneckerDelta } from '../../functions/special/hyper';
 import type { DoitHints, MatArg } from './matexpr';
-import { IdentityNode, MatMulNode, MatrixElementNode, MatrixExpr, OneMatrixNode, ZeroMatrixNode, doitArg, toMatrix } from './matexpr';
+import { IdentityNode, MatMulNode, MatrixElementNode, MatrixExpr, OneMatrixNode, ZeroMatrixNode, doitArg, toExpr } from './matexpr';
 import { BlockDiagMatrixNode } from './blockmatrix';
 import { isInt, toInt } from './util';
 import { at, cast, defined, first } from '../../core/guard';
@@ -470,7 +470,8 @@ export class MatrixPermuteNode extends MatrixExpr {
    * @throws RangeError when the axis is neither zero nor one.
    */
   static create(matIn: MatArg, permIn: PermutationLike | PermutationMatrixNode, axisIn: ExprLike = 0): MatrixPermuteNode {
-    const mat = toMatrix(matIn, `${String(matIn)} must be a SymPy matrix instance.`);
+    const mat = toExpr(matIn);
+    if (!(mat instanceof MatrixExpr)) throw new RangeError(`${String(matIn)} must be a SymPy matrix instance.`);
     let perm = permIn instanceof PermutationMatrixNode ? permIn.perm : PermutationNode.from(permIn);
     const axis = sympify(axisIn);
     if (!isInt(axis) || (axis.p !== 0n && axis.p !== 1n)) throw new RangeError('The axis must be 0 or 1.');

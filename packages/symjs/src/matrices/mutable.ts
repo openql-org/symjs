@@ -7,6 +7,7 @@
  * matrix into an immutable copy, as SymPy does.
  */
 
+import { ShapeError } from '../core/errors';
 import type { Expr, ExprLike } from '../core/nodes';
 import { add, mul, sympify } from '../core/ops';
 import { sympifyMethod } from '../core/sympify';
@@ -99,7 +100,10 @@ export class MutableDenseMatrix extends Matrix {
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.copyin_matrix`
    */
   copyinMatrix(i: number, j: number, m: Matrix): void {
-    for (let r = 0; r < m.rows; r++) for (let c = 0; c < m.cols; c++) this.set(i + r, j + c, m.get(r, c));
+    const row = i < 0 ? this.rows + i : i;
+    const col = j < 0 ? this.cols + j : j;
+    if (row < 0 || col < 0 || row + m.rows > this.rows || col + m.cols > this.cols) throw new ShapeError('The source matrix does not fit the destination block');
+    for (let r = 0; r < m.rows; r++) for (let c = 0; c < m.cols; c++) this.set(row + r, col + c, m.get(r, c));
   }
   /**
    * Set every entry to v.

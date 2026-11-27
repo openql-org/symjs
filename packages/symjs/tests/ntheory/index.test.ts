@@ -85,7 +85,7 @@ describe('ntheory: more results', () => {
     expect(() => isQuadResidue(1, 0)).toThrow(RangeError);
     expect(() => polynomialCongruence(P('x*y + 1'), 5)).toThrow(RangeError);
     expect(() => polynomialCongruence(P('x/2 + 1'), 5)).toThrow(RangeError);
-    expect(() => factorint(Rational.of(1, 2))).toThrow(TypeError);
+    expect(() => factorint(Rational.of(1, 2))).toThrow(RangeError);
     expect(() => perfectPower(P('x'))).toThrow(TypeError);
   });
 

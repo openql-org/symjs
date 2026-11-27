@@ -9,6 +9,8 @@
  * and printing.
  */
 
+import { CoercionFailed } from '../polys/domains';
+import { DMRankError, DMShapeError, DMValueError } from '../polys/matrices/exceptions';
 import { Random } from '../ntheory/random';
 import { MatrixError, SympifyError } from '../core/errors';
 import { at, defined, last } from '../core/guard';
@@ -349,7 +351,7 @@ const qadd = (a: Q, b: Q): Q => qn(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
 const qsub = (a: Q, b: Q): Q => qn(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
 const qmul = (a: Q, b: Q): Q => qn(a[0] * b[0], a[1] * b[1]);
 const qdiv = (a: Q, b: Q): Q => {
-  if (b[0] === 0n) throw new MatrixError('input matrix contains linearly dependent rows');
+  if (b[0] === 0n) throw new DMRankError('input matrix contains linearly dependent rows');
   return qn(a[0] * b[1], a[1] * b[0]);
 };
 const qcmp = (a: Q, b: Q): number => {
@@ -367,10 +369,10 @@ const closestInteger = (x: Q): bigint => {
 function lllCore(M: Matrix, delta: Q, withT: boolean): [Matrix, Matrix | undefined] {
   const m = M.rows;
   const n = M.cols;
-  if (m > n) throw new RangeError('input matrix must have shape (m, n) with m <= n');
+  if (m > n) throw new DMShapeError('input matrix must have shape (m, n) with m <= n');
   const y: bigint[][] = rows(M).map((r) =>
     r.map((e) => {
-      if (!(e instanceof Rational && e.q === 1n)) throw new TypeError('input matrix domain must be ZZ');
+      if (!(e instanceof Rational && e.q === 1n)) throw new CoercionFailed('input matrix domain must be ZZ');
       return e.p;
     }),
   );
@@ -446,7 +448,7 @@ function lllCore(M: Matrix, delta: Q, withT: boolean): [Matrix, Matrix | undefin
 const deltaQ = (d: ExprLike): Q => {
   const e = sympify(d);
   if (!(e instanceof Rational)) throw new TypeError('delta must be a rational number');
-  if (e.p * 4n <= e.q || e.p >= e.q) throw new RangeError('delta must lie in range (0.25, 1)');
+  if (e.p * 4n <= e.q || e.p >= e.q) throw new DMValueError('delta must lie in range (0.25, 1)');
   return [e.p, e.q];
 };
 

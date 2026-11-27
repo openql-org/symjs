@@ -31,7 +31,7 @@ describe("doctests of sympy.matrices.sparsetools", () => {
 });
 
 describe("sympy/matrices/tests/test_sparsetools.py", () => {
-  it.fails("test_banded:46", () => {
+  it("test_banded:46", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => banded()).toThrow(TypeError);
   });

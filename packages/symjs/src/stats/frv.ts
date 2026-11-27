@@ -730,7 +730,7 @@ export class SingleFinitePSpace extends FinitePSpace {
    * @see SymPy `sympy.stats.frv.SingleFinitePSpace.pdf`
    */
   override get pdf(): Expr {
-    return this.distribution.pmf(this.symbol);
+    return this.distribution.pdf(this.symbol);
   }
   /**
    * Evaluates the probability mass function at the given expression.
@@ -740,7 +740,7 @@ export class SingleFinitePSpace extends FinitePSpace {
    * @see SymPy `sympy.stats.frv.SingleFinitePSpace.pmf`
    */
   pmf(expr: ExprLike): Expr {
-    return this.distribution.pmf(expr);
+    return this.distribution.pdf(expr);
   }
   /**
    * Lists the mass associated with each finite outcome.

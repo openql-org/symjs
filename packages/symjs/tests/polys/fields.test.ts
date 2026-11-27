@@ -198,6 +198,7 @@ describe('SymPy sparse rational function field references', () => {
     expect(() => new FracField('x y z', GF(5)).new(F.ring.zero, F.ring.groundNew(5))).toThrow(RangeError);
     expect(() => x.div(0)).toThrow(RangeError);
     expect(() => F.zero.pow(-1)).toThrow(RangeError);
+    expect(() => F.zero.pow(Rational.of(-1, 2))).toThrow(RangeError);
     expect(() => x.pow(Rational.of(1,2))).toThrow(TypeError);
     expect(() => x.div(y).toPoly()).toThrow(RangeError);
     expect(() => F.index(F.one)).toThrow(RangeError);

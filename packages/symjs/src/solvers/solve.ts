@@ -35,6 +35,7 @@ import { _linsolve } from '../polys/matrices/linsolve';
 import { linearEqToMatrix, solveAugmented } from '../matrices/linsys';
 import { luSolve } from '../matrices/linalg';
 import { Matrix } from '../matrices/matrix';
+import { MatrixSymbolNode } from '../matrices/expressions/matexpr';
 import { ExprMap } from '../core/exprmap';
 import { ordered } from '../core/match';
 import { generateBell } from '../utilities/iterables';
@@ -1231,6 +1232,7 @@ function solveSingle(e: ExprLike, x?: Expr, opts: SolveOptions = {}): Expr[] {
     }
   }
   if (x !== undefined && !(x instanceof Sym)) {
+    if (x instanceof MatrixSymbolNode && x.shape.some((d) => !(d instanceof Rational))) throw new RangeError('Cannot iterate over a matrix with symbolic dimensions');
     // solve for an expression such as f(x), Derivative(f(x), x) or x + 2: treat it as a symbol
     const t = new Dummy('t');
     const target = x;
@@ -1992,7 +1994,8 @@ export function nsolve(e: ExprLike | readonly ExprLike[], x: Sym | readonly Sym[
   if (!isOptions(opts)) throw new TypeError('nsolve: options must be an object');
   const list = (v: ExprLike | readonly ExprLike[]): v is readonly ExprLike[] => Array.isArray(v);
   if (list(e)) {
-    if (x instanceof Sym || !list(x0) || !x.length || x0.length !== x.length || e.length !== x.length) throw new RangeError('nsolve: a square system and one starting value per variable are required');
+    if (!list(x0) || (!(x instanceof Sym) && x0.length !== x.length)) throw new TypeError('nsolve requires a starting value for each unknown');
+    if (x instanceof Sym || !x.length || e.length !== x.length) throw new RangeError('nsolve: a square system and one starting value per variable are required');
     if (opts.solver === 'bisect') throw new TypeError('nsolve: bisection requires a scalar equation');
     const digits = opts.prec ?? 15;
     const equations = e.map(asEquation);

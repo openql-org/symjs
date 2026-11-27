@@ -472,14 +472,14 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Range_set:236", () => {
     expect(sympyStr(oo)).toBe('oo');
   });
-  it.fails("test_Range_set:237", () => {
+  it("test_Range_set:237", () => {
     expect(() => Range.of(S.NegativeInfinity, oo, rational(2))).toThrow(RangeError);
   });
-  it.fails("test_Range_set:238", () => {
+  it("test_Range_set:238", () => {
     const [x, y] = symbols('x y');
     expect(() => Range.of(x, pi, y)).toThrow(RangeError);
   });
-  it.fails("test_Range_set:239", () => {
+  it("test_Range_set:239", () => {
     const [x, y] = symbols('x y');
     expect(() => Range.of(x, y, rational(0))).toThrow(RangeError);
   });

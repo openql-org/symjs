@@ -99,3 +99,9 @@ it('formats finite and real domain elements using their domain representation', 
   expect(ops.elemStr(RR,new Float(3.4))).toBe('3.4');
   expect(ops.elemStr(RR,q(1))).toBe('1.0');
 });
+
+it('formats expression-domain and algebraic-field elements in their native domains', () => {
+  expect(ops.elemStr(EX, x)).toBe('EX(x)');
+  const K = QQ.algebraicField(sqrt(2));
+  expect(ops.elemStr(K, sqrt(2))).toBe(String(K.convert(sqrt(2))));
+});
