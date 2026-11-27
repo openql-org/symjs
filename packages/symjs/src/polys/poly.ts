@@ -22,7 +22,7 @@ import { add, mul, pow, sqrt, sympify } from '../core/ops';
 import { freeSymbols } from '../core/traverse';
 import { expand as expandHints, expandMul as expand } from '../simplify/expand';
 import { decomposePower, factorTerms } from '../simplify/exprtools';
-import type { PolynomialDomainOptions } from './sympoly';
+import type { Poly, PolynomialDomainOptions } from './sympoly';
 
 /**
  * Holds callbacks for rational cancellation, polynomial factorization and root finding.
@@ -38,6 +38,7 @@ export const polyHooks: {
   numericRoots?: (e: Expr, x: Sym) => Expr[];
   matchRootDomain?: (root: Expr, filter: 'Z' | 'Q' | 'I') => boolean;
   algebraicFactors?: (e: Expr, x: Sym) => readonly [Expr, number][];
+  isPoly?: (v: unknown) => v is Poly;
 } = {};
 const cancel = (e: Expr): Expr => defined(polyHooks.cancel, 'cancel hook')(e);
 /** factor, registered by polys/sympoly (loaded with this module by every entry point). */
@@ -371,6 +372,14 @@ export function rootsDict(ex: ExprLike, x: Sym, opts: RootOptions & { multiple?:
   return ordered([...m.keys()]).flatMap((r) => Array.from({ length: getOrThrow(m, r) }, () => r));
 }
 
+/** A `Poly` as its expression and its generator (SymPy `roots(Poly)`), or an expression without a generator. */
+function rootsInput(ex: ExprLike | Poly): [ExprLike, Sym | undefined] {
+  const isPoly = defined(polyHooks.isPoly, 'Poly hook');
+  if (!isPoly(ex)) return [ex, undefined];
+  if (ex.gens.length !== 1 || !(ex.gen instanceof Sym)) throw new PolynomialError('roots requires a univariate polynomial in a symbol');
+  return [ex.asExpr(), ex.gen];
+}
+
 /** The generator of a polynomial in one generator (SymPy roots without a generator). */
 function onlyGenerator(ex: ExprLike): Sym {
   const free = [...sympify(ex).freeSymbols()];
@@ -384,7 +393,7 @@ function onlyGenerator(ex: ExprLike): Sym {
  * multiplicities. Roots that have no expression in radicals are left out (see
  * `CRootOf` and `nroots` for them).
  *
- * @param ex - The polynomial.
+ * @param ex - The polynomial: an expression, or a `Poly` in one generator.
  * @param x - The variable.
  * @param opts - `multiple` gives a list with each root repeated by its
  *   multiplicity; `skipQuintic` leaves out the roots of irreducible factors of
@@ -395,10 +404,11 @@ function onlyGenerator(ex: ExprLike): Sym {
  * @throws UnsolvableFactorError with `strict` when some roots have no expression in radicals.
  * @example
  * ```ts
- * import { ex, roots, symbols } from '@symjs/symjs';
+ * import { Poly, ex, roots, symbols } from '@symjs/symjs';
  *
  * const [x] = symbols('x');
  * roots(ex`x**2 - 1`, x); // => {-1: 1, 1: 1}
+ * roots(Poly.from(ex`x**2 - y**2`, [x])); // => {-y: 1, y: 1}
  * roots(ex`x**2 - y`, x); // => {-sqrt(y): 1, sqrt(y): 1}
  * roots(ex`(x - 1)**3`, x); // => {1: 3}
  * roots(ex`(x - 1)*(x**5 - x + 1)`, x); // => {1: 1}
@@ -406,27 +416,27 @@ function onlyGenerator(ex: ExprLike): Sym {
  * roots(ex`x**2 - 1`, x, { multiple: true }); // => [-1, 1]
  * ```
  */
-export function rootsInRadicals(ex: ExprLike, x: Sym | undefined, opts: RootOptions & { multiple: true }): Expr[];
+export function rootsInRadicals(ex: ExprLike | Poly, x: Sym | undefined, opts: RootOptions & { multiple: true }): Expr[];
 /**
  * The roots of a univariate polynomial in radicals with their multiplicities, its generator found as
  * in SymPy's `roots(f)`.
  *
- * @param ex - A polynomial expression in one generator.
+ * @param ex - A polynomial expression or a `Poly` in one generator.
  * @param opts - Controls `multiple` (multiple).
  * @throws PolynomialError when the expression is not a polynomial in exactly one generator.
  * @see SymPy `sympy.polys.polyroots.roots`
  */
-export function rootsInRadicals(ex: ExprLike, opts: RootOptions & { multiple: true }): Expr[];
+export function rootsInRadicals(ex: ExprLike | Poly, opts: RootOptions & { multiple: true }): Expr[];
 /**
  * The roots of a univariate polynomial in radicals with their multiplicities, its generator found as
  * in SymPy's `roots(f)`.
  *
- * @param ex - A polynomial expression in one generator.
+ * @param ex - A polynomial expression or a `Poly` in one generator.
  * @param opts - Controls `multiple` (multiple).
  * @throws PolynomialError when the expression is not a polynomial in exactly one generator.
  * @see SymPy `sympy.polys.polyroots.roots`
  */
-export function rootsInRadicals(ex: ExprLike, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
+export function rootsInRadicals(ex: ExprLike | Poly, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
 /**
  * The roots of a univariate polynomial in radicals, with their
  * multiplicities. Roots that have no expression in radicals are left out (see
@@ -437,14 +447,15 @@ export function rootsInRadicals(ex: ExprLike, opts?: RootOptions & { multiple?: 
  * @param opts - Controls `multiple` (multiple).
  * @see SymPy `sympy.polys.polyroots.roots`
  */
-export function rootsInRadicals(ex: ExprLike, x?: Sym, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
-export function rootsInRadicals(ex: ExprLike, xOrOpts?: Sym | (RootOptions & { multiple?: boolean }), optsIn: RootOptions & { multiple?: boolean } = {}): ExprMap<number> | Expr[] {
-  const x = xOrOpts instanceof Sym ? xOrOpts : onlyGenerator(ex);
+export function rootsInRadicals(ex: ExprLike | Poly, x?: Sym, opts?: RootOptions & { multiple?: false }): ExprMap<number>;
+export function rootsInRadicals(ex: ExprLike | Poly, xOrOpts?: Sym | (RootOptions & { multiple?: boolean }), optsIn: RootOptions & { multiple?: boolean } = {}): ExprMap<number> | Expr[] {
+  const [e, gen] = rootsInput(ex);
+  const x = xOrOpts instanceof Sym ? xOrOpts : gen ?? onlyGenerator(e);
   const opts = xOrOpts instanceof Sym || xOrOpts === undefined ? optsIn : xOrOpts;
   // SymPy roots leaves out the factors without roots in radicals (strict raises instead)
   const { multiple, ...rest } = opts;
   const options: FindRootOptions = { ...rest, omitUnsolvable: true };
-  return multiple === true ? rootsDict(ex, x, { ...options, multiple: true }) : rootsDict(ex, x, options);
+  return multiple === true ? rootsDict(e, x, { ...options, multiple: true }) : rootsDict(e, x, options);
 }
 
 /** Roots repeated by multiplicity (the list form used internally). */

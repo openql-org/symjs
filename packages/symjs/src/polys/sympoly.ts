@@ -4572,6 +4572,7 @@ export function sqfNorm(fIn: ExprLike, x: Sym, extension: readonly Expr[]): [num
 
 impl.factor = (e) => factor(e);
 polyHooks.factorList = (e) => factorListInt(e);
+polyHooks.isPoly = (v): v is Poly => v instanceof Poly;
 polyHooks.numericRoots = (e, x) => defined(rootHooks.nroots, 'numeric roots')(Poly.from(e, [x]), 15);
 polyHooks.algebraicFactors = (e, x) => {
   try {

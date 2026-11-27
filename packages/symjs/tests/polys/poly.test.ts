@@ -407,4 +407,10 @@ describe('roots leaves out the factors without roots in radicals (SymPy roots)',
   it('throws UnsolvableFactorError with strict', () => {
     expect(() => roots(sj.ex`(x - 1)*(x**5 - x + 1)`, x, { strict: true })).toThrow(sj.UnsolvableFactorError);
   });
+  it('takes a Poly in one symbol, as SymPy roots(Poly)', () => {
+    const [y] = symbols('y');
+    expect([...roots(sj.Poly.from(sj.ex`2*${x}**3 - 16*${y}**3`, [x])).keys()].map(String)).toContain('2*y');
+    expect(roots(sj.Poly.from(sj.ex`${x}**2 - 1`, [x]), { multiple: true }).map(String)).toEqual(['-1', '1']);
+    expect(() => roots(sj.Poly.from(sj.ex`${x}*${y}`, [x, y]))).toThrow(sj.PolynomialError);
+  });
 });
