@@ -1,5 +1,6 @@
 node_modules
 dist
+examples
 coverage
 *.tsbuildinfo
 /tools/sympy-corpus/compat/results/
