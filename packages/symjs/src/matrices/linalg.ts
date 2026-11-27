@@ -1457,6 +1457,7 @@ export function rotGivens(i: number, j: number, theta: ExprLike, dim = 3): Matri
  * @param eigenvalue - The eigenvalue along the diagonal.
  * @param band - The side of the diagonal on which the ones appear.
  * @returns A Jordan block.
+ * @throws RangeError when the eigenvalue is missing.
  * @see SymPy `sympy.matrices.matrixbase.MatrixBase.jordan_block`
  * @remarks SymPy prints this result as `Matrix([[x, 1, 0, 0], [0, x, 1, 0], [0, 0, x, 1], [0, 0, 0, x]])`.
  * @example
@@ -1471,8 +1472,14 @@ export function rotGivens(i: number, j: number, theta: ExprLike, dim = 3): Matri
  * //   [0, 0, 0, x]])
  * ```
  */
-export function jordanBlock(size: number, eigenvalue: ExprLike, band: 'upper' | 'lower' = 'upper'): Matrix {
+export function jordanBlock(size: number, eigenvalue: ExprLike, band?: 'upper' | 'lower'): Matrix;
+export function jordanBlock(size: number, eigenvalue: ExprLike | null | undefined, band: 'upper' | 'lower' = 'upper'): Matrix {
+  if (eigenvalue === undefined || eigenvalue === null) throw new RangeError('Must supply an eigenvalue');
   return Matrix.fromFunction(size, size, (i, j) => (i === j ? eigenvalue : band === 'upper' ? (j === i + 1 ? 1 : 0) : i === j + 1 ? 1 : 0));
+}
+
+function hasAllCoeffs(value: unknown): value is { allCoeffs(): Expr[]; toString(): string; isUnivariate?: boolean } {
+  return typeof value === 'object' && value !== null && 'allCoeffs' in value && typeof value.allCoeffs === 'function';
 }
 
 /**
@@ -1480,7 +1487,7 @@ export function jordanBlock(size: number, eigenvalue: ExprLike, band: 'upper' | 
  * given as a Poly or by its coefficients (highest first).
  * @param p - The monic polynomial or its coefficients in descending order.
  * @returns The resulting matrix.
- * @throws RangeError when the polynomial is not monic.
+ * @throws RangeError when the input does not represent a monic univariate polynomial of positive degree.
  * @see SymPy `sympy.matrices.matrixbase.MatrixBase.companion`
  * @example
  * ```ts
@@ -1491,8 +1498,15 @@ export function jordanBlock(size: number, eigenvalue: ExprLike, band: 'upper' | 
  * ```
  */
 export function companion(p: readonly Expr[] | { allCoeffs(): Expr[]; toString(): string }): Matrix {
-  if ('isUnivariate' in p && p.isUnivariate === false) throw new RangeError(`${String(p)} must be a univariate polynomial.`);
-  const coeffs = 'allCoeffs' in p ? p.allCoeffs() : p;
+  let coeffs: readonly Expr[];
+  if (hasAllCoeffs(p)) {
+    if (p.isUnivariate === false) throw new RangeError(`${String(p)} must be a univariate polynomial.`);
+    coeffs = p.allCoeffs();
+  } else if (Array.isArray(p)) {
+    coeffs = p;
+  } else {
+    throw new RangeError(`${String(p)} must be a Poly instance.`);
+  }
   if (coeffs.length < 2 || !(first(coeffs) instanceof Rational && first(coeffs).equals(1))) throw new RangeError(`${String(p)} must be a monic polynomial.`);
   const n = coeffs.length - 1;
   return Matrix.fromFunction(n, n, (i, j) => (j === n - 1 ? mul(-1, at(coeffs, n - i)) : i === j + 1 ? 1 : 0));

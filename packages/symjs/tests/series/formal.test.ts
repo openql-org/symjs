@@ -47,6 +47,12 @@ describe('fps without a variable', () => {
 
 describe('formal power series operations', () => {
   const f = (e: string, x0: unknown = 0) => sj.fps(P(e), x, x0 as number);
+  it('accepts exact integer truncation orders', () => {
+    const series = f('log(1+x)');
+    expect(series.truncate(sj.rational(4)).equals(series.truncate(4))).toBe(true);
+    expect(series.polynomial(4n).equals(series.polynomial(4))).toBe(true);
+    expect(() => series.polynomial(sj.rational(1, 2))).toThrow(TypeError);
+  });
   it('shares SeriesBase indexing, including zero terms, and rebuilds expressions', () => {
     const series = f('sin(x)');
     expect(series).toBeInstanceOf(sj.SeriesBase);

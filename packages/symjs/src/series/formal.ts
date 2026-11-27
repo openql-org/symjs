@@ -108,6 +108,14 @@ export function rationalAlgorithm(f: ExprLike, x: Sym, k: Sym, order = 4, full =
   return NoMatch;
 }
 
+function seriesIndex(value: ExprLike): number {
+  const index = sympify(value);
+  if (!(index instanceof Rational) || !index.isInteger || !Number.isSafeInteger(Number(index.p))) {
+    throw new TypeError('formal power series index must be a safe integer');
+  }
+  return Number(index.p);
+}
+
 const isZeroExpr = (e: Expr): boolean => e instanceof Rational && e.isZero;
 
 /**
@@ -339,10 +347,7 @@ export class FormalPowerSeries extends SeriesBase {
 
   /** The term of order k, retaining zero terms and the independent part at zero. */
   protected override evalTerm(pt: Expr): Expr {
-    if (!(pt instanceof Rational) || !pt.isInteger || !Number.isSafeInteger(Number(pt.p))) {
-      throw new TypeError('formal power series term index must be a safe integer');
-    }
-    const k = Number(pt.p);
+    const k = seriesIndex(pt);
     const lower = new Set(k === 0 ? [] : seriesTerms(this.core, this.x, this.x0, k, this.direction).terms.map((t) => t.key));
     return add(...seriesTerms(this.core, this.x, this.x0, k + 1, this.direction).terms.filter((t) => !lower.has(t.key)).map((t) => this.withSymb(t)));
   }
@@ -378,11 +383,12 @@ export class FormalPowerSeries extends SeriesBase {
   /**
    * Truncates the series at the requested order about the expansion point.
    *
-   * @param n - Truncation order.
+   * @param order - Integer truncation order.
    * @returns The truncated expansion.
    * @see SymPy `sympy.series.formal.FormalPowerSeries.truncate`
    */
-  truncate(n = 6): Expr {
+  truncate(order: number | bigint | Rational = 6): Expr {
+    const n = seriesIndex(order);
     if (this.symb.key === S.One.key) {
       const s = series(this.fn, this.x, this.x0, n, this.direction, { algebraic: true });
       if (this.x0 === S.NegativeInfinity) {
@@ -408,11 +414,12 @@ export class FormalPowerSeries extends SeriesBase {
   /**
    * Truncates the series and drops the asymptotic order term.
    *
-   * @param n - Truncation order.
+   * @param order - Integer truncation order.
    * @returns The truncated polynomial.
    * @see SymPy `sympy.series.formal.FormalPowerSeries.polynomial`
    */
-  polynomial(n = 6): Expr {
+  polynomial(order: number | bigint | Rational = 6): Expr {
+    const n = seriesIndex(order);
     return add(...seriesTerms(this.core, this.x, this.x0, n, this.direction).terms.map((t) => this.withSymb(t)));
   }
   /** A term times the symbolic factor, with the powers of x combined (x**2*x**n = x**(n + 2)). */
