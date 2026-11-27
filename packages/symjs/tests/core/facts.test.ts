@@ -48,3 +48,14 @@ it('compiles implications and equivalences and rejects contradictory fact chains
   expect(() => new FactRules('a -> b xor c')).toThrow(RangeError);
   expect(() => new FactRules('a != b')).toThrow(RangeError);
 });
+
+it('closes implication chains and attaches only compatible conjunctions', () => {
+  const alpha = new Map([['x', new Set(['a', 'b'])], ['c', new Set(['d'])]]);
+  const routes = FactRules.applyBetaToAlphaRoute(alpha, [
+    [['c', 'd'], 'e'], [['a', 'b'], 'c'], [['a', '!b'], 'z'], [['a', 'y'], '!b'], [['a', 'y'], 'z'],
+  ]);
+  expect(routes.get('x')).toEqual([new Set(['a', 'b', 'c', 'd', 'e']), [4]]);
+  expect(routes.get('a')).toEqual([new Set(), [1, 2, 3, 4]]);
+  expect(routes.get('c')).toEqual([new Set(['d', 'e']), []]);
+  expect(alpha.get('x')).toEqual(new Set(['a', 'b']));
+});

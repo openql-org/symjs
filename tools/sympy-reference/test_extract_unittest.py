@@ -137,6 +137,19 @@ def test_Function():
         self.assertTrue(unit.ported_function_case(case))
         self.assertFalse(unit.ported_function_case({**case, "test": "test_other"}))
 
+    def test_latex_of_unapplied_function_subclass(self):
+        source = r"""from sympy import Symbol, gamma, latex
+def test_print():
+    class mygamma(gamma):
+        pass
+    assert latex(mygamma) == r"\operatorname{mygamma}"
+    assert latex(mygamma(Symbol('x'))) == r"\operatorname{mygamma}{\left(x \right)}"
+"""
+        cases, _, _ = unit.execute_source(source, "sympy.printing.tests.test_latex", "printing", "test_latex.py", 5)
+        self.assertEqual(cases[0]["args"], [{"t": "FnClass", "name": "mygamma"}])
+        self.assertNotIn("exclusion", cases[0])
+        self.assertIn("exclusion", cases[1])
+
     def test_refresh_state_preserves_unrelated_records_and_records_exclusions(self):
         original = {"module": "sympy.core.tests.test_function", "category": "core",
                     "test": "test_custom", "line": 1, "src": "assert f(x).diff(x) == 1",

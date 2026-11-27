@@ -29,6 +29,16 @@ import { greekUnicode, splitSuperSub } from './pretty/symbology';
 
 /** An XML element of the MathML output; text children are written as they are (SymPy's raw text nodes). */
 export class MathMLElement {
+  /**
+   * Creates an unescaped MathML text node with the DOM text accessors.
+   *
+   * @param data - Text or entity references to write verbatim.
+   * @returns The text node.
+   * @see SymPy `sympy.printing.mathml.MathMLPrinterBase`
+   */
+  static createTextNode(data: string): { readonly data: string; readonly nodeValue: string } {
+    return { data, get nodeValue() { return data; } };
+  }
   /** The XML attributes of this MathML element. */
   readonly attributes: [string, string][] = [];
   /** The child nodes in document order. */
@@ -47,8 +57,8 @@ export class MathMLElement {
    * @param children - The child nodes to append in order.
    * @returns This instance.
    */
-  append(...children: (MathMLElement | string)[]): this {
-    this.children.push(...children);
+  append(...children: (MathMLElement | string | ReturnType<typeof MathMLElement.createTextNode>)[]): this {
+    this.children.push(...children.map(child => typeof child === 'object' && 'data' in child ? child.data : child));
     return this;
   }
   /**
@@ -162,6 +172,8 @@ export interface MathMLMatrix {
 /** What the MathML printers print: expressions (numbers are sympified), matrices and lists. */
 export type MathMLPrintable = Expr | number | bigint | boolean | MathMLMatrix | readonly MathMLPrintable[];
 
+const hasExplicitMatrix = (e: ExtensionExpr): e is ExtensionExpr & { readonly matrix: MathMLMatrix } => e.name === 'ImmutableDenseMatrix' && 'matrix' in e;
+
 const isList = (v: MathMLPrintable): v is readonly MathMLPrintable[] => Array.isArray(v);
 
 // ---------------------------------------------------------------------------
@@ -202,8 +214,7 @@ function integralLimits(e: Integral): [Expr, Expr[][]] {
   const limits: Expr[][] = [];
   let cur: Expr = e;
   while (cur instanceof Integral) {
-    const lim = cur.limits;
-    limits.push(lim ? [cur.variable, ...lim] : [cur.variable]);
+    limits.push(cur.args.slice(1));
     cur = cur.integrand;
   }
   return [cur, limits.reverse()];
@@ -583,6 +594,9 @@ class PresentationPrinter {
         return el('mrow', mo('('), v, mo('&#x21A6;'), this.expr(at(e.args, e.args.length - 1)), mo(')'));
       }
       if (e.name === 'MatrixSymbol') return this.symbol(str(e), this.s.matSymbolStyle);
+      if (e.name === 'Contains') return el('mrow', this.expr(at(e.args, 0)), mo('&#x2208;'), this.expr(at(e.args, 1)));
+      if (e.name === 'AccumBounds') return el('mrow', mo('⟨'), this.expr(at(e.args, 0)), mo(','), this.expr(at(e.args, 1)), mo('⟩'));
+      if (hasExplicitMatrix(e)) return this.matrix(e.matrix);
       const m = this.matrixExpr(e);
       if (m) return m;
     }
@@ -608,6 +622,8 @@ class PresentationPrinter {
       return row;
     };
     switch (e.name) {
+      case 'Determinant':
+        return el('mrow', mo('|'), this.expr(a0()), mo('|'));
       case 'Transpose':
         return el('msup', base(a0()), mo('T'));
       case 'Adjoint':
@@ -745,7 +761,9 @@ class PresentationPrinter {
     else {
       for (const lim of [...limits].reverse()) {
         const sign = mo('&#x222B;');
-        row.append(lim.length === 3 ? el('msubsup', sign, this.expr(at(lim, 1)), this.expr(at(lim, 2))) : sign);
+        if (lim.length === 3) row.append(el('msubsup', sign, this.expr(at(lim, 1)), this.expr(at(lim, 2))));
+        else if (lim.length === 2) row.append(el('msup', sign, this.expr(at(lim, 1))));
+        else row.append(sign);
       }
     }
     row.append(this.parenthesize(f, PREC.MUL, true));
@@ -863,6 +881,7 @@ class PresentationPrinter {
     if (named !== undefined) return mi(named).set('mathvariant', 'normal');
     if (cls === 'Naturals0') return el('msub', mi('&#x2115;').set('mathvariant', 'normal'), this.expr(Rational.of(0n)));
     if (cls === 'EmptySet') return mo('&#x2205;');
+    if (cls === 'UniversalSet') return mo('&#x1D54C;');
     if (cls === 'Interval') {
       const open = (k: number): boolean => {
         const x = e.args[k];
@@ -1000,7 +1019,7 @@ export class MathMLPresentationPrinter {
    * @returns The formatted text.
    * @see SymPy `sympy.printing.mathml.MathMLPresentationPrinter.doprint`
    */
-  doprint(expr: MathMLPrintable): string {
-    return mathml(expr, { ...this.settings, printer: 'presentation' });
+  doprint(expr: MathMLPrintable | null): string {
+    return expr === null ? mi('None').toxml() : mathml(expr, { ...this.settings, printer: 'presentation' });
   }
 }

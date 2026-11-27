@@ -279,6 +279,11 @@ function recognizeMatrixProduct(args: Expr[]): Expr {
   return new ArrayTensorProduct(...arrays).doit();
 }
 
+function isSingletonUnit(expr: Expr): boolean {
+  const value = expr instanceof DiagMatrixNode ? expr.vector : expr;
+  return value instanceof IdentityNode && value.rows.equals(1) || value instanceof OneArray && value.shape.every(d => d.equals(1));
+}
+
 /** Remove singleton axes after all contractions and permutations have been recognized. */
 function squeeze(expr: Expr): [Expr, number[]] {
   if (expr instanceof ArrayDiagonal) {
@@ -298,6 +303,15 @@ function squeeze(expr: Expr): [Expr, number[]] {
   if (expr instanceof ArrayContraction && expr.expr instanceof ArrayTensorProduct) {
     const product = expr.expr, factors = labeledFactors(product, expr.contractionIndices);
     const free = remainingAxes(getRank(product), expr.contractionIndices);
+    // Summing over a singleton unit contributes a factor of one. Keep the
+    // surviving free labels so an enclosing permutation can drop its axes.
+    const retained = factors.filter(f => !isSingletonUnit(f.value));
+    if (retained.length !== factors.length) {
+      const axes = new Set(retained.flatMap(f => f.axes));
+      const kept = free.filter(v => axes.has(v));
+      const [value, order] = squeeze(recognizeMatrix(assemble(retained, kept)));
+      return [value, order.map(i => free.indexOf(at(kept, i)))];
+    }
     for (const g of expr.contractionIndices) {
       const label = first(g);
       const ends = factors.filter((f) => f.value instanceof IdentityNode && f.axes.includes(label) && f.axes.some((v) => free.includes(v)));
@@ -318,7 +332,7 @@ function squeeze(expr: Expr): [Expr, number[]] {
   const blocks = factorBlocks(expr);
   for (const [i, mat] of expr.args.entries()) {
     const block = at(blocks, i);
-    if (mat instanceof OneArray && mat.shape.every((d) => d.equals(1)) || mat instanceof IdentityNode && mat.rows.equals(1)) continue;
+    if (isSingletonUnit(mat)) continue;
     const prev = factors.at(-1);
     if (mat instanceof MatrixExpr && prev?.value instanceof MatrixExpr && mat.shape.some((d) => d.equals(1)) && prev.value.shape.some((d) => d.equals(1))) {
       const left = prev.value;

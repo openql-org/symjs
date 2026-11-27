@@ -84,6 +84,7 @@ describe('DifferentialExtension', () => {
     expect(String(d2)).toBe("DifferentialExtension({fa=Poly(x*t1, t1, domain='ZZ[x]'), fd=Poly(1, t1, domain='ZZ'), D=[Poly(1, x, domain='ZZ'), Poly(t0, t0, domain='ZZ'), Poly(t0/(t0 + 1), t1, domain='ZZ(t0)')]})");
   });
   it('a manual extension (SymPy test_DifferentialExtension_extension_flag)', () => {
+    expect(new DifferentialExtension({ D: [P('1', x)] }, undefined, { dummy: true }).dummy).toBe(true);
     const de = new DifferentialExtension({ D: [P('1', x), P('t')] });
     expect([E(de.d), de.t.name, de.level, de.cases, de.x.name, de.case]).toEqual(['t', 't', -1, ['base', 'exp'], 'x', 'exp']);
     expect(() => new DifferentialExtension(parse('x'))).toThrow();

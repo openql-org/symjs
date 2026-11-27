@@ -21,6 +21,20 @@ describe('Monomial', () => {
     expect(() => m.pow(-1)).toThrow(RangeError);
     expect(() => m.pow(0.5)).toThrow(RangeError);
   });
+  it('divides exponent vectors and preserves generators', () => {
+    const m = new sj.Monomial([3, 4], [x, y]);
+    expect(m.div(new sj.Monomial([1, 4])).gens).toEqual([x, y]);
+    expect(m.div([0, 3]).exponents).toEqual([3, 1]);
+    expect(() => m.div([4, 0])).toThrow(sj.ExactQuotientFailed);
+    // @ts-expect-error SymPy refuses a scalar divisor.
+    expect(() => m.div(2)).toThrow(sj.NotImplementedError);
+    // @ts-expect-error A scalar has no exponent vector.
+    expect(() => m.mul(1)).toThrow(sj.NotImplementedError);
+    for (const operation of ['gcd', 'lcm'] as const) {
+      // @ts-expect-error A scalar has no exponent vector.
+      expect(() => m[operation](3)).toThrow(TypeError);
+    }
+  });
   it('operations zip the exponent tuples like SymPy', () => {
     const m = new sj.Monomial([1, 2]);
     expect(String(m.asExpr(x, y))).toBe('x*y**2');

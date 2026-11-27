@@ -866,6 +866,83 @@ def _ser(o):
     def public_object(name, *args):
         return {"t": "PublicObject", "cls": name, "args": [ser(a) for a in args]}
 
+    from sympy.plotting.intervalmath import interval
+    if isinstance(o, interval):
+        # The interval API uses double endpoints, including unbounded intervals.
+        return {"t": "PlotInterval", "start": repr(float(o.start)), "end": repr(float(o.end)),
+                "valid": o.is_valid}
+
+    from sympy.plotting.experimental_lambdify import Lambdifier
+    if isinstance(o, Lambdifier):
+        params = [sympy.Symbol(n) for n in inspect.signature(o.lambda_func).parameters]
+        try:
+            expr = o(*params)
+        except Exception:
+            raise Unsupported("non-symbolic plotting callable") from None
+        if not isinstance(expr, Basic):
+            raise Unsupported("non-symbolic plotting callable")
+        return {"t": "PlotLambda", "params": [ser(p) for p in params], "body": ser(expr)}
+
+    from sympy.plotting.series import LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries
+    if type(o) in (LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries):
+        exprs = (o.expr,) if isinstance(o, LineOver1DRangeSeries) else o.expr
+        keys = ("n", "xscale", "yscale", "zscale", "params", "rendering_kw", "adaptive", "depth",
+                "only_integers", "use_cm", "is_polar", "is_point", "is_filled", "show_in_legend",
+                "steps", "detect_poles", "eps", "exclude", "unwrap", "line_color", "color_func",
+                "tx", "ty", "tz", "tp", "_return", "_force_real_eval")
+        options = {k.lstrip("_"): ser(getattr(o, k)) for k in keys if getattr(o, k, None) is not None}
+        return {"t": "PlotLineSeries", "cls": type(o).__name__, "exprs": [ser_plot_expression(e) for e in exprs],
+                "range": [ser(v) for v in o.ranges[0]],
+                "label": None if o.get_label(False) == str(o.var if len(exprs) > 1 and o.use_cm else o.expr) else o.get_label(False),
+                "options": options, "poles": [float(p) for p in o.poles_locations]}
+
+    from sympy.printing.mathml import MathMLContentPrinter, MathMLPresentationPrinter
+    if isinstance(o, (MathMLContentPrinter, MathMLPresentationPrinter)):
+        options = {k: ser(v) for k, v in o._settings.items() if v != o._default_settings[k]}
+        return {"t": "MathMLPrinter", "cls": type(o).__name__, "settings": options}
+    if (type(o).__module__, type(o).__qualname__) == (
+            "sympy.printing.mathml", "MathMLPrinterBase.__init__.<locals>.RawText"):
+        return {"t": "MathMLText", "data": o.data}
+
+    from sympy.polys.polyoptions import Options, OptionType
+    if isinstance(o, OptionType) and Options.__options__.get(o.option) is o:
+        return {"t": "PolyOption", "name": o.option}
+    from sympy.polys.monomials import Monomial
+    if isinstance(o, Monomial):
+        return {"t": "Monomial", "exponents": list(map(int, o.exponents)), "gens": [ser(g) for g in o.gens or ()]}
+    from sympy.polys.polyclasses import DMF
+    if isinstance(o, DMF):
+        return {"t": "DMF", "num": ser(o.num), "den": ser(o.den), "domain": ser(o.dom), "level": o.lev}
+
+    from sympy.core.logic import And as FactAnd, Or as FactOr, Not as FactNot
+    if isinstance(o, (FactAnd, FactOr, FactNot)):
+        return {"t": "FactLogic", "op": type(o).__name__, "args": [ser(a) for a in o.args]}
+
+    from sympy.categories.diagram_drawing import _GrowableGrid
+    if isinstance(o, _GrowableGrid):
+        return {"t": "GrowableGrid", "width": o.width,
+                "cells": [[ser(o[i, j]) for j in range(o.width)] for i in range(o.height)]}
+
+    from sympy.integrals.risch import DifferentialExtension
+    if isinstance(o, DifferentialExtension):
+        # A manual extension may have no integrand. Snapshot its actual tower
+        # and cursor, including substitutions accumulated during integration.
+        def poly(p):
+            return {"gen": ser(p.gen), "coeffs": [ser(c) for c in reversed(p.all_coeffs())]}
+        funcs = [f if isinstance(f, sympy.Lambda) else sympy.Lambda(o.x, f(o.x))
+                 for f in o.Tfuncs or ()]
+        state = {"t": "DifferentialExtension", "x": ser(o.x), "T": [ser(x) for x in o.T],
+                 "D": [poly(p) for p in o.D], "level": o.level, "dummy": bool(o.dummy),
+                 "exts": [k or "none" for k in o.exts or ()],
+                 "extargs": [ser(x if x is not None else sympy.S.Zero) for x in o.extargs or ()],
+                 "Tfuncs": [ser(f) for f in funcs],
+                 "backsubs": [[ser(a), ser(b)] for a, b in o.backsubs or ()]}
+        for key in ("f", "newf", "fa", "fd"):
+            value = getattr(o, key)
+            if value is not None:
+                state[key] = poly(value) if key in ("fa", "fd") else ser(value)
+        return state
+
     from sympy.tensor.toperators import PartialDerivative
     from sympy.polys.polymatrix import MutablePolyDenseMatrix
     from sympy.polys.multivariate_resultants import DixonResultant, MacaulayResultant
@@ -1127,7 +1204,7 @@ def _ser(o):
         return {"t": "ArraySymbol", "name": str(o.name), "shape": [ser(d) for d in o.shape]}
     if isinstance(o, _AE.ArrayElement):
         return {"t": "ArrayElement", "parent": ser(o.name), "indices": [ser(i) for i in o.indices]}
-    if isinstance(o, (_AE.ArrayTensorProduct, _AE.ArrayAdd, _AE.ZeroArray)):
+    if isinstance(o, (_AE.ArrayTensorProduct, _AE.ArrayAdd, _AE.ZeroArray, _AE.OneArray)):
         return {"t": "ArrayExpression", "cls": type(o).__name__, "args": [ser(a) for a in o.args]}
     if isinstance(o, (_AE.ArrayContraction, _AE.ArrayDiagonal)):
         return {"t": "ArrayAxes", "cls": type(o).__name__, "expr": ser(o.expr), "axes": [list(map(int, g)) for g in o.args[1:]]}
@@ -1158,9 +1235,14 @@ def _ser(o):
     if isinstance(o, _TE):
         return {"t": "TensorElement", "expr": ser(o.expr), "indexMap": ser(dict(o.index_map))}
     if isinstance(o, _TIT):
-        if o.args[4] != 1 or str(o.args[5]) != 'metric':
-            raise Unsupported('TensorIndexType with a non-default metric')
-        return {"t": "TensorIndexType", "name": o.name, "dim": ser(o.dim), "dummyName": o.dummy_name}
+        tree = {"t": "TensorIndexType", "name": o.name, "dim": ser(o.dim), "dummyName": o.dummy_name}
+        if o.args[3] != o.dim:
+            tree["epsDim"] = ser(o.args[3])
+        if o.args[4] != 1:
+            tree["metricSymmetry"] = None if o.args[4] is None else int(o.args[4])
+        if str(o.args[5]) != "metric":
+            tree["metricName"] = str(o.args[5])
+        return tree
     if isinstance(o, _TI):
         return {"t": "TensorIndex", "name": o.name, "type": ser(o.tensor_index_type), "up": bool(o.is_up)}
     if isinstance(o, _TS):
@@ -1170,9 +1252,14 @@ def _ser(o):
         # a general slot symmetry by its base and strong generating set
         return {"t": "TensorSymmetry", "base": [int(b) for b in o.base], "generators": [ser(g) for g in o.generators]}
     if isinstance(o, _TH):
+        head = {"t": "TensorHead", "name": o.name, "types": [ser(t) for t in o.index_types], "symmetry": ser(o.symmetry)}
         if o.comm != 0:
-            raise Unsupported('Noncommuting tensor heads')
-        return {"t": "TensorHead", "name": o.name, "types": [ser(t) for t in o.index_types], "symmetry": ser(o.symmetry)}
+            from sympy.tensor.tensor import TensorManager
+            head["comm"] = ser(o.args[3])
+            if o.comm > 2:
+                head["rules"] = [[ser(symbol), TensorManager.get_comm(o.comm, group)]
+                                 for symbol, group in TensorManager._comm_symbols2i.items()]
+        return head
     if isinstance(o, _Tensor):
         return {"t": "Tensor", "head": ser(o.component), "indices": [ser(i) for i in o.get_indices()]}
     if isinstance(o, _TensMul):
@@ -1376,7 +1463,8 @@ def _ser(o):
                 # zeta or theta): the field is rebuilt from the polynomial
                 d.update(minpoly=ser(o.ext.minpoly_of_element()), alias=str(o.ext.alias) if o.ext.is_aliased else None)
         elif o.is_PolynomialRing or o.is_FractionField:
-            d.update(base=ser(o.domain), symbols=[ser(s) for s in o.symbols], order=str(o.order))
+            # The legacy fraction field stores dense fractions and has no order attribute.
+            d.update(base=ser(o.domain), symbols=[ser(s) for s in o.symbols], order=str(getattr(o, "order", "lex")))
         elif o.is_RealField or o.is_ComplexField:
             d.update(prec=int(o.precision))
         return d
@@ -1418,6 +1506,17 @@ def _ser(o):
         to = o._domain.to_sympy
         return {"t": "EllipticCurvePoint", "coords": [ser(to(a)) for a in (o.x, o.y, o.z)], "curve": ser(o._curve)}
     import mpmath as _mpmath
+    from mpmath.ctx_mp_python import _mpf, _mpc
+    # Cloned mpmath contexts (including RR and CC) create distinct concrete
+    # classes. Keep their binary payloads and working precision independently.
+    if isinstance(o, (_mpf, _mpc)) and not isinstance(o, _mpmath.ctx_mp_python._constant):
+        def mp_part(raw):
+            sign, man, exp, bits = raw
+            if bits < 0:
+                return repr(float(_mpmath.mp.make_mpf(raw)))
+            return {"man": str(-man if sign else man), "exp": str(exp)}
+        parts = [mp_part(raw) for raw in o._mpc_] if isinstance(o, _mpc) else [mp_part(o._mpf_)]
+        return {"t": "MPNumber", "parts": parts, "prec": o.context.prec, "pretty": o.context.pretty}
     if isinstance(o, (_mpmath.mpf, _mpmath.ctx_mp_python._constant)):
         # an mpmath real (mpf, or a constant such as mpmath.pi): the Float of its value at the working precision
         return ser(sympy.Float(o))
@@ -1631,6 +1730,32 @@ def api_inventory():
 
 class Timeout(Exception):
     pass
+
+
+def ser_plot_expression(expr):
+    """Capture NumPy scalar callbacks using their symbolic elementary functions."""
+    try:
+        return ser(expr)
+    except Unsupported:
+        if not inspect.isfunction(expr) or expr.__name__ != "<lambda>":
+            raise
+
+    class PlotVariable(sympy.Symbol):
+        def __array_ufunc__(self, ufunc, method, *args, **kwargs):
+            functions = {"sin": sympy.sin, "cos": sympy.cos, "tan": sympy.tan,
+                         "exp": sympy.exp, "log": sympy.log, "sqrt": sympy.sqrt}
+            if method != "__call__" or kwargs or ufunc.__name__ not in functions:
+                return NotImplemented
+            return functions[ufunc.__name__](*args)
+
+    names = tuple(inspect.signature(expr).parameters)
+    params = [sympy.Symbol(n) for n in names]
+    placeholders = [PlotVariable(n) for n in names]
+    try:
+        body = expr(*placeholders).xreplace(dict(zip(placeholders, params)))
+    except Exception:
+        raise Unsupported("non-symbolic plot expression") from None
+    return {"t": "JsLambda", "params": [ser(p) for p in params], "body": ser(body)}
 
 
 def ser_lambda(function):

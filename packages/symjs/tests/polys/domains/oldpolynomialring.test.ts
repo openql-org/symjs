@@ -2,11 +2,13 @@
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 import { expect, it } from 'vitest';
 import { QQ, ZZ, GF, PolynomialRingBase, CoercionFailed, type Domain } from '../../../src/polys';
+import { polynomialModuleContext } from '../../../src/polys/domains/oldpolynomialring';
 import { Sym, parse as p, str } from '../../../src/core';
 const x = new Sym('x'), y = new Sym('y');
 it('creates polynomial presentations with explicit coefficient fields and orders', () => {
   const R = new PolynomialRingBase(QQ, [x, y]);
   expect(String(R)).toBe('QQ[x,y]');
+  expect(() => polynomialModuleContext(QQ)).toThrow('modules over QQ are not implemented');
   expect(R.dom).toBe(QQ);
   expect(str(R.fromSympy(p('(x+y)**2')))).toBe('x**2 + 2*x*y + y**2');
   expect(str(R.canon(p('(x+1)**2')))).toBe('x**2 + 2*x + 1');
@@ -38,6 +40,14 @@ it('sets the coefficient domain and finds units of global and local rings (SymPy
   expect(R.isUnit(p('1 + x'))).toBe(true);
   expect(R.isUnit(p('x'))).toBe(false);
   const Z = new PolynomialRingBase(ZZ, [x]);
+  expect(str(Z.revert(-1))).toBe('-1');
+  expect(() => Z.revert(2)).toThrow('is not a unit');
+  const local = new PolynomialRingBase(QQ, [x], 'ilex');
+  expect(str(local.revert(p('1+x')))).toBe('1/(x + 1)');
+  expect(str(local.exquo(p('1+x'), p('1+x')))).toBe('1');
+  expect(() => local.exquo(1, x)).toThrow('does not divide');
+  expect(() => local.exquo(x, 0)).toThrow('division by zero');
+  expect(() => local.revert(x)).toThrow('is not a unit');
   expect(Z.isUnit(p('1'))).toBe(true);
   expect(Z.isUnit(p('2'))).toBe(false);
   expect(Z.isUnit(p('1 + x'))).toBe(false);

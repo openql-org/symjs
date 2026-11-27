@@ -166,7 +166,7 @@ export class DifferentialExtension extends DiffExtension {
       this.build(opts.handleFirst ?? 'log', opts.rewriteComplex);
     } else {
       super(f);
-      this.dummy = false;
+      this.dummy = opts.dummy ?? false;
       this.ts = this.symbols();
     }
   }
