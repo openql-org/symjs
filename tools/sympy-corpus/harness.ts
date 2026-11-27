@@ -2435,6 +2435,12 @@ function evaluatePythonSource(source: string, leaf: (text: string) => unknown): 
 }
 
 export const ADAPTERS: Record<string, Adapter> = {
+  // SymPy's test_args: the expression is rebuilt from its head and arguments (an atom is itself)
+  _test_args: (args, kw) => {
+    noKw(kw);
+    const obj = asExpr(args[0]);
+    return sj.rebuild(obj, obj.args).equals(obj);
+  },
   FactRules: (args, kw) => {
     noKw(kw);
     const rules = args[0];

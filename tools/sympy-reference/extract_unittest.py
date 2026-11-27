@@ -404,6 +404,10 @@ def sympy_object(value):
 
 # Numerical test helpers of SymPy's own test suite, not mathematical API: they are not ported and
 # their assertions are omitted with the reason "test-utility".
+# Helpers of SymPy's test modules that state a property of the public API: the harness implements each one
+# with public calls (_test_args: an expression is rebuilt from its head and arguments).
+TEST_PROPERTIES = {"_test_args"}
+
 TEST_UTILITIES = {
     "all_close": "approximate structural comparison used by SymPy's tests (sympy.core.numbers.all_close)",
     "verify_numerically": "random numerical spot check used by SymPy's tests (sympy.core.random.verify_numerically)",
@@ -666,6 +670,8 @@ class Capture:
                     return {"reason": "python-runtime-api"}
             elif name in TEST_UTILITIES:
                 return {"reason": "test-utility"}
+            elif name in TEST_PROPERTIES and ".tests." in (getattr(function, "__module__", "") or ""):
+                pass
             elif function is isinstance:
                 # Python type introspection of a result, not a mathematical API.
                 return {"reason": "python-runtime-api"}

@@ -272,7 +272,7 @@
     },
     "core": {
       "examined": 26543,
-      "cases": 9416,
+      "cases": 10165,
       "reasons": {
         "Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution": 1,
         "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution": 3,
@@ -332,14 +332,14 @@
         "non-boolean-assertion": 114,
         "non-call-expression": 10716,
         "not-executed": 30,
-        "not-exported-api": 2517,
+        "not-exported-api": 1496,
         "optional-dependency": 89,
         "private-api": 233,
         "python-runtime-api": 410,
-        "serialization-error": 18,
+        "serialization-error": 21,
         "stateful-iterator-input": 61,
         "test-utility": 41,
-        "unserializable-input": 421,
+        "unserializable-input": 690,
         "unsupported-assertion": 935,
         "unsupported-raises": 6
       },
@@ -352,17 +352,17 @@
         "optional-dependency": 10,
         "test-exception:Failed": 1
       },
-      "seconds": 199.036,
+      "seconds": 62.294,
       "retainedModules": 0,
       "shards": [
         {
           "file": "core.json",
-          "cases": 9416,
-          "bytes": 4269583
+          "cases": 10165,
+          "bytes": 4596202
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 912904,
+      "auditBytes": 763016,
       "modules": [
         "sympy.core.tests.test_args",
         "sympy.core.tests.test_arit",
@@ -2414,5 +2414,5 @@
   ],
   "timeoutSeconds": 120,
   "jobs": 2,
-  "lastRunSeconds": 1618.911
+  "lastRunSeconds": 62.895
 }
