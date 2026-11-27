@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "examples:web": "node tools/site-examples/run.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
