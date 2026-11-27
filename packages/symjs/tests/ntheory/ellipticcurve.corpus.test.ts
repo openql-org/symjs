@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { EllipticCurve, EllipticCurvePoint, Rational } from '../../src';
-import { at, pyLen, sympyMatches, sympyStr } from '../sympy-str';
+import { pyLen, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.ntheory.elliptic_curve", () => {
   it("e2.characteristic", () => {
@@ -54,7 +54,6 @@ describe("sympy/ntheory/tests/test_elliptic_curve.py", () => {
     expect(sympyStr(new EllipticCurve(Rational.of(-2731n, 1n, { gcd: 1n }), Rational.of(-55146n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), 0).discriminant)).toBe('25088');
   });
   it("test_elliptic_curve:20", () => {
-    const v1 = new EllipticCurve(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), 0).torsionPoints();
-    expect(pyLen([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe(6);
+    expect(pyLen(new EllipticCurve(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), 0).torsionPoints())).toBe(6);
   });
 });

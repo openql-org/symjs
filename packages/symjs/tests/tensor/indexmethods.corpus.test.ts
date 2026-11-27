@@ -12,9 +12,7 @@ describe("doctests of sympy.tensor.index_methods", () => {
     const [x, y, A] = symbols('x y A');
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    const v1 = Idx(i);
-    const v2 = Idx(j);
-    expect(sympyStr(new Map([[[v1], new Set([mul(new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(v1))])], [[v2], new Set([new IndexedBase(A, {}).at(Idx(j), v2)])]]), 'tt')).toBe('{(i,): {x[i]*y[i]}, (j,): {A[j, j]}}');
+    expect(sympyStr(getContractionStructure(add(mul(new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(i))), new IndexedBase(A, {}).at(Idx(j), Idx(j)))), 'tt')).toBe('{(i,): {x[i]*y[i]}, (j,): {A[j, j]}}');
   });
   it("get_contraction_structure(x[i]*y[j])", () => {
     const [x, y] = symbols('x y');
@@ -55,64 +53,78 @@ describe("doctests of sympy.tensor.index_methods", () => {
     expect(sympyStr(new Map([[[Idx(i)], new Set([new IndexedBase(A, {}).at(Idx(i), Idx(i))])]]), 't')).toBe('{(i,): {A[i, i]}}');
   });
   it("get_indices(A[i, i])", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const A = new Sym('A');
+    const i = new Sym('i', { integer: true });
+    expect(sympyMatches(getIndices(new IndexedBase(A, {}).at(i, i)), '(set(), {})')).toBe(true);
   });
   it("get_indices(x[i] + A[i, j]*y[j])", () => {
+    const [y, A, x] = symbols('y A x');
+    const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([i]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(add(mul(new IndexedBase(y, {}).at(j), new IndexedBase(A, {}).at(i, j)), new IndexedBase(x, {}).at(i))), '({i}, {})')).toBe(true);
   });
   it("get_indices((x[i] + A[i, j]*y[j])*x[j])", () => {
-    const i = new Sym('i', { integer: true });
+    const [y, A, x] = symbols('y A x');
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([i, j]), new Map()], '({j, i}, {})')).toBe(true);
+    const i = new Sym('i', { integer: true });
+    expect(sympyMatches(getIndices(mul(add(mul(new IndexedBase(y, {}).at(j), new IndexedBase(A, {}).at(i, j)), new IndexedBase(x, {}).at(i)), new IndexedBase(x, {}).at(j))), '({j, i}, {})')).toBe(true);
   });
 });
 
 describe("sympy/tensor/tests/test_index_methods.py", () => {
   it("test_trivial_indices:12", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(getIndices(x), '(set(), {})')).toBe(true);
   });
   it("test_trivial_indices:13", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(getIndices(new Mul([x, y])), '(set(), {})')).toBe(true);
   });
   it("test_trivial_indices:14", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(getIndices(new Add([x, y])), '(set(), {})')).toBe(true);
   });
   it("test_trivial_indices:15", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(getIndices(new Pow(x, y)), '(set(), {})')).toBe(true);
   });
   it("test_get_indices_Indexed:21", () => {
+    const x = new Sym('x');
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([Idx(i), Idx(j)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new IndexedBase(x, {}).at(Idx(i), Idx(j))), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_Indexed:22", () => {
+    const x = new Sym('x');
     const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(j), Idx(i)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new IndexedBase(x, {}).at(Idx(j), Idx(i))), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_Idx:28", () => {
     const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(j), Idx(i)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Mul([Idx(j), new AppliedUndef('f', [Idx(i)])])), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_Idx:29", () => {
     const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(j), Idx(i)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new AppliedUndef('f', [Idx(j), Idx(i)])), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_Idx:30", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const i = new Sym('i', { integer: true });
+    expect(sympyMatches(getIndices(new Mul([Idx(i), new AppliedUndef('f', [Idx(i)])])), '(set(), {})')).toBe(true);
   });
   it("test_get_indices_mul:37", () => {
+    const [x, y] = symbols('x y');
     const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(j), Idx(i)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Mul([new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(y, {}).at(Idx(i))])), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_mul:38", () => {
+    const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([Idx(i), Idx(j)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))])), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_exceptions:45", () => {
     const [x, y] = symbols('x y');
@@ -121,56 +133,75 @@ describe("sympy/tensor/tests/test_index_methods.py", () => {
     expect(() => getIndices(new Add([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))]))).toThrow(IndexConformanceException);
   });
   it("test_scalar_broadcast:52", () => {
+    const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Add([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(i), Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_scalar_broadcast:53", () => {
+    const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    const j = new Sym('j', { integer: true });
+    expect(sympyMatches(getIndices(new Add([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j), Idx(j))])), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_add:61", () => {
+    const [y, x] = symbols('y x');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(y, {}).at(Idx(i))]), new IndexedBase(x, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_add:62", () => {
+    const [x, A, y] = symbols('x A y');
+    const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(A, {}).at(Idx(i), Idx(j))]), new IndexedBase(y, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_add:63", () => {
+    const [x, A, y] = symbols('x A y');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    const j = new Sym('j', { integer: true });
+    expect(sympyMatches(getIndices(new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(x, {}).at(Idx(i))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(A, {}).at(Idx(i), Idx(j))]), new IndexedBase(y, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_add:64", () => {
+    const [A, x, y] = symbols('A x y');
+    const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Add([new Mul([new Add([Rational.of(1n, 1n, { gcd: 1n }), new IndexedBase(A, {}).at(Idx(j), Idx(j))]), new IndexedBase(x, {}).at(Idx(i))]), new IndexedBase(y, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_add:65", () => {
+    const [x, A, y] = symbols('x A y');
+    const k = new Sym('k', { integer: true });
+    const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Add([new Mul([new Add([new Mul([new IndexedBase(x, {}).at(Idx(k)), new IndexedBase(A, {}).at(Idx(j), Idx(k))]), new IndexedBase(y, {}).at(Idx(j))]), new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(x, {}).at(Idx(j))]), new IndexedBase(y, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_Pow:74", () => {
+    const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([Idx(i), Idx(j)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Pow(new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j)))), '({j, i}, {})')).toBe(true);
   });
   it("test_get_indices_Pow:75", () => {
+    const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
     const k = new Sym('k', { integer: true });
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([Idx(i), Idx(k), Idx(j)]), new Map()], '({k, j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Pow(new IndexedBase(x, {}).at(Idx(i), Idx(k)), new IndexedBase(y, {}).at(Idx(j), Idx(k)))), '({k, j, i}, {})')).toBe(true);
   });
   it("test_get_indices_Pow:76", () => {
+    const [A, x, y] = symbols('A x y');
     const i = new Sym('i', { integer: true });
     const k = new Sym('k', { integer: true });
-    expect(sympyMatches([new Set([Idx(i), Idx(k)]), new Map()], '({k, i}, {})')).toBe(true);
+    const j = new Sym('j', { integer: true });
+    expect(sympyMatches(getIndices(new Pow(new IndexedBase(A, {}).at(Idx(i), Idx(k)), new Add([new Mul([new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(A, {}).at(Idx(k), Idx(j))]), new IndexedBase(y, {}).at(Idx(k))]))), '({k, i}, {})')).toBe(true);
   });
   it("test_get_indices_Pow:77", () => {
+    const x = new Sym('x');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Pow(Rational.of(2n, 1n, { gcd: 1n }), new IndexedBase(x, {}).at(Idx(i)))), '({i}, {})')).toBe(true);
   });
   it("test_get_indices_Pow:80", () => {
+    const x = new Sym('x');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Pow(new IndexedBase(x, {}).at(Idx(i)), Rational.of(2n, 1n, { gcd: 1n }))), '({i}, {})')).toBe(true);
   });
   it("test_get_contraction_structure_basic:87", () => {
     const [x, y] = symbols('x y');
@@ -187,8 +218,7 @@ describe("sympy/tensor/tests/test_index_methods.py", () => {
   it("test_get_contraction_structure_basic:89", () => {
     const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
-    const v1 = Idx(i);
-    expect(sympyStr(new Map([[[v1], new Set([new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(v1)])])]]), 't')).toBe('{(i,): {x[i]*y[i]}}');
+    expect(sympyStr(getContractionStructure(new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(i))])), 't')).toBe('{(i,): {x[i]*y[i]}}');
   });
   it("test_get_contraction_structure_basic:90", () => {
     const [x, y] = symbols('x y');
@@ -240,17 +270,15 @@ describe("sympy/tensor/tests/test_index_methods.py", () => {
   });
   it("test_contraction_structure_Mul_and_Pow:140", () => {
     const [x, y] = symbols('x y');
-    const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    const v1 = Idx(j);
-    expect(sympyStr(new Map([[[v1], new Set([new Mul([new Pow(new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))]), new IndexedBase(y, {}).at(Idx(i))), new IndexedBase(x, {}).at(v1)])])]]), 't')).toBe('{(j,): {(x[i]*y[j])**y[i]*x[j]}}');
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(getContractionStructure(new Mul([new Pow(new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))]), new IndexedBase(y, {}).at(Idx(i))), new IndexedBase(x, {}).at(Idx(j))])), 't')).toBe('{(j,): {(x[i]*y[j])**y[i]*x[j]}}');
   });
   it("test_contraction_structure_Mul_and_Pow:142", () => {
     const [x, y] = symbols('x y');
-    const j = new Sym('j', { integer: true });
     const i = new Sym('i', { integer: true });
-    const v1 = Idx(j);
-    expect(sympyStr(new Map([[[v1], new Set([new Mul([new Pow(new IndexedBase(x, {}).at(Idx(i)), new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))])), new IndexedBase(x, {}).at(v1)])])]]), 't')).toBe('{(j,): {x[i]**(x[i]*y[j])*x[j]}}');
+    const j = new Sym('j', { integer: true });
+    expect(sympyStr(getContractionStructure(new Mul([new Pow(new IndexedBase(x, {}).at(Idx(i)), new Mul([new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))])), new IndexedBase(x, {}).at(Idx(j))])), 't')).toBe('{(j,): {x[i]**(x[i]*y[j])*x[j]}}');
   });
   it("test_contraction_structure_Mul_and_Pow:155", () => {
     const [x, y] = symbols('x y');
@@ -280,28 +308,36 @@ describe("sympy/tensor/tests/test_index_methods.py", () => {
     expect(sympyStr(getContractionStructure(new Pow(new IndexedBase(x, {}).at(Idx(i), Idx(i)), new Pow(new IndexedBase(y, {}).at(Idx(j), Idx(j)), new IndexedBase(z, {}).at(Idx(k), Idx(k))))), 'ltltt')).toBe('{None: {x[i, i]**(y[j, j]**z[k, k])}, x[i, i]**(y[j, j]**z[k, k]): [{(i,): {x[i, i]}}, {None: {y[j, j]**z[k, k]}, y[j, j]**z[k, k]: [{(j,): {y[j, j]}}, {(k,): {z[k, k]}}]}]}');
   });
   it("test_ufunc_support:214", () => {
+    const x = new Sym('x');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new AppliedUndef('f', [new IndexedBase(x, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_ufunc_support:215", () => {
+    const [x, y] = symbols('x y');
     const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([Idx(i), Idx(j)]), new Map()], '({j, i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new AppliedUndef('f', [new IndexedBase(x, {}).at(Idx(i)), new IndexedBase(y, {}).at(Idx(j))])), '({j, i}, {})')).toBe(true);
   });
   it("test_ufunc_support:216", () => {
-    expect(sympyMatches([new Set(), new Map()], '(set(), {})')).toBe(true);
+    const [y, x] = symbols('y x');
+    const i = new Sym('i', { integer: true });
+    expect(sympyMatches(getIndices(new Mul([new AppliedUndef('f', [new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new IndexedBase(x, {}).at(Idx(i))])])), '(set(), {})')).toBe(true);
   });
   it("test_ufunc_support:217", () => {
+    const [a, x] = symbols('a x');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new AppliedUndef('f', [a, new IndexedBase(x, {}).at(Idx(i))])), '({i}, {})')).toBe(true);
   });
   it("test_ufunc_support:218", () => {
+    const [a, y, x] = symbols('a y x');
+    const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    expect(sympyMatches([new Set([Idx(j)]), new Map()], '({j}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new Mul([new AppliedUndef('f', [a, new IndexedBase(y, {}).at(Idx(i)), new IndexedBase(x, {}).at(Idx(j))]), new AppliedUndef('g', [new IndexedBase(x, {}).at(Idx(i))])])), '({j}, {})')).toBe(true);
   });
   it("test_ufunc_support:219", () => {
+    const x = new Sym('x');
     const i = new Sym('i', { integer: true });
-    expect(sympyMatches([new Set([Idx(i)]), new Map()], '({i}, {})')).toBe(true);
+    expect(sympyMatches(getIndices(new AppliedUndef('g', [new AppliedUndef('f', [new IndexedBase(x, {}).at(Idx(i))])])), '({i}, {})')).toBe(true);
   });
   it("test_ufunc_support:221", () => {
     const x = new Sym('x');
@@ -311,20 +347,17 @@ describe("sympy/tensor/tests/test_index_methods.py", () => {
   it("test_ufunc_support:222", () => {
     const [y, x] = symbols('y x');
     const i = new Sym('i', { integer: true });
-    const v1 = Idx(i);
-    expect(sympyStr(new Map([[[v1], new Set([new Mul([new AppliedUndef('f', [new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new IndexedBase(x, {}).at(v1)])])])]]), 't')).toBe('{(i,): {f(y[i])*g(x[i])}}');
+    expect(sympyStr(getContractionStructure(new Mul([new AppliedUndef('f', [new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new IndexedBase(x, {}).at(Idx(i))])])), 't')).toBe('{(i,): {f(y[i])*g(x[i])}}');
   });
   it("test_ufunc_support:224", () => {
     const [y, x] = symbols('y x');
     const i = new Sym('i', { integer: true });
-    const v1 = Idx(i);
-    expect(sympyStr(new Map([[[v1], new Set([new Mul([new AppliedUndef('f', [new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new AppliedUndef('f', [new IndexedBase(x, {}).at(v1)])])])])]]), 't')).toBe('{(i,): {f(y[i])*g(f(x[i]))}}');
+    expect(sympyStr(getContractionStructure(new Mul([new AppliedUndef('f', [new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new AppliedUndef('f', [new IndexedBase(x, {}).at(Idx(i))])])])), 't')).toBe('{(i,): {f(y[i])*g(f(x[i]))}}');
   });
   it("test_ufunc_support:226", () => {
     const [x, y] = symbols('x y');
-    const i = new Sym('i', { integer: true });
     const j = new Sym('j', { integer: true });
-    const v1 = Idx(i);
-    expect(sympyStr(new Map([[[v1], new Set([new Mul([new AppliedUndef('f', [new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new IndexedBase(x, {}).at(v1)])])])]]), 't')).toBe('{(i,): {f(x[j], y[i])*g(x[i])}}');
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(getContractionStructure(new Mul([new AppliedUndef('f', [new IndexedBase(x, {}).at(Idx(j)), new IndexedBase(y, {}).at(Idx(i))]), new AppliedUndef('g', [new IndexedBase(x, {}).at(Idx(i))])])), 't')).toBe('{(i,): {f(x[j], y[i])*g(x[i])}}');
   });
 });

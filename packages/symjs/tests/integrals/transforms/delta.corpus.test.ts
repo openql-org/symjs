@@ -521,28 +521,28 @@ describe("sympy/functions/special/tests/test_delta_functions.py", () => {
   });
   it("test_heaviside:99", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, Rational.of(0n, 1n, { gcd: 1n })], 't')).toBe('(x, 0)');
+    expect(sympyStr(Heaviside(x, Rational.of(0n, 1n, { gcd: 1n })).args, 't')).toBe('(x, 0)');
   });
-  it("test_heaviside:99 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x, Rational.of(0n, 1n, { gcd: 1n })], 't')).toBe('(x, 0)');
-  });
+  // the arguments do not type-check against the public API
+  //   assert h0.args == h0.pargs == (x, 0)
+  //   => (x, 0)
+  it.todo("test_heaviside:99 (2)");
   it("test_heaviside:100", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, Rational.of(1n, 1n, { gcd: 1n })], 't')).toBe('(x, 1)');
+    expect(sympyStr(Heaviside(x, Rational.of(1n, 1n, { gcd: 1n })).args, 't')).toBe('(x, 1)');
   });
-  it("test_heaviside:100 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x, Rational.of(1n, 1n, { gcd: 1n })], 't')).toBe('(x, 1)');
-  });
+  // the arguments do not type-check against the public API
+  //   assert h1.args == h1.pargs == (x, 1)
+  //   => (x, 1)
+  it.todo("test_heaviside:100 (2)");
   it("test_heaviside:101", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, Rational.of(1n, 2n, { gcd: 1n })], 't')).toBe('(x, 1/2)');
+    expect(sympyStr(Heaviside(x, Rational.of(1n, 2n, { gcd: 1n })).args, 't')).toBe('(x, 1/2)');
   });
-  it("test_heaviside:102", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x], 't')).toBe('(x,)');
-  });
+  // the arguments do not type-check against the public API
+  //   assert h12.pargs == (x,)
+  //   => (x,)
+  it.todo("test_heaviside:102");
   it("test_heaviside:104", () => {
     const x = new Sym('x');
     expect(sympyStr(adjoint(Heaviside(x, Rational.of(1n, 2n, { gcd: 1n }))))).toBe('Heaviside(x)');

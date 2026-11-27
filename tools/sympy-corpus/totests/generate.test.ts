@@ -26,6 +26,7 @@ import { expect, it, vi } from 'vitest';
 import { readCases } from '../corpus';
 import type { Tree } from '../harness';
 import type { ResultOf } from './program';
+import type { Node as TraceNode } from './trace';
 
 vi.mock('../../../packages/symjs/src', async (orig) => (await import('./trace')).traceModule(await orig(), 'index'));
 vi.mock('../../../packages/symjs/src/diffgeom', async (orig) => (await import('./trace')).traceModule(await orig(), 'diffgeom'));
@@ -132,6 +133,8 @@ it('converts the corpora', async () => {
     }
   });
   const sj = await import('../../../packages/symjs/src');
+  const parsingModule = await import('../../../packages/symjs/src/parsing');
+  const ERROR_HOMES: readonly (readonly [string, object])[] = [['index', sj], ['parsing', parsingModule]];
 
   const gaps = JSON.parse(readFileSync(`${ROOT}tools/sympy-corpus/unittest-known-gaps.json`, 'utf8')) as { timeouts: string[] };
   const timeouts = new Set(gaps.timeouts);
@@ -174,6 +177,8 @@ it('converts the corpora', async () => {
     walk(hv);
     return out.join('').replace(/l+$/, '');
   };
+  const ABSENCE_TESTS = new Set(['isNoMatch', 'isUnsolved']);
+  const isAbsenceTest = (n: TraceNode): boolean => n.k === 'call' && n.fn.k === 'ref' && ABSENCE_TESTS.has(n.fn.name);
   const absent = (v: unknown): boolean => v === null || v === undefined || v === 'unknown' || tr.quiet(() => sj.isNoMatch(v) || sj.isUnsolved(v));
   /** The last library call that returned each value, and the value of each call, for the current recording. */
   let lastCall = new Map<unknown, ResultOf>();
@@ -184,6 +189,8 @@ it('converts the corpora', async () => {
     lastAbsent = undefined;
     valueOf = new Map();
     for (const r of tr.results) {
+      // the harness's own tests for an absent result are not results of the case
+      if (isAbsenceTest(r.node)) continue;
       const v = tr.unwrap(r.value);
       const result = new P.ResultOf(r.node);
       lastCall.set(v, result);
@@ -194,17 +201,54 @@ it('converts the corpora', async () => {
   /** A library value and a public result with the same items (the harness copies arrays, maps and sets). */
   const sameItems = (lib: unknown, pv: unknown): boolean => {
     if (Array.isArray(pv)) return Array.isArray(lib) && lib.length === pv.length && pv.every((x, i) => sameItems(lib[i], x));
-    if (pv instanceof Map) return lib instanceof Map && lib.size === pv.size && [...pv].every(([k, v], i) => { const e = [...lib][i]; return e !== undefined && sameItems(e[0], k) && sameItems(e[1], v); });
-    if (pv instanceof Set) return lib instanceof Set && lib.size === pv.size && [...pv].every((x, i) => sameItems([...lib][i], x));
+    if (pv instanceof Map) {
+      if (!(lib instanceof Map) || lib.size !== pv.size) return false;
+      const entries = [...lib];
+      return [...pv].every(([k, v], i) => { const e = entries[i]; return e !== undefined && sameItems(e[0], k) && sameItems(e[1], v); });
+    }
+    if (pv instanceof Set) {
+      if (!(lib instanceof Set) || lib.size !== pv.size) return false;
+      const items = [...lib];
+      return [...pv].every((x, i) => sameItems(items[i], x));
+    }
     return tr.unwrap(lib) === tr.unwrap(pv);
   };
   /** The result as library values: objects and primitives are traced back to the call that returned them last. */
-  const fromLibrary = (pv: unknown): unknown => {
+  /** The Python function of the case being converted. */
+  let caseFn = '';
+  /** A library container with the same items as a non-empty public container: a call's result, or a container inside one. */
+  const wholeOf = (pv: unknown[] | Map<unknown, unknown> | Set<unknown>): unknown => {
+    const size = pv instanceof Map || pv instanceof Set ? pv.size : pv.length;
+    if (size === 0) return undefined;
+    const inside = (v: unknown, depth: number): unknown => {
+      if (depth > 0 && (Array.isArray(v) ? v.length : v instanceof Map ? v.size : -1) === size && sameItems(v, pv)) return v;
+      if (depth > 3) return undefined;
+      const items = Array.isArray(v) ? v : v instanceof Map ? [...v.values()] : [];
+      for (const x of items) {
+        const found = (Array.isArray(x) || x instanceof Map) && tr.provenance(x) !== undefined ? inside(x, depth + 1) : undefined;
+        if (found !== undefined) return found;
+      }
+      return undefined;
+    };
+    for (const r of [...tr.results].reverse()) {
+      if (isAbsenceTest(r.node)) continue;
+      const v = tr.unwrap(r.value);
+      if (sameItems(v, pv)) return lastCall.get(v) ?? new P.ResultOf(r.node);
+      const nested = inside(v, 0);
+      if (nested !== undefined) return nested;
+    }
+    return undefined;
+  };
+  const fromLibrary = (pv: unknown, outermost = true): unknown => {
     if (pv instanceof Map || pv instanceof Set || Array.isArray(pv)) {
+      // the items of a library container already carry their provenance: only the outermost value is matched whole
+      const whole = outermost ? wholeOf(pv) : undefined;
+      if (whole !== undefined) return whole;
+      const item = (x: unknown): unknown => fromLibrary(x, false);
       try {
-        if (Array.isArray(pv)) return pv.map(fromLibrary);
-        if (pv instanceof Map) return new Map([...pv].map(([k, v]) => [fromLibrary(k), fromLibrary(v)]));
-        return new Set([...pv].map(fromLibrary));
+        if (Array.isArray(pv)) return pv.map(item);
+        if (pv instanceof Map) return new Map([...pv].map(([k, v]) => [item(k), item(v)]));
+        return new Set([...pv].map(item));
       } catch (e) {
         // a container whose items no call returned one by one: the last call that returned the whole container
         const whole = e instanceof P.Unprintable ? [...tr.results].reverse().find((r) => sameItems(tr.unwrap(r.value), pv)) : undefined;
@@ -216,6 +260,11 @@ it('converts the corpora', async () => {
     const found = lastCall.get(objectLike ? tr.unwrap(pv) : pv) ?? (!objectLike && absent(pv) ? lastAbsent : undefined);
     if (found !== undefined) return found;
     if (objectLike && tr.provenance(pv) !== undefined) return pv;
+    // Python's != on objects without one: the negation of the last equals
+    if (typeof pv === 'boolean' && caseFn === '.__ne__') {
+      const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node));
+      if (last?.node.k === 'method' && last.node.name === 'equals' && last.value === !pv) return new P.Negated(new P.ResultOf(last.node));
+    }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
   const deepUnwrap = (v: unknown): unknown => {
@@ -223,6 +272,7 @@ it('converts the corpora', async () => {
     if (v instanceof Map) return new Map([...v].map(([k, x]) => [deepUnwrap(k), deepUnwrap(x)]));
     if (v instanceof Set) return new Set([...v].map(deepUnwrap));
     if (v instanceof P.ResultOf) return valueOf.get(v.node);
+    if (v instanceof P.Negated) return !valueOf.get(v.inner.node);
     return tr.unwrap(v);
   };
 
@@ -235,6 +285,7 @@ it('converts the corpora', async () => {
     const file = testFile(c);
     if (file === undefined) return count('no source file');
     const id = caseId(c);
+    caseFn = c.fn;
     if (progress !== undefined) writeFileSync(progress, `${group} ${name} ${id}\n`);
     const list = out.get(file) ?? [];
     out.set(file, list);
@@ -265,7 +316,7 @@ it('converts the corpora', async () => {
     if (c.raises !== undefined && !passing && tr.thrown !== undefined) {
       // Python's raises (isinstance) and toThrow (instanceof) accept a subclass of the expected error
       const expectedClass = RAISES[c.raises] ?? c.raises;
-      const E: unknown = ['RangeError', 'TypeError'].includes(expectedClass) ? globalThis[expectedClass as 'RangeError'] : tr.quiet(() => tr.unwrap(Reflect.get(sj, expectedClass)));
+      const E: unknown = ['RangeError', 'TypeError'].includes(expectedClass) ? globalThis[expectedClass as 'RangeError'] : tr.quiet(() => tr.unwrap(Reflect.get(sj, expectedClass) ?? Reflect.get(parsingModule, expectedClass)));
       if (typeof E === 'function' && tr.thrown.error instanceof E && observation !== undefined && 'error' in observation && observation['error'] === tr.thrown.error) passing = true;
     }
     let realValue: unknown;
@@ -288,11 +339,13 @@ it('converts the corpora', async () => {
         if (node === undefined) throw new P.Unprintable('no library call');
         const cls = RAISES[c.raises] ?? c.raises;
         const global = ['RangeError', 'TypeError', 'Error', 'SyntaxError', 'ReferenceError'].includes(cls);
-        if (!global && Reflect.get(sj, cls) === undefined) throw new P.Unprintable(`the error class ${cls} is not public`);
+        // the entry point that exports the error class (the root first)
+        const home = global ? 'index' : ERROR_HOMES.find(([, ns]) => Reflect.get(ns, cls) !== undefined)?.[0];
+        if (home === undefined) throw new P.Unprintable(`the error class ${cls} is not public`);
         const r = new P.ResultOf(node);
         p.count(r);
         const e = p.expr(r);
-        body = p.finish([...p.lines, `expect(() => ${e}).toThrow(${global ? cls : p.importName('index', cls)});`]);
+        body = p.finish([...p.lines, `expect(() => ${e}).toThrow(${global ? cls : p.importName(String(home), cls)});`]);
       } else if (c.fn === '.is_same' && c.self && c.args?.[0] && c.args[1]?.t === 'JsFunc') {
         const comparator = c.args[1]['name'];
         if (comparator !== 'equal_valued' && comparator !== 'math.isclose') throw new P.Unprintable('unknown numeric comparison');

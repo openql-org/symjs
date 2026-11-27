@@ -92,7 +92,8 @@ export function sympyStr(v: unknown, brackets = ''): string {
 }
 
 /** The item of a result at an index (a generated test indexes results the way SymPy's tests do). */
-export function at<T>(items: readonly T[], index: number): T {
+export function at<T extends readonly unknown[], I extends number>(items: T, index: I): Exclude<T[I], undefined>;
+export function at(items: readonly unknown[], index: number): unknown {
   const v = items[index];
   if (v === undefined) throw new RangeError(`at: no item ${index}`);
   return v;

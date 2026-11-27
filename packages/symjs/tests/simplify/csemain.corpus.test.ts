@@ -18,11 +18,11 @@ describe("doctests of sympy.simplify.cse_main", () => {
   });
   it("cse(x)", () => {
     const x = new Sym('x');
-    expect(sympyMatches([[], [x]], '([], [x])')).toBe(true);
+    expect(sympyMatches(cse(x), '([], [x])')).toBe(true);
   });
   it("cse(x, list=False)", () => {
     const x = new Sym('x');
-    expect(sympyMatches([[], x], '([], x)')).toBe(true);
+    expect(sympyMatches(cse(x, { list: false }), '([], x)')).toBe(true);
   });
   it("cse([eq, Eq(x, z + 1), z - 2], postprocess=cse_separate) in [", () => {
     const z = new Sym('z');

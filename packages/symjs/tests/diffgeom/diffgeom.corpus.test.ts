@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { BaseCovarDerivativeOp, BaseScalarField, BaseVectorField, Commutator, CoordSystem, CoordinateSymbol, CovarDerivativeOp, Differential, LieDerivative, Manifold, Patch, Point, R2, R2Origin, R2P, R2R, TensorProduct, WedgeProduct, contravariantOrder, covariantOrder, intcurveDiffequ, intcurveSeries, metricToChristoffel1st, metricToChristoffel2nd, metricToRicciComponents, metricToRiemannComponents, twoformToMatrix, vectorsInBasis } from '../../src/diffgeom';
 import { Add, AppliedUndef, Array, E, Matrix, Mul, NotImplementedError, Pow, Rational, Sym, add, expand, fn, isReal, mul, pi, pow, pprintUseUnicode, rcall, simplify, slice, symbols } from '../../src';
-import { at, sympyMatches, sympyStr, text } from '../sympy-str';
+import { at, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.diffgeom.diffgeom", () => {
@@ -65,7 +65,7 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
     const y = new Sym('y', { real: true });
     const r = new Sym('r', { nonnegative: true });
     const theta = new Sym('theta', { nonnegative: true });
-    expect(sympyStr([at(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), Rational.of(1n, 2n, { gcd: 1n })), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).symbols, 0), at(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), Rational.of(1n, 2n, { gcd: 1n })), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).symbols, 1)], 't')).toBe('(x, y)');
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), Rational.of(1n, 2n, { gcd: 1n })), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).symbols, 't')).toBe('(x, y)');
   });
   it("Car2D.transformation(Pol)", () => {
     const x = new Sym('x', { real: true });
@@ -316,22 +316,22 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
     const a = new Sym('a');
     expect(sympyStr(covariantOrder(add(mul(a, new BaseScalarField(R2R, 0), Differential(new BaseScalarField(R2R, 1))), Differential(new BaseScalarField(R2R, 0)))))).toBe('1');
   });
-  // a result object that did not come from the library
-  //   equations
-  //   => [f_1(t) + Derivative(f_0(t), t), -f_0(t) + Derivative(f_1(t), t)]
-  it.todo("equations");
-  // a result object that did not come from the library
-  //   init_cond
-  //   => [f_0(0), f_1(0) - 1]
-  it.todo("init_cond");
-  // a result object that did not come from the library
-  //   equations
-  //   => [Derivative(f_0(t), t), Derivative(f_1(t), t) - 1]
-  it.todo("equations (2)");
-  // a result object that did not come from the library
-  //   init_cond
-  //   => [f_0(0) - 1, f_1(0) - pi/2]
-  it.todo("init_cond (2)");
+  it("equations", () => {
+    const t = new Sym('t');
+    expect(sympyStr(at(intcurveDiffequ(add(mul(new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)), mul(Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0))), t, new Point(R2R, Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]]))), 0))).toBe('[f_1(t) + Derivative(f_0(t), t), -f_0(t) + Derivative(f_1(t), t)]');
+  });
+  it("init_cond", () => {
+    const t = new Sym('t');
+    expect(sympyStr(at(intcurveDiffequ(add(mul(new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)), mul(Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0))), t, new Point(R2R, Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]]))), 1))).toBe('[f_0(0), f_1(0) - 1]');
+  });
+  it("equations (2)", () => {
+    const t = new Sym('t');
+    expect(sympyStr(at(intcurveDiffequ(add(mul(new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)), mul(Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0))), t, new Point(R2R, Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]])), R2P), 0))).toBe('[Derivative(f_0(t), t), Derivative(f_1(t), t) - 1]');
+  });
+  it("init_cond (2)", () => {
+    const t = new Sym('t');
+    expect(sympyStr(at(intcurveDiffequ(add(mul(new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)), mul(Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0))), t, new Point(R2R, Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]])), R2P), 1))).toBe('[f_0(0) - 1, f_1(0) - pi/2]');
+  });
   it("intcurve_series(vector_field, t, start_point, n=3)", () => {
     const [t, x, y] = symbols('t x y');
     expect(sympyStr(intcurveSeries(new BaseVectorField(R2R, 0), t, new Point(R2R, Matrix.of([[x], [y]])), 3, { coeffs: false }))).toBe('Matrix([[t + x], [y]])');
@@ -529,7 +529,7 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
   });
   it("test_point:146", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches(new Set([x, y]), '{y, x}')).toBe(true);
+    expect(sympyMatches(new Point(R2R, Matrix.of([[x], [y]])).freeSymbols(), '{y, x}')).toBe(true);
   });
   it("test_point:147", () => {
     const [x, y] = symbols('x y');
@@ -684,23 +684,42 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
   it("test_covar_deriv:217", () => {
     expect(sympyStr(rcall(new CovarDerivativeOp(new Mul([new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 0)]), Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [2, 2, 2])), new Mul([new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 0)])))).toBe('x*e_x');
   });
-  // a result object that did not come from the library
-  //   assert str(equations) == '[f_1(t) + Derivative(f_0(t), t), -f_0(t) + Derivative(f_1(t), t)]'
-  //   => [f_1(t) + Derivative(f_0(t), t), -f_0(t) + Derivative(f_1(t), t)]
-  it.todo("test_intcurve_diffequ:225");
-  // a result object that did not come from the library
-  //   assert str(init_cond) == '[f_0(0) - 1, f_1(0)]'
-  //   => [f_0(0) - 1, f_1(0)]
-  it.todo("test_intcurve_diffequ:226");
-  // a result object that did not come from the library
-  //   assert str(
-  //           equations) == '[Derivative(f_0(t), t), Derivative(f_1(t), t) - 1]'
-  //   => [Derivative(f_0(t), t), Derivative(f_1(t), t) - 1]
-  it.todo("test_intcurve_diffequ:228");
-  // a result object that did not come from the library
-  //   assert str(init_cond) == '[f_0(0) - 1, f_1(0)]'
-  //   => [f_0(0) - 1, f_1(0)]
-  it.todo("test_intcurve_diffequ:230");
+  it("test_intcurve_diffequ:225", () => {
+    const t = new Sym('t');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(at(intcurveDiffequ(new Add([new Mul([new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0)])]), t, new Point(R2R, Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]]))), 0))).toBe('[f_1(t) + Derivative(f_0(t), t), -f_0(t) + Derivative(f_1(t), t)]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_intcurve_diffequ:226", () => {
+    const t = new Sym('t');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(at(intcurveDiffequ(new Add([new Mul([new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0)])]), t, new Point(R2R, Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]]))), 1))).toBe('[f_0(0) - 1, f_1(0)]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_intcurve_diffequ:228", () => {
+    const t = new Sym('t');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(at(intcurveDiffequ(new Add([new Mul([new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0)])]), t, new Point(R2R, Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]])), R2P), 0))).toBe('[Derivative(f_0(t), t), Derivative(f_1(t), t) - 1]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_intcurve_diffequ:230", () => {
+    const t = new Sym('t');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(at(intcurveDiffequ(new Add([new Mul([new BaseScalarField(R2R, 0), new BaseVectorField(R2R, 1)]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new BaseScalarField(R2R, 1), new BaseVectorField(R2R, 0)])]), t, new Point(R2R, Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]])), R2P), 1))).toBe('[f_0(0) - 1, f_1(0)]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_helpers_and_coordinate_dependent:251", () => {
     expect(sympyStr(covariantOrder(new Add([Differential(new BaseScalarField(R2P, 0)), Differential(new BaseScalarField(R2R, 0))])))).toBe('1');
   });

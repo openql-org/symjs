@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Float, ImplicitRegion, Mul, NotImplementedError, Point2D, Pow, Rational, Relational, Sym, add, mul, pow, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.vector.implicitregion", () => {
   it("ImplicitRegion((x, y), x**2 + y**2 - 4)", () => {
@@ -26,12 +26,11 @@ describe("doctests of sympy.vector.implicitregion", () => {
   });
   it("parabola.rational_parametrization(t)", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], add(pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x))).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4/t**2, 4/t)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x))).rationalParametrization(t), '(4/t**2, 4/t)')).toBe(true);
   });
   it("r.variables", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyMatches([x, y, z], '(x, y, z)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y, z], add(z, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).variables, '(x, y, z)')).toBe(true);
   });
   it("r.singular_points()", () => {
     const [x, y, z] = symbols('x y z');
@@ -39,8 +38,7 @@ describe("doctests of sympy.vector.implicitregion", () => {
   });
   it("r.regular_point()", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = ImplicitRegion([x, y, z], add(z, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(-10, -10, 200)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y, z], add(z, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).regularPoint(), '(-10, -10, 200)')).toBe(true);
   });
   it("I.singular_points()", () => {
     const [x, y, z] = symbols('x y z');
@@ -52,47 +50,39 @@ describe("doctests of sympy.vector.implicitregion", () => {
   });
   it("parabola.rational_parametrization()", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], add(pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x))).rationalParametrization();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4/t**2, 4/t)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x))).rationalParametrization(), '(4/t**2, 4/t)')).toBe(true);
   });
   it("circle.rational_parametrization()", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4*t/(t**2 + 1), 4*t**2/(t**2 + 1) - 2)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization(), '(4*t/(t**2 + 1), 4*t**2/(t**2 + 1) - 2)')).toBe(true);
   });
   it("I.rational_parametrization()", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).rationalParametrization();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).rationalParametrization(), '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
   });
   it("cubic_curve.rational_parametrization(parameters=(t))", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))))).rationalParametrization(t), '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
   });
   it("sphere.rational_parametrization(parameters=(t, s))", () => {
     const [x, y, z, t, s] = symbols('x y z t s');
-    const v1 = ImplicitRegion([x, y, z], add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), pow(z, Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization([t, s]);
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(-2 + 4/(s**2 + t**2 + 1), 4*s/(s**2 + t**2 + 1), 4*t/(s**2 + t**2 + 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y, z], add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), pow(z, Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization([t, s]), '(-2 + 4/(s**2 + t**2 + 1), 4*s/(s**2 + t**2 + 1), 4*t/(s**2 + t**2 + 1))')).toBe(true);
   });
   it("c.rational_parametrization(reg_point=(3/4, 0))", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], add(Float.fromPrec({ man: -1n, exp: -4n }, 53), pow(y, Rational.of(2n, 1n, { gcd: 1n })), pow(add(Float.fromPrec({ man: -1n, exp: -1n }, 53), x), Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization(undefined, { regPoint: [new Float(0.75), 0] });
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(0.75 - 0.5/(t**2 + 1), -0.5*t/(t**2 + 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(Float.fromPrec({ man: -1n, exp: -4n }, 53), pow(y, Rational.of(2n, 1n, { gcd: 1n })), pow(add(Float.fromPrec({ man: -1n, exp: -1n }, 53), x), Rational.of(2n, 1n, { gcd: 1n })))).rationalParametrization(undefined, { regPoint: [new Float(0.75), 0] }), '(0.75 - 0.5/(t**2 + 1), -0.5*t/(t**2 + 1))')).toBe(true);
   });
   it("circle.regular_point()", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], add(Rational.of(-16n, 1n, { gcd: 1n }), pow(add(Rational.of(-3n, 1n, { gcd: 1n }), y), Rational.of(2n, 1n, { gcd: 1n })), pow(add(Rational.of(2n, 1n, { gcd: 1n }), x), Rational.of(2n, 1n, { gcd: 1n })))).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-2, -1)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(Rational.of(-16n, 1n, { gcd: 1n }), pow(add(Rational.of(-3n, 1n, { gcd: 1n }), y), Rational.of(2n, 1n, { gcd: 1n })), pow(add(Rational.of(2n, 1n, { gcd: 1n }), x), Rational.of(2n, 1n, { gcd: 1n })))).regularPoint(), '(-2, -1)')).toBe(true);
   });
   it("parabola.regular_point()", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches([at(ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), y))).regularPoint(), 1), at(ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), y))).regularPoint(), 1)], '(0, 0)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), y))).regularPoint(), '(0, 0)')).toBe(true);
   });
   it("r.regular_point() (2)", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = ImplicitRegion([x, y, z], pow(add(x, y, z), Rational.of(4n, 1n, { gcd: 1n }))).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(-10, -10, 20)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y, z], pow(add(x, y, z), Rational.of(4n, 1n, { gcd: 1n }))).regularPoint(), '(-10, -10, 20)')).toBe(true);
   });
   it("I.singular_points() (2)", () => {
     const [x, y] = symbols('x y');
@@ -107,7 +97,7 @@ describe("sympy/vector/tests/test_implicitregion.py", () => {
   });
   it("test_ImplicitRegion:13", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches([x, y], '(x, y)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([Rational.of(1n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 16n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).variables, '(x, y)')).toBe(true);
   });
   it("test_ImplicitRegion:14", () => {
     const [x, y] = symbols('x y');
@@ -119,7 +109,7 @@ describe("sympy/vector/tests/test_implicitregion.py", () => {
   });
   it("test_ImplicitRegion:17", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyMatches([x, y, z], '(x, y, z)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y, z], new Add([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])])).variables, '(x, y, z)')).toBe(true);
   });
   it("test_ImplicitRegion:18", () => {
     const [x, y, z] = symbols('x y z');
@@ -127,27 +117,23 @@ describe("sympy/vector/tests/test_implicitregion.py", () => {
   });
   it("test_regular_point:23", () => {
     const x = new Sym('x');
-    expect(sympyMatches([at(ImplicitRegion([x], new Add([Rational.of(-16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])).regularPoint(), 0)], '(-4,)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x], new Add([Rational.of(-16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])).regularPoint(), '(-4,)')).toBe(true);
   });
   it("test_regular_point:25", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(0, -2)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])).regularPoint(), '(0, -2)')).toBe(true);
   });
   it("test_regular_point:27", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(-1n, 16n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-5n, 2n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))])).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(5/2, -1/4)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-1n, 16n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-5n, 2n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))])).regularPoint(), '(5/2, -1/4)')).toBe(true);
   });
   it("test_regular_point:29", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(80n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(-5n, 1n, { gcd: 1n }), y]), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-16n, 1n, { gcd: 1n }), x])])).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(5, 5)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(80n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(-5n, 1n, { gcd: 1n }), y]), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-16n, 1n, { gcd: 1n }), x])])).regularPoint(), '(5, 5)')).toBe(true);
   });
   it("test_regular_point:31", () => {
     const [x, y] = symbols('x y');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x, y])])).regularPoint();
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4/7, 9/7)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x, y])])).regularPoint(), '(4/7, 9/7)')).toBe(true);
   });
   it("test_regular_point:33", () => {
     const [x, y] = symbols('x y');
@@ -187,62 +173,51 @@ describe("sympy/vector/tests/test_implicitregion.py", () => {
   });
   it("test_rational_parametrization:53", () => {
     const x = new Sym('x');
-    expect(sympyMatches([new Add([Rational.of(-2n, 1n, { gcd: 1n }), x])], '(x - 2,)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x], new Add([Rational.of(-2n, 1n, { gcd: 1n }), x])).rationalParametrization(), '(x - 2,)')).toBe(true);
   });
   it("test_rational_parametrization:56", () => {
     const [x, y] = symbols('x y');
-    const v1 = x;
-    expect(sympyMatches([v1, at(ImplicitRegion([v1, y], new Add([Rational.of(-2n, 1n, { gcd: 1n }), y, new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])])).rationalParametrization(), 1)], '(x, 3*x + 2)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-2n, 1n, { gcd: 1n }), y, new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])])).rationalParametrization(), '(x, 3*x + 2)')).toBe(true);
   });
   it("test_rational_parametrization:59", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), y]), Rational.of(2n, 1n, { gcd: 1n }))])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4*t/(t**2 + 1) + 2, 4*t**2/(t**2 + 1) - 5)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), y]), Rational.of(2n, 1n, { gcd: 1n }))])).rationalParametrization(t), '(4*t/(t**2 + 1) + 2, 4*t**2/(t**2 + 1) - 5)')).toBe(true);
   });
   it("test_rational_parametrization:62", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(-1n, 4n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 2n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(t/(t**2 + 1) + 1/2, t**2/(t**2 + 1) - 1/2)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-1n, 4n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-1n, 2n, { gcd: 1n }), x]), Rational.of(2n, 1n, { gcd: 1n }))])).rationalParametrization(t), '(t/(t**2 + 1) + 1/2, t**2/(t**2 + 1) - 1/2)')).toBe(true);
   });
   it("test_rational_parametrization:64", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])])).rationalParametrization([t]);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2*t/(t**2 + 1) + 1, 2*t**2/(t**2 + 1) - 1)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])])).rationalParametrization([t]), '(2*t/(t**2 + 1) + 1, 2*t**2/(t**2 + 1) - 1)')).toBe(true);
   });
   it("test_rational_parametrization:67", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(-24n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(-3n, 1n, { gcd: 1n }), y]), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-6 + 4/t**2, 3 + 4/t)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-24n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(-3n, 1n, { gcd: 1n }), y]), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])])).rationalParametrization(t), '(-6 + 4/t**2, 3 + 4/t)')).toBe(true);
   });
   it("test_rational_parametrization:70", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = t;
-    expect(sympyMatches([at(ImplicitRegion([x, y], new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([x, y])])).rationalParametrization(v1), 0), v1], '(-1 + (t + 1)/t, t)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Mul([x, y])])).rationalParametrization(t), '(-1 + (t + 1)/t, t)')).toBe(true);
   });
   it("test_rational_parametrization:73", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).rationalParametrization(t), '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
   });
   it("test_rational_parametrization:75", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(t**2, t**3)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).rationalParametrization(t), '(t**2, t**3)')).toBe(true);
   });
   it("test_rational_parametrization:78", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])])).rationalParametrization(t), '(t**2 - 1, t*(t**2 - 1))')).toBe(true);
   });
   it("test_rational_parametrization:81", () => {
     const [x, y, z, s, t] = symbols('x y z s t');
-    const v1 = ImplicitRegion([x, y, z], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])])).rationalParametrization([s, t]);
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(2/(s**2 + t**2 + 1), 2*t/(s**2 + t**2 + 1), 2*s/(s**2 + t**2 + 1))')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y, z], new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])])).rationalParametrization([s, t]), '(2/(s**2 + t**2 + 1), 2*t/(s**2 + t**2 + 1), 2*s/(s**2 + t**2 + 1))')).toBe(true);
   });
   it("test_rational_parametrization:84", () => {
     const [x, y, t] = symbols('x y t');
-    const v1 = ImplicitRegion([x, y], new Add([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])])).rationalParametrization(t);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(17/2 + 4/(3*t**2 + 4*t + 1), 4*t/(3*t**2 + 4*t + 1) - 11/2)')).toBe(true);
+    expect(sympyMatches(ImplicitRegion([x, y], new Add([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])])).rationalParametrization(t), '(17/2 + 4/(3*t**2 + 4*t + 1), 4*t/(3*t**2 + 4*t + 1) - 11/2)')).toBe(true);
   });
   it("test_rational_parametrization:88", () => {
     const [x, y] = symbols('x y');

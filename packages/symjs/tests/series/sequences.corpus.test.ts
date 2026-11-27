@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, EmptySequence, Mul, Pow, Rational, RecursiveSeq, S, SeqAdd, SeqAddNode, SeqExpr, SeqExprOp, SeqFormula, SeqMul, SeqMulNode, SeqPer, Sym, Tuple, add, expand, fn, mul, oo, pow, sequence, symbols } from '../../src';
-import { at, pyItems, sympyMatches, sympyStr } from '../sympy-str';
+import { pyItems, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.series.sequences", () => {
   it("SeqPer((1, 2), (x, 0, 10)) + EmptySequence", () => {
@@ -71,27 +71,23 @@ describe("doctests of sympy.series.sequences", () => {
   });
   it("sequence(n**2).find_linear_recurrence(10)", () => {
     const n = new Sym('n');
-    const v1 = SeqFormula(pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[3, -3, 1]');
+    expect(sympyStr(SeqFormula(pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10))).toBe('[3, -3, 1]');
   });
   it("sequence(2**n).find_linear_recurrence(10)", () => {
     const n = new Sym('n');
-    expect(sympyStr([at(SeqFormula(pow(Rational.of(2n, 1n, { gcd: 1n }), n), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10), 0)])).toBe('[2]');
+    expect(sympyStr(SeqFormula(pow(Rational.of(2n, 1n, { gcd: 1n }), n), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10))).toBe('[2]');
   });
   it("sequence(23*n**4+91*n**2).find_linear_recurrence(10)", () => {
     const n = new Sym('n');
-    const v1 = SeqFormula(add(mul(Rational.of(23n, 1n, { gcd: 1n }), pow(n, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(91n, 1n, { gcd: 1n }), pow(n, Rational.of(2n, 1n, { gcd: 1n })))), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[5, -10, 10, -5, 1]');
+    expect(sympyStr(SeqFormula(add(mul(Rational.of(23n, 1n, { gcd: 1n }), pow(n, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(91n, 1n, { gcd: 1n }), pow(n, Rational.of(2n, 1n, { gcd: 1n })))), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10))).toBe('[5, -10, 10, -5, 1]');
   });
   it("sequence(sqrt(5)*(((1 + sqrt(5))/2)**n - (-(1 + sqrt(5))/2)**(-n))/5).find_linear_recurrence(10)", () => {
     const n = new Sym('n');
-    const v1 = SeqFormula(mul(Rational.of(1n, 5n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), add(pow(add(Rational.of(1n, 2n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), n), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(add(Rational.of(-1n, 2n, { gcd: 1n }), mul(Rational.of(-1n, 2n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), mul(Rational.of(-1n, 1n, { gcd: 1n }), n))))), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[1, 1]');
+    expect(sympyStr(SeqFormula(mul(Rational.of(1n, 5n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), add(pow(add(Rational.of(1n, 2n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), n), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(add(Rational.of(-1n, 2n, { gcd: 1n }), mul(Rational.of(-1n, 2n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))), mul(Rational.of(-1n, 1n, { gcd: 1n }), n))))), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(10))).toBe('[1, 1]');
   });
   it("sequence(x+y*(-2)**(-n), (n, 0, oo)).find_linear_recurrence(30)", () => {
     const [x, y, n] = symbols('x y n');
-    const v1 = SeqFormula(add(x, mul(y, pow(Rational.of(-2n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), n)))), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(30);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[1/2, 1/2]');
+    expect(sympyStr(SeqFormula(add(x, mul(y, pow(Rational.of(-2n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), n)))), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(30))).toBe('[1/2, 1/2]');
   });
   it("sequence(3*5**n + 12).find_linear_recurrence(20,gfvar=x)", () => {
     const [n, x] = symbols('n x');
@@ -102,8 +98,8 @@ describe("doctests of sympy.series.sequences", () => {
     expect(sympyStr(SeqFormula(fn('lucas', [n]), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).findLinearRecurrence(15, undefined, x), 't')).toBe('([1, 1], (x - 2)/(x**2 + x - 1))');
   });
   it("SeqFormula(m*n**2, (n, 0, 5)).free_symbols", () => {
-    const m = new Sym('m');
-    expect(sympyStr(new Set([m]))).toBe('{m}');
+    const [m, n] = symbols('m n');
+    expect(sympyStr(SeqFormula(mul(m, pow(n, Rational.of(2n, 1n, { gcd: 1n }))), [n, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).freeSymbols())).toBe('{m}');
   });
   it("s.gen", () => {
     expect(sympyStr(Tuple(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })))).toBe('(1, 2, 3)');
@@ -152,9 +148,10 @@ describe("doctests of sympy.series.sequences", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqMul(SeqFormula(pow(n, Rational.of(3n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), oo]), SeqFormula(pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), oo])))).toBe('SeqFormula(n**5, (n, 0, oo))');
   });
-  it("s.periodical", () => {
-    expect(sympyMatches([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], '(1, 2, 3)')).toBe(true);
-  });
+  // the arguments do not type-check against the public API
+  //   s.periodical
+  //   => (1, 2, 3)
+  it.todo("s.periodical");
   // the arguments do not type-check against the public API
   //   s.period
   //   => 3
@@ -192,13 +189,13 @@ describe("sympy/series/tests/test_sequences.py", () => {
     expect(sympyStr(SeqExpr(Tuple(Rational.of(1n, 1n, { gcd: 1n }), n, y), [x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })]).length)).toBe('11');
   });
   it("test_SeqExpr:43", () => {
-    const x = new Sym('x');
-    expect(sympyMatches([x], '(x,)')).toBe(true);
+    const [n, y, x] = symbols('n y x');
+    expect(sympyMatches(SeqExpr(Tuple(Rational.of(1n, 1n, { gcd: 1n }), n, y), [x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })]).variables, '(x,)')).toBe(true);
   });
-  it("test_SeqPer:52", () => {
-    const n = new Sym('n');
-    expect(sympyMatches([Rational.of(1n, 1n, { gcd: 1n }), n, Rational.of(3n, 1n, { gcd: 1n })], '(1, n, 3)')).toBe(true);
-  });
+  // the arguments do not type-check against the public API
+  //   assert s.periodical == Tuple(1, n, 3)
+  //   => (1, n, 3)
+  it.todo("test_SeqPer:52");
   // the arguments do not type-check against the public API
   //   assert s.period == 3
   //   => 3
@@ -208,26 +205,20 @@ describe("sympy/series/tests/test_sequences.py", () => {
     expect(sympyStr(SeqPer([Rational.of(1n, 1n, { gcd: 1n }), n, Rational.of(3n, 1n, { gcd: 1n })], [x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).coeff(Rational.of(3n, 1n, { gcd: 1n })))).toBe('1');
   });
   it("test_SeqPer:55", () => {
-    const n = new Sym('n');
-    expect(sympyStr(new Set([n]))).toBe('{n}');
+    const [n, x] = symbols('n x');
+    expect(sympyStr(SeqPer([Rational.of(1n, 1n, { gcd: 1n }), n, Rational.of(3n, 1n, { gcd: 1n })], [x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).freeSymbols())).toBe('{n}');
   });
   it("test_SeqPer:57", () => {
     const [n, x] = symbols('n x');
     expect(sympyStr(pyItems(SeqPer([1, n, 3], [x, 0, 5])))).toBe('[1, n, 3, 1, n, 3]');
   });
   it("test_SeqPer:58", () => {
-    const n = new Sym('n');
-    const v1 = Rational.of(1n, 1n, { gcd: 1n });
-    const v2 = n;
-    const v3 = Rational.of(3n, 1n, { gcd: 1n });
-    expect(sympyStr([v1, v2, v3, v1, v2, v3])).toBe('[1, n, 3, 1, n, 3]');
+    const [n, x] = symbols('n x');
+    expect(sympyStr(SeqPer([Rational.of(1n, 1n, { gcd: 1n }), n, Rational.of(3n, 1n, { gcd: 1n })], [x, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).slice())).toBe('[1, n, 3, 1, n, 3]');
   });
   it("test_SeqPer:59", () => {
-    const n = new Sym('n');
-    const v1 = Rational.of(1n, 1n, { gcd: 1n });
-    const v2 = n;
-    const v3 = Rational.of(3n, 1n, { gcd: 1n });
-    expect(sympyStr([v1, v2, v3, v1, v2, v3])).toBe('[1, n, 3, 1, n, 3]');
+    const [n, x] = symbols('n x');
+    expect(sympyStr(SeqPer([Rational.of(1n, 1n, { gcd: 1n }), n, Rational.of(3n, 1n, { gcd: 1n })], [x, S.NegativeInfinity, Rational.of(0n, 1n, { gcd: 1n })]).slice(0, 6))).toBe('[1, n, 3, 1, n, 3]');
   });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: SeqPer((1, 2, 3), (0, 1, 2)))
@@ -242,22 +233,16 @@ describe("sympy/series/tests/test_sequences.py", () => {
   //   => None
   it.todo("test_SeqPer:63");
   it("test_SeqPer:65", () => {
-    const n = new Sym('n');
-    const v1 = n;
-    const v2 = new Pow(n, Rational.of(2n, 1n, { gcd: 1n }));
-    const v3 = new Pow(n, Rational.of(3n, 1n, { gcd: 1n }));
-    expect(sympyStr([v1, v2, v3, v1, v2, v3])).toBe('[n, n**2, n**3, n, n**2, n**3]');
+    const [n, m] = symbols('n m');
+    expect(sympyStr(SeqPer([n, new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), new Pow(n, Rational.of(3n, 1n, { gcd: 1n }))], [m, Rational.of(0n, 1n, { gcd: 1n }), oo]).slice(undefined, 6))).toBe('[n, n**2, n**3, n, n**2, n**3]');
   });
   it("test_SeqPer:67", () => {
     const n = new Sym('n');
-    const v1 = SeqPer([n, new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), new Pow(n, Rational.of(3n, 1n, { gcd: 1n }))], [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).slice(undefined, 6);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[0, 1, 8, 3, 16, 125]');
+    expect(sympyStr(SeqPer([n, new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), new Pow(n, Rational.of(3n, 1n, { gcd: 1n }))], [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).slice(undefined, 6))).toBe('[0, 1, 8, 3, 16, 125]');
   });
   it("test_SeqPer:68", () => {
     const [n, m] = symbols('n m');
-    const v1 = m;
-    const v2 = SeqPer([n, v1], [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).slice(undefined, 6);
-    expect(sympyStr([at(v2, 0), v1, at(v2, 2), v1, at(v2, 4), v1])).toBe('[0, m, 2, m, 4, m]');
+    expect(sympyStr(SeqPer([n, m], [n, Rational.of(0n, 1n, { gcd: 1n }), oo]).slice(undefined, 6))).toBe('[0, m, 2, m, 4, m]');
   });
   it("test_SeqFormula:75", () => {
     const n = new Sym('n');
@@ -273,13 +258,11 @@ describe("sympy/series/tests/test_sequences.py", () => {
   });
   it("test_SeqFormula:79", () => {
     const n = new Sym('n');
-    const v1 = SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).slice();
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[0, 1, 4, 9, 16, 25]');
+    expect(sympyStr(SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).slice())).toBe('[0, 1, 4, 9, 16, 25]');
   });
   it("test_SeqFormula:80", () => {
     const n = new Sym('n');
-    const v1 = SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, S.NegativeInfinity, Rational.of(0n, 1n, { gcd: 1n })]).slice(0, 6);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[0, 1, 4, 9, 16, 25]');
+    expect(sympyStr(SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, S.NegativeInfinity, Rational.of(0n, 1n, { gcd: 1n })]).slice(0, 6))).toBe('[0, 1, 4, 9, 16, 25]');
   });
   it("test_SeqFormula:82", () => {
     const n = new Sym('n');
@@ -365,7 +348,7 @@ describe("sympy/series/tests/test_sequences.py", () => {
   });
   it("test_SeqExprOp:123", () => {
     const [n, m] = symbols('n m');
-    expect(sympyMatches([n, m], '(n, m)')).toBe(true);
+    expect(sympyMatches(SeqExprOp(SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [m, Rational.of(5n, 1n, { gcd: 1n }), Rational.of(10n, 1n, { gcd: 1n })])).variables, '(n, m)')).toBe(true);
   });
   it("test_SeqAdd:134", () => {
     expect(sympyStr(SeqAdd())).toBe('EmptySequence');
@@ -387,12 +370,11 @@ describe("sympy/series/tests/test_sequences.py", () => {
   });
   it("test_SeqAdd:141", () => {
     const n = new Sym('n');
-    expect(sympyStr([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])], 't')).toBe('(SeqFormula(n**2, (n, 1, 5)), SeqPer((1, 2), (n, 1, 5)))');
+    expect(sympyStr(new SeqAddNode([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])]).args, 't')).toBe('(SeqFormula(n**2, (n, 1, 5)), SeqPer((1, 2), (n, 1, 5)))');
   });
   it("test_SeqAdd:142", () => {
     const n = new Sym('n');
-    const v1 = new SeqAddNode([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])]).slice();
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[2, 6, 10, 18, 26]');
+    expect(sympyStr(new SeqAddNode([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])]).slice())).toBe('[2, 6, 10, 18, 26]');
   });
   it("test_SeqAdd:143", () => {
     const n = new Sym('n');
@@ -442,13 +424,11 @@ describe("sympy/series/tests/test_sequences.py", () => {
   });
   it("test_SeqMul:180", () => {
     const n = new Sym('n');
-    expect(sympyStr([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])], 't')).toBe('(SeqFormula(n**2, (n, 1, 5)), SeqPer((1, 2), (n, 1, 5)))');
+    expect(sympyStr(new SeqMulNode([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])]).args, 't')).toBe('(SeqFormula(n**2, (n, 1, 5)), SeqPer((1, 2), (n, 1, 5)))');
   });
   it("test_SeqMul:181", () => {
     const n = new Sym('n');
-    const v1 = Rational.of(1n, 1n, { gcd: 1n });
-    const v2 = new SeqMulNode([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([v1, Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])]).slice();
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3), at(v2, 4)])).toBe('[1, 8, 9, 32, 25]');
+    expect(sympyStr(new SeqMulNode([SeqFormula(new Pow(n, Rational.of(2n, 1n, { gcd: 1n })), [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), SeqPer([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [n, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })])]).slice())).toBe('[1, 8, 9, 32, 25]');
   });
   it("test_SeqMul:182", () => {
     const n = new Sym('n');
@@ -617,11 +597,10 @@ describe("sympy/series/tests/test_sequences.py", () => {
   //   assert SeqFormula(r, (i, 0, 5))[:] == [r.subs(i, j) for j in range(6)]
   //   => [r[0], r[1], r[2], r[3], r[4], r[5]]
   it.todo("test_Idx_limits:280");
-  it("test_Idx_limits:281", () => {
-    const v1 = Rational.of(1n, 1n, { gcd: 1n });
-    const v2 = Rational.of(2n, 1n, { gcd: 1n });
-    expect(sympyStr([v1, v2, v1, v2, v1, v2])).toBe('[1, 2, 1, 2, 1, 2]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert SeqPer((1, 2), (i, 0, 5))[:] == [1, 2, 1, 2, 1, 2]
+  //   => [1, 2, 1, 2, 1, 2]
+  it.todo("test_Idx_limits:281");
   it("test_RecursiveSeq:312", () => {
     const n = new Sym('n');
     expect(sympyStr(RecursiveSeq(new Add([new AppliedUndef('y', [new Add([Rational.of(-1n, 1n, { gcd: 1n }), n])]), new AppliedUndef('y', [new Add([Rational.of(-2n, 1n, { gcd: 1n }), n])])]), new AppliedUndef('y', [n]), n, [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], Rational.of(0n, 1n, { gcd: 1n })).coeff(Rational.of(3n, 1n, { gcd: 1n })))).toBe('2');

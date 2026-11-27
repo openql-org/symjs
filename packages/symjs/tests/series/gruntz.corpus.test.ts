@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, E, Gruntz, Mul, Pow, Rational, Sym, cancel, fn, gruntz, pi, pprintUseUnicode, simplify } from '../../src';
-import { at, sympyStr, text } from '../sympy-str';
+import { sympyStr, text } from '../sympy-str';
 
 describe("sympy/series/tests/test_gruntz.py", () => {
   // the arguments do not type-check against the public API
@@ -435,28 +435,23 @@ describe("sympy/series/tests/test_gruntz.py", () => {
   });
   it("test_mrv_leadterm1:336", () => {
     const x = new Sym('x', { real: true });
-    const v1 = Rational.of(-1n, 1n, { gcd: 1n });
-    expect(sympyStr([v1, at(new Gruntz().mrvLeadterm(new Mul([v1, new Pow(E, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })))]), x), 1)], 't')).toBe('(-1, 0)');
+    expect(sympyStr(new Gruntz().mrvLeadterm(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })))]), x), 't')).toBe('(-1, 0)');
   });
   it("test_mrv_leadterm1:337", () => {
     const x = new Sym('x', { real: true });
-    const v1 = Rational.of(-1n, 1n, { gcd: 1n });
-    expect(sympyStr([v1, at(new Gruntz().mrvLeadterm(new Add([new Mul([v1, new Pow(E, x)]), new Pow(E, new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]))])]))]), x), 1)], 't')).toBe('(-1, 0)');
+    expect(sympyStr(new Gruntz().mrvLeadterm(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, x)]), new Pow(E, new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]))])]))]), x), 't')).toBe('(-1, 0)');
   });
   it("test_mrv_leadterm1:338", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new Gruntz().mrvLeadterm(new Mul([new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })))]), new Pow(E, new Add([new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]))])]))]), new Pow(E, x)]), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(-exp(1/x), 0)');
+    expect(sympyStr(new Gruntz().mrvLeadterm(new Mul([new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })))]), new Pow(E, new Add([new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]))])]))]), new Pow(E, x)]), x), 't')).toBe('(-exp(1/x), 0)');
   });
   it("test_mrv_leadterm2:344", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new Gruntz().mrvLeadterm(new Mul([new Pow(fn('log', [new Add([new Pow(E, x), fn('log', [x], { evaluate: false })])], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), fn('log', [new Add([x, new Pow(E, x)])], { evaluate: false })]), new Pow(E, x)]), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 0)');
+    expect(sympyStr(new Gruntz().mrvLeadterm(new Mul([new Pow(fn('log', [new Add([new Pow(E, x), fn('log', [x], { evaluate: false })])], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), fn('log', [new Add([x, new Pow(E, x)])], { evaluate: false })]), new Pow(E, x)]), x), 't')).toBe('(1, 0)');
   });
   it("test_mrv_leadterm3:351", () => {
     const x = new Sym('x', { real: true });
-    const v1 = new Gruntz().mrvLeadterm(new Pow(E, new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, fn('log', [x], { evaluate: false })]))])])), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(exp(-x), 0)');
+    expect(sympyStr(new Gruntz().mrvLeadterm(new Pow(E, new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])), new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, fn('log', [x], { evaluate: false })]))])])), x), 't')).toBe('(exp(-x), 0)');
   });
   it("test_limit1:360", () => {
     const x = new Sym('x', { real: true });

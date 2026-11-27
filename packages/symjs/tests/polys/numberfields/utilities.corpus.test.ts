@@ -44,68 +44,57 @@ describe("sympy/polys/numberfields/tests/test_utilities.py", () => {
   it("test_extract_fundamental_discriminant:69", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
-  // a primitive result that no library call returned
-  //   assert F == F_expected
-  //   => {0: 1}
-  it.todo("test_extract_fundamental_discriminant:70");
+  it("test_extract_fundamental_discriminant:70", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(0n, 1n, { gcd: 1n })), 1))).toBe('{0: 1}');
+  });
   it("test_extract_fundamental_discriminant:69 (2)", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
   it("test_extract_fundamental_discriminant:70 (2)", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
-  // a primitive result that no library call returned
-  //   assert D == D_expected
-  //   => {2: 3}
-  it.todo("test_extract_fundamental_discriminant:69 (3)");
+  it("test_extract_fundamental_discriminant:69 (3)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(8n, 1n, { gcd: 1n })), 0))).toBe('{2: 3}');
+  });
   it("test_extract_fundamental_discriminant:70 (3)", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
-  // a primitive result that no library call returned
-  //   assert D == D_expected
-  //   => {2: 3, -1: 1}
-  it.todo("test_extract_fundamental_discriminant:69 (4)");
+  it("test_extract_fundamental_discriminant:69 (4)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(-8n, 1n, { gcd: 1n })), 0))).toBe('{2: 3, -1: 1}');
+  });
   it("test_extract_fundamental_discriminant:70 (4)", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
-  // a primitive result that no library call returned
-  //   assert D == D_expected
-  //   => {2: 2, 3: 1}
-  it.todo("test_extract_fundamental_discriminant:69 (5)");
+  it("test_extract_fundamental_discriminant:69 (5)", () => {
+    expect(sympyMatches(at(extractFundamentalDiscriminant(Rational.of(12n, 1n, { gcd: 1n })), 0), '{2: 2, 3: 1}')).toBe(true);
+  });
   it("test_extract_fundamental_discriminant:70 (5)", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
   it("test_extract_fundamental_discriminant:69 (6)", () => {
     expect(sympyStr(new Map())).toBe('{}');
   });
-  // a primitive result that no library call returned
-  //   assert F == F_expected
-  //   => {2: 1, 3: 1}
-  it.todo("test_extract_fundamental_discriminant:70 (6)");
-  // a primitive result that no library call returned
-  //   assert D == D_expected
-  //   => {5: 1}
-  it.todo("test_extract_fundamental_discriminant:69 (7)");
-  // a primitive result that no library call returned
-  //   assert F == F_expected
-  //   => {3: 1}
-  it.todo("test_extract_fundamental_discriminant:70 (7)");
-  // a primitive result that no library call returned
-  //   assert D == D_expected
-  //   => {2: 2, 3: 1}
-  it.todo("test_extract_fundamental_discriminant:69 (8)");
-  // a primitive result that no library call returned
-  //   assert F == F_expected
-  //   => {2: 1}
-  it.todo("test_extract_fundamental_discriminant:70 (8)");
-  // a primitive result that no library call returned
-  //   assert D == D_expected
-  //   => {5: 1}
-  it.todo("test_extract_fundamental_discriminant:69 (9)");
-  // a primitive result that no library call returned
-  //   assert F == F_expected
-  //   => {3: 1, 5: 1}
-  it.todo("test_extract_fundamental_discriminant:70 (9)");
+  it("test_extract_fundamental_discriminant:70 (6)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(36n, 1n, { gcd: 1n })), 1))).toBe('{2: 1, 3: 1}');
+  });
+  it("test_extract_fundamental_discriminant:69 (7)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(45n, 1n, { gcd: 1n })), 0))).toBe('{5: 1}');
+  });
+  it("test_extract_fundamental_discriminant:70 (7)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(45n, 1n, { gcd: 1n })), 1))).toBe('{3: 1}');
+  });
+  it("test_extract_fundamental_discriminant:69 (8)", () => {
+    expect(sympyMatches(at(extractFundamentalDiscriminant(Rational.of(48n, 1n, { gcd: 1n })), 0), '{2: 2, 3: 1}')).toBe(true);
+  });
+  it("test_extract_fundamental_discriminant:70 (8)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(48n, 1n, { gcd: 1n })), 1))).toBe('{2: 1}');
+  });
+  it("test_extract_fundamental_discriminant:69 (9)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(1125n, 1n, { gcd: 1n })), 0))).toBe('{5: 1}');
+  });
+  it("test_extract_fundamental_discriminant:70 (9)", () => {
+    expect(sympyStr(at(extractFundamentalDiscriminant(Rational.of(1125n, 1n, { gcd: 1n })), 1))).toBe('{3: 1, 5: 1}');
+  });
   it("test_supplement_a_subspace_1:78", () => {
     expect(sympyStr(new DomainMatrix([[QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(7n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(3n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(4n, 1n, { gcd: 1n })), QQ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))]], [3, 3], QQ, { fmt: 'dense' }).extract([0, 1, 2], [0, 1]))).toBe('DomainMatrix([[1, 2], [7, 3], [0, 4]], (3, 2), QQ)');
   });
@@ -142,28 +131,22 @@ describe("sympy/polys/numberfields/tests/test_utilities.py", () => {
     }
   });
   it("test_isolate:104", () => {
-    const v1 = Rational.of(1n, 1n, { gcd: 1n });
-    expect(sympyMatches([v1, v1], '(1, 1)')).toBe(true);
+    expect(sympyMatches(isolate(Rational.of(1n, 1n, { gcd: 1n })), '(1, 1)')).toBe(true);
   });
   it("test_isolate:105", () => {
-    const v1 = Rational.of(1n, 2n, { gcd: 1n });
-    expect(sympyMatches([v1, v1], '(1/2, 1/2)')).toBe(true);
+    expect(sympyMatches(isolate(Rational.of(1n, 2n, { gcd: 1n })), '(1/2, 1/2)')).toBe(true);
   });
   it("test_isolate:107", () => {
-    const v1 = isolate(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(1, 2)')).toBe(true);
+    expect(sympyMatches(isolate(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), '(1, 2)')).toBe(true);
   });
   it("test_isolate:108", () => {
-    const v1 = isolate(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-2, -1)')).toBe(true);
+    expect(sympyMatches(isolate(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), '(-2, -1)')).toBe(true);
   });
   it("test_isolate:110", () => {
-    const v1 = isolate(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(1n, 100n, { gcd: 1n }));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(24/17, 17/12)')).toBe(true);
+    expect(sympyMatches(isolate(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(1n, 100n, { gcd: 1n })), '(24/17, 17/12)')).toBe(true);
   });
   it("test_isolate:111", () => {
-    const v1 = isolate(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(1n, 100n, { gcd: 1n }));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-17/12, -24/17)')).toBe(true);
+    expect(sympyMatches(isolate(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(1n, 100n, { gcd: 1n })), '(-17/12, -24/17)')).toBe(true);
   });
   it("test_isolate:113", () => {
     expect(() => isolate(I)).toThrow(NotImplementedError);

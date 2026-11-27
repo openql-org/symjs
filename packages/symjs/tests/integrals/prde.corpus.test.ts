@@ -5,12 +5,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Mul, Poly, PolyMatrix, PolyMatrixRing, Pow, QQ, Rational, Sym, symbols } from '../../src';
-import { at, pyLen, sympyStr } from '../sympy-str';
+import { pyLen, sympyStr } from '../sympy-str';
 
 describe("sympy/integrals/tests/test_prde.py", () => {
   it("test_prde_no_cancel:154", () => {
     const [x, t] = symbols('x t');
-    expect(pyLen([at(PolyMatrix.fromList(17, 18, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 2, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -2, 0, 2, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1], [], new PolyMatrixRing(QQ.fracField(x), [t])).nullspace(), 0)])).toBe(1);
+    expect(pyLen(PolyMatrix.fromList(17, 18, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 2, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -2, 0, 2, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1], [], new PolyMatrixRing(QQ.fracField(x), [t])).nullspace())).toBe(1);
   });
   it("test_prde_no_cancel:155", () => {
     const [x, t] = symbols('x t');
@@ -34,7 +34,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   });
   it("test_param_poly_rischDE:190", () => {
     const x = new Sym('x');
-    expect(sympyStr([at(PolyMatrix.fromList(4, 4, [-1, 0, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0], [], new PolyMatrixRing(QQ, [x])).nullspace(), 0)])).toBe('[PolyMatrix([\n[0],\n[1],\n[1],\n[1]], ring=QQ[x])]');
+    expect(sympyStr(PolyMatrix.fromList(4, 4, [-1, 0, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0], [], new PolyMatrixRing(QQ, [x])).nullspace())).toBe('[PolyMatrix([\n[0],\n[1],\n[1],\n[1]], ring=QQ[x])]');
   });
   it("test_param_poly_rischDE:193", () => {
     const x = new Sym('x');
@@ -42,7 +42,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   });
   it("test_param_poly_rischDE:202", () => {
     const x = new Sym('x');
-    expect(sympyStr([at(PolyMatrix.fromList(6, 6, [-1, 0, 0, Rational.of(-2n, 3n, { gcd: 1n }), Rational.of(-1n, 3n, { gcd: 1n }), 0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 0, -5, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0], [], new PolyMatrixRing(QQ, [x])).nullspace(), 0)])).toBe('[PolyMatrix([\n[ 3],\n[-5],\n[ 1],\n[-5],\n[ 1],\n[ 1]], ring=QQ[x])]');
+    expect(sympyStr(PolyMatrix.fromList(6, 6, [-1, 0, 0, Rational.of(-2n, 3n, { gcd: 1n }), Rational.of(-1n, 3n, { gcd: 1n }), 0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 0, -5, 0, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0], [], new PolyMatrixRing(QQ, [x])).nullspace())).toBe('[PolyMatrix([\n[ 3],\n[-5],\n[ 1],\n[-5],\n[ 1],\n[ 1]], ring=QQ[x])]');
   });
   it("test_param_poly_rischDE:204", () => {
     const x = new Sym('x');
@@ -50,8 +50,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   });
   it("test_param_rischDE:215", () => {
     const x = new Sym('x');
-    const v1 = PolyMatrix.fromList(4, 6, [2, 2, 1, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, 2, 2, 0, 0, 0, 1], [], new PolyMatrixRing(QQ, [x])).nullspace();
-    expect(pyLen([at(v1, 0), at(v1, 1)])).toBe(2);
+    expect(pyLen(PolyMatrix.fromList(4, 6, [2, 2, 1, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, 2, 2, 0, 0, 0, 1], [], new PolyMatrixRing(QQ, [x])).nullspace())).toBe(2);
   });
   it("test_param_rischDE:216", () => {
     const x = new Sym('x');
@@ -63,8 +62,7 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   });
   it("test_param_rischDE:228", () => {
     const t = new Sym('t');
-    const v1 = PolyMatrix.fromList(4, 7, [-1, 0, 1, 0, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 1], [], new PolyMatrixRing(QQ, [t])).nullspace();
-    expect(pyLen([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe(3);
+    expect(pyLen(PolyMatrix.fromList(4, 7, [-1, 0, 1, 0, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 1], [], new PolyMatrixRing(QQ, [t])).nullspace())).toBe(3);
   });
   it("test_param_rischDE:229", () => {
     const t = new Sym('t');

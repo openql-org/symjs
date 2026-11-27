@@ -21,10 +21,10 @@ describe("doctests of sympy.integrals.transforms", () => {
     const [x, k] = symbols('x k');
     expect(sympyStr(fourierTransform(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), x, k))).toBe('sqrt(pi)*exp(-pi**2*k**2)');
   });
-  // the arguments do not type-check against the public API
-  //   fourier_transform(exp(-x**2), x, k, noconds=False)
-  //   => (sqrt(pi)*exp(-pi**2*k**2), True)
-  it.todo("fourier_transform(exp(-x**2), x, k, noconds=False)");
+  it("fourier_transform(exp(-x**2), x, k, noconds=False)", () => {
+    const [x, k] = symbols('x k');
+    expect(sympyMatches(fourierTransform(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), x, k, { noconds: false }), '(sqrt(pi)*exp(-pi**2*k**2), True)')).toBe(true);
+  });
   it("inverse_hankel_transform(ht, k, r, nu)", () => {
     const [m, k, nu, r] = symbols('m k nu r');
     expect(sympyStr(inverseHankelTransform(mul(Rational.of(2n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), m)), pow(k, add(Rational.of(-2n, 1n, { gcd: 1n }), m)), pow(fn('gamma', [add(mul(Rational.of(1n, 2n, { gcd: 1n }), m), mul(Rational.of(1n, 2n, { gcd: 1n }), nu))]), Rational.of(-1n, 1n, { gcd: 1n })), fn('gamma', [add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), nu), mul(Rational.of(-1n, 2n, { gcd: 1n }), m))])), k, r, nu))).toBe('r**(-m)');
@@ -45,10 +45,10 @@ describe("doctests of sympy.integrals.transforms", () => {
     const [k, x] = symbols('k x');
     expect(sympyStr(inverseFourierTransform(mul(pow(pi, Rational.of(1n, 2n, { gcd: 1n })), new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(pi, Rational.of(2n, 1n, { gcd: 1n })), pow(k, Rational.of(2n, 1n, { gcd: 1n }))))), k, x))).toBe('exp(-x**2)');
   });
-  // the arguments do not type-check against the public API
-  //   inverse_fourier_transform(sqrt(pi)*exp(-(pi*k)**2), k, x, noconds=False)
-  //   => (exp(-x**2), True)
-  it.todo("inverse_fourier_transform(sqrt(pi)*exp(-(pi*k)**2), k, x, noconds=False)");
+  it("inverse_fourier_transform(sqrt(pi)*exp(-(pi*k)**2), k, x, noconds=False)", () => {
+    const [k, x] = symbols('k x');
+    expect(sympyMatches(inverseFourierTransform(mul(pow(pi, Rational.of(1n, 2n, { gcd: 1n })), new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(pi, Rational.of(2n, 1n, { gcd: 1n })), pow(k, Rational.of(2n, 1n, { gcd: 1n }))))), k, x, { noconds: false }), '(exp(-x**2), True)')).toBe(true);
+  });
   it("inverse_hankel_transform(ht, k, r, nu) (2)", () => {
     const [m, k, nu, r] = symbols('m k nu r');
     expect(sympyStr(inverseHankelTransform(mul(Rational.of(2n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), m)), pow(k, add(Rational.of(-2n, 1n, { gcd: 1n }), m)), pow(fn('gamma', [add(mul(Rational.of(1n, 2n, { gcd: 1n }), m), mul(Rational.of(1n, 2n, { gcd: 1n }), nu))]), Rational.of(-1n, 1n, { gcd: 1n })), fn('gamma', [add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), nu), mul(Rational.of(-1n, 2n, { gcd: 1n }), m))])), k, r, nu))).toBe('r**(-m)');
@@ -81,10 +81,10 @@ describe("doctests of sympy.integrals.transforms", () => {
     const [k, a, x] = symbols('k a x');
     expect(sympyStr(inverseSineTransform(mul(Rational.of(1n, 4n, { gcd: 1n }), k, pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), pow(a, Rational.of(-3n, 2n, { gcd: 1n })), new Pow(E, mul(Rational.of(-1n, 4n, { gcd: 1n }), pow(a, Rational.of(-1n, 1n, { gcd: 1n })), pow(k, Rational.of(2n, 1n, { gcd: 1n }))))), k, x))).toBe('x*exp(-a*x**2)');
   });
-  // the arguments do not type-check against the public API
-  //   mellin_transform(exp(-x), x, s)
-  //   => (gamma(s), (0, oo), True)
-  it.todo("mellin_transform(exp(-x), x, s)");
+  it("mellin_transform(exp(-x), x, s)", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), x)), x, s), '(gamma(s), (0, oo), True)')).toBe(true);
+  });
   it("sine_transform(x*exp(-a*x**2), x, k)", () => {
     const [x, a, k] = symbols('x a k');
     expect(sympyStr(sineTransform(mul(x, new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), a, pow(x, Rational.of(2n, 1n, { gcd: 1n }))))), x, k))).toBe('sqrt(2)*k*exp(-k**2/(4*a))/(4*a**(3/2))');
@@ -116,18 +116,17 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const [x, s] = symbols('x s');
     expect(sympyStr(mellinTransform(new AppliedUndef('f', [x]), x, s))).toBe('MellinTransform(f(x), x, s)');
   });
-  // the arguments do not type-check against the public API
-  //   assert mellin_transform(f(x) + exp(-x), x, s) == \
-  //           (MellinTransform(f(x), x, s) + gamma(s + 1)/s, (0, oo), True)
-  //   => (MellinTransform(f(x), x, s) + gamma(s + 1)/s, (0, oo), True)
-  it.todo("test_undefined_function:40");
+  it("test_undefined_function:40", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(new Add([new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])), new AppliedUndef('f', [x])]), x, s), '(MellinTransform(f(x), x, s) + gamma(s + 1)/s, (0, oo), True)')).toBe(true);
+  });
   it("test_free_symbols:46", () => {
-    const s = new Sym('s');
-    expect(sympyStr(new Set([s]))).toBe('{s}');
+    const [x, s] = symbols('x s');
+    expect(sympyStr(new MellinTransform(new AppliedUndef('f', [x]), x, s).freeSymbols())).toBe('{s}');
   });
   it("test_free_symbols:47", () => {
-    const [a, s] = symbols('a s');
-    expect(sympyStr(new Set([a, s]))).toBe('{a, s}');
+    const [a, x, s] = symbols('a x s');
+    expect(sympyStr(new Mul([a, new MellinTransform(new AppliedUndef('f', [x]), x, s)]).freeSymbols())).toBe('{a, s}');
   });
   it("test_as_integral:53", () => {
     const [x, s] = symbols('x s');
@@ -171,11 +170,10 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const [x, nu, s] = symbols('x nu s');
     expect(sympyMatches(mellinTransform(new Mul([new Pow(x, nu), Heaviside(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(1/(nu + s), (-re(nu), oo), True)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert MT((1 - x)**(beta - 1)*Heaviside(1 - x), x, s) == \
-  //           (gamma(beta)*gamma(s)/gamma(beta + s), (0, oo), re(beta) > 0)
-  //   => (gamma(beta)*gamma(s)/gamma(beta + s), (0, oo), re(beta) > 0)
-  it.todo("test_mellin_transform:111");
+  it("test_mellin_transform:111", () => {
+    const [x, beta, s] = symbols('x beta s');
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), new Add([Rational.of(-1n, 1n, { gcd: 1n }), beta])), Heaviside(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(gamma(beta)*gamma(s)/gamma(beta + s), (0, oo), re(beta) > 0)')).toBe(true);
+  });
   it("test_mellin_transform:113", () => {
     const [x, beta, s] = symbols('x beta s');
     expect(sympyMatches(mellinTransform(new Mul([new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Add([Rational.of(-1n, 1n, { gcd: 1n }), beta])), Heaviside(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(gamma(beta)*gamma(-beta - s + 1)/gamma(1 - s), (-oo, 1 - re(beta)), re(beta) > 0)')).toBe(true);
@@ -207,26 +205,26 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const b = new Sym('b', { positive: true });
     expect(sympyMatches(mellinTransform(new Mul([new Pow(new Add([x, new Pow(b, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(-1n, 2n, { gcd: 1n })), new Pow(new Add([b, new Pow(new Add([x, new Pow(b, Rational.of(2n, 1n, { gcd: 1n }))]), Rational.of(1n, 2n, { gcd: 1n }))]), a)]), x, s), '(2**(a + 2*s)*b**(a + 2*s - 1)*gamma(s)*gamma(-a - 2*s + 1)/gamma(-a - s + 1), (0, 1/2 - re(a)/2), True)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert MT(exp(-x), x, s) == (gamma(s), (0, oo), True)
-  //   => (gamma(s), (0, oo), True)
-  it.todo("test_mellin_transform:146");
-  // the arguments do not type-check against the public API
-  //   assert MT(exp(-1/x), x, s) == (gamma(-s), (-oo, 0), True)
-  //   => (gamma(-s), (-oo, 0), True)
-  it.todo("test_mellin_transform:147");
-  // the arguments do not type-check against the public API
-  //   assert MT(log(x)**4*Heaviside(1 - x), x, s) == (24/s**5, (0, oo), True)
-  //   => (24/s**5, (0, oo), True)
-  it.todo("test_mellin_transform:150");
-  // the arguments do not type-check against the public API
-  //   assert MT(log(x)**3*Heaviside(x - 1), x, s) == (6/s**4, (-oo, 0), True)
-  //   => (6/s**4, (-oo, 0), True)
-  it.todo("test_mellin_transform:151");
-  // a function that did not come from the library
-  //   assert MT(log(x + 1), x, s) == (pi/(s*sin(pi*s)), (-1, 0), True)
-  //   => (pi/(s*sin(pi*s)), (-1, 0), True)
-  it.todo("test_mellin_transform:152");
+  it("test_mellin_transform:146", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])), x, s), '(gamma(s), (0, oo), True)')).toBe(true);
+  });
+  it("test_mellin_transform:147", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))])), x, s), '(gamma(-s), (-oo, 0), True)')).toBe(true);
+  });
+  it("test_mellin_transform:150", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(fn('log', [x], { evaluate: false }), Rational.of(4n, 1n, { gcd: 1n })), Heaviside(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(24/s**5, (0, oo), True)')).toBe(true);
+  });
+  it("test_mellin_transform:151", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(new Mul([new Pow(fn('log', [x], { evaluate: false }), Rational.of(3n, 1n, { gcd: 1n })), Heaviside(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(1n, 2n, { gcd: 1n }))]), x, s), '(6/s**4, (-oo, 0), True)')).toBe(true);
+  });
+  it("test_mellin_transform:152", () => {
+    const [x, s] = symbols('x s');
+    expect(sympyMatches(mellinTransform(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], { evaluate: false }), x, s), '(pi/(s*sin(pi*s)), (-1, 0), True)')).toBe(true);
+  });
   it("test_mellin_transform:153", () => {
     const [x, s] = symbols('x s');
     expect(sympyMatches(mellinTransform(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))])], { evaluate: false }), x, s), '(pi/(s*sin(pi*s)), (0, 1), True)')).toBe(true);
@@ -282,21 +280,24 @@ describe("sympy/integrals/tests/test_transforms.py", () => {
     const k = new Sym('k', { real: true });
     expect(sympyStr(factor(new Pow(new Add([a, new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi, I, k])]), Rational.of(-1n, 1n, { gcd: 1n })), { extension: I, deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('1/(a + 2*I*pi*k)');
   });
-  // the arguments do not type-check against the public API
-  //   assert IFT(1/(a + 2*pi*I*x), x, posk,
-  //               noconds=False) == (exp(-a*posk), True)
-  //   => (exp(-a*posk), True)
-  it.todo("test_fourier_transform:486");
-  // the arguments do not type-check against the public API
-  //   assert IFT(1/(a + 2*pi*I*x), x, -posk,
-  //               noconds=False) == (0, True)
-  //   => (0, True)
-  it.todo("test_fourier_transform:488");
-  // the arguments do not type-check against the public API
-  //   assert IFT(1/(a + 2*pi*I*x), x, symbols('k', negative=True),
-  //               noconds=False) == (0, True)
-  //   => (0, True)
-  it.todo("test_fourier_transform:490");
+  it("test_fourier_transform:486", () => {
+    const x = new Sym('x');
+    const a = new Sym('a', { positive: true });
+    const posk = new Sym('posk', { positive: true });
+    expect(sympyMatches(inverseFourierTransform(new Pow(new Add([a, new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi, I, x])]), Rational.of(-1n, 1n, { gcd: 1n })), x, posk, { noconds: false }), '(exp(-a*posk), True)')).toBe(true);
+  });
+  it("test_fourier_transform:488", () => {
+    const x = new Sym('x');
+    const a = new Sym('a', { positive: true });
+    const posk = new Sym('posk', { positive: true });
+    expect(sympyMatches(inverseFourierTransform(new Pow(new Add([a, new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi, I, x])]), Rational.of(-1n, 1n, { gcd: 1n })), x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), posk]), { noconds: false }), '(0, True)')).toBe(true);
+  });
+  it("test_fourier_transform:490", () => {
+    const x = new Sym('x');
+    const a = new Sym('a', { positive: true });
+    const k = new Sym('k', { negative: true });
+    expect(sympyMatches(inverseFourierTransform(new Pow(new Add([a, new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi, I, x])]), Rational.of(-1n, 1n, { gcd: 1n })), x, k, { noconds: false }), '(0, True)')).toBe(true);
+  });
   it("test_fourier_transform:494", () => {
     const a = new Sym('a', { positive: true });
     const k = new Sym('k', { real: true });

@@ -5,13 +5,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, DiracDelta, Heaviside, Mul, Pow, Rational, Sym, add, changeMul, deltaintegrate, fn, mul, pi, pow, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.integrals.deltafunctions", () => {
   it("change_mul(x*y*DiracDelta(x)*cos(x), x)", () => {
     const [x, y] = symbols('x y');
-    const v1 = DiracDelta(x);
-    expect(sympyMatches([v1, at(changeMul(mul(x, y, v1, fn('cos', [x], { evaluate: false })), x), 1)], '(DiracDelta(x), x*y*cos(x))')).toBe(true);
+    expect(sympyMatches(changeMul(mul(x, y, DiracDelta(x), fn('cos', [x], { evaluate: false })), x), '(DiracDelta(x), x*y*cos(x))')).toBe(true);
   });
   // a primitive result that no library call returned
   //   change_mul(x*y*DiracDelta(x**2 - 1)*cos(x), x)
@@ -42,23 +41,19 @@ describe("sympy/integrals/tests/test_deltafunctions.py", () => {
   it.todo("test_change_mul:15");
   it("test_change_mul:16", () => {
     const [x, y] = symbols('x y');
-    const v1 = DiracDelta(x);
-    expect(sympyMatches([v1, at(changeMul(new Mul([x, y, v1]), x), 1)], '(DiracDelta(x), x*y)')).toBe(true);
+    expect(sympyMatches(changeMul(new Mul([x, y, DiracDelta(x)]), x), '(DiracDelta(x), x*y)')).toBe(true);
   });
   it("test_change_mul:17", () => {
     const [x, y] = symbols('x y');
-    const v1 = DiracDelta(x);
-    expect(sympyMatches([v1, at(changeMul(new Mul([x, y, v1, DiracDelta(y)]), x), 1)], '(DiracDelta(x), x*y*DiracDelta(y))')).toBe(true);
+    expect(sympyMatches(changeMul(new Mul([x, y, DiracDelta(x), DiracDelta(y)]), x), '(DiracDelta(x), x*y*DiracDelta(y))')).toBe(true);
   });
   it("test_change_mul:19", () => {
     const x = new Sym('x');
-    const v1 = DiracDelta(x);
-    expect(sympyMatches([v1, v1], '(DiracDelta(x), DiracDelta(x))')).toBe(true);
+    expect(sympyMatches(changeMul(new Pow(DiracDelta(x), Rational.of(2n, 1n, { gcd: 1n })), x), '(DiracDelta(x), DiracDelta(x))')).toBe(true);
   });
   it("test_change_mul:21", () => {
-    const [x, y] = symbols('x y');
-    const v1 = DiracDelta(x);
-    expect(sympyMatches([v1, at(changeMul(new Mul([y, new Pow(v1, Rational.of(2n, 1n, { gcd: 1n }))]), x), 1)], '(DiracDelta(x), y*DiracDelta(x))')).toBe(true);
+    const [y, x] = symbols('y x');
+    expect(sympyMatches(changeMul(new Mul([y, new Pow(DiracDelta(x), Rational.of(2n, 1n, { gcd: 1n }))]), x), '(DiracDelta(x), y*DiracDelta(x))')).toBe(true);
   });
   it("test_deltaintegrate:26", () => {
     const x = new Sym('x');

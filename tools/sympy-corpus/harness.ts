@@ -2697,8 +2697,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   integer_log: (args, kw) => {
     noKw(kw);
-    const [e, t] = sj.integerLog(integerBigArg(args[0]), integerBigArg(args[1]));
-    return new JsTuple([sj.Rational.of(e), t]);
+    return sj.integerLog(integerBigArg(args[0]), integerBigArg(args[1]));
   },
   Symbol: (args, kw) => {
     if (typeof args[0] !== 'string') throw new TypeError('Symbol requires a string name');
@@ -3535,8 +3534,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   integer_nthroot: (args, kw) => {
     noKw(kw);
-    const [r, ok] = sj.integerNthroot(integerBigArg(args[0]), integerBigArg(args[1]));
-    return new JsTuple([sj.Rational.of(r), ok]);
+    return sj.integerNthroot(integerBigArg(args[0]), integerBigArg(args[1]));
   },
   trailing: (args, kw) => (noKw(kw), sj.trailing((args[0] as sj.Rational).p)),
   num_digits: (args, kw) => (noKw(kw), sj.numDigits((args[0] as sj.Rational).p, args[1] === undefined ? 10 : intArg(args[1]))),
@@ -4110,8 +4108,8 @@ export const ADAPTERS: Record<string, Adapter> = {
       : polyOf(args);
     if (!p.gens.length) return kw['multiple'] === true ? new JsList([]) : new JsDict([]);
     if (p.isMultivariate || !(p.gen instanceof Sym)) throw new sj.PolynomialError('roots requires a univariate polynomial in a symbol');
-    const roots = sj.roots(p.asExpr(), p.gen, { ...opts, multiple: true });
-    return kw['multiple'] === true ? new JsList(roots) : rootsDict(roots);
+    if (kw['multiple'] === true) return new JsList(sj.roots(p, { ...opts, multiple: true }));
+    return sj.roots(p, opts);
   },
   root_factors: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'filter') throw new Unsupported(`kwargs ${k}`);

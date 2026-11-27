@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Array, Matrix, Mul, Rational, Sym, TensorProduct, integral, shape, symbols, sympifyMatrix } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.tensor.functions", () => {
   it("shape(A)", () => {
@@ -20,8 +20,7 @@ describe("doctests of sympy.tensor.functions", () => {
   });
   it("shape(Integral(M, x))", () => {
     const x = new Sym('x');
-    const v1 = shape(integral(sympifyMatrix(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]])), [x]));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2, 1)')).toBe(true);
+    expect(sympyMatches(shape(integral(sympifyMatrix(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]])), [x])), '(2, 1)')).toBe(true);
   });
   // no value
   //   shape(NewExpr(M))

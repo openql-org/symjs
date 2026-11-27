@@ -163,7 +163,7 @@ describe("sympy/polys/matrices/tests/test_dense.py", () => {
     expect(() => ddmIluSolve([[rational(1)]], [[rational(1)]], [[rational(1)]], [], [])).toThrow(DMShapeError);
   });
   it("test_ddm_charpoly:343", () => {
-    expect(sympyStr([[ddmIdet([], ZZ)]])).toBe('[[1]]');
+    expect(sympyStr(ddmBerk([], ZZ))).toBe('[[1]]');
   });
   it("test_ddm_charpoly:347", () => {
     expect(sympyStr(ddmBerk([[1, 2, 3], [4, 5, 6], [7, 8, 9]], ZZ))).toBe('[[1], [-15], [-18], [0]]');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { I, Mul, PartialDerivative, Pow, Rational, Sym, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, doit, fn, mul, pprintUseUnicode, symbols } from '../src';
-import { at, pyRepr, sympyMatches, sympyStr } from './sympy-str';
+import { pyRepr, sympyMatches, sympyStr } from './sympy-str';
 
 describe("sympy/tensor/tests/test_printing.py", () => {
   it("test_printing_TensMul:9", () => {
@@ -55,10 +55,10 @@ describe("sympy/tensor/tests/test_tensor_element.py", () => {
   //   assert te1.free == [(j, 0)]
   //   => [(j, 0)]
   it.todo("test_tensor_element:19");
-  it("test_tensor_element:20", () => {
-    const dim_L = new Sym('dim_L');
-    expect(sympyStr([TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).toBe('[j]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert te1.get_free_indices() == [j]
+  //   => [j]
+  it.todo("test_tensor_element:20");
   it("test_tensor_element:21", () => {
     expect(sympyStr([])).toBe('[]');
   });
@@ -66,10 +66,10 @@ describe("sympy/tensor/tests/test_tensor_element.py", () => {
   //   assert te2.free == [(j, 0)]
   //   => [(j, 0)]
   it.todo("test_tensor_element:24");
-  it("test_tensor_element:25", () => {
-    const dim_L = new Sym('dim_L');
-    expect(sympyStr([TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).toBe('[j]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert te2.get_free_indices() == [j]
+  //   => [j]
+  it.todo("test_tensor_element:25");
   it("test_tensor_element:26", () => {
     expect(sympyStr([])).toBe('[]');
   });
@@ -102,19 +102,15 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   });
   it("test_tensor_partial_deriv:36", () => {
     const dim_L = new Sym('dim_L');
-    expect(sympyMatches([at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, 0), at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, 1)], '(A(j), A(k))')).toBe(true);
+    expect(sympyMatches(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, '(A(j), A(k))')).toBe(true);
   });
   it("test_tensor_partial_deriv:37", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    const v2 = PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices();
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2)])).toBe('[i, -j, -k]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices())).toBe('[i, -j, -k]');
   });
   it("test_tensor_partial_deriv:38", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    const v2 = PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getFreeIndices();
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2)])).toBe('[i, -j, -k]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getFreeIndices())).toBe('[i, -j, -k]');
   });
   it("test_tensor_partial_deriv:41", () => {
     const dim_L = new Sym('dim_L');
@@ -122,7 +118,7 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   });
   it("test_tensor_partial_deriv:42", () => {
     const dim_L = new Sym('dim_L');
-    expect(sympyMatches([at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, 0), at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, 1)], '(A(j), A(L_0))')).toBe(true);
+    expect(sympyMatches(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, '(A(j), A(L_0))')).toBe(true);
   });
   it("test_tensor_partial_deriv:45", () => {
     const dim_L = new Sym('dim_L');
@@ -130,7 +126,7 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   });
   it("test_tensor_partial_deriv:46", () => {
     const dim_L = new Sym('dim_L');
-    expect(sympyMatches([at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, 0)], '(A(j),)')).toBe(true);
+    expect(sympyMatches(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).variables, '(A(j),)')).toBe(true);
   });
   // the arguments do not type-check against the public API
   //   assert expr2.get_indices() == [L_0, k, -L_0, -j]
@@ -166,13 +162,11 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   });
   it("test_replace_arrays_partial_derivative:79", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    expect(sympyStr([v1, at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getFreeIndices(), 1)])).toBe('[i, j]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getFreeIndices())).toBe('[i, j]');
   });
   it("test_replace_arrays_partial_derivative:80", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    expect(sympyStr([v1, at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getIndices(), 1)])).toBe('[i, j]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getIndices())).toBe('[i, j]');
   });
   // the arguments do not type-check against the public API
   //   assert expr.replace_with_arrays({A(i): [x, y], L: diag(1, 1)}, [i, j]) == Array([[1, 0], [0, 1]])
@@ -192,13 +186,11 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   it.todo("test_replace_arrays_partial_derivative:84");
   it("test_replace_arrays_partial_derivative:87", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    expect(sympyStr([v1, at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getFreeIndices(), 1)])).toBe('[i, -j]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getFreeIndices())).toBe('[i, -j]');
   });
   it("test_replace_arrays_partial_derivative:88", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    expect(sympyStr([v1, at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices(), 1)])).toBe('[i, -j]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices())).toBe('[i, -j]');
   });
   it("test_replace_arrays_partial_derivative:89", () => {
     const [dim_L, x, y] = symbols('dim_L x y');
@@ -222,13 +214,11 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   it.todo("test_replace_arrays_partial_derivative:93");
   it("test_replace_arrays_partial_derivative:96", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false);
-    expect(sympyStr([v1, at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getFreeIndices(), 1)])).toBe('[-i, j]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getFreeIndices())).toBe('[-i, j]');
   });
   it("test_replace_arrays_partial_derivative:97", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false);
-    expect(sympyStr([v1, at(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [v1]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getIndices(), 1)])).toBe('[-i, j]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getIndices())).toBe('[-i, j]');
   });
   it("test_replace_arrays_partial_derivative:98", () => {
     const [dim_L, x, y] = symbols('dim_L x y');
@@ -255,8 +245,7 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   });
   it("test_replace_arrays_partial_derivative:106", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices();
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[L_0, -L_0]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices())).toBe('[L_0, -L_0]');
   });
   // the arguments do not type-check against the public API
   //   assert expr.replace_with_arrays({A(i): [x, y], L: diag(1, 1)}, []) == 2
@@ -271,8 +260,7 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   });
   it("test_replace_arrays_partial_derivative:112", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getIndices();
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[-L_0, L_0]');
+    expect(sympyStr(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).getIndices())).toBe('[-L_0, L_0]');
   });
   // the arguments do not type-check against the public API
   //   assert expr.replace_with_arrays({A(i): [x, y], L: diag(1, 1)}, []) == 2
@@ -284,13 +272,11 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   it.todo("test_replace_arrays_partial_derivative:114");
   it("test_replace_arrays_partial_derivative:117", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true);
-    const v2 = PartialDerivative(new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), v1]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices();
-    expect(sympyStr([at(v2, 0), v1, at(v2, 2)])).toBe('[L_0, j, -L_0]');
+    expect(sympyStr(PartialDerivative(new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices())).toBe('[L_0, j, -L_0]');
   });
   it("test_replace_arrays_partial_derivative:118", () => {
     const dim_L = new Sym('dim_L');
-    expect(sympyStr([TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).toBe('[j]');
+    expect(sympyStr(PartialDerivative(new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getFreeIndices())).toBe('[j]');
   });
   // the arguments do not type-check against the public API
   //   assert expr.get_indices() == [L_0, j, -k, -L_0]
@@ -302,16 +288,14 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   it.todo("test_replace_arrays_partial_derivative:122");
   it("test_replace_arrays_partial_derivative:125", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = PartialDerivative(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices();
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[L_0, -L_0, L_1, -L_1]');
+    expect(sympyStr(PartialDerivative(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])).getIndices())).toBe('[L_0, -L_0, L_1, -L_1]');
   });
   it("test_replace_arrays_partial_derivative:126", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_replace_arrays_partial_derivative:129", () => {
     const dim_L = new Sym('dim_L');
-    const v1 = new TensAdd([PartialDerivative(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]).getIndices();
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[L_0, -L_0, L_1, -L_1]');
+    expect(sympyStr(new TensAdd([PartialDerivative(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]).getIndices())).toBe('[L_0, -L_0, L_1, -L_1]');
   });
   it("test_replace_arrays_partial_derivative:130", () => {
     expect(sympyStr([])).toBe('[]');
@@ -327,10 +311,10 @@ describe("sympy/tensor/tests/test_tensor_operators.py", () => {
   //   assert expr.get_indices() == [L_0, -j, -L_0]
   //   => [L_0, -j, -L_0]
   it.todo("test_replace_arrays_partial_derivative:137");
-  it("test_replace_arrays_partial_derivative:138", () => {
-    const dim_L = new Sym('dim_L');
-    expect(sympyStr([TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])).toBe('[-j]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert expr.get_free_indices() == [-j]
+  //   => [-j]
+  it.todo("test_replace_arrays_partial_derivative:138");
   it("test_eval_partial_derivative_single_1st_rank_tensors_by_tensor:362", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new Tensor(TensorHead('KD', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 1)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]).sub(new Tensor(TensorHead('KD', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 1)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])))).toBe('0');

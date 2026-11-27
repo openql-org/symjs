@@ -51,10 +51,10 @@ describe("doctests of sympy.matrices.expressions.hadamard", () => {
 });
 
 describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
-  it("test_HadamardProduct:19", () => {
-    const [n, m] = symbols('n m');
-    expect(sympyMatches([n, m], '(n, m)')).toBe(true);
-  });
+  // the arguments do not type-check against the public API
+  //   assert HadamardProduct(A, B, A).shape == A.shape
+  //   => (n, m)
+  it.todo("test_HadamardProduct:19");
   it("test_HadamardProduct:21", () => {
     const [n, m] = symbols('n m');
     expect(() => HadamardProduct(new MatrixSymbol('A', n, m), n)).toThrow(TypeError);
@@ -68,10 +68,10 @@ describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
   //               -2 * A[1, 1] * B[1, 1] * A[1, 1]
   //   => -2*A[1, 1]**2*B[1, 1]
   it.todo("test_HadamardProduct:24");
-  it("test_HadamardProduct:28", () => {
-    const [n, k] = symbols('n k');
-    expect(sympyMatches([n, k], '(n, k)')).toBe(true);
-  });
+  // the arguments do not type-check against the public API
+  //   assert mix.shape == (n, k)
+  //   => (n, k)
+  it.todo("test_HadamardProduct:28");
   it("test_HadamardProduct_isnt_commutative:34", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(HadamardProduct(new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, m)))).not.toBe('HadamardProduct(B, A)');

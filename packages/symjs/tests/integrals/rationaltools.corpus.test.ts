@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Mul, Poly, Pow, Rational, Sym, add, fn, integrate, logToAtan, logToReal, mul, pow, ratint, ratintLogpart, ratintRatpart, simplify, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.integrals.rationaltools", () => {
   it("log_to_atan(Poly(x, x, domain='ZZ'), Poly(1, x, domain='ZZ'))", () => {
@@ -38,18 +38,15 @@ describe("doctests of sympy.integrals.rationaltools", () => {
   });
   it("ratint_ratpart(Poly(1, x, domain='ZZ'),", () => {
     const x = new Sym('x');
-    const v1 = ratintRatpart(Poly.from(Rational.of(1n, 1n, { gcd: 1n }), [x], { domain: 'ZZ', pure: false }), Poly.from(add(Rational.of(1n, 1n, { gcd: 1n }), x), [x], { domain: 'ZZ', pure: false }), x);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(0, 1/(x + 1))')).toBe(true);
+    expect(sympyMatches(ratintRatpart(Poly.from(Rational.of(1n, 1n, { gcd: 1n }), [x], { domain: 'ZZ', pure: false }), Poly.from(add(Rational.of(1n, 1n, { gcd: 1n }), x), [x], { domain: 'ZZ', pure: false }), x), '(0, 1/(x + 1))')).toBe(true);
   });
   it("ratint_ratpart(Poly(1, x, domain='EX'),", () => {
     const [x, y] = symbols('x y');
-    const v1 = ratintRatpart(Poly.from(Rational.of(1n, 1n, { gcd: 1n }), [x], { domain: 'EX', pure: false }), Poly.from(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), [x], { domain: 'EX', pure: false }), x);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(0, 1/(x**2 + y**2))')).toBe(true);
+    expect(sympyMatches(ratintRatpart(Poly.from(Rational.of(1n, 1n, { gcd: 1n }), [x], { domain: 'EX', pure: false }), Poly.from(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), [x], { domain: 'EX', pure: false }), x), '(0, 1/(x**2 + y**2))')).toBe(true);
   });
   it("ratint_ratpart(Poly(36, x, domain='ZZ'),", () => {
     const x = new Sym('x');
-    const v1 = ratintRatpart(Poly.from(Rational.of(36n, 1n, { gcd: 1n }), [x], { domain: 'ZZ', pure: false }), Poly.from(add(Rational.of(-2n, 1n, { gcd: 1n }), x, pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x], { domain: 'ZZ', pure: false }), x);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '((12*x + 6)/(x**2 - 1), 12/(x**2 - x - 2))')).toBe(true);
+    expect(sympyMatches(ratintRatpart(Poly.from(Rational.of(36n, 1n, { gcd: 1n }), [x], { domain: 'ZZ', pure: false }), Poly.from(add(Rational.of(-2n, 1n, { gcd: 1n }), x, pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x], { domain: 'ZZ', pure: false }), x), '((12*x + 6)/(x**2 - 1), 12/(x**2 - x - 2))')).toBe(true);
   });
 });
 

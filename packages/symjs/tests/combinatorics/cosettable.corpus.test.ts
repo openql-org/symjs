@@ -475,12 +475,14 @@ describe("sympy/combinatorics/tests/test_coset_table.py", () => {
   //                           [4, 4, 1, 2]]
   //   => [[1, 2, 3, 1], [2, 0, 0, 4], [0, 1, 4, 3], [3, 3, 2, 0], [4, 4, 1, 2]]
   it.todo("test_modified_methods:810");
-  it("test_modified_methods:815", () => {
-    const [x, y, a_1, a_0] = symbols('x y a_1 a_0');
-    const v1 = new FreeGroup([x, y]);
-    const v2 = new CosetTable(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 3]]), new FreeGroup([x, y]).dtype([[y, 5]]), v1.dtype([[x, 1], [y, 1], [x, 1], [y, 1]])]), [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]]), new FreeGroup([x, y]).dtype([[x, -1], [y, -1], [x, 1], [y, 1], [x, 1]])], 4096000);
-    expect(sympyStr([[v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([[a_1, -1]]), v2.grp.dtype([[a_0, -1]])], [v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([[a_0, 1]]), v2.grp.dtype([[a_0, 1], [a_1, -1]])], [v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([]), v2.grp.dtype([])], [v2.grp.dtype([[a_1, 1]]), v2.grp.dtype([[a_1, -1]]), v2.grp.dtype([]), v2.grp.dtype([[a_1, 1]])], [v2.grp.dtype([[a_0, 1], [a_1, -1]]), v2.grp.dtype([[a_1, 1], [a_0, -1]]), v2.grp.dtype([[a_1, 1], [a_0, -1]]), v2.grp.dtype([])]])).toBe('[[<identity>, <identity>, a_1**-1, a_0**-1], [<identity>, <identity>, a_0, a_0*a_1**-1], [<identity>, <identity>, <identity>, <identity>], [a_1, a_1**-1, <identity>, a_1], [a_0*a_1**-1, a_1*a_0**-1, a_1*a_0**-1, <identity>]]');
-  });
+  // the conversion failed: Receiver must be an instance of class FreeGroupElement
+  //   assert C.P == [[identity, identity, a_1**-1, a_0**-1],
+  //                       [identity, identity, a_0, a_0*a_1**-1],
+  //                       [identity, identity, identity, identity],
+  //                       [a_1, a_1**-1, identity, a_1],
+  //                       [a_0*a_1**-1, a_1*a_0**-1, a_1*a_0**-1, identity]]
+  //   => [[<identity>, <identity>, a_1**-1, a_0**-1], [<identity>, <identity>, a_0, a_0*a_1**-1], [<identity>, <identity>, <identity>, <identity>], [a_1, a_1**-1, <identity>, a_1], [a_0*a_1**-1, a_1*a_0**-1, a_1*a_0**-1, <identity>]]
+  it.todo("test_modified_methods:815");
   // the generated test does not reproduce the replay
   //   assert C_m.table == C.table
   //   => [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1], [None, 1, None, None], [1, 3, None, None]]

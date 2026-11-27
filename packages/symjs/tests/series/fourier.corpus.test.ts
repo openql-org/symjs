@@ -79,7 +79,8 @@ describe("sympy/series/tests/test_fourier.py", () => {
     expect(sympyStr(x)).toBe('x');
   });
   it("test_FourierSeries:33", () => {
-    expect(sympyStr([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), pi]), pi], 't')).toBe('(-pi, pi)');
+    const x = new Sym('x');
+    expect(sympyStr(fourierSeries(x, x, [new Mul([Rational.of(-1n, 1n, { gcd: 1n }), pi]), pi]).period, 't')).toBe('(-pi, pi)');
   });
   it("test_FourierSeries:35", () => {
     const x = new Sym('x');

@@ -5,7 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { Collector, FreeGroup, Matrix, Perm, PermutationGroup, Rational, linalg, symbols } from '../../src';
-import { sympyMatches, sympyStr } from '../sympy-str';
+import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.combinatorics.pc_groups", () => {
   it("collector.depth(G[0])", () => {
@@ -40,14 +41,12 @@ describe("doctests of sympy.combinatorics.pc_groups", () => {
     const [x1, x2] = symbols('x1 x2');
     expect(sympyMatches(new Collector([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])], [PermutationGroup([new Perm([1, 2, 3, 0]), new Perm([2, 0, 1, 3]), new Perm([1, 2, 0, 3]), new Perm([3, 0, 2, 1])]), PermutationGroup([new Perm([2, 0, 1, 3]), new Perm([3, 2, 1, 0]), new Perm([1, 0, 3, 2])]), PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([3, 2, 1, 0])]), PermutationGroup([new Perm([0, 1, 2, 3])])], [2, 3, 2, 2]).subwordIndex(new FreeGroup([x1, x2]).dtype([[x2, 2], [x1, 7]]), new FreeGroup([x1, x2]).dtype([[x1, 8]])), '(-1, -1)')).toBe(true);
   });
-  // a result object that did not come from the library
-  //   power_rel
-  //   => {x1**3: (), x0**2: ()}
-  it.todo("power_rel");
-  // a result object that did not come from the library
-  //   conj_rel
-  //   => {x0**-1*x1*x0: x1**2}
-  it.todo("conj_rel");
+  it("power_rel", () => {
+    expect(equivalent(sympyStr(at(new Collector([new Perm([1, 0, 2]), new Perm([2, 0, 1])], [PermutationGroup([new Perm([1, 0, 2]), new Perm([2, 0, 1]), new Perm([1, 2, 0])]), PermutationGroup([new Perm([2, 0, 1])]), PermutationGroup([new Perm([0, 1, 2])])], [2, 3]).relations(), 0)), '{x1**3: (), x0**2: ()}', [], { fn: '.relations', input: 'Collector(<free group on the generators (x0, x1)>)' })).toBe(true);
+  });
+  it("conj_rel", () => {
+    expect(sympyStr(at(new Collector([new Perm([1, 0, 2]), new Perm([2, 0, 1])], [PermutationGroup([new Perm([1, 0, 2]), new Perm([2, 0, 1]), new Perm([1, 2, 0])]), PermutationGroup([new Perm([2, 0, 1])]), PermutationGroup([new Perm([0, 1, 2])])], [2, 3]).relations(), 1))).toBe('{x0**-1*x1*x0: x1**2}');
+  });
 });
 
 describe("sympy/combinatorics/tests/test_pc_groups.py", () => {

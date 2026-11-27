@@ -71,18 +71,15 @@ describe("sympy/polys/tests/test_fields.py", () => {
   });
   it("test_sfield:42", () => {
     const x = new Sym('x');
-    const v1 = sfield(new Mul([new Pow(E, x), new Pow(E, new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(E, x)])]))]));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Rational function field in E, exp(exp(x)), exp(x) over ZZ with lex order, E**2*(exp(exp(x)))**2*(exp(x)))')).toBe(true);
+    expect(sympyMatches(sfield(new Mul([new Pow(E, x), new Pow(E, new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(E, x)])]))])), '(Rational function field in E, exp(exp(x)), exp(x) over ZZ with lex order, E**2*(exp(exp(x)))**2*(exp(x)))')).toBe(true);
   });
   it("test_sfield:47", () => {
     const x = new Sym('x');
-    const v1 = sfield(new Mul([new Pow(x, Rational.of(-5n, 3n, { gcd: 1n })), new Add([new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Add([Rational.of(-3n, 1n, { gcd: 1n }), x]), fn('log', [x], { evaluate: false })])]), new Pow(E, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })))]));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Rational function field in x, exp(1/x), log(x), x**(1/3) over ZZ with lex order, (4*x**2*(exp(1/x)) + x*(exp(1/x))*(log(x)) - 3*(exp(1/x))*(log(x)))/((x**(1/3))**5))')).toBe(true);
+    expect(sympyMatches(sfield(new Mul([new Pow(x, Rational.of(-5n, 3n, { gcd: 1n })), new Add([new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Add([Rational.of(-3n, 1n, { gcd: 1n }), x]), fn('log', [x], { evaluate: false })])]), new Pow(E, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })))])), '(Rational function field in x, exp(1/x), log(x), x**(1/3) over ZZ with lex order, (4*x**2*(exp(1/x)) + x*(exp(1/x))*(log(x)) - 3*(exp(1/x))*(log(x)))/((x**(1/3))**5))')).toBe(true);
   });
   it("test_sfield:52", () => {
     const x = new Sym('x');
-    const v1 = sfield(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('log', [x], { evaluate: false }), Rational.of(-2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([x, fn('log', [x], { evaluate: false })]), Rational.of(-3n, 2n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])])]));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Rational function field in x, log(x), sqrt(x + log(x)) over ZZ with lex order, (x*(log(x))**2 - x*(sqrt(x + log(x))) + (log(x))**2 - (log(x))*(sqrt(x + log(x))))/(x**2*(log(x))**2*(sqrt(x + log(x))) + x*(log(x))**3*(sqrt(x + log(x)))))')).toBe(true);
+    expect(sympyMatches(sfield(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(fn('log', [x], { evaluate: false }), Rational.of(-2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(new Add([x, fn('log', [x], { evaluate: false })]), Rational.of(-3n, 2n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])])])), '(Rational function field in x, log(x), sqrt(x + log(x)) over ZZ with lex order, (x*(log(x))**2 - x*(sqrt(x + log(x))) + (log(x))**2 - (log(x))*(sqrt(x + log(x))))/(x**2*(log(x))**2*(sqrt(x + log(x))) + x*(log(x))**3*(sqrt(x + log(x)))))')).toBe(true);
   });
   it("test_FracElement_copy:66", () => {
     const [x, y, z] = symbols('x y z');
@@ -236,7 +233,7 @@ describe("sympy/polys/tests/test_fields.py", () => {
   });
   it("test_FracField_nested:139", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr([at(new PolyRing([x], ZZ.fracField(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs(), 0)])).toBe('[a + b]');
+    expect(sympyStr(new PolyRing([x], ZZ.fracField(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs())).toBe('[a + b]');
   });
   it("test_FracField_nested:140", () => {
     const [x, a, b] = symbols('x a b');
@@ -250,7 +247,7 @@ describe("sympy/polys/tests/test_fields.py", () => {
   });
   it("test_FracField_nested:146", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr([at(new PolyRing([x], ZZ.polyRing(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs(), 0)])).toBe('[a + b]');
+    expect(sympyStr(new PolyRing([x], ZZ.polyRing(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs())).toBe('[a + b]');
   });
   it("test_FracField_nested:147", () => {
     const [x, a, b] = symbols('x a b');
@@ -264,7 +261,7 @@ describe("sympy/polys/tests/test_fields.py", () => {
   });
   it("test_FracField_nested:151", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr([at(new PolyRing([x], ZZ.fracField(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs(), 0)])).toBe('[a + b]');
+    expect(sympyStr(new PolyRing([x], ZZ.fracField(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs())).toBe('[a + b]');
   });
   it("test_FracField_nested:152", () => {
     const [x, a, b] = symbols('x a b');
@@ -278,7 +275,7 @@ describe("sympy/polys/tests/test_fields.py", () => {
   });
   it("test_FracField_nested:156", () => {
     const [x, a, b] = symbols('x a b');
-    expect(sympyStr([at(new PolyRing([x], ZZ.polyRing(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs(), 0)])).toBe('[a + b]');
+    expect(sympyStr(new PolyRing([x], ZZ.polyRing(a, b), 'lex').fromExpr(xreplace(new Add([a, b]), [])).coeffs())).toBe('[a + b]');
   });
   it("test_FracField_nested:157", () => {
     const [x, a, b] = symbols('x a b');

@@ -5,12 +5,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, E, Float, I, Le, Lt, Matrix, Mul, Pow, Rational, Relational, Sym, add, constantRenumber, constantsimp, fn, integral, mul, nsolve, piecewise, pow, solve, symbols } from '../src';
-import { at, sympyMatches, sympyStr } from './sympy-str';
+import { sympyMatches, sympyStr } from './sympy-str';
 
 describe("doctests of sympy.solvers", () => {
   it("solve(((x + 1)**5).expand(), x)", () => {
     const x = new Sym('x');
-    expect(sympyStr([at(solve(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(Rational.of(5n, 1n, { gcd: 1n }), x), mul(Rational.of(5n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(10n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(10n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n })))), x, { check: true, implicit: false, simplify: true, cubics: true }), 0)])).toBe('[-1]');
+    expect(sympyStr(solve(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n })), mul(Rational.of(5n, 1n, { gcd: 1n }), x), mul(Rational.of(5n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n }))), mul(Rational.of(10n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(10n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n })))), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-1]');
   });
 });
 

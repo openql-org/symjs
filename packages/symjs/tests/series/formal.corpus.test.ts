@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, E, Mul, NotImplementedError, O, Pow, Rational, S, Sym, SymFunction, add, derivative, expRe, expand, fn, fps, hyperAlgorithm, hyperRe, mul, oo, pow, rationalAlgorithm, rationalIndependent, solveDe, symbols, sympify } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.series.formal", () => {
@@ -75,12 +75,11 @@ describe("doctests of sympy.series.formal", () => {
   });
   it("rational_independent([cos(x), sin(x)], x)", () => {
     const x = new Sym('x');
-    expect(sympyStr([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })])).toBe('[cos(x), sin(x)]');
+    expect(sympyStr(rationalIndependent([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })], x))).toBe('[cos(x), sin(x)]');
   });
   it("rational_independent([x**2, sin(x), x*sin(x), x**3], x)", () => {
     const x = new Sym('x');
-    const v1 = rationalIndependent([pow(x, Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false }), mul(x, fn('sin', [x], { evaluate: false })), pow(x, Rational.of(3n, 1n, { gcd: 1n }))], x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[x**3 + x**2, x*sin(x) + sin(x)]');
+    expect(sympyStr(rationalIndependent([pow(x, Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false }), mul(x, fn('sin', [x], { evaluate: false })), pow(x, Rational.of(3n, 1n, { gcd: 1n }))], x))).toBe('[x**3 + x**2, x*sin(x) + sin(x)]');
   });
   it("solve_de(exp(x), x, D(f(x), x) - f(x), 1, f, k)", () => {
     const [x, k] = symbols('x k');
@@ -93,11 +92,11 @@ describe("doctests of sympy.series.formal", () => {
 });
 
 describe("sympy/series/tests/test_formal.py", () => {
-  // a function that did not come from the library
-  //   assert rational_algorithm(f, x, k) == \
-  //           (-2**(-k - 1) + 1 - (factorial(k + 1) / factorial(k)), 0, 0)
-  //   => (-2**(-k - 1) + 1 - factorial(k + 1)/factorial(k), 0, 0)
-  it.todo("test_rational_algorithm:32");
+  it("test_rational_algorithm:32", () => {
+    const x = new Sym('x');
+    const k = new Sym('k', { integer: true });
+    expect(equivalent(sympyStr(rationalAlgorithm(new Mul([new Pow(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), Rational.of(-2n, 1n, { gcd: 1n })), new Pow(new Add([Rational.of(-2n, 1n, { gcd: 1n }), x]), Rational.of(-1n, 1n, { gcd: 1n }))]), x, k)), '(-2**(-k - 1) + 1 - factorial(k + 1)/factorial(k), 0, 0)', [x, k], { fn: 'rational_algorithm', input: '1/((x - 2)*(x - 1)**2)' })).toBe(true);
+  });
   it("test_rational_algorithm:36", () => {
     const x = new Sym('x');
     const k = new Sym('k', { integer: true });
@@ -114,14 +113,11 @@ describe("sympy/series/tests/test_formal.py", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyStr(rationalAlgorithm(new Mul([x, new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n }))]), x, k))).toBe('None');
   });
-  // a function that did not come from the library
-  //   assert rational_algorithm(f, x, k, full=True) == \
-  //           (((Rational(-1, 2) + sqrt(5)/2)**(-k - 1) *
-  //            (-sqrt(5)/10 + S.Half)) +
-  //            ((-sqrt(5)/2 - S.Half)**(-k - 1) *
-  //            (sqrt(5)/10 + S.Half)), 0, 0)
-  //   => ((-1/2 + sqrt(5)/2)**(-k - 1)*(1/2 - sqrt(5)/10) + (-sqrt(5)/2 - 1/2)**(-k - 1)*(sqrt(5)/10 + 1/2), 0, 0)
-  it.todo("test_rational_algorithm:45");
+  it("test_rational_algorithm:45", () => {
+    const x = new Sym('x');
+    const k = new Sym('k', { integer: true });
+    expect(equivalent(sympyStr(rationalAlgorithm(new Mul([x, new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n }))]), x, k, undefined, true)), '((-1/2 + sqrt(5)/2)**(-k - 1)*(1/2 - sqrt(5)/10) + (-sqrt(5)/2 - 1/2)**(-k - 1)*(sqrt(5)/10 + 1/2), 0, 0)', [x, k], { fn: 'rational_algorithm', input: 'x/(-x**2 - x + 1)' })).toBe(true);
+  });
   it("test_rational_algorithm:52", () => {
     const x = new Sym('x');
     const k = new Sym('k', { integer: true });
@@ -177,18 +173,15 @@ describe("sympy/series/tests/test_formal.py", () => {
   });
   it("test_rational_independent:83", () => {
     const x = new Sym('x');
-    expect(sympyStr([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })])).toBe('[cos(x), sin(x)]');
+    expect(sympyStr(rationalIndependent([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })], x))).toBe('[cos(x), sin(x)]');
   });
   it("test_rational_independent:84", () => {
     const x = new Sym('x');
-    const v1 = rationalIndependent([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false }), new Mul([x, fn('sin', [x], { evaluate: false })]), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))], x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[x**3 + x**2, x*sin(x) + sin(x)]');
+    expect(sympyStr(rationalIndependent([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false }), new Mul([x, fn('sin', [x], { evaluate: false })]), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))], x))).toBe('[x**3 + x**2, x*sin(x) + sin(x)]');
   });
   it("test_rational_independent:86", () => {
     const x = new Sym('x');
-    const v1 = fn('cos', [x], { evaluate: false });
-    const v2 = rationalIndependent([1, new Mul([x, fn('log', [x], { evaluate: false })]), fn('log', [x], { evaluate: false }), new Mul([new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false })]), v1, fn('sin', [x], { evaluate: false }), x], x);
-    expect(sympyStr([at(v2, 0), at(v2, 1), at(v2, 2), v1])).toBe('[x + 1, x*log(x) + log(x), sin(x) + sin(x)/x, cos(x)]');
+    expect(sympyStr(rationalIndependent([1, new Mul([x, fn('log', [x], { evaluate: false })]), fn('log', [x], { evaluate: false }), new Mul([new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false })]), fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false }), x], x))).toBe('[x + 1, x*log(x) + log(x), sin(x) + sin(x)/x, cos(x)]');
   });
   it("test_exp_re:118", () => {
     const x = new Sym('x');
@@ -299,9 +292,7 @@ describe("sympy/series/tests/test_formal.py", () => {
   });
   it("test_fps:179", () => {
     const x = new Sym('x');
-    const v1 = x;
-    const v2 = fps(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], { evaluate: false }), v1, Rational.of(0n, 1n, { gcd: 1n }), '+').slice(undefined, 5);
-    expect(sympyStr([at(v2, 0), v1, at(v2, 2), at(v2, 3), at(v2, 4)])).toBe('[0, x, -x**2/2, x**3/3, -x**4/4]');
+    expect(sympyStr(fps(fn('log', [new Add([Rational.of(1n, 1n, { gcd: 1n }), x])], { evaluate: false }), x, Rational.of(0n, 1n, { gcd: 1n }), '+').slice(undefined, 5))).toBe('[0, x, -x**2/2, x**3/3, -x**4/4]');
   });
   it("test_fps:180", () => {
     const x = new Sym('x');

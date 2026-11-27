@@ -14,6 +14,11 @@ export class ResultOf {
   constructor(readonly node: Node) {}
 }
 
+/** The negation of a boolean result (Python's `!=` computed as the negation of `equals`). */
+export class Negated {
+  constructor(readonly inner: ResultOf) {}
+}
+
 const IDENT = /^[A-Za-z_$][\w$]*$/;
 const RESERVED = new Set(['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'enum', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'yield', 'let', 'static', 'implements', 'interface', 'package', 'private', 'protected', 'public', 'await']);
 
@@ -38,6 +43,7 @@ export class Program {
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
+    if (v instanceof Negated) return this.count(v.inner, seen);
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) {
       this.countNode(n, seen);
@@ -51,7 +57,11 @@ export class Program {
 
   private countNode(n: Node, seen: Set<unknown>): void {
     this.uses.set(n, (this.uses.get(n) ?? 0) + 1);
-    if (seen.has(n)) return;
+    // a property read is printed in place: another use of it is another use of its object
+    if (seen.has(n)) {
+      if (n.k === 'get') this.countNode(n.obj, seen);
+      return;
+    }
     seen.add(n);
     switch (n.k) {
       case 'call': this.countNode(n.fn, seen); n.args.forEach((a) => this.count(a, seen)); break;
@@ -81,6 +91,7 @@ export class Program {
 
   /** The expression of a value; nodes used more than once are bound to constants first. */
   expr(v: unknown): string {
+    if (v instanceof Negated) return `!${this.expr(v.inner)}`;
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) return this.node(n);
     return this.literal(v);

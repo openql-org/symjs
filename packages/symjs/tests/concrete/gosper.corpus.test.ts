@@ -5,13 +5,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, E, Mul, Pow, Rational, Sym, add, fn, gosperNormal, gosperSum, gosperTerm, mul, pow, rewrite, simplify, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.concrete.gosper", () => {
   it("gosper_normal(4*n+5, 2*(4*n+1)*(2*n+3), n, polys=False)", () => {
     const n = new Sym('n');
-    const v1 = gosperNormal(add(Rational.of(5n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), n)), mul(add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(8n, 1n, { gcd: 1n }), n)), add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), n))), n, { polys: false });
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1/4, n + 3/2, n + 1/4)')).toBe(true);
+    expect(sympyMatches(gosperNormal(add(Rational.of(5n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), n)), mul(add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(8n, 1n, { gcd: 1n }), n)), add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), n))), n, { polys: false }), '(1/4, n + 3/2, n + 1/4)')).toBe(true);
   });
   it("gosper_sum(f, (k, 0, n))", () => {
     const [k, n] = symbols('k n');
@@ -30,13 +29,11 @@ describe("doctests of sympy.concrete.gosper", () => {
 describe("sympy/concrete/tests/test_gosper.py", () => {
   it("test_gosper_normal:18", () => {
     const n = new Sym('n');
-    const v1 = gosperNormal(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])]), new Mul([new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(8n, 1n, { gcd: 1n }), n])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), n])])]), n);
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(Poly(1/4, n, domain=\'QQ\'), Poly(n + 3/2, n, domain=\'QQ\'), Poly(n + 1/4, n, domain=\'QQ\'))')).toBe(true);
+    expect(sympyMatches(gosperNormal(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])]), new Mul([new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(8n, 1n, { gcd: 1n }), n])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), n])])]), n), '(Poly(1/4, n, domain=\'QQ\'), Poly(n + 3/2, n, domain=\'QQ\'), Poly(n + 1/4, n, domain=\'QQ\'))')).toBe(true);
   });
   it("test_gosper_normal:20", () => {
     const n = new Sym('n');
-    const v1 = gosperNormal(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])]), new Mul([new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(8n, 1n, { gcd: 1n }), n])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), n])])]), n, { polys: false });
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1/4, n + 3/2, n + 1/4)')).toBe(true);
+    expect(sympyMatches(gosperNormal(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), n])]), new Mul([new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(8n, 1n, { gcd: 1n }), n])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), n])])]), n, { polys: false }), '(1/4, n + 3/2, n + 1/4)')).toBe(true);
   });
   it("test_gosper_term:25", () => {
     const k = new Sym('k');

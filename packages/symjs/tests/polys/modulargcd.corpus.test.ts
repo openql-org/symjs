@@ -46,148 +46,118 @@ describe("doctests of sympy.polys.modulargcd", () => {
   });
   it("h, cff, cfg", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, x - y, x + y)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), []))), '(x + y, x - y, x + y)')).toBe(true);
   });
   it("h, cff, cfg (2)", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-4n, 1n, { gcd: 1n }), y), mul(y, pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), x), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 2, x*y - x - 2*y + 2, 1)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-4n, 1n, { gcd: 1n }), y), mul(y, pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), x), []))), '(x + 2, x*y - x - 2*y + 2, 1)')).toBe(true);
   });
   it("h, cff, cfg (3)", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, x - y, x + y)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), []))), '(x + y, x - y, x + y)')).toBe(true);
   });
   it("h, cff, cfg (4)", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = modgcdMultivariate(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(mul(x, pow(z, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-1n, 1n, { gcd: 1n }), y, pow(z, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(z, pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(z, x*z - y*z, x**2 + 1)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(mul(x, pow(z, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-1n, 1n, { gcd: 1n }), y, pow(z, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(add(z, mul(z, pow(x, Rational.of(2n, 1n, { gcd: 1n })))), []))), '(z, x*z - y*z, x**2 + 1)')).toBe(true);
   });
   it("h, cff, cfg (5)", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), x), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, x**4 + x**3 + x**2 + x + 1, 1)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(5n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), x), []))), '(x - 1, x**4 + x**3 + x**2 + x + 1, 1)')).toBe(true);
   });
   it("h, cff, cfg (6)", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-6n, 1n, { gcd: 1n }), mul(Rational.of(6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(4n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(2*x + 2, 3*x - 3, x + 1)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-6n, 1n, { gcd: 1n }), mul(Rational.of(6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(4n, 1n, { gcd: 1n }), x)), []))), '(2*x + 2, 3*x - 3, x + 1)')).toBe(true);
   });
 });
 
 describe("sympy/polys/tests/test_modulargcd.py", () => {
   it("test_modgcd_univariate_integers:19", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), []))), '(0, 0, 0)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:22", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []));
-    const v2 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), v1);
-    expect(sympyMatches([v1, at(v2, 1), at(v2, 2)], '(x, 0, 1)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []))), '(x, 0, 1)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:23", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []));
-    const v2 = modgcdUnivariate(v1, new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([v1, at(v2, 1), at(v2, 2)], '(x, 1, 0)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), []))), '(x, 1, 0)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:26", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, 0, -1)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), []))), '(x, 0, -1)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:27", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, -1, 0)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), []))), '(x, -1, 0)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:30", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(2n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(2, x, 1)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(Rational.of(2n, 1n, { gcd: 1n }), []))), '(2, x, 1)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:33", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-6n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(2*x + 2, 1, 3*x - 3)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-6n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(2*x + 2, 1, 3*x - 3)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:43", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), []))), '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:53", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 2, x**2 - 2, x**2 + 2)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(x**2 + 2, x**2 - 2, x**2 + 2)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:63", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
   });
   it("test_modgcd_univariate_integers:88", () => {
     const x = new Sym('x');
-    const v1 = modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2945748836994210856960n, 1n, { gcd: 1n }), new Mul([Rational.of(1317378933230047068160n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(269116466014453760n, 1n, { gcd: 1n }), new Mul([Rational.of(120352542776360960n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(120352542776360960*x + 269116466014453760, 10946, 1)')).toBe(true);
+    expect(sympyMatches(modgcdUnivariate(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2945748836994210856960n, 1n, { gcd: 1n }), new Mul([Rational.of(1317378933230047068160n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(269116466014453760n, 1n, { gcd: 1n }), new Mul([Rational.of(120352542776360960n, 1n, { gcd: 1n }), x])]), []))), '(120352542776360960*x + 269116466014453760, 10946, 1)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:95", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), []))), '(0, 0, 0)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:98", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(2n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(2, x, 1)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(2n, 1n, { gcd: 1n }), []))), '(2, x, 1)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:101", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, y]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x + 2*y, x + y)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, y]), []))), '(1, x + 2*y, x + y)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:104", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, x + y, x**2 - x*y + y**2)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), []))), '(x + y, x + y, x**2 - x*y + y**2)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:107", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x*y + x, y + 1, y**2 - y + 1)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), []))), '(x*y + x, y + 1, y**2 - y + 1)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:110", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([x, y]), new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**2*y**2 + x**2*y + 1, x*y**2 + x*y + 1)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([x, y]), new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(1, x**2*y**2 + x**2*y + 1, x*y**2 + x*y + 1)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:114", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(2*x*y + 2*x + y + 1, y + 1, y**2 - y + 1)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), []))), '(2*x*y + 2*x + y + 1, y + 1, y**2 - y + 1)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:117", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 2*x + 2, 1)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []))), '(x + 1, 2*x + 2, 1)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:120", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1, 2*x + 2)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(x + 1, 1, 2*x + 2)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:124", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-4n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, 2*x + 4*y, x + 2)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-4n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))), '(x - 1, 2*x + 4*y, x + 2)')).toBe(true);
   });
   it("test_modgcd_bivariate_integers:128", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, 2*x - 3, 4*y - 2)')).toBe(true);
+    expect(sympyMatches(modgcdBivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), []))), '(x + y, 2*x - 3, 4*y - 2)')).toBe(true);
   });
   it("test_chinese_remainder:140", () => {
     const [x, y] = symbols('x y');
@@ -207,63 +177,51 @@ describe("sympy/polys/tests/test_modulargcd.py", () => {
   });
   it("test_modgcd_multivariate_integers:159", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(Rational.of(0n, 1n, { gcd: 1n }), []))), '(0, 0, 0)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:162", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 2*x + 2, 1)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []))), '(x + 1, 2*x + 2, 1)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:165", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1, 2*x + 2)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(x + 1, 1, 2*x + 2)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:169", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, 2*x - 3, 4*y - 2)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y])]), []))), '(x + y, 2*x - 3, 4*y - 2)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:172", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x*y + x, y + 1, y**2 - y + 1)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), []))), '(x*y + x, y + 1, y**2 - y + 1)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:175", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([x, y]), new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**2*y**2 + x**2*y + 1, x*y**2 + x*y + 1)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([x, y]), new Mul([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(1, x**2*y**2 + x**2*y + 1, x*y**2 + x*y + 1)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:185", () => {
     const [x, y] = symbols('x y');
-    const v1 = modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), []))), '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:190", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([x, y, z]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), z])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x + y + z, -x - y - z - u)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([x, y, z]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), u]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), z])]), []))), '(1, x + y + z, -x - y - z - u)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:193", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, u + 1, 2)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), []))), '(u + 1, u + 1, 2)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:198", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, z**2*u + z**2 + z, u + 1)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), []))), '(u + 1, z**2*u + z**2 + z, u + 1)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:199", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, u + 1, z**2*u + z**2 + z)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(u + 1, u + 1, z**2*u + z**2 + z)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:204", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = modgcdMultivariate(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y, z])]), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y, z])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - y*z, 1, 1)')).toBe(true);
+    expect(sympyMatches(modgcdMultivariate(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y, z])]), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y, z])]), []))), '(x - y*z, 1, 1)')).toBe(true);
   });
   it("test_modgcd_multivariate_integers:209", () => {
     const [x, y, z] = symbols('x y z');
@@ -351,47 +309,38 @@ describe("sympy/polys/tests/test_modulargcd.py", () => {
   });
   it("test_modgcd_algebraic_field:280", () => {
     const x = new Sym('x');
-    const v1 = funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(Rational.of(2n, 1n, { gcd: 1n }), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*x, ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(Rational.of(2n, 1n, { gcd: 1n }), []))), '(ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*x, ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
   });
   it("test_modgcd_algebraic_field:283", () => {
     const x = new Sym('x');
-    const v1 = funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*x, ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), []))), '(ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*x, ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
   });
   it("test_modgcd_algebraic_field:286", () => {
     const x = new Sym('x');
-    const v1 = funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([Rational.of(-6n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(6,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*x - ANP([MPQ(-6,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([Rational.of(-6n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(x + ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(6,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*x - ANP([MPQ(-6,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
   });
   it("test_modgcd_algebraic_field:291", () => {
     const [x, y] = symbols('x y');
-    const v1 = funcFieldModgcd(new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([x, new Mul([y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([x, y]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, x + y)')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([x, new Mul([y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([x, y]), []))), '(ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, x + y)')).toBe(true);
   });
   it("test_modgcd_algebraic_field:294", () => {
     const [x, y] = symbols('x y');
-    const v1 = funcFieldModgcd(new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Mul([y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(y, x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Mul([y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), []))), '(y, x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
   });
   it("test_modgcd_algebraic_field:297", () => {
     const [x, y] = symbols('x y');
-    const v1 = funcFieldModgcd(new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([x, new Mul([y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x, y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([x, new Mul([y, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), []))), '(x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, x + ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)*y, ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ))')).toBe(true);
   });
   it("test_modgcd_algebraic_field:304", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = funcFieldModgcd(new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(27n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 21n, { gcd: 1n }), z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(9n, 7n, { gcd: 1n }), z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 21n, { gcd: 1n }), x, z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 21n, { gcd: 1n }), y, z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2*y**7 + ANP([MPQ(1,42), MPQ(0,1), MPQ(-5,42)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)*z, ANP([MPQ(27,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)*y**3 + ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ), x + y)')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(27n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 21n, { gcd: 1n }), z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(9n, 7n, { gcd: 1n }), z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 21n, { gcd: 1n }), x, z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 21n, { gcd: 1n }), y, z, new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), []))), '(x**2*y**7 + ANP([MPQ(1,42), MPQ(0,1), MPQ(-5,42)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)*z, ANP([MPQ(27,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)*y**3 + ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ), x + y)')).toBe(true);
   });
   it("test_modgcd_algebraic_field:308", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = funcFieldModgcd(new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(11n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(13n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(14n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(1n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 6n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 3n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(13n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**13*y**3 + ANP([MPQ(1,2)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)*x**10 + ANP([MPQ(1,4), MPQ(0,1), MPQ(-9,4), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ), x + ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ), ANP([MPQ(1,6), MPQ(0,1), MPQ(-5,6)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(11n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(13n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([new Pow(x, Rational.of(14n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z], QQ.algebraicField(new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), 'lex').fromExpr(xreplace(new Add([new Mul([Rational.of(1n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 6n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1n, 3n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(13n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), []))), '(x**13*y**3 + ANP([MPQ(1,2)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)*x**10 + ANP([MPQ(1,4), MPQ(0,1), MPQ(-9,4), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ), x + ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ), ANP([MPQ(1,6), MPQ(0,1), MPQ(-5,6)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ))')).toBe(true);
   });
   it("test_modgcd_algebraic_field:314", () => {
     const x = new Sym('x');
-    const v1 = funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ.algebraicField(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(ANP([MPQ(1,1)], [MPQ(2,1), MPQ(0,1), MPQ(-3,1)], QQ), x + ANP([MPQ(1,1)], [MPQ(2,1), MPQ(0,1), MPQ(-3,1)], QQ), x - ANP([MPQ(-1,1)], [MPQ(2,1), MPQ(0,1), MPQ(-3,1)], QQ))')).toBe(true);
+    expect(sympyMatches(funcFieldModgcd(new PolyRing([x], QQ.algebraicField(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ.algebraicField(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])), 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), x]), []))), '(ANP([MPQ(1,1)], [MPQ(2,1), MPQ(0,1), MPQ(-3,1)], QQ), x + ANP([MPQ(1,1)], [MPQ(2,1), MPQ(0,1), MPQ(-3,1)], QQ), x - ANP([MPQ(-1,1)], [MPQ(2,1), MPQ(0,1), MPQ(-3,1)], QQ))')).toBe(true);
   });
 });

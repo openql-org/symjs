@@ -279,12 +279,11 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   });
   it("test_DiscreteMarkovChain:176", () => {
     const X = new Sym('X');
-    expect(sympyMatches([[], at(new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).canonicalForm(), 1)], '([], Matrix(0, 0, []))')).toBe(true);
+    expect(sympyMatches(new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).canonicalForm(), '([], Matrix(0, 0, []))')).toBe(true);
   });
   it("test_DiscreteMarkovChain:177", () => {
     const X = new Sym('X');
-    const v1 = new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).decompose();
-    expect(sympyMatches([[], at(v1, 1), at(v1, 2), at(v1, 3)], '([], Matrix(0, 0, []), Matrix(0, 0, []), Matrix(0, 0, []))')).toBe(true);
+    expect(sympyMatches(new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).decompose(), '([], Matrix(0, 0, []), Matrix(0, 0, []), Matrix(0, 0, []))')).toBe(true);
   });
   it("test_DiscreteMarkovChain:178", () => {
     const X = new Sym('X');
@@ -295,7 +294,8 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     expect(sympyStr(new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).isErgodic())).toBe('False');
   });
   it("test_DiscreteMarkovChain:236", () => {
-    expect(sympyStr([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])).toBe('[0, 4, 1, 2, 3]');
+    const DW = new Sym('DW');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([DW, new TupleNode([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]), ImmutableDenseMatrix(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]))]).decompose(), 0))).toBe('[0, 4, 1, 2, 3]');
   });
   it("test_DiscreteMarkovChain:237", () => {
     const DW = new Sym('DW');
@@ -310,7 +310,8 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     expect(sympyStr(at(new DiscreteMarkovChainNode([DW, new TupleNode([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]), ImmutableDenseMatrix(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]))]).decompose(), 3))).toBe('Matrix([[0, 1/2, 0], [1/2, 0, 1/2], [0, 1/2, 0]])');
   });
   it("test_DiscreteMarkovChain:241", () => {
-    expect(sympyStr([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])).toBe('[0, 4, 1, 2, 3]');
+    const DW = new Sym('DW');
+    expect(sympyStr(at(new DiscreteMarkovChainNode([DW, new TupleNode([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]), ImmutableDenseMatrix(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]]))]).canonicalForm(), 0))).toBe('[0, 4, 1, 2, 3]');
   });
   it("test_DiscreteMarkovChain:242", () => {
     const DW = new Sym('DW');
@@ -744,20 +745,17 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   it("test_BernoulliProcess:525", () => {
     const B = new Sym('B');
     const t = new Sym('t', { positive: true, integer: true });
-    const v1 = t;
-    expect(sympyMatches(new Set([new RandomIndexedSymbol(new IndexedBase(B, {}).at(new Mul([Rational.of(2n, 1n, { gcd: 1n }), v1])), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])), v1]), '{t, B[2*t]}')).toBe(true);
+    expect(sympyMatches(new RandomIndexedSymbol(new IndexedBase(B, {}).at(new Mul([Rational.of(2n, 1n, { gcd: 1n }), t])), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])).freeSymbols(), '{t, B[2*t]}')).toBe(true);
   });
   it("test_BernoulliProcess:526", () => {
     const B = new Sym('B');
-    expect(sympyStr(new Set([new RandomIndexedSymbol(new IndexedBase(B, {}).at(Rational.of(4n, 1n, { gcd: 1n })), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])]))]))).toBe('{B[4]}');
+    expect(sympyStr(new RandomIndexedSymbol(new IndexedBase(B, {}).at(Rational.of(4n, 1n, { gcd: 1n })), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])).freeSymbols())).toBe('{B[4]}');
   });
   it("test_BernoulliProcess:527", () => {
     const B = new Sym('B');
     const t = new Sym('t', { positive: true, integer: true });
     const x = new Sym('x', { positive: true, integer: true });
-    const v1 = t;
-    const v2 = x;
-    expect(sympyMatches(new Set([new RandomIndexedSymbol(new IndexedBase(B, {}).at(new Mul([v1, v2])), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])), v1, v2]), '{t, x, B[t*x]}')).toBe(true);
+    expect(sympyMatches(new RandomIndexedSymbol(new IndexedBase(B, {}).at(new Mul([t, x])), new StochasticPSpace([B, new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new BernoulliDistribution([Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })])])).freeSymbols(), '{t, x, B[t*x]}')).toBe(true);
   });
   it("test_BernoulliProcess:530", () => {
     const B = new Sym('B');

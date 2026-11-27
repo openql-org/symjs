@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, Mul, Pow, Rational, Relational, Sym, bsplineBasis, bsplineBasisSet, interpolatingSpline, piecewise } from '../../../src';
-import { at, sympyStr } from '../../sympy-str';
+import { sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.functions.special.bsplines", () => {
@@ -31,8 +31,7 @@ describe("doctests of sympy.functions.special.bsplines", () => {
   });
   it("splines", () => {
     const x = new Sym('x');
-    const v1 = bsplineBasisSet(Rational.of(2n, 1n, { gcd: 1n }), [0, 1, 2, 3, 4], x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[Piecewise((x**2/2, (x >= 0) & (x <= 1)), (-x**2 + 3*x - 3/2, (x >= 1) & (x <= 2)), (x**2/2 - 3*x + 9/2, (x >= 2) & (x <= 3)), (0, True)), Piecewise((x**2/2 - x + 1/2, (x >= 1) & (x <= 2)), (-x**2 + 5*x - 11/2, (x >= 2) & (x <= 3)), (x**2/2 - 4*x + 8, (x >= 3) & (x <= 4)), (0, True))]');
+    expect(sympyStr(bsplineBasisSet(Rational.of(2n, 1n, { gcd: 1n }), [0, 1, 2, 3, 4], x))).toBe('[Piecewise((x**2/2, (x >= 0) & (x <= 1)), (-x**2 + 3*x - 3/2, (x >= 1) & (x <= 2)), (x**2/2 - 3*x + 9/2, (x >= 2) & (x <= 3)), (0, True)), Piecewise((x**2/2 - x + 1/2, (x >= 1) & (x <= 2)), (-x**2 + 5*x - 11/2, (x >= 2) & (x <= 3)), (x**2/2 - 4*x + 8, (x >= 3) & (x <= 4)), (0, True))]');
   });
 });
 

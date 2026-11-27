@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Float, Mul, Pow, Rational, Sym, SymFunction, findSimpleRecurrence, findSimpleRecurrenceVector, guess, guessGeneratingFunction, guessGeneratingFunctionRational, rationalize, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.concrete.guess", () => {
   it("find_simple_recurrence([fibonacci(k) for k in range(12)])", () => {
@@ -16,11 +16,10 @@ describe("doctests of sympy.concrete.guess", () => {
     expect(sympyStr(findSimpleRecurrence([1, 1, 1, 10, 55, 253, 1180, 5581, 26389, 124642, 588691, 2780641, 13134268, 62038945, 293037049, 1384142554, 6537913183, 30881434645], SymFunction('f', {}), i))).toBe('-8*f(i) + 3*f(i + 1) - 5*f(i + 2) + f(i + 3)');
   });
   it("find_simple_recurrence_vector([fibonacci(k) for k in range(12)])", () => {
-    const v1 = findSimpleRecurrenceVector([0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[1, -1, -1]');
+    expect(sympyStr(findSimpleRecurrenceVector([0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]))).toBe('[1, -1, -1]');
   });
   it("guess([1,2,6,24,120], evaluate=False)", () => {
-    expect(sympyStr([at(guess([1, 2, 6, 24, 120], { evaluate: false }), 0)])).toBe('[Product(i1 + 1, (i1, 1, i0 - 1))]');
+    expect(sympyStr(guess([1, 2, 6, 24, 120], { evaluate: false }))).toBe('[Product(i1 + 1, (i1, 1, i0 - 1))]');
   });
   // the arguments do not type-check against the public API
   //   ggf([1, 2, 5, 14, 41, 124, 383, 1200, 3799, 12122, 38919])['ogf']
@@ -42,8 +41,7 @@ describe("doctests of sympy.concrete.guess", () => {
 
 describe("sympy/concrete/tests/test_guess.py", () => {
   it("test_find_simple_recurrence_vector:21", () => {
-    const v1 = findSimpleRecurrenceVector([0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[1, -1, -1]');
+    expect(sympyStr(findSimpleRecurrenceVector([0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]))).toBe('[1, -1, -1]');
   });
   it("test_find_simple_recurrence:28", () => {
     expect(sympyStr(findSimpleRecurrence([0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]))).toBe('-a(n) - a(n + 1) + a(n + 2)');
@@ -90,10 +88,10 @@ describe("sympy/concrete/tests/test_guess.py", () => {
     expect(sympyMatches(guessGeneratingFunction([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], undefined, { types: ['egf'] }), '{\'egf\': (x + 1)*exp(x), \'lgdegf\': (x + 2)/(x + 1)}')).toBe(true);
   });
   it("test_guess:73", () => {
-    expect(sympyStr([at(guess([1, 2, 6, 24, 120], { evaluate: false }), 0)])).toBe('[Product(i1 + 1, (i1, 1, i0 - 1))]');
+    expect(sympyStr(guess([1, 2, 6, 24, 120], { evaluate: false }))).toBe('[Product(i1 + 1, (i1, 1, i0 - 1))]');
   });
   it("test_guess:74", () => {
-    expect(sympyStr([at(guess([1, 2, 6, 24, 120]), 0)])).toBe('[RisingFactorial(2, i0 - 1)]');
+    expect(sympyStr(guess([1, 2, 6, 24, 120]))).toBe('[RisingFactorial(2, i0 - 1)]');
   });
   // the arguments do not type-check against the public API
   //   assert guess([1, 2, 7, 42, 429, 7436, 218348, 10850216], niter=4) == [
@@ -108,6 +106,6 @@ describe("sympy/concrete/tests/test_guess.py", () => {
   });
   it("test_guess:82", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr([at(guess([1, 2, 6, 24, 120], { variables: [x, y] }), 0)])).toBe('[RisingFactorial(2, x - 1)]');
+    expect(sympyStr(guess([1, 2, 6, 24, 120], { variables: [x, y] }))).toBe('[RisingFactorial(2, x - 1)]');
   });
 });

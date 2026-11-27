@@ -52,27 +52,27 @@ describe("doctests of sympy.polys.partfrac", () => {
     const x = new Sym('x');
     expect(sympyStr(assemblePartfracList([Rational.of(1n, 1n, { gcd: 1n }), Poly.from(Rational.of(0n, 1n, { gcd: 1n }), [x], { domain: 'ZZ', pure: false }), [[[pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))], Lambda([new Dummy('a', {}, 1000000)], mul(Rational.of(1n, 2n, { gcd: 1n }), new Dummy('a', {}, 1000000))), Lambda([new Dummy('a', {}, 1000000)], add(x, mul(Rational.of(-1n, 1n, { gcd: 1n }), new Dummy('a', {}, 1000000)))), 1]], new Dummy('w')]))).toBe('-sqrt(2)/(2*(x + sqrt(2))) + sqrt(2)/(2*(x - sqrt(2)))');
   });
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   pfd
   //   => (1, Poly(2*x + 4, x, domain='ZZ'), [(Poly(_w - 1, _w, domain='ZZ'), Lambda(_a, 4), Lambda(_a, -_a + x), 1)])
   it.todo("pfd");
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   pfd
   //   => (-1, Poly(2/3, x, domain='QQ'), [(Poly(_w - 2, _w, domain='ZZ'), Lambda(_a, 2), Lambda(_a, -_a + x), 1)])
   it.todo("pfd (2)");
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   pfd
   //   => (1, Poly(0, x, domain='ZZ[t]'), [(Poly(_w**2 + _w + t, _w, domain='ZZ[t]'), Lambda(_a, -2*_a*t/(4*t - 1) - t/(4*t - 1)), Lambda(_a, -_a + x), 1)])
   it.todo("pfd (3)");
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   pfd
   //   => (1, Poly(0, x, domain='ZZ'), [(Poly(_w - 2, _w, domain='ZZ'), Lambda(_a, 4), Lambda(_a, -_a + x), 1), (Poly(_w**2 - 1, _w, domain='ZZ'), Lambda(_a, -3*_a - 6), Lambda(_a, -_a + x), 2), (Poly(_w + 1, _w, domain='ZZ'), Lambda(_a, -4), Lambda(_a, -_a + x), 1)])
   it.todo("pfd (4)");
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   pfd
   //   => (1, Poly(0, x, domain='ZZ'), [(Poly(_w - 2, _w, domain='ZZ'), Lambda(_a, 4), Lambda(_a, -_a + x), 1), (Poly(_w**2 - 1, _w, domain='ZZ'), Lambda(_a, -3*_a - 6), Lambda(_a, -_a + x), 2), (Poly(_w + 1, _w, domain='ZZ'), Lambda(_a, -4), Lambda(_a, -_a + x), 1)])
   it.todo("pfd (5)");
-  // a result object that did not come from the library
+  // the arguments do not type-check against the public API
   //   pfd
   //   => (1, Poly(0, x, domain='ZZ'), [(Poly(_w**2 - 2, _w, domain='ZZ'), Lambda(_a, _a/2), Lambda(_a, -_a + x), 1)])
   it.todo("pfd (6)");

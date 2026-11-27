@@ -50,7 +50,7 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   it.todo("test_DiagonalMatrix:19");
   it("test_DiagonalMatrix:20", () => {
     const [n, m] = symbols('n m');
-    expect(sympyStr([n, m], 't')).toBe('(n, m)');
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, m)).shape, 't')).toBe('(n, m)');
   });
   it("test_DiagonalMatrix:24", () => {
     const n = new Sym('n');
@@ -58,7 +58,7 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   });
   it("test_DiagonalMatrix:25", () => {
     const n = new Sym('n');
-    expect(sympyStr([n, n], 't')).toBe('(n, n)');
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, n)).shape, 't')).toBe('(n, n)');
   });
   it("test_DiagonalMatrix:26", () => {
     const n = new Sym('n');
@@ -93,7 +93,7 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   });
   it("test_DiagonalMatrix:41", () => {
     const n = new Sym('n');
-    expect(sympyStr([n, Rational.of(3n, 1n, { gcd: 1n })], 't')).toBe('(n, 3)');
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, Rational.of(3n, 1n, { gcd: 1n }))).shape, 't')).toBe('(n, 3)');
   });
   it("test_DiagonalMatrix:42", () => {
     const [n, m] = symbols('n m');
@@ -112,7 +112,7 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   });
   it("test_DiagonalMatrix:49", () => {
     const n = new Sym('n');
-    expect(sympyStr([Rational.of(3n, 1n, { gcd: 1n }), n], 't')).toBe('(3, n)');
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), n)).shape, 't')).toBe('(3, n)');
   });
   it("test_DiagonalMatrix:50", () => {
     const [n, m] = symbols('n m');
@@ -132,15 +132,18 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   it.todo("test_DiagonalMatrix:56");
   it("test_DiagonalMatrix:57", () => {
     const [n, m] = symbols('n m');
-    expect(sympyStr([n, m], 't')).toBe('(n, m)');
+    expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, m)).shape, 't')).toBe('(n, m)');
   });
   it("test_DiagonalMatrix:58", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, m)).at(m, 4))).not.toBe('0');
   });
-  it("test_DiagonalMatrix:65", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], '(3, 2)')).toBe(true);
-  });
+  // the arguments do not type-check against the public API
+  //   assert (
+  //           DiagonalMatrix(MatrixSymbol('x', 3, 4))*
+  //           DiagonalMatrix(MatrixSymbol('x', 4, 2))).shape == (3, 2)
+  //   => (3, 2)
+  it.todo("test_DiagonalMatrix:65");
   it("test_DiagonalOf:73", () => {
     const n = new Sym('n');
     expect(sympyStr([n, S.One], 't')).toBe('(n, 1)');
@@ -184,8 +187,7 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   });
   it("test_DiagMatrix:97", () => {
     const n = new Sym('n');
-    const v1 = n;
-    expect(sympyMatches([v1, v1], '(n, n)')).toBe(true);
+    expect(sympyMatches(DiagMatrix(new MatrixSymbol('x', n, Rational.of(1n, 1n, { gcd: 1n }))).shape, '(n, n)')).toBe(true);
   });
   it("test_DiagMatrix:98", () => {
     const n = new Sym('n');
@@ -251,7 +253,7 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
     expect(sympyStr(DiagMatrix(new MatrixSymbol('v', Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }))).asExplicit())).toBe('Matrix([[v[0, 0], 0, 0], [0, v[0, 1], 0], [0, 0, v[0, 2]]])');
   });
   it("test_DiagMatrix:143", () => {
-    expect(sympyStr([MatMul(Rational.of(3n, 1n, { gcd: 1n }), new MatrixSymbol('v', Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })))], 't')).toBe('(3*v,)');
+    expect(sympyStr(DiagMatrix(MatMul(Rational.of(3n, 1n, { gcd: 1n }), new MatrixSymbol('v', Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })))).args, 't')).toBe('(3*v,)');
   });
   it("test_DiagMatrix:144", () => {
     expect(sympyStr(DiagMatrix(MatMul(Rational.of(3n, 1n, { gcd: 1n }), new MatrixSymbol('v', Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })))).doit())).toBe('3*DiagMatrix(v)');

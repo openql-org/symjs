@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Float, Mul, Pow, Rational, S, Sym, globalParameters, oo, symbols } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.parameters", () => {
@@ -35,40 +35,37 @@ describe("doctests of sympy.core.parameters", () => {
 
 describe("sympy/core/tests/test_parameters.py", () => {
   it("test_add:10", () => {
-    expect(sympyStr([oo, at(new Add([oo, S.NegativeInfinity]).args, 1)], 't')).toBe('(oo, -oo)');
+    expect(sympyStr(new Add([oo, S.NegativeInfinity]).args, 't')).toBe('(oo, -oo)');
   });
   it("test_add:12", () => {
-    const v1 = Rational.of(5n, 1n, { gcd: 1n });
-    expect(sympyStr([at(new Add([S.NegativeInfinity, v1]).args, 0), v1], 't')).toBe('(-oo, 5)');
+    expect(sympyStr(new Add([S.NegativeInfinity, Rational.of(5n, 1n, { gcd: 1n })]).args, 't')).toBe('(-oo, 5)');
   });
   it("test_add:14", () => {
-    expect(sympyStr([oo, Rational.of(-5n, 1n, { gcd: 1n })], 't')).toBe('(oo, -5)');
+    expect(sympyStr(new Add([oo, Rational.of(-5n, 1n, { gcd: 1n })]).args, 't')).toBe('(oo, -5)');
   });
   it("test_add:16", () => {
-    expect(sympyStr([oo, Rational.of(5n, 1n, { gcd: 1n })], 't')).toBe('(oo, 5)');
+    expect(sympyStr(new Add([oo, Rational.of(5n, 1n, { gcd: 1n })]).args, 't')).toBe('(oo, 5)');
   });
   it("test_add:18", () => {
-    expect(sympyStr([oo, Rational.of(5n, 1n, { gcd: 1n })], 't')).toBe('(oo, 5)');
+    expect(sympyStr(new Add([oo, Rational.of(5n, 1n, { gcd: 1n })]).args, 't')).toBe('(oo, 5)');
   });
   it("test_add:20", () => {
-    const v1 = Rational.of(5n, 1n, { gcd: 1n });
-    expect(sympyStr([at(new Add([S.NegativeInfinity, v1]).args, 0), v1], 't')).toBe('(-oo, 5)');
+    expect(sympyStr(new Add([S.NegativeInfinity, Rational.of(5n, 1n, { gcd: 1n })]).args, 't')).toBe('(-oo, 5)');
   });
   it("test_add:22", () => {
-    const v1 = Rational.of(-5n, 1n, { gcd: 1n });
-    expect(sympyStr([at(new Add([S.NegativeInfinity, v1]).args, 0), v1], 't')).toBe('(-oo, -5)');
+    expect(sympyStr(new Add([S.NegativeInfinity, Rational.of(-5n, 1n, { gcd: 1n })]).args, 't')).toBe('(-oo, -5)');
   });
   it("test_add:27", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_add:30", () => {
     const x = new Sym('x');
-    expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), x], 't')).toBe('(2, x)');
+    expect(sympyStr(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]).args, 't')).toBe('(2, x)');
   });
   it("test_add:32", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_add:37", () => {
     expect(equivalent(sympyStr(Rational.of(1n, 1n, { gcd: 1n }).add(Rational.of(1n, 1n, { gcd: 1n }))), '1 + 1', [], { fn: '.__add__', input: '1' })).toBe(true);
@@ -177,46 +174,46 @@ describe("sympy/core/tests/test_parameters.py", () => {
   });
   it("test_nested:89", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr([new Add([x, x]), new Add([y, y])], 't')).toBe('(x + x, y + y)');
+    expect(sympyStr(new Add([new Add([x, x]), new Add([y, y])]).args, 't')).toBe('(x + x, y + y)');
   });
   it("test_nested:90", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reentrantcy:95", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reentrantcy:98", () => {
     const x = new Sym('x');
-    expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), x], 't')).toBe('(2, x)');
+    expect(sympyStr(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]).args, 't')).toBe('(2, x)');
   });
   it("test_reentrantcy:100", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reusability:107", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reusability:110", () => {
     const x = new Sym('x');
-    expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), x], 't')).toBe('(2, x)');
+    expect(sympyStr(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]).args, 't')).toBe('(2, x)');
   });
   it("test_reusability:114", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reusability:120", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reusability:123", () => {
     const x = new Sym('x');
-    expect(sympyStr([x, x], 't')).toBe('(x, x)');
+    expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
   it("test_reusability:126", () => {
     const x = new Sym('x');
-    expect(sympyStr([Rational.of(2n, 1n, { gcd: 1n }), x], 't')).toBe('(2, x)');
+    expect(sympyStr(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]).args, 't')).toBe('(2, x)');
   });
 });

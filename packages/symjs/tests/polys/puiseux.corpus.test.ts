@@ -131,11 +131,11 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   });
   it("test_puiseux_ring_attributes:33", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches([x, y], '(x, y)')).toBe(true);
+    expect(sympyMatches(new PuiseuxRing([x, y], QQ).symbols, '(x, y)')).toBe(true);
   });
   it("test_puiseux_ring_attributes:34", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches([at(new PuiseuxRing([x, y], QQ).gens, 0), at(new PuiseuxRing([x, y], QQ).gens, 1)], '(x, y)')).toBe(true);
+    expect(sympyMatches(new PuiseuxRing([x, y], QQ).gens, '(x, y)')).toBe(true);
   });
   it("test_puiseux_ring_attributes:35", () => {
     const [x, y] = symbols('x y');
@@ -155,7 +155,7 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   });
   it("test_puiseux_ring_attributes:39", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches([at(new PuiseuxRing([x, y], QQ).zeroMonom, 0), at(new PuiseuxRing([x, y], QQ).zeroMonom, 1)], '(0, 0)')).toBe(true);
+    expect(sympyMatches(new PuiseuxRing([x, y], QQ).zeroMonom, '(0, 0)')).toBe(true);
   });
   it("test_puiseux_ring_attributes:39 (2)", () => {
     const [x, y] = symbols('x y');
@@ -163,8 +163,7 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   });
   it("test_puiseux_ring_attributes:40", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PuiseuxRing([x, y], QQ).monomialMul([1, 2], [3, 4]);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(4, 6)')).toBe(true);
+    expect(sympyMatches(new PuiseuxRing([x, y], QQ).monomialMul([1, 2], [3, 4]), '(4, 6)')).toBe(true);
   });
   it("test_puiseux_ring_methods:46", () => {
     const [x, y] = symbols('x y');
@@ -317,23 +316,28 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).mul(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('1');
   });
   it("test_puiseux_poly_monoms:90", () => {
-    expect(sympyMatches([[Rational.of(1n, 1n, { gcd: 1n })]], '[(1,)]')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).monoms(), '[(1,)]')).toBe(true);
   });
   // the printed result differs ([[1]])
   //   assert list(x) == [(1,)]
   //   => [(1,)]
   it.todo("test_puiseux_poly_monoms:91");
   it("test_puiseux_poly_monoms:92", () => {
-    expect(sympyMatches([[Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]], '[(2,), (0,)]')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(2n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(0n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).monoms(), '[(2,), (0,)]')).toBe(true);
   });
   it("test_puiseux_poly_monoms:93", () => {
-    expect(sympyMatches([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(-1n, 1n, { gcd: 1n })]], '[(1,), (-1,)]')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })], [[Rational.of(-1n, 1n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).monoms(), '[(1,), (-1,)]')).toBe(true);
   });
   it("test_puiseux_poly_monoms:94", () => {
-    expect(sympyMatches([[Rational.of(1n, 3n, { gcd: 1n })]], '[(MPQ(1,3),)]')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).monoms(), '[(MPQ(1,3),)]')).toBe(true);
   });
   it("test_puiseux_poly_monoms:95", () => {
-    expect(sympyMatches([[Rational.of(-1n, 3n, { gcd: 1n })]], '[(MPQ(-1,3),)]')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(-1n, 3n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).monoms(), '[(MPQ(-1,3),)]')).toBe(true);
   });
   it("test_puiseux_poly_monoms:97", () => {
     const x = new Sym('x');
@@ -344,7 +348,8 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).getitem([sympify(1)])).toThrow(RangeError);
   });
   it("test_puiseux_poly_monoms:99", () => {
-    expect(sympyMatches(new Map([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]), '{(MPQ(1,6),): 1}', 't')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[Rational.of(1n, 6n, { gcd: 1n })], Rational.of(1n, 1n, { gcd: 1n })]]).toDict(), '{(MPQ(1,6),): 1}', 't')).toBe(true);
   });
   it("test_puiseux_poly_monoms:100", () => {
     const x = new Sym('x');

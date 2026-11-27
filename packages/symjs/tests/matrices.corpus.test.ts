@@ -41,15 +41,15 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   //   => {(0, 0): a, (0, 1): b, (1, 0): c, (1, 1): d}
   it.todo("test_todok:210 (2)");
   it("test_get_diag_blocks1:243", () => {
-    expect(sympyMatches([at(getDiagBlocks(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]])), 0)], '[Matrix([\n[1, 2],\n[2, 3]])]')).toBe(true);
+    expect(sympyMatches(getDiagBlocks(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })]])), '[Matrix([\n[1, 2],\n[2, 3]])]')).toBe(true);
   });
   it("test_get_diag_blocks1:244", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches([at(getDiagBlocks(Matrix.of([[Rational.of(3n, 1n, { gcd: 1n }), x], [y, Rational.of(3n, 1n, { gcd: 1n })]])), 0)], '[Matrix([\n[3, x],\n[y, 3]])]')).toBe(true);
+    expect(sympyMatches(getDiagBlocks(Matrix.of([[Rational.of(3n, 1n, { gcd: 1n }), x], [y, Rational.of(3n, 1n, { gcd: 1n })]])), '[Matrix([\n[3, x],\n[y, 3]])]')).toBe(true);
   });
   it("test_get_diag_blocks1:245", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyMatches([at(getDiagBlocks(Matrix.of([[Rational.of(3n, 1n, { gcd: 1n }), x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n }), z], [x, y, z]])), 0)], '[Matrix([\n[3, x, 3],\n[y, 3, z],\n[x, y, z]])]')).toBe(true);
+    expect(sympyMatches(getDiagBlocks(Matrix.of([[Rational.of(3n, 1n, { gcd: 1n }), x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n }), z], [x, y, z]])), '[Matrix([\n[3, x, 3],\n[y, 3, z],\n[x, y, z]])]')).toBe(true);
   });
   it("test_row_insert:304", () => {
     expect(sympyStr(flatten([[4], [1], [0], [0]]))).toBe('[4, 1, 0, 0]');
@@ -247,24 +247,22 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     expect(sympyStr(banded(new Map([[-1, [1]], [0, [1, 1]], [1, [1, 1]], [2, [1]]])))).toBe('Matrix([[1, 1, 1], [1, 1, 1]])');
   });
   it("test_orthogonalize:1109", () => {
-    expect(sympyMatches([at(GramSchmidt([Matrix.of([[Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]])], false, false), 0)], '[Matrix([\n[2],\n[1]])]')).toBe(true);
+    expect(sympyMatches(GramSchmidt([Matrix.of([[Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]])], false, false), '[Matrix([\n[2],\n[1]])]')).toBe(true);
   });
   it("test_orthogonalize:1110", () => {
-    expect(sympyMatches([at(GramSchmidt([Matrix.of([[Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]])], true, false), 0)], '[Matrix([\n[2*sqrt(5)/5],\n[  sqrt(5)/5]])]')).toBe(true);
+    expect(sympyMatches(GramSchmidt([Matrix.of([[Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]])], true, false), '[Matrix([\n[2*sqrt(5)/5],\n[  sqrt(5)/5]])]')).toBe(true);
   });
   it("test_orthogonalize:1112", () => {
-    const v1 = GramSchmidt([Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-1n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]])], false, false);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '[Matrix([\n[1],\n[2]]), Matrix([\n[-12/5],\n[  6/5]])]')).toBe(true);
+    expect(sympyMatches(GramSchmidt([Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-1n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]])], false, false), '[Matrix([\n[1],\n[2]]), Matrix([\n[-12/5],\n[  6/5]])]')).toBe(true);
   });
   it("test_orthogonalize:1114", () => {
-    expect(sympyMatches([at(GramSchmidt([Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-1n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]])], false, false), 0)], '[Matrix([\n[-1],\n[ 4]])]')).toBe(true);
+    expect(sympyMatches(GramSchmidt([Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-1n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })]])], false, false), '[Matrix([\n[-1],\n[ 4]])]')).toBe(true);
   });
   it("test_orthogonalize:1116", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_orthogonalize:1120", () => {
-    const v1 = GramSchmidt([Matrix.of([[Rational.of(-5n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-5n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-5n, 1n, { gcd: 1n })], [Rational.of(-2n, 1n, { gcd: 1n })]])], false, false);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '[Matrix([\n[-5],\n[ 1]]), Matrix([\n[ 5/26],\n[25/26]])]')).toBe(true);
+    expect(sympyMatches(GramSchmidt([Matrix.of([[Rational.of(-5n, 1n, { gcd: 1n })], [Rational.of(1n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-5n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(-5n, 1n, { gcd: 1n })], [Rational.of(-2n, 1n, { gcd: 1n })]])], false, false), '[Matrix([\n[-5],\n[ 1]]), Matrix([\n[ 5/26],\n[25/26]])]')).toBe(true);
   });
   it("test_orthogonalize:1124", () => {
     expect(() => GramSchmidt([Matrix.of([[Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })], [Rational.of(0n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n })]]), Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(4n, 1n, { gcd: 1n })], [Rational.of(5n, 1n, { gcd: 1n })]])], false, true)).toThrow(RangeError);

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, E, Float, Gt, I, Mul, O, Pow, Rational, Sym, Wild, add, collect, collectAbs, collectConst, collectSqrt, derivative, expand, finiteSet, fn, fraction, integral, mul, pow, pprint, pprintUseUnicode, radRationalize, radsimp, rcollect, splitSurds, symbols, unchanged } from '../../src';
-import { at, pyLen, sympyMatches, sympyStr, text } from '../sympy-str';
+import { pyLen, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.simplify.radsimp", () => {
@@ -128,57 +128,47 @@ describe("doctests of sympy.simplify.radsimp", () => {
   });
   it("fraction(x/y)", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr([x, y], 't')).toBe('(x, y)');
+    expect(sympyStr(fraction(mul(x, pow(y, Rational.of(-1n, 1n, { gcd: 1n }))), { exact: false }), 't')).toBe('(x, y)');
   });
   it("fraction(x)", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr([v1, at(fraction(v1, { exact: false }), 1)], 't')).toBe('(x, 1)');
+    expect(sympyStr(fraction(x, { exact: false }), 't')).toBe('(x, 1)');
   });
   it("fraction(1/y**2)", () => {
     const y = new Sym('y');
-    const v1 = fraction(pow(y, Rational.of(-2n, 1n, { gcd: 1n })), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, y**2)');
+    expect(sympyStr(fraction(pow(y, Rational.of(-2n, 1n, { gcd: 1n })), { exact: false }), 't')).toBe('(1, y**2)');
   });
   it("fraction(x*y/2)", () => {
     const [x, y] = symbols('x y');
-    const v1 = fraction(mul(Rational.of(1n, 2n, { gcd: 1n }), x, y), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(x*y, 2)');
+    expect(sympyStr(fraction(mul(Rational.of(1n, 2n, { gcd: 1n }), x, y), { exact: false }), 't')).toBe('(x*y, 2)');
   });
   it("fraction(Rational(1, 2))", () => {
-    const v1 = fraction(Rational.of(1n, 2n, { gcd: 1n }), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 2)');
+    expect(sympyStr(fraction(Rational.of(1n, 2n, { gcd: 1n }), { exact: false }), 't')).toBe('(1, 2)');
   });
   it("fraction(x * y**k)", () => {
     const [x, y] = symbols('x y');
     const k = new Sym('k', { negative: true });
-    const v1 = x;
-    expect(sympyStr([v1, at(fraction(mul(v1, pow(y, k)), { exact: false }), 1)], 't')).toBe('(x, y**(-k))');
+    expect(sympyStr(fraction(mul(x, pow(y, k)), { exact: false }), 't')).toBe('(x, y**(-k))');
   });
   it("fraction(2*x**(-y))", () => {
     const [x, y] = symbols('x y');
-    const v1 = fraction(mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, mul(Rational.of(-1n, 1n, { gcd: 1n }), y))), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(2, x**y)');
+    expect(sympyStr(fraction(mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, mul(Rational.of(-1n, 1n, { gcd: 1n }), y))), { exact: false }), 't')).toBe('(2, x**y)');
   });
   it("fraction(exp(-x))", () => {
     const x = new Sym('x');
-    const v1 = fraction(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), x)), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, exp(x))');
+    expect(sympyStr(fraction(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), x)), { exact: false }), 't')).toBe('(1, exp(x))');
   });
   it("fraction(exp(-x), exact=True)", () => {
     const x = new Sym('x');
-    const v1 = new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), x));
-    expect(sympyStr([v1, at(fraction(v1, { exact: true }), 1)], 't')).toBe('(exp(-x), 1)');
+    expect(sympyStr(fraction(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), x)), { exact: true }), 't')).toBe('(exp(-x), 1)');
   });
   it("fraction(u)", () => {
     const x = new Sym('x');
-    const v1 = fraction(new Mul([Rational.of(2n, 1n, { gcd: 1n }), add(Rational.of(1n, 1n, { gcd: 1n }), x)]), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(2*x + 2, 1)');
+    expect(sympyStr(fraction(new Mul([Rational.of(2n, 1n, { gcd: 1n }), add(Rational.of(1n, 1n, { gcd: 1n }), x)]), { exact: false }), 't')).toBe('(2*x + 2, 1)');
   });
   it("fraction(u, exact=True)", () => {
     const x = new Sym('x');
-    const v1 = fraction(new Mul([Rational.of(2n, 1n, { gcd: 1n }), add(Rational.of(1n, 1n, { gcd: 1n }), x)]), { exact: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(2*(x + 1), 1)');
+    expect(sympyStr(fraction(new Mul([Rational.of(2n, 1n, { gcd: 1n }), add(Rational.of(1n, 1n, { gcd: 1n }), x)]), { exact: true }), 't')).toBe('(2*(x + 1), 1)');
   });
   it("radsimp(1/(2 + sqrt(2)))", () => {
     expect(sympyStr(radsimp(pow(add(Rational.of(2n, 1n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), Rational.of(-1n, 1n, { gcd: 1n })), { symbolic: true }))).toBe('(2 - sqrt(2))/2');
@@ -249,19 +239,16 @@ describe("doctests of sympy.simplify.radsimp", () => {
     expect(sympyMatches(collectSqrt(add(a, b), { evaluate: false }), '((a + b,), 0)')).toBe(true);
   });
   it("rad_rationalize(sqrt(3), 1 + sqrt(2)/3)", () => {
-    const v1 = radRationalize(pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(1n, 3n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-sqrt(3) + sqrt(6)/3, -7/9)')).toBe(true);
+    expect(sympyMatches(radRationalize(pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(1n, 3n, { gcd: 1n }), pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))), '(-sqrt(3) + sqrt(6)/3, -7/9)')).toBe(true);
   });
   it("split_surds(3*sqrt(3) + sqrt(5)/7 + sqrt(6) + sqrt(10) + sqrt(15))", () => {
-    const v1 = splitSurds(add(pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), mul(Rational.of(3n, 1n, { gcd: 1n }), pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(Rational.of(1n, 7n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(3, sqrt(2) + sqrt(5) + 3, sqrt(5)/7 + sqrt(10))')).toBe(true);
+    expect(sympyMatches(splitSurds(add(pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), mul(Rational.of(3n, 1n, { gcd: 1n }), pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))), mul(Rational.of(1n, 7n, { gcd: 1n }), pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))))), '(3, sqrt(2) + sqrt(5) + 3, sqrt(5)/7 + sqrt(10))')).toBe(true);
   });
 });
 
 describe("sympy/simplify/tests/test_radsimp.py", () => {
   it("test_radsimp:30", () => {
-    const v1 = fraction(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(sqrt(2), 2)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(sqrt(2), 2)');
   });
   it("test_radsimp:31", () => {
     expect(sympyStr(radsimp(new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(-1n, 1n, { gcd: 1n })), { symbolic: true }))).toBe('-1 + sqrt(2)');
@@ -270,23 +257,19 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     expect(sympyStr(radsimp(new Pow(new Add([new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), Rational.of(-1n, 1n, { gcd: 1n })), { symbolic: true }))).toBe('-sqrt(2) + sqrt(3)');
   });
   it("test_radsimp:35", () => {
-    const v1 = new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]);
-    expect(sympyStr([v1, at(fraction(new Mul([Rational.of(1n, 4n, { gcd: 1n }), v1]), { exact: false }), 1)], 't')).toBe('(-sqrt(6) + sqrt(2) + 2, 4)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 4n, { gcd: 1n }), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])]), { exact: false }), 't')).toBe('(-sqrt(6) + sqrt(2) + 2, 4)');
   });
   it("test_radsimp:37", () => {
-    const v1 = new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]);
-    expect(sympyStr([v1, at(fraction(new Mul([Rational.of(1n, 12n, { gcd: 1n }), v1]), { exact: false }), 1)], 't')).toBe('(-sqrt(30) + 2*sqrt(3) + 3*sqrt(2), 12)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 12n, { gcd: 1n }), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])]), { exact: false }), 't')).toBe('(-sqrt(30) + 2*sqrt(3) + 3*sqrt(2), 12)');
   });
   it("test_radsimp:39", () => {
-    const v1 = new Add([Rational.of(93n, 1n, { gcd: 1n }), new Mul([Rational.of(-61n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-55n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-34n, 1n, { gcd: 1n }), new Pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-26n, 1n, { gcd: 1n }), new Pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(14n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(46n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(53n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]);
-    expect(sympyStr([v1, at(fraction(new Mul([Rational.of(1n, 71n, { gcd: 1n }), v1]), { exact: false }), 1)], 't')).toBe('(-34*sqrt(10) - 26*sqrt(15) - 55*sqrt(3) - 61*sqrt(2) + 14*sqrt(30) + 93 + 46*sqrt(6) + 53*sqrt(5), 71)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 71n, { gcd: 1n }), new Add([Rational.of(93n, 1n, { gcd: 1n }), new Mul([Rational.of(-61n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-55n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-34n, 1n, { gcd: 1n }), new Pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-26n, 1n, { gcd: 1n }), new Pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(14n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(46n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(53n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])]), { exact: false }), 't')).toBe('(-34*sqrt(10) - 26*sqrt(15) - 55*sqrt(3) - 61*sqrt(2) + 14*sqrt(30) + 93 + 46*sqrt(6) + 53*sqrt(5), 71)');
   });
   it("test_radsimp:42", () => {
-    const v1 = new Add([new Mul([Rational.of(-145n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-133n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-50n, 1n, { gcd: 1n }), new Pow(Rational.of(42n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-34n, 1n, { gcd: 1n }), new Pow(Rational.of(70n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), new Pow(Rational.of(105n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(62n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(135n, 1n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(185n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]);
-    expect(sympyStr([v1, at(fraction(new Mul([Rational.of(1n, 215n, { gcd: 1n }), v1]), { exact: false }), 1)], 't')).toBe('(-50*sqrt(42) - 133*sqrt(5) - 34*sqrt(70) - 145*sqrt(3) + 22*sqrt(105) + 185*sqrt(2) + 62*sqrt(30) + 135*sqrt(7), 215)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 215n, { gcd: 1n }), new Add([new Mul([Rational.of(-145n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-133n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-50n, 1n, { gcd: 1n }), new Pow(Rational.of(42n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-34n, 1n, { gcd: 1n }), new Pow(Rational.of(70n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), new Pow(Rational.of(105n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(62n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(135n, 1n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(185n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])]), { exact: false }), 't')).toBe('(-50*sqrt(42) - 133*sqrt(5) - 34*sqrt(70) - 145*sqrt(3) + 22*sqrt(105) + 185*sqrt(2) + 62*sqrt(30) + 135*sqrt(7), 215)');
   });
   it("test_radsimp:46", () => {
-    expect(pyLen([Rational.of(692178787976537795850n, 1n, { gcd: 1n }), new Mul([Rational.of(-603619879047466953375n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-341184673220817886875n, 1n, { gcd: 1n }), new Pow(Rational.of(14n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-341088259408534978875n, 1n, { gcd: 1n }), new Pow(Rational.of(21n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-326496380596051503375n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-198657819486933406650n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-145120979312871316875n, 1n, { gcd: 1n }), new Pow(Rational.of(35n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-107675381124879253875n, 1n, { gcd: 1n }), new Pow(Rational.of(105n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-85727228358129136875n, 1n, { gcd: 1n }), new Pow(Rational.of(70n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(101504820046292943750n, 1n, { gcd: 1n }), new Pow(Rational.of(210n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(278028799929677471625n, 1n, { gcd: 1n }), new Pow(Rational.of(42n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(410117956365126533625n, 1n, { gcd: 1n }), new Pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(414382669322128363125n, 1n, { gcd: 1n }), new Pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(447825030704717632575n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(465535513046818367100n, 1n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(601005529137115927080n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])).toBe(16);
+    expect(pyLen(new Add([Rational.of(692178787976537795850n, 1n, { gcd: 1n }), new Mul([Rational.of(-603619879047466953375n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-341184673220817886875n, 1n, { gcd: 1n }), new Pow(Rational.of(14n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-341088259408534978875n, 1n, { gcd: 1n }), new Pow(Rational.of(21n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-326496380596051503375n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-198657819486933406650n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-145120979312871316875n, 1n, { gcd: 1n }), new Pow(Rational.of(35n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-107675381124879253875n, 1n, { gcd: 1n }), new Pow(Rational.of(105n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-85727228358129136875n, 1n, { gcd: 1n }), new Pow(Rational.of(70n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(101504820046292943750n, 1n, { gcd: 1n }), new Pow(Rational.of(210n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(278028799929677471625n, 1n, { gcd: 1n }), new Pow(Rational.of(42n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(410117956365126533625n, 1n, { gcd: 1n }), new Pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(414382669322128363125n, 1n, { gcd: 1n }), new Pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(447825030704717632575n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(465535513046818367100n, 1n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(601005529137115927080n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]).args)).toBe(16);
   });
   it("test_radsimp:47", () => {
     expect(sympyStr(radsimp(new Mul([Rational.of(3616791619821680643598n, 1n, { gcd: 1n }), new Pow(new Add([Rational.of(692178787976537795850n, 1n, { gcd: 1n }), new Mul([Rational.of(-603619879047466953375n, 1n, { gcd: 1n }), new Pow(Rational.of(6n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-341184673220817886875n, 1n, { gcd: 1n }), new Pow(Rational.of(14n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-341088259408534978875n, 1n, { gcd: 1n }), new Pow(Rational.of(21n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-326496380596051503375n, 1n, { gcd: 1n }), new Pow(Rational.of(30n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-198657819486933406650n, 1n, { gcd: 1n }), new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-145120979312871316875n, 1n, { gcd: 1n }), new Pow(Rational.of(35n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-107675381124879253875n, 1n, { gcd: 1n }), new Pow(Rational.of(105n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-85727228358129136875n, 1n, { gcd: 1n }), new Pow(Rational.of(70n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(101504820046292943750n, 1n, { gcd: 1n }), new Pow(Rational.of(210n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(278028799929677471625n, 1n, { gcd: 1n }), new Pow(Rational.of(42n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(410117956365126533625n, 1n, { gcd: 1n }), new Pow(Rational.of(15n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(414382669322128363125n, 1n, { gcd: 1n }), new Pow(Rational.of(10n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(447825030704717632575n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(465535513046818367100n, 1n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(601005529137115927080n, 1n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n }))]), { symbolic: true }))).toBe('3616791619821680643598/(-326496380596051503375*sqrt(30) - 341088259408534978875*sqrt(21) - 603619879047466953375*sqrt(6) - 341184673220817886875*sqrt(14) - 107675381124879253875*sqrt(105) - 145120979312871316875*sqrt(35) - 85727228358129136875*sqrt(70) - 198657819486933406650*sqrt(5) + 447825030704717632575*sqrt(2) + 692178787976537795850 + 601005529137115927080*sqrt(3) + 465535513046818367100*sqrt(7) + 414382669322128363125*sqrt(10) + 101504820046292943750*sqrt(210) + 410117956365126533625*sqrt(15) + 278028799929677471625*sqrt(42))');
@@ -353,15 +336,15 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   });
   it("test_radsimp:93", () => {
     const x = new Sym('x');
-    expect(sympyStr([new Pow(x, Rational.of(1n, 2n, { gcd: 1n })), x], 't')).toBe('(sqrt(x), x)');
+    expect(sympyStr(fraction(new Mul([new Pow(x, Rational.of(1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(sqrt(x), x)');
   });
   it("test_radsimp:94", () => {
     const x = new Sym('x');
-    expect(sympyStr([new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])])], 't')).toBe('(sqrt(2*x + 3), 2*x + 3)');
+    expect(sympyStr(fraction(new Mul([new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n })), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(sqrt(2*x + 3), 2*x + 3)');
   });
   it("test_radsimp:95", () => {
     const x = new Sym('x');
-    expect(sympyStr([new Pow(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])])], 't')).toBe('(sqrt(2*x + 6), 2*x + 6)');
+    expect(sympyStr(fraction(new Mul([new Pow(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n })), new Pow(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(sqrt(2*x + 6), 2*x + 6)');
   });
   it("test_radsimp:100", () => {
     expect(sympyStr(expand(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 4n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), {}))).toBe('-2*2**(3/4) - 2*2**(1/4) + 2 + 2*sqrt(2)');
@@ -404,8 +387,7 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   });
   it("test_radsimp:141", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr([at(fraction(new Mul([new Pow(x, Rational.of(1n, 2n, { gcd: 1n })), new Pow(v1, Rational.of(-1n, 1n, { gcd: 1n })), fn('cos', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: false })]), { exact: false }), 0), v1], 't')).toBe('(sqrt(x)*cos(1 - sqrt(2)), x)');
+    expect(sympyStr(fraction(new Mul([new Pow(x, Rational.of(1n, 2n, { gcd: 1n })), new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), fn('cos', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])], { evaluate: false })]), { exact: false }), 't')).toBe('(sqrt(x)*cos(1 - sqrt(2)), x)');
   });
   it("test_radsimp:145", () => {
     const x = new Sym('x');
@@ -586,16 +568,10 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   //   => x**3 + 3*x**2*(a + 1) + 3*x*(a + 1)**2 + (a + 1)**3
   it.todo("test_collect_func:282");
   it("test_collect_func:285", () => {
-    const [x, a] = symbols('x a');
-    const p = new Sym('p', { polar: true });
-    const v1 = new Pow(p, x).mul(new Pow(p, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])));
-    const v2 = new Pow(x, Rational.of(3n, 1n, { gcd: 1n }));
-    const v3 = x;
-    const v4 = new Pow(x, Rational.of(2n, 1n, { gcd: 1n }));
-    const v5 = collect(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(a, Rational.of(3n, 1n, { gcd: 1n })), v2, new Mul([Rational.of(3n, 1n, { gcd: 1n }), a]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), v3]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(a, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), v4]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), a, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x, new Pow(a, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), a, x])]), x, { distributeOrderTerm: true, evaluate: false });
-    expect(sympyMatches(new Map([[v1, v5.get(v1)], [v2, v5.get(v2)], [v3, v5.get(v3)], [v4, v5.get(v4)]]), '{1: a**3 + 3*a**2 + 3*a + 1, x: 3*a**2 + 6*a + 3, x**2: 3*a + 3, x**3: 1}')).toBe(true);
+    const [a, x] = symbols('a x');
+    expect(sympyMatches(collect(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(a, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), a]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(a, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), a, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x, new Pow(a, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), a, x])]), x, { distributeOrderTerm: true, evaluate: false }), '{1: a**3 + 3*a**2 + 3*a + 1, x: 3*a**2 + 6*a + 3, x**2: 3*a + 3, x**3: 1}')).toBe(true);
   });
-  // a callback parameter outside its callback
+  // a function that did not come from the library
   //   assert collect(f, x, factor, evaluate=False) == {
   //           S.One: (a + 1)**3, x: 3*(a + 1)**2,
   //           x**2: umul(S(3), a + 1), x**3: 1}
@@ -754,109 +730,89 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     expect(sympyStr(expand(new Mul([y, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([x, y])]), {}))).toBe('y + y**2/x');
   });
   it("test_fraction:409", () => {
-    const v1 = fraction(Rational.of(1n, 2n, { gcd: 1n }), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 2)');
+    expect(sympyStr(fraction(Rational.of(1n, 2n, { gcd: 1n }), { exact: false }), 't')).toBe('(1, 2)');
   });
   it("test_fraction:411", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr([v1, at(fraction(v1, { exact: false }), 1)], 't')).toBe('(x, 1)');
+    expect(sympyStr(fraction(x, { exact: false }), 't')).toBe('(x, 1)');
   });
   it("test_fraction:412", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr([at(fraction(new Pow(v1, Rational.of(-1n, 1n, { gcd: 1n })), { exact: false }), 0), v1], 't')).toBe('(1, x)');
+    expect(sympyStr(fraction(new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), { exact: false }), 't')).toBe('(1, x)');
   });
   it("test_fraction:413", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr([x, y], 't')).toBe('(x, y)');
+    expect(sympyStr(fraction(new Mul([x, new Pow(y, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(x, y)');
   });
   it("test_fraction:414", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr([v1, at(fraction(new Mul([Rational.of(1n, 2n, { gcd: 1n }), v1]), { exact: false }), 1)], 't')).toBe('(x, 2)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 2n, { gcd: 1n }), x]), { exact: false }), 't')).toBe('(x, 2)');
   });
   it("test_fraction:416", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = z;
-    expect(sympyStr([at(fraction(new Mul([x, y, new Pow(v1, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 0), v1], 't')).toBe('(x*y, z)');
+    expect(sympyStr(fraction(new Mul([x, y, new Pow(z, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(x*y, z)');
   });
   it("test_fraction:417", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = x;
-    expect(sympyStr([v1, at(fraction(new Mul([v1, new Pow(y, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(z, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 1)], 't')).toBe('(x, y*z)');
+    expect(sympyStr(fraction(new Mul([x, new Pow(y, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(z, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(x, y*z)');
   });
   it("test_fraction:419", () => {
     const y = new Sym('y');
-    const v1 = fraction(new Pow(y, Rational.of(-2n, 1n, { gcd: 1n })), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, y**2)');
+    expect(sympyStr(fraction(new Pow(y, Rational.of(-2n, 1n, { gcd: 1n })), { exact: false }), 't')).toBe('(1, y**2)');
   });
   it("test_fraction:420", () => {
     const [x, y] = symbols('x y');
-    const v1 = x;
-    expect(sympyStr([v1, at(fraction(new Mul([v1, new Pow(y, Rational.of(-2n, 1n, { gcd: 1n }))]), { exact: false }), 1)], 't')).toBe('(x, y**2)');
+    expect(sympyStr(fraction(new Mul([x, new Pow(y, Rational.of(-2n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(x, y**2)');
   });
   it("test_fraction:422", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), y], 't')).toBe('(x**2 + 1, y)');
+    const [y, x] = symbols('y x');
+    expect(sympyStr(fraction(new Mul([new Pow(y, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), { exact: false }), 't')).toBe('(x**2 + 1, y)');
   });
   it("test_fraction:423", () => {
     const [x, y] = symbols('x y');
-    const v1 = fraction(new Mul([x, new Pow(y, Rational.of(-7n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), y])]), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(x*(y + 1), y**7)');
+    expect(sympyStr(fraction(new Mul([x, new Pow(y, Rational.of(-7n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), y])]), { exact: false }), 't')).toBe('(x*(y + 1), y**7)');
   });
   it("test_fraction:425", () => {
     const x = new Sym('x');
-    const v1 = new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]));
-    expect(sympyStr([v1, at(fraction(v1, { exact: true }), 1)], 't')).toBe('(exp(-x), 1)');
+    expect(sympyStr(fraction(new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])), { exact: true }), 't')).toBe('(exp(-x), 1)');
   });
   it("test_fraction:426", () => {
     const [x, y] = symbols('x y');
-    const v1 = fraction(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([x, y]), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 2*(x + y))');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(new Add([x, y]), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: true }), 't')).toBe('(1, 2*(x + y))');
   });
   it("test_fraction:428", () => {
     const [x, y] = symbols('x y');
     const A = new Sym('A', { commutative: false });
-    const v1 = y;
-    expect(sympyStr([at(fraction(new Mul([x, new Pow(v1, Rational.of(-1n, 1n, { gcd: 1n })), A]), { exact: false }), 0), v1], 't')).toBe('(x*A, y)');
+    expect(sympyStr(fraction(new Mul([x, new Pow(y, Rational.of(-1n, 1n, { gcd: 1n })), A]), { exact: false }), 't')).toBe('(x*A, y)');
   });
   it("test_fraction:429", () => {
     const [x, y] = symbols('x y');
     const A = new Sym('A', { commutative: false });
-    const v1 = y;
-    expect(sympyStr([at(fraction(new Mul([x, new Pow(v1, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(A, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 0), v1], 't')).toBe('(x*A**(-1), y)');
+    expect(sympyStr(fraction(new Mul([x, new Pow(y, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(A, Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(x*A**(-1), y)');
   });
   it("test_fraction:432", () => {
     const n = new Sym('n', { negative: true });
-    const v1 = fraction(new Pow(E, n), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, exp(-n))');
+    expect(sympyStr(fraction(new Pow(E, n), { exact: false }), 't')).toBe('(1, exp(-n))');
   });
   it("test_fraction:433", () => {
     const n = new Sym('n', { negative: true });
-    const v1 = new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), n]));
-    expect(sympyStr([v1, at(fraction(v1, { exact: false }), 1)], 't')).toBe('(exp(-n), 1)');
+    expect(sympyStr(fraction(new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), n])), { exact: false }), 't')).toBe('(exp(-n), 1)');
   });
   it("test_fraction:436", () => {
     const p = new Sym('p', { positive: true });
-    const v1 = fraction(new Mul([new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), p])), fn('log', [p], { evaluate: false })]), { exact: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(exp(-p)*log(p), 1)');
+    expect(sympyStr(fraction(new Mul([new Pow(E, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), p])), fn('log', [p], { evaluate: false })]), { exact: true }), 't')).toBe('(exp(-p)*log(p), 1)');
   });
   it("test_fraction:439", () => {
-    const v1 = fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })]), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 2)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })]), { exact: false }), 't')).toBe('(1, 2)');
   });
   it("test_fraction:440", () => {
-    const v1 = fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })]), { exact: true });
-    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(1*1, 2)', [], { fn: 'fraction', input: '1*1*(1/2)' })).toBe(true);
+    expect(equivalent(sympyStr(fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })]), { exact: true }), 't'), '(1*1, 2)', [], { fn: 'fraction', input: '1*1*(1/2)' })).toBe(true);
   });
   it("test_fraction:443", () => {
-    const v1 = fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1)], 't')).toBe('(1, 4)');
+    expect(sympyStr(fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: false }), 't')).toBe('(1, 4)');
   });
   it("test_fraction:444", () => {
-    const v1 = fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: true });
-    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)], 't'), '(1*1, 2*2*1)', [], { fn: 'fraction', input: '1*1*(1/2)*(1/2)/1' })).toBe(true);
+    expect(equivalent(sympyStr(fraction(new Mul([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(-1n, 1n, { gcd: 1n }))]), { exact: true }), 't'), '(1*1, 2*2*1)', [], { fn: 'fraction', input: '1*1*(1/2)*(1/2)/1' })).toBe(true);
   });
   it("test_issue_5615:451", () => {
     const [a, D, Re, b, aA] = symbols('a D Re b aA');
@@ -909,10 +865,7 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   });
   it("test_issue_19719:493", () => {
     const [a, b] = symbols('a b');
-    const v1 = new Pow(a, Rational.of(-1n, 1n, { gcd: 1n }));
-    const v2 = new Pow(a, Rational.of(2n, 1n, { gcd: 1n }));
-    const v3 = collect(new Add([new Mul([v1, new Add([Rational.of(7n, 1n, { gcd: 1n }), new Pow(b, Rational.of(-1n, 1n, { gcd: 1n }))])]), new Mul([v2, new Add([Rational.of(1n, 1n, { gcd: 1n }), b])])]), [new Pow(a, Rational.of(2n, 1n, { gcd: 1n })), new Pow(a, Rational.of(-1n, 1n, { gcd: 1n }))], { distributeOrderTerm: true, evaluate: false });
-    expect(sympyMatches(new Map([[v1, v3.get(v1)], [v2, v3.get(v2)]]), '{a**2: b + 1, 1/a: 7 + 1/b}')).toBe(true);
+    expect(sympyMatches(collect(new Add([new Mul([new Pow(a, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(7n, 1n, { gcd: 1n }), new Pow(b, Rational.of(-1n, 1n, { gcd: 1n }))])]), new Mul([new Pow(a, Rational.of(2n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), b])])]), [new Pow(a, Rational.of(2n, 1n, { gcd: 1n })), new Pow(a, Rational.of(-1n, 1n, { gcd: 1n }))], { distributeOrderTerm: true, evaluate: false }), '{a**2: b + 1, 1/a: 7 + 1/b}')).toBe(true);
   });
   it("test_issue_21355:497", () => {
     const x = new Sym('x');

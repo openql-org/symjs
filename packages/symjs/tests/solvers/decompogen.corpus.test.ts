@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Mul, Pow, Rational, Relational, Sym, add, compogen, decompogen, fn, mul, pow, symbols } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.decompogen", () => {
@@ -31,79 +31,66 @@ describe("doctests of sympy.solvers.decompogen", () => {
   });
   it("decompogen(sin(cos(x)), x)", () => {
     const x = new Sym('x');
-    const v1 = fn('cos', [x], { evaluate: false });
-    expect(sympyStr([at(decompogen(fn('sin', [v1], { evaluate: false }), x), 0), v1])).toBe('[sin(x), cos(x)]');
+    expect(sympyStr(decompogen(fn('sin', [fn('cos', [x], { evaluate: false })], { evaluate: false }), x))).toBe('[sin(x), cos(x)]');
   });
   it("decompogen(sin(x)**2 + sin(x) + 1, x)", () => {
     const x = new Sym('x');
-    const v1 = fn('sin', [x], { evaluate: false });
-    expect(sympyStr([at(decompogen(add(Rational.of(1n, 1n, { gcd: 1n }), pow(fn('sin', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), v1), x), 0), v1])).toBe('[x**2 + x + 1, sin(x)]');
+    expect(sympyStr(decompogen(add(Rational.of(1n, 1n, { gcd: 1n }), pow(fn('sin', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false })), x))).toBe('[x**2 + x + 1, sin(x)]');
   });
   it("decompogen(sqrt(6*x**2 - 5), x)", () => {
     const x = new Sym('x');
-    const v1 = decompogen(pow(add(Rational.of(-5n, 1n, { gcd: 1n }), mul(Rational.of(6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), Rational.of(1n, 2n, { gcd: 1n })), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[sqrt(x), 6*x**2 - 5]');
+    expect(sympyStr(decompogen(pow(add(Rational.of(-5n, 1n, { gcd: 1n }), mul(Rational.of(6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), Rational.of(1n, 2n, { gcd: 1n })), x))).toBe('[sqrt(x), 6*x**2 - 5]');
   });
   it("decompogen(sin(sqrt(cos(x**2 + 1))), x)", () => {
     const x = new Sym('x');
-    const v1 = decompogen(fn('sin', [pow(fn('cos', [add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))], { evaluate: false }), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: false }), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[sin(x), sqrt(x), cos(x), x**2 + 1]');
+    expect(sympyStr(decompogen(fn('sin', [pow(fn('cos', [add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))], { evaluate: false }), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: false }), x))).toBe('[sin(x), sqrt(x), cos(x), x**2 + 1]');
   });
   it("decompogen(x**4 + 2*x**3 - x - 1, x)", () => {
     const x = new Sym('x');
-    const v1 = decompogen(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), x), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n })))), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[x**2 - x - 1, x**2 + x]');
+    expect(sympyStr(decompogen(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })), mul(Rational.of(-1n, 1n, { gcd: 1n }), x), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n })))), x))).toBe('[x**2 - x - 1, x**2 + x]');
   });
 });
 
 describe("sympy/solvers/tests/test_decompogen.py", () => {
   it("test_decompogen:13", () => {
     const x = new Sym('x');
-    const v1 = fn('cos', [x], { evaluate: false });
-    expect(sympyStr([at(decompogen(fn('sin', [v1], { evaluate: false }), x), 0), v1])).toBe('[sin(x), cos(x)]');
+    expect(sympyStr(decompogen(fn('sin', [fn('cos', [x], { evaluate: false })], { evaluate: false }), x))).toBe('[sin(x), cos(x)]');
   });
   it("test_decompogen:14", () => {
     const x = new Sym('x');
-    const v1 = fn('sin', [x], { evaluate: false });
-    expect(sympyStr([at(decompogen(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(fn('sin', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), v1]), x), 0), v1])).toBe('[x**2 + x + 1, sin(x)]');
+    expect(sympyStr(decompogen(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(fn('sin', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), fn('sin', [x], { evaluate: false })]), x))).toBe('[x**2 + x + 1, sin(x)]');
   });
   it("test_decompogen:15", () => {
     const x = new Sym('x');
-    const v1 = decompogen(new Pow(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n })), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[sqrt(x), 6*x**2 - 5]');
+    expect(sympyStr(decompogen(new Pow(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(1n, 2n, { gcd: 1n })), x))).toBe('[sqrt(x), 6*x**2 - 5]');
   });
   it("test_decompogen:16", () => {
     const x = new Sym('x');
-    const v1 = decompogen(fn('sin', [new Pow(fn('cos', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])], { evaluate: false }), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: false }), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[sin(x), sqrt(x), cos(x), x**2 + 1]');
+    expect(sympyStr(decompogen(fn('sin', [new Pow(fn('cos', [new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])], { evaluate: false }), Rational.of(1n, 2n, { gcd: 1n }))], { evaluate: false }), x))).toBe('[sin(x), sqrt(x), cos(x), x**2 + 1]');
   });
   it("test_decompogen:17", () => {
     const x = new Sym('x');
-    const v1 = fn('cos', [x], { evaluate: false });
-    const v2 = decompogen(fn('abs', [new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(v1, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), fn('cos', [x], { evaluate: false })])])], { evaluate: false }), x);
-    expect(sympyStr([at(v2, 0), at(v2, 1), v1])).toBe('[Abs(x), x**2 + 3*x - 4, cos(x)]');
+    expect(sympyStr(decompogen(fn('abs', [new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(fn('cos', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), fn('cos', [x], { evaluate: false })])])], { evaluate: false }), x))).toBe('[Abs(x), x**2 + 3*x - 4, cos(x)]');
   });
   it("test_decompogen:18", () => {
     const x = new Sym('x');
-    const v1 = fn('sin', [x], { evaluate: false });
-    expect(sympyStr([at(decompogen(new Add([new Pow(fn('sin', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), v1]), x), 0), v1])).toBe('[x**2 + x - sqrt(3)/2, sin(x)]');
+    expect(sympyStr(decompogen(new Add([new Pow(fn('sin', [x], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), fn('sin', [x], { evaluate: false })]), x))).toBe('[x**2 + x - sqrt(3)/2, sin(x)]');
   });
   it("test_decompogen:19", () => {
     const [y, x] = symbols('y x');
-    const v1 = fn('cos', [x], { evaluate: false });
-    const v2 = decompogen(fn('abs', [new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(fn('cos', [y], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), v1])])], { evaluate: false }), x);
-    expect(sympyStr([at(v2, 0), at(v2, 1), v1])).toBe('[Abs(x), 3*x + cos(y)**2 - 4, cos(x)]');
+    expect(sympyStr(decompogen(fn('abs', [new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(fn('cos', [y], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), fn('cos', [x], { evaluate: false })])])], { evaluate: false }), x))).toBe('[Abs(x), 3*x + cos(y)**2 - 4, cos(x)]');
   });
   it("test_decompogen:20", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x])).toBe('[x]');
+    const [x, y] = symbols('x y');
+    expect(sympyStr(decompogen(x, y))).toBe('[x]');
   });
   it("test_decompogen:21", () => {
-    expect(sympyStr([Rational.of(1n, 1n, { gcd: 1n })])).toBe('[1]');
+    const x = new Sym('x');
+    expect(sympyStr(decompogen(Rational.of(1n, 1n, { gcd: 1n }), x))).toBe('[1]');
   });
   it("test_decompogen:22", () => {
     const x = new Sym('x');
-    expect(sympyStr([fn('Max', [Rational.of(3n, 1n, { gcd: 1n }), x], { evaluate: false })])).toBe('[Max(3, x)]');
+    expect(sympyStr(decompogen(fn('Max', [Rational.of(3n, 1n, { gcd: 1n }), x], { evaluate: false }), x))).toBe('[Max(3, x)]');
   });
   it("test_decompogen:23", () => {
     const x = new Sym('x');
@@ -111,27 +98,23 @@ describe("sympy/solvers/tests/test_decompogen.py", () => {
   });
   it("test_decompogen:25", () => {
     const x = new Sym('x');
-    const v1 = decompogen(fn('Max', [new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n })), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(2n, 1n, { gcd: 1n }))], { evaluate: false }), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[Max(sqrt(x), x**2), 2*x + 3]');
+    expect(sympyStr(decompogen(fn('Max', [new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(1n, 2n, { gcd: 1n })), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(2n, 1n, { gcd: 1n }))], { evaluate: false }), x))).toBe('[Max(sqrt(x), x**2), 2*x + 3]');
   });
   it("test_decompogen:26", () => {
     const [y, x] = symbols('y x');
-    const v1 = decompogen(fn('Max', [y, new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(2n, 1n, { gcd: 1n }))], { evaluate: false }), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[Max(x, x**2, y), 2*x + 3]');
+    expect(sympyStr(decompogen(fn('Max', [y, new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), new Pow(new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(2n, 1n, { gcd: 1n }))], { evaluate: false }), x))).toBe('[Max(x, x**2, y), 2*x + 3]');
   });
   it("test_decompogen:27", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr([fn('Max', [fn('sin', [x], { evaluate: false }), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])])], { evaluate: false })]), '[Max(2*x + 3, sin(x))]', [x], { fn: 'decompogen', input: 'Max(sin(x), 2*x + 3)' })).toBe(true);
+    expect(equivalent(sympyStr(decompogen(fn('Max', [fn('sin', [x], { evaluate: false }), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])])], { evaluate: false }), x)), '[Max(2*x + 3, sin(x))]', [x], { fn: 'decompogen', input: 'Max(sin(x), 2*x + 3)' })).toBe(true);
   });
   it("test_decompogen_poly:31", () => {
     const x = new Sym('x');
-    const v1 = decompogen(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[x**2 + 2*x + 1, x**2]');
+    expect(sympyStr(decompogen(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), x))).toBe('[x**2 + 2*x + 1, x**2]');
   });
   it("test_decompogen_poly:32", () => {
     const x = new Sym('x');
-    const v1 = decompogen(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), x);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[x**2 - x - 1, x**2 + x]');
+    expect(sympyStr(decompogen(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), x))).toBe('[x**2 - x - 1, x**2 + x]');
   });
   it("test_compogen:46", () => {
     const x = new Sym('x');

@@ -37,8 +37,7 @@ describe("doctests of sympy.matrices.expressions.fourier", () => {
   });
   it("DFT(n).shape", () => {
     const n = new Sym('n');
-    const v1 = n;
-    expect(sympyMatches([v1, v1], '(n, n)')).toBe(true);
+    expect(sympyMatches(DFT(n).shape, '(n, n)')).toBe(true);
   });
   it("IDFT(3)", () => {
     expect(sympyStr(IDFT(Rational.of(3n, 1n, { gcd: 1n })))).toBe('IDFT(3)');
@@ -64,8 +63,7 @@ describe("sympy/matrices/expressions/tests/test_fourier.py", () => {
     expect(() => DFT(n)).toThrow(RangeError);
   });
   it("test_dft:31", () => {
-    const v1 = Rational.of(4n, 1n, { gcd: 1n });
-    expect(sympyMatches([v1, v1], '(4, 4)')).toBe(true);
+    expect(sympyMatches(DFT(Rational.of(4n, 1n, { gcd: 1n })).shape, '(4, 4)')).toBe(true);
   });
   it("test_dft:32", () => {
     expect(sympyStr(ask(Q.unitary(DFT(Rational.of(4n, 1n, { gcd: 1n }))), true))).toBe('True');
@@ -158,7 +156,8 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     expect(sympyStr(FunctionMatrix(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Lambda([i, j], new Add([i, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), j])]))).at(1, 2))).toBe('-1');
   });
   it("test_funcmatrix:46", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], '(3, 3)')).toBe(true);
+    const [i, j] = symbols('i j');
+    expect(sympyMatches(FunctionMatrix(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Lambda([i, j], new Add([i, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), j])]))).shape, '(3, 3)')).toBe(true);
   });
   it("test_funcmatrix:47", () => {
     expect(sympyStr(Rational.of(3n, 1n, { gcd: 1n }))).toBe('3');

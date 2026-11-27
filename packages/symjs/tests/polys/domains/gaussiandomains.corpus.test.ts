@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { I, Poly, PythonMPQ, QQ_I, Rational, Sym, ZZ_I, add, apart, factor, mul, pow } from '../../../src';
-import { at, sympyMatches, sympyStr } from '../../sympy-str';
+import { sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.domains.gaussiandomains", () => {
   // a result object that did not come from the library
@@ -153,8 +153,7 @@ describe("doctests of sympy.polys.domains.gaussiandomains", () => {
     expect(sympyStr(QQ_I['new'](new PythonMPQ(5n, 1n), new PythonMPQ(1n, 1n)).mod(QQ_I['new'](new PythonMPQ(2n, 1n), new PythonMPQ(1n, 2n))))).toBe('0');
   });
   it("QQ_I.div(z1, z2)", () => {
-    const v1 = QQ_I.div(QQ_I['new'](new PythonMPQ(5n, 1n), new PythonMPQ(1n, 1n)), QQ_I['new'](new PythonMPQ(2n, 1n), new PythonMPQ(1n, 2n)));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(QQ_I(42/17, -2/17), QQ_I(0, 0))')).toBe(true);
+    expect(sympyMatches(QQ_I.div(QQ_I['new'](new PythonMPQ(5n, 1n), new PythonMPQ(1n, 1n)), QQ_I['new'](new PythonMPQ(2n, 1n), new PythonMPQ(1n, 2n))), '(QQ_I(42/17, -2/17), QQ_I(0, 0))')).toBe(true);
   });
   it("(z1//z2)*z2 + z1%z2 == z1", () => {
     expect(sympyStr(QQ_I['new'](new PythonMPQ(5n, 1n), new PythonMPQ(1n, 1n)).equals(QQ_I['new'](new PythonMPQ(5n, 1n), new PythonMPQ(1n, 1n))))).toBe('True');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Curve, Ellipse, Line2D, Mul, Parabola, ParametricRegion, Point2D, Point3D, Polygon, Pow, Rational, Segment2D, Segment3D, Sym, Triangle, fn, mul, parametricRegionList, pi, pow, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.vector.parametricregion", () => {
   it("ParametricRegion((t, t**2), (t, -1, 2))", () => {
@@ -26,11 +26,11 @@ describe("doctests of sympy.vector.parametricregion", () => {
   });
   it("circle.parameters", () => {
     const [r, theta] = symbols('r theta');
-    expect(sympyMatches([r, theta], '(r, theta)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))], r, [theta, Rational.of(0n, 1n, { gcd: 1n }), pi]).parameters, '(r, theta)')).toBe(true);
   });
   it("circle.definition", () => {
     const [r, theta] = symbols('r theta');
-    expect(sympyMatches([mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))], '(r*cos(theta), r*sin(theta))')).toBe(true);
+    expect(sympyMatches(ParametricRegion([mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))], r, [theta, Rational.of(0n, 1n, { gcd: 1n }), pi]).definition, '(r*cos(theta), r*sin(theta))')).toBe(true);
   });
   // a function that did not come from the library
   //   circle.limits
@@ -41,27 +41,26 @@ describe("doctests of sympy.vector.parametricregion", () => {
     expect(sympyStr(ParametricRegion([mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))], r, [theta, Rational.of(0n, 1n, { gcd: 1n }), pi]).dimensions)).toBe('1');
   });
   it("parametric_region_list(p)", () => {
-    expect(sympyStr([at(parametricRegionList(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false })), 0)])).toBe('[ParametricRegion((2, 5))]');
+    expect(sympyStr(parametricRegionList(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('[ParametricRegion((2, 5))]');
   });
   it("parametric_region_list(c)", () => {
     const t = new Sym('t');
-    expect(sympyStr([at(parametricRegionList(Curve([pow(t, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(4n, 1n, { gcd: 1n }), t)], [t, Rational.of(-3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])), 0)])).toBe('[ParametricRegion((t**3, 4*t), (t, -3, 4))]');
+    expect(sympyStr(parametricRegionList(Curve([pow(t, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(4n, 1n, { gcd: 1n }), t)], [t, Rational.of(-3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])))).toBe('[ParametricRegion((t**3, 4*t), (t, -3, 4))]');
   });
   it("parametric_region_list(e)", () => {
-    expect(sympyStr([at(parametricRegionList(Ellipse(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }))), 0)])).toBe('[ParametricRegion((2*cos(t) + 1, 3*sin(t) + 3), (t, 0, 2*pi))]');
+    expect(sympyStr(parametricRegionList(Ellipse(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }))))).toBe('[ParametricRegion((2*cos(t) + 1, 3*sin(t) + 3), (t, 0, 2*pi))]');
   });
   it("parametric_region_list(s)", () => {
-    expect(sympyStr([at(parametricRegionList(Segment2D(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }))), 0)])).toBe('[ParametricRegion((t + 1, 3*t + 3), (t, 0, 1))]');
+    expect(sympyStr(parametricRegionList(Segment2D(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('[ParametricRegion((t + 1, 3*t + 3), (t, 0, 1))]');
   });
   it("parametric_region_list(poly)", () => {
-    const v1 = parametricRegionList(Polygon(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(-3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false })));
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[ParametricRegion((2*t, 1 - 4*t), (t, 0, 1)), ParametricRegion((3*t + 2, 6*t - 3), (t, 0, 1)), ParametricRegion((5 - 7*t, 3), (t, 0, 1)), ParametricRegion((2*t - 2, 3 - 2*t), (t, 0, 1))]');
+    expect(sympyStr(parametricRegionList(Polygon(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(-3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }))))).toBe('[ParametricRegion((2*t, 1 - 4*t), (t, 0, 1)), ParametricRegion((3*t + 2, 6*t - 3), (t, 0, 1)), ParametricRegion((5 - 7*t, 3), (t, 0, 1)), ParametricRegion((2*t - 2, 3 - 2*t), (t, 0, 1))]');
   });
 });
 
 describe("sympy/vector/tests/test_parametricregion.py", () => {
   it("test_ParametricRegion:15", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(3, 4)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).definition, '(3, 4)')).toBe(true);
   });
   it("test_ParametricRegion:16", () => {
     expect(sympyMatches([], '()')).toBe(true);
@@ -74,11 +73,11 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:22", () => {
     const y = new Sym('y');
-    expect(sympyMatches([y, y], '(y, y)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([y, y], [y, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).definition, '(y, y)')).toBe(true);
   });
   it("test_ParametricRegion:23", () => {
     const y = new Sym('y');
-    expect(sympyMatches([y], '(y,)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([y, y], [y, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).parameters, '(y,)')).toBe(true);
   });
   it("test_ParametricRegion:24", () => {
     const y = new Sym('y');
@@ -86,11 +85,11 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:28", () => {
     const [x, t] = symbols('x t');
-    expect(sympyMatches([x, t, t], '(x, t, t)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([x, t, t], x, [t, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).definition, '(x, t, t)')).toBe(true);
   });
   it("test_ParametricRegion:29", () => {
     const [x, t] = symbols('x t');
-    expect(sympyMatches([x, t], '(x, t)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([x, t, t], x, [t, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).parameters, '(x, t)')).toBe(true);
   });
   // a function that did not come from the library
   //   assert line_yz.limits == {t: (1, 2)}
@@ -102,11 +101,11 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:34", () => {
     const [a, b] = symbols('a b');
-    expect(sympyMatches([new Mul([Rational.of(9n, 1n, { gcd: 1n }), a]), new Mul([Rational.of(-16n, 1n, { gcd: 1n }), b])], '(9*a, -16*b)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([Rational.of(9n, 1n, { gcd: 1n }), a]), new Mul([Rational.of(-16n, 1n, { gcd: 1n }), b])], [a, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [b, Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).definition, '(9*a, -16*b)')).toBe(true);
   });
   it("test_ParametricRegion:35", () => {
     const [a, b] = symbols('a b');
-    expect(sympyMatches([a, b], '(a, b)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([Rational.of(9n, 1n, { gcd: 1n }), a]), new Mul([Rational.of(-16n, 1n, { gcd: 1n }), b])], [a, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [b, Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).parameters, '(a, b)')).toBe(true);
   });
   // a function that did not come from the library
   //   assert p1.limits == {a: (0, 2), b: (-1, 5)}
@@ -118,7 +117,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:40", () => {
     const t = new Sym('t');
-    expect(sympyMatches([t], '(t,)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([t, new Pow(t, Rational.of(3n, 1n, { gcd: 1n }))], t).parameters, '(t,)')).toBe(true);
   });
   it("test_ParametricRegion:41", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -129,7 +128,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:45", () => {
     const [r, theta] = symbols('r theta');
-    expect(sympyMatches([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], '(r*cos(theta), r*sin(theta))')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], r, [theta, Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi])]).definition, '(r*cos(theta), r*sin(theta))')).toBe(true);
   });
   it("test_ParametricRegion:46", () => {
     const [r, theta] = symbols('r theta');
@@ -137,11 +136,11 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:49", () => {
     const [r, theta] = symbols('r theta');
-    expect(sympyMatches([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], '(r*cos(theta), r*sin(theta))')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], [r, Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [theta, Rational.of(0n, 1n, { gcd: 1n }), pi]).definition, '(r*cos(theta), r*sin(theta))')).toBe(true);
   });
   it("test_ParametricRegion:50", () => {
     const [r, theta] = symbols('r theta');
-    expect(sympyMatches([r, theta], '(r, theta)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], [r, Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [theta, Rational.of(0n, 1n, { gcd: 1n }), pi]).parameters, '(r, theta)')).toBe(true);
   });
   // a function that did not come from the library
   //   assert halfdisc.limits == {r: (-2, 2), theta: (0, pi)}
@@ -152,8 +151,8 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
     expect(sympyStr(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], [r, Rational.of(-2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [theta, Rational.of(0n, 1n, { gcd: 1n }), pi]).dimensions)).toBe('2');
   });
   it("test_ParametricRegion:55", () => {
-    const t = new Sym('t');
-    expect(sympyMatches([t], '(t,)')).toBe(true);
+    const [a, t, b] = symbols('a t b');
+    expect(sympyMatches(ParametricRegion([new Mul([a, fn('cos', [t], { evaluate: false })]), new Mul([b, fn('sin', [t], { evaluate: false })])], [t, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n })]).parameters, '(t,)')).toBe(true);
   });
   // a function that did not come from the library
   //   assert ellipse.limits == {t: (0, 8)}
@@ -165,7 +164,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:60", () => {
     const [r, theta, z] = symbols('r theta z');
-    expect(sympyMatches([r, theta, z], '(r, theta, z)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })]), z], [r, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [theta, Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi])], [z, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).parameters, '(r, theta, z)')).toBe(true);
   });
   it("test_ParametricRegion:61", () => {
     const [r, theta, z] = symbols('r theta z');
@@ -173,11 +172,11 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   });
   it("test_ParametricRegion:65", () => {
     const [r, theta, phi] = symbols('r theta phi');
-    expect(sympyMatches([new Mul([r, fn('cos', [theta], { evaluate: false }), fn('sin', [phi], { evaluate: false })]), new Mul([r, fn('sin', [phi], { evaluate: false }), fn('sin', [theta], { evaluate: false })]), new Mul([r, fn('cos', [phi], { evaluate: false })])], '(r*sin(phi)*cos(theta), r*sin(phi)*sin(theta), r*cos(phi))')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false }), fn('sin', [phi], { evaluate: false })]), new Mul([r, fn('sin', [phi], { evaluate: false }), fn('sin', [theta], { evaluate: false })]), new Mul([r, fn('cos', [phi], { evaluate: false })])], r, [theta, Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi])], [phi, Rational.of(0n, 1n, { gcd: 1n }), pi]).definition, '(r*sin(phi)*cos(theta), r*sin(phi)*sin(theta), r*cos(phi))')).toBe(true);
   });
   it("test_ParametricRegion:66", () => {
     const [r, theta, phi] = symbols('r theta phi');
-    expect(sympyMatches([r, theta, phi], '(r, theta, phi)')).toBe(true);
+    expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false }), fn('sin', [phi], { evaluate: false })]), new Mul([r, fn('sin', [phi], { evaluate: false }), fn('sin', [theta], { evaluate: false })]), new Mul([r, fn('cos', [phi], { evaluate: false })])], r, [theta, Rational.of(0n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), pi])], [phi, Rational.of(0n, 1n, { gcd: 1n }), pi]).parameters, '(r, theta, phi)')).toBe(true);
   });
   it("test_ParametricRegion:67", () => {
     const [r, theta, phi] = symbols('r theta phi');
@@ -192,35 +191,34 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
   //   => None
   it.todo("test_ParametricRegion:70");
   it("test_parametric_region_list:76", () => {
-    expect(sympyStr([at(parametricRegionList(Point2D(Rational.of(-5n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), { evaluate: false })), 0)])).toBe('[ParametricRegion((-5, 12))]');
+    expect(sympyStr(parametricRegionList(Point2D(Rational.of(-5n, 1n, { gcd: 1n }), Rational.of(12n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('[ParametricRegion((-5, 12))]');
   });
   it("test_parametric_region_list:79", () => {
     const t = new Sym('t');
-    expect(sympyStr([at(parametricRegionList(Ellipse(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })), t), 0)])).toBe('[ParametricRegion((2*cos(t) + 2, 6*sin(t) + 8), (t, 0, 2*pi))]');
+    expect(sympyStr(parametricRegionList(Ellipse(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(6n, 1n, { gcd: 1n })), t))).toBe('[ParametricRegion((2*cos(t) + 2, 6*sin(t) + 8), (t, 0, 2*pi))]');
   });
   it("test_parametric_region_list:82", () => {
     const t = new Sym('t');
-    expect(sympyStr([at(parametricRegionList(Curve([t, new Pow(t, Rational.of(3n, 1n, { gcd: 1n }))], [t, Rational.of(5n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])), 0)])).toBe('[ParametricRegion((t, t**3), (t, 5, 3))]');
+    expect(sympyStr(parametricRegionList(Curve([t, new Pow(t, Rational.of(3n, 1n, { gcd: 1n }))], [t, Rational.of(5n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])))).toBe('[ParametricRegion((t, t**3), (t, 5, 3))]');
   });
   it("test_parametric_region_list:85", () => {
     const t = new Sym('t');
-    expect(sympyStr([at(parametricRegionList(Segment3D(Point3D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(-6n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false })), t), 0)])).toBe('[ParametricRegion((2 - 2*t, 11 - 9*t, 11*t - 6), (t, 0, 1))]');
+    expect(sympyStr(parametricRegionList(Segment3D(Point3D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(11n, 1n, { gcd: 1n }), Rational.of(-6n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false })), t))).toBe('[ParametricRegion((2 - 2*t, 11 - 9*t, 11*t - 6), (t, 0, 1))]');
   });
   it("test_parametric_region_list:87", () => {
     const t = new Sym('t');
-    expect(sympyStr([at(parametricRegionList(Segment2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })), t), 0)])).toBe('[ParametricRegion((t, 0), (t, 0, 1))]');
+    expect(sympyStr(parametricRegionList(Segment2D(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })), t))).toBe('[ParametricRegion((t, 0), (t, 0, 1))]');
   });
   it("test_parametric_region_list:89", () => {
     const t = new Sym('t');
-    expect(sympyStr([at(parametricRegionList(Segment3D(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false })), t), 0)])).toBe('[ParametricRegion((1, 2, 2*t + 3), (t, 0, 1))]');
+    expect(sympyStr(parametricRegionList(Segment3D(Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point3D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false })), t))).toBe('[ParametricRegion((1, 2, 2*t + 3), (t, 0, 1))]');
   });
   it("test_parametric_region_list:91", () => {
-    expect(sympyStr([at(parametricRegionList(Point2D(Rational.of(12n, 1n, { gcd: 1n }), Rational.of(56n, 1n, { gcd: 1n }), { evaluate: false })), 0)])).toBe('[ParametricRegion((12, 56))]');
+    expect(sympyStr(parametricRegionList(Point2D(Rational.of(12n, 1n, { gcd: 1n }), Rational.of(56n, 1n, { gcd: 1n }), { evaluate: false })))).toBe('[ParametricRegion((12, 56))]');
   });
   it("test_parametric_region_list:94", () => {
     const t = new Sym('t');
-    const v1 = parametricRegionList(Triangle(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(-3n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { evaluate: false })), t);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[ParametricRegion((1 - 4*t, 5*t + 3), (t, 0, 1)), ParametricRegion((5*t - 3, 8 - 4*t), (t, 0, 1)), ParametricRegion((2 - t, 4 - t), (t, 0, 1))]');
+    expect(sympyStr(parametricRegionList(Triangle(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(-3n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), { evaluate: false })), t))).toBe('[ParametricRegion((1 - 4*t, 5*t + 3), (t, 0, 1)), ParametricRegion((5*t - 3, 8 - 4*t), (t, 0, 1)), ParametricRegion((2 - t, 4 - t), (t, 0, 1))]');
   });
   it("test_parametric_region_list:97", () => {
     expect(() => parametricRegionList(Parabola(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Line2D(Point2D(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), { evaluate: false }), Point2D(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(8n, 1n, { gcd: 1n }), { evaluate: false }))))).toThrow(RangeError);

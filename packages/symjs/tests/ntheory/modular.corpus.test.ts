@@ -15,7 +15,7 @@ describe("doctests of sympy.ntheory.modular", () => {
     expect(sympyMatches(crt([12, 6, 17], [3, 4, 2], { check: false }), '(954, 1224)')).toBe(true);
   });
   it("crt([3, 6], [2, 5])", () => {
-    expect(sympyMatches([Rational.of(5n, 1n, { gcd: 1n }).p, Rational.of(6n, 1n, { gcd: 1n }).p], '(5, 6)')).toBe(true);
+    expect(sympyMatches(crt([3, 6], [2, 5]), '(5, 6)')).toBe(true);
   });
   it("crt(m, v)", () => {
     expect(sympyMatches(crt([99, 97, 95], [49, 76, 65]), '(639985, 912285)')).toBe(true);
@@ -30,7 +30,7 @@ describe("doctests of sympy.ntheory.modular", () => {
     expect(sympyMatches(solveCongruence([2, 3], [3, 5], [2, 7]), '(23, 105)')).toBe(true);
   });
   it("solve_congruence((2, 3), (5, 6))", () => {
-    expect(sympyMatches([Rational.of(5n, 1n, { gcd: 1n }).p, Rational.of(6n, 1n, { gcd: 1n }).p], '(5, 6)')).toBe(true);
+    expect(sympyMatches(solveCongruence([2, 3], [5, 6]), '(5, 6)')).toBe(true);
   });
   it("solve_congruence((2, 3), (5, 6), symmetric=True)", () => {
     expect(sympyMatches(solveCongruence([2, 3], [5, 6], { symmetric: true }), '(-1, 6)')).toBe(true);

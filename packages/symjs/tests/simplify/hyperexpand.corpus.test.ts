@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Dummy, E, G_Function, HyperRep, Hyper_Function, I, Mul, Operator, Pow, Rational, Sym, add, devisePlan, fn, gammasimp, hyper, hyperexpand, meijerg, pi, reduceOrder, simplify, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.simplify.hyperexpand", () => {
   it("f.lookup_origin(Hyper_Function((), ())).closed_form", () => {
@@ -59,7 +59,7 @@ describe("doctests of sympy.simplify.hyperexpand", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("reduce_order(Hyper_Function((1, 2), (3, 4)))", () => {
-    expect(sympyMatches([at(reduceOrder(new Hyper_Function([1, 2], [3, 4])), 0), []], '(Hyper_Function((1, 2), (3, 4)), [])')).toBe(true);
+    expect(sympyMatches(reduceOrder(new Hyper_Function([1, 2], [3, 4])), '(Hyper_Function((1, 2), (3, 4)), [])')).toBe(true);
   });
 });
 
@@ -169,10 +169,10 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     expect(sympyStr(Operator.reduceOrder(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })))).toBe('None');
   });
   it("test_reduction_operators:289", () => {
-    expect(sympyMatches([at(new Hyper_Function([new Add([Rational.of(11n, 25n, { gcd: 1n }), new Mul([Rational.of(42n, 25n, { gcd: 1n }), I])])], [new Add([Rational.of(9n, 25n, { gcd: 1n }), new Mul([Rational.of(88n, 25n, { gcd: 1n }), I])])]).ap, 0)], '(11/25 + 42*I/25,)')).toBe(true);
+    expect(sympyMatches(new Hyper_Function([new Add([Rational.of(11n, 25n, { gcd: 1n }), new Mul([Rational.of(42n, 25n, { gcd: 1n }), I])])], [new Add([Rational.of(9n, 25n, { gcd: 1n }), new Mul([Rational.of(88n, 25n, { gcd: 1n }), I])])]).ap, '(11/25 + 42*I/25,)')).toBe(true);
   });
   it("test_reduction_operators:290", () => {
-    expect(sympyMatches([at(new Hyper_Function([new Add([Rational.of(11n, 25n, { gcd: 1n }), new Mul([Rational.of(42n, 25n, { gcd: 1n }), I])])], [new Add([Rational.of(9n, 25n, { gcd: 1n }), new Mul([Rational.of(88n, 25n, { gcd: 1n }), I])])]).bq, 0)], '(9/25 + 88*I/25,)')).toBe(true);
+    expect(sympyMatches(new Hyper_Function([new Add([Rational.of(11n, 25n, { gcd: 1n }), new Mul([Rational.of(42n, 25n, { gcd: 1n }), I])])], [new Add([Rational.of(9n, 25n, { gcd: 1n }), new Mul([Rational.of(88n, 25n, { gcd: 1n }), I])])]).bq, '(9/25 + 88*I/25,)')).toBe(true);
   });
   it("test_shift_operators:298", () => {
     expect(() => Operator.shiftA(Rational.of(0n, 1n, { gcd: 1n }))).toThrow(RangeError);

@@ -5,17 +5,15 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, E, I, Mul, Pow, Rational, add, convolution, convolutionFft, convolutionFwht, convolutionInt, convolutionNtt, convolutionSubset, coveringProduct, intersectingProduct, mul, pi, symbols } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.discrete.convolutions", () => {
   it("convolution([1 + 2*I, 4 + 3*I], [S(5)/4, 6], dps=3)", () => {
-    const v1 = convolution([add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), I)), add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))], [Rational.of(5n, 4n, { gcd: 1n }), 6], { dps: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[1.25 + 2.5*I, 11.0 + 15.8*I, 24.0 + 18.0*I]');
+    expect(sympyStr(convolution([add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), I)), add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))], [Rational.of(5n, 4n, { gcd: 1n }), 6], { dps: 3 }))).toBe('[1.25 + 2.5*I, 11.0 + 15.8*I, 24.0 + 18.0*I]');
   });
   it("convolution([1, 2, 3], [4, 5, 6], cycle=3)", () => {
-    const v1 = convolution([1, 2, 3], [4, 5, 6], { cycle: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[31, 31, 28]');
+    expect(sympyStr(convolution([1, 2, 3], [4, 5, 6], { cycle: 3 }))).toBe('[31, 31, 28]');
   });
   it("convolution([111, 777], [888, 444], prime=19*2**10 + 1)", () => {
     expect(sympyStr(convolution([111, 777], [888, 444], { prime: 19457 }))).toBe('[1283, 19351, 14219]');
@@ -25,88 +23,69 @@ describe("doctests of sympy.discrete.convolutions", () => {
   });
   it("convolution([u, v], [x, y, z], dyadic=True)", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = convolution([u, v], [x, y, z], { dyadic: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x + v*y, u*y + v*x, u*z, v*z]');
+    expect(sympyStr(convolution([u, v], [x, y, z], { dyadic: true }))).toBe('[u*x + v*y, u*y + v*x, u*z, v*z]');
   });
   it("convolution([u, v], [x, y, z], dyadic=True, cycle=2)", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = convolution([u, v], [x, y, z], { dyadic: true, cycle: 2 });
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[u*x + u*z + v*y, u*y + v*x + v*z]');
+    expect(sympyStr(convolution([u, v], [x, y, z], { dyadic: true, cycle: 2 }))).toBe('[u*x + u*z + v*y, u*y + v*x + v*z]');
   });
   it("convolution([u, v, w], [x, y, z], subset=True)", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
-    const v1 = convolution([u, v, w], [x, y, z], { subset: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x, u*y + v*x, u*z + w*x, v*z + w*y]');
+    expect(sympyStr(convolution([u, v, w], [x, y, z], { subset: true }))).toBe('[u*x, u*y + v*x, u*z + w*x, v*z + w*y]');
   });
   it("convolution([u, v, w], [x, y, z], subset=True, cycle=3)", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
-    const v1 = convolution([u, v, w], [x, y, z], { subset: true, cycle: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[u*x + v*z + w*y, u*y + v*x, u*z + w*x]');
+    expect(sympyStr(convolution([u, v, w], [x, y, z], { subset: true, cycle: 3 }))).toBe('[u*x + v*z + w*y, u*y + v*x, u*z + w*x]');
   });
   it("covering_product([u, v], [x, y])", () => {
     const [u, v, x, y] = symbols('u v x y');
-    const v1 = coveringProduct([u, v], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[u*x, u*y + v*x + v*y]');
+    expect(sympyStr(coveringProduct([u, v], [x, y]))).toBe('[u*x, u*y + v*x + v*y]');
   });
   it("covering_product([u, v, x], [y, z])", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = coveringProduct([u, v, x], [y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*y, u*z + v*y + v*z, x*y, x*z]');
+    expect(sympyStr(coveringProduct([u, v, x], [y, z]))).toBe('[u*y, u*z + v*y + v*z, x*y, x*z]');
   });
   it("covering_product([1, S(2)/3], [3, 4 + 5*I])", () => {
-    const v1 = coveringProduct([1, Rational.of(2n, 3n, { gcd: 1n })], [3, add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(5n, 1n, { gcd: 1n }), I))]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[3, 26/3 + 25*I/3]');
+    expect(sympyStr(coveringProduct([1, Rational.of(2n, 3n, { gcd: 1n })], [3, add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(5n, 1n, { gcd: 1n }), I))]))).toBe('[3, 26/3 + 25*I/3]');
   });
   it("covering_product([1, 3, S(5)/7], [7, 8])", () => {
-    const v1 = coveringProduct([1, 3, Rational.of(5n, 7n, { gcd: 1n })], [7, 8]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[7, 53, 5, 40/7]');
+    expect(sympyStr(coveringProduct([1, 3, Rational.of(5n, 7n, { gcd: 1n })], [7, 8]))).toBe('[7, 53, 5, 40/7]');
   });
   it("intersecting_product([u, v], [x, y])", () => {
     const [u, v, x, y] = symbols('u v x y');
-    const v1 = intersectingProduct([u, v], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[u*x + u*y + v*x, v*y]');
+    expect(sympyStr(intersectingProduct([u, v], [x, y]))).toBe('[u*x + u*y + v*x, v*y]');
   });
   it("intersecting_product([u, v, x], [y, z])", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = intersectingProduct([u, v, x], [y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*y + u*z + v*y + x*y + x*z, v*z, 0, 0]');
+    expect(sympyStr(intersectingProduct([u, v, x], [y, z]))).toBe('[u*y + u*z + v*y + x*y + x*z, v*z, 0, 0]');
   });
   it("intersecting_product([1, S(2)/3], [3, 4 + 5*I])", () => {
-    const v1 = intersectingProduct([1, Rational.of(2n, 3n, { gcd: 1n })], [3, add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(5n, 1n, { gcd: 1n }), I))]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[9 + 5*I, 8/3 + 10*I/3]');
+    expect(sympyStr(intersectingProduct([1, Rational.of(2n, 3n, { gcd: 1n })], [3, add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(5n, 1n, { gcd: 1n }), I))]))).toBe('[9 + 5*I, 8/3 + 10*I/3]');
   });
   it("intersecting_product([1, 3, S(5)/7], [7, 8])", () => {
-    const v1 = intersectingProduct([1, 3, Rational.of(5n, 7n, { gcd: 1n })], [7, 8]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[327/7, 24, 0, 0]');
+    expect(sympyStr(intersectingProduct([1, 3, Rational.of(5n, 7n, { gcd: 1n })], [7, 8]))).toBe('[327/7, 24, 0, 0]');
   });
   it("convolution_fft([2, 3], [4, 5])", () => {
-    const v1 = convolutionFft([2, 3], [4, 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[8, 22, 15]');
+    expect(sympyStr(convolutionFft([2, 3], [4, 5]))).toBe('[8, 22, 15]');
   });
   it("convolution_fft([2, 5], [6, 7, 3])", () => {
-    const v1 = convolutionFft([2, 5], [6, 7, 3]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[12, 44, 41, 15]');
+    expect(sympyStr(convolutionFft([2, 5], [6, 7, 3]))).toBe('[12, 44, 41, 15]');
   });
   it("convolution_fft([1 + 2*I, 4 + 3*I], [S(5)/4, 6])", () => {
-    const v1 = convolutionFft([add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), I)), add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))], [Rational.of(5n, 4n, { gcd: 1n }), 6]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[5/4 + 5*I/2, 11 + 63*I/4, 24 + 18*I]');
+    expect(sympyStr(convolutionFft([add(Rational.of(1n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), I)), add(Rational.of(4n, 1n, { gcd: 1n }), mul(Rational.of(3n, 1n, { gcd: 1n }), I))], [Rational.of(5n, 4n, { gcd: 1n }), 6]))).toBe('[5/4 + 5*I/2, 11 + 63*I/4, 24 + 18*I]');
   });
   it("convolution_fwht([u, v], [x, y])", () => {
     const [u, v, x, y] = symbols('u v x y');
-    const v1 = convolutionFwht([u, v], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[u*x + v*y, u*y + v*x]');
+    expect(sympyStr(convolutionFwht([u, v], [x, y]))).toBe('[u*x + v*y, u*y + v*x]');
   });
   it("convolution_fwht([2, 3], [4, 5])", () => {
-    const v1 = convolutionFwht([2, 3], [4, 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[23, 22]');
+    expect(sympyStr(convolutionFwht([2, 3], [4, 5]))).toBe('[23, 22]');
   });
   it("convolution_fwht([2, 5 + 4*I, 7], [6*I, 7, 3 + 4*I])", () => {
-    const v1 = convolutionFwht([2, add(Rational.of(5n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), I)), 7], [mul(Rational.of(6n, 1n, { gcd: 1n }), I), 7, add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), I))]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[56 + 68*I, -10 + 30*I, 6 + 50*I, 48 + 32*I]');
+    expect(sympyStr(convolutionFwht([2, add(Rational.of(5n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), I)), 7], [mul(Rational.of(6n, 1n, { gcd: 1n }), I), 7, add(Rational.of(3n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), I))]))).toBe('[56 + 68*I, -10 + 30*I, 6 + 50*I, 48 + 32*I]');
   });
   it("convolution_fwht([S(33)/7, S(55)/6, S(7)/4], [S(2)/3, 5])", () => {
-    const v1 = convolutionFwht([Rational.of(33n, 7n, { gcd: 1n }), Rational.of(55n, 6n, { gcd: 1n }), Rational.of(7n, 4n, { gcd: 1n })], [Rational.of(2n, 3n, { gcd: 1n }), 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[2057/42, 1870/63, 7/6, 35/4]');
+    expect(sympyStr(convolutionFwht([Rational.of(33n, 7n, { gcd: 1n }), Rational.of(55n, 6n, { gcd: 1n }), Rational.of(7n, 4n, { gcd: 1n })], [Rational.of(2n, 3n, { gcd: 1n }), 5]))).toBe('[2057/42, 1870/63, 7/6, 35/4]');
   });
   it("convolution_int([2, 3], [4, 5])", () => {
     expect(sympyStr(convolutionInt([2, 3], [4, 5]))).toBe('[8, 22, 15]');
@@ -125,40 +104,32 @@ describe("doctests of sympy.discrete.convolutions", () => {
   });
   it("convolution_subset([u, v], [x, y])", () => {
     const [u, v, x, y] = symbols('u v x y');
-    const v1 = convolutionSubset([u, v], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[u*x, u*y + v*x]');
+    expect(sympyStr(convolutionSubset([u, v], [x, y]))).toBe('[u*x, u*y + v*x]');
   });
   it("convolution_subset([u, v, x], [y, z])", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = convolutionSubset([u, v, x], [y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*y, u*z + v*y, x*y, x*z]');
+    expect(sympyStr(convolutionSubset([u, v, x], [y, z]))).toBe('[u*y, u*z + v*y, x*y, x*z]');
   });
   it("convolution_subset([1, S(2)/3], [3, 4])", () => {
-    const v1 = convolutionSubset([1, Rational.of(2n, 3n, { gcd: 1n })], [3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[3, 6]');
+    expect(sympyStr(convolutionSubset([1, Rational.of(2n, 3n, { gcd: 1n })], [3, 4]))).toBe('[3, 6]');
   });
   it("convolution_subset([1, 3, S(5)/7], [7])", () => {
-    const v1 = convolutionSubset([1, 3, Rational.of(5n, 7n, { gcd: 1n })], [7]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[7, 21, 5, 0]');
+    expect(sympyStr(convolutionSubset([1, 3, Rational.of(5n, 7n, { gcd: 1n })], [7]))).toBe('[7, 21, 5, 0]');
   });
 });
 
 describe("sympy/discrete/tests/test_convolutions.py", () => {
   it("test_convolution:20", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8)])).toBe('[-247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 787/60, -sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)/2 + 77/4 - 17*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(3)*I/2 + 17*I/4, -3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/10 + 809/60 + 9*sqrt(3), 3*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 311*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 + 37*sqrt(3)/8 + 2681/120 - 437*I/120 - 7*sqrt(3)*I/8 + 7*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 437*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60, 163*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 5*sqrt(3) + 279/20, sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 17*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + 7*sqrt(3)/2 + 39/4 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) - 3*I/4 + 3*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)*I/2, 259*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 277/60 + 3*sqrt(3), 67/120 + 7*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 9*sqrt(3)/8 + 437*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 311*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 3*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 3*sqrt(3)*I/8 + 311*I/120, -79/60 + 247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2]))).toBe('[-247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 787/60, -sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)/2 + 77/4 - 17*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(3)*I/2 + 17*I/4, -3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/10 + 809/60 + 9*sqrt(3), 3*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 311*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 + 37*sqrt(3)/8 + 2681/120 - 437*I/120 - 7*sqrt(3)*I/8 + 7*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 437*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60, 163*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 5*sqrt(3) + 279/20, sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 17*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + 7*sqrt(3)/2 + 39/4 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) - 3*I/4 + 3*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)*I/2, 259*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 277/60 + 3*sqrt(3), 67/120 + 7*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 9*sqrt(3)/8 + 437*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 311*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 3*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 3*sqrt(3)*I/8 + 311*I/120, -79/60 + 247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30]');
   });
   it("test_convolution:21", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { dps: 9 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8)])).toBe('[9.0 + 4.48217473e-12*I, 20.0 + 5.79669408e-12*I, 28.9217906 - 8.16125583e-12*I, 33.5935874 - 1.24438547e-12*I, 25.3269207 - 9.60798312e-12*I, 20.9282032 + 1.70060442e-11*I, 14.1294858 + 6.09856806e-12*I, 7.66410162 + 2.04616382e-11*I, 2.8 + 1.903409e-11*I]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { dps: 9 }))).toBe('[9.0 + 4.48217473e-12*I, 20.0 + 5.79669408e-12*I, 28.9217906 - 8.16125583e-12*I, 33.5935874 - 1.24438547e-12*I, 25.3269207 - 9.60798312e-12*I, 20.9282032 + 1.70060442e-11*I, 14.1294858 + 6.09856806e-12*I, 7.66410162 + 2.04616382e-11*I, 2.8 + 1.903409e-11*I]');
   });
   it("test_convolution:22", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [1422, 6572, 3213, 5552], { dps: 7 });
-    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6)]), '[1422.0 + 1.573104e-6*I, 8942.0 + 1.76098e-6*I, 16629.31 + 2.691095e-7*I, 24280.84 + 1.860036e-8*I, 24019.21 - 1.573104e-6*I, 14114.55 - 1.798181e-6*I, 7772.8 - 2.691095e-7*I]', [], { fn: 'convolution', input: '[1, 5/3, sqrt(3), 7/5]' })).toBe(true);
+    expect(equivalent(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [1422, 6572, 3213, 5552], { dps: 7 })), '[1422.0 + 1.573104e-6*I, 8942.0 + 1.76098e-6*I, 16629.31 + 2.691095e-7*I, 24280.84 + 1.860036e-8*I, 24019.21 - 1.573104e-6*I, 14114.55 - 1.798181e-6*I, 7772.8 - 2.691095e-7*I]', [], { fn: 'convolution', input: '[1, 5/3, sqrt(3), 7/5]' })).toBe(true);
   });
   it("test_convolution:23", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [6572, 3213, 5552], { dps: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[6.57e+3, 1.42e+4 - 0.000782*I, 2.23e+4 - 0.00232*I, 2.4e+4 + 0.0112*I, 1.41e+4, 7.77e+3 + 0.000732*I]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [6572, 3213, 5552], { dps: 3 }))).toBe('[6.57e+3, 1.42e+4 - 0.000782*I, 2.23e+4 - 0.00232*I, 2.4e+4 + 0.0112*I, 1.41e+4, 7.77e+3 + 0.000732*I]');
   });
   it("test_convolution:31", () => {
     expect(sympyStr(convolution([1422, 6572, 3213, 5552], [9, 5, 5, 4, 3, 2], { prime: 19457 }))).toBe('[12798, 7887, 10516, 7296, 16008, 4801, 6077, 3625, 11104]');
@@ -176,12 +147,10 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolution([9, 5, 5, 4, 3, 2], [1422, 6572, 3213, 5552], { dps: 6, prime: 19457 })).toThrow(TypeError);
   });
   it("test_convolution:38", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { dyadic: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[5*sqrt(3) + 344/15, 4*sqrt(3) + 27, 9*sqrt(3) + 56/3, 5*sqrt(3) + 374/15, 19/3, 7, 14/5 + 3*sqrt(3), 2*sqrt(3) + 21/5]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { dyadic: true }))).toBe('[5*sqrt(3) + 344/15, 4*sqrt(3) + 27, 9*sqrt(3) + 56/3, 5*sqrt(3) + 374/15, 19/3, 7, 14/5 + 3*sqrt(3), 2*sqrt(3) + 21/5]');
   });
   it("test_convolution:39", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { dyadic: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8)])).toBe('[-247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 787/60, -sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)/2 + 77/4 - 17*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(3)*I/2 + 17*I/4, -3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/10 + 809/60 + 9*sqrt(3), 3*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 311*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 + 37*sqrt(3)/8 + 2681/120 - 437*I/120 - 7*sqrt(3)*I/8 + 7*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 437*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60, 163*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 5*sqrt(3) + 279/20, sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 17*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + 7*sqrt(3)/2 + 39/4 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) - 3*I/4 + 3*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)*I/2, 259*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 277/60 + 3*sqrt(3), 67/120 + 7*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 9*sqrt(3)/8 + 437*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 311*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 3*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 3*sqrt(3)*I/8 + 311*I/120, -79/60 + 247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { dyadic: false }))).toBe('[-247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 787/60, -sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)/2 + 77/4 - 17*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(3)*I/2 + 17*I/4, -3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/10 + 809/60 + 9*sqrt(3), 3*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 311*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 + 37*sqrt(3)/8 + 2681/120 - 437*I/120 - 7*sqrt(3)*I/8 + 7*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 437*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60, 163*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 5*sqrt(3) + 279/20, sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 17*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + 7*sqrt(3)/2 + 39/4 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) - 3*I/4 + 3*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)*I/2, 259*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 277/60 + 3*sqrt(3), 67/120 + 7*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 9*sqrt(3)/8 + 437*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 311*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 3*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 3*sqrt(3)*I/8 + 311*I/120, -79/60 + 247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30]');
   });
   it("test_convolution:40", () => {
     expect(() => convolution([9, 5, 5, 4, 3, 2], [1422, 6572, 3213, 5552], { dps: 2, dyadic: true })).toThrow(TypeError);
@@ -196,20 +165,16 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolution([9, 5, 5, 4, 3, 2], [3, 5, 3, 7, 8], { prime: 998244353, dyadic: true })).toThrow(TypeError);
   });
   it("test_convolution:46", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[9, 20, 5 + 9*sqrt(3), 5*sqrt(3) + 374/15, 3, 7, 3*sqrt(3), 2*sqrt(3) + 21/5]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: true }))).toBe('[9, 20, 5 + 9*sqrt(3), 5*sqrt(3) + 374/15, 3, 7, 3*sqrt(3), 2*sqrt(3) + 21/5]');
   });
   it("test_convolution:46 (2)", () => {
-    const v1 = convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[9, 20, 5 + 9*sqrt(3), 5*sqrt(3) + 374/15, 3, 7, 3*sqrt(3), 2*sqrt(3) + 21/5]');
+    expect(sympyStr(convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2]))).toBe('[9, 20, 5 + 9*sqrt(3), 5*sqrt(3) + 374/15, 3, 7, 3*sqrt(3), 2*sqrt(3) + 21/5]');
   });
   it("test_convolution:46 (3)", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: true, dyadic: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[9, 20, 5 + 9*sqrt(3), 5*sqrt(3) + 374/15, 3, 7, 3*sqrt(3), 2*sqrt(3) + 21/5]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: true, dyadic: false }))).toBe('[9, 20, 5 + 9*sqrt(3), 5*sqrt(3) + 374/15, 3, 7, 3*sqrt(3), 2*sqrt(3) + 21/5]');
   });
   it("test_convolution:49", () => {
-    const v1 = convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8)])).toBe('[-247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 787/60, -sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)/2 + 77/4 - 17*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(3)*I/2 + 17*I/4, -3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/10 + 809/60 + 9*sqrt(3), 3*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 311*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 + 37*sqrt(3)/8 + 2681/120 - 437*I/120 - 7*sqrt(3)*I/8 + 7*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 437*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60, 163*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 5*sqrt(3) + 279/20, sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 17*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + 7*sqrt(3)/2 + 39/4 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) - 3*I/4 + 3*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)*I/2, 259*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 277/60 + 3*sqrt(3), 67/120 + 7*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 9*sqrt(3)/8 + 437*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 311*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 3*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 3*sqrt(3)*I/8 + 311*I/120, -79/60 + 247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30]');
+    expect(sympyStr(convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: false }))).toBe('[-247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 787/60, -sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)/2 + 77/4 - 17*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + sqrt(3)*I/2 + 17*I/4, -3*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/10 + 809/60 + 9*sqrt(3), 3*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 311*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 + 37*sqrt(3)/8 + 2681/120 - 437*I/120 - 7*sqrt(3)*I/8 + 7*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 437*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60, 163*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 5*sqrt(3) + 279/20, sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) + 17*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + 7*sqrt(3)/2 + 39/4 - sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2) - 3*I/4 + 3*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/2 + sqrt(3)*I/2, 259*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30 + 277/60 + 3*sqrt(3), 67/120 + 7*sqrt(6)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 9*sqrt(3)/8 + 437*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 311*sqrt(2)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/60 - 3*sqrt(6)*I*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/4 + 3*sqrt(3)*I/8 + 311*I/120, -79/60 + 247*sqrt(2)*sqrt(1/2 - sqrt(2)/4)*sqrt(sqrt(2)/4 + 1/2)/30]');
   });
   it("test_convolution:50", () => {
     expect(() => convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [9, 5, 5, 4, 3, 2], { subset: true, dyadic: true })).toThrow(TypeError);
@@ -221,46 +186,37 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolution([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n })], [3, 5, 3, 7, 8], { subset: true, prime: 19457 })).toThrow(TypeError);
   });
   it("test_convolution:55", () => {
-    expect(sympyStr([at(convolution([0], [0]), 0)])).toBe('[0]');
+    expect(sympyStr(convolution([0], [0]))).toBe('[0]');
   });
   it("test_convolution:56", () => {
-    const v1 = convolution([9, 5, 5, 4, 3, 2], [3, 5, 3, 7, 8]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8), at(v1, 9)])).toBe('[27, 60, 67, 115, 151, 108, 87, 59, 38, 16]');
+    expect(sympyStr(convolution([9, 5, 5, 4, 3, 2], [3, 5, 3, 7, 8]))).toBe('[27, 60, 67, 115, 151, 108, 87, 59, 38, 16]');
   });
   it("test_convolution:59", () => {
-    expect(sympyStr([at(convolution([Rational.of(1n, 2n, { gcd: 1n })], [Rational.of(1n, 2n, { gcd: 1n })]), 0)])).toBe('[1/4]');
+    expect(sympyStr(convolution([Rational.of(1n, 2n, { gcd: 1n })], [Rational.of(1n, 2n, { gcd: 1n })]))).toBe('[1/4]');
   });
   it("test_convolution:60", () => {
-    const v1 = convolution([9, 5, 5, 4, 3, 2], [-1, Rational.of(5n, 3n, { gcd: 1n }), Rational.of(7n, 5n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[-9, 10, 239/15, 34/3, 32/3, 43/5, 113/15, 14/5]');
+    expect(sympyStr(convolution([9, 5, 5, 4, 3, 2], [-1, Rational.of(5n, 3n, { gcd: 1n }), Rational.of(7n, 5n, { gcd: 1n })]))).toBe('[-9, 10, 239/15, 34/3, 32/3, 43/5, 113/15, 14/5]');
   });
   it("test_cyclic_convolution:70", () => {
-    const v1 = convolution([1, 2, 3], [4, 5, 6], { cycle: 0 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[4, 13, 28, 27, 18]');
+    expect(sympyStr(convolution([1, 2, 3], [4, 5, 6], { cycle: 0 }))).toBe('[4, 13, 28, 27, 18]');
   });
   it("test_cyclic_convolution:70 (2)", () => {
-    const v1 = convolution([1, 2, 3], [4, 5, 6], { cycle: 5 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[4, 13, 28, 27, 18]');
+    expect(sympyStr(convolution([1, 2, 3], [4, 5, 6], { cycle: 5 }))).toBe('[4, 13, 28, 27, 18]');
   });
   it("test_cyclic_convolution:74", () => {
-    const v1 = convolution([1, 2, 3], [4, 5, 6], { cycle: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[31, 31, 28]');
+    expect(sympyStr(convolution([1, 2, 3], [4, 5, 6], { cycle: 3 }))).toBe('[31, 31, 28]');
   });
   it("test_cyclic_convolution:79", () => {
-    const v1 = convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 0 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[1/5, 167/105, 47/24, 3053/1080, 16397/5292, 2497/2268, 3229/4032, 5/9]');
+    expect(sympyStr(convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 0 }))).toBe('[1/5, 167/105, 47/24, 3053/1080, 16397/5292, 2497/2268, 3229/4032, 5/9]');
   });
   it("test_cyclic_convolution:82", () => {
-    const v1 = convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 4 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[87277/26460, 30521/11340, 11125/4032, 3653/1080]');
+    expect(sympyStr(convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 4 }))).toBe('[87277/26460, 30521/11340, 11125/4032, 3653/1080]');
   });
   it("test_cyclic_convolution:85", () => {
-    const v1 = convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 6 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[20177/20160, 676/315, 47/24, 3053/1080, 16397/5292, 2497/2268]');
+    expect(sympyStr(convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 6 }))).toBe('[20177/20160, 676/315, 47/24, 3053/1080, 16397/5292, 2497/2268]');
   });
   it("test_cyclic_convolution:88", () => {
-    const v1 = convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 9 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7), at(v1, 8)])).toBe('[1/5, 167/105, 47/24, 3053/1080, 16397/5292, 2497/2268, 3229/4032, 5/9, 0]');
+    expect(sympyStr(convolution([Rational.of(1n, 3n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(5n, 9n, { gcd: 1n }), Rational.of(2n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n })], [Rational.of(3n, 5n, { gcd: 1n }), Rational.of(4n, 7n, { gcd: 1n }), Rational.of(7n, 8n, { gcd: 1n }), Rational.of(8n, 9n, { gcd: 1n })], { cycle: 9 }))).toBe('[1/5, 167/105, 47/24, 3053/1080, 16397/5292, 2497/2268, 3229/4032, 5/9, 0]');
   });
   it("test_cyclic_convolution:95", () => {
     expect(sympyStr(convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { prime: 19457, cycle: 0 }))).toBe('[3239, 3458, 1260, 15534, 3517, 16314, 13688, 1404]');
@@ -278,86 +234,68 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(sympyStr(convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { prime: 19457, cycle: 9 }))).toBe('[3239, 3458, 1260, 15534, 3517, 16314, 13688, 1404, 0]');
   });
   it("test_cyclic_convolution:114", () => {
-    const v1 = convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { dyadic: true, cycle: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[2499522285783, 19861417974796, 4702176579021]');
+    expect(sympyStr(convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { dyadic: true, cycle: 3 }))).toBe('[2499522285783, 19861417974796, 4702176579021]');
   });
   it("test_cyclic_convolution:117", () => {
-    const v1 = convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { dyadic: true, cycle: 5 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[2718149225143, 2114320852171, 20571217906407, 246166418903, 1413262436976]');
+    expect(sympyStr(convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { dyadic: true, cycle: 5 }))).toBe('[2718149225143, 2114320852171, 20571217906407, 246166418903, 1413262436976]');
   });
   it("test_cyclic_convolution:120", () => {
     const [u, v, w, x, y, p, q, r, s, t] = symbols('u v w x y p q r s t');
-    const v1 = convolution([u, v, w, x, y], [p, q, r, s, t], { dyadic: true, cycle: 4 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[p*u + p*y + q*v + r*w + s*x + t*u + t*y, p*v + q*u + q*y + r*x + s*w + t*v, p*w + q*x + r*u + r*y + s*v + t*w, p*x + q*w + r*v + s*u + s*y + t*x]');
+    expect(sympyStr(convolution([u, v, w, x, y], [p, q, r, s, t], { dyadic: true, cycle: 4 }))).toBe('[p*u + p*y + q*v + r*w + s*x + t*u + t*y, p*v + q*u + q*y + r*x + s*w + t*v, p*w + q*x + r*u + r*y + s*v + t*w, p*x + q*w + r*v + s*u + s*y + t*x]');
   });
   it("test_cyclic_convolution:126", () => {
     const [u, v, w, x, y, p, q, r, s, t] = symbols('u v w x y p q r s t');
-    const v1 = convolution([u, v, w, x, y], [p, q, r, s, t], { dyadic: true, cycle: 6 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[p*u + q*v + r*w + r*y + s*x + t*w + t*y, p*v + q*u + r*x + s*w + s*y + t*x, p*w + q*x + r*u + s*v, p*x + q*w + r*v + s*u, p*y + t*u, q*y + t*v]');
+    expect(sympyStr(convolution([u, v, w, x, y], [p, q, r, s, t], { dyadic: true, cycle: 6 }))).toBe('[p*u + q*v + r*w + r*y + s*x + t*w + t*y, p*v + q*u + r*x + s*w + s*y + t*x, p*w + q*x + r*u + s*v, p*x + q*w + r*v + s*u, p*y + t*u, q*y + t*v]');
   });
   it("test_cyclic_convolution:135", () => {
-    const v1 = convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { subset: true, cycle: 7 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6)])).toBe('[18266671799811, 178235365533, 213958794, 246166418903, 1413262436976, 2397553088697, 1932759730434]');
+    expect(sympyStr(convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { subset: true, cycle: 7 }))).toBe('[18266671799811, 178235365533, 213958794, 246166418903, 1413262436976, 2397553088697, 1932759730434]');
   });
   it("test_cyclic_convolution:139", () => {
-    const v1 = convolution([5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { subset: true, cycle: 4 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[178104086592, 302255835516, 244982785880, 3717819845434]');
+    expect(sympyStr(convolution([5323532, 3232, 42142, 42242421], [33456, 56757, 45754, 432423], { subset: true, cycle: 4 }))).toBe('[178104086592, 302255835516, 244982785880, 3717819845434]');
   });
   it("test_cyclic_convolution:142", () => {
-    const v1 = convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754], { subset: true, cycle: 6 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5)])).toBe('[1932837114162, 178235365533, 213958794, 245166224504, 1413262436976, 2397553088697]');
+    expect(sympyStr(convolution([2313, 5323532, 3232, 42142, 42242421], [33456, 56757, 45754], { subset: true, cycle: 6 }))).toBe('[1932837114162, 178235365533, 213958794, 245166224504, 1413262436976, 2397553088697]');
   });
   it("test_cyclic_convolution:145", () => {
     const [u, v, w, x, y, p, q, r, s, t] = symbols('u v w x y p q r s t');
-    const v1 = convolution([u, v, w, x, y], [p, q, r, s, t], { subset: true, cycle: 3 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[p*u + p*x + q*w + r*v + r*y + s*u + t*w, p*v + p*y + q*u + s*y + t*u + t*x, p*w + q*y + r*u + t*v]');
+    expect(sympyStr(convolution([u, v, w, x, y], [p, q, r, s, t], { subset: true, cycle: 3 }))).toBe('[p*u + p*x + q*w + r*v + r*y + s*u + t*w, p*v + p*y + q*u + s*y + t*u + t*x, p*w + q*y + r*u + t*v]');
   });
   it("test_cyclic_convolution:150", () => {
     const [u, v, w, x, y, p, q, r, s, t] = symbols('u v w x y p q r s t');
-    const v1 = convolution([u, v, w, x, y], [p, q, r, s, t], { subset: true, cycle: 5 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[p*u + q*y + t*v, p*v + q*u + r*y + t*w, p*w + r*u + s*y + t*x, p*x + q*w + r*v + s*u, p*y + t*u]');
+    expect(sympyStr(convolution([u, v, w, x, y], [p, q, r, s, t], { subset: true, cycle: 5 }))).toBe('[p*u + q*y + t*v, p*v + q*u + r*y + t*w, p*w + r*u + s*y + t*x, p*x + q*w + r*v + s*u, p*y + t*u]');
   });
   it("test_cyclic_convolution:157", () => {
     expect(() => convolution([1, 2, 3], [4, 5, 6], { cycle: -1 })).toThrow(RangeError);
   });
   it("test_convolution_fft:162", () => {
-    const v1 = convolutionFft([1, 2, 3], [4, 5, 6]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[4, 13, 28, 27, 18]');
+    expect(sympyStr(convolutionFft([1, 2, 3], [4, 5, 6]))).toBe('[4, 13, 28, 27, 18]');
   });
   it("test_convolution_fft:163", () => {
-    const v1 = convolutionFft([1], [5, 6, 7]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[5, 6, 7]');
+    expect(sympyStr(convolutionFft([1], [5, 6, 7]))).toBe('[5, 6, 7]');
   });
   it("test_convolution_fft:164", () => {
-    const v1 = convolutionFft([1, 3], [5, 6, 7]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[5, 21, 25, 21]');
+    expect(sympyStr(convolutionFft([1, 3], [5, 6, 7]))).toBe('[5, 21, 25, 21]');
   });
   it("test_convolution_fft:166", () => {
-    expect(sympyStr([at(convolutionFft([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])])]), 0)])).toBe('[-4 + 7*I]');
+    expect(sympyStr(convolutionFft([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])])]))).toBe('[-4 + 7*I]');
   });
   it("test_convolution_fft:167", () => {
-    const v1 = convolutionFft([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 5n, { gcd: 1n }), I])])], [new Add([Rational.of(2n, 5n, { gcd: 1n }), new Mul([Rational.of(4n, 7n, { gcd: 1n }), I])])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[-26/35 + 48*I/35, -38/35 + 116*I/35, 58/35 + 542*I/175]');
+    expect(sympyStr(convolutionFft([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 5n, { gcd: 1n }), I])])], [new Add([Rational.of(2n, 5n, { gcd: 1n }), new Mul([Rational.of(4n, 7n, { gcd: 1n }), I])])]))).toBe('[-26/35 + 48*I/35, -38/35 + 116*I/35, 58/35 + 542*I/175]');
   });
   it("test_convolution_fft:170", () => {
-    const v1 = convolutionFft([Rational.of(3n, 4n, { gcd: 1n }), Rational.of(5n, 6n, { gcd: 1n })], [Rational.of(7n, 8n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[21/32, 47/48, 26/45, 1/3]');
+    expect(sympyStr(convolutionFft([Rational.of(3n, 4n, { gcd: 1n }), Rational.of(5n, 6n, { gcd: 1n })], [Rational.of(7n, 8n, { gcd: 1n }), Rational.of(1n, 3n, { gcd: 1n }), Rational.of(2n, 5n, { gcd: 1n })]))).toBe('[21/32, 47/48, 26/45, 1/3]');
   });
   it("test_convolution_fft:173", () => {
-    const v1 = convolutionFft([Rational.of(1n, 9n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })], [Rational.of(2n, 5n, { gcd: 1n }), Rational.of(3n, 7n, { gcd: 1n }), Rational.of(4n, 9n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[2/45, 11/35, 8152/14175, 523/945, 4/15]');
+    expect(sympyStr(convolutionFft([Rational.of(1n, 9n, { gcd: 1n }), Rational.of(2n, 3n, { gcd: 1n }), Rational.of(3n, 5n, { gcd: 1n })], [Rational.of(2n, 5n, { gcd: 1n }), Rational.of(3n, 7n, { gcd: 1n }), Rational.of(4n, 9n, { gcd: 1n })]))).toBe('[2/45, 11/35, 8152/14175, 523/945, 4/15]');
   });
   it("test_convolution_fft:176", () => {
-    const v1 = convolutionFft([pi, E, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))], [new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(pi, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(E, Rational.of(-1n, 1n, { gcd: 1n }))]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4)])).toBe('[sqrt(3)*pi, 1 + sqrt(3)*E, E/pi + pi*exp(-1) + sqrt(6), sqrt(2)/pi + 1, sqrt(2)*exp(-1)]');
+    expect(sympyStr(convolutionFft([pi, E, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))], [new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(pi, Rational.of(-1n, 1n, { gcd: 1n })), new Pow(E, Rational.of(-1n, 1n, { gcd: 1n }))]))).toBe('[sqrt(3)*pi, 1 + sqrt(3)*E, E/pi + pi*exp(-1) + sqrt(6), sqrt(2)/pi + 1, sqrt(2)*exp(-1)]');
   });
   it("test_convolution_fft:180", () => {
-    const v1 = convolutionFft([2321, 33123], [5321, 6321, 71323]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[12350041, 190918524, 374911166, 2362431729]');
+    expect(sympyStr(convolutionFft([2321, 33123], [5321, 6321, 71323]))).toBe('[12350041, 190918524, 374911166, 2362431729]');
   });
   it("test_convolution_fft:183", () => {
-    const v1 = convolutionFft([312313, 31278232], [32139631, 319631]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)])).toBe('[10037624576503, 1005370659728895, 9997492572392]');
+    expect(sympyStr(convolutionFft([312313, 31278232], [32139631, 319631]))).toBe('[10037624576503, 1005370659728895, 9997492572392]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: convolution_fft(x, y))
@@ -403,39 +341,31 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_convolution_fwht:220", () => {
-    const v1 = convolutionFwht([1, 2, 3], [4, 5, 6]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[32, 13, 18, 27]');
+    expect(sympyStr(convolutionFwht([1, 2, 3], [4, 5, 6]))).toBe('[32, 13, 18, 27]');
   });
   it("test_convolution_fwht:222", () => {
-    const v1 = convolutionFwht([Rational.of(5n, 7n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n })], [2, 4, Rational.of(6n, 7n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[45/7, 61/14, 776/147, 419/42]');
+    expect(sympyStr(convolutionFwht([Rational.of(5n, 7n, { gcd: 1n }), Rational.of(3n, 4n, { gcd: 1n }), Rational.of(7n, 3n, { gcd: 1n })], [2, 4, Rational.of(6n, 7n, { gcd: 1n })]))).toBe('[45/7, 61/14, 776/147, 419/42]');
   });
   it("test_convolution_fwht:229", () => {
-    const v1 = convolutionFwht([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n }), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [94, 51, 53, 45, 31, 27, 13]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[53*sqrt(3) + 366 + 155*I, 45*sqrt(3) + 5848/15 + 135*I, 94*sqrt(3) + 1257/5 + 65*I, 51*sqrt(3) + 3974/15, 13*sqrt(3) + 452 + 470*I, 4513/15 + 255*I, 31*sqrt(3) + 1314/5 + 265*I, 27*sqrt(3) + 3676/15 + 225*I]');
+    expect(sympyStr(convolutionFwht([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), Rational.of(7n, 5n, { gcd: 1n }), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [94, 51, 53, 45, 31, 27, 13]))).toBe('[53*sqrt(3) + 366 + 155*I, 45*sqrt(3) + 5848/15 + 135*I, 94*sqrt(3) + 1257/5 + 65*I, 51*sqrt(3) + 3974/15, 13*sqrt(3) + 452 + 470*I, 4513/15 + 255*I, 31*sqrt(3) + 1314/5 + 265*I, 27*sqrt(3) + 3676/15 + 225*I]');
   });
   it("test_convolution_fwht:238", () => {
-    const v1 = convolutionFwht([94, 51, 53, 45, 31, 27, 13], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 3, Rational.of(7n, 6n, { gcd: 1n }), 8]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[1993/2 + 733*I, 6215/6 + 862*I, 1659/2 + 527*I, 1988/3 + 551*I, 1019 + 313*I, 3955/6 + 325*I, 1175/2 + 52*I, 3253/6 + 91*I]');
+    expect(sympyStr(convolutionFwht([94, 51, 53, 45, 31, 27, 13], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 3, Rational.of(7n, 6n, { gcd: 1n }), 8]))).toBe('[1993/2 + 733*I, 6215/6 + 862*I, 1659/2 + 527*I, 1988/3 + 551*I, 1019 + 313*I, 3955/6 + 325*I, 1175/2 + 52*I, 3253/6 + 91*I]');
   });
   it("test_convolution_fwht:242", () => {
-    const v1 = convolutionFwht([Rational.of(7n, 5n, { gcd: 1n }), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 3, Rational.of(7n, 6n, { gcd: 1n }), 8]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[-54/5 + 293*I/5, -1 + 204*I/5, 133/15 + 35*I/6, 409/30 + 15*I, 56/5, 32 + 40*I, 0, 0]');
+    expect(sympyStr(convolutionFwht([Rational.of(7n, 5n, { gcd: 1n }), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 3, Rational.of(7n, 6n, { gcd: 1n }), 8]))).toBe('[-54/5 + 293*I/5, -1 + 204*I/5, 133/15 + 35*I/6, 409/30 + 15*I, 56/5, 32 + 40*I, 0, 0]');
   });
   it("test_convolution_fwht:247", () => {
     const [u, v, x, y] = symbols('u v x y');
-    const v1 = convolutionFwht([u, v], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[u*x + v*y, u*y + v*x]');
+    expect(sympyStr(convolutionFwht([u, v], [x, y]))).toBe('[u*x + v*y, u*y + v*x]');
   });
   it("test_convolution_fwht:249", () => {
     const [u, v, w, x, y] = symbols('u v w x y');
-    const v1 = convolutionFwht([u, v, w], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x + v*y, u*y + v*x, w*x, w*y]');
+    expect(sympyStr(convolutionFwht([u, v, w], [x, y]))).toBe('[u*x + v*y, u*y + v*x, w*x, w*y]');
   });
   it("test_convolution_fwht:252", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
-    const v1 = convolutionFwht([u, v, w], [x, y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x + v*y + w*z, u*y + v*x, u*z + w*x, v*z + w*y]');
+    expect(sympyStr(convolutionFwht([u, v, w], [x, y, z]))).toBe('[u*x + v*y + w*z, u*y + v*x, u*z + w*x, v*z + w*y]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: convolution_fwht(x, y))
@@ -452,42 +382,34 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_convolution_subset:262", () => {
-    expect(sympyStr([at(convolutionSubset([new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 7n, { gcd: 1n }), I])])], [Rational.of(2n, 3n, { gcd: 1n })]), 0)])).toBe('[4 + 2*I/7]');
+    expect(sympyStr(convolutionSubset([new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 7n, { gcd: 1n }), I])])], [Rational.of(2n, 3n, { gcd: 1n })]))).toBe('[4 + 2*I/7]');
   });
   it("test_convolution_subset:268", () => {
-    const v1 = convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [64, 71, 55, 47, 33, 29, 15]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[64, 533/3, 55 + 64*sqrt(3), 71*sqrt(3) + 1184/3 + 320*I, 33, 84, 15 + 33*sqrt(3), 29*sqrt(3) + 157 + 165*I]');
+    expect(sympyStr(convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [64, 71, 55, 47, 33, 29, 15]))).toBe('[64, 533/3, 55 + 64*sqrt(3), 71*sqrt(3) + 1184/3 + 320*I, 33, 84, 15 + 33*sqrt(3), 29*sqrt(3) + 157 + 165*I]');
   });
   it("test_convolution_subset:272", () => {
-    const v1 = convolutionSubset([64, 71, 55, 47, 33, 29, 15], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 5n, { gcd: 1n }), 9]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[192 + 128*I/3, 533 + 1486*I/3, 613 + 110*I/3, 5013/5 + 1249*I/3, 675 + 22*I, 891 + 751*I/3, 771 + 10*I, 3736/5 + 105*I]');
+    expect(sympyStr(convolutionSubset([64, 71, 55, 47, 33, 29, 15], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 5n, { gcd: 1n }), 9]))).toBe('[192 + 128*I/3, 533 + 1486*I/3, 613 + 110*I/3, 5013/5 + 1249*I/3, 675 + 22*I, 891 + 751*I/3, 771 + 10*I, 3736/5 + 105*I]');
   });
   it("test_convolution_subset:277", () => {
-    const v1 = convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 5n, { gcd: 1n }), 9]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[3 + 2*I/3, 10 + 73*I/9, 3*sqrt(3) + 7 + 2*sqrt(3)*I/3, 5*sqrt(3) + 326/15 + 7*sqrt(3)*I + 53*I/3, 9, 15, 9*sqrt(3), 36 + 45*I]');
+    expect(sympyStr(convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n }), new Pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 5n, { gcd: 1n }), 9]))).toBe('[3 + 2*I/3, 10 + 73*I/9, 3*sqrt(3) + 7 + 2*sqrt(3)*I/3, 5*sqrt(3) + 326/15 + 7*sqrt(3)*I + 53*I/3, 9, 15, 9*sqrt(3), 36 + 45*I]');
   });
   it("test_convolution_subset:278", () => {
-    const v1 = convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n })], [64, 71, 55, 47, 33, 29, 15]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[64, 533/3, 55, 416/3, 33, 84, 15, 25]');
+    expect(sympyStr(convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n })], [64, 71, 55, 47, 33, 29, 15]))).toBe('[64, 533/3, 55, 416/3, 33, 84, 15, 25]');
   });
   it("test_convolution_subset:281", () => {
-    const v1 = convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n })], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 5n, { gcd: 1n }), 9]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[3 + 2*I/3, 10 + 73*I/9, 7, 196/15, 9, 15, 0, 0]');
+    expect(sympyStr(convolutionSubset([1, Rational.of(5n, 3n, { gcd: 1n })], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 5n, { gcd: 1n }), 9]))).toBe('[3 + 2*I/3, 10 + 73*I/9, 7, 196/15, 9, 15, 0, 0]');
   });
   it("test_convolution_subset:286", () => {
     const [u, v, w, x, y] = symbols('u v w x y');
-    const v1 = convolutionSubset([u, v, w], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x, u*y + v*x, w*x, w*y]');
+    expect(sympyStr(convolutionSubset([u, v, w], [x, y]))).toBe('[u*x, u*y + v*x, w*x, w*y]');
   });
   it("test_convolution_subset:287", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
-    const v1 = convolutionSubset([u, v, w, x], [y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*y, u*z + v*y, w*y, w*z + x*y]');
+    expect(sympyStr(convolutionSubset([u, v, w, x], [y, z]))).toBe('[u*y, u*z + v*y, w*y, w*z + x*y]');
   });
   it("test_convolution_subset:290", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = convolutionSubset([u, v], [x, y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x, u*y + v*x, u*z, v*z]');
+    expect(sympyStr(convolutionSubset([u, v], [x, y, z]))).toBe('[u*x, u*y + v*x, u*z, v*z]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: convolution_subset(x, z))
@@ -504,42 +426,34 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_covering_product:300", () => {
-    expect(sympyStr([at(coveringProduct([new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 7n, { gcd: 1n }), I])])], [Rational.of(2n, 3n, { gcd: 1n })]), 0)])).toBe('[4 + 2*I/7]');
+    expect(sympyStr(coveringProduct([new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 7n, { gcd: 1n }), I])])], [Rational.of(2n, 3n, { gcd: 1n })]))).toBe('[4 + 2*I/7]');
   });
   it("test_covering_product:306", () => {
-    const v1 = coveringProduct([1, Rational.of(5n, 8n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])])], [66, 81, 95, 49, 37, 89, 17]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[66, 1383/8, 95 + 161*sqrt(7), 130*sqrt(7) + 1303 + 2619*I, 37, 671/4, 17 + 54*sqrt(7), 89*sqrt(7) + 4661/8 + 1287*I]');
+    expect(sympyStr(coveringProduct([1, Rational.of(5n, 8n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])])], [66, 81, 95, 49, 37, 89, 17]))).toBe('[66, 1383/8, 95 + 161*sqrt(7), 130*sqrt(7) + 1303 + 2619*I, 37, 671/4, 17 + 54*sqrt(7), 89*sqrt(7) + 4661/8 + 1287*I]');
   });
   it("test_covering_product:311", () => {
-    const v1 = coveringProduct([66, 81, 95, 49, 37, 89, 17], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n }), 91]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[198 + 44*I, 7740 + 10638*I, 1412 + 190*I/3, 42684/5 + 31202*I/3, 9484 + 74*I/3, 22163 + 27394*I/3, 10621 + 34*I/3, 90236/15 + 1224*I]');
+    expect(sympyStr(coveringProduct([66, 81, 95, 49, 37, 89, 17], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n }), 91]))).toBe('[198 + 44*I, 7740 + 10638*I, 1412 + 190*I/3, 42684/5 + 31202*I/3, 9484 + 74*I/3, 22163 + 27394*I/3, 10621 + 34*I/3, 90236/15 + 1224*I]');
   });
   it("test_covering_product:316", () => {
-    const v1 = coveringProduct([1, Rational.of(5n, 8n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n }), 91]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[3 + 2*I/3, 339/4 + 1409*I/12, 7 + 10*sqrt(7) + 2*sqrt(7)*I/3, -403 + 772*sqrt(7)/15 + 72*sqrt(7)*I + 12658*I/15, 91, 455/8, 91*sqrt(7), 364 + 819*I]');
+    expect(sympyStr(coveringProduct([1, Rational.of(5n, 8n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n }), 91]))).toBe('[3 + 2*I/3, 339/4 + 1409*I/12, 7 + 10*sqrt(7) + 2*sqrt(7)*I/3, -403 + 772*sqrt(7)/15 + 72*sqrt(7)*I + 12658*I/15, 91, 455/8, 91*sqrt(7), 364 + 819*I]');
   });
   it("test_covering_product:317", () => {
-    const v1 = coveringProduct([66, 81, 95, 49, 37, 89, 17], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[198 + 44*I, 7740 + 10638*I, 1412 + 190*I/3, 42684/5 + 31202*I/3, 111 + 74*I/3, 6693 + 27394*I/3, 429 + 34*I/3, 23351/15 + 1224*I]');
+    expect(sympyStr(coveringProduct([66, 81, 95, 49, 37, 89, 17], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n })]))).toBe('[198 + 44*I, 7740 + 10638*I, 1412 + 190*I/3, 42684/5 + 31202*I/3, 111 + 74*I/3, 6693 + 27394*I/3, 429 + 34*I/3, 23351/15 + 1224*I]');
   });
   it("test_covering_product:322", () => {
-    const v1 = coveringProduct([1, Rational.of(5n, 8n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[3 + 2*I/3, 339/4 + 1409*I/12, 7 + 10*sqrt(7) + 2*sqrt(7)*I/3, -403 + 772*sqrt(7)/15 + 72*sqrt(7)*I + 12658*I/15]');
+    expect(sympyStr(coveringProduct([1, Rational.of(5n, 8n, { gcd: 1n }), new Pow(Rational.of(7n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 3n, { gcd: 1n }), I])]), new Add([Rational.of(51n, 1n, { gcd: 1n }), new Mul([Rational.of(72n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 15n, { gcd: 1n })]))).toBe('[3 + 2*I/3, 339/4 + 1409*I/12, 7 + 10*sqrt(7) + 2*sqrt(7)*I/3, -403 + 772*sqrt(7)/15 + 72*sqrt(7)*I + 12658*I/15]');
   });
   it("test_covering_product:328", () => {
     const [u, v, w, x, y] = symbols('u v w x y');
-    const v1 = coveringProduct([u, v, w], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x, u*y + v*x + v*y, w*x, w*y]');
+    expect(sympyStr(coveringProduct([u, v, w], [x, y]))).toBe('[u*x, u*y + v*x + v*y, w*x, w*y]');
   });
   it("test_covering_product:331", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
-    const v1 = coveringProduct([u, v, w, x], [y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*y, u*z + v*y + v*z, w*y, w*z + x*y + x*z]');
+    expect(sympyStr(coveringProduct([u, v, w, x], [y, z]))).toBe('[u*y, u*z + v*y + v*z, w*y, w*z + x*y + x*z]');
   });
   it("test_covering_product:334", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = coveringProduct([u, v], [x, y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x, u*y + v*x + v*y, u*z, v*z]');
+    expect(sympyStr(coveringProduct([u, v], [x, y, z]))).toBe('[u*x, u*y + v*x + v*y, u*z, v*z]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: covering_product(x, z))
@@ -556,42 +470,34 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(sympyStr([])).toBe('[]');
   });
   it("test_intersecting_product:344", () => {
-    expect(sympyStr([at(intersectingProduct([new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 7n, { gcd: 1n }), I])])], [Rational.of(2n, 3n, { gcd: 1n })]), 0)])).toBe('[4 + 2*I/7]');
+    expect(sympyStr(intersectingProduct([new Add([Rational.of(6n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 7n, { gcd: 1n }), I])])], [Rational.of(2n, 3n, { gcd: 1n })]))).toBe('[4 + 2*I/7]');
   });
   it("test_intersecting_product:350", () => {
-    const v1 = intersectingProduct([1, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 8n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], [67, 51, 65, 48, 36, 79, 27]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[195*sqrt(5) + 6979/8 + 1886*I, 178*sqrt(5) + 520 + 910*I, 841/2 + 1344*I, 192 + 336*I, 0, 0, 0, 0]');
+    expect(sympyStr(intersectingProduct([1, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 8n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], [67, 51, 65, 48, 36, 79, 27]))).toBe('[195*sqrt(5) + 6979/8 + 1886*I, 178*sqrt(5) + 520 + 910*I, 841/2 + 1344*I, 192 + 336*I, 0, 0, 0, 0]');
   });
   it("test_intersecting_product:354", () => {
-    const v1 = intersectingProduct([67, 51, 65, 48, 36, 79, 27], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 19n, { gcd: 1n }), 13]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[128553/19 + 9521*I/5, 17820/19 + 1602*I, 19264/19, 336/19, 1846, 0, 0, 0]');
+    expect(sympyStr(intersectingProduct([67, 51, 65, 48, 36, 79, 27], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 19n, { gcd: 1n }), 13]))).toBe('[128553/19 + 9521*I/5, 17820/19 + 1602*I, 19264/19, 336/19, 1846, 0, 0, 0]');
   });
   it("test_intersecting_product:357", () => {
-    const v1 = intersectingProduct([1, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 8n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 19n, { gcd: 1n }), 13]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[38337/760 + 23*sqrt(5) + 2*sqrt(5)*I/5 + 9261*I/40, -43 + 102*sqrt(5)/19 + 9*sqrt(5)*I + 71*I, 1169/38 + 1631*I/19, 28/19 + 49*I/19, 0, 0, 0, 0]');
+    expect(sympyStr(intersectingProduct([1, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 8n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 19n, { gcd: 1n }), 13]))).toBe('[38337/760 + 23*sqrt(5) + 2*sqrt(5)*I/5 + 9261*I/40, -43 + 102*sqrt(5)/19 + 9*sqrt(5)*I + 71*I, 1169/38 + 1631*I/19, 28/19 + 49*I/19, 0, 0, 0, 0]');
   });
   it("test_intersecting_product:358", () => {
-    const v1 = intersectingProduct([51, 65, 48, 36, 79, 27], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 19n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[64788/19 + 8622*I/5, 12804/19 + 1152*I, 11508/19, 252/19, 0, 0, 0, 0]');
+    expect(sympyStr(intersectingProduct([51, 65, 48, 36, 79, 27], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7, Rational.of(7n, 19n, { gcd: 1n })]))).toBe('[64788/19 + 8622*I/5, 12804/19 + 1152*I, 11508/19, 252/19, 0, 0, 0, 0]');
   });
   it("test_intersecting_product:361", () => {
-    const v1 = intersectingProduct([1, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 8n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[-99/5 + 10*sqrt(5) + 2*sqrt(5)*I/5 + 3021*I/40, -43 + 5*sqrt(5) + 9*sqrt(5)*I + 71*I, 245/8 + 84*I, 0]');
+    expect(sympyStr(intersectingProduct([1, new Pow(Rational.of(5n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Add([Rational.of(3n, 8n, { gcd: 1n }), new Mul([Rational.of(5n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], [new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 5n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(9n, 1n, { gcd: 1n }), I])]), 7]))).toBe('[-99/5 + 10*sqrt(5) + 2*sqrt(5)*I/5 + 3021*I/40, -43 + 5*sqrt(5) + 9*sqrt(5)*I + 71*I, 245/8 + 84*I, 0]');
   });
   it("test_intersecting_product:367", () => {
     const [u, v, w, x, y] = symbols('u v w x y');
-    const v1 = intersectingProduct([u, v, w], [x, y]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x + u*y + v*x + w*x + w*y, v*y, 0, 0]');
+    expect(sympyStr(intersectingProduct([u, v, w], [x, y]))).toBe('[u*x + u*y + v*x + w*x + w*y, v*y, 0, 0]');
   });
   it("test_intersecting_product:370", () => {
     const [u, v, w, x, y, z] = symbols('u v w x y z');
-    const v1 = intersectingProduct([u, v, w, x], [y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*y + u*z + v*y + w*y + w*z + x*y, v*z + x*z, 0, 0]');
+    expect(sympyStr(intersectingProduct([u, v, w, x], [y, z]))).toBe('[u*y + u*z + v*y + w*y + w*z + x*y, v*z + x*z, 0, 0]');
   });
   it("test_intersecting_product:373", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
-    const v1 = intersectingProduct([u, v], [x, y, z]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[u*x + u*y + u*z + v*x + v*z, v*y, 0, 0]');
+    expect(sympyStr(intersectingProduct([u, v], [x, y, z]))).toBe('[u*x + u*y + u*z + v*x + v*z, v*y, 0, 0]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: intersecting_product(x, z))
@@ -602,16 +508,16 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
   //   => None
   it.todo("test_intersecting_product:377");
   it("test_convolution_int:381", () => {
-    expect(sympyStr([Rational.of(1n, 1n, { gcd: 1n }).p])).toBe('[1]');
+    expect(sympyStr(convolutionInt([1], [1]))).toBe('[1]');
   });
   it("test_convolution_int:382", () => {
-    expect(sympyStr([Rational.of(0n, 1n, { gcd: 1n }).p])).toBe('[0]');
+    expect(sympyStr(convolutionInt([1, 1], [0]))).toBe('[0]');
   });
   it("test_convolution_int:383", () => {
     expect(sympyStr(convolutionInt([1, 2, 3], [4, 5, 6]))).toBe('[4, 13, 28, 27, 18]');
   });
   it("test_convolution_int:384", () => {
-    expect(sympyStr([Rational.of(5n, 1n, { gcd: 1n }).p, Rational.of(6n, 1n, { gcd: 1n }).p, Rational.of(7n, 1n, { gcd: 1n }).p])).toBe('[5, 6, 7]');
+    expect(sympyStr(convolutionInt([1], [5, 6, 7]))).toBe('[5, 6, 7]');
   });
   it("test_convolution_int:385", () => {
     expect(sympyStr(convolutionInt([1, 3], [5, 6, 7]))).toBe('[5, 21, 25, 21]');

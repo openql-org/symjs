@@ -96,20 +96,26 @@ function wrapOut(v: unknown, n: Node): unknown {
   if (!isObjectLike(v)) return v;
   if (targetOf.has(v)) return v;
   // plain containers are left as they are; their items are registered by identity
-  if (Array.isArray(v)) {
-    nodeOf.set(v, n);
-    v.forEach((item, i) => { if (isObjectLike(item)) setNode(item, { k: 'get', obj: n, name: String(i) }); });
+  if (Array.isArray(v) || v instanceof Map) {
+    registerItems(v, n);
     return v;
   }
   if (v instanceof Promise || v instanceof Set || v instanceof WeakMap || v instanceof RegExp) return v;
-  if (v instanceof Map) {
-    nodeOf.set(v, n);
-    for (const [key, item] of v) if (isObjectLike(item)) setNode(item, { k: 'method', obj: n, name: 'get', args: [snap(key)] });
-    return v;
-  }
   const p = proxyFor(v);
   setNode(v, n);
   return p;
+}
+
+/** A plain container and its items, nested containers included, get the node that reaches them. */
+function registerItems(v: unknown[] | Map<unknown, unknown>, n: Node): void {
+  nodeOf.set(v, n);
+  const item = (x: unknown, m: Node): void => {
+    if (!isObjectLike(x)) return;
+    if ((Array.isArray(x) || x instanceof Map) && !targetOf.has(x)) registerItems(x, m);
+    else setNode(x, m);
+  };
+  if (Array.isArray(v)) v.forEach((x, i) => item(x, { k: 'get', obj: n, name: String(i) }));
+  else for (const [key, x] of v) item(x, { k: 'method', obj: n, name: 'get', args: [snap(key)] });
 }
 
 function proxyFor(v: object): object {

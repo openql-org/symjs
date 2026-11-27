@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Curve, Line2D, Mul, Point2D, Pow, Rational, Sym, fn, mul, pi, pow, symbols } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.geometry.curve", () => {
   it("C.functions", () => {
@@ -52,8 +52,8 @@ describe("doctests of sympy.geometry.curve", () => {
     expect(sympyStr(new Set())).toBe('set()');
   });
   it("Curve((t, t**2), (t, a, 2)).free_symbols", () => {
-    const a = new Sym('a');
-    expect(sympyStr(new Set([a]))).toBe('{a}');
+    const [t, a] = symbols('t a');
+    expect(sympyStr(Curve([t, pow(t, Rational.of(2n, 1n, { gcd: 1n }))], [t, a, Rational.of(2n, 1n, { gcd: 1n })]).freeSymbols())).toBe('{a}');
   });
   it("C.functions (2)", () => {
     const t = new Sym('t');
@@ -73,13 +73,11 @@ describe("doctests of sympy.geometry.curve", () => {
   });
   it("Curve((x, sin(x)), (x, 1, 2)).plot_interval()", () => {
     const x = new Sym('x');
-    const v1 = Rational.of(1n, 1n, { gcd: 1n });
-    const v2 = Rational.of(2n, 1n, { gcd: 1n });
-    expect(sympyStr([at(Curve([x, fn('sin', [x], { evaluate: false })], [x, v1, v2]).plotInterval(), 0), v1, v2])).toBe('[t, 1, 2]');
+    expect(sympyStr(Curve([x, fn('sin', [x], { evaluate: false })], [x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).plotInterval())).toBe('[t, 1, 2]');
   });
   it("Curve((x, sin(x)), (x, 1, 2)).plot_interval(s)", () => {
-    const s = new Sym('s');
-    expect(sympyStr([s, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })])).toBe('[s, 1, 2]');
+    const [x, s] = symbols('x s');
+    expect(sympyStr(Curve([x, fn('sin', [x], { evaluate: false })], [x, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).plotInterval(s))).toBe('[s, 1, 2]');
   });
   it("Curve((x, x), (x, 0, 1)).rotate(pi/2)", () => {
     const x = new Sym('x');
@@ -142,13 +140,11 @@ describe("sympy/geometry/tests/test_curve.py", () => {
   });
   it("test_curve:38", () => {
     const s = new Sym('s');
-    const v1 = Rational.of(0n, 1n, { gcd: 1n });
-    const v2 = Rational.of(2n, 1n, { gcd: 1n });
-    expect(sympyStr([at(Curve([new Mul([Rational.of(2n, 1n, { gcd: 1n }), s]), new Pow(s, Rational.of(2n, 1n, { gcd: 1n }))], [s, v1, v2]).plotInterval(), 0), v1, v2])).toBe('[t, 0, 2]');
+    expect(sympyStr(Curve([new Mul([Rational.of(2n, 1n, { gcd: 1n }), s]), new Pow(s, Rational.of(2n, 1n, { gcd: 1n }))], [s, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).plotInterval())).toBe('[t, 0, 2]');
   });
   it("test_curve:39", () => {
-    const z = new Sym('z');
-    expect(sympyStr([z, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })])).toBe('[z, 0, 2]');
+    const [s, z] = symbols('s z');
+    expect(sympyStr(Curve([new Mul([Rational.of(2n, 1n, { gcd: 1n }), s]), new Pow(s, Rational.of(2n, 1n, { gcd: 1n }))], [s, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).plotInterval(z))).toBe('[z, 0, 2]');
   });
   it("test_curve:41", () => {
     const x = new Sym('x', { real: true });
@@ -206,10 +202,10 @@ describe("sympy/geometry/tests/test_curve.py", () => {
     const t = new Sym('t', { real: true });
     expect(sympyStr(Curve([new Pow(t, Rational.of(2n, 1n, { gcd: 1n })), t], [t, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]).length)).toBe('-sqrt(17) - asinh(4)/4 + asinh(10)/4 + 5*sqrt(101)/2');
   });
-  // the arguments do not type-check against the public API
-  //   assert C.parameter_value((2, 1), t) == {t: 1}
-  //   => {t: 1}
-  it.todo("test_parameter_value:111");
+  it("test_parameter_value:111", () => {
+    const t = new Sym('t');
+    expect(sympyStr(Curve([new Mul([Rational.of(2n, 1n, { gcd: 1n }), t]), new Pow(t, Rational.of(2n, 1n, { gcd: 1n }))], [t, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).parameterValue([2, 1], t))).toBe('{t: 1}');
+  });
   it("test_parameter_value:112", () => {
     const t = new Sym('t');
     expect(() => Curve([new Mul([Rational.of(2n, 1n, { gcd: 1n }), t]), new Pow(t, Rational.of(2n, 1n, { gcd: 1n }))], [t, Rational.of(0n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).parameterValue([2, 0], t)).toThrow(RangeError);

@@ -5,13 +5,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { Sym, extractPredFromOldAssum } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.assumptions.lra_satask", () => {
   it("extract_pred_from_old_assum([x, y, 2])", () => {
     const x = new Sym('x', { positive: true });
     const y = new Sym('y', { positive: true });
-    const v1 = extractPredFromOldAssum([x, y, 2]);
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[Q.positive(x), Q.positive(y)]');
+    expect(sympyStr(extractPredFromOldAssum([x, y, 2]))).toBe('[Q.positive(x), Q.positive(y)]');
   });
 });

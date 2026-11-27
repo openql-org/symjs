@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { AppliedUndef, DiracDelta, E, InverseLaplaceTransform, LaplaceTransform, Pow, Rational, Subs, Sym, SymFunction, add, derivative, inverseLaplaceTransform, laplaceCorrespondence, laplaceInitialConds, laplaceTransform, mul, pow, symbols } from '../../../src';
-import { at, sympyStr } from '../../sympy-str';
+import { sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.integrals.laplace", () => {
   it("inverse_laplace_transform(exp(-a*s)/s, s, t)", () => {
@@ -27,18 +27,15 @@ describe("doctests of sympy.integrals.laplace", () => {
   });
   it("laplace_transform(t**4, t, s)", () => {
     const [t, s] = symbols('t s');
-    const v1 = laplaceTransform(pow(t, Rational.of(4n, 1n, { gcd: 1n })), t, s, { noconds: false, simplify: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(24/s**5, 0, True)');
+    expect(sympyStr(laplaceTransform(pow(t, Rational.of(4n, 1n, { gcd: 1n })), t, s, { noconds: false, simplify: false }), 't')).toBe('(24/s**5, 0, True)');
   });
   it("laplace_transform(t**a, t, s)", () => {
     const [t, a, s] = symbols('t a s');
-    const v1 = laplaceTransform(pow(t, a), t, s, { noconds: false, simplify: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(gamma(a + 1)/(s*s**a), 0, re(a) > -1)');
+    expect(sympyStr(laplaceTransform(pow(t, a), t, s, { noconds: false, simplify: false }), 't')).toBe('(gamma(a + 1)/(s*s**a), 0, re(a) > -1)');
   });
   it("laplace_transform(DiracDelta(t)-a*exp(-a*t), t, s, simplify=True)", () => {
     const [a, t, s] = symbols('a t s');
-    const v1 = laplaceTransform(add(mul(Rational.of(-1n, 1n, { gcd: 1n }), a, new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), a, t))), DiracDelta(t)), t, s, { noconds: false, simplify: true });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2)], 't')).toBe('(s/(a + s), -re(a), True)');
+    expect(sympyStr(laplaceTransform(add(mul(Rational.of(-1n, 1n, { gcd: 1n }), a, new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), a, t))), DiracDelta(t)), t, s, { noconds: false, simplify: true }), 't')).toBe('(s/(a + s), -re(a), True)');
   });
   it("inverse_laplace_transform(Xs, s, t)", () => {
     const [m, v, k, d, s, t] = symbols('m v k d s t');

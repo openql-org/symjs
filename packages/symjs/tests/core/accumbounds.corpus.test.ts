@@ -112,7 +112,7 @@ describe("doctests of sympy.calculus.accumulationbounds", () => {
 
 describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds:18", () => {
-    expect(sympyStr([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], 't')).toBe('(1, 2)');
+    expect(sympyStr(AccumBounds(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })).args, 't')).toBe('(1, 2)');
   });
   // the arguments do not type-check against the public API
   //   assert B(1, 2).mid == Rational(3, 2)
@@ -510,7 +510,7 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
     expect(sympyStr(isPow(new Pow(Rational.of(0n, 1n, { gcd: 1n }), AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-1n, 2n, { gcd: 1n })))))).toBe('True');
   });
   it("test_AccumBounds_exponent:229 (2)", () => {
-    expect(sympyStr([Rational.of(0n, 1n, { gcd: 1n }), AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-1n, 2n, { gcd: 1n }))], 't')).toBe('(0, AccumBounds(-1, -1/2))');
+    expect(sympyStr(new Pow(Rational.of(0n, 1n, { gcd: 1n }), AccumBounds(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(-1n, 2n, { gcd: 1n }))).args, 't')).toBe('(0, AccumBounds(-1, -1/2))');
   });
   it("test_AccumBounds_exponent:232", () => {
     const a = new Sym('a', { real: true });

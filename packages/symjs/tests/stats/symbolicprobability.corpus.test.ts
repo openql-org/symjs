@@ -259,7 +259,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   it("test_literal_probability:32", () => {
     const X = new Sym('X');
     const x = new Sym('x', { real: true });
-    expect(sympyStr([new Mul([x, new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))])], 't')).toBe('(x*X,)');
+    expect(sympyStr(new ExpectationNode([new Mul([x, new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))])]).args, 't')).toBe('(x*X,)');
   });
   it("test_literal_probability:33", () => {
     const X = new Sym('X');
@@ -272,7 +272,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:35", () => {
     const [X, Y, z] = symbols('X Y z');
-    expect(sympyStr([new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))]), new Mul([z, new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))])])], 't')).toBe('(z*X*Y + 2*X + 3*Y,)');
+    expect(sympyStr(new ExpectationNode([new Add([new Mul([Rational.of(2n, 1n, { gcd: 1n }), new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))]), new Mul([z, new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))])])]).args, 't')).toBe('(z*X*Y + 2*X + 3*Y,)');
   });
   it("test_literal_probability:36", () => {
     const X = new Sym('X');
@@ -341,7 +341,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:58", () => {
     const w = new Sym('w');
-    expect(sympyStr([w], 't')).toBe('(w,)');
+    expect(sympyStr(new VarianceNode([w]).args, 't')).toBe('(w,)');
   });
   it("test_literal_probability:59", () => {
     const w = new Sym('w');
@@ -357,7 +357,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:61", () => {
     const [z, X] = symbols('z X');
-    expect(sympyStr([new Add([z, new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))])], 't')).toBe('(z + X,)');
+    expect(sympyStr(new VarianceNode([new Add([z, new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))])]).args, 't')).toBe('(z + X,)');
   });
   it("test_literal_probability:62", () => {
     const [z, X] = symbols('z X');
@@ -365,7 +365,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:63", () => {
     const [X, Y] = symbols('X Y');
-    expect(sympyStr([new Mul([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))])], 't')).toBe('(X*Y,)');
+    expect(sympyStr(new VarianceNode([new Mul([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))])]).args, 't')).toBe('(X*Y,)');
   });
   it("test_literal_probability:65", () => {
     const [z, X] = symbols('z X');
@@ -394,7 +394,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:73", () => {
     const X = new Sym('X');
-    expect(sympyStr([fn('sin', [new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))], { evaluate: false })], 't')).toBe('(sin(X),)');
+    expect(sympyStr(new VarianceNode([fn('sin', [new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))], { evaluate: false })]).args, 't')).toBe('(sin(X),)');
   });
   it("test_literal_probability:74", () => {
     const X = new Sym('X');
@@ -407,7 +407,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:77", () => {
     const [w, z] = symbols('w z');
-    expect(sympyStr([w, z], 't')).toBe('(w, z)');
+    expect(sympyStr(new CovarianceNode([w, z]).args, 't')).toBe('(w, z)');
   });
   it("test_literal_probability:78", () => {
     const [w, z] = symbols('w z');
@@ -423,7 +423,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:81", () => {
     const [X, Y] = symbols('X Y');
-    expect(sympyStr([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))], 't')).toBe('(X, Y)');
+    expect(sympyStr(new CovarianceNode([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])]))]).args, 't')).toBe('(X, Y)');
   });
   it("test_literal_probability:83", () => {
     const [z, X, Y] = symbols('z X Y');
@@ -431,7 +431,7 @@ describe("sympy/stats/tests/test_symbolic_probability.py", () => {
   });
   it("test_literal_probability:84", () => {
     const X = new Sym('X');
-    expect(sympyStr([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))], 't')).toBe('(X, X)');
+    expect(sympyStr(new CovarianceNode([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])])), new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })])]))]).args, 't')).toBe('(X, X)');
   });
   it("test_literal_probability:85", () => {
     const X = new Sym('X');

@@ -238,7 +238,7 @@ describe("sympy/series/tests/test_limits.py", () => {
   it("test_Limit:182", () => {
     const x = new Sym('x');
     const sym1 = new Sym('+-');
-    expect(sympyStr([x, x, Rational.of(0n, 1n, { gcd: 1n }), sym1], 't')).toBe('(x, x, 0, +-)');
+    expect(sympyStr(new Limit([x, x, Rational.of(0n, 1n, { gcd: 1n }), sym1], '+-').args, 't')).toBe('(x, x, 0, +-)');
   });
   it("test_floor:186", () => {
     const x = new Sym('x');
@@ -1403,20 +1403,24 @@ describe("sympy/series/tests/test_limits.py", () => {
     expect(sympyStr(limit(new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), new Pow(pi, Rational.of(-1n, 2n, { gcd: 1n })), new Pow(n, Rational.of(-1n, 2n, { gcd: 1n })), new Pow(new Mul([n, new Pow(E, Rational.of(-1n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), n])), fn('factorial', [n])]), n, oo, '+'))).toBe('1');
   });
   it("test_issue_9205:768", () => {
-    const a = new Sym('a');
-    expect(sympyStr(new Set([a]))).toBe('{a}');
+    const [x, a] = symbols('x a');
+    const sym2 = new Sym('+');
+    expect(sympyStr(new Limit([x, x, a, sym2], '+').freeSymbols())).toBe('{a}');
   });
   it("test_issue_9205:769", () => {
-    const a = new Sym('a');
-    expect(sympyStr(new Set([a]))).toBe('{a}');
+    const [x, a] = symbols('x a');
+    const sym2 = new Sym('-');
+    expect(sympyStr(new Limit([x, x, a, sym2], '-').freeSymbols())).toBe('{a}');
   });
   it("test_issue_9205:770", () => {
-    const a = new Sym('a');
-    expect(sympyStr(new Set([a]))).toBe('{a}');
+    const [x, y, a] = symbols('x y a');
+    const sym3 = new Sym('+');
+    expect(sympyStr(new Limit([new Add([x, y]), new Add([x, y]), a, sym3], '+').freeSymbols())).toBe('{a}');
   });
   it("test_issue_9205:771", () => {
-    const [y, a] = symbols('y a');
-    expect(sympyStr(new Set([y, a]))).toBe('{y, a}');
+    const [y, x, a] = symbols('y x a');
+    const sym3 = new Sym('+');
+    expect(sympyStr(new Limit([new Add([y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), a, sym3], '+').freeSymbols())).toBe('{y, a}');
   });
   it("test_issue_9471:775", () => {
     const n = new Sym('n', { integer: true, positive: true });

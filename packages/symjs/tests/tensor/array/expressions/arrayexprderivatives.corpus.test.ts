@@ -9,7 +9,7 @@ import { sympyMatches, sympyStr } from '../../../sympy-str';
 
 describe("doctests of sympy.tensor.array.expressions", () => {
   it("A.shape", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(3, 2, 4)')).toBe(true);
+    expect(sympyMatches(new ArraySymbol('A', [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).shape, '(3, 2, 4)')).toBe(true);
   });
   it("A[i, j, k]", () => {
     const [i, j, k] = symbols('i j k');

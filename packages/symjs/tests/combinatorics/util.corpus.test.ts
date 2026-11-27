@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Perm, PermutationGroup, Rational } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.combinatorics.util", () => {
   it("S.schreier_sims()", () => {
@@ -19,9 +19,7 @@ describe("doctests of sympy.combinatorics.util", () => {
     expect(sympyStr(v1.schreierSims())).toBe('None');
   });
   it("D.strong_gens", () => {
-    const v1 = new Perm([1, 2, 0]);
-    const v2 = new Perm([2, 1, 0]);
-    expect(sympyStr([v1, v2, at(PermutationGroup([v1, v2]).strongGens, 2)])).toBe('[Permutation(0, 1, 2), Permutation(0, 2), Permutation(1, 2)]');
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0]), new Perm([2, 1, 0])]).strongGens)).toBe('[Permutation(0, 1, 2), Permutation(0, 2), Permutation(1, 2)]');
   });
   it("D.base", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 0]), new Perm([2, 1, 0])]).base)).toBe('[0, 1]');
@@ -47,9 +45,7 @@ describe("doctests of sympy.combinatorics.util", () => {
     expect(sympyStr(v1.schreierSims())).toBe('None');
   });
   it("S.strong_gens", () => {
-    const v1 = new Perm([1, 2, 0]);
-    const v2 = new Perm([1, 0, 2]);
-    expect(sympyStr([v1, v2, at(PermutationGroup([v1, v2]).strongGens, 2)])).toBe('[Permutation(0, 1, 2), Permutation(2)(0, 1), Permutation(1, 2)]');
+    expect(sympyStr(PermutationGroup([new Perm([1, 2, 0]), new Perm([1, 0, 2])]).strongGens)).toBe('[Permutation(0, 1, 2), Permutation(2)(0, 1), Permutation(1, 2)]');
   });
 });
 

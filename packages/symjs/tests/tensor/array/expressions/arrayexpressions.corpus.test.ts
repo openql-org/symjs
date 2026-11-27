@@ -13,19 +13,19 @@ describe("doctests of sympy.tensor.array.expressions.array_expressions", () => {
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('A', N, N), new MatrixSymbol('D', N, N), new MatrixSymbol('C', N, N), new MatrixSymbol('B', N, N)), [0, 3], [1, 6], [2, 5]).sortArgsByName())).toBe('ArrayContraction(ArrayTensorProduct(A, D, B, C), (0, 3), (1, 4), (2, 7))');
   });
   it("cg.shape", () => {
-    expect(sympyMatches([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], '(2, 3)')).toBe(true);
+    expect(sympyMatches(new PermuteDims(new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), [1, 0]).shape, '(2, 3)')).toBe(true);
   });
   it("expr.shape", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(3, 1, 2, 5, 4)')).toBe(true);
+    expect(sympyMatches(new PermuteDims(new ArraySymbol('M', [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })]), [2, 0, 1, 4, 3]).shape, '(3, 1, 2, 5, 4)')).toBe(true);
   });
   it("tp.shape", () => {
-    expect(sympyMatches([Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], '(4, 5, 3, 2)')).toBe(true);
+    expect(sympyMatches(new ArrayTensorProduct(new MatrixSymbol('M', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })), new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))).shape, '(4, 5, 3, 2)')).toBe(true);
   });
   it("perm1.expr.args", () => {
-    expect(sympyStr([new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('M', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }))], 't')).toBe('(N, M)');
+    expect(sympyStr(new ArrayTensorProduct(new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('M', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }))).args, 't')).toBe('(N, M)');
   });
   it("perm1.shape", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(3, 2, 5, 4)')).toBe(true);
+    expect(sympyMatches(new PermuteDims(new ArrayTensorProduct(new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('M', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }))), [0, 1, 3, 2]).shape, '(3, 2, 5, 4)')).toBe(true);
   });
   it("perm1.permutation", () => {
     expect(sympyStr(new PermuteDims(new ArrayTensorProduct(new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('M', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }))), [0, 1, 3, 2]).permutation)).toBe('(2 3)');
@@ -34,16 +34,16 @@ describe("doctests of sympy.tensor.array.expressions.array_expressions", () => {
     expect(sympyStr(new Perm([0, 1, 3, 2]).arrayForm)).toBe('[0, 1, 3, 2]');
   });
   it("perm2.shape", () => {
-    expect(sympyMatches([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(2, 3, 5, 4)')).toBe(true);
+    expect(sympyMatches(new PermuteDims(new ArrayTensorProduct(new MatrixSymbol('N', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('M', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n }))), [1, 0, 3, 2]).shape, '(2, 3, 5, 4)')).toBe(true);
   });
   it("perm2.permutation.array_form", () => {
     expect(sympyStr(new Perm([1, 0, 3, 2]).arrayForm)).toBe('[1, 0, 3, 2]');
   });
   it("A.shape", () => {
-    expect(sympyMatches([Rational.of(6n, 1n, { gcd: 1n })], '(6,)')).toBe(true);
+    expect(sympyMatches(new ArraySymbol('A', [Rational.of(6n, 1n, { gcd: 1n })]).shape, '(6,)')).toBe(true);
   });
   it("Reshape(A, (3, 2)).shape", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], '(3, 2)')).toBe(true);
+    expect(sympyMatches(new Reshape(new ArraySymbol('A', [Rational.of(6n, 1n, { gcd: 1n })]), [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).shape, '(3, 2)')).toBe(true);
   });
   it("A.as_explicit()", () => {
     expect(sympyStr(new ArraySymbol('A', [Rational.of(6n, 1n, { gcd: 1n })]).asExplicit())).toBe('[A[0], A[1], A[2], A[3], A[4], A[5]]');
@@ -73,7 +73,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     expect(sympyStr(new ArraySymbol('A', [Rational.of(2n, 1n, { gcd: 1n })]).asExplicit())).toBe('[A[0], A[1]]');
   });
   it("test_array_symbol_and_element:49", () => {
-    expect(sympyMatches([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], '(2, 2)')).toBe(true);
+    expect(sympyMatches(new ArrayTensorProduct(new ArraySymbol('A', [Rational.of(2n, 1n, { gcd: 1n })]), new ArraySymbol('A', [Rational.of(2n, 1n, { gcd: 1n })])).shape, '(2, 2)')).toBe(true);
   });
   it("test_array_symbol_and_element:53", () => {
     expect(sympyMatches([], '()')).toBe(true);
@@ -104,14 +104,14 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     expect(sympyStr(Rational.of(0n, 1n, { gcd: 1n }).isInteger)).toBe('True');
   });
   it("test_zero_array:88", () => {
-    expect(sympyMatches([Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(3, 2, 4)')).toBe(true);
+    expect(sympyMatches(new ZeroArray(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })).shape, '(3, 2, 4)')).toBe(true);
   });
   it("test_zero_array:90", () => {
     expect(sympyMatches(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })], [3, 2, 4]).shape, '(3, 2, 4)')).toBe(true);
   });
   it("test_zero_array:94", () => {
     const [m, n, k] = symbols('m n k');
-    expect(sympyMatches([m, n, k, Rational.of(2n, 1n, { gcd: 1n })], '(m, n, k, 2)')).toBe(true);
+    expect(sympyMatches(new ZeroArray(m, n, k, Rational.of(2n, 1n, { gcd: 1n })).shape, '(m, n, k, 2)')).toBe(true);
   });
   it("test_zero_array:95", () => {
     const [m, n, k] = symbols('m n k');
@@ -128,39 +128,39 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
   });
   it("test_arrayexpr_array_flatten:150", () => {
     const k = new Sym('k');
-    expect(sympyStr([new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k]), new ArraySymbol('Q', [k, k])], 't')).toBe('(M, N, P, Q)');
+    expect(sympyStr(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k]), new ArraySymbol('Q', [k, k])).args, 't')).toBe('(M, N, P, Q)');
   });
   it("test_arrayexpr_array_flatten:205", () => {
     const k = new Sym('k');
-    expect(sympyStr([new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k])], 't')).toBe('(M, N, P)');
+    expect(sympyStr(new ArrayAdd(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k])).args, 't')).toBe('(M, N, P)');
   });
   it("test_arrayexpr_array_flatten:206", () => {
     const k = new Sym('k');
-    expect(sympyMatches([k, k], '(k, k)')).toBe(true);
+    expect(sympyMatches(new ArrayAdd(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k])).shape, '(k, k)')).toBe(true);
   });
   it("test_arrayexpr_array_shape:246", () => {
     const k = new Sym('k');
-    expect(sympyMatches([k, k, k, k, k, k, k, k], '(k, k, k, k, k, k, k, k)')).toBe(true);
+    expect(sympyMatches(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k]), new ArraySymbol('Q', [k, k])).shape, '(k, k, k, k, k, k, k, k)')).toBe(true);
   });
   it("test_arrayexpr_array_shape:249", () => {
     const [k, m, n] = symbols('k m n');
-    expect(sympyMatches([k, k, m, n], '(k, k, m, n)')).toBe(true);
+    expect(sympyMatches(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new MatrixSymbol('Z', m, n)).shape, '(k, k, m, n)')).toBe(true);
   });
   it("test_arrayexpr_array_shape:251", () => {
-    const [m, n] = symbols('m n');
-    expect(sympyMatches([m, n], '(m, n)')).toBe(true);
+    const [k, m, n] = symbols('k m n');
+    expect(sympyMatches(new ArrayContraction(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new MatrixSymbol('Z', m, n)), [0, 1]).shape, '(m, n)')).toBe(true);
   });
   it("test_arrayexpr_array_shape:253", () => {
-    const [m, n, k] = symbols('m n k');
-    expect(sympyMatches([m, n, k], '(m, n, k)')).toBe(true);
+    const [k, m, n] = symbols('k m n');
+    expect(sympyMatches(new ArrayDiagonal(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new MatrixSymbol('Z', m, n)), [0, 1]).shape, '(m, n, k)')).toBe(true);
   });
   it("test_arrayexpr_array_shape:255", () => {
-    const [m, k, n] = symbols('m k n');
-    expect(sympyMatches([m, k, n, k], '(m, k, n, k)')).toBe(true);
+    const [m, n, k] = symbols('m n k');
+    expect(sympyMatches(new PermuteDims(new ArrayTensorProduct(new MatrixSymbol('Z', m, n), new ArraySymbol('M', [k, k])), [0, 3, 1, 2]).shape, '(m, k, n, k)')).toBe(true);
   });
   it("test_arrayexpr_array_shape:258", () => {
     const [k, m, n] = symbols('k m n');
-    expect(sympyMatches([k, k, m, n], '(k, k, m, n)')).toBe(true);
+    expect(sympyMatches(new ArrayAdd(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new MatrixSymbol('Z', m, n)), new ArrayTensorProduct(new ArraySymbol('N', [k, k]), new MatrixSymbol('Z', m, n))).shape, '(k, k, m, n)')).toBe(true);
   });
   it("test_arrayexpr_permutedims_sink:272", () => {
     const k = new Sym('k');
@@ -396,7 +396,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
   });
   it("test_array_expressions_no_canonicalization:700", () => {
     const k = new Sym('k');
-    expect(sympyMatches([new Pow(k, Rational.of(2n, 1n, { gcd: 1n }))], '(k**2,)')).toBe(true);
+    expect(sympyMatches(new Reshape(new ArraySymbol('A', [k, k]), [new Pow(k, Rational.of(2n, 1n, { gcd: 1n }))]).shape, '(k**2,)')).toBe(true);
   });
   it("test_array_expr_construction_with_functions:707", () => {
     const k = new Sym('k');
@@ -477,7 +477,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     expect(sympyStr(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })))).toBe('A');
   });
   it("test_array_expr_reshape:774", () => {
-    expect(sympyMatches([Rational.of(4n, 1n, { gcd: 1n })], '(4,)')).toBe(true);
+    expect(sympyMatches(new Reshape(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), [Rational.of(4n, 1n, { gcd: 1n })]).shape, '(4,)')).toBe(true);
   });
   it("test_array_expr_reshape:775", () => {
     expect(sympyStr(new Reshape(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), [Rational.of(4n, 1n, { gcd: 1n })]).asExplicit())).toBe('[A[0, 0], A[0, 1], A[1, 0], A[1, 1]]');
@@ -486,7 +486,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     expect(sympyStr(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]))).toBe('B');
   });
   it("test_array_expr_reshape:779", () => {
-    expect(sympyMatches([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], '(2, 4)')).toBe(true);
+    expect(sympyMatches(new Reshape(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]).shape, '(2, 4)')).toBe(true);
   });
   it("test_array_expr_reshape:782", () => {
     expect(sympyMatches(Array([new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n })]), new ArrayElement(new ArraySymbol('B', [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]), [Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })])], [2, 4]).shape, '(2, 4)')).toBe(true);
@@ -496,7 +496,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
   });
   it("test_array_expr_reshape:786", () => {
     const k = new Sym('k');
-    expect(sympyMatches([k, Rational.of(2n, 1n, { gcd: 1n })], '(k, 2)')).toBe(true);
+    expect(sympyMatches(new Reshape(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), [k, Rational.of(2n, 1n, { gcd: 1n })]).shape, '(k, 2)')).toBe(true);
   });
   it("test_array_expr_reshape:788", () => {
     expect(() => new Reshape(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), [2, 3])).toThrow(RangeError);
@@ -508,7 +508,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     expect(sympyStr(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [4]))).toBe('[1, 2, 3, 4]');
   });
   it("test_array_expr_reshape:793", () => {
-    expect(sympyMatches([Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], '(2, 2)')).toBe(true);
+    expect(sympyMatches(new Reshape(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [4]), [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })]).shape, '(2, 2)')).toBe(true);
   });
   it("test_array_expr_reshape:794", () => {
     expect(sympyStr(doit(new Reshape(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [4]), [Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })])))).toBe('[[1, 2], [3, 4]]');

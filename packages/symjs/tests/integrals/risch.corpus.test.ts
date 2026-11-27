@@ -25,7 +25,8 @@ describe("doctests of sympy.integrals.risch", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pprint(new NonElementaryIntegral([at(integral(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x]).args, 0), at(integral(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x]).args, 1)]), {}))).toBe('  /       \n |        \n |    2   \n |  -x    \n | e    dx\n |        \n/         ');
+      const v1 = integral(new Pow(E, mul(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [x]);
+      expect(text(pprint(new NonElementaryIntegral([at(v1.args, 0), at(v1.args, 1)]), {}))).toBe('  /       \n |        \n |    2   \n |  -x    \n | e    dx\n |        \n/         ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -34,7 +35,8 @@ describe("doctests of sympy.integrals.risch", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pprint(add(mul(Rational.of(1n, 2n, { gcd: 1n }), fn('log', [add(x, fn('log', [x], { evaluate: false }))], { evaluate: false })), mul(Rational.of(-1n, 2n, { gcd: 1n }), fn('log', [add(mul(Rational.of(-1n, 1n, { gcd: 1n }), x), fn('log', [x], { evaluate: false }))], { evaluate: false })), new NonElementaryIntegral([at(integral(pow(fn('log', [x], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), [x]).args, 0), at(integral(pow(fn('log', [x], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), [x]).args, 1)])), {}))).toBe('                                         /         \n                                        |          \n  log(-x + log(x))   log(x + log(x))    |   1      \n- ---------------- + --------------- +  | ------ dx\n         2                  2           | log(x)   \n                                        |          \n                                       /           ');
+      const v1 = integral(pow(fn('log', [x], { evaluate: false }), Rational.of(-1n, 1n, { gcd: 1n })), [x]);
+      expect(text(pprint(add(mul(Rational.of(1n, 2n, { gcd: 1n }), fn('log', [add(x, fn('log', [x], { evaluate: false }))], { evaluate: false })), mul(Rational.of(-1n, 2n, { gcd: 1n }), fn('log', [add(mul(Rational.of(-1n, 1n, { gcd: 1n }), x), fn('log', [x], { evaluate: false }))], { evaluate: false })), new NonElementaryIntegral([at(v1.args, 0), at(v1.args, 1)])), {}))).toBe('                                         /         \n                                        |          \n  log(-x + log(x))   log(x + log(x))    |   1      \n- ---------------- + --------------- +  | ------ dx\n         2                  2           | log(x)   \n                                        |          \n                                       /           ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -52,7 +54,8 @@ describe("doctests of sympy.integrals.risch", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pprint(new NonElementaryIntegral([at(integral(new Pow(E, new Pow(E, x)), [x]).args, 0), at(integral(new Pow(E, new Pow(E, x)), [x]).args, 1)]), {}))).toBe('  /        \n |         \n |  / x\\   \n |  \\e /   \n | e     dx\n |         \n/          ');
+      const v1 = integral(new Pow(E, new Pow(E, x)), [x]);
+      expect(text(pprint(new NonElementaryIntegral([at(v1.args, 0), at(v1.args, 1)]), {}))).toBe('  /        \n |         \n |  / x\\   \n |  \\e /   \n | e     dx\n |         \n/          ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -70,7 +73,8 @@ describe("doctests of sympy.integrals.risch", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pprint(new NonElementaryIntegral([at(integral(pow(x, x), [x]).args, 0), at(integral(pow(x, x), [x]).args, 1)]), {}))).toBe('  /     \n |      \n |  x   \n | x  dx\n |      \n/       ');
+      const v1 = integral(pow(x, x), [x]);
+      expect(text(pprint(new NonElementaryIntegral([at(v1.args, 0), at(v1.args, 1)]), {}))).toBe('  /     \n |      \n |  x   \n | x  dx\n |      \n/       ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -101,28 +105,23 @@ describe("doctests of sympy.integrals.risch", () => {
 describe("sympy/integrals/tests/test_risch.py", () => {
   it("test_gcdex_diophantine:27", () => {
     const x = new Sym('x');
-    const v1 = gcdexDiophantine(Poly.from(new Add([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false }));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Poly(-1/5*x**2 + 4/5*x - 3/5, x, domain=\'QQ\'), Poly(1/5*x**3 - 7/5*x**2 + 16/5*x - 2, x, domain=\'QQ\'))')).toBe(true);
+    expect(sympyMatches(gcdexDiophantine(Poly.from(new Add([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [x], { domain: 'ZZ', pure: false })), '(Poly(-1/5*x**2 + 4/5*x - 3/5, x, domain=\'QQ\'), Poly(1/5*x**3 - 7/5*x**2 + 16/5*x - 2, x, domain=\'QQ\'))')).toBe(true);
   });
   it("test_gcdex_diophantine:30", () => {
     const x = new Sym('x');
-    const v1 = gcdexDiophantine(Poly.from(new Add([Rational.of(7n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [x], { domain: 'ZZ', pure: false }));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Poly(1/13, x, domain=\'QQ\'), Poly(-1/13*x + 3/13, x, domain=\'QQ\'))')).toBe(true);
+    expect(sympyMatches(gcdexDiophantine(Poly.from(new Add([Rational.of(7n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [x], { domain: 'ZZ', pure: false })), '(Poly(1/13, x, domain=\'QQ\'), Poly(-1/13*x + 3/13, x, domain=\'QQ\'))')).toBe(true);
   });
   it("test_frac_in:35", () => {
     const [t, x] = symbols('t x');
-    const v1 = fracIn(Poly.from(new Mul([t, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), [t], { domain: 'ZZ(x)', pure: false }), x);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly(x, x, domain=\'ZZ\'))')).toBe(true);
+    expect(sympyMatches(fracIn(Poly.from(new Mul([t, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), [t], { domain: 'ZZ(x)', pure: false }), x), '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly(x, x, domain=\'ZZ\'))')).toBe(true);
   });
   it("test_frac_in:37", () => {
     const [t, x] = symbols('t x');
-    const v1 = fracIn(new Mul([t, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), x);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly(x, x, domain=\'ZZ\'))')).toBe(true);
+    expect(sympyMatches(fracIn(new Mul([t, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), x), '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly(x, x, domain=\'ZZ\'))')).toBe(true);
   });
   it("test_frac_in:39", () => {
     const [t, x] = symbols('t x');
-    const v1 = fracIn([Poly.from(new Mul([t, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), [t], { domain: 'ZZ(x)', pure: false }), Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), t]), [t], { domain: 'ZZ', pure: false })], x);
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly((t + 1)*x, x, domain=\'ZZ[t]\'))')).toBe(true);
+    expect(sympyMatches(fracIn([Poly.from(new Mul([t, new Pow(x, Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(1n, 1n, { gcd: 1n }), x])]), [t], { domain: 'ZZ(x)', pure: false }), Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), t]), [t], { domain: 'ZZ', pure: false })], x), '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly((t + 1)*x, x, domain=\'ZZ[t]\'))')).toBe(true);
   });
   it.fails("test_frac_in:41", () => {
     const [t, x] = symbols('t x');
@@ -130,8 +129,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   });
   it("test_frac_in:42", () => {
     const [x, t] = symbols('x t');
-    const v1 = fracIn(Poly.from(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(2n, 1n, { gcd: 1n }), x])]), [t], { domain: 'ZZ(x)', pure: false }), x, { cancel: true });
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(Poly(x + 2, x, domain=\'ZZ\'), Poly(x + 1, x, domain=\'ZZ\'))')).toBe(true);
+    expect(sympyMatches(fracIn(Poly.from(new Mul([new Pow(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([Rational.of(2n, 1n, { gcd: 1n }), x])]), [t], { domain: 'ZZ(x)', pure: false }), x, { cancel: true }), '(Poly(x + 2, x, domain=\'ZZ\'), Poly(x + 1, x, domain=\'ZZ\'))')).toBe(true);
   });
   it("test_as_poly_1t:55", () => {
     const [t, z] = symbols('t z');

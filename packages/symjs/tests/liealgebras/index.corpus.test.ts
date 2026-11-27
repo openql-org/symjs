@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { CartanType, Matrix, Rational, pprintUseUnicode } from '../../src';
-import { at, sympyStr, text } from '../sympy-str';
+import { sympyStr, text } from '../sympy-str';
 
 describe("sympy/liealgebras/tests/test_type_A.py", () => {
   it("test_type_A:7", () => {
@@ -187,7 +187,7 @@ describe("sympy/liealgebras/tests/test_type_F.py", () => {
     expect(sympyStr(CartanType('F4').simpleRoot(3))).toBe('[0, 0, 0, 1]');
   });
   it("test_type_F:13", () => {
-    expect(sympyStr([at(CartanType('F4').simpleRoot(4), 3), at(CartanType('F4').simpleRoot(4), 3), at(CartanType('F4').simpleRoot(4), 3), at(CartanType('F4').simpleRoot(4), 3)])).toBe('[-1/2, -1/2, -1/2, -1/2]');
+    expect(sympyStr(CartanType('F4').simpleRoot(4))).toBe('[-1/2, -1/2, -1/2, -1/2]');
   });
   it("test_type_F:14", () => {
     expect(sympyStr(CartanType('F4').roots())).toBe('48');

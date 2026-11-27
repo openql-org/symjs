@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ANP, E, I, Perm, PermutationGroup, Poly, Pow, PythonMPQ, QQ, Rational, Sym, add, cancel, exp, factor, gcd, isAlgebraic, minimalPolynomial, mul, pi, pow, primitiveElement } from '../../../src';
-import { sympyMatches, sympyStr } from '../../sympy-str';
+import { sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.domains.algebraicfield", () => {
   it("Poly(x**2 + sqrt(2))", () => {
@@ -119,9 +119,10 @@ describe("doctests of sympy.polys.domains.algebraicfield", () => {
   //   K.ext
   //   => sqrt(2) + sqrt(3)
   it.todo("K.ext");
-  it("K.orig_ext", () => {
-    expect(sympyMatches([pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n })), pow(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))], '(sqrt(2), sqrt(3))')).toBe(true);
-  });
+  // the arguments do not type-check against the public API
+  //   K.orig_ext
+  //   => (sqrt(2), sqrt(3))
+  it.todo("K.orig_ext");
   // the arguments do not type-check against the public API
   //   K.discriminant()
   //   => 125

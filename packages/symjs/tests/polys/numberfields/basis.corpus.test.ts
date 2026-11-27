@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AlgebraicField, AlgebraicNumber, Dummy, Poly, Pow, QQ, Rational, Sym, rational, roundTwo } from '../../../src';
-import { at, sympyStr } from '../../sympy-str';
+import { sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.polys.numberfields.basis", () => {
@@ -125,17 +125,14 @@ describe("sympy/polys/numberfields/tests/test_basis.py", () => {
   it.todo("test_round_two:70 (21)");
   it("test_AlgebraicField_integral_basis:82", () => {
     const alpha = new Sym('alpha');
-    const v1 = new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n }))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).integralBasis();
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-5,1)], QQ), ANP([MPQ(1,2), MPQ(1,2)], [MPQ(1,1), MPQ(0,1), MPQ(-5,1)], QQ)]');
+    expect(sympyStr(new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n }))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).integralBasis())).toBe('[ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-5,1)], QQ), ANP([MPQ(1,2), MPQ(1,2)], [MPQ(1,1), MPQ(0,1), MPQ(-5,1)], QQ)]');
   });
   it("test_AlgebraicField_integral_basis:83", () => {
     const alpha = new Sym('alpha');
-    const v1 = new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n }))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).integralBasis('sympy');
-    expect(equivalent(sympyStr([at(v1, 0), at(v1, 1)]), '[1, 1/2 + alpha/2]', [alpha], { fn: '.integral_basis' })).toBe(true);
+    expect(equivalent(sympyStr(new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n }))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).integralBasis('sympy')), '[1, 1/2 + alpha/2]', [alpha], { fn: '.integral_basis' })).toBe(true);
   });
   it("test_AlgebraicField_integral_basis:84", () => {
     const alpha = new Sym('alpha');
-    const v1 = new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n }))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).integralBasis('alg');
-    expect(sympyStr([at(v1, 0), at(v1, 1)])).toBe('[1, alpha/2 + 1/2]');
+    expect(sympyStr(new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n }))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).integralBasis('alg'))).toBe('[1, alpha/2 + 1/2]');
   });
 });

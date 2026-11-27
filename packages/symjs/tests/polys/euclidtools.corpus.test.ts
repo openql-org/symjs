@@ -10,8 +10,7 @@ import { at, sympyMatches, sympyStr } from '../sympy-str';
 describe("doctests of sympy.polys.euclidtools", () => {
   it("R.dmp_cancel(2*x**2 - 2, x**2 - 2*x + 1)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-2n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2*x + 2, x - 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-2n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x)), []))), '(2*x + 2, x - 1)')).toBe(true);
   });
   it("R.dmp_content(2*x*y + 6*x + 4*y + 12)", () => {
     const [x, y] = symbols('x y');
@@ -27,8 +26,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dmp_ff_prs_gcd(f, g)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], QQ, 'lex').dmpFfPrsGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, 1/2*x + 1/2*y, x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').dmpFfPrsGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(y, Rational.of(2n, 1n, { gcd: 1n }))), mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), []))), '(x + y, 1/2*x + 1/2*y, x)')).toBe(true);
   });
   it("R.dmp_gcd(f, g)", () => {
     const [x, y] = symbols('x y');
@@ -36,8 +34,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dmp_inner_gcd(f, g)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpInnerGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, x + y, x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpInnerGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), []))), '(x + y, x + y, x)')).toBe(true);
   });
   it("R.dmp_lcm(f, g)", () => {
     const [x, y] = symbols('x y');
@@ -45,8 +42,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dmp_primitive(2*x*y + 6*x + 4*y + 12)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpPrimitive(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(12n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), y), mul(Rational.of(6n, 1n, { gcd: 1n }), x), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2*y + 6, x + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpPrimitive(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(12n, 1n, { gcd: 1n }), mul(Rational.of(4n, 1n, { gcd: 1n }), y), mul(Rational.of(6n, 1n, { gcd: 1n }), x), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), []))), '(2*y + 6, x + 2)')).toBe(true);
   });
   it("R.dmp_qq_collins_resultant(f, g)", () => {
     const [x, y] = symbols('x y');
@@ -54,8 +50,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dmp_qq_heu_gcd(f, g)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], QQ, 'lex').dmpQqHeuGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(1n, 4n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 2*y, 1/4*x + 1/2*y, 1/2*x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').dmpQqHeuGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(1n, 4n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(x, y)), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(add(mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(x, y)), []))), '(x + 2*y, 1/4*x + 1/2*y, 1/2*x)')).toBe(true);
   });
   it("R.dmp_resultant(f, g)", () => {
     const [x, y] = symbols('x y');
@@ -67,8 +62,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dmp_rr_prs_gcd(f, g)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, x + y, x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), []))), '(x + y, x + y, x)')).toBe(true);
   });
   it("R.dmp_zz_collins_resultant(f, g)", () => {
     const [x, y] = symbols('x y');
@@ -76,8 +70,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dmp_zz_heu_gcd(f, g)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + y, x + y, x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(y, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(2n, 1n, { gcd: 1n }), x, y)), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(add(pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(x, y)), []))), '(x + y, x + y, x)')).toBe(true);
   });
   it("R.dmp_zz_modular_resultant(f, g, 5)", () => {
     const [x, y] = symbols('x y');
@@ -85,8 +78,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dup_cancel(2*x**2 - 2, x**2 - 2*x + 1)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-2n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2*x + 2, x - 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-2n, 1n, { gcd: 1n }), mul(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-2n, 1n, { gcd: 1n }), x)), []))), '(2*x + 2, x - 1)')).toBe(true);
   });
   it("R.dup_discriminant(x**2 + 2*x + 3)", () => {
     const x = new Sym('x');
@@ -122,8 +114,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dup_ff_prs_gcd(x**2 - 1, x**2 - 3*x + 2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupFfPrsGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, x + 1, x - 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupFfPrsGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), []))), '(x - 1, x + 1, x - 2)')).toBe(true);
   });
   it("R.dup_gcd(x**2 - 1, x**2 - 3*x + 2)", () => {
     const x = new Sym('x');
@@ -131,18 +122,15 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dup_gcdex(f, g)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(15n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })), mul(Rational.of(-6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(12n, 1n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(-1/5*x + 3/5, 1/5*x**2 - 6/5*x + 2, x + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(15n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })), mul(Rational.of(-6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(12n, 1n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x)), []))), '(-1/5*x + 3/5, 1/5*x**2 - 6/5*x + 2, x + 1)')).toBe(true);
   });
   it("R.dup_half_gcdex(f, g)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupHalfGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(15n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })), mul(Rational.of(-6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(12n, 1n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-1/5*x + 3/5, x + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupHalfGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(15n, 1n, { gcd: 1n }), pow(x, Rational.of(4n, 1n, { gcd: 1n })), mul(Rational.of(-6n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(-2n, 1n, { gcd: 1n }), pow(x, Rational.of(3n, 1n, { gcd: 1n }))), mul(Rational.of(12n, 1n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(-4n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), pow(x, Rational.of(3n, 1n, { gcd: 1n })), mul(Rational.of(-4n, 1n, { gcd: 1n }), x)), []))), '(-1/5*x + 3/5, x + 1)')).toBe(true);
   });
   it("R.dup_inner_gcd(x**2 - 1, x**2 - 3*x + 2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupInnerGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, x + 1, x - 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupInnerGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), []))), '(x - 1, x + 1, x - 2)')).toBe(true);
   });
   it("R.dup_inner_subresultants(x**2 + 1, x**2 - 1)", () => {
     const x = new Sym('x');
@@ -162,8 +150,7 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dup_qq_heu_gcd(f, g)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(3n, 2n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(7n, 4n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(x, mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 2, 1/2*x + 3/4, 1/2*x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(Rational.of(3n, 2n, { gcd: 1n }), mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), mul(Rational.of(7n, 4n, { gcd: 1n }), x)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(x, mul(Rational.of(1n, 2n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })))), []))), '(x + 2, 1/2*x + 3/4, 1/2*x)')).toBe(true);
   });
   it("R.dup_resultant(x**2 + 1, x**2 - 1)", () => {
     const x = new Sym('x');
@@ -175,32 +162,26 @@ describe("doctests of sympy.polys.euclidtools", () => {
   });
   it("R.dup_rr_prs_gcd(x**2 - 1, x**2 - 3*x + 2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, x + 1, x - 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), []))), '(x - 1, x + 1, x - 2)')).toBe(true);
   });
   it("R.dup_subresultants(x**2 + 1, x**2 - 1)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), []));
-    const v2 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), []));
-    expect(sympyStr([v1, v2, at(new PolyRing([x], ZZ, 'lex').dupSubresultants(v1, v2), 2)])).toBe('[x**2 + 1, x**2 - 1, -2]');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSubresultants(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), []))))).toBe('[x**2 + 1, x**2 - 1, -2]');
   });
   it("R.dup_zz_heu_gcd(x**2 - 1, x**2 - 3*x + 2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x - 1, x + 1, x - 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(-1n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n }))), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(Rational.of(2n, 1n, { gcd: 1n }), pow(x, Rational.of(2n, 1n, { gcd: 1n })), mul(Rational.of(-3n, 1n, { gcd: 1n }), x)), []))), '(x - 1, x + 1, x - 2)')).toBe(true);
   });
 });
 
 describe("sympy/polys/tests/test_euclidtools.py", () => {
   it("test_dup_gcdex:24", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupHalfGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-1/5*x + 3/5, x + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupHalfGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])]), []))), '(-1/5*x + 3/5, x + 1)')).toBe(true);
   });
   it("test_dup_gcdex:25", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(-1/5*x + 3/5, 1/5*x**2 - 6/5*x + 2, x + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(15n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(-6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), x])]), []))), '(-1/5*x + 3/5, 1/5*x**2 - 6/5*x + 2, x + 1)')).toBe(true);
   });
   it("test_dup_gcdex:33", () => {
     const x = new Sym('x');
@@ -212,13 +193,11 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dup_gcdex:45", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupHalfGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(1/32*x, 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupHalfGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))), '(1/32*x, 1)')).toBe(true);
   });
   it("test_dup_gcdex:46", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1/32*x, MPQ(-1,16), 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupGcdex(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-16n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))), '(1/32*x, MPQ(-1,16), 1)')).toBe(true);
   });
   it("test_dup_invert:51", () => {
     const x = new Sym('x');
@@ -226,17 +205,11 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dup_euclidean_prs:60", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
-    const v2 = new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []));
-    const v3 = dupEuclideanPrs(v1, v2);
-    expect(sympyMatches([v1, v2, at(v3, 2), at(v3, 3), at(v3, 4), at(v3, 5)], '[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, -5/9*x**4 + 1/9*x**2 - 1/3, -117/25*x**2 - 9*x + 441/25, 233150/19773*x - 102500/6591, MPQ(-1288744821,543589225)]')).toBe(true);
+    expect(sympyMatches(dupEuclideanPrs(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, -5/9*x**4 + 1/9*x**2 - 1/3, -117/25*x**2 - 9*x + 441/25, 233150/19773*x - 102500/6591, MPQ(-1288744821,543589225)]')).toBe(true);
   });
   it("test_dup_primitive_prs:75", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
-    const v2 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []));
-    const v3 = dupPrimitivePrs(v1, v2);
-    expect(sympyStr([v1, v2, at(v3, 2), at(v3, 3), at(v3, 4), at(v3, 5)])).toBe('[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, -5*x**4 + x**2 - 3, 13*x**2 + 25*x - 49, 4663*x - 6150, 1]');
+    expect(sympyStr(dupPrimitivePrs(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))))).toBe('[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, -5*x**4 + x**2 - 3, 13*x**2 + 25*x - 49, 4663*x - 6150, 1]');
   });
   it("test_dup_subresultants:87", () => {
     const x = new Sym('x');
@@ -255,10 +228,7 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dup_subresultants:100", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
-    const v2 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []));
-    const v3 = new PolyRing([x], ZZ, 'lex').dupSubresultants(v1, v2);
-    expect(sympyStr([v1, v2, at(v3, 2), at(v3, 3), at(v3, 4), at(v3, 5)])).toBe('[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, 15*x**4 - 3*x**2 + 9, 65*x**2 + 125*x - 245, 9326*x - 12300, 260708]');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSubresultants(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))))).toBe('[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, 15*x**4 - 3*x**2 + 9, 65*x**2 + 125*x - 245, 9326*x - 12300, 260708]');
   });
   it("test_dup_subresultants:101", () => {
     const x = new Sym('x');
@@ -266,9 +236,7 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dup_subresultants:108", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []));
-    const v2 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []));
-    expect(sympyStr([v1, v2, at(new PolyRing([x], ZZ, 'lex').dupSubresultants(v1, v2), 2)])).toBe('[x**2 - 2*x + 1, x**2 - 1, 2*x - 2]');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSubresultants(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))))).toBe('[x**2 - 2*x + 1, x**2 - 1, 2*x - 2]');
   });
   it("test_dup_subresultants:109", () => {
     const x = new Sym('x');
@@ -276,9 +244,7 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dup_subresultants:116", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []));
-    const v2 = new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []));
-    expect(sympyStr([v1, v2, at(new PolyRing([x], ZZ, 'lex').dupSubresultants(v1, v2), 2)])).toBe('[x**2 + 1, x**2 - 1, -2]');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupSubresultants(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), []))))).toBe('[x**2 + 1, x**2 - 1, -2]');
   });
   it("test_dup_subresultants:117", () => {
     const x = new Sym('x');
@@ -359,10 +325,7 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dmp_subresultants:180", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
-    const v2 = new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-9n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), []));
-    const v3 = new PolyRing([x, y], ZZ, 'lex').dmpSubresultants(v1, v2);
-    expect(sympyStr([v1, v2, at(v3, 2), at(v3, 3)])).toBe('[3*x**2*y - y**3 - 4, x**2 + x*y**3 - 9, 3*x*y**4 + y**3 - 27*y + 4, -3*y**10 - 12*y**7 + y**6 - 54*y**4 + 8*y**3 + 729*y**2 - 216*y + 16]');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpSubresultants(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-9n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))])]), []))))).toBe('[3*x**2*y - y**3 - 4, x**2 + x*y**3 - 9, 3*x*y**4 + y**3 - 27*y + 4, -3*y**10 - 12*y**7 + y**6 - 54*y**4 + 8*y**3 + 729*y**2 - 216*y + 16]');
   });
   it("test_dmp_subresultants:182", () => {
     const [x, y] = symbols('x y');
@@ -378,9 +341,7 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dmp_subresultants:195", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), []));
-    const v2 = new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []));
-    expect(sympyStr([v1, v2, at(new PolyRing([x, y], ZZ, 'lex').dmpSubresultants(v1, v2), 2)])).toBe('[-x**3 + 5, 3*x**2*y + x**2, 45*y**2 + 30*y + 5]');
+    expect(sympyStr(new PolyRing([x, y], ZZ, 'lex').dmpSubresultants(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))))).toBe('[-x**3 + 5, 3*x**2*y + x**2, 45*y**2 + 30*y + 5]');
   });
   it("test_dmp_subresultants:196", () => {
     const [x, y] = symbols('x y');
@@ -484,473 +445,390 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   it("test_dup_gcd:278", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0, 0)')).toBe(true);
   });
   it("test_dup_gcd:278 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0, 0)')).toBe(true);
   });
   it("test_dup_gcd:281", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, 1, 0)')).toBe(true);
   });
   it("test_dup_gcd:281 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, 1, 0)')).toBe(true);
   });
   it("test_dup_gcd:284", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, -1, 0)')).toBe(true);
   });
   it("test_dup_gcd:284 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, -1, 0)')).toBe(true);
   });
   it("test_dup_gcd:287", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 0, -1)')).toBe(true);
   });
   it("test_dup_gcd:287 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 0, -1)')).toBe(true);
   });
   it("test_dup_gcd:290", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []))), '(2*x + 4, 0, 1)')).toBe(true);
   });
   it("test_dup_gcd:290 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []))), '(2*x + 4, 0, 1)')).toBe(true);
   });
   it("test_dup_gcd:293", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2*x + 4, 1, 0)')).toBe(true);
   });
   it("test_dup_gcd:293 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2*x + 4, 1, 0)')).toBe(true);
   });
   it("test_dup_gcd:296", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, 1, 1)')).toBe(true);
   });
   it("test_dup_gcd:296 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, 1, 1)')).toBe(true);
   });
   it("test_dup_gcd:299", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, -1, 1)')).toBe(true);
   });
   it("test_dup_gcd:299 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, -1, 1)')).toBe(true);
   });
   it("test_dup_gcd:302", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 1, -1)')).toBe(true);
   });
   it("test_dup_gcd:302 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 1, -1)')).toBe(true);
   });
   it("test_dup_gcd:305", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, -1, -1)')).toBe(true);
   });
   it("test_dup_gcd:305 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, -1, -1)')).toBe(true);
   });
   it("test_dup_gcd:308", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dup_gcd:308 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dup_gcd:311", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 2)')).toBe(true);
   });
   it("test_dup_gcd:311 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 2)')).toBe(true);
   });
   it("test_dup_gcd:314", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dup_gcd:314 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dup_gcd:317", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+    expect(sympyMatches(v1.dupZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(2, 1, x**2 + 2*x + 1)')).toBe(true);
   });
   it("test_dup_gcd:317 (2)", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+    expect(sympyMatches(v1.dupRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(2, 1, x**2 + 2*x + 1)')).toBe(true);
   });
   it("test_dup_gcd:320", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 2*x + 2, 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []))), '(x + 1, 2*x + 2, 1)')).toBe(true);
   });
   it("test_dup_gcd:320 (2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 2*x + 2, 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []))), '(x + 1, 2*x + 2, 1)')).toBe(true);
   });
   it("test_dup_gcd:323", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1, 2*x + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(x + 1, 1, 2*x + 2)')).toBe(true);
   });
   it("test_dup_gcd:323 (2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1, 2*x + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(x + 1, 1, 2*x + 2)')).toBe(true);
   });
   it("test_dup_gcd:326", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-31n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x - 31, x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-31n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []))), '(1, x - 31, x)')).toBe(true);
   });
   it("test_dup_gcd:326 (2)", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-31n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x - 31, x)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-31n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []))), '(1, x - 31, x)')).toBe(true);
   });
   it("test_dup_gcd:336", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), []))), '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
   });
   it("test_dup_gcd:337", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(22n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(6n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(11n, 1n, { gcd: 1n }), x])]), []))), '(x**2 + 3*x + 2, x**2 + 5*x + 4, x + 3)')).toBe(true);
   });
   it("test_dup_gcd:347", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 2, x**2 - 2, x**2 + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(x**2 + 2, x**2 - 2, x**2 + 2)')).toBe(true);
   });
   it("test_dup_gcd:348", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x**2 + 2, x**2 - 2, x**2 + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(x**2 + 2, x**2 - 2, x**2 + 2)')).toBe(true);
   });
   it("test_dup_gcd:358", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
   });
   it("test_dup_gcd:359", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupRrPrsGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
   });
   it("test_dup_gcd:371", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
   });
   it("test_dup_gcd:372", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupFfPrsGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupFfPrsGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(-5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n })), new Pow(x, Rational.of(8n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(21n, 1n, { gcd: 1n }), new Mul([Rational.of(-9n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(5n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))])]), []))), '(1, x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21)')).toBe(true);
   });
   it("test_dup_gcd:400", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupQqHeuGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), []))), '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
   });
   it("test_dup_gcd:401", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], QQ, 'lex').dupFfPrsGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupFfPrsGcd(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), []))), '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
   });
   it("test_dup_gcd:412", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2945748836994210856960n, 1n, { gcd: 1n }), new Mul([Rational.of(1317378933230047068160n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(269116466014453760n, 1n, { gcd: 1n }), new Mul([Rational.of(120352542776360960n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(120352542776360960*x + 269116466014453760, 10946, 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzHeuGcd(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2945748836994210856960n, 1n, { gcd: 1n }), new Mul([Rational.of(1317378933230047068160n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(269116466014453760n, 1n, { gcd: 1n }), new Mul([Rational.of(120352542776360960n, 1n, { gcd: 1n }), x])]), []))), '(120352542776360960*x + 269116466014453760, 10946, 1)')).toBe(true);
   });
   it("test_dmp_gcd:419", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0, 0)')).toBe(true);
   });
   it("test_dmp_gcd:419 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(0, 0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0, 0)')).toBe(true);
   });
   it("test_dmp_gcd:422", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, 1, 0)')).toBe(true);
   });
   it("test_dmp_gcd:422 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, 1, 0)')).toBe(true);
   });
   it("test_dmp_gcd:425", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, -1, 0)')).toBe(true);
   });
   it("test_dmp_gcd:425 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2, -1, 0)')).toBe(true);
   });
   it("test_dmp_gcd:428", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 0, -1)')).toBe(true);
   });
   it("test_dmp_gcd:428 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 0, -1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 0, -1)')).toBe(true);
   });
   it("test_dmp_gcd:431", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []))), '(2*x + 4, 0, 1)')).toBe(true);
   });
   it("test_dmp_gcd:431 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), []))), '(2*x + 4, 0, 1)')).toBe(true);
   });
   it("test_dmp_gcd:434", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2*x + 4, 1, 0)')).toBe(true);
   });
   it("test_dmp_gcd:434 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2*x + 4, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(2*x + 4, 1, 0)')).toBe(true);
   });
   it("test_dmp_gcd:437", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, 1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:437 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, 1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:440", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, -1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:440 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, -1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:443", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 1, -1)')).toBe(true);
   });
   it("test_dmp_gcd:443 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, 1, -1)')).toBe(true);
   });
   it("test_dmp_gcd:446", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, -1, -1)')).toBe(true);
   });
   it("test_dmp_gcd:446 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, -1, -1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(-2n, 1n, { gcd: 1n }))), '(2, -1, -1)')).toBe(true);
   });
   it("test_dmp_gcd:449", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:449 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:452", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 2)')).toBe(true);
   });
   it("test_dmp_gcd:452 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(1, x**2 + 2*x + 1, 2)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(1, x**2 + 2*x + 1, 2)')).toBe(true);
   });
   it("test_dmp_gcd:455", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:455 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, x**2 + 2*x + 1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n }))), '(2, x**2 + 2*x + 1, 1)')).toBe(true);
   });
   it("test_dmp_gcd:458", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpZzHeuGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(2, 1, x**2 + 2*x + 1)')).toBe(true);
   });
   it("test_dmp_gcd:458 (2)", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1), at(v2, 2)], '(2, 1, x**2 + 2*x + 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpRrPrsGcd(v1.fromExpr(Rational.of(2n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(2, 1, x**2 + 2*x + 1)')).toBe(true);
   });
   it("test_dmp_gcd:461", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 2*x + 2, 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []))), '(x + 1, 2*x + 2, 1)')).toBe(true);
   });
   it("test_dmp_gcd:461 (2)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 2*x + 2, 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), []))), '(x + 1, 2*x + 2, 1)')).toBe(true);
   });
   it("test_dmp_gcd:464", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1, 2*x + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(x + 1, 1, 2*x + 2)')).toBe(true);
   });
   it("test_dmp_gcd:464 (2)", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1, 2*x + 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x])]), []))), '(x + 1, 1, 2*x + 2)')).toBe(true);
   });
   it("test_dmp_gcd:469", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = new PolyRing([x, y, z, u], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, u + 1, 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y, z, u], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), []))), '(u + 1, u + 1, 2)')).toBe(true);
   });
   it("test_dmp_gcd:469 (2)", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = new PolyRing([x, y, z, u], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, u + 1, 2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y, z, u], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), []))), '(u + 1, u + 1, 2)')).toBe(true);
   });
   it("test_dmp_gcd:474", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = new PolyRing([x, y, z, u], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, z**2*u + z**2 + z, u + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y, z, u], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), []))), '(u + 1, z**2*u + z**2 + z, u + 1)')).toBe(true);
   });
   it("test_dmp_gcd:475", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = new PolyRing([x, y, z, u], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, z**2*u + z**2 + z, u + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y, z, u], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), []))), '(u + 1, z**2*u + z**2 + z, u + 1)')).toBe(true);
   });
   it("test_dmp_gcd:477", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = new PolyRing([x, y, z, u], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, u + 1, z**2*u + z**2 + z)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y, z, u], ZZ, 'lex').dmpZzHeuGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(u + 1, u + 1, z**2*u + z**2 + z)')).toBe(true);
   });
   it("test_dmp_gcd:478", () => {
     const [x, y, z, u] = symbols('x y z u');
-    const v1 = new PolyRing([x, y, z, u], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(u + 1, u + 1, z**2*u + z**2 + z)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y, z, u], ZZ, 'lex').dmpRrPrsGcd(new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u])]), [])), new PolyRing([x, y, z, u], ZZ, 'lex').fromExpr(xreplace(new Add([z, new Pow(z, Rational.of(2n, 1n, { gcd: 1n })), new Mul([u, z]), new Mul([new Pow(u, Rational.of(2n, 1n, { gcd: 1n })), new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), u, new Pow(z, Rational.of(2n, 1n, { gcd: 1n }))])]), []))), '(u + 1, u + 1, z**2*u + z**2 + z)')).toBe(true);
   });
   it("test_dmp_gcd:485", () => {
     const [x, y, z] = symbols('x y z');
@@ -1075,18 +953,15 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dmp_gcd:556", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], QQ, 'lex').dmpQqHeuGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').dmpQqHeuGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), []))), '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
   });
   it("test_dmp_gcd:557", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], QQ, 'lex').dmpFfPrsGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], QQ, 'lex').dmpFfPrsGcd(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), x, new Mul([Rational.of(1n, 2n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), x])]), []))), '(x + 1, 1/2*x + 1/2, MPQ(1,2))')).toBe(true);
   });
   it("test_dmp_gcd:564", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], RR, 'lex').dmpFfPrsGcd(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -2476979795053773n, exp: -50n }, 53), x, y])]), [])), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1), at(v1, 2)], '(x, 2.1*y**2 - 2.2*y + 2.1, x**2)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], RR, 'lex').dmpFfPrsGcd(new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Add([new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x]), new Mul([Float.fromPrec({ man: 4728779608739021n, exp: -51n }, 53), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Float.fromPrec({ man: -2476979795053773n, exp: -50n }, 53), x, y])]), [])), new PolyRing([x, y], RR, 'lex').fromExpr(xreplace(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), []))), '(x, 2.1*y**2 - 2.2*y + 2.1, x**2)')).toBe(true);
   });
   it("test_dup_lcm:571", () => {
     const x = new Sym('x');
@@ -1174,19 +1049,16 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   it("test_dmp_primitive:632", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }));
-    expect(sympyMatches([at(v1.dmpPrimitive(v2), 0), v2], '(0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpPrimitive(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0)')).toBe(true);
   });
   it("test_dmp_primitive:633", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }));
-    expect(sympyMatches([at(v1.dmpPrimitive(v2), 0), v2], '(1, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpPrimitive(v1.fromExpr(Rational.of(1n, 1n, { gcd: 1n }))), '(1, 1)')).toBe(true);
   });
   it("test_dmp_primitive:641", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpPrimitive(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(27n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(36n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(44n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(54n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(63n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(81n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(104n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(200n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(214n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(216n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(243n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(312n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(324n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(530n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(810n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(9n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1052n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1485n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1590n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1800n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(3*y**2 + 2*y + 1, 81*x**4*y**8 + 216*x**4*y**7 + 324*x**4*y**6 + 312*x**4*y**5 + 214*x**4*y**4 + 104*x**4*y**3 + 36*x**4*y**2 + 8*x**4*y + x**4 + 27*x**3*y**6 + 54*x**3*y**5 + 63*x**3*y**4 + 44*x**3*y**3 + 21*x**3*y**2 + 6*x**3*y + x**3 + 9*x**2*y**4 + 12*x**2*y**3 + 10*x**2*y**2 + 4*x**2*y + x**2 + 3*x*y**2 + 2*x*y + x + 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpPrimitive(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), x, y]), new Mul([Rational.of(6n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(8n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(9n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(10n, 1n, { gcd: 1n }), y, new Pow(x, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(12n, 1n, { gcd: 1n }), x, new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(21n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(27n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(36n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(44n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(54n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(55n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(63n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(81n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(104n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(200n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(214n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(216n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))]), new Mul([Rational.of(243n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(10n, 1n, { gcd: 1n }))]), new Mul([Rational.of(312n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(324n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(530n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(4n, 1n, { gcd: 1n }))]), new Mul([Rational.of(810n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(9n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1052n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(5n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1485n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(8n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1590n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(6n, 1n, { gcd: 1n }))]), new Mul([Rational.of(1800n, 1n, { gcd: 1n }), new Pow(x, Rational.of(4n, 1n, { gcd: 1n })), new Pow(y, Rational.of(7n, 1n, { gcd: 1n }))])]), []))), '(3*y**2 + 2*y + 1, 81*x**4*y**8 + 216*x**4*y**7 + 324*x**4*y**6 + 312*x**4*y**5 + 214*x**4*y**4 + 104*x**4*y**3 + 36*x**4*y**2 + 8*x**4*y + x**4 + 27*x**3*y**6 + 54*x**3*y**5 + 63*x**3*y**4 + 44*x**3*y**3 + 21*x**3*y**2 + 6*x**3*y + x**3 + 9*x**2*y**4 + 12*x**2*y**3 + 10*x**2*y**2 + 4*x**2*y + x**2 + 3*x*y**2 + 2*x*y + x + 1)')).toBe(true);
   });
   it("test_dmp_primitive:646", () => {
     const [x, y, z] = symbols('x y z');
@@ -1214,110 +1086,91 @@ describe("sympy/polys/tests/test_euclidtools.py", () => {
   });
   it("test_dup_cancel:665", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2*x + 2, x - 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []))), '(2*x + 2, x - 1)')).toBe(true);
   });
   it("test_dup_cancel:666", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])), false);
-    expect(sympyMatches([at(v1, 1), at(v1, 1), at(v1, 2), at(v1, 3)], '(1, 1, 2*x + 2, x - 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])), false), '(1, 1, 2*x + 2, x - 1)')).toBe(true);
   });
   it("test_dup_cancel:674", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-x - 2, 3*x - 4)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x])]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x])]), []))), '(-x - 2, 3*x - 4)')).toBe(true);
   });
   it("test_dup_cancel:675", () => {
     const x = new Sym('x');
-    const v1 = new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(-x - 2, 3*x - 4)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(2n, 1n, { gcd: 1n }), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(4n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), x])]), []))), '(-x - 2, 3*x - 4)')).toBe(true);
   });
   it("test_dup_cancel:677", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0)')).toBe(true);
   });
   it("test_dup_cancel:678", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
-    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false), '(1, 1, 0, 0)')).toBe(true);
   });
   it("test_dup_cancel:680", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(1, 0)')).toBe(true);
   });
   it("test_dup_cancel:681", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
-    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false), '(1, 1, 1, 0)')).toBe(true);
   });
   it("test_dup_cancel:683", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, []))), '(0, 1)')).toBe(true);
   });
   it("test_dup_cancel:684", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), false);
-    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), false), '(1, 1, 0, 1)')).toBe(true);
   });
   it("test_dup_cancel:690", () => {
     const x = new Sym('x');
     const v1 = new PolyRing([x], ZZ, 'lex');
-    const v2 = v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), true);
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dupCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), true), '(0, 1)')).toBe(true);
   });
   it("test_dmp_cancel:702", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])));
-    expect(sympyMatches([at(v1, 0), at(v1, 1)], '(2*x + 2, x - 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), []))), '(2*x + 2, x - 1)')).toBe(true);
   });
   it("test_dmp_cancel:703", () => {
     const [x, y] = symbols('x y');
-    const v1 = new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])), false);
-    expect(sympyMatches([at(v1, 1), at(v1, 1), at(v1, 2), at(v1, 3)], '(1, 1, 2*x + 2, x - 1)')).toBe(true);
+    expect(sympyMatches(new PolyRing([x, y], ZZ, 'lex').dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), x])]), [])), false), '(1, 1, 2*x + 2, x - 1)')).toBe(true);
   });
   it("test_dmp_cancel:705", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(0, 0)')).toBe(true);
   });
   it("test_dmp_cancel:706", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
-    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false), '(1, 1, 0, 0)')).toBe(true);
   });
   it("test_dmp_cancel:708", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })));
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n }))), '(1, 0)')).toBe(true);
   });
   it("test_dmp_cancel:709", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false);
-    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 1, 0)')).toBe(true);
+    expect(sympyMatches(v1.dmpCancel(new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), false), '(1, 1, 1, 0)')).toBe(true);
   });
   it("test_dmp_cancel:711", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])));
-    expect(sympyMatches([at(v2, 0), at(v2, 1)], '(0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, []))), '(0, 1)')).toBe(true);
   });
   it("test_dmp_cancel:712", () => {
     const [x, y] = symbols('x y');
     const v1 = new PolyRing([x, y], ZZ, 'lex');
-    const v2 = v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), false);
-    expect(sympyMatches([at(v2, 1), at(v2, 1), at(v2, 2), at(v2, 3)], '(1, 1, 0, 1)')).toBe(true);
+    expect(sympyMatches(v1.dmpCancel(v1.fromExpr(Rational.of(0n, 1n, { gcd: 1n })), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(y, [])), false), '(1, 1, 0, 1)')).toBe(true);
   });
 });

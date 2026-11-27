@@ -220,7 +220,7 @@ describe("sympy/calculus/tests/test_finite_diff.py", () => {
   it("test_differentiate_finite:146", () => {
     expect(sympyStr(simplify(Rational.of(0n, 1n, { gcd: 1n })))).toBe('0');
   });
-  // the arguments do not type-check against the public API
+  // a function that did not come from the library
   //   raises(TypeError, lambda: differentiate_finite(f(x)*g(x), x,
   //                                                      pints=[x-1, x+1]))
   //   => None

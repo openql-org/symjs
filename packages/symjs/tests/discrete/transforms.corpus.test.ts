@@ -5,48 +5,38 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Float, I, Mul, Pow, Rational, Sym, fft, fwht, ifft, ifwht, intt, inverseMobiusTransform, mobiusTransform, ntt, symbols } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.discrete.transforms", () => {
   it("fft([1, 2, 3, 4])", () => {
-    const v1 = fft([1, 2, 3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[10, -2 - 2*I, -2, -2 + 2*I]');
+    expect(sympyStr(fft([1, 2, 3, 4]))).toBe('[10, -2 - 2*I, -2, -2 + 2*I]');
   });
   it("ifft([1, 2, 3, 4])", () => {
-    const v1 = ifft([1, 2, 3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[5/2, -1/2 + I/2, -1/2, -1/2 - I/2]');
+    expect(sympyStr(ifft([1, 2, 3, 4]))).toBe('[5/2, -1/2 + I/2, -1/2, -1/2 - I/2]');
   });
   it("ifft([1, 7, 3, 4], dps=15)", () => {
-    const v1 = ifft([1, 7, 3, 4], { dps: 15 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[3.75000000000000, -0.5 - 0.75*I, -1.75000000000000, -0.5 + 0.75*I]');
+    expect(sympyStr(ifft([1, 7, 3, 4], { dps: 15 }))).toBe('[3.75000000000000, -0.5 - 0.75*I, -1.75000000000000, -0.5 + 0.75*I]');
   });
   it("fwht([4, 2, 2, 0, 0, 2, -2, 0])", () => {
-    const v1 = fwht([4, 2, 2, 0, 0, 2, -2, 0]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[8, 0, 8, 0, 8, 8, 0, 0]');
+    expect(sympyStr(fwht([4, 2, 2, 0, 0, 2, -2, 0]))).toBe('[8, 0, 8, 0, 8, 8, 0, 0]');
   });
   it("ifwht([19, -1, 11, -9, -7, 13, -15, 5])", () => {
-    const v1 = ifwht([19, -1, 11, -9, -7, 13, -15, 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[2, 0, 4, 0, 3, 10, 0, 0]');
+    expect(sympyStr(ifwht([19, -1, 11, -9, -7, 13, -15, 5]))).toBe('[2, 0, 4, 0, 3, 10, 0, 0]');
   });
   it("fft([1, 2, 3, 4]) (2)", () => {
-    const v1 = fft([1, 2, 3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[10, -2 - 2*I, -2, -2 + 2*I]');
+    expect(sympyStr(fft([1, 2, 3, 4]))).toBe('[10, -2 - 2*I, -2, -2 + 2*I]');
   });
   it("ifft([1, 2, 3, 4]) (2)", () => {
-    const v1 = ifft([1, 2, 3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[5/2, -1/2 + I/2, -1/2, -1/2 - I/2]');
+    expect(sympyStr(ifft([1, 2, 3, 4]))).toBe('[5/2, -1/2 + I/2, -1/2, -1/2 - I/2]');
   });
   it("ifft([1, 7, 3, 4], dps=15) (2)", () => {
-    const v1 = ifft([1, 7, 3, 4], { dps: 15 });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[3.75000000000000, -0.5 - 0.75*I, -1.75000000000000, -0.5 + 0.75*I]');
+    expect(sympyStr(ifft([1, 7, 3, 4], { dps: 15 }))).toBe('[3.75000000000000, -0.5 - 0.75*I, -1.75000000000000, -0.5 + 0.75*I]');
   });
   it("fwht([4, 2, 2, 0, 0, 2, -2, 0]) (2)", () => {
-    const v1 = fwht([4, 2, 2, 0, 0, 2, -2, 0]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[8, 0, 8, 0, 8, 8, 0, 0]');
+    expect(sympyStr(fwht([4, 2, 2, 0, 0, 2, -2, 0]))).toBe('[8, 0, 8, 0, 8, 8, 0, 0]');
   });
   it("ifwht([19, -1, 11, -9, -7, 13, -15, 5]) (2)", () => {
-    const v1 = ifwht([19, -1, 11, -9, -7, 13, -15, 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[2, 0, 4, 0, 3, 10, 0, 0]');
+    expect(sympyStr(ifwht([19, -1, 11, -9, -7, 13, -15, 5]))).toBe('[2, 0, 4, 0, 3, 10, 0, 0]');
   });
   it("ntt([1, 2, 3, 4], prime=3*2**8 + 1)", () => {
     expect(sympyStr(ntt([1, 2, 3, 4], 769))).toBe('[10, 643, 767, 122]');
@@ -56,45 +46,31 @@ describe("doctests of sympy.discrete.transforms", () => {
   });
   it("mobius_transform([x, y, z])", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = x;
-    const v2 = mobiusTransform([v1, y, z]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3)])).toBe('[x, x + y, x + z, x + y + z]');
+    expect(sympyStr(mobiusTransform([x, y, z]))).toBe('[x, x + y, x + z, x + y + z]');
   });
   it("mobius_transform([x, y, z], subset=False)", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = y;
-    const v2 = z;
-    const v3 = mobiusTransform([x, v1, v2], { subset: false });
-    expect(sympyStr([at(v3, 0), v1, v2, at(v3, 3)])).toBe('[x + y + z, y, z, 0]');
+    expect(sympyStr(mobiusTransform([x, y, z], { subset: false }))).toBe('[x + y + z, y, z, 0]');
   });
   it("mobius_transform([1, 2, 3, 4])", () => {
-    const v1 = mobiusTransform([1, 2, 3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[1, 3, 4, 10]');
+    expect(sympyStr(mobiusTransform([1, 2, 3, 4]))).toBe('[1, 3, 4, 10]');
   });
   it("mobius_transform([1, 2, 3, 4], subset=False)", () => {
-    const v1 = mobiusTransform([1, 2, 3, 4], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[10, 6, 7, 4]');
+    expect(sympyStr(mobiusTransform([1, 2, 3, 4], { subset: false }))).toBe('[10, 6, 7, 4]');
   });
   it("mobius_transform([x, y, z]) (2)", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = x;
-    const v2 = mobiusTransform([v1, y, z]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3)])).toBe('[x, x + y, x + z, x + y + z]');
+    expect(sympyStr(mobiusTransform([x, y, z]))).toBe('[x, x + y, x + z, x + y + z]');
   });
   it("mobius_transform([x, y, z], subset=False) (2)", () => {
     const [x, y, z] = symbols('x y z');
-    const v1 = y;
-    const v2 = z;
-    const v3 = mobiusTransform([x, v1, v2], { subset: false });
-    expect(sympyStr([at(v3, 0), v1, v2, at(v3, 3)])).toBe('[x + y + z, y, z, 0]');
+    expect(sympyStr(mobiusTransform([x, y, z], { subset: false }))).toBe('[x + y + z, y, z, 0]');
   });
   it("mobius_transform([1, 2, 3, 4]) (2)", () => {
-    const v1 = mobiusTransform([1, 2, 3, 4]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[1, 3, 4, 10]');
+    expect(sympyStr(mobiusTransform([1, 2, 3, 4]))).toBe('[1, 3, 4, 10]');
   });
   it("mobius_transform([1, 2, 3, 4], subset=False) (2)", () => {
-    const v1 = mobiusTransform([1, 2, 3, 4], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[10, 6, 7, 4]');
+    expect(sympyStr(mobiusTransform([1, 2, 3, 4], { subset: false }))).toBe('[10, 6, 7, 4]');
   });
   it("ntt([1, 2, 3, 4], prime=3*2**8 + 1) (2)", () => {
     expect(sympyStr(ntt([1, 2, 3, 4], 769))).toBe('[10, 643, 767, 122]');
@@ -106,20 +82,16 @@ describe("doctests of sympy.discrete.transforms", () => {
 
 describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_fft_ifft:18", () => {
-    const v1 = fft([0, 1, 2, 3, 4, 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[15, -7*sqrt(2)/2 - 4 - sqrt(2)*I/2 + 2*I, 2 + 3*I, -4 + 7*sqrt(2)/2 - 2*I - sqrt(2)*I/2, -3, -4 + 7*sqrt(2)/2 + sqrt(2)*I/2 + 2*I, 2 - 3*I, -7*sqrt(2)/2 - 4 - 2*I + sqrt(2)*I/2]');
+    expect(sympyStr(fft([0, 1, 2, 3, 4, 5]))).toBe('[15, -7*sqrt(2)/2 - 4 - sqrt(2)*I/2 + 2*I, 2 + 3*I, -4 + 7*sqrt(2)/2 - 2*I - sqrt(2)*I/2, -3, -4 + 7*sqrt(2)/2 + sqrt(2)*I/2 + 2*I, 2 - 3*I, -7*sqrt(2)/2 - 4 - 2*I + sqrt(2)*I/2]');
   });
   it("test_fft_ifft:19", () => {
-    const v1 = ifft([15, new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(-7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), -3, new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(-7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[0, 1, 2, 3, 4, 5, 0, 0]');
+    expect(sympyStr(ifft([15, new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(-7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), -3, new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])]), new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(-4n, 1n, { gcd: 1n }), new Mul([Rational.of(-2n, 1n, { gcd: 1n }), I]), new Mul([Rational.of(-7n, 2n, { gcd: 1n }), new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))]), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I, new Pow(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 2n, { gcd: 1n }))])])]))).toBe('[0, 1, 2, 3, 4, 5, 0, 0]');
   });
   it("test_fft_ifft:24", () => {
-    const v1 = ifft([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), I])])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[9/4 + 3*I, -7*I/4, 3/4 + I, -2 - I/4]');
+    expect(sympyStr(ifft([new Add([Rational.of(1n, 1n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 1n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 1n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), I])])]))).toBe('[9/4 + 3*I, -7*I/4, 3/4 + I, -2 - I/4]');
   });
   it("test_fft_ifft:25", () => {
-    const v1 = fft([new Add([Rational.of(9n, 4n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Mul([Rational.of(-7n, 4n, { gcd: 1n }), I]), new Add([Rational.of(3n, 4n, { gcd: 1n }), I]), new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), I])])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[1 + 2*I, 3 + 4*I, 5 + 6*I, 0]');
+    expect(sympyStr(fft([new Add([Rational.of(9n, 4n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Mul([Rational.of(-7n, 4n, { gcd: 1n }), I]), new Add([Rational.of(3n, 4n, { gcd: 1n }), I]), new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), I])])]))).toBe('[1 + 2*I, 3 + 4*I, 5 + 6*I, 0]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: fft(x))
@@ -159,20 +131,16 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
     expect(() => ntt([new Float(1), new Float(2), new Float(3)], 998244353)).toThrow(RangeError);
   });
   it("test_fwht_ifwht:68", () => {
-    const v1 = fwht([213, 321, 43235, 5325, 312, 53]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[49459, 38061, -47661, -37759, 48729, 37543, -48391, -38277]');
+    expect(sympyStr(fwht([213, 321, 43235, 5325, 312, 53]))).toBe('[49459, 38061, -47661, -37759, 48729, 37543, -48391, -38277]');
   });
   it("test_fwht_ifwht:69", () => {
-    const v1 = ifwht([49459, 38061, -47661, -37759, 48729, 37543, -48391, -38277]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[213, 321, 43235, 5325, 312, 53, 0, 0]');
+    expect(sympyStr(ifwht([49459, 38061, -47661, -37759, 48729, 37543, -48391, -38277]))).toBe('[213, 321, 43235, 5325, 312, 53, 0, 0]');
   });
   it("test_fwht_ifwht:75", () => {
-    const v1 = ifwht([new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 7n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 6n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), I])]), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(9n, 4n, { gcd: 1n })]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[533/672 + 3*I/2, 23/224 + I/2, 1/672, 107/224 - I, 155/672 + 3*I/2, -103/224 + I/2, -377/672, -19/224 - I]');
+    expect(sympyStr(ifwht([new Add([Rational.of(1n, 2n, { gcd: 1n }), new Mul([Rational.of(2n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(3n, 7n, { gcd: 1n }), new Mul([Rational.of(4n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(5n, 6n, { gcd: 1n }), new Mul([Rational.of(6n, 1n, { gcd: 1n }), I])]), Rational.of(7n, 3n, { gcd: 1n }), Rational.of(9n, 4n, { gcd: 1n })]))).toBe('[533/672 + 3*I/2, 23/224 + I/2, 1/672, 107/224 - I, 155/672 + 3*I/2, -103/224 + I/2, -377/672, -19/224 - I]');
   });
   it("test_fwht_ifwht:76", () => {
-    const v1 = fwht([new Add([Rational.of(533n, 672n, { gcd: 1n }), new Mul([Rational.of(3n, 2n, { gcd: 1n }), I])]), new Add([Rational.of(23n, 224n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I])]), Rational.of(1n, 672n, { gcd: 1n }), new Add([Rational.of(107n, 224n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(155n, 672n, { gcd: 1n }), new Mul([Rational.of(3n, 2n, { gcd: 1n }), I])]), new Add([Rational.of(-103n, 224n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I])]), Rational.of(-377n, 672n, { gcd: 1n }), new Add([Rational.of(-19n, 224n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[1/2 + 2*I, 3/7 + 4*I, 5/6 + 6*I, 7/3, 9/4, 0, 0, 0]');
+    expect(sympyStr(fwht([new Add([Rational.of(533n, 672n, { gcd: 1n }), new Mul([Rational.of(3n, 2n, { gcd: 1n }), I])]), new Add([Rational.of(23n, 224n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I])]), Rational.of(1n, 672n, { gcd: 1n }), new Add([Rational.of(107n, 224n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(155n, 672n, { gcd: 1n }), new Mul([Rational.of(3n, 2n, { gcd: 1n }), I])]), new Add([Rational.of(-103n, 224n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I])]), Rational.of(-377n, 672n, { gcd: 1n }), new Add([Rational.of(-19n, 224n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])])]))).toBe('[1/2 + 2*I, 3/7 + 4*I, 5/6 + 6*I, 7/3, 9/4, 0, 0, 0]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: fwht(x))
@@ -180,106 +148,78 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   it.todo("test_fwht_ifwht:80");
   it("test_fwht_ifwht:88", () => {
     const x = new Sym('x');
-    const v1 = ifwht([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[x**3 + 3*x**2/4 + 3*x/4, -x**3 + 3*x**2/4 - x/4, -x**3 - 3*x**2/4 + 3*x/4, x**3 - 3*x**2/4 - x/4]');
+    expect(sympyStr(ifwht([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]))).toBe('[x**3 + 3*x**2/4 + 3*x/4, -x**3 + 3*x**2/4 - x/4, -x**3 - 3*x**2/4 + 3*x/4, x**3 - 3*x**2/4 - x/4]');
   });
   it("test_fwht_ifwht:89", () => {
     const x = new Sym('x');
-    const v1 = x;
-    const v2 = fwht([new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 4n, { gcd: 1n }), v1]), new Mul([Rational.of(3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 4n, { gcd: 1n }), x])]), new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), x])])]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3)])).toBe('[x, 2*x, 3*x**2, 4*x**3]');
+    expect(sympyStr(fwht([new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(3n, 4n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(3n, 4n, { gcd: 1n }), x])]), new Add([new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), new Mul([Rational.of(-3n, 4n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), x])])]))).toBe('[x, 2*x, 3*x**2, 4*x**3]');
   });
   it("test_fwht_ifwht:101", () => {
     const [x, y] = symbols('x y');
-    const v1 = fwht([x, y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([x, y])]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[x**2 + x*y + x + y**2 + y, x**2 + x*y + x - y**2 - y, -x**2 + x*y + x - y**2 + y, -x**2 + x*y + x + y**2 - y, x**2 - x*y + x + y**2 + y, x**2 - x*y + x - y**2 - y, -x**2 - x*y + x - y**2 + y, -x**2 - x*y + x + y**2 - y]');
+    expect(sympyStr(fwht([x, y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([x, y])]))).toBe('[x**2 + x*y + x + y**2 + y, x**2 + x*y + x - y**2 - y, -x**2 + x*y + x - y**2 + y, -x**2 + x*y + x + y**2 - y, x**2 - x*y + x + y**2 + y, x**2 - x*y + x - y**2 - y, -x**2 - x*y + x - y**2 + y, -x**2 - x*y + x + y**2 - y]');
   });
   it("test_fwht_ifwht:102", () => {
     const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = new Pow(x, Rational.of(2n, 1n, { gcd: 1n }));
-    const v4 = new Pow(y, Rational.of(2n, 1n, { gcd: 1n }));
-    const v5 = ifwht([new Add([v1, v2, v3, v4, new Mul([x, y])]), new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, y])]), new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, y])]), new Add([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, y])]), new Add([x, y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new Add([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])])]);
-    expect(sympyStr([v1, v2, v3, v4, at(v5, 4), at(v5, 5), at(v5, 6), at(v5, 7)])).toBe('[x, y, x**2, y**2, x*y, 0, 0, 0]');
+    expect(sympyStr(ifwht([new Add([x, y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([x, y])]), new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, y])]), new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, y])]), new Add([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, y])]), new Add([x, y, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new Add([x, y, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(y, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])]), new Add([x, new Pow(y, Rational.of(2n, 1n, { gcd: 1n })), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x, y])])]))).toBe('[x, y, x**2, y**2, x*y, 0, 0, 0]');
   });
   it("test_fwht_ifwht:106", () => {
-    const v1 = fwht([0, 1, 2, 3, 4, 5]);
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[15, -3, 5, -1, -3, -1, -13, 1]');
+    expect(sympyStr(fwht([0, 1, 2, 3, 4, 5]))).toBe('[15, -3, 5, -1, -3, -1, -13, 1]');
   });
   it("test_mobius_transform:116", () => {
     const [x, y] = symbols('x y');
-    const v1 = x;
-    expect(sympyStr([v1, at(mobiusTransform([v1, y]), 1)])).toBe('[x, x + y]');
+    expect(sympyStr(mobiusTransform([x, y]))).toBe('[x, x + y]');
   });
   it("test_mobius_transform:117", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr([x, y])).toBe('[x, y]');
+    expect(sympyStr(inverseMobiusTransform([x, new Add([x, y])]))).toBe('[x, y]');
   });
   it("test_mobius_transform:118", () => {
     const [x, y] = symbols('x y');
-    const v1 = y;
-    expect(sympyStr([at(mobiusTransform([x, v1], { subset: false }), 0), v1])).toBe('[x + y, y]');
+    expect(sympyStr(mobiusTransform([x, y], { subset: false }))).toBe('[x + y, y]');
   });
   it("test_mobius_transform:119", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr([x, y])).toBe('[x, y]');
+    expect(sympyStr(inverseMobiusTransform([new Add([x, y]), y], { subset: false }))).toBe('[x, y]');
   });
   it("test_mobius_transform:121", () => {
     const [w, x, y, z] = symbols('w x y z');
-    const v1 = w;
-    const v2 = mobiusTransform([v1, x, y, z]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3)])).toBe('[w, w + x, w + y, w + x + y + z]');
+    expect(sympyStr(mobiusTransform([w, x, y, z]))).toBe('[w, w + x, w + y, w + x + y + z]');
   });
   it("test_mobius_transform:122", () => {
     const [w, x, y, z] = symbols('w x y z');
-    expect(sympyStr([w, x, y, z])).toBe('[w, x, y, z]');
+    expect(sympyStr(inverseMobiusTransform([w, new Add([w, x]), new Add([w, y]), new Add([w, x, y, z])]))).toBe('[w, x, y, z]');
   });
   it("test_mobius_transform:124", () => {
     const [w, x, y, z] = symbols('w x y z');
-    const v1 = z;
-    const v2 = mobiusTransform([w, x, y, v1], { subset: false });
-    expect(sympyStr([at(v2, 0), at(v2, 1), at(v2, 2), v1])).toBe('[w + x + y + z, x + z, y + z, z]');
+    expect(sympyStr(mobiusTransform([w, x, y, z], { subset: false }))).toBe('[w + x + y + z, x + z, y + z, z]');
   });
   it("test_mobius_transform:126", () => {
     const [w, x, y, z] = symbols('w x y z');
-    expect(sympyStr([w, x, y, z])).toBe('[w, x, y, z]');
+    expect(sympyStr(inverseMobiusTransform([new Add([w, x, y, z]), new Add([x, z]), new Add([y, z]), z], { subset: false }))).toBe('[w, x, y, z]');
   });
   it("test_mobius_transform:134", () => {
-    const v1 = Rational.of(2n, 3n, { gcd: 1n });
-    const v2 = mobiusTransform([v1, Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9, new Add([Rational.of(5n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3), at(v2, 4), at(v2, 5), at(v2, 6), at(v2, 7)])).toBe('[2/3, 32/21, 31/24, 1873/168, 7/3 + 7*I, 67/21 + 7*I, 71/24 + 7*I, 2153/168 + 7*I]');
+    expect(sympyStr(mobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9, new Add([Rational.of(5n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])]))).toBe('[2/3, 32/21, 31/24, 1873/168, 7/3 + 7*I, 67/21 + 7*I, 71/24 + 7*I, 2153/168 + 7*I]');
   });
   it("test_mobius_transform:135", () => {
-    const v1 = Rational.of(2n, 3n, { gcd: 1n });
-    const v2 = inverseMobiusTransform([v1, Rational.of(32n, 21n, { gcd: 1n }), Rational.of(31n, 24n, { gcd: 1n }), Rational.of(1873n, 168n, { gcd: 1n }), new Add([Rational.of(7n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(67n, 21n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(71n, 24n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(2153n, 168n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3), at(v2, 4), at(v2, 5), at(v2, 6), at(v2, 7)])).toBe('[2/3, 6/7, 5/8, 9, 5/3 + 7*I, 0, 0, 0]');
+    expect(sympyStr(inverseMobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(32n, 21n, { gcd: 1n }), Rational.of(31n, 24n, { gcd: 1n }), Rational.of(1873n, 168n, { gcd: 1n }), new Add([Rational.of(7n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(67n, 21n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(71n, 24n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(2153n, 168n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])]))).toBe('[2/3, 6/7, 5/8, 9, 5/3 + 7*I, 0, 0, 0]');
   });
   it("test_mobius_transform:139", () => {
-    const v1 = mobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9, new Add([Rational.of(5n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[2153/168 + 7*I, 69/7, 77/8, 9, 5/3 + 7*I, 0, 0, 0]');
+    expect(sympyStr(mobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9, new Add([Rational.of(5n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])])], { subset: false }))).toBe('[2153/168 + 7*I, 69/7, 77/8, 9, 5/3 + 7*I, 0, 0, 0]');
   });
   it("test_mobius_transform:140", () => {
-    const v1 = inverseMobiusTransform([new Add([Rational.of(2153n, 168n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), Rational.of(69n, 7n, { gcd: 1n }), Rational.of(77n, 8n, { gcd: 1n }), 9, new Add([Rational.of(5n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 0, 0, 0], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3), at(v1, 4), at(v1, 5), at(v1, 6), at(v1, 7)])).toBe('[2/3, 6/7, 5/8, 9, 5/3 + 7*I, 0, 0, 0]');
+    expect(sympyStr(inverseMobiusTransform([new Add([Rational.of(2153n, 168n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), Rational.of(69n, 7n, { gcd: 1n }), Rational.of(77n, 8n, { gcd: 1n }), 9, new Add([Rational.of(5n, 3n, { gcd: 1n }), new Mul([Rational.of(7n, 1n, { gcd: 1n }), I])]), 0, 0, 0], { subset: false }))).toBe('[2/3, 6/7, 5/8, 9, 5/3 + 7*I, 0, 0, 0]');
   });
   it("test_mobius_transform:145", () => {
-    const v1 = Rational.of(2n, 3n, { gcd: 1n });
-    const v2 = mobiusTransform([v1, Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3)])).toBe('[2/3, 32/21, 31/24, 1873/168]');
+    expect(sympyStr(mobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9]))).toBe('[2/3, 32/21, 31/24, 1873/168]');
   });
   it("test_mobius_transform:146", () => {
-    const v1 = Rational.of(2n, 3n, { gcd: 1n });
-    const v2 = inverseMobiusTransform([v1, Rational.of(32n, 21n, { gcd: 1n }), Rational.of(31n, 24n, { gcd: 1n }), Rational.of(1873n, 168n, { gcd: 1n })]);
-    expect(sympyStr([v1, at(v2, 1), at(v2, 2), at(v2, 3)])).toBe('[2/3, 6/7, 5/8, 9]');
+    expect(sympyStr(inverseMobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(32n, 21n, { gcd: 1n }), Rational.of(31n, 24n, { gcd: 1n }), Rational.of(1873n, 168n, { gcd: 1n })]))).toBe('[2/3, 6/7, 5/8, 9]');
   });
   it("test_mobius_transform:150", () => {
-    const v1 = mobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[1873/168, 69/7, 77/8, 9]');
+    expect(sympyStr(mobiusTransform([Rational.of(2n, 3n, { gcd: 1n }), Rational.of(6n, 7n, { gcd: 1n }), Rational.of(5n, 8n, { gcd: 1n }), 9], { subset: false }))).toBe('[1873/168, 69/7, 77/8, 9]');
   });
   it("test_mobius_transform:151", () => {
-    const v1 = inverseMobiusTransform([Rational.of(1873n, 168n, { gcd: 1n }), Rational.of(69n, 7n, { gcd: 1n }), Rational.of(77n, 8n, { gcd: 1n }), 9], { subset: false });
-    expect(sympyStr([at(v1, 0), at(v1, 1), at(v1, 2), at(v1, 3)])).toBe('[2/3, 6/7, 5/8, 9]');
+    expect(sympyStr(inverseMobiusTransform([Rational.of(1873n, 168n, { gcd: 1n }), Rational.of(69n, 7n, { gcd: 1n }), Rational.of(77n, 8n, { gcd: 1n }), 9], { subset: false }))).toBe('[2/3, 6/7, 5/8, 9]');
   });
   // the arguments do not type-check against the public API
   //   raises(TypeError, lambda: mobius_transform(x, subset=True))

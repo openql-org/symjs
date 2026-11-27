@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, BetaDistribution, Dummy, E, Float, GaussianEnsemble, GaussianEnsembleModel, GaussianOrthogonalEnsembleModel, GaussianSymplecticEnsembleModel, GaussianUnitaryEnsembleModel, I, IndexedBase, JointEigenDistribution, Lambda, MatMul, Matrix, MatrixSymbol, Mul, NormalDistribution, PSpace, Pow, Product, RandomMatrixPSpace, RandomMatrixSymbol, RandomSymbol, Rational, SingleContinuousPSpace, Sym, density, dummyEq, fn, pi, symbols, xreplace } from '../../src';
-import { at, sympyStr } from '../sympy-str';
+import { sympyStr } from '../sympy-str';
 
 describe("sympy/stats/tests/test_random_matrix.py", () => {
   it("test_GaussianEnsemble:31", () => {
@@ -69,10 +69,7 @@ describe("sympy/stats/tests/test_random_matrix.py", () => {
   });
   it("test_issue_19841:123", () => {
     const U = new Sym('U');
-    const v1 = Rational.of(2n, 1n, { gcd: 1n });
-    const v2 = Rational.of(2n, 1n, { gcd: 1n });
-    const v3 = new RandomMatrixPSpace([U, new GaussianUnitaryEnsembleModel([U, Rational.of(2n, 1n, { gcd: 1n })])]);
-    expect(sympyStr([at(new RandomMatrixSymbol(U, v1, v2, v3).args, 0), v1, v2, v3], 't')).toBe('(U, 2, 2, RandomMatrixPSpace(U, GaussianUnitaryEnsembleModel(U, 2)))');
+    expect(sympyStr(new RandomMatrixSymbol(U, Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), new RandomMatrixPSpace([U, new GaussianUnitaryEnsembleModel([U, Rational.of(2n, 1n, { gcd: 1n })])])).args, 't')).toBe('(U, 2, 2, RandomMatrixPSpace(U, GaussianUnitaryEnsembleModel(U, 2)))');
   });
   it("test_issue_19841:130", () => {
     const [H, P, U] = symbols('H P U');

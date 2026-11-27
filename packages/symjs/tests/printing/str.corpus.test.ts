@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Float, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, exp, factor, finiteSet, float, fn, groebner, integral, interval, isUnsolved, not, oo, pi, pprintUseUnicode, precedence, rationalFromString, rootof, round, series, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Float, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, exp, factor, finiteSet, float, fn, groebner, integral, interval, not, oo, pi, pprintUseUnicode, precedence, rationalFromString, rootof, round, series, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
 import { pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -3830,15 +3830,19 @@ describe("sympy/printing/tests/test_str.py", () => {
     }
   });
   it("test_printing_stats:1200", () => {
-    expect(sympyStr(isUnsolved(false))).toBe('False');
+    const x = new Sym('x');
+    expect(sympyStr(MatMul(new ProbabilityNode([Relational(new RandomSymbol(x, new PSpace([])), Rational.of(0n, 1n, { gcd: 1n }), '>', { evaluate: false })]), Identity(Rational.of(2n, 1n, { gcd: 1n }))).isCommutative)).toBe('False');
   });
   it("test_printing_stats:1201", () => {
-    expect(sympyStr(isUnsolved(false))).toBe('False');
+    const x = new Sym('x');
+    expect(sympyStr(MatMul(new ExpectationNode([new RandomSymbol(x, new PSpace([]))]), Identity(Rational.of(2n, 1n, { gcd: 1n }))).isCommutative)).toBe('False');
   });
   it("test_printing_stats:1202", () => {
-    expect(sympyStr(isUnsolved(false))).toBe('False');
+    const x = new Sym('x');
+    expect(sympyStr(MatMul(new VarianceNode([new RandomSymbol(x, new PSpace([]))]), Identity(Rational.of(2n, 1n, { gcd: 1n }))).isCommutative)).toBe('False');
   });
   it("test_printing_stats:1203", () => {
-    expect(sympyStr(isUnsolved(false))).toBe('False');
+    const [x, y] = symbols('x y');
+    expect(sympyStr(MatMul(new CovarianceNode([new RandomSymbol(x, new PSpace([])), new RandomSymbol(y, new PSpace([]))]), Identity(Rational.of(2n, 1n, { gcd: 1n }))).isCommutative)).toBe('False');
   });
 });
