@@ -366,8 +366,14 @@ describe('Matrix methods of SymPy MatrixBase', () => {
     expect(s(im)).toBe('Matrix([[im(x), 0], [im(y), 0]])');
     expect(s(Matrix.of([[x.pow(2), y]]).diff(x))).toBe('Matrix([[2*x, 0]])');
     expect(s(Matrix.of([[x.pow(2), y]]).diff(x, 2))).toBe('Matrix([[2, 0]])');
+    const mixed = Matrix.of([[parse('x**3*y**2'), parse('x*y')]]);
+    expect(s(mixed.diff(x, y))).toBe('Matrix([[6*x**2*y, 1]])');
+    expect(s(mixed.diff(x, x))).toBe('Matrix([[6*x*y**2, 0]])');
+    expect(s(mixed.diff([x, 2], y))).toBe('Matrix([[12*x*y, 0]])');
     expect(s(Matrix.of([[x, y]]).integrate(x))).toBe('Matrix([[x**2/2, x*y]])');
     expect(s(Matrix.of([[x, y]]).integrate(x, [0, 1]))).toBe('Matrix([[1/2, y]])');
+    expect(s(Matrix.of([[x, y]]).integrate([x, 0, 1]))).toBe('Matrix([[1/2, y]])');
+    expect(s(Matrix.of([[x, y]]).integrate([x, 0, 1], [y, 0, 2]))).toBe('Matrix([[1, 2]])');
     expect(s(Matrix.of([[parse('sin(x)/x'), x]]).limit(x, 0))).toBe('Matrix([[1, 0]])');
     expect(s(Matrix.of([[x, y]]).xreplace([[x, z]]))).toBe('Matrix([[z, y]])');
     expect(s(Matrix.of([[x, y]]).replace(x, z))).toBe('Matrix([[z, y]])');

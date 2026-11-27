@@ -1456,24 +1456,22 @@ export class Matrix {
     return [new Matrix(this.rows, this.cols, parts.map(([r]) => r)), new Matrix(this.rows, this.cols, parts.map(([, i]) => i))];
   }
   /**
-   * Differentiates each entry with respect to the given variable.
-   * @param x - The variable of differentiation, integration or substitution.
-   * @param n - The order of the square matrix.
+   * Differentiates each entry with the same variable and count syntax as `Expr.diff`.
+   * @param variables - Variables optionally followed by counts, or `[variable, count]` pairs.
    * @returns The resulting matrix.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.diff`
    */
-  diff(x: Expr, n = 1): Matrix {
-    return this.map((e) => e.diff(x, n));
+  diff(...variables: Parameters<Expr['diff']>): Matrix {
+    return this.map((e) => e.diff(...variables));
   }
   /**
-   * Integrates each entry with respect to the given variable.
-   * @param x - The variable of differentiation, integration or substitution.
-   * @param limits - The integration bounds, when a definite integral is required.
+   * Integrates each entry with the same limits syntax as `Expr.integrate`.
+   * @param limits - Variables or definite limits, optionally followed by integration options.
    * @returns The resulting matrix.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.integrate`
    */
-  integrate(x: Sym, limits?: [ExprLike, ExprLike]): Matrix {
-    return this.map((e) => e.integrate(x, limits));
+  integrate(...limits: Parameters<Expr['integrate']>): Matrix {
+    return this.map((e) => e.integrate(...limits));
   }
   /**
    * The limits of the entries.
