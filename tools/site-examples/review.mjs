@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import * as sj from '../../packages/symjs/dist/index.js';
-import { agrees, display } from './support/check.mjs';
+import { agrees, display, same } from './support/check.mjs';
 
 // Repair the specific old translator error f(expr)(args) for predicate methods.
 // No expected result or original failure record is changed.
@@ -48,7 +48,7 @@ for (const [index, item] of rows.entries()) {
   const javascript = predicates(useFresh ? fresh.javascript : item.javascript).replace(/\bas_Add\s*:/g, 'asAdd:');
   const result = { index, source: item.source, python: item.python, javascript, setup, refreshedInput: useFresh, previousStatus: item.status };
   try {
-    const value = new vm.Script(`(() => { ${setup}\nreturn ${javascript}; })()`).runInNewContext({ sj, Map, Set }, { timeout: 500 });
+    const value = new vm.Script(`(() => { ${setup}\nreturn ${javascript}; })()`).runInNewContext({ sj, Map, Set, same }, { timeout: 500 });
     const passed = new vm.Script('agrees(value, expected)').runInNewContext({ agrees, value, expected: item.expected }, { timeout: 500 });
     Object.assign(result, { status: passed ? 'resolved' : 'mismatch', got: display(value) });
     if (passed) result.category = javascript !== item.javascript || setup !== item.setup ? 'translation-fixed'

@@ -17,6 +17,7 @@ import warnings
 import sympy as s
 from sympy.combinatorics import Permutation
 from sympy.geometry.entity import GeometryEntity
+from sympy.stats.rv import RandomSymbol
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path('/private/tmp/symjs-web-examples')
@@ -61,12 +62,49 @@ def literal(v):
         n = int(v)
         return str(n) if abs(n) < 2**53 else f'{n}n'
     if isinstance(v, float): return repr(v)
+    if isinstance(v, RandomSymbol):
+        space=v.pspace
+        if type(space).__name__ not in {'SingleContinuousPSpace','SingleDiscretePSpace','SingleFinitePSpace'}:
+            raise ValueError('random variable requires an explicit probability-space translation: '+type(space).__name__)
+        distribution=space.distribution
+        if type(distribution).__name__=='FiniteDistributionHandmade':
+            return 'sj.FiniteRV('+literal(v.symbol)+', '+literal(distribution.args[0])+')'
+        if not type(distribution).__name__.endswith('Distribution'):
+            raise ValueError('random variable requires an explicit distribution translation: '+type(distribution).__name__)
+        factory=api(type(distribution).__name__.removesuffix('Distribution'))
+        return 'sj.'+factory+'('+', '.join([literal(v.symbol)]+[literal(arg) for arg in distribution.args])+')'
+    if isinstance(v,s.WildFunction):
+        nargs=', '+array(list(v.nargs)) if isinstance(v.nargs,s.FiniteSet) else ''
+        return 'new sj.WildFunction('+js(v.name)+nargs+')'
+    if isinstance(v,s.Wild):
+        if v.properties: raise ValueError('wildcard properties require an explicit callback translation')
+        facts={camel(k):value for k,value in v._assumptions_orig.items() if isinstance(value,bool)}
+        options=[js(k)+': '+js(value) for k,value in facts.items()]
+        if v.exclude: options.append('exclude: '+array(v.exclude))
+        return 'new sj.Wild('+js(v.name)+(', {'+', '.join(options)+'}' if options else '')+')'
+    if isinstance(v,s.Dummy):
+        index=int(v.dummy_index)
+        if abs(index)>=2**53: raise ValueError('dummy index cannot be represented without precision loss')
+        facts={camel(k):value for k,value in v._assumptions_orig.items() if isinstance(value,bool)}
+        return 'new sj.Dummy('+js(v.name)+', '+js(facts)+', '+str(index)+')'
     if isinstance(v, s.Symbol):
         facts = {camel(k): value for k, value in v._assumptions_orig.items() if isinstance(value, bool)}
         return f'new sj.Sym({js(v.name)}, {js(facts)})'
-    if isinstance(v, s.Float): return f'new sj.Float({js(str(v))}, {s.core.evalf.prec_to_dps(v._prec)})'
+    if isinstance(v, s.Float):
+        sign,man,exp,_=v._mpf_
+        return f'new sj.Float({{man: {(-man if sign else man)}n, exp: {exp}n}}, undefined, {{precision: {v._prec}}})'
     if isinstance(v, s.Rational): return f'sj.Rational.of({v.p}n, {v.q}n)'
     if isinstance(v, s.MatrixBase): return 'new sj.Matrix(' + array(v.tolist()) + ')'
+    if isinstance(v,s.MatrixSymbol): return 'sj.MatrixSymbol('+js(v.name)+', '+literal(v.rows)+', '+literal(v.cols)+')'
+    if isinstance(v,s.Identity): return 'sj.Identity('+literal(v.rows)+')'
+    if isinstance(v,s.ZeroMatrix): return 'sj.ZeroMatrix('+literal(v.rows)+', '+literal(v.cols)+')'
+    if isinstance(v,(s.MatAdd,s.MatMul)):
+        return ('sj.add(' if isinstance(v,s.MatAdd) else 'sj.mul(')+', '.join(literal(arg) for arg in v.args)+')'
+    if isinstance(v,s.MatPow): return 'sj.pow('+literal(v.base)+', '+literal(v.exp)+')'
+    if isinstance(v,s.Transpose): return 'sj.Transpose('+literal(v.arg)+')'
+    if isinstance(v,s.Adjoint): return 'sj.Adjoint('+literal(v.arg)+')'
+    if isinstance(v,s.Trace): return 'sj.Trace('+literal(v.arg)+')'
+    if isinstance(v,s.Determinant): return 'sj.det('+literal(v.arg)+')'
     if isinstance(v, Permutation): return 'new sj.Permutation(' + array(v.array_form) + ')'
     if isinstance(v, s.Quaternion):
         options = ['realField: ' + js(v.real_field)]
@@ -74,12 +112,23 @@ def literal(v):
         return 'sj.Quaternion(' + ', '.join(literal(x) for x in (v.a, v.b, v.c, v.d)) + ', {' + ', '.join(options) + '})'
     if isinstance(v, GeometryEntity) and type(v).__name__ in {'Point2D','Point3D','Line2D','Line3D','Segment2D','Segment3D','Ray2D','Ray3D','Circle','Ellipse','Polygon','Triangle'}:
         return 'sj.' + api(type(v).__name__) + '(' + ', '.join(literal(x) for x in v.args) + ')'
-    if isinstance(v, dict): return 'new Map([' + ', '.join('['+literal(k)+', '+literal(x)+']' for k,x in v.items()) + '])'
+    if isinstance(v, (dict,s.Dict)): return 'new Map([' + ', '.join('['+literal(k)+', '+literal(x)+']' for k,x in v.items()) + '])'
     if isinstance(v, (tuple, list, s.Tuple)): return array(v)
     if isinstance(v, (set, frozenset)): return 'new Set(' + array(list(v)) + ')'
     if isinstance(v, s.Basic):
         if v is s.S.true: return 'true'
         if v is s.S.false: return 'false'
+        if isinstance(v,(s.Add,s.Mul)):
+            name='Add' if isinstance(v,s.Add) else 'Mul'
+            return 'sj.'+name+'('+', '.join(literal(arg) for arg in v.args)+', {evaluate: false})'
+        if isinstance(v,s.Pow): return 'sj.Pow('+literal(v.base)+', '+literal(v.exp)+', {evaluate: false})'
+        if isinstance(v,s.Lambda): return 'sj.Lambda('+array(v.variables)+', '+literal(v.expr)+')'
+        if isinstance(v,s.core.function.AppliedUndef): return '('+literal(v.func)+')('+', '.join(literal(arg) for arg in v.args)+')'
+        if isinstance(v,s.Function):
+            factory=api(v.func.__name__)
+            return 'sj.'+factory+'('+', '.join(literal(arg) for arg in v.args)+')'
+        if type(v).__name__.endswith('Distribution') and type(v).__name__ in EXPORTS:
+            return 'new sj.'+type(v).__name__+'('+', '.join(literal(arg) for arg in v.args)+')'
         return 'sj.parse(' + js(str(v)) + ')'
     if callable(v):
         name = getattr(v, '__name__', '')
@@ -98,7 +147,39 @@ class Translate:
         self.ns = ns
         self.bindings = {}
 
+    def matrix(self, node):
+        """Recognize raw concrete matrices without evaluating calls a second time."""
+        if isinstance(node,ast.Name): return isinstance(self.ns.get(node.id),s.MatrixBase)
+        if isinstance(node,ast.Attribute) and node.attr in ('T','H'): return self.matrix(node.value)
+        if isinstance(node,ast.BinOp): return self.matrix(node.left) or self.matrix(node.right)
+        if isinstance(node,ast.UnaryOp): return self.matrix(node.operand)
+        if isinstance(node,ast.Call):
+            target=self.ns.get(node.func.id) if isinstance(node.func,ast.Name) else None
+            if isinstance(node.func,ast.Attribute) and isinstance(node.func.value,ast.Name):
+                owner=self.ns.get(node.func.value.id)
+                if isinstance(owner,type(s)): target=getattr(owner,node.func.attr,None)
+            if isinstance(target,type) and issubclass(target,s.MatrixBase): return True
+            if target is not None and getattr(target,'__name__','') in ('zeros','ones','eye','diag'): return True
+            if isinstance(node.func,ast.Attribute) and node.func.attr in ('inv','transpose','adjoint','conjugate','subs','reshape','row','col'):
+                return self.matrix(node.func.value)
+        return False
+
     def expr(self, n):
+        if isinstance(n,ast.Lambda):
+            if n.args.defaults or n.args.kwonlyargs or n.args.vararg or n.args.kwarg:
+                raise ValueError('lambda defaults and variadic arguments need explicit translation')
+            if any(isinstance(node,ast.Compare) and any(not isinstance(op,(ast.Eq,ast.NotEq)) for op in node.ops) for node in ast.walk(n.body)):
+                raise ValueError('lambda ordering requires explicit predicate translation')
+            names=[arg.arg for arg in n.args.posonlyargs+n.args.args]
+            namespace=self.ns; previous={name:self.bindings.get(name) for name in names}
+            self.ns={**namespace,**{name:s.Symbol(name) for name in names}}
+            try: body=self.expr(n.body)
+            finally:
+                self.ns=namespace
+                for name,value in previous.items():
+                    if value is None:self.bindings.pop(name,None)
+                    else:self.bindings[name]=value
+            return '(('+', '.join(names)+') => ('+body+'))'
         if isinstance(n, ast.Constant): return literal(n.value)
         if isinstance(n, ast.Name):
             if n.id not in self.ns: raise ValueError('unbound source name: ' + n.id)
@@ -113,6 +194,12 @@ class Translate:
             return 'new Set(' + values + ')' if isinstance(n, ast.Set) else values
         if isinstance(n, ast.Dict): return 'new Map([' + ', '.join('[' + self.expr(k) + ', ' + self.expr(v) + ']' for k,v in zip(n.keys,n.values)) + '])'
         if isinstance(n, ast.BinOp):
+            left_matrix=self.matrix(n.left); right_matrix=self.matrix(n.right)
+            if left_matrix and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Pow)):
+                method={ast.Add:'add',ast.Sub:'sub',ast.Mult:'mul',ast.Pow:'pow'}[type(n.op)]
+                return '('+self.expr(n.left)+').'+method+'('+self.expr(n.right)+')'
+            if right_matrix and isinstance(n.op,ast.Mult): return '('+self.expr(n.right)+').mul('+self.expr(n.left)+')'
+            if left_matrix and isinstance(n.op,ast.Div): return '('+self.expr(n.left)+').scale(sj.sympify(1).div('+self.expr(n.right)+'))'
             if isinstance(n.op, ast.Div):
                 return f'sj.sympify({self.expr(n.left)}).div({self.expr(n.right)})'
             name = {ast.Add:'add', ast.Sub:'sub', ast.Mult:'mul', ast.Div:'div', ast.Pow:'pow', ast.Mod:'Mod', ast.BitAnd:'And', ast.BitOr:'Or', ast.BitXor:'Xor'}.get(type(n.op))
@@ -120,6 +207,7 @@ class Translate:
             return f'sj.{name}({self.expr(n.left)}, {self.expr(n.right)})'
         if isinstance(n, ast.UnaryOp):
             if isinstance(n.op, ast.UAdd): return self.expr(n.operand)
+            if isinstance(n.op,ast.USub) and self.matrix(n.operand): return '('+self.expr(n.operand)+').scale(-1)'
             name = 'neg' if isinstance(n.op, ast.USub) else 'Not'
             return f'sj.{name}({self.expr(n.operand)})'
         if isinstance(n, ast.Attribute):
@@ -139,6 +227,8 @@ class Translate:
                 return 'Array.from(' + args[0] + ')'
             if isinstance(n.func, ast.Name) and n.func.id == 'S':
                 return 'sj.sympify(' + ', '.join(args) + ')'
+            if isinstance(n.func,ast.Name) and isinstance(self.ns.get(n.func.id),s.Lambda):
+                return '('+self.expr(n.func)+').call('+', '.join(args)+')'
             if isinstance(n.func, ast.Attribute) and n.func.attr.startswith('is_') and not (isinstance(n.func.value,ast.Name) and isinstance(self.ns.get(n.func.value.id),type(s))):
                 fn = '(' + self.expr(n.func.value) + ').' + camel(n.func.attr)
             else:
@@ -159,7 +249,7 @@ class Translate:
         if isinstance(n, ast.Compare) and len(n.ops) == 1:
             op = n.ops[0]; a=self.expr(n.left); b=self.expr(n.comparators[0])
             if isinstance(op, (ast.Eq,ast.NotEq)):
-                return ('!' if isinstance(op,ast.NotEq) else '') + f'sj.sympify({a}).equals({b})'
+                return ('!' if isinstance(op,ast.NotEq) else '') + f'same({a}, {b})'
             name={ast.Lt:'Lt',ast.LtE:'Le',ast.Gt:'Gt',ast.GtE:'Ge'}.get(type(op))
             if name: return f'sj.{name}({a}, {b})'
         raise ValueError('unsupported Python syntax: ' + type(n).__name__)
@@ -171,13 +261,19 @@ def extract():
     signal.signal(signal.SIGALRM, alarm)
     pages=json.loads((CACHE/'pages.json').read_text())
     extra='--extra' in sys.argv
-    candidates=json.loads((CACHE/'candidates.json').read_text()) if extra else []
-    previous=json.loads((ROOT/'examples/extraction-gaps.json').read_text()) if extra else {}
+    only=sys.argv[sys.argv.index('--source')+1] if '--source' in sys.argv else None
+    updating=extra or only is not None
+    candidates=json.loads((CACHE/'candidates.json').read_text()) if updating else []
+    previous=json.loads((ROOT/'examples/extraction-gaps.json').read_text()) if updating else {}
+    if only:
+        candidates=[row for row in candidates if only not in row['source']]
+        previous['gaps']=[row for row in previous.get('gaps',[]) if only not in row['source']]
     gaps=previous.get('gaps',[]); seen=set(); counters=previous.get('countsBySource',{})
     defaults={name:getattr(s,name) for name in dir(s) if not name.startswith('_')}
     defaults.update(zip('x y z t a b c n m k u v'.split(),s.symbols('x y z t a b c n m k u v')))
     defaults['sympy'] = s
     for page in pages:
+        if only and only not in page['url']:continue
         if extra and page['id']<54:continue
         ns=dict(defaults); count=0
         for bi,block in enumerate(page['blocks']):

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import * as sj from '../../packages/symjs/dist/index.js';
-import { agrees, display } from './support/check.mjs';
+import { agrees, display, same } from './support/check.mjs';
 
 const cache = '/private/tmp/symjs-web-examples';
 const candidates = JSON.parse(fs.readFileSync(`${cache}/candidates.json`, 'utf8'));
@@ -16,7 +16,7 @@ for (const [index, item] of candidates.entries()) {
   try {
     evaluated = new vm.Script(`(() => { ${item.setup}\nreturn ${item.javascript}; })()`, {
       filename: `website-example-${index}.js`,
-    }).runInNewContext({ sj, Map, Set }, { timeout: 500 });
+    }).runInNewContext({ sj, Map, Set, same }, { timeout: 500 });
     const passed = new vm.Script('agrees(value, expected)').runInNewContext({ agrees, value: evaluated, expected: item.expected }, { timeout: 500 });
     result.push({ ...item, status: passed ? 'passed' : 'mismatch', got: display(evaluated), milliseconds: performance.now() - start });
   } catch (error) {

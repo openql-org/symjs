@@ -10,6 +10,42 @@ export function display(value) {
   return String(value);
 }
 
+/** Python-style structural equality for translated containers and expression values. */
+export function same(left, right) {
+  if (left === right) return true;
+  if (left == null && sj.isNoMatch(right) || right == null && sj.isNoMatch(left)) return true;
+  if (left == null || right == null) return left == null && right == null;
+  if (Array.isArray(left) || Array.isArray(right)) return Array.isArray(left) && Array.isArray(right)
+    && left.length === right.length && left.every((value, i) => same(value, right[i]));
+  if (left instanceof Map || right instanceof Map) {
+    if (!(left instanceof Map && right instanceof Map) || left.size !== right.size) return false;
+    const remaining = [...right];
+    return [...left].every(([key, value]) => {
+      const at = remaining.findIndex(([other, item]) => same(key, other) && same(value, item));
+      if (at < 0) return false;
+      remaining.splice(at, 1);
+      return true;
+    });
+  }
+  if (left instanceof Set || right instanceof Set) {
+    if (!(left instanceof Set && right instanceof Set) || left.size !== right.size) return false;
+    const remaining = [...right];
+    return [...left].every(value => {
+      const at = remaining.findIndex(other => same(value, other));
+      if (at < 0) return false;
+      remaining.splice(at, 1);
+      return true;
+    });
+  }
+  if (typeof left.equals === 'function') {
+    try { return left.equals(right) === true; } catch { return false; }
+  }
+  if ((typeof left === 'number' || typeof left === 'bigint') && right instanceof sj.Expr) {
+    try { return sj.sympify(left).equals(right); } catch { return false; }
+  }
+  return false;
+}
+
 function exactNumber(value) {
   if (value instanceof sj.Rational) return value;
   if (!(value instanceof sj.Float) || value.mpf.exp < -10000n || value.mpf.exp > 10000n) return undefined;
@@ -20,7 +56,7 @@ function exactNumber(value) {
 /** Compare with an independently evaluated SymPy result, never a symjs snapshot. */
 export function agrees(value, expected) {
   switch (expected.kind) {
-    case 'none': return value === null || value === undefined;
+    case 'none': return value === null || value === undefined || sj.isNoMatch(value);
     case 'text': return value === expected.value;
     case 'function': return typeof value === 'function' && value.functionName === expected.value;
     case 'bool': return value === expected.value || display(value) === String(expected.value ? 'True' : 'False');

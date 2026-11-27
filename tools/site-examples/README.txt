@@ -37,8 +37,14 @@ Inspect one failure:
   node tools/site-examples/replay.mjs --list eigenvals
   node tools/site-examples/replay.mjs 5
 
+Replay uses the latest reviewed translation when its source and Python example
+match the original record. Add --original to inspect the original translation.
+To refresh only one downloaded source without running the whole extraction:
+  python3 -B tools/site-examples/extract.py --source gochikika
+
 Check the comparison helper (after building the library):
   node --test tools/site-examples/check.test.mjs
+  python3 -B -m unittest discover -s tools/site-examples -p test_extract.py
 
 The comparison helper uses exact structure, exact binary rational conversion,
 or symbolic simplification to zero. It does not accept sampled numerical

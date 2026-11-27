@@ -27,7 +27,7 @@ for (let i = 0; i < 100; i++) {
     '// SymPy reference: 1.14.0. Source HTML hashes: sources.json.',
     ...urls.map(url => `// Source: ${url}`),
     "import * as sj from '../packages/symjs/dist/index.js';",
-    "import { suite } from './_support/check.mjs';",
+    "import { suite, same } from './_support/check.mjs';",
     `const { check, finish } = suite(${JSON.stringify(name)});`, '',
   ];
   for (const [index, item] of cases.entries()) {

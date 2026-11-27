@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import * as sj from '../../packages/symjs/dist/index.js';
-import { agrees, display } from './support/check.mjs';
+import { agrees, display, same } from './support/check.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const rows = JSON.parse(fs.readFileSync(path.join(root, 'examples/failures.json'), 'utf8')).cases;
@@ -16,9 +16,14 @@ if (argument === '--list' || argument === undefined) {
   const index = Number(argument);
   const item = rows[index];
   if (!Number.isInteger(index) || !item) throw new Error('Specify an index from --list');
-  console.log(item.source, '\nPython:', item.python, '\nJavaScript:\n', item.setup, '\n', item.javascript);
+  const reviewFile = path.join(root, 'examples/failure-review.json');
+  const reviewed = !process.argv.includes('--original') && fs.existsSync(reviewFile)
+    ? JSON.parse(fs.readFileSync(reviewFile, 'utf8')).results.find(row => row.index === index && row.source === item.source && row.python === item.python) : undefined;
+  const setup = reviewed?.setup ?? item.setup;
+  const javascript = reviewed?.javascript ?? item.javascript;
+  console.log(item.source, '\nPython:', item.python, '\nTranslation:', reviewed ? 'latest reviewed input' : 'original input', '\nJavaScript:\n', setup, '\n', javascript);
   try {
-    const value = new vm.Script(`(() => { ${item.setup}\nreturn ${item.javascript}; })()`).runInNewContext({ sj, Map, Set }, { timeout: 1000 });
+    const value = new vm.Script(`(() => { ${setup}\nreturn ${javascript}; })()`).runInNewContext({ sj, Map, Set, same }, { timeout: 1000 });
     const passed = new vm.Script('agrees(value, expected)').runInNewContext({ agrees, value, expected: item.expected }, { timeout: 1000 });
     console.log('Actual:', display(value));
     console.log('Expected:', JSON.stringify(item.expected));
