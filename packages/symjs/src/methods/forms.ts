@@ -112,6 +112,11 @@ declare module '../core/nodes' {
   }
   interface Expr {
       /**
+       * The method form of {@link fdiff}, with this object as the first argument.
+       * @see SymPy `sympy.core.function.Function.fdiff`
+       */
+      fdiff(...args: Rest<typeof fn_fdiff>): ReturnType<typeof fn_fdiff>;
+      /**
        * The method form of {@link apart}, with this object as the first argument.
        * @see SymPy `sympy.core.expr.Expr.apart`
        */
@@ -1049,6 +1054,7 @@ defineMethods(Derivative, {
 });
 defineMethods(Expr, {
   apart: fn_apart,
+  fdiff: fn_fdiff,
   argsCnc: fn_argsCnc,
   asBaseExp: fn_asBaseExp,
   asCoeffExponent: fn_asCoeffExponent,

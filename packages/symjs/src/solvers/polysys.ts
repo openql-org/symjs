@@ -7,7 +7,7 @@
  */
 
 import { NoMatch, NoMatchResult } from '../core/truth';
-import { NotImplementedError } from '../core/errors';
+import { NotImplementedError, SolveFailed } from '../core/errors';
 import type { ExprLike } from '../core/nodes';
 import { Sym } from '../core/nodes';
 import { Dummy, Expr, Pow, Rational, S } from '../core/nodes';
@@ -139,6 +139,7 @@ export function solveGeneric(polys: readonly Poly[], gens: readonly Sym[]): Expr
  * @param gens - The ordered polynomial generators.
  * @returns The solution tuples in generator order.
  * @throws RangeError when the input does not consist of two biquadratics in two generators.
+ * @throws SolveFailed when the system does not have finitely many solutions given by a Groebner basis of two polynomials.
  * @see SymPy `sympy.solvers.polysys.solve_biquadratic`
  * @example
  * ```ts
@@ -150,6 +151,10 @@ export function solveGeneric(polys: readonly Poly[], gens: readonly Sym[]): Expr
  */
 export function solveBiquadratic(f: Poly, g: Poly, gens: readonly Sym[]): Expr[][] {
   if (gens.length !== 2 || [f, g].some((p) => gens.some((x) => Poly.from(p.asExpr(), gens).degree(x) > 2))) throw new RangeError('solveBiquadratic: two generators and biquadratic polynomials required');
+  const basis = [...groebner([f.asExpr(), g.asExpr()], [...gens]).exprs].map((e) => Poly.from(e, gens));
+  if (basis.length === 1 && first(basis).isGround) return [];
+  if (basis.length !== 2) throw new SolveFailed('solveBiquadratic: the Groebner basis does not have two polynomials');
+  if (!first(basis).gcd(last(basis)).isGround) throw new SolveFailed('solveBiquadratic: the system is not zero-dimensional');
   // SymPy 1.14's low-level routine can mix Poly.gens with opt.gens and return
   // tuples that do not satisfy either equation. Rebuild by expression in gens.
   return solveGeneric([f, g], gens);

@@ -10,6 +10,7 @@ import type { ExprLike } from './nodes';
 import { Dummy, Expr, ExtensionExpr, Sym, impl } from './nodes';
 import { sympify } from './ops';
 import { at } from './guard';
+import { BadArgumentsError, BadSignatureError } from './errors';
 
 /** Lambda(variables, expr): args are [...variables, expr]. */
 export class LambdaNode extends ExtensionExpr {
@@ -114,7 +115,7 @@ export class LambdaNode extends ExtensionExpr {
    *
    * @param args - The argument values in signature order.
    * @returns The function body with the arguments substituted.
-   * @throws TypeError when the argument count or tuple structure does not match the signature.
+   * @throws BadArgumentsError when the argument count or tuple structure does not match the signature.
    * @see SymPy `sympy.core.function.Lambda.__call__`
    * @example
    * ```ts
@@ -126,11 +127,11 @@ export class LambdaNode extends ExtensionExpr {
    */
   call(...args: ExprLike[]): Expr {
     const vs = this.args.slice(0, -1);
-    if (args.length !== vs.length) throw new TypeError(`Lambda takes ${vs.length} arguments (${args.length} given)`);
+    if (args.length !== vs.length) throw new BadArgumentsError(`Lambda takes ${vs.length} arguments (${args.length} given)`);
     const pairs: [Expr, Expr][] = [];
     const bind = (v: Expr, value: Expr): void => {
       if (v instanceof ExtensionExpr && v.name === 'Tuple') {
-        if (!(value instanceof ExtensionExpr && value.name === 'Tuple') || value.args.length !== v.args.length) throw new TypeError('Lambda argument does not match its tuple signature');
+        if (!(value instanceof ExtensionExpr && value.name === 'Tuple') || value.args.length !== v.args.length) throw new BadArgumentsError('Lambda argument does not match its tuple signature');
         v.args.forEach((item, i) => bind(item, at(value.args, i)));
       } else pairs.push([v, value]);
     };
@@ -139,14 +140,34 @@ export class LambdaNode extends ExtensionExpr {
   }
 }
 
+/** The symbol-like nodes a Lambda signature may hold besides symbols (SymPy `is_symbol`). */
+const SIGNATURE_NODES = new Set(['Indexed', 'IndexedBase', 'MatrixSymbol', 'ArraySymbol']);
+
+/** Checks a Lambda signature: symbols and tuples of them, each symbol once (SymPy `_check_signature`). */
+function checkSignature(variables: readonly unknown[]): void {
+  const seen = new Set<string>();
+  const check = (v: unknown): void => {
+    if (v instanceof ExtensionExpr && v.name === 'Tuple') {
+      v.args.forEach(check);
+      return;
+    }
+    if (!(v instanceof Sym || (v instanceof ExtensionExpr && SIGNATURE_NODES.has(v.name)))) throw new BadSignatureError(`Lambda signature should be only tuples and symbols, not ${String(v)}`);
+    if (seen.has(v.key)) throw new BadSignatureError(`Duplicate symbol ${v.toString()}`);
+    seen.add(v.key);
+  };
+  variables.forEach(check);
+}
+
 /**
  * Constructs a symbolic function with the given variable or array of variables and body `expr`.
  *
+ * @throws BadSignatureError when the variables are not symbols and tuples of symbols, or repeat a symbol.
  * @see SymPy `sympy.core.function.Lambda`
  */
 export function Lambda(variables: Expr | readonly Expr[], expr: ExprLike): LambdaNode {
-  const vs = variables instanceof Expr ? [variables] : variables;
-  return new LambdaNode([...vs, sympify(expr)]);
+  const vs: readonly unknown[] = variables instanceof Expr ? [variables] : Array.isArray(variables) ? variables : [variables];
+  checkSignature(vs);
+  return new LambdaNode([...(variables instanceof Expr ? [variables] : variables), sympify(expr)]);
 }
 
 /**

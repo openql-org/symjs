@@ -1682,9 +1682,11 @@ export class Dummy extends Sym {
    * @param name - The symbolic name.
    * @param assumptions - The facts to attach to the symbol.
    * @param index - The unique identifier for this dummy.
+   * @throws TypeError when an index is given without a name.
    */
-  constructor(name = 'Dummy', assumptions: Assumptions = {}, index?: number) {
-    super(name, assumptions);
+  constructor(name?: string, assumptions: Assumptions = {}, index?: number) {
+    if (index !== undefined && name === undefined) throw new TypeError('Dummy: an index requires a name');
+    super(name ?? 'Dummy', assumptions);
     this.dummyIndex = index ?? ++Dummy.counter;
   }
   /** The symbol name prefixed with an underscore. */

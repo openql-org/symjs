@@ -5,6 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { FactRules, deduceAllFacts } from '../../src/core/facts';
+import { InconsistentAssumptions, Sym } from '../../src';
 
 const sorted = (m: Map<string, boolean>): [string, boolean][] => [...m].sort(([a], [b]) => (a < b ? -1 : 1));
 
@@ -20,7 +21,9 @@ describe('deduceAllFacts (SymPy FactKB.deduce_all_facts)', () => {
     expect(deduceAllFacts({ prime: true }).get('composite')).toBe(false);
   });
   it('contradicting facts throw (SymPy InconsistentAssumptions)', () => {
+    expect(() => deduceAllFacts({ positive: true, negative: true })).toThrow(InconsistentAssumptions);
     expect(() => deduceAllFacts({ positive: true, negative: true })).toThrow(RangeError);
+    expect(() => new Sym('x', { real: true, imaginary: true })).toThrow(InconsistentAssumptions);
   });
   it('a fact implied by another one given with it', () => {
     expect(deduceAllFacts({ positive: true, real: true }).get('nonzero')).toBe(true);
