@@ -2042,14 +2042,16 @@ def uncollected_doctests(mod, finder):
         tree = ast.parse(inspect.getsource(mod))
     except (OSError, TypeError, SyntaxError):
         return []
-    collected = {inspect.cleandoc(t.docstring) for t in finder.find(mod) if t.docstring}
+    # a docstring counts as collected when its examples are (a generated docstring can differ in its text)
+    collected = {(ex.source, ex.want) for t in finder.find(mod) for ex in t.examples}
     parser = doctest.DocTestParser()
     out = []
     for node in ast.walk(tree):
         if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         doc = ast.get_docstring(node) or ""
-        if not doc or doc in collected or not any(ex.want.strip() for ex in parser.get_examples(doc)):
+        examples = parser.get_examples(doc) if doc else []
+        if not any(ex.want.strip() for ex in examples) or all((ex.source, ex.want) in collected for ex in examples):
             continue
         out.append(parser.get_doctest(doc, {}, f"{mod.__name__}.{node.name}", getattr(mod, "__file__", None), node.lineno))
     return out
@@ -2082,17 +2084,25 @@ def main(dst, baseline_path=None, refresh=False, only=()):
         extraction["reasons"][reason] = extraction["reasons"].get(reason, 0) + 1
         if ex.want.strip():
             extraction["omitted"].append({"module": modname, "src": ex.source.strip(), "reason": reason})
-    for modname, category in MODULES.items():
-        if category not in categories:
-            continue
-        if ONLY and not any(modname.startswith(m) for m in ONLY):
-            continue
-        try:
-            mod = importlib.import_module(modname)
-        except Exception:
-            continue
+    def doctests():
+        # The examples DocTestFinder misses run after every collected one: SymPy's doctests do not run
+        # them, and some change global state (AssocOpDispatcher registers an Add handler).
+        uncollected = []
+        for modname, category in MODULES.items():
+            if category not in categories:
+                continue
+            if ONLY and not any(modname.startswith(m) for m in ONLY):
+                continue
+            try:
+                mod = importlib.import_module(modname)
+            except Exception:
+                continue
+            yield modname, category, mod, finder.find(mod)
+            uncollected.append((modname, category, mod, uncollected_doctests(mod, finder)))
+        yield from (item for item in uncollected if item[3])
+    for modname, category, mod, tests in doctests():
         extra_public = subpackage_public(modname)
-        for test in finder.find(mod) + uncollected_doctests(mod, finder):
+        for test in tests:
             # randomized algorithms (Schreier-Sims, random group elements) give reproducible receivers
             random.seed(0)
             sympy.core.random.seed(0)

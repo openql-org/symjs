@@ -1694,6 +1694,41 @@
    "module": "sympy.core.logic",
    "src": "bool(x), bool(None)",
    "reason": "non-call-expression"
+  },
+  {
+   "module": "sympy.core.operations",
+   "src": "add(a, b) == NewAdd(a, b)",
+   "reason": "non-call-expression"
+  },
+  {
+   "module": "sympy.core.kind",
+   "src": "Mul._kind_dispatcher(NumberKind, NumberKind)",
+   "reason": "reference-exception"
+  },
+  {
+   "module": "sympy.core.kind",
+   "src": "Mul._kind_dispatcher(NumberKind, UndefinedKind)",
+   "reason": "reference-exception"
+  },
+  {
+   "module": "sympy.core.kind",
+   "src": "Mul._kind_dispatcher(UndefinedKind, NumberKind)",
+   "reason": "reference-exception"
+  },
+  {
+   "module": "sympy.core.kind",
+   "src": "Mul._kind_dispatcher(NumberKind, UndefinedKind, NumberKind)",
+   "reason": "reference-exception"
+  },
+  {
+   "module": "sympy.core.kind",
+   "src": "Mul._kind_dispatcher(MatrixKind(NumberKind), NumberKind)",
+   "reason": "reference-exception"
+  },
+  {
+   "module": "sympy.core.kind",
+   "src": "Mul._kind_dispatcher(MatrixKind(NumberKind), MatrixKind(UndefinedKind))",
+   "reason": "reference-exception"
   }
  ],
  "preservedReferences": []
