@@ -883,22 +883,22 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const [aa, ab, ac, ad, x, y, z] = symbols('aa ab ac ad x y z');
     expect(sympyStr([[aa, ab, ac, ad], [x, y, z]], 'ttt')).toBe('((aa, ab, ac, ad), (x, y, z))');
   });
-  it.fails("test_symbols:328", () => {
+  it("test_symbols:328", () => {
     expect(() => expandSymbolNames(':')).toThrow(RangeError);
   });
-  it.fails("test_symbols:329", () => {
+  it("test_symbols:329", () => {
     expect(() => expandSymbolNames('a:')).toThrow(RangeError);
   });
-  it.fails("test_symbols:330", () => {
+  it("test_symbols:330", () => {
     expect(() => expandSymbolNames('::')).toThrow(RangeError);
   });
-  it.fails("test_symbols:331", () => {
+  it("test_symbols:331", () => {
     expect(() => expandSymbolNames('a::')).toThrow(RangeError);
   });
-  it.fails("test_symbols:332", () => {
+  it("test_symbols:332", () => {
     expect(() => expandSymbolNames(':a:')).toThrow(RangeError);
   });
-  it.fails("test_symbols:333", () => {
+  it("test_symbols:333", () => {
     expect(() => expandSymbolNames('::a')).toThrow(RangeError);
   });
   // the generated test does not reproduce the replay

@@ -36,8 +36,8 @@ describe('rationalFromFloat / rationalFromString', () => {
       '3',
       '2000',
     ]);
-    expect(() => sj.rationalFromString('abc')).toThrow(SyntaxError);
-    expect(() => sj.rationalFromString('.')).toThrow(SyntaxError);
+    expect(() => sj.rationalFromString('abc')).toThrow(TypeError);
+    expect(() => sj.rationalFromString('.')).toThrow(TypeError);
   });
 });
 
@@ -145,7 +145,7 @@ describe('number utilities', () => {
     expect(String(rationalFromString(' 1 2 / 3 0 '))).toBe('2/5');
   });
   it('rejects strings without digits', () => {
-    for (const t of ['', '.', '+', 'e5', '-.e3']) expect(() => rationalFromString(t)).toThrow(SyntaxError);
+    for (const t of ['', '.', '+', 'e5', '-.e3']) expect(() => rationalFromString(t)).toThrow(TypeError);
   });
   it('protects escaped separators from a private-use character in the name', () => {
     // symbols('a\\,b') is one symbol named 'a,b'

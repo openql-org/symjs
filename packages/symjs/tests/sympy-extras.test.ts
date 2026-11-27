@@ -231,7 +231,7 @@ describe('Expr helpers and base classes', () => {
     expect(s(sj.SymNumber('2/3'))).toBe('2/3');
     expect(s(sj.SymNumber('-7'))).toBe('-7');
     expect(s(sj.SymNumber('0.25'))).toBe('0.250000000000000');
-    expect(() => sj.SymNumber('abc')).toThrow(TypeError);
+    expect(() => sj.SymNumber('abc')).toThrow(RangeError);
     expect(() => sj.SymNumber(x)).toThrow(TypeError);
     expect(sj.Rational.of(1n) instanceof (sj.SymNumber as never)).toBe(true);
     expect(x instanceof (sj.SymNumber as never)).toBe(false);

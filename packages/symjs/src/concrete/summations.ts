@@ -927,7 +927,6 @@ export function reverseOrder(c: Concrete, ...which: (number | Sym)[]): Expr {
   return new Concrete(c.kind2, [f, ...lims.flat()]);
 }
 
-
 const isNegOo = (e: Expr) => e instanceof Special && e.name === '-oo';
 const isFiniteBound = (e: Expr) => !(e instanceof Special);
 
@@ -1085,7 +1084,8 @@ export function sumIsAbsolutelyConvergent(c: Concrete): boolean | undefined {
  */
 export function eulerMaclaurin(sum: Concrete, mIn = 0, n = 0, eps = 0): [Expr, Expr] {
   let m = mIn;
-  if (!(sum instanceof Concrete) || sum.limits.length !== 1) throw new TypeError('euler_maclaurin: a Sum with one limit expected');
+  if (!(sum instanceof Concrete)) throw new TypeError('euler_maclaurin: expected a Sum');
+  if (sum.limits.length !== 1) throw new RangeError('euler_maclaurin: a Sum with one limit expected');
   let f = sum.function;
   const [i0, a0, b0] = first(sum.limits);
   const i = cast(i0, Sym, 'limit variable');

@@ -235,6 +235,8 @@ describe('fdiff', () => {
   // SymPy Function.fdiff(argindex)
   it('is a method of function applications and throws ArgumentIndexError outside the arguments', () => {
     const [n, a, b] = sj.symbols('n a b');
+    expect(sj.exp(x).fdiff()).toEqual(sj.exp(x));
+    expect(() => sj.exp(x).fdiff(2)).toThrow(sj.ArgumentIndexError);
     expect(String(sj.sin(x).fdiff())).toBe('cos(x)');
     expect(String(f(x, y).fdiff(2))).toBe(String(sj.fdiff(f(x, y), 2)));
     expect(() => sj.fdiff(sj.jacobi(n, a, b, x), 5)).toThrow(sj.ArgumentIndexError);
@@ -394,4 +396,9 @@ it('preserves mixed partials with dependent arguments through evaluation', () =>
   expect(mixed.equals(sj.diff(sj.diff(expr, g), x))).toBe(true);
   expect(mixed.equals(sj.doit(sj.derivative(expr, [[x, 1], [g, 1]])))).toBe(true);
   expect(String(mixed)).toContain('Subs(');
+});
+
+it('differentiates an independent expression a positive symbolic number of times', () => {
+  const order = sj.symbol('n', { integer: true, positive: true });
+  expect(sj.diff(5, [x, order])).toBe(sj.S.Zero);
 });

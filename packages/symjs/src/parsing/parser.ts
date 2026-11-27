@@ -67,6 +67,8 @@ export interface ParseOptions {
  */
 export type ParseTransformation = 'implicitMultiplication' | 'implicitApplication' | 'functionExponentiation' | 'splitSymbols';
 
+const missingProduct = 'implicit multiplication is not supported; use *';
+
 type Token =
   | { t: 'num'; v: string; pos: number }
   | { t: 'name'; v: string; pos: number }
@@ -87,7 +89,7 @@ function repeatingDecimal(s: string): Rational {
 }
 
 function tokenize(src: string, offset: number, out: Token[]): void {
-  const re = /\s*(?:((?:\d(?:_?\d)*)?\.(?:\d(?:_?\d)*)?\[\d(?:_?\d)*\])|((?:\d(?:_?\d)*(?:\.(?:\d(?:_?\d)*)?)?(?:[eE][+-]?\d(?:_?\d)*)?|\.\d(?:_?\d)*(?:[eE][+-]?\d(?:_?\d)*)?)(?:[jJ](?![A-Za-z0-9_]))?)|([A-Za-z_Ͱ-Ͽ][A-Za-z0-9_Ͱ-Ͽ']*)|(\*\*|<=|>=|==|!=|!+|[-+*/^(),&|~<>=])|(?:'([^']*)'|"([^"]*)"))/y;
+  const re = /\s*(?:((?:\d(?:_?\d)*)?\.(?:\d(?:_?\d)*)?\[\d(?:_?\d)*\])|((?:0[xX][\da-fA-F](?:_?[\da-fA-F])*|\d(?:_?\d)*(?:\.(?:\d(?:_?\d)*)?)?(?:[eE][+-]?\d(?:_?\d)*)?|\.\d(?:_?\d)*(?:[eE][+-]?\d(?:_?\d)*)?)(?:[jJ](?![A-Za-z0-9_]))?)|([A-Za-z_Ͱ-Ͽ][A-Za-z0-9_Ͱ-Ͽ']*)|(\*\*|<=|>=|==|!=|!+|[-+*/^(),&|~<>=[\]])|(?:'([^']*)'|"([^"]*)"))/y;
   let i = 0;
   while (i < src.length) {
     if (/^\s*$/.test(src.slice(i))) return;
@@ -525,7 +527,7 @@ function parseNumber(s: string): Expr {
   if (/[jJ]$/.test(s)) return mul(parseNumber(s.slice(0, -1)), S.I);
   // Python digit separators: 123_456
   if (s.includes('_')) return parseNumber(s.replaceAll('_', ''));
-  if (/^\d+$/.test(s)) return Rational.of(BigInt(s));
+  if (/^(?:\d+|0x[\da-f]+)$/i.test(s)) return Rational.of(BigInt(s));
   // SymPy auto_number: Float(s), with at least 15 digits or as many as written
   return float(s);
 }
@@ -572,6 +574,14 @@ class Parser {
     const t = this.peek();
     return t.t === 'op' && t.v === v;
   }
+  private isKeyword(name: string): boolean {
+    const token = this.peek();
+    return token.t === 'name' && token.v === name;
+  }
+  private expectKeyword(name: string): void {
+    if (!this.isKeyword(name)) throw new SyntaxError(`Expected '${name}' at ${this.peek().pos}`);
+    this.next();
+  }
   private expect(v: string): void {
     const t = this.next();
     if (t.t !== 'op' || t.v !== v) throw new SyntaxError(`Expected '${v}' at ${t.pos}`);
@@ -604,7 +614,7 @@ class Parser {
     const e = this.equation();
     const t = this.peek();
     if (t.t !== 'end') {
-      const hint = t.t === 'name' || t.t === 'num' || (t.t === 'op' && t.v === '(') || t.t === 'value' ? ' (implicit multiplication is not supported; use *)' : '';
+      const hint = t.t === 'name' || t.t === 'num' || (t.t === 'op' && t.v === '(') || t.t === 'value' ? ` (${missingProduct})` : '';
       throw new SyntaxError(`Unexpected token at ${t.pos}${hint}`);
     }
     return e;
@@ -675,6 +685,14 @@ class Parser {
       else rels.push(rel(op, lhs, rhs));
       lhs = rhs;
     }
+    const next = this.peek();
+    if (this.raw && next.t === 'name' && ['is', 'in', 'not'].includes(next.v)) {
+      this.next();
+      if (next.v === 'not') this.expectKeyword('in');
+      else if (next.v === 'is' && this.isKeyword('not')) this.next();
+      this.sum();
+      throw new RangeError('Membership and identity comparisons cannot be held unevaluated');
+    }
     if (rels.length <= 1) return rels[0] ?? lhs;
     if (this.raw) return new BoolOp('And', rels);
     // Python evaluates a chain with the truth value of each comparison
@@ -734,6 +752,19 @@ class Parser {
 
   private power(): Expr {
     const base = this.factorials(this.atom());
+    if (this.isOp('[')) {
+      this.next();
+      // A list can itself be used as an index, e.g. 0.1[[1]].
+      const list = this.isOp('[');
+      if (list) this.next();
+      this.equation();
+      if (list) this.expect(']');
+      this.expect(']');
+      throw new TypeError(`${String(base)} is not subscriptable`);
+    }
+    if (base.isNumber && !this.enabled('implicitMultiplication') && (this.isOp('(') || this.peek().t === 'value')) {
+      throw new TypeError(`${String(base)} is not callable (${missingProduct})`);
+    }
     if ((this.isOp('^') && this.opts.convertXor !== false) || this.isOp('**')) {
       this.next();
       return this.pow2(base, this.unary());

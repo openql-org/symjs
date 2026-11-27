@@ -2209,7 +2209,7 @@ describe("sympy/core/tests/test_function.py", () => {
   //   assert f.name == 'f'
   //   => f
   it.todo("test_issue_15360:1384");
-  it.fails("test_issue_15947:1390", () => {
+  it("test_issue_15947:1390", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new AppliedUndef('f', [x]).diff(SymFunction('f', {}))).toThrow(TypeError);

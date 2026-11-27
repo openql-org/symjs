@@ -281,7 +281,7 @@ describe('results that differ from SymPy 1.14', () => {
     ["sj.series(P('oo*x'), x, 0, 2)", () => sj.series(P('oo*x'), x, 0, 2), "oo", "oo"],
     ["sj.series(P('oo*x'), x, 0, 2, '-')", () => sj.series(P('oo*x'), x, 0, 2, '-'), "-oo", "-oo"],
     // SymPy raises PoleError
-    ["sj.series(P('sin(1/x)'), x, 0, 3)", () => sj.series(P('sin(1/x)'), x, 0, 3), "ERR SeriesError: essential singularity", "ERR PoleError"],
+    ["sj.series(P('sin(1/x)'), x, 0, 3)", () => sj.series(P('sin(1/x)'), x, 0, 3), "ERR PoleError: essential singularity", "ERR PoleError"],
     // an expression that is 0 (SymPy does not finish)
     ["sj.leadterm(P('sin(x)**2 + cos(x)**2 - 1'), x)", () => sj.leadterm(P('sin(x)**2 + cos(x)**2 - 1'), x), "ERR SeriesError: leading term not found", "TIMEOUT"],
     // no Order term: NoMatch (SymPy None)
@@ -445,7 +445,6 @@ describe("series: SymPy 1.14 test_series cases", () => {
   });
 });
 
-
 describe('series at infinity and aseries', () => {
   it('match SymPy', async () => {
     const { series, aseries, oo } = await import('../../src');
@@ -568,7 +567,7 @@ it('carries formal logarithms through directional leading terms', () => {
   const p = new sj.Sym('p');
   expect(sj.sstr(sj.asLeadingTerm(sj.parse('log(-2*x)'), x, { cdir: -1, logx: p }))).toBe('p + log(2) - I*pi');
   expect(sj.sstr(sj.asLeadingTerm(sj.parse('log(-2*x)'), x, { cdir: 1, logx: p }))).toBe('p + log(2) + I*pi');
-  expect(() => sj.asLeadingTerm(sj.arg(x), x, { cdir: sj.S.I })).toThrow(sj.NotImplementedError);
+  expect(() => sj.asLeadingTerm(sj.arg(x), x, { cdir: sj.S.I })).toThrow(sj.PoleError);
 });
 
 it('registers the leading-term dispatcher used by expression extensions', async () => {
@@ -609,7 +608,6 @@ it('normalises multivariate orders whose exponents vanish at 0 like SymPy', () =
   expect(String(sj.add(x, sj.O(sj.pow(x, y))))).toBe('O(1, x, y)');
 });
 
-
 it('compares algebraic growth without losing logarithms or mixed directions', () => {
   const [x, y] = sj.symbols('x y');
   const mixed = new sj.Order([sj.mul(x, sj.pow(y, -1)), x, y, sj.S.Zero]);
@@ -619,7 +617,6 @@ it('compares algebraic growth without losing logarithms or mixed directions', ()
   expect((sj.O(sj.pow(x, -1), x, sj.oo) as sj.Order).contains(sj.pow(x, -2))).toBe(true);
   expect((sj.O(sj.pow(x, -1), x, sj.neg(sj.oo)) as sj.Order).contains(sj.pow(x, -2))).toBe(true);
 });
-
 
 it('handles empty orders and inconsistent algebraic and logarithmic growth', () => {
   const [x, y] = sj.symbols('x y');
@@ -772,7 +769,6 @@ it('selects infinity series by the argument direction and valuation', () => {
   expect(String(series(sj.fn('erfc', [sj.neg(x)], { evaluate: false }), x, sj.oo))).toBe('2 + O(x**(-6), (x, oo))');
 });
 
-
 it('expands special functions on the positive and negative real rays', () => {
   const expand = (source: string, n: number, point: sj.Expr = sj.oo) => String(series(P(source), x, point, n));
   expect(expand('lowergamma(x,2)', 3)).toBe('2**x*(1 + 2/(x + 1))*exp(-2)/x + O(exp(x*log(2))/x**3, (x, oo))');
@@ -822,8 +818,8 @@ it('expands gamma, exponential integrals and oscillatory integrals at infinity',
     ['Si(x)', sj.oo, 3, '-(x**(-2) + O(x**(-3), (x, oo)))*sin(x) - (1/x + O(x**(-3), (x, oo)))*cos(x) + pi/2'],
     ['Li(x)', sj.S.Zero, 2, 'x*(1/log(x) + 1 + O(log(x)**(-2)))/log(x) - li(2)'],
   ] as const) expect(String(series(P(f), x, point, n))).toBe(expected);
-  expect(() => series(P('lowergamma(x,2)'), x, sj.S.NegativeInfinity, 2)).toThrow(sj.NotImplementedError);
-  expect(() => series(P('lowergamma(y,x)'), x, sj.oo, 2)).toThrow(sj.NotImplementedError);
+  expect(() => series(P('lowergamma(x,2)'), x, sj.S.NegativeInfinity, 2)).toThrow(sj.PoleError);
+  expect(() => series(P('lowergamma(y,x)'), x, sj.oo, 2)).toThrow(sj.PoleError);
   expect(() => series(P('lowergamma(x,x)'), x, sj.oo, 2)).toThrow(sj.NotImplementedError);
   expect(String(sj.taylorTerm(P('fresnelc(x)'), 1, x))).toBe('-pi**2*x**5/40');
 });
@@ -880,7 +876,7 @@ it('expands exponential and oscillatory series at infinity', () => {
     ['Ci(-x)', '-(x**(-2) + O(x**(-3), (x, oo)))*cos(x) - (-1/x + O(x**(-3), (x, oo)))*sin(x) + I*pi'],
   ] as const;
   for (const [input, expected] of cases) expect(String(series(P(input), x, sj.oo, 3))).toBe(expected);
-  expect(() => series(P('lowergamma(x, 2)'), x, sj.S.NegativeInfinity, 3)).toThrow(sj.NotImplementedError);
+  expect(() => series(P('lowergamma(x, 2)'), x, sj.S.NegativeInfinity, 3)).toThrow(sj.PoleError);
 });
 
 it('composes local logarithmic and Bessel series', () => {
@@ -911,7 +907,7 @@ it('finds the leading Bessel and error terms on the given ray', () => {
 });
 
 it('keeps an unresolved argument branch as a leading-term error', () => {
-  expect(() => sj.asLeadingTerm(P('arg(x + I)'), x, { cdir: 1 })).toThrow(sj.NotImplementedError);
+  expect(() => sj.asLeadingTerm(P('arg(x + I)'), x, { cdir: 1 })).toThrow(sj.PoleError);
 });
 
 it('keeps the Bessel I phase on the negative argument ray', () => {
@@ -957,7 +953,7 @@ it('recognizes constant phase and independent symbolic logarithms', () => {
 
 it('retains an explicit failure for unsupported generalized power expansions', () => {
   for (const source of [
-    '(1+x**sqrt(2))**y', '1/(x+x**sqrt(2)+x**sqrt(3))', 'log(-x+x**sqrt(2))',
+    '1/(x**a + x)', '(1+x**sqrt(2))**y', '1/(x+x**sqrt(2)+x**sqrt(3))', 'log(-x+x**sqrt(2))',
     'log(x**sqrt(2))+x**sqrt(3)', '(x**sqrt(2)+x**(sqrt(2)+1/10000000))**(-1)',
     '(x**sqrt(2)+x**(sqrt(2)+log(4)-2*log(2)))**(-1)',
     '1/(1+x**(1+sqrt(2)-14142135623731/10000000000000))',
@@ -1004,4 +1000,14 @@ it('collects noncommuting products in each Taylor coefficient', () => {
   const a = symbol('a', { commutative: false }), b = symbol('b', { commutative: false }), x = symbol('x');
   const f = parse('exp((a+b)*x)-exp(a*x)*exp(b*x)', { symbols: [a, b, x] });
   expect(String(series(f, x, 0, 3))).toBe('x**2*(-a*b/2 + b*a/2) + O(x**3)');
+});
+
+it('applies explicit and default expansion options in either series signature', () => {
+  const f = P('1 + x');
+  expect(series(f, {}).equals(f)).toBe(true);
+  expect(series(f, x, {}).equals(f)).toBe(true);
+  const options = { x0: 1, n: 2, dir: '-' } as const;
+  expect(series(f, options).equals(series(f, x, 1, 2, '-'))).toBe(true);
+  expect(series(f, x, options).equals(series(f, x, 1, 2, '-'))).toBe(true);
+  expect(sj.aseries(P('1/x'), x, {}).equals(P('1/x'))).toBe(true);
 });

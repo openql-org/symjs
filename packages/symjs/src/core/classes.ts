@@ -26,7 +26,8 @@ function withInstanceCheck<F extends (...args: never[]) => unknown>(f: F, check:
  *
  * @param x - The argument of the function.
  * @returns The numeric expression.
- * @throws TypeError when the input cannot be converted to a number.
+ * @throws RangeError when a string does not represent a number.
+ * @throws TypeError when a symbolic argument is nonnumeric.
  * @see SymPy `sympy.core.numbers.Number`
  */
 export const SymNumber = /* @__PURE__ */ withInstanceCheck(
@@ -37,7 +38,7 @@ export const SymNumber = /* @__PURE__ */ withInstanceCheck(
       const m = /^([-+]?\d+)\/(\d+)$/.exec(t);
       if (m) return Rational.of(BigInt(at(m, 1)), BigInt(at(m, 2)));
       const v = globalThis.Number(t);
-      if (Number.isNaN(v)) throw new TypeError(`Number: cannot convert ${x}`);
+      if (Number.isNaN(v)) throw new RangeError(`Number: cannot convert ${x}`);
       return new Float(v);
     }
     const e = sympify(x);

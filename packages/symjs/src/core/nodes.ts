@@ -902,7 +902,8 @@ export abstract class Expr {
    * @returns The expression after the substitution.
    */
   subs(from: Expr | string, to: ExprLike): Expr;
-  subs(a: Substitution | Expr | string, b?: ExprLike): Expr {
+  subs(a: Substitution | Expr | string, b?: ExprLike, ...extra: never[]): Expr {
+    if (extra.length) throw new TypeError('subs expects a substitution or a pair of expressions');
     if (a instanceof Expr || typeof a === 'string') {
       if (b === undefined) throw new TypeError('subs(from, to) requires a replacement');
       return impl.subs(this, [[typeof a === 'string' ? new Sym(a) : a, b]]);

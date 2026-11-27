@@ -56,7 +56,7 @@ describe("sympy/series/tests/test_aseries.py", () => {
     const x = new Sym('x');
     expect(sympyStr(aseries(new Mul([fn('cos', [new Pow(E, new Mul([rational(-1), x]))], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x, 6, true))).toBe('exp(-4*x)*sin(x)/24 - exp(-2*x)*sin(x)/2 + sin(x) + O(exp(-6*x), (x, oo))');
   });
-  it.fails("test_hierarchical:55", () => {
+  it("test_hierarchical:55", () => {
     const x = new Sym('x');
     expect(() => aseries(new Mul([fn('cos', [new Pow(E, new Mul([rational(-1), x]))], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x, 6, false)).toThrow(PoleError);
   });
@@ -127,7 +127,7 @@ describe("sympy/series/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(getn(new Add([rational(1), x])))).toBe('None');
   });
-  it.fails("test_issue_5223:71", () => {
+  it("test_issue_5223:71", () => {
     const x = new Sym('x');
     expect(() => series(new Pow(new Pow(fn('sin', [x], { evaluate: false }), rational(-1)), oo), undefined, sympify(0), 6, '+', {})).toThrow(PoleError);
   });

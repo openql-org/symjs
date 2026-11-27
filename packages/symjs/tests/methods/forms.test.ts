@@ -5,7 +5,7 @@
 // function. Expected values are SymPy 1.14's.
 
 import { describe, expect, it } from 'vitest';
-import { FiniteSet, Interval, Matrix, ex, sstr, symbols } from '../../src';
+import { FiniteSet, Interval, Matrix, Poly, ex, sstr, symbols } from '../../src';
 
 const [x] = symbols('x');
 const s = (v: unknown): string => sstr(v as never);
@@ -48,4 +48,12 @@ describe('set methods', () => {
     // SymPy Set.complement(universe) is universe - self
     expect(s(Interval.of(0, 1).complement(Interval.of(0, 2)))).toBe('Interval.Lopen(1, 2)');
   });
+});
+
+it('dispatches numeric modular inverses and polynomial inverses', () => {
+  expect(String(ex`2.0`.invert(5))).toBe('0.500000000000000');
+  expect(String(ex`2/3`.invert(5))).toBe('3/2');
+  expect(String(ex`2`.invert(ex`x + 1`))).toBe('1/2');
+  expect(String(ex`2`.invert(Poly.from(ex`x + 1`, [x])))).toBe('1/2');
+  expect(String(x.invert(ex`x + 1`))).toBe('-1');
 });

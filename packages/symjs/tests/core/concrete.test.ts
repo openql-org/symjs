@@ -14,6 +14,10 @@ const sum = (fn: sj.ExprLike, ...l: [sj.Sym, sj.ExprLike, sj.ExprLike][]): Concr
 
 it('validates definite limits and accepts differentiable bound expressions', () => {
   const k = sj.symbol('k');
+  for (const build of [sj.Sum, sj.Product]) {
+    // @ts-expect-error A relation is an invalid limit at runtime.
+    expect(() => build(k, sj.Gt(k, 0))).toThrow(TypeError);
+  }
   expect(() => sj.Sum(1)).toThrow(RangeError);
   expect(() => sj.Product(1)).toThrow(RangeError);
   expect(() => sj.Sum(1, [sj.S.One, 0, 3])).toThrow('Invalid limit variable');

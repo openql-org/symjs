@@ -20,10 +20,11 @@ import { fdiff as fn_fdiff } from '../calculus/diff';
 import { doit as fn_doit } from '../calculus/doit';
 import { asFiniteDifference as fn_asFiniteDifference } from '../calculus/finitediff';
 import { UnevaluatedExpr } from '../core/classes';
+import { modInverse } from '../core/numberutils';
 import { inverse as fn_inverse } from '../core/inverse';
 import { argsCnc as fn_argsCnc, asCoeffAdd as fn_asCoeffAdd, asCoeffExponent as fn_asCoeffExponent, asCoefficientsDict as fn_asCoefficientsDict, asContentPrimitive as fn_asContentPrimitive, asDummy as fn_asDummy, asExpr as fn_asExpr, asIndependent as fn_asIndependent, asNumerDenom as fn_asNumerDenom, asPowersDict as fn_asPowersDict, asRealImag as fn_asRealImag, asTerms as fn_asTerms, asTwoTerms as fn_asTwoTerms, copy as fn_copy, isAlgebraicExpr as fn_isAlgebraicExpr, isConstant as fn_isConstant, isPolynomial as fn_isPolynomial, isRationalFunction as fn_isRationalFunction, normal as fn_normal, nseries as fn_nseries, primitive as fn_primitive, removeO as fn_removeO } from '../core/methods';
-import { Add, Derivative, Expr, Float, Integral, Limit, Mul, Order, Piecewise, Pow, Sym, Wild, WildFunction } from '../core/nodes';
-import { asBaseExp as fn_asBaseExp, couldExtractMinusSign as fn_couldExtractMinusSign } from '../core/ops';
+import { Add, Derivative, Expr, Float, isNum, Integral, Limit, Mul, Order, Piecewise, Pow, Sym, Wild, WildFunction } from '../core/nodes';
+import { sympify, asBaseExp as fn_asBaseExp, couldExtractMinusSign as fn_couldExtractMinusSign } from '../core/ops';
 import { asCoefficient as fn_asCoefficient, extractAdditively as fn_extractAdditively, extractMultiplicatively as fn_extractMultiplicatively, getO as fn_getO, isMeromorphic as fn_isMeromorphic, matches as fn_matches } from '../core/public';
 import { AppliedPredicate, refine as fn_refine, type Assumption } from '../core/refine';
 import { SubsNode } from '../core/subsnode';
@@ -44,7 +45,7 @@ import { epsilonEq as fn_epsilonEq } from '../numeric/comparison';
 import { nsimplify as fn_nsimplify } from '../numeric/nfloat';
 import { round as fn_round } from '../numeric/round';
 import { apart as fn_apart } from '../polys/partfrac';
-import { asPoly as fn_asPoly, invert as fn_invert } from '../polys/sympoly';
+import { Poly, asPoly as fn_asPoly, invert as fn_invert } from '../polys/sympoly';
 import { asOrderedFactors as fn_asOrderedFactors, asOrderedTerms as fn_asOrderedTerms, classKey as fn_classKey, sortKey as fn_sortKey } from '../printing/sortkey';
 import { fps as fn_fps, type FormalPowerSeries } from '../series/formal';
 import { fourierSeries as fn_fourierSeries, type FourierSeries } from '../series/fourier';
@@ -1136,7 +1137,13 @@ defineMethods(Expr, {
   gammasimp: fn_gammasimp,
   getO: fn_getO,
   getn: fn_getn,
-  invert: fn_invert,
+  invert: (self: Expr, other: Parameters<typeof fn_invert>[1], ...gens: Expr[]) => {
+    if (isNum(self) && !(other instanceof Poly)) {
+      const modulus = sympify(other);
+      if (modulus.isNumber) return modInverse(self, modulus);
+    }
+    return fn_invert(self, other, ...gens);
+  },
   isAlgebraicExpr: fn_isAlgebraicExpr,
   isConstant: fn_isConstant,
   isMeromorphic: fn_isMeromorphic,

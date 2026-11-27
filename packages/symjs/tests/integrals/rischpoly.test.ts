@@ -73,7 +73,7 @@ describe('KPoly', () => {
     expect(kCancel(P('1'), P('-t')).map(E)).toEqual(['-1', 't']);
     expect(fracIn(parse('(x + 1)/x*t'), x).map(E)).toEqual(['t*x + t', 'x']);
     expect(fracIn([P('t'), P('t + 1')], x).map(E)).toEqual(['t', 't + 1']);
-    expect(() => fracIn(parse('(x + 1)/log(x)*t'), x)).toThrow(PolynomialError);
+    expect(() => fracIn(parse('(x + 1)/log(x)*t'), x)).toThrow(RangeError);
   });
 });
 

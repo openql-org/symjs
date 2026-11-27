@@ -788,3 +788,26 @@ it('computes algebraic-field gcds and square-free norms', () => {
 it('prints finite-field ground elements with their modular representation', () => {
   expect(C.groundStr(sj.GF(3), sj.rational(2))).toBe('2 mod 3');
 });
+
+it('prints Gaussian coefficients in their ring and fraction field', () => {
+  const z = sj.symbol('z');
+  const numerator = sj.add(sj.mul(sj.add(1, sj.I), z), 2);
+  expect(String(new PolyRing([z], sj.ZZ_I).fromExpr(numerator))).toBe('(1 + 1*I)*z + (2 + 0*I)');
+  const field = new sj.FracField([z], sj.QQ_I);
+  expect(String(field.fromExpr(sj.add(1, sj.I).div(z)))).toBe('(1 + 1*I)/z');
+  expect(String(field.fromExpr(sj.sub(numerator, sj.add(2, sj.I)).div(z)))).toBe('((1 + 1*I)*z + (0 + -1*I))/z');
+});
+
+it('distinguishes ground expressions and generators over EX', () => {
+  const [a, z] = sj.symbols('a z');
+  const domain = EX.polyRing(z);
+  expect(C.groundStr(domain, a)).toBe('EX(a)');
+  expect(C.groundStr(domain, z)).toBe('z');
+});
+
+it('normalizes real-field factors by their maximum coefficient', () => {
+  const [r, g] = ring('x', RR) as [PolyRing, PolyElement];
+  const [coefficient, factors] = r.dupFactorList(g.mulGround(2).add(1));
+  expect(coefficient.toNumber()).toBe(2);
+  expect(factors.map(([p, n]) => [String(p), n])).toEqual([['x + 0.5', 1]]);
+});

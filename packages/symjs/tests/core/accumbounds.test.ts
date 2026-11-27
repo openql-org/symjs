@@ -38,7 +38,7 @@ describe('AccumBounds', () => {
     expect(s(sj.add(x, A(1, 2)))).toBe('x + AccumBounds(1, 2)');
     expect(s(A(2, 2))).toBe('2');
     expect(() => A(3, 1)).toThrow(RangeError);
-    expect(() => A(x, 1)).toThrow(TypeError);
+    expect(() => A(x, 1)).toThrow(RangeError);
   });
   it('properties and set operations', () => {
     const a = A(1, 3) as sj.AccumBoundsNode;
@@ -120,7 +120,7 @@ describe('AccumBounds (SymPy test_accumulationbounds)', () => {
   });
   it('rejects bounds that are not ordered real numbers', () => {
     expect(() => A(2, 1)).toThrow(RangeError);
-    expect(() => A(x, 1)).toThrow(TypeError);
+    expect(() => A(x, 1)).toThrow(RangeError);
     expect(s2(A(1, 1))).toBe('1');
   });
 });
@@ -168,8 +168,8 @@ it('raises positive intervals to interval powers and preserves unresolved negati
 it('validates real symbolic bounds and membership', () => {
   const r = sj.symbol('r', { real: true });
   expect(String(A(r, add(r, 1)))).toBe('AccumBounds(r, r + 1)');
-  expect(() => A(I, 1)).toThrow(TypeError);
-  expect(() => A(1, I)).toThrow(TypeError);
+  expect(() => A(I, 1)).toThrow(RangeError);
+  expect(() => A(1, I)).toThrow(RangeError);
   const bounds = new sj.AccumBoundsNode(S.Zero, S.One);
   expect(() => bounds.contains(I)).toThrow(TypeError);
   expect(() => bounds.contains(r)).toThrow();

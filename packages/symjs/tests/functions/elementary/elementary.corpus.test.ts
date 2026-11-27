@@ -898,7 +898,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   //   assert exp(A).has(exp)
   //   => True
   it.todo("test_exp_MatrixSymbol:225");
-  it.fails("test_exp_fdiff:230", () => {
+  it("test_exp_fdiff:230", () => {
     const x = new Sym('x');
     expect(() => new Pow(E, x).fdiff(2)).toThrow(ArgumentIndexError);
   });
@@ -4838,7 +4838,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('atanh', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('atanh(sin(x)/x)');
   });
-  it.fails("test_issue_25847:1526", () => {
+  it("test_issue_25847:1526", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('atanh', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -4846,7 +4846,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('asinh', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('log(1 + sqrt(2))');
   });
-  it.fails("test_issue_25847:1530", () => {
+  it("test_issue_25847:1530", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('asinh', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -4854,7 +4854,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('acosh', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('sqrt(3)*I*x/3');
   });
-  it.fails("test_issue_25847:1534", () => {
+  it("test_issue_25847:1534", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('acosh', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -4862,7 +4862,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('acoth', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('acoth(sin(x)/x)');
   });
-  it.fails("test_issue_25847:1538", () => {
+  it("test_issue_25847:1538", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('acoth', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -4870,7 +4870,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('asech', [new Mul([new Pow(x, rational(-1)), fn('sinh', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('sqrt(3)*I*x/3');
   });
-  it.fails("test_issue_25847:1542", () => {
+  it("test_issue_25847:1542", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('asech', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -4878,7 +4878,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('acsch', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('log(1 + sqrt(2))');
   });
-  it.fails("test_issue_25847:1546", () => {
+  it("test_issue_25847:1546", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('acsch', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -14721,7 +14721,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('atan', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('pi/4');
   });
-  it.fails("test_issue_25847:2203", () => {
+  it("test_issue_25847:2203", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('atan', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -14729,7 +14729,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('asin', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('pi/2');
   });
-  it.fails("test_issue_25847:2207", () => {
+  it("test_issue_25847:2207", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('asin', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -14737,7 +14737,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('acos', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('sqrt(3)*x/3');
   });
-  it.fails("test_issue_25847:2211", () => {
+  it("test_issue_25847:2211", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('acos', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -14745,7 +14745,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('acot', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('pi/4');
   });
-  it.fails("test_issue_25847:2215", () => {
+  it("test_issue_25847:2215", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('acot', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -14753,7 +14753,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('asec', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('sqrt(3)*I*x/3');
   });
-  it.fails("test_issue_25847:2219", () => {
+  it("test_issue_25847:2219", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('asec', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });
@@ -14761,7 +14761,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('acsc', [new Mul([new Pow(x, rational(-1)), fn('sin', [x], { evaluate: false })])], { evaluate: false }), x, {}))).toBe('pi/2');
   });
-  it.fails("test_issue_25847:2223", () => {
+  it("test_issue_25847:2223", () => {
     const x = new Sym('x');
     expect(() => asLeadingTerm(fn('acsc', [new Pow(E, new Pow(x, rational(-1)))], { evaluate: false }), x, {})).toThrow(PoleError);
   });

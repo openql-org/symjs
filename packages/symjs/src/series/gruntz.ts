@@ -230,6 +230,7 @@ export class Gruntz {
       const [s, expr] = this.mrv(last(e.args), x);
       return [s, new UndefFn(e.name, [first(e.args), expr])];
     }
+    if (e instanceof UndefFn) throw new RangeError(`Cannot calculate the most rapidly varying terms of ${e.toString()}`);
     throw new GruntzError(`cannot compute the mrv set of ${e.toString()}`);
   }
 

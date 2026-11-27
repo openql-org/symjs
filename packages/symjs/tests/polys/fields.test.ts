@@ -13,9 +13,15 @@ import { diff } from '../../src/calculus/diff';
 import { FracElement, FracField, field, sfield, vfield, xfield } from '../../src/polys/fields';
 import { QQ, ZZ } from '../../src/polys/domains';
 import { GF } from '../../src/polys/domains/finitefield';
-import { AlgebraicField } from '../../src';
+import { AlgebraicField, ZZ_I } from '../../src';
 import { PolyRing } from '../../src/polys/rings';
 import refs from './fields.references.json';
+
+it('prints the Gaussian unit in fraction denominators', () => {
+  const F = new FracField([new Sym('x')], ZZ_I);
+  expect(String(F.one)).toBe('(1 + 0*I)/(1 + 0*I)');
+  expect(String(F.fromExpr(parse('-I')))).toBe('(0 + -1*I)/(1 + 0*I)');
+});
 
 const p = parse;
 const F = new FracField('x y z');

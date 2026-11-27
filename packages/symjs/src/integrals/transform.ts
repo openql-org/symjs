@@ -166,7 +166,7 @@ export function principalValue(integral: Integral): Expr {
 export function asSum(integral: Integral, n: ExprLike, method: 'left' | 'right' | 'midpoint' | 'trapezoid' = 'midpoint', opts: { evaluate?: boolean } = {}): Expr {
   if (integral.integrand instanceof Integral) throw new NotImplementedError('as_sum: multidimensional integrals are not supported');
   const lim = integral.limits;
-  if (!lim) throw new TypeError('as_sum: a definite integral is required');
+  if (!lim) throw new RangeError('as_sum: a definite integral is required');
   const N = sympify(n);
   const [a, b] = lim;
   if (fact(a, 'finite') === false || fact(b, 'finite') === false) throw new RangeError('as_sum: a finite interval is required');

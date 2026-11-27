@@ -399,7 +399,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_imaginary_unit:7712", () => {
+  it("test_imaginary_unit:7712", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => pretty(I, { imaginaryUnit: I })).toThrow(TypeError);
   });

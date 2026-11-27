@@ -907,7 +907,11 @@ export function decodeMorse(msg: string, sep = '|', mapping: ReadonlyMap<string,
     .map((w) =>
       w
         .split(sep)
-        .map((c) => getOrThrow(mapping, c))
+        .map((c) => {
+          const letter = mapping.get(c);
+          if (letter === undefined) throw new RangeError(c);
+          return letter;
+        })
         .join(''),
     )
     .join(' ');

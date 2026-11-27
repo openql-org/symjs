@@ -1131,7 +1131,6 @@ export const primepiFn = (n: ExprLike): Expr => fn('primepi', [n]);
  */
 export const multigamma = (x: ExprLike, p: ExprLike): Expr => fn('multigamma', [x, p]);
 
-
 /**
  * Subtracts the floor from the argument to obtain its fractional part.
  *
@@ -1576,7 +1575,7 @@ export function nP(n: CountingInput, k?: IntLike, opts: { replacement?: boolean 
  * @param i - The collection or size being counted.
  * @param opts - `n` gives the size or `m` the multiplicities instead of a collection. `brute` is accepted as an algorithm hint.
  * @returns The number of derangements.
- * @throws TypeError when the input does not specify exactly one collection, size or multiplicity distribution.
+ * @throws RangeError when the input does not specify exactly one collection, size or multiplicity distribution.
  * @see SymPy `sympy.functions.combinatorial.numbers.nD`
  * @example
  * ```ts
@@ -1586,7 +1585,7 @@ export function nP(n: CountingInput, k?: IntLike, opts: { replacement?: boolean 
  * ```
  */
 export function nD(i?: CountingInput, opts: { brute?: boolean; n?: IntLike; m?: Iterable<IntLike> | Map<IntLike, IntLike> } = {}): bigint {
-  if ([i, opts.n, opts.m].filter((v) => v !== undefined).length !== 1) throw new TypeError('supply exactly one of i, n, or m');
+  if ([i, opts.n, opts.m].filter((v) => v !== undefined).length !== 1) throw new RangeError('supply exactly one of i, n, or m');
   if (i !== undefined && (typeof i === 'number' || typeof i === 'bigint' || i instanceof Expr)) throw new TypeError('items must be a sequence or multiset');
   let counts: number[];
   if (opts.m !== undefined) {

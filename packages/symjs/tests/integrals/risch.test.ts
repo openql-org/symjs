@@ -81,7 +81,7 @@ describe('DifferentialExtension', () => {
       }),
     ).toThrow(TypeError);
     expect([d2.level, d2.t.name, E(d2.d), d2.case]).toEqual([-1, 't1', 't0/(t0 + 1)', 'primitive']);
-    expect(String(d2)).toBe('DifferentialExtension({fa=Poly(t1*x, t1), fd=Poly(1, t1), D=[Poly(1, x), Poly(t0, t0), Poly(t0/(t0 + 1), t1)]})');
+    expect(String(d2)).toBe("DifferentialExtension({fa=Poly(x*t1, t1, domain='ZZ[x]'), fd=Poly(1, t1, domain='ZZ'), D=[Poly(1, x, domain='ZZ'), Poly(t0, t0, domain='ZZ'), Poly(t0/(t0 + 1), t1, domain='ZZ(t0)')]})");
   });
   it('a manual extension (SymPy test_DifferentialExtension_extension_flag)', () => {
     const de = new DifferentialExtension({ D: [P('1', x), P('t')] });
@@ -288,4 +288,13 @@ describe('public polynomial forms of the Risch helpers', () => {
     expect(String(sjRisch.asPoly1t(0, t, z))).toBe("Poly(0, t, z, domain='ZZ')");
     expect(() => sjRisch.asPoly1t(p('1/(t + 1)'), t, z)).toThrow();
   });
+});
+
+it('represents the ordered differential extension attributes', () => {
+  expect(DEof('exp(2*x**2) + log(exp(x**2) + 1)').repr()).toBe(
+    "DifferentialExtension(dict([('f', exp(2*x**2) + log(exp(x**2) + 1)), ('x', x), ('T', [x, t0, t1]), ('D', [Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')]), ('fa', Poly(t1 + t0**2, t1, domain='ZZ[t0]')), ('fd', Poly(1, t1, domain='ZZ')), ('Tfuncs', [Lambda(i, exp(i**2)), Lambda(i, log(t0 + 1))]), ('backsubs', []), ('exts', [None, 'exp', 'log']), ('extargs', [None, x**2, t0 + 1]), ('cases', ['base', 'exp', 'primitive']), ('case', 'primitive'), ('t', t1), ('d', Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')), ('newf', t0**2 + t1), ('level', -1), ('dummy', False)]))"
+  );
+  const withDummies = new DifferentialExtension(parse('sqrt(exp(x))'), x, { dummy: true });
+  expect(withDummies.repr()).toContain("('dummy', True)");
+  expect(withDummies.repr()).toContain("('backsubs', [(exp(x/2), sqrt(exp(x)))])");
 });

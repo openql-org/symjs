@@ -123,7 +123,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const [t, x] = symbols('t x');
     expect(sympyMatches(fracIn([Poly.from(new Mul([t, new Pow(x, rational(-1)), new Add([rational(1), x])]), [t], { domain: 'ZZ(x)', pure: false }), Poly.from(new Add([rational(1), t]), [t], { domain: 'ZZ', pure: false })], x), '(Poly(t*x + t, x, domain=\'ZZ[t]\'), Poly((t + 1)*x, x, domain=\'ZZ[t]\'))')).toBe(true);
   });
-  it.fails("test_frac_in:41", () => {
+  it("test_frac_in:41", () => {
     const [t, x] = symbols('t x');
     expect(() => fracIn(new Mul([t, new Pow(fn('log', [x], { evaluate: false }), rational(-1)), new Add([rational(1), x])]), x)).toThrow(RangeError);
   });

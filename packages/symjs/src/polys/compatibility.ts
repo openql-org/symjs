@@ -34,7 +34,7 @@ import type { Domain } from './domains';
 import { EX, FractionField, groundRational, IntegerRing, PolynomialRing, QQ, RationalField, RealField, ZZ } from './domains';
 import { AlgebraicField } from './domains/algebraicfield';
 import { FiniteField } from './domains/finitefield';
-import { GaussianIntegerRing, GaussianRationalField, QQ_I } from './domains/gaussiandomains';
+import { GaussianDomain, GaussianIntegerRing, GaussianRationalField, QQ_I } from './domains/gaussiandomains';
 import { mgcd } from './mpoly';
 import { MultivariatePolynomialError } from './polyerrors';
 import { Poly, discriminant, polyGcd, resultant } from './sympoly';
@@ -104,6 +104,7 @@ export function groundEq(a: Expr, b: Expr): boolean {
  * @see SymPy `sympy.polys.domains.domain.Domain.is_negative`
  */
 export function groundIsNegative(K: Domain, a: Expr): boolean {
+  if (K instanceof GaussianDomain) return false;
   if (a instanceof Rational || a instanceof Float) return K.isNegative(a);
   if (K instanceof PolynomialRing || K instanceof FractionField) {
     // the sign of the leading coefficient of the numerator
@@ -266,6 +267,10 @@ export function groundIsUnit(K: Domain, a: Expr): boolean {
 
 /** The printed form of an element of K (SymPy printer._print of a domain element). */
 export function groundStr(K: Domain, a: Expr): string {
+  if (K instanceof GaussianDomain) {
+    const c = K.convert(a);
+    return `(${String(c.re)} + ${String(c.im)}*I)`;
+  }
   if (K instanceof FiniteField) return String(K.convert(a));
   if (K instanceof RealField && a instanceof Float) return floatString(a, true);
   if (K === EX) return `EX(${str(a)})`;
@@ -275,7 +280,7 @@ export function groundStr(K: Domain, a: Expr): string {
 
 /** The printing precedence of an element of K (SymPy precedence of a domain element). */
 export function groundPrecedence(K: Domain, a: Expr): number {
-  if (K === EX || K instanceof FiniteField) return PREC.ATOM;
+  if (K === EX || K instanceof FiniteField || K instanceof GaussianDomain) return PREC.ATOM;
   if (K instanceof PolynomialRing || K instanceof FractionField) {
     const e = expand(a);
     return precedence(e);

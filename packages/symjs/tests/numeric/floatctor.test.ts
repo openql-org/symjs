@@ -34,10 +34,10 @@ describe('Float constructor (SymPy Float)', () => {
     expect(st(float('inf'))).toBe('oo');
     expect(st(float('-inf'))).toBe('-oo');
     expect(st(float('nan'))).toBe('nan');
-    expect(() => float('abc')).toThrow(SyntaxError);
-    expect(() => float('1.2.3')).toThrow(SyntaxError);
+    expect(() => float('abc')).toThrow(RangeError);
+    expect(() => float('1.2.3')).toThrow(RangeError);
     expect(() => float('')).toThrow();
-    for (const text of ['1  2', '1_', '1__2', '_1', '1._2']) expect(() => float(text)).toThrow(SyntaxError);
+    for (const text of ['1  2', '1_', '1__2', '_1', '1._2']) expect(() => float(text)).toThrow(RangeError);
     expect(() => float('1.23', 3, 10)).toThrow(RangeError);
     expect(() => float('1.23', '', 10)).toThrow(RangeError);
   });
@@ -54,7 +54,7 @@ describe('Float constructor (SymPy Float)', () => {
     }
     const five = float(p('5'), '');
     expect([st(five), prec(five)]).toEqual(['5.', 7]);
-    expect(() => float(1.5, '')).toThrow(TypeError);
+    expect(() => float(1.5, '')).toThrow(RangeError);
   });
   it('converts doubles, integers and exact numbers', () => {
     expect(st(float(Number.NaN))).toBe('nan');

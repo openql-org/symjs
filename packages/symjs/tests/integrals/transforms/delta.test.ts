@@ -22,6 +22,10 @@ describe('Heaviside and DiracDelta', () => {
     expect(() => fdiff(DiracDelta(x, 1), 2)).toThrow(RangeError);
     expect(String(DiracDelta(parse('-2*x')))).toBe('DiracDelta(2*x)');
     expect(String(DiracDelta(S.NegativeInfinity.mul(x)))).toBe('DiracDelta(oo*x)');
+    expect(Heaviside(x).func).toBe(Heaviside);
+    expect(DiracDelta(x).func).toBe(DiracDelta);
+    expect(DiracDelta(0).func).toBe(DiracDelta);
+    expect(SingularityFunction(x, 4, 5).func).toBe(SingularityFunction);
     expect(Heaviside(x).args).toEqual([x, S.Half]);
     expect(Heaviside(x, 0).args).toEqual([x, S.Zero]);
     expect(String(Heaviside(x))).toBe('Heaviside(x)');

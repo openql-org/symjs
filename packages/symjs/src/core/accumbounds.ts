@@ -167,6 +167,7 @@ export class AccumBoundsNode extends ExtensionExpr {
       return accumBounds(lo, hi);
     }
     if (impl.setIntersection === undefined || impl.interval === undefined) return setsNotLoaded();
+    if (other.kind !== 'Set') throw new TypeError('Expected an accumulation interval or a set');
     return impl.setIntersection(impl.interval(this.min, this.max), other);
   }
   /**
@@ -187,7 +188,7 @@ export class AccumBoundsNode extends ExtensionExpr {
 export function accumBounds(minIn: ExprLike, maxIn: ExprLike): Expr {
   const lo = sympify(minIn);
   const hi = sympify(maxIn);
-  if (!isKnownExtendedReal(lo) || !isKnownExtendedReal(hi)) throw new TypeError('AccumBounds: the bounds must be real numbers');
+  if (!isKnownExtendedReal(lo) || !isKnownExtendedReal(hi)) throw new RangeError('AccumBounds: the bounds must be real numbers');
   if (lt(hi, lo)) throw new RangeError('AccumBounds: the lower bound must not exceed the upper bound');
   if (lo.key === hi.key) return lo;
   return new AccumBoundsNode(lo, hi);
@@ -199,7 +200,7 @@ export function accumBounds(minIn: ExprLike, maxIn: ExprLike): Expr {
  * @param minIn - The min in.
  * @param maxIn - The max in.
  * @returns A closed accumulation interval or its value when the endpoints coincide.
- * @throws TypeError when an endpoint is not known to be extended real.
+ * @throws RangeError when an endpoint is not known to be extended real.
  * @throws RangeError when the lower endpoint exceeds the upper endpoint.
  * @see SymPy `sympy.calculus.accumulationbounds.AccumulationBounds`
  * @example

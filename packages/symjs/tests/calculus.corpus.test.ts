@@ -669,15 +669,15 @@ describe("sympy/series/tests/test_nseries.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), fn('cos', [x], { evaluate: false })])]), rational(-1)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), x, sympify(0), 1, { dir: '+', cdir: 0 }))).toBe('2 + O(x)');
   });
-  it.fails("test_pole:414", () => {
+  it("test_pole:414", () => {
     const x = new Sym('x');
     expect(() => series(fn('sin', [new Pow(x, rational(-1))], { evaluate: false }), x, rational(0), 5, '+', {})).toThrow(PoleError);
   });
-  it.fails("test_pole:415", () => {
+  it("test_pole:415", () => {
     const x = new Sym('x');
     expect(() => series(fn('sin', [new Add([rational(1), new Pow(x, rational(-1))])], { evaluate: false }), x, rational(0), 5, '+', {})).toThrow(PoleError);
   });
-  it.fails("test_pole:416", () => {
+  it("test_pole:416", () => {
     const x = new Sym('x');
     expect(() => series(new Mul([x, fn('sin', [new Pow(x, rational(-1))], { evaluate: false })]), x, rational(0), 5, '+', {})).toThrow(PoleError);
   });

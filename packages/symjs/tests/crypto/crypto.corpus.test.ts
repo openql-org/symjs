@@ -14733,7 +14733,7 @@ describe("sympy/crypto/tests/test_crypto.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_decode_morse:415", () => {
+  it("test_decode_morse:415", () => {
     expect(() => decodeMorse('.....----')).toThrow(RangeError);
   });
   it("test_lfsr_sequence:419", () => {

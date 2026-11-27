@@ -354,6 +354,10 @@ impl.diff = diff;
  */
 export function fdiff(f: ExprLike, argindex = 1): Expr {
   const e = sympify(f);
+  if (e instanceof Pow && e.base === S.E) {
+    if (argindex !== 1) throw new ArgumentIndexError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);
+    return e;
+  }
   if (!(e instanceof Fn || e instanceof UndefFn || e instanceof DefinedFunctionCall)) throw new TypeError(`fdiff: ${e.toString()} is not a function application`);
   if (!Number.isInteger(argindex) || argindex < 1 || argindex > e.args.length) throw new ArgumentIndexError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);
   if (unavailablePartials[e.name]?.includes(argindex)) throw new ArgumentIndexError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);

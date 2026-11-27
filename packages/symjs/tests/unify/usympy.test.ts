@@ -89,6 +89,8 @@ describe('deconstruct and construct', () => {
 
   it('ExprOp', () => {
     expect(String(op(sin(x)))).toBe('sin');
+    expect(String(op(Basic(x)))).toBe("<class 'sympy.core.basic.Basic'>");
+    expect(String(op(new BasicNode([x], 'Expr')))).toBe('Expr');
     expect(op(sin(x)).unifyKey).toBe(op(sin(y)).unifyKey);
     expect(op(sin(x)).unifyKey).not.toBe(op(cos(x)).unifyKey);
     // a limit from the left is another operator than one from the right

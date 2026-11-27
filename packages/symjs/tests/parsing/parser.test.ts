@@ -527,3 +527,11 @@ describe('ex with interpolated matrices', () => {
     expect(() => sj.ex`${{ [sj.sympifyMethod]: () => 'x' }} + 1`).toThrow(sj.SympifyError);
   });
 });
+
+it('distinguishes unsupported comparisons and subscripts from incomplete syntax', () => {
+  expect(() => parse('1 not in 2', { evaluate: false })).toThrow(RangeError);
+  expect(() => parse('1 not 2', { evaluate: false })).toThrow(SyntaxError);
+  expect(() => parse('1 is', { evaluate: false })).toThrow(SyntaxError);
+  expect(() => parse('0xff[1 + 2]')).toThrow(TypeError);
+  expect(() => parse('1[1 + ]')).toThrow(SyntaxError);
+});

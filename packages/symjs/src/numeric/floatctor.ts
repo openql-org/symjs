@@ -40,7 +40,7 @@ function decimalIsInteger(s: string): boolean {
  * @param precision - The precision in bits.
  * @returns The rounded floating-point expression.
  * @throws RangeError when both decimal and binary precision are supplied.
- * @throws SyntaxError when the input string is not a floating-point literal.
+ * @throws RangeError when the input string is not a floating-point literal.
  * @throws TypeError when the value cannot be represented as a float.
  * @see SymPy `sympy.core.numbers.Float`
  * @example
@@ -65,7 +65,7 @@ export function float(num: number | bigint | string | Expr, dpsIn?: number | '',
     else if (t === '-inf') return S.NegativeInfinity;
     else if (t === 'nan') return S.NaN;
     if (!/^[+-]?(\d(?:_?\d)*)?(\.(\d(?:_?\d)*)?)?(e[+-]?\d+)?$/.test(t) || !/\d/.test(t)) {
-      throw new SyntaxError(`string-float not recognized: ${n}`);
+      throw new RangeError(`string-float not recognized: ${n}`);
     }
     n = t;
   } else if (typeof n === 'number') {
@@ -91,7 +91,7 @@ export function float(num: number | bigint | string | Expr, dpsIn?: number | '',
       dps = Math.max(15, d);
     }
   } else if (dps === '') {
-    if (typeof n !== 'string') throw new TypeError('The null string can only be used when the number to Float is passed as a string or an integer.');
+    if (typeof n !== 'string') throw new RangeError('The null string can only be used when the number to Float is passed as a string or an integer.');
     let d = decimalDigits(n);
     if (!n.includes('.') && decimalIsInteger(n)) {
       const intDigits = F.floor(F.fromStr(n, 100000)).toString().replace('-', '').length;

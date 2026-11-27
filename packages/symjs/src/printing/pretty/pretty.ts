@@ -296,6 +296,7 @@ export class PrettyPrinter {
    */
   constructor(options: PrettyOptions = {}) {
     const iu: string = options.imaginaryUnit ?? 'i';
+    if (typeof iu !== 'string') throw new TypeError('imaginaryUnit must be a string');
     if (iu !== 'i' && iu !== 'j') throw new RangeError(`'imaginaryUnit' must be either 'i' or 'j', not '${String(iu)}'`);
     this.settings = {
       // SymPy use_unicode=None: the module-wide flag (pprint_use_unicode)

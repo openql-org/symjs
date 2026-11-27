@@ -798,7 +798,6 @@ class Integrator {
     return mul(coeff, r);
   }
 
-
   private rational(f: Expr): R {
     const x = this.x;
     const [N, D] = fraction(together(f));
@@ -1513,12 +1512,13 @@ export function integral(ex: ExprLike, ...limits: readonly (ExprLike | readonly 
  * ```
  */
 export function integrate(ex: ExprLike, ...limits: (IntegrateLimitArg | IntegrateOptions | undefined)[]): Expr {
+  const integrand = sympify(ex);
   const given = limits.filter((a) => a !== undefined);
   const last = given[given.length - 1];
   const opts = isOptions(last) ? last : {};
   const variables = integrationLimits(isOptions(last) ? given.slice(0, -1) : given);
   // the first variable is the innermost integral, as in SymPy
-  return variables.reduce<Expr>((f, [v, range]) => integrateSym(f, v, range, opts), sympify(ex));
+  return variables.reduce<Expr>((f, [v, range]) => integrateSym(f, v, range, opts), integrand);
 }
 
 /** The options of integrate, as opposed to its limits. */
@@ -1729,7 +1729,6 @@ function integrateSym(ex: ExprLike, x: Sym, limits: readonly [ExprLike, ExprLike
   return add(...parts);
 }
 
-
 /** A definite integral by the Gamma function rule or the Meijer G-function integrator, else unevaluated. */
 function definiteWithoutAntiderivative(f: Expr, x: Sym, a: Expr, b: Expr, opts: { conds?: 'piecewise' | 'none' }): Expr {
   if (f instanceof Add && !(a instanceof Special || b instanceof Special)) {
@@ -1826,8 +1825,6 @@ function continuousAtan(F: Expr): Expr {
   return G;
 }
 
-
-
 /** x*f(x) - Integral(f'(x)*x) for special functions (SymPy results). */
 const SPECIAL_PARTS: Record<string, (x: Expr) => Expr> = {
   li: (x) => mul(-1, fnErf('Ei', [mul(2, log(x))])),
@@ -1843,7 +1840,6 @@ const SPECIAL_PARTS: Record<string, (x: Expr) => Expr> = {
   asinh: (x) => mul(-1, sqrt(add(pow(x, 2), 1))),
   acot: (x) => mul(S.Half, log(add(pow(x, 2), 1))),
 };
-
 
 /**
  * Integral(c*x**a*exp(-b*x), (x, 0, oo)) = c*gamma(a + 1)/b**(a + 1) for
