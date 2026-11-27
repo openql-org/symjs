@@ -274,10 +274,10 @@ describe("sympy/series/tests/test_formal.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fps(new Add([rational(1), x, new Pow(x, rational(2))]), x, rational(0), '+').getItem(2))).toBe('x**2');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.truncate(4) == x**2 + x + 1 + O(x**4)
-  //   => 1 + x + x**2 + O(x**4)
-  it.todo("test_fps:172");
+  it("test_fps:172", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(asInstance(fps(new Add([rational(1), x, new Pow(x, rational(2))]), x, 0, '+'), FormalPowerSeries).truncate(4), Add))).toBe('1 + x + x**2 + O(x**4)');
+  });
   it("test_fps:173", () => {
     const x = new Sym('x');
     expect(sympyStr(fps(new Add([rational(1), x, new Pow(x, rational(2))]), x, rational(0), '+').polynomial())).toBe('x**2 + x + 1');
@@ -298,10 +298,10 @@ describe("sympy/series/tests/test_formal.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fps(fn('log', [new Add([rational(1), x])], { evaluate: false }), x, rational(0), '+').asLeadingTerm())).toBe('x');
   });
-  // the arguments do not type-check against the public API
-  //   assert f.polynomial(6) == x - x**2/2 + x**3/3 - x**4/4 + x**5/5
-  //   => x**5/5 - x**4/4 + x**3/3 - x**2/2 + x
-  it.todo("test_fps:181");
+  it("test_fps:181", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(asInstance(fps(asInstance(fn('log', [new Add([rational(1), x])], { evaluate: false }), Fn), x, 0, '+'), FormalPowerSeries).polynomial(6), Add))).toBe('x**5/5 - x**4/4 + x**3/3 - x**2/2 + x');
+  });
   it("test_fps:184", () => {
     const x = new Sym('x');
     expect(sympyStr(fps(fn('log', [new Add([rational(1), x])], { evaluate: false }), x, rational(0), '+').infinite)).toBe('Sum(-x**_k/((-1)**_k*_k), (_k, 1, oo))');
@@ -429,10 +429,11 @@ describe("sympy/series/tests/test_formal.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fps(fn('log', [new Add([rational(1), new Pow(x, rational(-1))])], { evaluate: false }), x, sympify(0), '+', { rational: false, hyper: true }))).not.toBe('-log(x) + x - x**2/2 + x**3/3 - x**4/4 + x**5/5 + O(x**6)');
   });
-  // the arguments do not type-check against the public API
-  //   assert fps(f, x).truncate(8) == x**(n + 2) - x**(n + 6)/6 + O(x**(n + 8), x)
-  //   => -x**(n + 6)/6 + x**(n + 2) + O(x**(n + 8))
-  it.todo("test_fps_symbolic:404");
+  it("test_fps_symbolic:404", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(asInstance(asInstance(fps(new Mul([new Pow(x, n), asInstance(fn('sin', [new Pow(x, rational(2))], { evaluate: false }), Fn)]), x, 0, '+'), FormalPowerSeries).truncate(8), Add))).toBe('-x**(n + 6)/6 + x**(n + 2) + O(x**(n + 8))');
+  });
   it("test_fps_symbolic:409", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true });

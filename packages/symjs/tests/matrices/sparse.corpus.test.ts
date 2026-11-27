@@ -23,10 +23,9 @@ describe("doctests of sympy.matrices.sparse", () => {
   it("SparseMatrix(None, [[1, 2, 3]])", () => {
     expect(sympyStr(new MutableSparseMatrix(null, [[1, 2, 3]]))).toBe('Matrix([[1, 2, 3]])');
   });
-  // the arguments do not type-check against the public API
-  //   SparseMatrix(None, {(1, 1): 1, (3, 3): 3})
-  //   => Matrix([[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 3]])
-  it.todo("SparseMatrix(None, {(1, 1): 1, (3, 3): 3})");
+  it("SparseMatrix(None, {(1, 1): 1, (3, 3): 3})", () => {
+    expect(sympyStr(new MutableSparseMatrix(null, new Map<[number, number], number>([[[1, 1], 1], [[3, 3], 3]])))).toBe('Matrix([[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 3]])');
+  });
   it("SparseMatrix(4, 4, {(1, 1): ones(2)})", () => {
     expect(sympyStr(new MutableSparseMatrix(4, 4, new Map([[[1, 1], Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])]])))).toBe('Matrix([[0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]])');
   });
@@ -248,10 +247,9 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   //   raises(ValueError, lambda: SparseMatrix(1, None, [[1, 2]]))
   //   => None
   it.todo("test_sparse_matrix:199");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: SparseMatrix(3, 3, {(0, 0): ones(2), (1, 1): 2}))
-  //   => None
-  it.todo("test_sparse_matrix:200");
+  it("test_sparse_matrix:200", () => {
+    expect(() => new MutableSparseMatrix(3, 3, new Map<[number, number], number | Matrix>([[[0, 0], Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])], [[1, 1], 2]]))).toThrow(RangeError);
+  });
   it("test_sparse_matrix:205", () => {
     expect(sympyStr(new MutableSparseMatrix(1, 1, [[rational(0)]]).det())).toBe('0');
   });

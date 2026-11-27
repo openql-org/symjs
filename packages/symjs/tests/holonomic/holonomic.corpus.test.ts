@@ -82,7 +82,7 @@ describe("doctests of sympy.holonomic.holonomic", () => {
   });
   it("HolonomicFunction(Dx**2 + 1, x, 0, [0, 1]).series(n=8)  # sin(x)", () => {
     const x = new Sym('x');
-    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([1, 0, 1], new DifferentialOperatorAlgebra(asInstance(QQ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, 0, [0, 1]).series(8), Add))).toBe('x - x**3/6 + x**5/120 - x**7/5040 + O(x**8)');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([rational(1), rational(0), rational(1)], new DifferentialOperatorAlgebra(asInstance(QQ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), [rational(0), rational(1)]).series(8), Add))).toBe('x - x**3/6 + x**5/120 - x**7/5040 + O(x**8)');
   });
   it("HolonomicFunction(x**2*Dx**2 + x*Dx + (x**2 - 1), x, 0, [0, S(1)/2]).to_expr()", () => {
     const x = new Sym('x');
@@ -359,34 +359,34 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new HolonomicFunction(new DifferentialOperator([rational(0), rational(0), new Add([rational(-1), new Mul([rational(2), new Pow(x, rational(2))])]), x], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, rational(0), [rational(0), new Add([rational(1), new Mul([rational(2), new Pow(pi, rational(-1, 2))])]), rational(0)]).toSequence(true), 'lt')).toBe('[(HolonomicSequence((2*n**2 - 2*n) + (n**3 + 2*n**2 - n - 2)Sn**2, n), u(0) = 0, u(1) = 1 + 2/sqrt(pi), u(2) = 0, u(3) = C_3, 0, 2)]');
   });
-  // the arguments do not type-check against the public API
-  //   assert p == q
-  //   => x - x**3/3 + x**5/10 - x**7/42 + x**9/216 + O(x**10)
-  it.todo("test_series:297");
-  // the arguments do not type-check against the public API
-  //   assert r == s
-  //   => 1 + x**2/2 + x**4/24 - 31*x**6/720 - 179*x**8/8064 + O(x**10)
-  it.todo("test_series:302");
-  // the arguments do not type-check against the public API
-  //   assert r == s
-  //   => 1 + x - x**2 + 4*x**3/3 - 17*x**4/24 + 31*x**5/30 - 481*x**6/720 + 71*x**7/105 - 20159*x**8/40320 + 379*x**9/840 + O(x**10)
-  it.todo("test_series:307");
-  // the arguments do not type-check against the public API
-  //   assert p == q
-  //   => x + x**3/6 - 3*x**4/16 + x**5/20 - 23*x**6/960 + O(x**7)
-  it.todo("test_series:311");
-  // the arguments do not type-check against the public API
-  //   assert p == q
-  //   => 1 - 3*x**2/4 - x**3/4 - 5*x**4/32 - 3*x**5/40 - 17*x**6/384 + O(x**7)
-  it.todo("test_series:315");
+  it("test_series:297", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([rational(0), new Mul([rational(2), x]), rational(1)], new DifferentialOperatorAlgebra(asInstance(ZZ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), [rational(0), rational(1)]).series(10), Add))).toBe('x - x**3/3 + x**5/10 - x**7/42 + x**9/216 + O(x**10)');
+  });
+  it("test_series:302", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Add([rational(-1), new Mul([rational(4), new Pow(x, rational(2))])]), new Mul([rational(-4), x]), rational(1)], new DifferentialOperatorAlgebra(asInstance(ZZ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), [rational(1), rational(0)]).series(10), Add))).toBe('1 + x**2/2 + x**4/24 - 31*x**6/720 - 179*x**8/8064 + O(x**10)');
+  });
+  it("test_series:307", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Add([rational(-126), new Mul([rational(-504), x]), new Mul([rational(-174), new Pow(x, rational(2))]), new Mul([rational(64), new Pow(x, rational(9))]), new Mul([rational(192), new Pow(x, rational(8))]), new Mul([rational(224), new Pow(x, rational(7))]), new Mul([rational(256), new Pow(x, rational(6))]), new Mul([rational(336), new Pow(x, rational(3))]), new Mul([rational(452), new Pow(x, rational(5))]), new Mul([rational(556), new Pow(x, rational(4))])]), new Add([rational(43), new Mul([rational(-316), new Pow(x, rational(3))]), new Mul([rational(-300), new Pow(x, rational(4))]), new Mul([rational(-227), new Pow(x, rational(2))]), new Mul([rational(-208), new Pow(x, rational(6))]), new Mul([rational(-192), new Pow(x, rational(5))]), new Mul([rational(-192), new Pow(x, rational(7))]), new Mul([rational(-98), x]), new Mul([rational(-64), new Pow(x, rational(8))])]), new Add([rational(-99), new Mul([rational(-439), x]), new Mul([rational(-103), new Pow(x, rational(2))]), new Mul([rational(64), new Pow(x, rational(9))]), new Mul([rational(192), new Pow(x, rational(8))]), new Mul([rational(240), new Pow(x, rational(7))]), new Mul([rational(304), new Pow(x, rational(6))]), new Mul([rational(369), new Pow(x, rational(3))]), new Mul([rational(492), new Pow(x, rational(5))]), new Mul([rational(564), new Pow(x, rational(4))])]), new Add([rational(43), new Mul([rational(-316), new Pow(x, rational(3))]), new Mul([rational(-300), new Pow(x, rational(4))]), new Mul([rational(-227), new Pow(x, rational(2))]), new Mul([rational(-208), new Pow(x, rational(6))]), new Mul([rational(-192), new Pow(x, rational(5))]), new Mul([rational(-192), new Pow(x, rational(7))]), new Mul([rational(-98), x]), new Mul([rational(-64), new Pow(x, rational(8))])]), new Add([rational(27), new Mul([rational(8), new Pow(x, rational(4))]), new Mul([rational(16), new Pow(x, rational(7))]), new Mul([rational(33), new Pow(x, rational(3))]), new Mul([rational(40), new Pow(x, rational(5))]), new Mul([rational(48), new Pow(x, rational(6))]), new Mul([rational(65), x]), new Mul([rational(71), new Pow(x, rational(2))])])], new DifferentialOperatorAlgebra(asInstance(ZZ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), [rational(1), rational(1), rational(-2), rational(8)]).series(10), Add))).toBe('1 + x - x**2 + 4*x**3/3 - 17*x**4/24 + 31*x**5/30 - 481*x**6/720 + 71*x**7/105 - 20159*x**8/40320 + 379*x**9/840 + O(x**10)');
+  });
+  it("test_series:311", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Add([rational(6), new Mul([rational(-3), new Pow(x, rational(2))]), new Mul([rational(6), x])]), new Add([new Mul([rational(-10), x]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(3), new Pow(x, rational(3))])]), new Add([rational(4), new Mul([rational(-6), new Pow(x, rational(3))]), new Mul([rational(2), new Pow(x, rational(4))])])], new DifferentialOperatorAlgebra(asInstance(ZZ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), [rational(0), rational(1)]).series(7), Add))).toBe('x + x**3/6 - 3*x**4/16 + x**5/20 - 23*x**6/960 + O(x**7)');
+  });
+  it("test_series:315", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Add([rational(6), new Mul([rational(-3), new Pow(x, rational(2))]), new Mul([rational(6), x])]), new Add([new Mul([rational(-10), x]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(3), new Pow(x, rational(3))])]), new Add([rational(4), new Mul([rational(-6), new Pow(x, rational(3))]), new Mul([rational(2), new Pow(x, rational(4))])])], new DifferentialOperatorAlgebra(asInstance(ZZ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), [rational(1), rational(0)]).series(7), Add))).toBe('1 - 3*x**2/4 - x**3/4 - 5*x**4/32 - 3*x**5/40 - 17*x**6/384 + O(x**7)');
+  });
   it("test_series:319", () => {
     const [C_3, x] = symbols('C_3 x');
     expect(sympyStr(new Add([new Mul([C_3, new Pow(x, rational(3))]), new Mul([x, new Add([rational(1), new Mul([rational(2), new Pow(pi, rational(-1, 2))])])]), new Mul([rational(-3, 10), C_3, new Pow(x, rational(5))]), new Mul([rational(-1, 72), C_3, new Pow(x, rational(9))]), new Mul([rational(1, 14), C_3, new Pow(x, rational(7))]), O(new Pow(x, rational(10)), x, rational(0))]).subs(C_3, new Mul([rational(-2, 3), new Pow(pi, rational(-1, 2))])))).toBe('x*(1 + 2/sqrt(pi)) - 2*x**3/(3*sqrt(pi)) + x**5/(5*sqrt(pi)) - x**7/(21*sqrt(pi)) + x**9/(108*sqrt(pi)) + O(x**10)');
   });
-  // the arguments do not type-check against the public API
-  //   assert expr_to_holonomic(sqrt(x**3 + x)).series(n=10) == sqrt(x**3 + x).series(n=10)
-  //   => sqrt(x) + x**(5/2)/2 - x**(9/2)/8 + x**(13/2)/16 - 5*x**(17/2)/128 + O(x**10)
-  it.todo("test_series:320");
+  it("test_series:320", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Add([rational(-1, 2), new Mul([rational(-3, 2), new Pow(x, rational(2))])]), new Add([x, new Pow(x, rational(3))])], new DifferentialOperatorAlgebra(asInstance(QQ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), new Map([[rational(1, 2), [rational(1)]]])).series(10), Add))).toBe('sqrt(x) + x**(5/2)/2 - x**(9/2)/8 + x**(13/2)/16 - 5*x**(17/2)/128 + O(x**10)');
+  });
   it("test_series:321", () => {
     const x = new Sym('x');
     expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Add([rational(2, 9), new Mul([rational(-2, 3), x])]), new Add([new Pow(x, rational(2)), new Mul([rational(-2, 3), x])])], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, rational(0), new Map([[rational(1, 3), [new Pow(rational(2), rational(1, 3))]]])).series())).toBe('2**(1/3)*x**(1/3) - 2**(1/3)*x**(4/3)/2 - 2**(1/3)*x**(7/3)/4 - 5*2**(1/3)*x**(10/3)/24 - 5*2**(1/3)*x**(13/3)/24 - 11*2**(1/3)*x**(16/3)/48 + O(x**6)');
@@ -395,19 +395,18 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new HolonomicFunction(new DifferentialOperator([new Add([rational(1, 2), new Mul([rational(-1), x])]), new Add([new Pow(x, rational(2)), new Mul([rational(-1), x])])], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, rational(0), new Map([[rational(1, 2), [I]]])).series())).toBe('I*sqrt(x) - I*x**(3/2)/2 - I*x**(5/2)/8 - I*x**(7/2)/16 - 5*I*x**(9/2)/128 - 7*I*x**(11/2)/256 + O(x**6)');
   });
-  // the arguments do not type-check against the public API
-  //   assert expr_to_holonomic(cos(x)**2/x**2, y0={-2: [1, 0, -1]}).series(n=10) == (cos(x)**2/x**2).series(n=10)
-  //   => x**(-2) - 1 + x**2/3 - 2*x**4/45 + x**6/315 - 2*x**8/14175 + O(x**10)
-  it.todo("test_series:323");
+  it("test_series:323", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Mul([rational(8), x]), new Add([rational(6), new Mul([rational(4), new Pow(x, rational(2))])]), new Mul([rational(6), x]), new Pow(x, rational(2))], new DifferentialOperatorAlgebra(asInstance(QQ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(0), new Map([[rational(-2), [rational(1), rational(0), rational(-1)]]])).series(10), Add))).toBe('x**(-2) - 1 + x**2/3 - 2*x**4/45 + x**6/315 - 2*x**8/14175 + O(x**10)');
+  });
   it("test_series:324", () => {
     const x = new Sym('x');
     expect(sympyStr(together(new Add([new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2)), new Mul([new Pow(new Add([rational(-1), x]), rational(2)), new Add([new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2)), new Mul([rational(2), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(4), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(3)), new Add([new Mul([rational(-2), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-2), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-14, 3), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(4)), new Add([new Mul([rational(7, 3), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(8, 3), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(16, 3), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(5)), new Add([new Mul([rational(-10, 3), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-8, 3), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-94, 15), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(6)), new Add([new Mul([rational(133, 45), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(182, 45), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(36, 5), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(7)), new Add([new Mul([rational(-214, 45), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-146, 45), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-2554, 315), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(8)), new Add([new Mul([rational(1114, 315), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(1721, 315), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(568, 63), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Pow(new Add([rational(-1), x]), rational(9)), new Add([new Mul([rational(-216, 35), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-134, 35), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-28138, 2835), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), new Mul([new Add([rational(-1), x]), new Add([new Mul([rational(-2), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2))]), new Mul([rational(-2), fn('cos', [rational(1)], { evaluate: false }), fn('sin', [rational(1)], { evaluate: false })])])]), O(new Pow(new Add([rational(-1), x]), rational(10)), x, rational(1))])))).toBe('(2835*cos(1)**2 + 5670*(x - 1)*(-sin(1) - cos(1))*cos(1) + 2835*(x - 1)**2*(2*cos(1)**2 + sin(1)**2 + 4*sin(1)*cos(1)) + 1890*(x - 1)**3*(-7*sin(1)*cos(1) - 3*sin(1)**2 - 3*cos(1)**2) + 945*(x - 1)**4*(7*cos(1)**2 + 8*sin(1)**2 + 16*sin(1)*cos(1)) + 378*(x - 1)**5*(-47*sin(1)*cos(1) - 25*sin(1)**2 - 20*cos(1)**2) + 63*(x - 1)**6*(133*cos(1)**2 + 182*sin(1)**2 + 324*sin(1)*cos(1)) + 18*(x - 1)**7*(-1277*sin(1)*cos(1) - 749*sin(1)**2 - 511*cos(1)**2) + 9*(x - 1)**8*(1114*cos(1)**2 + 1721*sin(1)**2 + 2840*sin(1)*cos(1)) + 2*(x - 1)**9*(-14069*sin(1)*cos(1) - 8748*sin(1)**2 - 5427*cos(1)**2) + O((x - 1)**10, (x, 1)))/2835');
   });
-  // the arguments do not type-check against the public API
-  //   assert expr_to_holonomic(cos(x-1)**2/(x-1)**2, x0=1, y0={-2: [1, 0, -1]}).series(n=10) \
-  //           == (cos(x-1)**2/(x-1)**2).series(x0=1, n=10)
-  //   => (x - 1)**(-2) - 1 + (x - 1)**2/3 - 2*(x - 1)**4/45 + (x - 1)**6/315 - 2*(x - 1)**8/14175 + O((x - 1)**10, (x, 1))
-  it.todo("test_series:325");
+  it("test_series:325", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(new HolonomicFunction(new DifferentialOperator([new Add([rational(-8), new Mul([rational(8), x])]), new Add([rational(10), new Mul([rational(-8), x]), new Mul([rational(4), new Pow(x, rational(2))])]), new Add([rational(-6), new Mul([rational(6), x])]), new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-2), x])])], new DifferentialOperatorAlgebra(asInstance(QQ.oldPolyRing(x), GlobalPolynomialRing), 'Dx')), x, rational(1), new Map([[rational(-2), [rational(1), rational(0), rational(-1)]]])).series(10), Add))).toBe('(x - 1)**(-2) - 1 + (x - 1)**2/3 - 2*(x - 1)**4/45 + (x - 1)**6/315 - 2*(x - 1)**8/14175 + O((x - 1)**10, (x, 1))');
+  });
   it("test_evalf_euler:338", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -592,14 +591,14 @@ describe("sympy/holonomic/tests/test_holonomic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new HolonomicFunction(new DifferentialOperator([rational(3, 2), new Mul([rational(-3, 2), x]), new Mul([rational(3), new Pow(x, rational(2))])], new DifferentialOperatorAlgebra(QQ.oldPolyRing(x), 'Dx')), x, rational(0), new Map<Rational, Rational[]>([[rational(1, 2), [rational(2)]], [rational(1), [rational(3)]]])).toExpr())).toBe('2*sqrt(x) + 3*x');
   });
-  // the arguments do not type-check against the public API
-  //   assert p == q
-  //   => HolonomicFunction((-2*x**4 - x**3 + 3*x + 4) + (x**5 + x**4 + 5*x**3 + 3*x**2 + 2*x)*Dx, x, 0, {-2: [2, 3, 5]})
-  it.todo("test_expr_to_holonomic:547");
-  // the arguments do not type-check against the public API
-  //   assert p == q
-  //   => HolonomicFunction((2) + (x - 1)*Dx, x, 1, {-2: [1, 0, 0]})
-  it.todo("test_expr_to_holonomic:550");
+  it("test_expr_to_holonomic:547", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(exprToHolonomic(new Mul([new Pow(x, rational(-2)), new Add([rational(2), new Pow(x, rational(3)), new Pow(x, rational(4)), new Mul([rational(3), x]), new Mul([rational(5), new Pow(x, rational(2))])])]), { lenics: 3 }), HolonomicFunction))).toBe('HolonomicFunction((-2*x**4 - x**3 + 3*x + 4) + (x**5 + x**4 + 5*x**3 + 3*x**2 + 2*x)*Dx, x, 0, {-2: [2, 3, 5]})');
+  });
+  it("test_expr_to_holonomic:550", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(exprToHolonomic(new Pow(new Add([rational(-1), x]), rational(-2)), { lenics: 3, x0: 1 }), HolonomicFunction))).toBe('HolonomicFunction((2) + (x - 1)*Dx, x, 1, {-2: [1, 0, 0]})');
+  });
   it("test_expr_to_holonomic:553", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(new HolonomicFunction(new DifferentialOperator([rational(-1, 2), x], new DifferentialOperatorAlgebra(QQ.fracField(a).oldPolyRing(x), 'Dx')), x, rational(0), new Map([[rational(1, 2), [new Pow(a, rational(1, 2))]]])).toExpr())).toBe('sqrt(a)*sqrt(x)');

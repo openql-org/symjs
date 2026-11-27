@@ -162,8 +162,14 @@ it('converts the corpora', async () => {
    * The type of values: a primitive type, the nearest exported class shared by objects, an array of
    * such a type, or a union of these.
    */
-  const typeName = (values: unknown[]): string | undefined => {
+  const typeName = (values: unknown[], tuples = false): string | undefined => {
     const real = values.map((v) => (v instanceof tr.Snap ? tr.valueAt.get(v.node) ?? v : v instanceof P.ResultOf ? valueOf.get(v.node) : tr.unwrap(v)));
+    // arrays of one length as tuples (map keys such as ('x', 'y'))
+    const length = Array.isArray(real[0]) ? real[0].length : -1;
+    if (tuples && length > 0 && length <= 4 && real.every((v) => Array.isArray(v) && v.length === length)) {
+      const items = Array.from({ length }, (_, i) => typeName(real.map((v) => (v as unknown[])[i])));
+      if (items.every((t) => t !== undefined)) return `[${items.join(', ')}]`;
+    }
     if (real.some((v) => v === null || v === undefined || typeof v === 'function' || typeof v === 'symbol')) return undefined;
     const parts = new Set<string>();
     for (const v of real) if (['number', 'bigint', 'string', 'boolean'].includes(typeof v)) parts.add(typeof v);

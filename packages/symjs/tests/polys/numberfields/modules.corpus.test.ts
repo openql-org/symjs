@@ -367,10 +367,15 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   it("test_PowerBasis_element__conversions:255", () => {
     expect(() => asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: true }), Poly)), asInstance(toCol([42n, 30n, 2n, 3n]), DomainMatrix), 6n), PowerBasisElement).toAlgNum()).toThrow(StructureError);
   });
-  // the arguments do not type-check against the public API
-  //   assert repr(B) == 'Submodule[[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]/3'
-  //   => Submodule[[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]/3
-  it.todo("test_Submodule_repr:262");
+  it("test_Submodule_repr:262", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyRepr(asInstance(new PowerBasis(asInstance(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), Poly)).submoduleFromMatrix(new DomainMatrix([[asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(2)), Rational)]], [4, 4], ZZ, { fmt: 'sparse' }), 3), Submodule))).toBe('Submodule[[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]/3');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Submodule_reduced:271", () => {
     const x = new Sym('x');
     expect(sympyStr(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n).denom)).toBe('1');

@@ -299,7 +299,7 @@ describe("sympy/polys/tests/test_rings.py", () => {
   });
   it("test_PolyRing_ring_new:75", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(new PolyRing([x, y, z], QQ, 'lex').ringNew(new Map<number[], number>([[[2, 0, 0], 1], [[1, 1, 0], 2], [[1, 0, 0], 3], [[0, 0, 2], 4], [[0, 0, 1], 5], [[0, 0, 0], 6]])))).toBe('x**2 + 2*x*y + 3*x + 4*z**2 + 5*z + 6');
+    expect(sympyStr(new PolyRing([x, y, z], QQ, 'lex').ringNew(new Map<[number, number, number], number>([[[2, 0, 0], 1], [[1, 1, 0], 2], [[1, 0, 0], 3], [[0, 0, 2], 4], [[0, 0, 1], 5], [[0, 0, 0], 6]])))).toBe('x**2 + 2*x*y + 3*x + 4*z**2 + 5*z + 6');
   });
   it("test_PolyRing_ring_new:76", () => {
     const [x, y, z] = symbols('x y z');

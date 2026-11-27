@@ -1181,10 +1181,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const [x, y, t] = symbols('x y t');
     expect(() => asInstance(Range.of(x, y, t), Range).slice(undefined, 2)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: xr[0])
-  //   => None
-  it.todo("test_Range_symbolic:406");
+  it("test_Range_symbolic:406", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(Range.of(x, new Add([rational(5), x]), 5), Range).at(0)).toThrow(RangeError);
+  });
   it("test_Range_symbolic:407", () => {
     const [x, y, t] = symbols('x y t');
     expect(() => asInstance(Range.of(x, y, t), Range).at(0)).toThrow(RangeError);
@@ -1261,10 +1261,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const i = new Sym('i', { integer: true });
     expect(() => sup(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: xr[0])
-  //   => None
-  it.todo("test_Range_symbolic:438");
+  it("test_Range_symbolic:438", () => {
+    const x = new Sym('x');
+    expect(() => asInstance(Range.of(x, new Add([rational(5), x]), 5), Range).at(0)).toThrow(RangeError);
+  });
   it("test_Range_symbolic:439", () => {
     const [x, y, t] = symbols('x y t');
     expect(() => asInstance(Range.of(x, y, t), Range).at(0)).toThrow(RangeError);
@@ -1281,34 +1281,34 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(asInstance(asInstance(Range.of(i, new Add([rational(20), i]), rational(2)), Range).slice(undefined, 2), Range))).toBe('Range(i, i + 4, 2)');
   });
-  // the arguments do not type-check against the public API
-  //   assert ir[0] == i
-  //   => i
-  it.todo("test_Range_symbolic:443");
-  // the arguments do not type-check against the public API
-  //   assert ir[-2] == i + 16
-  //   => i + 16
-  it.todo("test_Range_symbolic:444");
-  // the arguments do not type-check against the public API
-  //   assert ir[-1] == i + 18
-  //   => i + 18
-  it.todo("test_Range_symbolic:445");
+  it("test_Range_symbolic:443", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(i, new Add([rational(20), i]), 2), Range).at(0), Sym))).toBe('i');
+  });
+  it("test_Range_symbolic:444", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(i, new Add([rational(20), i]), 2), Range).at(-2), Add))).toBe('i + 16');
+  });
+  it("test_Range_symbolic:445", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(i, new Add([rational(20), i]), 2), Range).at(-1), Add))).toBe('i + 18');
+  });
   it("test_Range_symbolic:446", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(asInstance(asInstance(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])), Range).slice(undefined, 2), Range))).toBe('Range(i, 7*i, 3*i)');
   });
-  // the arguments do not type-check against the public API
-  //   assert ir2[0] == i
-  //   => i
-  it.todo("test_Range_symbolic:447");
-  // the arguments do not type-check against the public API
-  //   assert ir2[-2] == 4*i
-  //   => 4*i
-  it.todo("test_Range_symbolic:448");
-  // the arguments do not type-check against the public API
-  //   assert ir2[-1] == 7*i
-  //   => 7*i
-  it.todo("test_Range_symbolic:449");
+  it("test_Range_symbolic:447", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])), Range).at(0), Sym))).toBe('i');
+  });
+  it("test_Range_symbolic:448", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])), Range).at(-2), Mul))).toBe('4*i');
+  });
+  it("test_Range_symbolic:449", () => {
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])), Range).at(-1), Mul))).toBe('7*i');
+  });
   it("test_Range_symbolic:450", () => {
     const i = new Sym('i', { integer: true });
     expect(() => asInstance(Range.of(0, i, 1), Range).at(-1)).toThrow(RangeError);
@@ -1329,18 +1329,18 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const i = new Sym('i', { integer: true, positive: true });
     expect(sympyStr(sup(Range.of(rational(0), i, rational(1))))).toBe('i - 1');
   });
-  // the arguments do not type-check against the public API
-  //   assert inr[0] == inr.sup == 0
-  //   => 0
-  it.todo("test_Range_symbolic:453");
+  it("test_Range_symbolic:453", () => {
+    const i = new Sym('i', { integer: true, positive: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(0, new Mul([rational(-1), i]), -1), Range).at(0), Rational))).toBe('0');
+  });
   it("test_Range_symbolic:453 (2)", () => {
     const i = new Sym('i', { integer: true, positive: true });
     expect(sympyStr(sup(Range.of(rational(0), new Mul([rational(-1), i]), rational(-1))))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert inr[-1] == inr.inf == -ip + 1
-  //   => 1 - i
-  it.todo("test_Range_symbolic:454");
+  it("test_Range_symbolic:454", () => {
+    const i = new Sym('i', { integer: true, positive: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(0, new Mul([rational(-1), i]), -1), Range).at(-1), Add))).toBe('1 - i');
+  });
   it("test_Range_symbolic:454 (2)", () => {
     const i = new Sym('i', { integer: true, positive: true });
     expect(sympyStr(inf(Range.of(rational(0), new Mul([rational(-1), i]), rational(-1))))).toBe('1 - i');
@@ -2383,10 +2383,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_symbolic_Range:933", () => {
     expect(() => asInstance(Range.of(0, 0, 1), Range).at(0)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Range(n, n+1)[0])
-  //   => None
-  it.todo("test_symbolic_Range:934");
+  it("test_symbolic_Range:934", () => {
+    const n = new Sym('n');
+    expect(() => asInstance(Range.of(n, new Add([rational(1), n]), 1), Range).at(0)).toThrow(RangeError);
+  });
   // the generated test does not reproduce the replay
   //   raises(ValueError, lambda: Range(n).size)
   //   => None
@@ -2398,10 +2398,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_symbolic_Range:939", () => {
     expect(() => asInstance(Range.of(0, 0, 1), Range).at(0)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert Range(n, n+1)[0] == n
-  //   => n
-  it.todo("test_symbolic_Range:940");
+  it("test_symbolic_Range:940", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(n, new Add([rational(1), n]), 1), Range).at(0), Sym))).toBe('n');
+  });
   // the generated test does not reproduce the replay
   //   raises(ValueError, lambda: Range(n).size)
   //   => None
@@ -2417,14 +2417,14 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_symbolic_Range:946", () => {
     expect(() => asInstance(Range.of(0, 0, 1), Range).at(0)).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert Range(n+1)[0] == 0
-  //   => 0
-  it.todo("test_symbolic_Range:947");
-  // the arguments do not type-check against the public API
-  //   assert Range(n, n+1)[0] == n
-  //   => n
-  it.todo("test_symbolic_Range:948");
+  it("test_symbolic_Range:947", () => {
+    const n = new Sym('n', { integer: true, nonnegative: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(0, new Add([rational(1), n]), 1), Range).at(0), Rational))).toBe('0');
+  });
+  it("test_symbolic_Range:948", () => {
+    const n = new Sym('n', { integer: true, nonnegative: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(n, new Add([rational(1), n]), 1), Range).at(0), Sym))).toBe('n');
+  });
   it("test_symbolic_Range:949", () => {
     const n = new Sym('n', { integer: true, nonnegative: true });
     expect(sympyStr(n)).toBe('n');
@@ -2441,10 +2441,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(asInstance(asInstance(Range.of(0, n, 1), Range).at(0), Rational))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert Range(n, n+1)[0] == n
-  //   => n
-  it.todo("test_symbolic_Range:955");
+  it("test_symbolic_Range:955", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(asInstance(asInstance(Range.of(n, new Add([rational(1), n]), 1), Range).at(0), Sym))).toBe('n');
+  });
   it("test_symbolic_Range:956", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(n)).toBe('n');

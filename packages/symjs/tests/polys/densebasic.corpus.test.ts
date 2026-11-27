@@ -49,7 +49,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyMatches(dmpExclude([[[1]], [[1], [2]]], 2, ZZ), '([2], [[1], [1, 2]], 1)')).toBe(true);
   });
   it("dmp_from_dict({(0, 0): ZZ(3), (0, 1): ZZ(2), (2, 1): ZZ(1)}, 1, ZZ)", () => {
-    expect(sympyStr(dmpFromDict(new Map<number[], number>([[[0, 0], 3], [[0, 1], 2], [[2, 1], 1]]), 1, ZZ))).toBe('[[1, 0], [], [2, 3]]');
+    expect(sympyStr(dmpFromDict(new Map<[number, number], number>([[[0, 0], 3], [[0, 1], 2], [[2, 1], 1]]), 1, ZZ))).toBe('[[1, 0], [], [2, 3]]');
   });
   it("dmp_from_dict({}, 0, ZZ)", () => {
     expect(sympyStr([])).toBe('[]');
@@ -210,7 +210,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyStr(dupDegree([1, 2, 0, 3]))).toBe('3');
   });
   it("dup_from_dict({(0,): ZZ(7), (2,): ZZ(5), (4,): ZZ(1)}, ZZ)", () => {
-    expect(sympyStr(dupFromDict(new Map<number[], number>([[[0], 7], [[2], 5], [[4], 1]]), ZZ))).toBe('[1, 0, 5, 0, 7]');
+    expect(sympyStr(dupFromDict(new Map<[number], number>([[[0], 7], [[2], 5], [[4], 1]]), ZZ))).toBe('[1, 0, 5, 0, 7]');
   });
   it("dup_from_dict({}, ZZ)", () => {
     expect(sympyStr([])).toBe('[]');
@@ -735,7 +735,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dupFromRawDict(new Map<number, number>([[8, 3], [5, 2], [0, 8]]), ZZ))).toBe('[3, 0, 0, 2, 0, 0, 0, 0, 8]');
   });
   it("test_dup_from_to_dict:386", () => {
-    expect(sympyStr(dupFromDict(new Map<number[], number>([[[8], 3], [[5], 2], [[0], 8]]), ZZ))).toBe('[3, 0, 0, 2, 0, 0, 0, 0, 8]');
+    expect(sympyStr(dupFromDict(new Map<[number], number>([[[8], 3], [[5], 2], [[0], 8]]), ZZ))).toBe('[3, 0, 0, 2, 0, 0, 0, 0, 8]');
   });
   it("test_dup_from_to_dict:388", () => {
     expect(sympyMatches(dupToRawDict([3, 0, 0, 2, 0, 0, 0, 0, 8]), '{8: 3, 5: 2, 0: 8}')).toBe(true);
@@ -749,7 +749,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   });
   it("test_dup_from_to_dict:399", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(dupFromDict(new Map<number[], PolyElement>([[[5], new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(3), []))], [[3], new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(2), []))], [[0], new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(8), []))]]), ZZ.polyRing(x, y)))).toBe('[3, 0, 2, 0, 0, 8]');
+    expect(sympyStr(dupFromDict(new Map<[number], PolyElement>([[[5], new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(3), []))], [[3], new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(2), []))], [[0], new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(8), []))]]), ZZ.polyRing(x, y)))).toBe('[3, 0, 2, 0, 0, 8]');
   });
   it("test_dup_from_to_dict:401", () => {
     const [x, y] = symbols('x y');
@@ -772,7 +772,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpToDict([[]], 1, ZZ, true), 't')).toBe('{(0, 0): 0}');
   });
   it("test_dmp_from_to_dict:415", () => {
-    expect(sympyStr(dmpFromDict(new Map<number[], number>([[[8, 0], 3], [[5, 0], 2], [[0, 0], 8]]), 1, ZZ))).toBe('[[3], [], [], [2], [], [], [], [], [8]]');
+    expect(sympyStr(dmpFromDict(new Map<[number, number], number>([[[8, 0], 3], [[5, 0], 2], [[0, 0], 8]]), 1, ZZ))).toBe('[[3], [], [], [2], [], [], [], [], [8]]');
   });
   it("test_dmp_from_to_dict:416", () => {
     expect(sympyMatches(dmpToDict([[3], [], [], [2], [], [], [], [], [8]], 1), '{(8, 0): 3, (5, 0): 2, (0, 0): 8}', 'ttt')).toBe(true);

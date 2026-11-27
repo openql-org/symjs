@@ -40,13 +40,15 @@ export class Program {
   private readonly active = new Set<Node>();
   private readonly symbols = new Map<string, { token: string; name: string; assume: Record<string, boolean> }>();
   private indent = '';
+  /** The depth of node-constructor operands being printed. */
+  private inNew = 0;
 
   /**
    * `narrow` names the exported class to check a library value against (its runtime class), or `[]`
    * for an array (`Map` for a map); `typeName` gives the type of values (the items of a map literal);
    * `numbers` writes integers as number literals (Python ints that the public API takes as numbers).
    */
-  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[]) => string | undefined; numbers?: boolean } = {}) {}
+  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[], tuples?: boolean) => string | undefined; numbers?: boolean } = {}) {}
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
@@ -120,7 +122,7 @@ export class Program {
     if (Array.isArray(v)) return `[${v.map((x) => this.expr(x)).join(', ')}]`;
     if (v instanceof Map) {
       // TypeScript infers a map's key and value types from its first entry: items of several classes are typed
-      const k = v.size > 1 ? this.options.typeName?.([...v.keys()]) : undefined;
+      const k = v.size > 1 ? this.options.typeName?.([...v.keys()], true) : undefined;
       const x = k !== undefined ? this.options.typeName?.([...v.values()]) : undefined;
       // the class names in a type (Expr[][] | Sym) are imported
       const type = (t: string): string => t.replace(/[A-Za-z_$][\w$]*/g, (name) => (['number', 'bigint', 'string', 'boolean'].includes(name) ? name : this.ref('index', name)));
@@ -202,7 +204,15 @@ export class Program {
         if (fn === 'ITE' && n.args[3] instanceof Snap) return `Reflect.apply(${fn}, undefined, [${this.args(n.args)}])`;
         return `${fn}(${this.args(n.args, n.fn.k === 'ref' && EXPR_LIKE.has(n.fn.name))})`;
       }
-      case 'new': return `new ${this.callee(n.cls)}(${this.args(n.args)})`;
+      case 'new': {
+        // the operands of a node constructor (new Add([...])) are expressions, not numbers
+        this.inNew++;
+        try {
+          return `new ${this.callee(n.cls)}(${this.args(n.args)})`;
+        } finally {
+          this.inNew--;
+        }
+      }
       case 'get':
         if (typeof n.name === 'string' && /^\d+$/.test(n.name)) {
           this.helpers.add('at');
@@ -231,7 +241,7 @@ export class Program {
     if (n.k === 'method' && n.obj.k === 'ref' && n.obj.name === 'Rational' && n.name === 'of' && (n.args.length === 2 || (n.args.length === 3 && reduced(n.args[2]))) && n.args.slice(0, 2).every((a) => typeof a === 'bigint')) {
       const [p, q] = n.args as [bigint, bigint];
       const lit = (v: bigint): string => (v >= -(2n ** 53n) && v <= 2n ** 53n ? String(v) : `${v}n`);
-      if (q === 1n && (exprLike || (this.options.numbers === true && p >= -(2n ** 53n) && p <= 2n ** 53n))) return lit(p);
+      if (q === 1n && (exprLike || (this.options.numbers === true && this.inNew === 0 && p >= -(2n ** 53n) && p <= 2n ** 53n))) return lit(p);
       return `${this.ref('index', 'rational')}(${q === 1n ? lit(p) : `${lit(p)}, ${lit(q)}`})`;
     }
     return undefined;

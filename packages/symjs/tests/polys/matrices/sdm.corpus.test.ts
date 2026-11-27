@@ -135,10 +135,9 @@ describe("doctests of sympy.polys.matrices.sdm", () => {
   it("A (3)", () => {
     expect(sympyStr(SDM.fromDod(new Map([[0, new Map([[1, rational(2)]])], [1, new Map([[0, rational(3)]])]]), [2, 2], QQ))).toBe('{0: {1: 2}, 1: {0: 3}}');
   });
-  // the arguments do not type-check against the public API
-  //   A
-  //   => {0: {1: 2}, 1: {0: 3}}
-  it.todo("A (4)");
+  it("A (4)", () => {
+    expect(sympyStr(SDM.fromDok(new Map<[number, number], Rational>([[[0, 1], rational(2)], [[1, 0], rational(3)]]), [2, 2], QQ))).toBe('{0: {1: 2}, 1: {0: 3}}');
+  });
   it("A (5)", () => {
     expect(sympyStr(SDM.fromList([[rational(1, 2), rational(0)], [rational(0), rational(3, 4)]], [2, 2], QQ))).toBe('{0: {0: 1/2}, 1: {1: 3/4}}');
   });

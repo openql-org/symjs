@@ -60,7 +60,7 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   //   => DomainMatrix([[1, 2], [3, 4]], (2, 2), ZZ)
   it.todo("test_DomainScalar_mul:75");
   it("test_DomainScalar_mul:76", () => {
-    expect(sympyStr(asInstance(new DomainScalar(asInstance(QQ.fromSympy(2), Rational), QQ).mul(2), DomainScalar))).toBe('MPQ(4,1)');
+    expect(sympyStr(asInstance(new DomainScalar(asInstance(QQ.fromSympy(rational(2)), Rational), QQ).mul(2), DomainScalar))).toBe('MPQ(4,1)');
   });
   it.fails("test_DomainScalar_mul:78", () => {
     // @ts-expect-error -- the public types reject the call as well

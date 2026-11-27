@@ -144,10 +144,9 @@ describe("sympy/simplify/tests/test_sqrtdenest.py", () => {
   it("test_sqrtdenest3:102", () => {
     expect(sympyStr(sqrtdenest(new Pow(new Add([rational(13), new Mul([rational(-2), new Pow(rational(10), rational(1, 2))]), new Mul([rational(2), new Pow(rational(2), rational(1, 2)), new Pow(new Add([rational(11), new Mul([rational(-2), new Pow(rational(10), rational(1, 2))])]), rational(1, 2))])]), rational(1, 2))))).toBe('-1 + sqrt(2) + sqrt(10)');
   });
-  // the arguments do not type-check against the public API
-  //   assert sqrtdenest(z, max_iter=1) == -1 + sqrt(2) + sqrt(10)
-  //   => -1 + sqrt(2) + sqrt(10)
-  it.todo("test_sqrtdenest3:103");
+  it("test_sqrtdenest3:103", () => {
+    expect(sympyStr(asInstance(sqrtdenest(new Pow(new Add([rational(13), new Mul([rational(-2), new Pow(rational(10), rational(1, 2))]), new Mul([rational(2), new Pow(rational(2), rational(1, 2)), new Pow(new Add([rational(11), new Mul([rational(-2), new Pow(rational(10), rational(1, 2))])]), rational(1, 2))])]), rational(1, 2)), 1), Add))).toBe('-1 + sqrt(2) + sqrt(10)');
+  });
   it("test_sqrtdenest3:105", () => {
     expect(sympyStr(sqrtdenest(new Pow(new Add([rational(2), new Pow(new Add([rational(2), new Pow(rational(2), rational(1, 2))]), rational(1, 2))]), rational(1, 2))))).toBe('sqrt(sqrt(sqrt(2) + 2) + 2)');
   });

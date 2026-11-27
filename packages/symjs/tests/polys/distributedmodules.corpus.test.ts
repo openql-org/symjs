@@ -36,7 +36,7 @@ describe("doctests of sympy.polys.distributedmodules", () => {
     expect(sympyStr(sdmEcart([[[2, 2, 1], 1], [[1, 5, 1], 1]]))).toBe('3');
   });
   it("sdm_from_dict(dic, lex)", () => {
-    expect(sympyMatches(sdmFromDict(new Map<number[], PythonMPQ>([[[1, 1, 0], new PythonMPQ(1n, 1n)], [[1, 0, 0], new PythonMPQ(2n, 1n)], [[0, 1, 0], new PythonMPQ(0n, 1n)]]), lex), '[((1, 1, 0), MPQ(1,1)), ((1, 0, 0), MPQ(2,1))]')).toBe(true);
+    expect(sympyMatches(sdmFromDict(new Map<[number, number, number], PythonMPQ>([[[1, 1, 0], new PythonMPQ(1n, 1n)], [[1, 0, 0], new PythonMPQ(2n, 1n)], [[0, 1, 0], new PythonMPQ(0n, 1n)]]), lex), '[((1, 1, 0), MPQ(1,1)), ((1, 0, 0), MPQ(2,1))]')).toBe(true);
   });
   it("sdm_from_vector([x**2+y**2, 2*z], lex, QQ)", () => {
     const [x, y, z] = symbols('x y z');
@@ -125,7 +125,7 @@ describe("sympy/polys/tests/test_distributedmodules.py", () => {
     expect(sympyStr(sdmLC([[[1, 2, 3], new PythonMPQ(5n, 1n)]], QQ))).toBe('5');
   });
   it("test_sdm_from_dict:46", () => {
-    expect(sympyMatches(sdmFromDict(new Map<number[], PythonMPQ>([[[1, 2, 1, 1], new PythonMPQ(1n, 1n)], [[1, 1, 2, 1], new PythonMPQ(1n, 1n)], [[1, 0, 2, 1], new PythonMPQ(1n, 1n)], [[1, 0, 0, 3], new PythonMPQ(1n, 1n)], [[1, 1, 1, 0], new PythonMPQ(1n, 1n)]]), grlex), '[((1, 2, 1, 1), MPQ(1,1)), ((1, 1, 2, 1), MPQ(1,1)), ((1, 0, 2, 1), MPQ(1,1)), ((1, 0, 0, 3), MPQ(1,1)), ((1, 1, 1, 0), MPQ(1,1))]')).toBe(true);
+    expect(sympyMatches(sdmFromDict(new Map<[number, number, number, number], PythonMPQ>([[[1, 2, 1, 1], new PythonMPQ(1n, 1n)], [[1, 1, 2, 1], new PythonMPQ(1n, 1n)], [[1, 0, 2, 1], new PythonMPQ(1n, 1n)], [[1, 0, 0, 3], new PythonMPQ(1n, 1n)], [[1, 1, 1, 0], new PythonMPQ(1n, 1n)]]), grlex), '[((1, 2, 1, 1), MPQ(1,1)), ((1, 1, 2, 1), MPQ(1,1)), ((1, 0, 2, 1), MPQ(1,1)), ((1, 0, 0, 3), MPQ(1,1)), ((1, 1, 1, 0), MPQ(1,1))]')).toBe(true);
   });
   it("test_sdm_add:54", () => {
     expect(sympyMatches(sdmAdd([[[1, 1, 1], new PythonMPQ(1n, 1n)]], [[[2, 0, 0], new PythonMPQ(1n, 1n)]], lex, QQ), '[((2, 0, 0), MPQ(1,1)), ((1, 1, 1), MPQ(1,1))]')).toBe(true);

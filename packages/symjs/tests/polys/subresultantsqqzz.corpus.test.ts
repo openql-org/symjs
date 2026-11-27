@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Matrix, Mul, Pow, Sym, bezout, euclidAmv, modifiedSubresultantsSylv, quoZ, rational, remZ, res, sturmAmv, sturmQ, subresultantsSylv, sylvester, symbols } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { asInstance, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("sympy/polys/tests/test_subresultants_qq_zz.py", () => {
@@ -13,26 +13,26 @@ describe("sympy/polys/tests/test_subresultants_qq_zz.py", () => {
     const x = new Sym('x');
     expect(sympyStr(sylvester(new Add([rational(-7), new Pow(x, rational(3))]), rational(0), x))).toBe('Matrix([[0]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert sylvester(x**3 -7, 0, x) == sylvester(x**3 -7, 0, x, 1) == Matrix([[0]])
-  //   => Matrix([[0]])
-  it.todo("test_sylvester:18 (2)");
+  it("test_sylvester:18 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(new Add([rational(-7), new Pow(x, rational(3))]), 0, x, 1), Matrix))).toBe('Matrix([[0]])');
+  });
   it("test_sylvester:19", () => {
     const x = new Sym('x');
     expect(sympyStr(sylvester(rational(0), new Add([rational(-7), new Pow(x, rational(3))]), x))).toBe('Matrix([[0]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert sylvester(0, x**3 -7, x) == sylvester(0, x**3 -7, x, 1) == Matrix([[0]])
-  //   => Matrix([[0]])
-  it.todo("test_sylvester:19 (2)");
-  // the arguments do not type-check against the public API
-  //   assert sylvester(x**3 -7, 0, x, 2) == Matrix([[0]])
-  //   => Matrix([[0]])
-  it.todo("test_sylvester:20");
-  // the arguments do not type-check against the public API
-  //   assert sylvester(0, x**3 -7, x, 2) == Matrix([[0]])
-  //   => Matrix([[0]])
-  it.todo("test_sylvester:21");
+  it("test_sylvester:19 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(0, new Add([rational(-7), new Pow(x, rational(3))]), x, 1), Matrix))).toBe('Matrix([[0]])');
+  });
+  it("test_sylvester:20", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(new Add([rational(-7), new Pow(x, rational(3))]), 0, x, 2), Matrix))).toBe('Matrix([[0]])');
+  });
+  it("test_sylvester:21", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(0, new Add([rational(-7), new Pow(x, rational(3))]), x, 2), Matrix))).toBe('Matrix([[0]])');
+  });
   it("test_sylvester:23", () => {
     expect(sympyStr(Matrix.of([[rational(7), rational(0), rational(0)], [rational(0), rational(7), rational(0)], [rational(0), rational(0), rational(7)]]).det())).toBe('343');
   });
@@ -55,27 +55,26 @@ describe("sympy/polys/tests/test_subresultants_qq_zz.py", () => {
     const x = new Sym('x');
     expect(sympyStr(sylvester(new Add([rational(-3), x]), new Add([rational(-8), x]), x))).toBe('Matrix([[1, -3], [1, -8]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert sylvester(x - 3, x - 8, x) == sylvester(x - 3, x - 8, x, 1) == sylvester(x - 3, x - 8, x, 2) == Matrix([[1, -3], [1, -8]])
-  //   => Matrix([[1, -3], [1, -8]])
-  it.todo("test_sylvester:32 (2)");
-  // the arguments do not type-check against the public API
-  //   assert sylvester(x - 3, x - 8, x) == sylvester(x - 3, x - 8, x, 1) == sylvester(x - 3, x - 8, x, 2) == Matrix([[1, -3], [1, -8]])
-  //   => Matrix([[1, -3], [1, -8]])
-  it.todo("test_sylvester:32 (3)");
+  it("test_sylvester:32 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(new Add([rational(-3), x]), new Add([rational(-8), x]), x, 1), Matrix))).toBe('Matrix([[1, -3], [1, -8]])');
+  });
+  it("test_sylvester:32 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(new Add([rational(-3), x]), new Add([rational(-8), x]), x, 2), Matrix))).toBe('Matrix([[1, -3], [1, -8]])');
+  });
   it("test_sylvester:34", () => {
     const x = new Sym('x');
     expect(sympyStr(sylvester(new Add([rational(7), new Pow(x, rational(3)), new Mul([rational(-7), x])]), new Add([rational(-7), new Mul([rational(3), new Pow(x, rational(2))])]), x))).toBe('Matrix([[1, 0, -7, 7, 0], [0, 1, 0, -7, 7], [3, 0, -7, 0, 0], [0, 3, 0, -7, 0], [0, 0, 3, 0, -7]])');
   });
-  // the arguments do not type-check against the public API
-  //   assert sylvester(x**3 - 7*x + 7, 3*x**2 - 7, x) == sylvester(x**3 - 7*x + 7, 3*x**2 - 7, x, 1) == Matrix([[1, 0, -7,  7,  0], [0, 1,  0, -7,  7], [3, 0, -7,  0,  0], [0, 3,  0, -7,  0], [0, 0,  3,  0, -7]])
-  //   => Matrix([[1, 0, -7, 7, 0], [0, 1, 0, -7, 7], [3, 0, -7, 0, 0], [0, 3, 0, -7, 0], [0, 0, 3, 0, -7]])
-  it.todo("test_sylvester:34 (2)");
-  // the arguments do not type-check against the public API
-  //   assert sylvester(x**3 - 7*x + 7, 3*x**2 - 7, x, 2) == Matrix([
-  //   [1, 0, -7,  7,  0,  0], [0, 3,  0, -7,  0,  0], [0, 1,  0, -7,  7,  0], [0, 0,  3,  0, -7,  0], [0, 0,  1,  0, -7,  7], [0, 0,  0,  3,  0, -7]])
-  //   => Matrix([[1, 0, -7, 7, 0, 0], [0, 3, 0, -7, 0, 0], [0, 1, 0, -7, 7, 0], [0, 0, 3, 0, -7, 0], [0, 0, 1, 0, -7, 7], [0, 0, 0, 3, 0, -7]])
-  it.todo("test_sylvester:36");
+  it("test_sylvester:34 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(new Add([rational(7), new Pow(x, rational(3)), new Mul([rational(-7), x])]), new Add([rational(-7), new Mul([rational(3), new Pow(x, rational(2))])]), x, 1), Matrix))).toBe('Matrix([[1, 0, -7, 7, 0], [0, 1, 0, -7, 7], [3, 0, -7, 0, 0], [0, 3, 0, -7, 0], [0, 0, 3, 0, -7]])');
+  });
+  it("test_sylvester:36", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(sylvester(new Add([rational(7), new Pow(x, rational(3)), new Mul([rational(-7), x])]), new Add([rational(-7), new Mul([rational(3), new Pow(x, rational(2))])]), x, 2), Matrix))).toBe('Matrix([[1, 0, -7, 7, 0, 0], [0, 3, 0, -7, 0, 0], [0, 1, 0, -7, 7, 0], [0, 0, 3, 0, -7, 0], [0, 0, 1, 0, -7, 7], [0, 0, 0, 3, 0, -7]])');
+  });
   it("test_subresultants_sylv:44", () => {
     const x = new Sym('x');
     expect(sympyStr(subresultantsSylv(new Add([rational(-5), new Pow(x, rational(6)), new Pow(x, rational(8)), new Mul([rational(-3), new Pow(x, rational(3))]), new Mul([rational(-3), new Pow(x, rational(4))]), new Mul([rational(2), x]), new Mul([rational(8), new Pow(x, rational(2))])]), new Add([rational(21), new Mul([rational(-9), x]), new Mul([rational(-4), new Pow(x, rational(2))]), new Mul([rational(3), new Pow(x, rational(6))]), new Mul([rational(5), new Pow(x, rational(4))])]), x))).toBe('[x**8 + x**6 - 3*x**4 - 3*x**3 + 8*x**2 + 2*x - 5, 3*x**6 + 5*x**4 - 4*x**2 - 9*x + 21, 15*x**4 - 3*x**2 + 9, 65*x**2 + 125*x - 245, 9326*x - 12300, 260708]');
