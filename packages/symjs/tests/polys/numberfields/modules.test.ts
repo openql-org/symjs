@@ -82,6 +82,7 @@ describe('PowerBasis and Submodule', () => {
       'h.mod3': h.reducedModP(3), 'B(1)': B.call(1), 'B(1)+B(2)': B.call(1).add(B.call(2)),
     };
     expect(Object.fromEntries(Object.entries(got).map(([k, v]) => [k, s(v)]))).toEqual(m.ops);
+    expect(String(g.rfloordiv(3))).toBe('[0, -1, 0, 0]');
   });
   it('converts power basis elements', () => {
     expect([s(h.poly().asExpr()), s(h.numerator().asExpr()), s(h.norm()), s(h.inverse()), s(h.toANP()), h.isRational]).toEqual([m.h_poly, m.h_numerator, m.h_norm, m.h_inverse, m.h_anp, m.h_rational]);

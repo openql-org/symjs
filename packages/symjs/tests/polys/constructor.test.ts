@@ -27,7 +27,8 @@ describe('constructDomain', () => {
     expect(cd([1, 2])).toBe('(ZZ, [1, 2])');
     expect([cd([2], { field: true }), cd([I], { field: true }), cd([sqrt(2), P('2*sqrt(2)')], { extension: true })]).toEqual(['(QQ, [MPQ(2,1)])', '(QQ_I, [QQ_I(0, 1)])', '(QQ<sqrt(2)>, [ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(2,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)])']);
     expect(cd([P('I/2')])).toBe('(QQ_I, [QQ_I(0, 1/2)])');
-    expect(cd([P('1.5*I')])).toBe('(CC, [1.5*I])');
+    expect(cd([P('1.5*I')])).toBe("(CC, [mpc(real='0.0', imag='1.5')])");
+    expect(cd([P('1.0 + I'), P('2.0 + 3.0*I')])).toBe("(CC, [mpc(real='1.0', imag='1.0'), mpc(real='2.0', imag='3.0')])");
     expect(cd([P('1 + 2*I'), 2], { field: true })).toBe('(QQ_I, [QQ_I(1, 2), QQ_I(2, 0)])');
     expect(cd([sqrt(2), 1], { extension: true })).toBe('(QQ<sqrt(2)>, [ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ), ANP([MPQ(1,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)])');
     expect(cd([P('sqrt(2)*(1 + sqrt(3))')], { extension: true })).toBe('(QQ<sqrt(2) + sqrt(3)>, [ANP([MPQ(1,2), MPQ(1,2), MPQ(-9,2), MPQ(-5,2)], [MPQ(1,1), MPQ(0,1), MPQ(-10,1), MPQ(0,1), MPQ(1,1)], QQ)])');

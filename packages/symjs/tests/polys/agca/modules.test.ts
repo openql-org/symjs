@@ -59,7 +59,7 @@ describe('submodule standard bases', () => {
     expect(F.submodule([1, 1], [1, 2]).isFullModule()).toBe(true);
     expect(F.submodule([0, 0]).isZero()).toBe(true);
     expect(M.equals(F.submodule([p('2*x'), p('2*x+2*y')]))).toBe(true);
-    expect(() => M.submodule([x, y])).toThrow(CoercionFailed);
+    expect(() => M.submodule([x, y])).toThrow(RangeError);
   });
   it('returns syzygies and reconstructs generator representations', () => {
     const M = F.submodule([1, 0], [x, 0]), syz = M.syzygyModule();
@@ -158,7 +158,7 @@ it('reconstructs fractional intersection and quotient relations over a local rin
     expect(A.gens.reduce((s, a, j) => s.add(a.mul(at(at(left, i), j))), ambient.convert(0)).equals(g)).toBe(true);
     expect(B.gens.reduce((s, b, j) => s.add(b.mul(at(at(right, i), j))), ambient.convert(0)).equals(g)).toBe(true);
   }
-  expect(() => A.inTermsOfGenerators([1])).toThrow(CoercionFailed);
+  expect(() => A.inTermsOfGenerators([1])).toThrow(RangeError);
   const D = ambient.submodule([p('x+x*x+y*y')]);
   const input = ambient.convert([x]), remainder = D.reduceElement(input);
   expect(D.contains(input.sub(remainder))).toBe(true);

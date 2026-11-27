@@ -91,7 +91,7 @@ export class PolynomialRingBase extends Domain {
    * @see SymPy `sympy.polys.domains.old_polynomialring.PolynomialRingBase.__str__`
    */
   toString(): string {
-    return `${this.dom.toString()}[${this.symbols.map(str).join(',')}]${this.order.isGlobal === true ? '' : ` order=${this.order.toString()}`}`;
+    return `${this.dom.toString()}[${this.symbols.map(str).join(',')}${this.order.toString() === 'grevlex' ? '' : ` order=${this.order.toString()}`}]`;
   }
   /**
    * Compares the two operands for equality.

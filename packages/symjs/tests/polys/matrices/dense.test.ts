@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import type { Expr, ExprLike } from '../../../src/core';
 import { Float, Rational } from '../../../src/core';
 import { QQ, RR, ZZ } from '../../../src/polys/domains';
+import { NotImplementedError } from '../../../src/core/errors';
 import { ddmBerk, ddmIadd, ddmIdet, ddmIinv, ddmIlu, ddmIluSolve, ddmIluSplit, ddmImatmul, ddmImul, ddmIneg, ddmIrmul, ddmIrref, ddmIrrefDen, ddmIsub, ddmTranspose, opsOf, usePartialPivot } from '../../../src/polys/matrices/dense';
 import { DMDomainError, DMNonInvertibleMatrixError, DMNonSquareMatrixError, DMShapeError } from '../../../src/polys/matrices/exceptions';
 
@@ -76,7 +77,7 @@ describe('dense', () => {
     ddmIluSolve([], [], [], [], [[1]]);
     expect(() => ddmIluSolve(x, L, U, [], [])).toThrow(DMShapeError);
     expect(() => ddmIluSolve(x, L, U, [], [[1]])).toThrow(DMShapeError);
-    expect(() => ddmIluSolve(x, [[1]], [[1, 2]], [], [[1]])).toThrow(DMShapeError);
+    expect(() => ddmIluSolve(x, [[1]], [[1, 2]], [], [[1]])).toThrow(NotImplementedError);
     expect(() => ddmIluSolve(x, [[1, 0], [0, 1]], [[1, 2], [0, 0]], [], [[1], [1]])).toThrow(DMNonInvertibleMatrixError);
     expect(() => ddmIluSolve(x, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[1, 2], [0, 1], [0, 0]], [], [[1], [1], [1]])).toThrow(DMNonInvertibleMatrixError);
     const y: unknown[][] = [[null], [null]];

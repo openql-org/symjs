@@ -653,7 +653,7 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(() => makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 6n).add(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4)), new Pow(x, rational(5)), new Pow(x, rational(6))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 0n, 0n, 0n, 0n, 0n]), 1n))).toThrow(TypeError);
   });
-  it.fails("test_ModuleElement_add:609", () => {
+  it("test_ModuleElement_add:609", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([1n, 2n, 3n, 4n]), DomainMatrix), 6n), PowerBasisElement).add(new Float(3.14))).toThrow(TypeError);
@@ -686,12 +686,12 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(() => makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), toCol([0n, 2n, 0n, 0n]), 3n).mul(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4)), new Pow(x, rational(5)), new Pow(x, rational(6))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 0n, 0n, 0n, 0n, 0n]), 1n))).toThrow(TypeError);
   });
-  it.fails("test_ModuleElement_mul:630", () => {
+  it("test_ModuleElement_mul:630", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 2n, 0n, 0n]), DomainMatrix), 3n), PowerBasisElement).mul(new Float(3.14))).toThrow(TypeError);
   });
-  it.fails("test_ModuleElement_mul:631", () => {
+  it("test_ModuleElement_mul:631", () => {
     const x = new Sym('x');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 2n, 0n, 0n]), DomainMatrix), 3n), PowerBasisElement).floordiv(new Float(3.14))).toThrow(TypeError);

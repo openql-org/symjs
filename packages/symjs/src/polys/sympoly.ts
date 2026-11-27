@@ -39,7 +39,7 @@ import { countComplexRoots, isolateComplexRootsSqf, isolateRealRoots, isolateRea
 import { UPoly, polyCoefficients, polyHooks, preprocessRootCoefficients, roots as rootsOf } from './poly';
 import { CoercionFailed, EX, QQ, ZZ, groundRational } from './domains';
 import type { Domain } from './domains';
-import { GeneratorsError, GeneratorsNeeded, MultivariatePolynomialError, OptionError, UnificationFailed } from './polyerrors';
+import { ComputationFailed, GeneratorsError, GeneratorsNeeded, MultivariatePolynomialError, OptionError, UnificationFailed } from './polyerrors';
 import { gfDiv, gfFactor, gfFactorSqf, gfGcd, gfLcm, gfGcdex, gfQuoGround, gfSqfList, gfSqfPart } from './galoistools';
 import { isprime } from '../ntheory/primetest';
 import { fact } from '../core/exprfacts';
@@ -632,7 +632,8 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.from_list`
    */
   static fromList(coeffs: readonly ExprLike[], gens: readonly Expr[], opts: PolyConstructionOptions = {}): Poly {
-    if (gens.length !== 1) throw new PolynomialError('from_list requires exactly one generator');
+    if (!gens.length) throw new GeneratorsNeeded('polynomial generators are required');
+    if (gens.length !== 1) throw new MultivariatePolynomialError('from_list requires exactly one generator');
     return Poly.from(add(...coeffs.map((c, i) => mul(c, pow(first(gens), coeffs.length - i - 1)))), gens, opts);
   }
 
@@ -977,6 +978,7 @@ export class Poly {
    */
   degree(gen?: Expr | number): number {
     const i = gen === undefined ? 0 : typeof gen === 'number' ? gen : this.genIndex(gen);
+    if (typeof gen === 'number' && (!Number.isInteger(i) || i < -this.gens.length || i >= this.gens.length)) throw new PolynomialError('generator index out of range');
     if (this.isZero) return -Infinity;
     return Math.max(...this.termList.map((t) => at(t.monom, i)));
   }
@@ -1078,6 +1080,10 @@ export class Poly {
     return Poly.from(mul(-1, this.asExpr()), this.gens);
   }
 
+  private requireGenerators(operation: string): void {
+    if (!this.gens.length) throw new ComputationFailed(`${operation} failed without generators`);
+  }
+
   private univariate(): Sym {
     const g = this.gens[0];
     if (this.gens.length !== 1 || !(g instanceof Sym)) throw new PolynomialError('univariate polynomial in a symbol expected');
@@ -1147,6 +1153,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.div`
    */
   div(o: Poly): [Poly, Poly] {
+    this.requireGenerators('div');
     if(o instanceof Poly && this.algebraicField && this.domain!==o.domain){const [a,b]=this.unify(o);return a.div(b);}
     const finite = this.finitePair(o);
     if (finite) {
@@ -1259,6 +1266,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.prem`
    */
   prem(o: Poly): Poly {
+    this.requireGenerators('prem');
     if (this.gens.length > 1) {
       const x = first(this.gens);
       const r = Poly.from(this.asExpr(), [x]).prem(Poly.from(o.asExpr(), [x]));
@@ -1289,6 +1297,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.subresultants`
    */
   subresultants(o: Poly): Poly[] {
+    this.requireGenerators('subresultants');
     const finite=this.finitePair(o),K=this.algebraicField;
     if(finite&&isprime(finite[2])){
       const [a,b]=finite,domain=defined(polyConstructionHooks.domain,'polynomial domain construction')([],{domain:a.domain});
@@ -1331,6 +1340,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.pquo`
    */
   pquo(o: Poly): Poly {
+    this.requireGenerators('pquo');
     if (this.gens.length > 1) {
       const x = first(this.gens);
       const q = Poly.from(this.asExpr(), [x]).pquo(Poly.from(o.asExpr(), [x]));
@@ -1938,6 +1948,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.compose`
    */
   compose(o: Poly): Poly {
+    this.requireGenerators('compose');
     if(this.algebraicField && this.domain!==o.domain){const [a,b]=this.unify(o);return a.compose(b);}
     return this.like(add(...this.termList.map((t)=>mul(t.coeff,pow(o.asExpr(),first(t.monom)),...t.monom.slice(1).map((e,i)=>pow(at(this.gens,i+1),e))))));
   }
@@ -2014,6 +2025,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.nth`
    */
   nth(...N: number[]): Expr {
+    if (N.length !== this.gens.length) throw new RangeError('expected one exponent per generator');
     return this.coeffMonomial(N);
   }
   /**
@@ -2289,6 +2301,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.sqf_part`
    */
   sqfPart(): Poly {
+    this.requireGenerators('sqfPart');
     if(this.finiteModulus !== undefined)return this.fromFiniteDense(gfSqfPart(this.finiteDense(),this.finiteModulus));
     const x = this.univariate();
     const g = mgcd(this.asExpr(), diff(this.asExpr(), x), [x]);
@@ -2561,6 +2574,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.sturm`
    */
   sturm(auto = true): Poly[] {
+    this.requireGenerators('sturm');
     const x = this.univariate();
     if (!auto && fieldDomainName(this.domain) !== this.domain) throw new DomainError('Sturm sequence requires a field');
     if (this.finiteModulus !== undefined) {
@@ -2726,6 +2740,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.nth_power_roots_poly`
    */
   nthPowerRootsPoly(n: number): Poly {
+    if (this.isMultivariate) throw new MultivariatePolynomialError('a univariate polynomial is required');
     if (!Number.isInteger(n) || n < 1) throw new RangeError('a positive integer power is required');
     if (n === 1) return this;
     const x = this.univariate();
@@ -2855,10 +2870,11 @@ export class Poly {
    * Scales the roots to obtain a monic integer polynomial of the same degree.
    *
    * @returns The monic polynomial and root scale.
-   * @throws DomainError when the coefficients are not rational.
+   * @throws RangeError when the polynomial is not univariate over ZZ or QQ.
    * @see SymPy `sympy.polys.polytools.Poly.make_monic_over_integers_by_scaling_roots`
    */
   makeMonicOverIntegersByScalingRoots(): [Poly, Expr] {
+    if (!this.isUnivariate || !['ZZ', 'QQ'].includes(this.domain)) throw new RangeError('Polynomial must be univariate over ZZ or QQ.');
     const x = this.univariate();
     const n = this.degree();
     const lc = this.LC();
@@ -2866,8 +2882,8 @@ export class Poly {
     let s = 1n;
     const g = (a: bigint, b: bigint): bigint => (b === 0n ? a : g(b, a % b));
     for (const c of cs) {
-      if (!(c instanceof Rational)) throw new DomainError('make_monic_over_integers_by_scaling_roots: rational coefficients expected');
-      s = (s * c.q) / g(s, c.q);
+      const denominator = asRational(c, 'rational coefficient').q;
+      s = (s * denominator) / g(s, denominator);
     }
     const S_ = Rational.of(s);
     const e = impl.add(...cs.map((c, i) => impl.mul(c, impl.pow(S_, i), impl.pow(x, n - i))));
@@ -2877,12 +2893,12 @@ export class Poly {
    * Identifies the prime defining the polynomial's coefficient field.
    *
    * @returns The modulus `p`.
-   * @throws DomainError when the polynomial is not over a finite field.
+   * @throws PolynomialError when the polynomial is not over a finite field.
    * @see SymPy `sympy.polys.polytools.Poly.get_modulus`
    */
   getModulus(): bigint {
     const m = /^GF\((\d+)\)$/.exec(this.domain);
-    if (!m) throw new DomainError('get_modulus: not a polynomial over a finite field');
+    if (!m) throw new PolynomialError('get_modulus: not a polynomial over a finite field');
     return BigInt(defined(m[1], 'modulus'));
   }
   /**
@@ -2890,11 +2906,11 @@ export class Poly {
    *
    * @param p - Modulus of the new coefficient domain.
    * @returns The polynomial over `GF(p)`.
-   * @throws DomainError when the coefficients are not integers.
+   * @throws CoercionFailed when the coefficients are not integers.
    * @see SymPy `sympy.polys.polytools.Poly.set_modulus`
    */
   setModulus(p: number | bigint): Poly {
-    for (const c of this.coeffs()) if (!(c instanceof Rational && c.isInteger)) throw new DomainError('set_modulus: integer coefficients expected');
+    for (const c of this.coeffs()) if (!(c instanceof Rational && c.isInteger)) throw new CoercionFailed('set_modulus: integer coefficients expected');
     const q = this.finiteModulus;
     const expr = q === undefined ? this.asExpr() : add(...this.termList.map((t) => this.termExpr({ ...t, coeff: finiteCoefficient(t.coeff, q, false) })));
     return Poly.from(expr, this.gens, { modulus: p });
@@ -2951,6 +2967,11 @@ export class Poly {
     const N = defined(this.normPoly(), 'lift');
     return Poly.from(N.asExpr(), this.gens, { domain: this.domain.startsWith('ZZ') ? 'ZZ' : 'QQ' });
   }
+  /** Root functions with extension disabled treat numeric generators as ground coefficients. */
+  private needsRootExtension(): boolean {
+    if (this.domain === 'EX') return true;
+    return this.isMultivariate && this.gens.filter((g) => !g.isNumber).length === 1;
+  }
   /**
    * Finds the real polynomial roots in order, repeating each root according to its multiplicity.
    *
@@ -2962,7 +2983,7 @@ export class Poly {
    */
   realRoots(opts: { extension?: boolean; radicals?: boolean } = {}): Expr[] {
     if (opts.extension === false && this.isUnivariate && !(this.gen instanceof Sym)) throw new PolynomialError('a symbolic generator is required');
-    if (opts.extension === false && this.domain === 'EX') throw new NotImplementedError('real root isolation requires a coefficient extension');
+    if (opts.extension === false && this.needsRootExtension()) throw new NotImplementedError('real root isolation requires a coefficient extension');
     return opts.extension ? this.radicalRoots(true) : this.rootsWhere(true, opts.radicals);
   }
   /**
@@ -2974,7 +2995,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.all_roots`
    */
   allRoots(opts: { extension?: boolean; radicals?: boolean } = {}): Expr[] {
-    if (opts.extension === false && this.domain === 'EX') throw new NotImplementedError('root isolation requires a coefficient extension');
+    if (opts.extension === false && this.needsRootExtension()) throw new NotImplementedError('root isolation requires a coefficient extension');
     return opts.extension ? this.radicalRoots(false) : this.rootsWhere(false, opts.radicals);
   }
   /** Roots in radicals (SymPy extension=True for algebraic coefficients), real ones first, sorted. */
@@ -3118,7 +3139,9 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.root`
    */
   root(i: number): Expr {
-    return at(this.allRoots(), i);
+    const roots = this.allRoots();
+    if (!Number.isInteger(i) || i < -roots.length || i >= roots.length) throw new RangeError('root index out of range');
+    return at(roots, i);
   }
   /**
    * Compare two roots using a separation bound for this polynomial.
@@ -3261,6 +3284,7 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.decompose`
    */
   decompose(): Poly[] {
+    this.requireGenerators('decompose');
     const x = this.univariate();
     const out: Poly[] = [];
     let f: Poly = this;
@@ -4157,8 +4181,9 @@ function rationalResultant(left: UPoly, right: UPoly): Rational {
 }
 
 /** The first generator of the polynomial of an expression (SymPy uses it when no generator is given). */
-function firstGenerator(e: Expr): Sym {
-  const [x] = Poly.from(e).gens;
+function firstGenerator(operation: string, ...operands: Expr[]): Sym {
+  const [x] = gensFor(...operands);
+  if (x === undefined) throw new ComputationFailed(`${operation} failed without generators`);
   if (!(x instanceof Sym)) throw new PolynomialError('a polynomial in a symbol is required');
   return x;
 }
@@ -4168,7 +4193,7 @@ function firstGenerator(e: Expr): Sym {
  *
  * @param f - Polynomial to operate on.
  * @param g - Second polynomial operand.
- * @param xIn - Polynomial generator (default: the first generator of `f + g`).
+ * @param xIn - Polynomial generator, inferred from both operands when omitted.
  * @returns The resultant with respect to the elimination variable.
  * @see SymPy `sympy.polys.polytools.resultant`
  * @example
@@ -4180,7 +4205,7 @@ function firstGenerator(e: Expr): Sym {
  * ```
  */
 export function resultant(f: ExprLike, g: ExprLike, xIn?: Sym): Expr {
-  const x = xIn ?? firstGenerator(add(sympify(f), sympify(g)));
+  const x = xIn ?? firstGenerator('resultant', sympify(f), sympify(g));
   let a = Poly.from(f, [x]);
   let b = Poly.from(g, [x]);
   if (a.isZero || b.isZero) return S.Zero;
@@ -4225,7 +4250,7 @@ export function resultant(f: ExprLike, g: ExprLike, xIn?: Sym): Expr {
  * ```
  */
 export function discriminant(f: ExprLike, xIn?: Sym): Expr {
-  const x = xIn ?? firstGenerator(sympify(f));
+  const x = xIn ?? firstGenerator('discriminant', sympify(f));
   const p = Poly.from(f, [x]);
   const n = p.degree();
   const r = resultant(p.asExpr(), diff(p.asExpr(), x), x);

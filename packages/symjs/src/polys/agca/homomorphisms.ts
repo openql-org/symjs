@@ -237,11 +237,11 @@ export class ModuleHomomorphism {
    *
    * @param other - Homomorphism to apply first.
    * @returns The composition with the other map applied first.
-   * @throws RangeError when the intermediate modules are incompatible.
+   * @throws TypeError when the intermediate modules are incompatible.
    * @see SymPy `sympy.polys.agca.homomorphisms.ModuleHomomorphism._compose`
    */
   compose(other: ModuleHomomorphism): ModuleHomomorphism {
-    if (!this.domain.isSubmodule(other.codomain)) throw new RangeError('composition requires a compatible intermediate module');
+    if (!this.domain.isSubmodule(other.codomain)) throw new TypeError('composition requires a compatible intermediate module');
     return homomorphism(other.domain, this.codomain, other.matrix.map((g) => this.applyVector(g.data)));
   }
 }

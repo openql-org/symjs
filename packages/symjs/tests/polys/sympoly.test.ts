@@ -12,6 +12,13 @@ import { polyHooks } from '../../src/polys/poly';
 import algebraicRefs from './sympoly.algebraic.references.json';
 import finitePseudoRefs from './finite-pseudo.references.json';
 
+it('infers the elimination variable before combining the operands', () => {
+  expect(sj.resultant(x, mul(-1, x)).equals(0)).toBe(true);
+  expect(() => sj.resultant(4, 2)).toThrow(sj.ComputationFailed);
+  expect(() => sj.discriminant(4)).toThrow(sj.ComputationFailed);
+  expect(() => sj.discriminant(sj.sin(x))).toThrow(sj.PolynomialError);
+});
+
 it('retains inferred coefficient domains through termwise construction and normalization', () => {
   const p = sj.Poly.from(x, [x]);
   expect(p.termwise(() => parse('1/(y+2)')).domain).toBe('ZZ(y)');
@@ -376,9 +383,9 @@ describe('generators and domains', () => {
   });
   it('modulus, eject, inject, norm, lift', () => {
     expect(P('x**2 + 1', x).setModulus(5).getModulus()).toBe(5n);
-    expect(() => P('x**2 + 1', x).getModulus()).toThrow(sj.DomainError);
+    expect(() => P('x**2 + 1', x).getModulus()).toThrow(sj.PolynomialError);
     expect(String(P('x**2 + 7*x - 6', x).setModulus(5))).toBe('Poly(x**2 + 2*x - 1, x, modulus=5)');
-    expect(() => P('x/2', x).setModulus(5)).toThrow(sj.DomainError);
+    expect(() => P('x/2', x).setModulus(5)).toThrow(sj.CoercionFailed);
     const e = P('x**2*y + x*y**3 + x*y + 1', x, y).eject(y);
     expect(String(e)).toBe("Poly(y*x**2 + (y**3 + y)*x + 1, x, domain='ZZ[y]')");
     expect(String(e.inject())).toBe("Poly(x**2*y + x*y**3 + x*y + 1, x, y, domain='ZZ')");
@@ -401,7 +408,7 @@ describe('generators and domains', () => {
     expect(Poly.from(parse('x - 1'), [x], { domain: 'QQ<sqrt(2) + sqrt(3) + sqrt(5) + sqrt(7)>' }).norm().equals(P('(x-1)**16',x))).toBe(true);
     expect(String(P('x/2', x).integrate())).toBe("Poly(1/4*x**2, x, domain='QQ')");
     expect(show(P('2*x**2 + 3*x + 1/2', x).makeMonicOverIntegersByScalingRoots())).toBe("[Poly(x**2 + 6*x + 4, x, domain='ZZ'), 4]");
-    expect(() => P('a*x**2 + 1', x).makeMonicOverIntegersByScalingRoots()).toThrow(sj.DomainError);
+    expect(() => P('a*x**2 + 1', x).makeMonicOverIntegersByScalingRoots()).toThrow(RangeError);
   });
   it('termwise', () => {
     const p = P('x**2 + 20*x + 400', x);
@@ -1146,7 +1153,7 @@ it('polynomial symbols, unification, rational denominators and square-free norms
 it('constructs polynomials from descending coefficient lists', () => {
   expect(sj.Poly.fromList([1,-5,-2],[x],{domain:'QQ'}).toString()).toBe("Poly(x**2 - 5*x - 2, x, domain='QQ')");
   expect(sj.Poly.fromList([], [x]).isZero).toBe(true);
-  expect(() => sj.Poly.fromList([1],[])).toThrow(sj.PolynomialError);
+  expect(() => sj.Poly.fromList([1],[])).toThrow(sj.GeneratorsNeeded);
   expect(() => sj.Poly.fromList([1],[x,y])).toThrow(sj.PolynomialError);
 });
 

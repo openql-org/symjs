@@ -233,12 +233,13 @@ function composePositive(p: PuiseuxPoly, i: number, prec: Rational, coefficient:
   return result;
 }
 /** Factor c*x**v from p, with a scalar nonzero leading coefficient. */
-function normalize(p: PuiseuxPoly, i: number): [Rational, Expr, PuiseuxPoly] {
+function normalize(p: PuiseuxPoly, i: number, requireUnit = false): [Rational, Expr, PuiseuxPoly] {
   const v = valuation(p, i), q = shift(p, i, times(minusOne, v));
   const c = q.get(q.ring.zeroMonom);
   if (groundIsZero(q.ring.domain, c) || q.terms().some(([m]) => at(m, i).isZero && m.some((e) => !e.isZero))) {
     throw new NotImplementedError('the leading coefficient must be a ground-domain unit');
   }
+  if (requireUnit && !q.ring.domain.isUnit(c)) throw new RangeError('the leading coefficient is not invertible in the ground domain');
   return [v, c, q.truediv(c).sub(1)];
 }
 function rationalPower(p: PuiseuxPoly, exponent: Rational, i: number, prec: Rational): PuiseuxPoly {
@@ -247,7 +248,7 @@ function rationalPower(p: PuiseuxPoly, exponent: Rational, i: number, prec: Rati
     // Zero exponents are handled by integerPower before this function is called.
     return p;
   }
-  const [v, c, tail] = normalize(p, i);
+  const [v, c, tail] = normalize(p, i, exponent.isNegative);
   const offset = times(v, exponent);
   let binomial = one;
   const result = composePositive(tail, i, minus(prec, offset), (k) => {

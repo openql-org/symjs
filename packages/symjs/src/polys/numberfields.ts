@@ -11,7 +11,7 @@
  * SymPy AlgebraicNumber).
  */
 
-import { NotImplementedError, PolynomialError } from '../core/errors';
+import { NotImplementedError } from '../core/errors';
 import { at, defined, expectType, first, pair } from '../core/guard';
 import { isPolynomial } from '../core/methods';
 import type { Expr, ExprLike } from '../core/nodes';
@@ -29,6 +29,7 @@ import { cos } from '../functions/elementary/elementary';
 import { chebyshevtCoeffs } from '../functions/special/orthocoeffs';
 import { CRootOf } from './rootof';
 import { algebraicEnclosure } from './numberfields/interval';
+import { GeneratorsError, NotAlgebraic } from './polyerrors';
 import { UPoly } from './poly';
 import { Poly, factor, factorListExpr, polyConstructionHooks, resultant } from './sympoly';
 import type { Domain } from './domains';
@@ -51,7 +52,7 @@ interface Ground {
   coefficientDomain?: Domain;
 }
 
-const notAlgebraic = (ex: Expr): NotImplementedError => new NotImplementedError(`${ex.toString()} does not seem to be an algebraic element`);
+const notAlgebraic = (ex: Expr): NotAlgebraic => new NotAlgebraic(`${ex.toString()} does not seem to be an algebraic element`);
 const same = (a: Expr, b: Expr): boolean => a.key === b.key;
 const isQQ = (dom: Ground): boolean => !dom.symbols.length && !dom.extension.length;
 
@@ -513,7 +514,7 @@ function topLevel(s: string): string[] {
  * @param x - Polynomial generator.
  * @param opts - Options for the coefficient domain, algorithm and polynomial return type.
  * @returns The minimal polynomial as an expression, or as a polynomial object with `polys: true`.
- * @throws PolynomialError when the polynomial variable belongs to the coefficient domain.
+ * @throws GeneratorsError when the polynomial variable belongs to the coefficient domain.
  * @throws NotImplementedError when the Gröbner method is requested over a nonnumeric ground field.
  * @see SymPy `sympy.polys.numberfields.minpoly.minimal_polynomial`
  * @example
@@ -535,7 +536,7 @@ export function minimalPolynomial(ex: ExprLike | AlgebraicNumber, x?: Sym, opts?
  * @param x - Polynomial generator.
  * @param opts - Options for the coefficient domain, algorithm and polynomial return type.
  * @returns The minimal polynomial as an expression, or as a polynomial object with `polys: true`.
- * @throws PolynomialError when the polynomial variable belongs to the coefficient domain.
+ * @throws GeneratorsError when the polynomial variable belongs to the coefficient domain.
  * @throws NotImplementedError when the Gröbner method is requested over a nonnumeric ground field.
  * @see SymPy `sympy.polys.numberfields.minpoly.minimal_polynomial`
  */
@@ -550,7 +551,7 @@ export function minimalPolynomial(ex: ExprLike | AlgebraicNumber, x: Sym | undef
  * @param x - Polynomial generator.
  * @param opts - Options for the coefficient domain, algorithm and polynomial return type.
  * @returns The minimal polynomial as an expression, or as a polynomial object with `polys: true`.
- * @throws PolynomialError when the polynomial variable belongs to the coefficient domain.
+ * @throws GeneratorsError when the polynomial variable belongs to the coefficient domain.
  * @throws NotImplementedError when the Gröbner method is requested over a nonnumeric ground field.
  * @see SymPy `sympy.polys.numberfields.minpoly.minimal_polynomial`
  */
@@ -560,7 +561,7 @@ export function minimalPolynomial(exIn: ExprLike | AlgebraicNumber, xIn?: Sym, o
   if (!groundSymbols(ex).size) ex = expand(ex);
   const x = xIn ?? new Dummy('x');
   const dom = groundOf(ex, opts.domain);
-  if (dom.symbols.some((s) => same(s, x))) throw new PolynomialError(`the variable ${x.toString()} is an element of the ground domain`);
+  if (dom.symbols.some((s) => same(s, x))) throw new GeneratorsError(`the variable ${x.toString()} is an element of the ground domain`);
   if (opts.compose === false && dom.symbols.length) throw new NotImplementedError('the Gröbner basis method requires a numeric ground field');
   // compose=False (SymPy's Groebner basis method) gives the same polynomial
   let result:Expr;
@@ -570,7 +571,7 @@ export function minimalPolynomial(exIn: ExprLike | AlgebraicNumber, xIn?: Sym, o
   }else result=minimalPolynomialOf(ex,x,dom);
   const domain = dom.coefficientDomain ?? (dom.symbols.length
     ? `ZZ(${dom.symbols.map((s) => s.name).join(',')})`
-    : opts.domain ?? (xIn === undefined ? undefined : 'QQ'));
+    : opts.domain ?? 'QQ');
   return opts.polys ? Poly.from(result, [x], { pure: xIn === undefined, domain }) : collect(result, x);
 }
 
@@ -741,6 +742,16 @@ export class AlgebraicNumber {
    */
   equals(other: unknown): boolean {
     return other instanceof AlgebraicNumber && this.root.equals(other.root) && this.alias?.key === other.alias?.key && this.coeffList.length === other.coeffList.length && this.coeffList.every((c, i) => c.equals(at(other.coeffList, i)));
+  }
+
+  /**
+   * Prints the coefficient polynomial using the field alias when one is present.
+   *
+   * @returns The algebraic number in its named or radical form.
+   * @see SymPy `sympy.printing.str.StrPrinter._print_AlgebraicNumber`
+   */
+  toString(): string {
+    return this.asExpr(this.alias).toString();
   }
 
   /**

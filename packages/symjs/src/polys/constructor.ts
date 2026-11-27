@@ -13,6 +13,7 @@
 
 import { Add, Constant, type Expr, ExtensionExpr, Float, Mul, Pow, Rational, S, Sym } from '../core/nodes';
 import { at, defined, first } from '../core/guard';
+import { asRealImag } from '../core/methods';
 import type { ExprLike } from '../core/nodes';
 import { mul, pow, sympify } from '../core/ops';
 import { freeSymbols } from '../core/traverse';
@@ -94,7 +95,8 @@ function constructSimple(coeffs: readonly Expr[], opt: Options): Construction | 
     }
   }
   if (algebraics) return constructAlgebraic(coeffs);
-  const domain = floats && complexes ? CC : floats ? RR : rationals || opt.field ? (complexes ? QQ_I : QQ) : complexes ? ZZ_I : ZZ;
+  if (floats && complexes) return [CC, coeffs.map((c) => CC.dtype(...asRealImag(c)))];
+  const domain = floats ? RR : rationals || opt.field ? (complexes ? QQ_I : QQ) : complexes ? ZZ_I : ZZ;
   return [domain, coeffs.map((c) => domain.convert(c))];
 }
 

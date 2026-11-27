@@ -29,6 +29,17 @@ const w = sj.symbols('w')[0];
 void [Q, U, G, P, py, xring, sring, vring, lex];
 
 describe('SymPy doctest and suite values', () => {
+  it('divides across a polynomial coefficient ring in both operand orders', () => {
+    const coefficient = new sj.Sym('w');
+    const inner = new PolyRing([coefficient], QQ);
+    const outer = new PolyRing('t', QQ.polyRing(coefficient));
+    const w = inner.fromExpr(coefficient);
+    const t = outer.fromExpr(sj.parse('t'));
+    expect(String(t.mulGround(coefficient).truediv(w))).toBe('t');
+    expect(String(w.truediv(outer.groundNew(coefficient)))).toBe('1');
+    expect(() => w.truediv(t)).toThrow(sj.ExactQuotientFailed);
+    expect(String(outer.fromExpr(sj.parse('w*t/2 + w/3')))).toBe('1/2*w*t + 1/3*w');
+  });
   it('computes norm, modular truncation and arithmetic over extended coefficient domains', () => {
     const alpha = sj.sqrt(2);
     const [A, u] = ring('u', QQ.algebraicField(alpha)) as [PolyRing, PolyElement];

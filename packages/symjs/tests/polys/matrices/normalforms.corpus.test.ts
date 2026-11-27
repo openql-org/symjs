@@ -114,7 +114,7 @@ describe("sympy/polys/matrices/tests/test_normalforms.py", () => {
   it("test_smith_normal:117", () => {
     expect(sympyStr(DM([[1, 0, 0, 0], [0, 6, 0, 0], [0, 0, 0, 0]], ZZ))).toBe('DomainMatrix([[1, 0, 0, 0], [0, 6, 0, 0], [0, 0, 0, 0]], (3, 4), ZZ)');
   });
-  it.fails("test_smith_normal:119", () => {
+  it("test_smith_normal:119", () => {
     const x = new Sym('x');
     const v1 = ZZ.polyRing(x);
     expect(() => smithNormalForm(new DomainMatrix([[v1.fromSympy(rational(1))]], [1, 1], v1, { fmt: 'dense' }))).toThrow(RangeError);

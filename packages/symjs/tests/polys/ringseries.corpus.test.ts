@@ -309,7 +309,7 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(() => rsSeriesInversion(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(rational(0), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(3))).toThrow(RangeError);
   });
-  it.fails("test_inversion:121", () => {
+  it("test_inversion:121", () => {
     const x = new Sym('x');
     expect(() => rsSeriesInversion(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(2), x]), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), rational(3))).toThrow(RangeError);
   });

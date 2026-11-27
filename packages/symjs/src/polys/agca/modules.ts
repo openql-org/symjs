@@ -285,6 +285,7 @@ export abstract class Module {
    * @see SymPy `sympy.polys.agca.modules.Module.submodule`
    */
   submodule(...gens: ModuleInput[]): SubModule {
+    if (this instanceof SubModule && !gens.every((g) => this.contains(g))) throw new RangeError('generators are not a subset of this module');
     return new SubModule(gens.map((g) => this.convert(g)), this.ambient);
   }
   /**
@@ -650,7 +651,8 @@ export class SubModule extends Module {
    */
   inTermsOfGenerators(element: ModuleInput): Expr[] {
     if (this.context.order.isGlobal !== true) {
-      const vector = this.convert(element);
+      if (!this.contains(element)) throw new RangeError('vector is not in this submodule');
+      const vector = this.container.convert(element);
       const relations = this.container.submodule(vector, ...this.gens).syzygyModule();
       const ordered = new SubModule(relations.gens, relations.container, true);
       const relation = first(ordered.basis().map((g) => ordered.vector(g, this.gens.length + 1)).filter((g) => this.context.polynomialRing.isUnit(first(g))));

@@ -9,8 +9,8 @@
 
 import { NotImplementedError, PolynomialError } from '../core/errors';
 import { at, defined } from '../core/guard';
-import type { Expr, ExprLike } from '../core/nodes';
-import { Add, Constant, Dummy, Mul, Pow, Rational, Rel, S, Sym, impl } from '../core/nodes';
+import type { ExprLike } from '../core/nodes';
+import { Add, Constant, Dummy, Expr, Mul, Pow, Rational, Rel, S, Sym, impl } from '../core/nodes';
 import { add, mul, pow, sympify } from '../core/ops';
 import { xreplace } from '../core/traverse';
 import { str } from '../printing/str';
@@ -223,6 +223,11 @@ function fglmRing(gens: readonly Sym[], order: MonomialOrder): FglmRing<FglmElem
   };
 }
 
+function isBasisIterable(value: unknown): value is Iterable<unknown> {
+  return typeof value === 'object' && value !== null && !(value instanceof Map)
+    && Symbol.iterator in value && typeof value[Symbol.iterator] === 'function';
+}
+
 /**
  * A Groebner basis with its generators, domain and order.
  *
@@ -270,6 +275,26 @@ export class GroebnerBasis {
    */
   [Symbol.iterator](): Iterator<Expr | Poly> {
     return (this.returnPolys ? this.polys : this.exprs)[Symbol.iterator]();
+  }
+  /**
+   * Compares bases with their defining options, or compares an ordered sequence of basis elements.
+   *
+   * @param other - A basis or an iterable of polynomials or expressions.
+   * @returns Whether the bases or their ordered elements agree.
+   * @see SymPy `sympy.polys.polytools.GroebnerBasis.__eq__`
+   */
+  equals(other: unknown): boolean {
+    if (other instanceof GroebnerBasis) {
+      return this.domain === other.domain && this.order === other.order && this.returnPolys === other.returnPolys
+        && this.gens.length === other.gens.length && this.gens.every((g, i) => g.equals(at(other.gens, i)))
+        && this.equals(other.exprs);
+    }
+    if (!isBasisIterable(other)) return false;
+    const elements = Array.from(other);
+    if (elements.length !== this.exprs.length) return false;
+    let polys: Poly[] | undefined;
+    return elements.every((e, i) => e instanceof Poly ? at(polys ??= this.polys, i).eq(e)
+      : (e instanceof Expr || typeof e === 'number' || typeof e === 'bigint') && at(this.exprs, i).equals(e));
   }
   /**
    * Convert this zero-dimensional basis to another monomial order using FGLM.

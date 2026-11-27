@@ -19,6 +19,7 @@ import { toRational } from '../numeric/mpf';
 import { nroots } from './nroots';
 import type { ComplexInterval } from './rootisolation';
 import { isolateComplexRootsSqf, isolateRealRoots } from './rootisolation';
+import { GeneratorsNeeded } from './polyerrors';
 import { Poly, rootHooks } from './sympoly';
 import { cancel } from '../simplify/rational';
 
@@ -339,6 +340,11 @@ export interface RootOfOptions {
  */
 export function rootOf(f: ExprLike | Poly, index: number | Rational, opts: RootOfOptions = {}): Expr {
   let p = f instanceof Poly ? f : Poly.from(sympify(f));
+  if (!p.gens.length) throw new GeneratorsNeeded('rootof requires a polynomial generator');
+  if (!(f instanceof Poly) && p.isMultivariate) {
+    const generators = p.gens.filter((g) => !g.isNumber);
+    if (generators.length === 1) p = Poly.from(p.asExpr(), generators);
+  }
   if (p.gens.length !== 1 || !(p.gens[0] instanceof Sym)) throw new PolynomialError('rootof requires one Symbol generator');
   if (p.domain === 'RR') p = p.toExact();
   const deg = p.degree(), i = index instanceof Rational ? index.toNumber() : index;
@@ -355,6 +361,7 @@ export function rootOf(f: ExprLike | Poly, index: number | Rational, opts: RootO
     const rr = p.roots();
     return at(rr, i < 0 ? deg + i : i);
   }
+  if (p.domain === 'EX') throw new NotImplementedError('root counting not supported over EX');
   try {
     const roots = p.allRoots({ radicals });
     return at(roots, i < 0 ? deg + i : i);

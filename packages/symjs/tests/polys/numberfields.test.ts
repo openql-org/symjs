@@ -76,8 +76,7 @@ describe('AlgebraicNumber', () => {
     expect(String(sj.minimalPolynomial(parse('sqrt(2) + sqrt(3)'), X))).toBe('x**4 - 10*x**2 + 1');
     expect(String(sj.minimalPolynomial(3, X))).toBe('x - 3');
     expect(String(sj.minimalPolynomial(parse('sqrt(1 + sqrt(2))'), X))).toBe('x**4 - 2*x**2 - 1');
-    // SymPy raises NotAlgebraic (a NotImplementedError)
-    expect(() => sj.minimalPolynomial(parse('2**pi'), X)).toThrow(sj.NotImplementedError);
+    expect(() => sj.minimalPolynomial(parse('2**pi'), X)).toThrow(sj.NotAlgebraic);
   });
 });
 
@@ -183,7 +182,7 @@ describe('minimalPolynomial (SymPy minimal_polynomial by composition)', () => {
     expect(() => mp('sqrt(2)', { domain: 'ZZ_I' })).toThrow(sj.NotImplementedError);
   });
   it('as a Poly, and compose=False', () => {
-    expect(String(sj.minimalPolynomial(parse('sqrt(2)'), undefined, { polys: true }))).toBe("PurePoly(_x**2 - 2, _x, domain='ZZ')");
+    expect(String(sj.minimalPolynomial(parse('sqrt(2)'), undefined, { polys: true }))).toBe("PurePoly(_x**2 - 2, _x, domain='QQ')");
     expect(String(sj.minimalPolynomial(parse('sqrt(2)'), x, { polys: true }))).toBe("Poly(x**2 - 2, x, domain='QQ')");
     expect(String(sj.minimalPolynomial(parse('sqrt(2)'), undefined))).toMatch(/^_x\*\*2 - 2$/);
     expect(mp('sqrt(2) + 3*1/3', { compose: false })).toBe('x**2 - 2*x - 1');
@@ -197,11 +196,10 @@ describe('minimalPolynomial (SymPy minimal_polynomial by composition)', () => {
     );
   });
   it('elements that are not algebraic, and x in the ground domain', () => {
-    // SymPy raises NotAlgebraic (a NotImplementedError) and GeneratorsError (a PolynomialError)
     for (const src of ['2**pi', 'cos(1)', 'sin(1)', 'tan(1)', 'exp(1)', 'exp(I)', 'log(2)', 'y**pi', 'cos(sqrt(2)*pi)', 'cos(2*y)', 'cos(pi*y)']) {
-      expect(() => mp(src), src).toThrow(sj.NotImplementedError);
+      expect(() => mp(src), src).toThrow(sj.NotAlgebraic);
     }
-    expect(() => sj.minimalPolynomial(x, x)).toThrow(sj.PolynomialError);
+    expect(() => sj.minimalPolynomial(x, x)).toThrow(sj.GeneratorsError);
     // SymPy: ZeroDivisionError
     expect(() => mp('((1 + sqrt(y))**2 - 1 - y - 2*sqrt(y))**-1')).toThrow(RangeError);
   });
@@ -215,6 +213,8 @@ describe('minimalPolynomial (SymPy minimal_polynomial by composition)', () => {
 
 describe('LaTeX of algebraic numbers (SymPy 1.14 test_latex_basic)', () => {
   it('prints the value, or the polynomial in the alias', () => {
+    expect(String(new AlgebraicNumber(sqrt(2), [1, 2], { alias: 'alpha' }))).toBe('alpha + 2');
+    expect(String(new AlgebraicNumber(sqrt(2), [1, 2]))).toBe('sqrt(2) + 2');
     expect(sj.latex(new AlgebraicNumber(sqrt(2)))).toBe('\\sqrt{2}');
     expect(sj.latex(new AlgebraicNumber(sqrt(2), [3, -7]))).toBe('-7 + 3 \\sqrt{2}');
     expect(sj.latex(new AlgebraicNumber(sqrt(2), [3, -7], { alias: 'alpha' }))).toBe('3 \\alpha - 7');
@@ -257,8 +257,8 @@ it('propagates failures of a supplied coefficient domain',()=>{
   finally {spy.mockRestore();}
 });
 it('rejects free symbols over an explicitly rational coefficient field',()=>{
-  expect(()=>sj.minimalPolynomial(new sj.Sym('y'),new sj.Sym('x'),{domain:sj.QQ})).toThrow(sj.NotImplementedError);
-  expect(()=>sj.minimalPolynomial(new sj.Sym('y'),new sj.Sym('x'),{domain:'QQ'})).toThrow(sj.NotImplementedError);
+  expect(()=>sj.minimalPolynomial(new sj.Sym('y'),new sj.Sym('x'),{domain:sj.QQ})).toThrow(sj.NotAlgebraic);
+  expect(()=>sj.minimalPolynomial(new sj.Sym('y'),new sj.Sym('x'),{domain:'QQ'})).toThrow(sj.NotAlgebraic);
 });
 
 

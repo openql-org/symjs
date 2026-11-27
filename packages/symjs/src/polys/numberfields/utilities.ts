@@ -55,7 +55,7 @@ export function isInt(c: unknown): boolean {
 export function getNumDenom(c: RationalLike): [bigint, bigint] {
   if (c instanceof Rational) return [c.p, c.q];
   if (c instanceof PythonMPQ) return [c.numerator, c.denominator];
-  if (typeof c === 'number' && !Number.isInteger(c)) throw new TypeError(`${c} is not a rational number`);
+  if (typeof c !== 'bigint' && !Number.isInteger(c)) throw new TypeError(`${c} is not a rational number`);
   return [BigInt(c), 1n];
 }
 

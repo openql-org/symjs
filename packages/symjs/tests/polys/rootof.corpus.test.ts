@@ -206,10 +206,10 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rootof(new Add([new Pow(x, rational(4)), new Mul([rational(3), new Pow(x, rational(3))])]), rational(3), { radicals: true }))).toBe('0');
   });
-  it.fails("test_CRootOf___new__:85", () => {
+  it("test_CRootOf___new__:85", () => {
     expect(() => rootof(rational(0), rational(0), { radicals: true })).toThrow(GeneratorsNeeded);
   });
-  it.fails("test_CRootOf___new__:86", () => {
+  it("test_CRootOf___new__:86", () => {
     expect(() => rootof(rational(1), rational(0), { radicals: true })).toThrow(GeneratorsNeeded);
   });
   it("test_CRootOf___new__:88", () => {
@@ -228,7 +228,7 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(() => rootof(new Pow(E, x), rational(0), { radicals: true })).toThrow(PolynomialError);
   });
-  it.fails("test_CRootOf___new__:94", () => {
+  it("test_CRootOf___new__:94", () => {
     const x = new Sym('x');
     expect(() => rootof(new Add([new Pow(rational(2), rational(1, 2)), new Pow(x, rational(3)), new Mul([rational(-1), x])]), rational(0), { radicals: true })).toThrow(NotImplementedError);
   });

@@ -2022,10 +2022,10 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_Poly__new__:394", () => {
     expect(() => Poly.fromDict(new Map<[number], Rational>([[[1], rational(2)], [[0], rational(1)]]), [], {})).toThrow(GeneratorsNeeded);
   });
-  it.fails("test_Poly__new__:395", () => {
+  it("test_Poly__new__:395", () => {
     expect(() => Poly.fromList([rational(2), rational(1)], [], {})).toThrow(GeneratorsNeeded);
   });
-  it.fails("test_Poly__new__:396", () => {
+  it("test_Poly__new__:396", () => {
     expect(() => Poly.fromList([rational(2), rational(1)], [], {})).toThrow(GeneratorsNeeded);
   });
   it("test_Poly__new__:398", () => {
@@ -2489,7 +2489,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_Poly_get_modulus:714", () => {
     expect(sympyStr(Rational.of(2n))).toBe('2');
   });
-  it.fails("test_Poly_get_modulus:715", () => {
+  it("test_Poly_get_modulus:715", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Add([rational(1), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }).getModulus()).toThrow(PolynomialError);
   });
@@ -2505,7 +2505,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }).setModulus(2n))).toBe('Poly(x**2 + 1, x, modulus=2)');
   });
-  it.fails("test_Poly_set_modulus:726", () => {
+  it("test_Poly_set_modulus:726", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Add([rational(1), new Mul([rational(1, 2), x])]), [x], { domain: 'QQ', pure: false }).setModulus(2n)).toThrow(CoercionFailed);
   });
@@ -3573,7 +3573,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(x, [x], { domain: 'ZZ', pure: false }).degree(x))).toBe('1');
   });
-  it.fails("test_Poly_degree:1312", () => {
+  it("test_Poly_degree:1312", () => {
     const x = new Sym('x');
     expect(() => Poly.from(rational(1), [x], { domain: 'ZZ', pure: false }).degree(1)).toThrow(PolynomialError);
   });
@@ -3979,7 +3979,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Poly.from(new Add([rational(1), new Mul([rational(3), x, new Pow(y, rational(2))])]), [x, y], { domain: 'ZZ', pure: false }).nth(1, 2))).toBe('3');
   });
-  it.fails("test_Poly_nth:1473", () => {
+  it("test_Poly_nth:1473", () => {
     const [x, y] = symbols('x y');
     expect(() => Poly.from(new Add([rational(1), new Mul([x, y])]), [x, y], { domain: 'ZZ', pure: false }).nth(1)).toThrow(RangeError);
   });
@@ -4726,16 +4726,16 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const v2 = sortGens([at(v1.gens, 0), at(v1.gens, 1)]);
     expect(sympyStr(Poly.from(Poly.from(new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(y, rational(2))])]), [x, y], { domain: 'ZZ', pure: false }).asExpr(), [at(v2, 0), at(v2, 1)], { domain: 'ZZ' }).pexquo(Poly.from(v1.asExpr(), [at(v2, 0), at(v2, 1)], { domain: 'ZZ' })).asExpr())).toBe('x + y');
   });
-  it.fails("test_pdiv:1798", () => {
+  it("test_pdiv:1798", () => {
     expect(() => Poly.from(rational(4), [], {}).pdiv(Poly.from(rational(2), [], {}))).toThrow(ComputationFailed);
   });
-  it.fails("test_pdiv:1799", () => {
+  it("test_pdiv:1799", () => {
     expect(() => Poly.from(rational(4), [], {}).prem(Poly.from(rational(2), [], {}))).toThrow(ComputationFailed);
   });
-  it.fails("test_pdiv:1800", () => {
+  it("test_pdiv:1800", () => {
     expect(() => Poly.from(rational(4), [], {}).pquo(Poly.from(rational(2), [], {}))).toThrow(ComputationFailed);
   });
-  it.fails("test_pdiv:1801", () => {
+  it("test_pdiv:1801", () => {
     expect(() => Poly.from(rational(4), [], {}).pexquo(Poly.from(rational(2), [], {}))).toThrow(ComputationFailed);
   });
   it("test_div:1810", () => {
@@ -4888,16 +4888,16 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert exquo(F, G, polys=False) == q
   //   => x + y
   it.todo("test_div:1843");
-  it.fails("test_div:1845", () => {
+  it("test_div:1845", () => {
     expect(() => Poly.from(rational(4), [], {}).divAuto(Poly.from(rational(2), [], {}), true)).toThrow(ComputationFailed);
   });
-  it.fails("test_div:1846", () => {
+  it("test_div:1846", () => {
     expect(() => Poly.from(rational(4), [], {}).rem(Poly.from(rational(2), [], {}), true)).toThrow(ComputationFailed);
   });
-  it.fails("test_div:1847", () => {
+  it("test_div:1847", () => {
     expect(() => Poly.from(rational(4), [], {}).quo(Poly.from(rational(2), [], {}), true)).toThrow(ComputationFailed);
   });
-  it.fails("test_div:1848", () => {
+  it("test_div:1848", () => {
     expect(() => Poly.from(rational(4), [], {}).divAuto(Poly.from(rational(2), [], {}), true)).toThrow(ComputationFailed);
   });
   // a result object that did not come from the library
@@ -5282,7 +5282,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert subresultants(F, G, polys=False) == [f, g, h]
   //   => [x**2 - 2*x + 1, x**2 - 1, 2*x - 2]
   it.todo("test_subresultants:1991");
-  it.fails("test_subresultants:1993", () => {
+  it("test_subresultants:1993", () => {
     expect(() => Poly.from(rational(4), [], {}).subresultants(Poly.from(rational(2), [], {}))).toThrow(ComputationFailed);
   });
   it("test_resultant:2000", () => {
@@ -6102,10 +6102,10 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert decompose(F, polys=False) == [g, h]
   //   => [x**4 - 2*x + 9, x**3 + 5*x]
   it.todo("test_compose:2378");
-  it.fails("test_compose:2380", () => {
+  it("test_compose:2380", () => {
     expect(() => Poly.from(rational(4), [], {}).compose(Poly.from(rational(2), [], {}))).toThrow(ComputationFailed);
   });
-  it.fails("test_compose:2381", () => {
+  it("test_compose:2381", () => {
     expect(() => Poly.from(rational(4), [], {}).decompose()).toThrow(ComputationFailed);
   });
   it("test_compose:2383", () => {
@@ -6228,7 +6228,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert sturm(F, polys=False) == [f, g]
   //   => [x, 1]
   it.todo("test_sturm:2435");
-  it.fails("test_sturm:2437", () => {
+  it("test_sturm:2437", () => {
     expect(() => Poly.from(rational(4), [], {}).sturm(true)).toThrow(ComputationFailed);
   });
   it("test_sturm:2438", () => {
@@ -6356,7 +6356,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), new Pow(x, rational(5)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(x, rational(3))])]), [x], { domain: 'ZZ', pure: false }).sqfListInclude(false), 'ltt')).toBe('[(Poly(x**3 + 2*x**2 + 2*x + 1, x, domain=\'ZZ\'), 1), (Poly(x - 1, x, domain=\'ZZ\'), 2)]');
   });
-  it.fails("test_sqf:2519", () => {
+  it("test_sqf:2519", () => {
     expect(() => Poly.from(rational(4), [], {}).sqfPart()).toThrow(ComputationFailed);
   });
   it("test_sqf:2521", () => {
@@ -7360,7 +7360,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(4), new Mul([rational(-7), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(4), x])]), [x], { domain: 'ZZ', pure: false }).root(2))).toBe('2');
   });
-  it.fails("test_Poly_root:3053", () => {
+  it("test_Poly_root:3053", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Add([rational(4), new Mul([rational(-7), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([rational(4), x])]), [x], { domain: 'ZZ', pure: false }).root(3)).toThrow(RangeError);
   });
@@ -7414,7 +7414,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), x, new Pow(x, rational(3))]), [x], { domain: 'ZZ', pure: false }).realRoots())).toBe('[CRootOf(x**3 + x + 1, 0)]');
   });
-  it.fails("test_real_roots:3089", () => {
+  it("test_real_roots:3089", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(rational(2), rational(1, 2))])]), []).realRoots({ extension: false, radicals: true })).toThrow(NotImplementedError);
   });
@@ -7466,7 +7466,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(-1), new Pow(x, rational(5)), new Mul([rational(-1), x])]), []).allRoots({ extension: false, radicals: true }))).toBe('[CRootOf(x**5 - x - 1, 0), CRootOf(x**5 - x - 1, 1), CRootOf(x**5 - x - 1, 2), CRootOf(x**5 - x - 1, 3), CRootOf(x**5 - x - 1, 4)]');
   });
-  it.fails("test_all_roots:3121", () => {
+  it("test_all_roots:3121", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Add([new Pow(rational(2), rational(1, 2)), new Pow(x, rational(2))]), []).allRoots({ extension: false, radicals: true })).toThrow(NotImplementedError);
   });
@@ -7550,7 +7550,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const [x, y] = symbols('x y');
     expect(() => nroots(Poly.from(new Add([x, y]), [x], { domain: 'ZZ[y]', pure: false }), 15)).toThrow(DomainError);
   });
-  it.fails("test_nroots:3181", () => {
+  it("test_nroots:3181", () => {
     const [x, y] = symbols('x y');
     expect(() => nroots(Poly.from(new Add([x, y]), [x, y], { domain: 'ZZ', pure: false }), 15)).toThrow(MultivariatePolynomialError);
   });
@@ -7634,7 +7634,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(factor(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-4), x]), new Mul([rational(-4), new Pow(x, rational(3))]), new Mul([rational(6), new Pow(x, rational(2))])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('(x - 1)**4');
   });
-  it.fails("test_nth_power_roots_poly:3237", () => {
+  it("test_nth_power_roots_poly:3237", () => {
     const [x, y] = symbols('x y');
     expect(() => Poly.from(new Add([x, y]), []).nthPowerRootsPoly(2)).toThrow(MultivariatePolynomialError);
   });
@@ -8020,11 +8020,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(Poly.from(new Add([rational(1, 8), new Mul([rational(1, 2), new Pow(x, rational(3))]), new Mul([rational(1, 4), x])]), [x], { domain: 'QQ', pure: false }).makeMonicOverIntegersByScalingRoots(), 1))).toBe('4');
   });
-  it.fails("test_make_monic_over_integers_by_scaling_roots:3522", () => {
+  it("test_make_monic_over_integers_by_scaling_roots:3522", () => {
     const [x, y] = symbols('x y');
     expect(() => Poly.from(new Mul([x, y]), [x, y], { domain: 'ZZ', pure: false }).makeMonicOverIntegersByScalingRoots()).toThrow(RangeError);
   });
-  it.fails("test_make_monic_over_integers_by_scaling_roots:3525", () => {
+  it("test_make_monic_over_integers_by_scaling_roots:3525", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), x]), [x], { domain: 'RR', pure: false }).makeMonicOverIntegersByScalingRoots()).toThrow(RangeError);
   });

@@ -106,7 +106,8 @@ describe('old polynomial rings (DMP) and their fraction fields (DMF)', () => {
   it('the ring', () => {
     expect(String(R)).toBe('ZZ[x]');
     expect(R.gens).toEqual([x]);
-    expect(String(R.fromList([1, 0, -1]))).toBe('DMP(x**2 - 1, ZZ)');
+    expect(String(R.fromList([1, 0, -1]))).toBe('DMP_Python([1, 0, -1], ZZ)');
+    expect(String(RQ.fromList([1, 0]))).toBe('DMP_Python([MPQ(1,1), MPQ(0,1)], QQ)');
     expect(R.equals(ZZ.oldPolyRing(new Sym('x')))).toBe(true);
     expect(R.equals(ZZ.oldPolyRing(a))).toBe(false);
     expect(R.equals(RQ)).toBe(false);

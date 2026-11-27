@@ -13,6 +13,26 @@ const show = (r: unknown): string => (Array.isArray(r) ? `[${r.map(show).join(',
 
 describe('Groebner bases', () => {
   const F = [parse('x**3 - 2*x*y'), parse('x**2*y - 2*y**2 + x')];
+  it('compares bases and ordered iterables of expressions or polynomial objects', () => {
+    const G = sj.groebner(F, [x, y], 'lex');
+    expect(G.equals(sj.groebner(F, [x, y], 'lex'))).toBe(true);
+    expect(G.equals(new Set(G.exprs))).toBe(true);
+    expect(G.equals(G.polys)).toBe(true);
+    expect(G.equals(sj.groebner(F, [x, y], 'grlex'))).toBe(false);
+    expect(G.equals(sj.groebner(F, [y, x], 'lex'))).toBe(false);
+    expect(G.equals(new sj.GroebnerBasis(G.exprs, [x], G.domain, G.order))).toBe(false);
+    expect(G.equals(new sj.GroebnerBasis(G.exprs, G.gens, 'QQ', G.order))).toBe(false);
+    expect(G.equals(new sj.GroebnerBasis(G.exprs, G.gens, G.domain, G.order, true))).toBe(false);
+    expect(G.equals([])).toBe(false);
+    expect(G.equals(1)).toBe(false);
+    expect(G.equals(null)).toBe(false);
+    expect(G.equals(new Map())).toBe(false);
+    expect(G.equals({})).toBe(false);
+    expect(G.equals({ [Symbol.iterator]: 3 })).toBe(false);
+    expect(G.equals([{}, 0])).toBe(false);
+    expect(G.equals([1, 0])).toBe(false);
+    expect(G.equals([1n, 0n])).toBe(false);
+  });
   it('orders and domains', () => {
     expect(String(sj.groebner(F, [x, y], 'lex'))).toBe("GroebnerBasis([x - 2*y**2, y**3], x, y, domain='ZZ', order='lex')");
     expect(String(sj.groebner(F, [x, y], 'grlex'))).toBe("GroebnerBasis([x**2, x*y, 2*y**2 - x], x, y, domain='ZZ', order='grlex')");

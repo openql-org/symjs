@@ -154,6 +154,7 @@ export class DomainScalar {
    * @see SymPy `sympy.polys.matrices.domainscalar.DomainScalar.__mul__`
    */
   mul(otherIn: DomainScalar | number | bigint): DomainScalar {
+    if (!(otherIn instanceof DomainScalar) && typeof otherIn !== 'bigint' && !Number.isInteger(otherIn)) throw new TypeError('expected a domain scalar or integer');
     const other = otherIn instanceof DomainScalar ? otherIn : new DomainScalar(Rational.of(BigInt(otherIn)), ZZ);
     const [a, b] = this.unify(other);
     return new DomainScalar(a.domain.mul(a.element, b.element), a.domain);

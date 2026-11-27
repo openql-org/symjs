@@ -62,6 +62,7 @@ export class ComplexField extends Domain {
   constructor(prec = 53) {
     super();
     this.context = new MPContext(prec, { parent: this });
+    this.context.pretty = false;
     this.precision = this.context.prec;
   }
   /**

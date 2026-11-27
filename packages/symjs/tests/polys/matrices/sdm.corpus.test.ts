@@ -349,7 +349,7 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_mul:207", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).mul(rational(1, 2))).toThrow(TypeError);
   });
-  it.fails("test_SDM_mul:208", () => {
+  it("test_SDM_mul:208", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new PythonMPQ(1n, 2n).mul(asInstance(SDM.fromList([[asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)]], [2, 2], ZZ), SDM))).toThrow(TypeError);
   });

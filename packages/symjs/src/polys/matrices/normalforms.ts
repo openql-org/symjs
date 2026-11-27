@@ -9,7 +9,6 @@
  * hermite_normal_form).
  */
 
-import { DomainError } from '../../core/errors';
 import { at } from '../../core/guard';
 import type { Expr } from '../../core/nodes';
 import { Rational } from '../../core/nodes';
@@ -98,7 +97,7 @@ const eyeRows = (n: number, K: Domain): Expr[][] => Array.from({ length: n }, (_
 
 /** SymPy _smith_normal_decomp: [invariant factors, s, t] (s and t only with full). */
 function smithNormalDecomp0(m: Expr[][], K: Domain, shape: Shape, full: boolean): [Expr[], Expr[][], Expr[][]] {
-  if (!isPID(K)) throw new DomainError(`The matrix entries must be over a principal ideal domain, but got ${K.toString()}`);
+  if (!isPID(K)) throw new RangeError(`The matrix entries must be over a principal ideal domain, but got ${K.toString()}`);
   const [rows, cols] = shape;
   let s = eyeRows(rows, K);
   let t = eyeRows(cols, K);
