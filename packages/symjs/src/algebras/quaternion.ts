@@ -162,7 +162,7 @@ export class QuaternionNode extends ExtensionExpr {
    * @param norm - Prescribed norm, or `undefined` to clear it.
    * @see SymPy `sympy.algebras.quaternion.Quaternion.set_norm`
    */
-  setNorm(norm: ExprLike | undefined): void {
+  setNorm(norm?: ExprLike): void {
     const n = norm === undefined ? undefined : sympify(norm);
     checkNorm(this.args, n);
     this.#norm = n;

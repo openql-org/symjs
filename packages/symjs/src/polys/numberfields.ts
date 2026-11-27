@@ -770,11 +770,16 @@ export class AlgebraicNumber {
   /**
    * Expresses the algebraic number in terms of a root.
    *
+   * @param options - Set `radicals` to false to select an isolated polynomial root.
    * @returns The root expression.
    * @see SymPy `sympy.core.numbers.AlgebraicNumber.to_root`
    */
-  toRoot(): Expr {
-    return this.asExpr();
+  toRoot(options: { radicals?: boolean } = {}): Expr {
+    const value = this.asExpr();
+    if (options.radicals !== false || this.isPrimitiveElement) return value;
+    const m = this.minpolyOfElement();
+    const roots = m.allRoots({ radicals: false });
+    return roots.length === 1 ? first(roots) : defined(roots.find((root) => m.sameRoot(root, value)), 'root of the minimal polynomial');
   }
 
   /**

@@ -514,3 +514,21 @@ describe('unification defaults and remaining branches', () => {
     expect(s(ZZ.polyRing(x, y).canonicalUnit(P('-x*y**2 + x*y')) as never)).toBe('-1');
   });
 });
+
+it('keeps expression generators distinct from ground coefficients', () => {
+  const t = P('sin(x)');
+  const K = QQ.polyRing(t);
+  expect(String(K.unify(ZZ.polyRing(t)))).toBe('QQ[sin(x)]');
+  expect([...K.toDict(K.fromSympy(t.pow(2).add(3)))].map(([m, c]) => [m, String(c)])).toEqual([[[0], '3'], [[2], '1']]);
+  for (const generator of [a.add(b), a.mul(b)]) {
+    const ring = ZZ.polyRing(generator);
+    expect([...ring.toDict(ring.fromSympy(generator))].map(([m, c]) => [m, String(c)])).toEqual([[[1], '1']]);
+  }
+  const exponential = P('exp(x)');
+  const field = QQ.fracField(exponential);
+  expect(field.contains(exponential)).toBe(true);
+  const nested = K.polyRing(a);
+  const terms = new Map([[[1], t]]);
+  expect(String(nested.toSympy(terms))).toBe('a*sin(x)');
+  expect([...nested.toDict(nested.toSympy(terms))].map(([m, c]) => [m, String(c)])).toEqual([[[1], 'sin(x)']]);
+});

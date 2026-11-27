@@ -9,8 +9,12 @@ import { at, first, expectType } from '../core/guard';
 import { add, mul, pow, sympify } from '../core/ops';
 import { DomainError, PolynomialError } from '../core/errors';
 import type { Domain } from './domains';
+import type { GaussianElement } from './domains/gaussiandomains';
+import type { PythonMPQ } from './domains/pythonrational';
 import { IntegerRing, RationalField } from './domains';
 import { Poly } from './sympoly';
+
+type BoundCoefficient = ExprLike | PythonMPQ | GaussianElement;
 
 /**
  * Bounds the moduli of all complex polynomial roots from above using Cauchy's bound.
@@ -21,10 +25,10 @@ import { Poly } from './sympoly';
  * @throws PolynomialError when the polynomial has no roots.
  * @see SymPy `sympy.polys.rootisolation.dup_cauchy_upper_bound`
  */
-export function dupCauchyUpperBound(f: readonly ExprLike[], K: Domain): Rational {
+export function dupCauchyUpperBound(f: readonly BoundCoefficient[], K: Domain): Rational {
   if (f.length < 2) throw new PolynomialError('Polynomial has no roots.');
   checkBoundDomain(K);
-  const cs = f.map(c => expectType(sympify(c), (v): v is Rational => v instanceof Rational));
+  const cs = f.map(c => expectType(K.toSympy(c), (v): v is Rational => v instanceof Rational));
   let end = cs.length;
   while (at(cs, end - 1).isZero) end--;
   if (end === 1) return S.Zero;
@@ -47,9 +51,9 @@ export function dupCauchyUpperBound(f: readonly ExprLike[], K: Domain): Rational
  * @throws PolynomialError when there are no nonzero roots.
  * @see SymPy `sympy.polys.rootisolation.dup_cauchy_lower_bound`
  */
-export function dupCauchyLowerBound(f: readonly ExprLike[], K: Domain): Rational {
+export function dupCauchyLowerBound(f: readonly BoundCoefficient[], K: Domain): Rational {
   const reversed = [...f].reverse();
-  while (reversed.length && sympify(first(reversed)).key === S.Zero.key) reversed.shift();
+  while (reversed.length && K.toSympy(first(reversed)).key === S.Zero.key) reversed.shift();
   if (reversed.length < 2) throw new PolynomialError('Polynomial has no non-zero roots.');
   const bound = dupCauchyUpperBound(reversed, K);
   return Rational.of(bound.q, bound.p);

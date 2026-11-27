@@ -321,3 +321,11 @@ it('falls back to composition outside symmetric cubic polynomials', () => {
   expect(mp(add(a.pow(-1), b.pow(-1)))).toBe('x**3 - 6*x**2 + 9*x - 1');
   expect(mp(add(a, b, sqrt(2)))).toBe('x**6 - 12*x**4 - 2*x**3 + 21*x**2 - 6*x - 1');
 });
+
+it('selects the root corresponding to the embedded field element', () => {
+  const a = new AlgebraicNumber(sqrt(2));
+  expect(a.toRoot({ radicals: false })).toEqual(a.asExpr());
+  expect(String(a.fieldElement([3]).toRoot({ radicals: false }))).toBe('3');
+  const translated = a.fieldElement([1, 3]);
+  expect(translated.minpolyOfElement().sameRoot(translated.toRoot({ radicals: false }), translated.asExpr())).toBe(true);
+});

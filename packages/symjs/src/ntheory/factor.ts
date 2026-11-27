@@ -219,7 +219,7 @@ export interface PerfectPowerOptions {
   /** Return the largest exponent (default true); false: the smallest prime exponent. */
   big?: boolean;
   /** Use trial division by small factors (default true). */
-  factor?: boolean;
+  factor?: boolean | 0 | 1;
 }
 
 function perfectPowerBig(nIn: bigint, candidatesIn: readonly bigint[] | undefined, big: boolean, factor: boolean): [bigint, bigint] | false {
@@ -346,7 +346,7 @@ export function perfectPower(n: bigint | number, candidates?: readonly (bigint |
 export function perfectPower(n: IntLike, candidates?: readonly (bigint | number)[], opts?: PerfectPowerOptions): [bigint | Rational, bigint] | false;
 export function perfectPower(nIn: IntLike, candidatesIn?: readonly (bigint | number)[], opts: PerfectPowerOptions = {}): [bigint | Rational, bigint] | false {
   const big = opts.big ?? true;
-  const factor = opts.factor ?? true;
+  const factor = Boolean(opts.factor ?? true);
   const candidates = candidatesIn?.map((c) => BigInt(c));
   const e = typeof nIn === 'bigint' || typeof nIn === 'number' ? Rational.of(asInt(nIn)) : sympify(nIn);
   if (!(e instanceof Rational)) {
@@ -1526,8 +1526,9 @@ export function smoothness(nIn: IntLike): [bigint, bigint] {
   return [a, b];
 }
 
-type SmoothnessResult = [bigint, [bigint, [bigint, bigint, bigint]][]];
-type SmoothnessInput = IntLike | string | ReadonlyMap<bigint | number, bigint | number> | SmoothnessResult;
+type SmoothnessTuple<T> = [T, [T, [T, T, T]][]];
+type SmoothnessResult = SmoothnessTuple<bigint>;
+type SmoothnessInput = IntLike | string | ReadonlyMap<bigint | number, bigint | number> | SmoothnessTuple<number | bigint>;
 type SmoothnessOptions = { m?: bigint | number; power?: boolean; visual?: boolean };
 /**
  * Computes the smoothness and power smoothness of each shifted prime factor.
@@ -1570,7 +1571,7 @@ export function smoothnessP(n: SmoothnessInput, opts: SmoothnessOptions & { visu
  * @throws RangeError when the text is not a smoothness description.
  * @see SymPy `sympy.ntheory.factor_.smoothness_p`
  */
-export function smoothnessP(n: ReadonlyMap<bigint | number, bigint | number> | SmoothnessResult, opts?: SmoothnessOptions & { visual?: undefined }): string;
+export function smoothnessP(n: ReadonlyMap<bigint | number, bigint | number> | SmoothnessTuple<number | bigint>, opts?: SmoothnessOptions & { visual?: undefined }): string;
 /**
  * Computes the smoothness and power smoothness of each shifted prime factor.
  *
@@ -1622,9 +1623,11 @@ export function smoothnessP(nIn: SmoothnessInput, opts: SmoothnessOptions = {}):
     if (opts.visual === undefined) return factors;
     input = factors;
   }
-  const isTuple = (v: Exclude<SmoothnessInput, string>): v is SmoothnessResult => Array.isArray(v);
+  const isTuple = (v: Exclude<SmoothnessInput, string>): v is SmoothnessTuple<number | bigint> => Array.isArray(v);
+  const isBigIntTuple = (v: SmoothnessTuple<number | bigint>): v is SmoothnessResult =>
+    typeof v[0] === 'bigint' && v[1].every(([p, values]) => typeof p === 'bigint' && values.every((n) => typeof n === 'bigint'));
   let result: SmoothnessResult;
-  if (isTuple(input)) result = input;
+  if (isTuple(input)) result = isBigIntTuple(input) ? input : [BigInt(input[0]), input[1].map(([p, [i, b, bp]]) => [BigInt(p), [BigInt(i), BigInt(b), BigInt(bp)]])];
   else {
     const facs = isFactorMap(input) ? factorint(input, { visual: false }) : factorint(input, { visual: false });
     const rows: SmoothnessResult[1] = [...facs].map(([f, M]) => {

@@ -510,3 +510,8 @@ it('exposes basic search operands and requires a name for an explicit dummy inde
   expect(sj.Basic(x, y).searchArgs()).toEqual([x, y]);
   expect(() => new sj.Dummy(undefined, {}, 7)).toThrow(TypeError);
 });
+
+it('uses constant rewrite targets and delegates order membership', () => {
+  expect(x.rewrite(S.Pi)).toEqual(x.rewrite('pi'));
+  expect(new sj.Order([x, x, S.Zero]).contains(x.pow(2))).toBe(true);
+});

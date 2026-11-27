@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Expr, ExprLike } from '../../../src/core';
 import { Float, Rational } from '../../../src/core';
+import { DDM } from '../../../src/polys/matrices/ddm';
 import { QQ, RR, ZZ } from '../../../src/polys/domains';
 import { NotImplementedError } from '../../../src/core/errors';
 import { ddmBerk, ddmIadd, ddmIdet, ddmIinv, ddmIlu, ddmIluSolve, ddmIluSplit, ddmImatmul, ddmImul, ddmIneg, ddmIrmul, ddmIrref, ddmIrrefDen, ddmIsub, ddmTranspose, opsOf, usePartialPivot } from '../../../src/polys/matrices/dense';
@@ -98,4 +99,14 @@ describe('dense', () => {
     expect(ddmIrref(t, true, RR)).toEqual([0, 1]);
     expect(s(ddmIrrefDen([[0, 1], [2, 3]], ZZ))).toBe('[2, [0, 1]]');
   });
+});
+
+it('updates dense domain matrix buffers for inversion and triangular solves', () => {
+  const identity = DDM.eye([2, 2], QQ);
+  const out = DDM.zeros([2, 2], QQ);
+  ddmIinv(out, identity, QQ);
+  expect(s(out.data)).toBe('[[1, 0], [0, 1]]');
+  ddmIluSolve(out, identity, identity, [], new DDM([[2, 0], [0, 3]], [2, 2], QQ), QQ);
+  expect(s(out.data)).toBe('[[2, 0], [0, 3]]');
+  expect(s(ddmBerk(out, QQ))).toBe('[[1], [-5], [6]]');
 });

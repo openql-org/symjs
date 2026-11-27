@@ -18,7 +18,7 @@
 
 import { InvariantError } from '../core/errors';
 import { at, first } from '../core/guard';
-import { Expr, Float, Rational } from '../core/nodes';
+import { Expr, Float, Rational, type ExprLike } from '../core/nodes';
 import { gcd as igcd } from '../core/numbers';
 import { type Domain, domainArith, groundRational, isDomainElement } from './domains';
 import { monomialKey, compareMonomialKeys, type MonomialOrdering } from './orderings';
@@ -578,7 +578,7 @@ export function dmpConvert(f: DensePoly, uIn: number, K0: Domain | null, K1: Dom
  * dupFromSympy([ex`1`, ex`2`], ZZ); // => [1, 2]
  * ```
  */
-export function dupFromSympy(f: readonly Expr[], K: Domain): unknown[] {
+export function dupFromSympy(f: readonly ExprLike[], K: Domain): unknown[] {
   return dupStrip(f.map((c) => K.convert(c)));
 }
 

@@ -20,7 +20,7 @@ import type { BoolLike } from '../boolalg';
 import { conjuncts, disjuncts, findPredicates, isOp, notFn, orFn, toBool } from '../boolalg';
 import { toIntRepr } from '../normalforms';
 import { toCnf } from '../minimize';
-import { literalSymbol, plTrue, satisfiable } from '../inference';
+import { inferenceAlgorithms, literalSymbol, plTrue, satisfiable } from '../inference';
 
 /** A model of the integer representation: variable number -> value. */
 export type IntModel = Map<number, boolean>;
@@ -357,3 +357,5 @@ export function findUnitClauseIntRepr(clauses: readonly ReadonlySet<number>[], m
   }
   return NoMatch;
 }
+
+inferenceAlgorithms.dpll = dpllIntRepr;

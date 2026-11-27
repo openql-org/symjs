@@ -147,7 +147,7 @@ export function inversecombine(expr: ExprLike): Expr {
  * nthroot(ex`34*sqrt(7) + 90`, 3); // => sqrt(7) + 3
  * ```
  */
-export function nthroot(exprIn: ExprLike, nIn: ExprLike, opts: { maxLen?: number } = {}): Expr {
+export function nthroot(exprIn: ExprLike, nIn: ExprLike, opts: number | { maxLen?: number } = {}): Expr {
   const expr = sympify(exprIn);
   const n = sympify(nIn);
   const principal = pow(expr, pow(n, -1));
@@ -160,7 +160,7 @@ export function nthroot(exprIn: ExprLike, nIn: ExprLike, opts: { maxLen?: number
     if (e instanceof Pow && e.exp.key === S.Half.key && e.base instanceof Rational && e.base.isInteger && e.base.isPositive) radicals.set(e.key, e);
     return false;
   });
-  const candidate = nsimplify(root, { constants: [...radicals.values()].slice(0, opts.maxLen ?? 4) });
+  const candidate = nsimplify(root, { constants: [...radicals.values()].slice(0, typeof opts === 'number' ? opts : opts.maxLen ?? 4) });
   const verified = expandAll(add(pow(candidate, n), mul(-1, radicand))).key === S.Zero.key;
   const result = verified ? candidate : root;
   return negative ? mul(-1, result) : result;

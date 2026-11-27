@@ -5,6 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Sym, parseExpr as P, pow } from '../../src/index';
+import { PolynomialRingBase } from '../../src/polys/domains/oldpolynomialring';
 import { QQ, ZZ } from '../../src/polys/domains';
 import { HolonomicSequence, RecurrenceOperator, RecurrenceOperators } from '../../src/holonomic';
 
@@ -75,4 +76,9 @@ describe('HolonomicSequence', () => {
     const [, Sm] = RecurrenceOperators(QQ.oldPolyRing(new Sym('m')), 'Sn');
     expect(new HolonomicSequence(Sm).equals(new HolonomicSequence(Sn))).toBe(false);
   });
+});
+
+it('builds a recurrence algebra over a univariate polynomial domain', () => {
+  expect(RecurrenceOperators(new PolynomialRingBase(QQ, [n]))[0].equals(R)).toBe(true);
+  expect(() => RecurrenceOperators(new PolynomialRingBase(QQ, [n, new Sym('m')]))).toThrow(RangeError);
 });

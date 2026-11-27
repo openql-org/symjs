@@ -89,9 +89,10 @@ export class Sieve {
    * @param sieveInterval - Number of candidate positions in each sieve block.
    * @throws RangeError when the interval size is not positive.
    */
-  constructor(sieveInterval = 1_000_000) {
-    if (sieveInterval <= 0) throw new RangeError('sieve_interval should be a positive integer');
-    this.sieveInterval = sieveInterval;
+  constructor(sieveInterval: IntLike = 1_000_000) {
+    const interval = Number(asInt(sieveInterval));
+    if (interval <= 0) throw new RangeError('sieve_interval should be a positive integer');
+    this.sieveInterval = interval;
   }
 
   /**

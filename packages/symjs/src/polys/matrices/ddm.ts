@@ -276,7 +276,7 @@ export class DDM {
    * @returns The matrix with the specified sparse rows.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.from_dod`
    */
-  static fromDod(dod: ReadonlyMap<number, ReadonlyMap<number, Expr>>, shape: Shape, domain: Domain): DDM {
+  static fromDod(dod: ReadonlyMap<number, ReadonlyMap<number, ExprLike>>, shape: Shape, domain: Domain): DDM {
     const z = DDM.zeros(shape, domain);
     for (const [i, row] of dod) for (const [j, e] of row) z.setitem(i, j, e);
     return z;
@@ -301,7 +301,7 @@ export class DDM {
    * @returns The matrix with the specified nonzero entries.
    * @see SymPy `sympy.polys.matrices.ddm.DDM.from_dok`
    */
-  static fromDok(dok: ReadonlyMap<readonly [number, number], Expr>, shape: Shape, domain: Domain): DDM {
+  static fromDok(dok: ReadonlyMap<readonly [number, number], ExprLike>, shape: Shape, domain: Domain): DDM {
     const z = DDM.zeros(shape, domain);
     for (const [[i, j], e] of dok) z.setitem(i, j, e);
     return z;

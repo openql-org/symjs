@@ -30,10 +30,11 @@ import { isSym, splitVariadic, type Variadic } from '../core/variadic';
  * finiteDiffWeights(1, [ex`0`, ex`1`], 0)[1][1]; // => [-1, 1]
  * ```
  */
-export function finiteDiffWeights(order: number, xs: readonly Expr[], x0: ExprLike = 1): Expr[][][] {
-  if (!Number.isInteger(order) || order < 0) throw new RangeError('Derivative order must be a nonnegative integer');
+export function finiteDiffWeights(order: ExprLike, xs: readonly ExprLike[], x0: ExprLike = 1): Expr[][][] {
+  const derivativeOrder = sympify(order);
+  if (!(derivativeOrder instanceof Rational && derivativeOrder.isInteger && derivativeOrder.p >= 0n)) throw new RangeError('Derivative order must be a nonnegative integer');
   const X0 = sympify(x0);
-  const M = order;
+  const M = Number(derivativeOrder.p);
   const N = xs.length - 1;
   const delta: Expr[][][] = Array.from({ length: M + 1 }, () => Array.from({ length: N + 1 }, () => Array.from({ length: N + 1 }, () => S.Zero as Expr)));
   // delta[m][n] as a checked row

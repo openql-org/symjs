@@ -28,7 +28,7 @@ type Fmt = 'dense' | 'sparse';
  * Computes the reduced row echelon form over the coefficient field or fraction field and returns
  * it with the pivot column indices.
  */
-export function dmRref(Min: DomainMatrix, opts: { method?: RrefMethod } = {}): [DomainMatrix, number[]] {
+export function dmRref(Min: DomainMatrix, opts: { method?: string } = {}): [DomainMatrix, number[]] {
   const [method, useFmt] = dmRrefChooseMethod(Min, opts.method ?? 'auto', false);
   const [M, oldFmt] = dmToFmt(Min, useFmt);
   let rref: DomainMatrix;
@@ -49,7 +49,7 @@ export function dmRref(Min: DomainMatrix, opts: { method?: RrefMethod } = {}): [
  * Returns the numerator matrix and common denominator of the reduced row echelon form, followed
  * by the pivot column indices.
  */
-export function dmRrefDen(Min: DomainMatrix, opts: { method?: RrefMethod; keepDomain?: boolean } = {}): [DomainMatrix, Expr, number[]] {
+export function dmRrefDen(Min: DomainMatrix, opts: { method?: string; keepDomain?: boolean } = {}): [DomainMatrix, Expr, number[]] {
   const keepDomain = opts.keepDomain ?? true;
   const [method, useFmt] = dmRrefChooseMethod(Min, opts.method ?? 'auto', true);
   const [M, oldFmt] = dmToFmt(Min, useFmt);
@@ -106,7 +106,7 @@ function dmRrefDenFF(M: DomainMatrix): [DomainMatrix, Expr, number[]] {
  * Selects the row reduction method and the dense or sparse matrix format for computing the
  * reduced row echelon form.
  */
-export function dmRrefChooseMethod(M: DomainMatrix, methodIn: RrefMethod, denominator: boolean): [string, Fmt] {
+export function dmRrefChooseMethod(M: DomainMatrix, methodIn: string, denominator: boolean): [string, Fmt] {
   if (methodIn !== 'auto') {
     const dense = methodIn.endsWith('_dense');
     const method = dense ? methodIn.slice(0, -'_dense'.length) : methodIn;

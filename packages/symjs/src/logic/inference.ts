@@ -7,7 +7,8 @@
  * propositional knowledge base PropKB, literal_symbol and Boolean.equals.
  */
 
-import { at, getOrThrow } from '../core/guard';
+import type { dpllIntRepr } from './algorithms/dpll';
+import { at, defined, getOrThrow } from '../core/guard';
 import type { Expr } from '../core/nodes';
 import { BoolAtom, Rel, S, Sym, impl } from '../core/nodes';
 import { ExprMap } from '../core/exprmap';
@@ -176,8 +177,13 @@ function minimize(clauses: readonly (readonly number[])[], n: number, model0: nu
   }
 }
 
+/** Recursive DPLL implementation registered by the algorithms module. @internal */
+export const inferenceAlgorithms: { dpll?: typeof dpllIntRepr } = {};
+
 /** Options of satisfiable. */
 export interface SatisfiableOptions {
+  /** Choose the recursive or watched-literal DPLL solver. */
+  algorithm?: 'dpll' | 'dpll2';
   /** Returns an iterator over all models (or over the single value false). */
   allModels?: boolean;
   /** Require linear real arithmetic predicates to have a common solution. */
@@ -233,6 +239,11 @@ export function satisfiable(expr: BoolLike | EncodedCNF, opts: SatisfiableOption
     return lit > 0 ? atom : notFn(atom);
   }))) : undefined;
   const n = symbols.length;
+  if (opts.algorithm === 'dpll' && !opts.allModels && !opts.minimal && !opts.useLraTheory) {
+    if (unsat) return false;
+    const model = defined(inferenceAlgorithms.dpll, 'recursive DPLL')(clauses.map((c) => new Set(c)), new Set(symbols.map((_, i) => i + 1)), new Map());
+    return model === false ? false : new ExprMap([...model].map(([i, v]) => [at(symbols, i - 1), v] as const));
+  }
   const models = function* (): Generator<number[], void, unknown> {
     if (unsat) return;
     if (!opts.minimal) {
@@ -312,7 +323,8 @@ export function entails(expr: BoolLike, formulaSet: Iterable<BoolLike> = []): bo
  * plTrue(ex`A & B`, new Map([[ex`A`, false]])); // => False
  * ```
  */
-export function plTrue(expr: BoolLike, model: ReadonlyMap<Expr, BoolLike> = new Map(), deep = false): Truth {
+export function plTrue(expr: BoolLike | string, model: ReadonlyMap<Expr, BoolLike> = new Map(), deep = false): Truth {
+  if (typeof expr === 'string') throw new RangeError(`${expr} is not a valid boolean expression`);
   const e = toBool(expr);
   if (e instanceof BoolAtom) return e.value;
   const validate = (x: Expr): boolean => x instanceof Sym || x instanceof BoolAtom || (isBooleanFunction(x) && x.args.every(validate));

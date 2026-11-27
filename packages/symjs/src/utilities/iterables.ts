@@ -500,7 +500,7 @@ function bitString(n: bigint): string {
  * ibin(2); // => [1, 0]
  * ```
  */
-export function ibin(n: number | bigint, bits?: number | null, opts?: { str?: false }): number[];
+export function ibin(n: IntArg, bits?: number | null, opts?: { str?: false }): number[];
 /**
  * The binary digits of `n` (most
  * significant first), padded to `bits` digits. With a non-integer `bits`
@@ -513,7 +513,7 @@ export function ibin(n: number | bigint, bits?: number | null, opts?: { str?: fa
  * @returns Binary digits in the requested representation.
  * @see SymPy `sympy.utilities.iterables.ibin`
  */
-export function ibin(n: number | bigint, bits: number | null | undefined, opts: { str: true }): string;
+export function ibin(n: IntArg, bits: number | null | undefined, opts: { str: true }): string;
 /**
  * The binary digits of `n` (most
  * significant first), padded to `bits` digits. With a non-integer `bits`
@@ -526,7 +526,7 @@ export function ibin(n: number | bigint, bits: number | null | undefined, opts: 
  * @returns Binary digits in the requested representation.
  * @see SymPy `sympy.utilities.iterables.ibin`
  */
-export function ibin(n: number | bigint, bits: string, opts?: { str?: false }): Generator<number[], void, undefined>;
+export function ibin(n: IntArg, bits: string, opts?: { str?: false }): Generator<number[], void, undefined>;
 /**
  * The binary digits of `n` (most
  * significant first), padded to `bits` digits. With a non-integer `bits`
@@ -539,7 +539,7 @@ export function ibin(n: number | bigint, bits: string, opts?: { str?: false }): 
  * @returns Binary digits in the requested representation.
  * @see SymPy `sympy.utilities.iterables.ibin`
  */
-export function ibin(n: number | bigint, bits: string, opts: { str: true }): Generator<string, void, undefined>;
+export function ibin(n: IntArg, bits: string, opts: { str: true }): Generator<string, void, undefined>;
 /**
  * The binary digits of `n` (most
  * significant first), padded to `bits` digits. With a non-integer `bits`
@@ -554,13 +554,12 @@ export function ibin(n: number | bigint, bits: string, opts: { str: true }): Gen
  * @see SymPy `sympy.utilities.iterables.ibin`
  */
 export function ibin(
-  n: number | bigint,
+  n: IntArg,
   bits?: number | string | null,
   opts: { str?: boolean } = {},
 ): number[] | string | Generator<number[], void, undefined> | Generator<string, void, undefined> {
-  if (n < 0) throw new RangeError('negative numbers are not allowed');
-  if (typeof n === 'number') checkInt(n, 'n');
-  const N = BigInt(n);
+  if (n instanceof Expr ? isNum(n) && n.isNegative : n < 0) throw new RangeError('negative numbers are not allowed');
+  const N = typeof n === 'number' ? BigInt(checkInt(n, 'n')) : intArg(n);
   let b: number;
   if (bits === undefined || bits === null) {
     b = 0;

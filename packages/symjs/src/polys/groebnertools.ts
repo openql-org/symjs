@@ -409,10 +409,11 @@ export function redGroebner(G: readonly PolyElement[]): PolyElement[] {
  * Checks the Gröbner basis criterion by reducing every S-polynomial.
  *
  * @param G - Polynomials of the candidate basis.
+ * @param _ring - Common polynomial ring of the basis elements.
  * @returns True if all remainders vanish.
  * @see SymPy `sympy.polys.groebnertools.is_groebner`
  */
-export function isGroebner(G: readonly PolyElement[]): boolean {
+export function isGroebner(G: readonly PolyElement[], _ring?: PolyRing): boolean {
   for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) if (!spoly(at(G, i), at(G, j)).rem([...G]).isZero) return false;
   return true;
 }

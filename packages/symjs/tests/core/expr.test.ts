@@ -11,6 +11,7 @@ it('recognizes relation constructors by their SymPy class names', () => {
 });
 it('recognizes unevaluated construction and normalized piecewise pairs', () => {
   const x = new Sym('x');
+  expect(unchanged(Math.abs, -1)).toBe(false);
   expect(unchanged(cos, 1)).toBe(true);
   expect(unchanged(cos, pi)).toBe(false);
   expect(unchanged(Piecewise, [x, Gt(x, 1)] as const, [0, true] as const)).toBe(true);

@@ -428,14 +428,13 @@ export interface SimplifyLogicOptions {
  */
 export function simplifyLogic(
   expr: BoolLike,
-  form: SimplifyLogicOptions | 'cnf' | 'dnf' | null = null,
+  form: SimplifyLogicOptions | string | null = null,
   deep = true,
   force = false,
   dontcare?: BoolLike,
 ): Expr {
-  const o: SimplifyLogicOptions = typeof form === 'object' && form !== null ? form : { form, deep, force, dontcare };
-  // the form may come from untyped callers
-  const f = (o.form ?? null) as string | null;
+  const o = typeof form === 'object' && form !== null ? form : { form, deep, force, dontcare };
+  const f = o.form ?? null;
   if (f !== null && f !== 'cnf' && f !== 'dnf') throw new RangeError('form can be cnf or dnf only');
   let e = toBool(expr);
   if (f !== null) {

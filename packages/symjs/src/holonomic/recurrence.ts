@@ -14,8 +14,8 @@ import { Rational, Sym } from '../core/nodes';
 import { at, first } from '../core/guard';
 import { sympify } from '../core/ops';
 import { str } from '../printing/str';
-import { DMP } from '../polys/domains';
-import type { GlobalPolynomialRing } from '../polys/domains';
+import type { PolynomialRingBase } from '../polys/domains/oldpolynomialring';
+import { DMP, GlobalPolynomialRing } from '../polys/domains';
 
 const isList = (u: readonly ExprLike[] | ExprLike): u is readonly ExprLike[] => Array.isArray(u);
 
@@ -38,8 +38,10 @@ export type RecurrenceOperand = RecurrenceOperator | DMP | ExprLike;
  * Sn.mul(n).toString(); // => (n + 1)Sn
  * ```
  */
-export function RecurrenceOperators(base: GlobalPolynomialRing, generator?: string | Sym): [RecurrenceOperatorAlgebra, RecurrenceOperator] {
-  const ring = new RecurrenceOperatorAlgebra(base, generator);
+export function RecurrenceOperators(base: GlobalPolynomialRing | PolynomialRingBase, generator?: string | Sym): [RecurrenceOperatorAlgebra, RecurrenceOperator] {
+  if (!(base instanceof GlobalPolynomialRing) && base.symbols.length !== 1) throw new RangeError('recurrence operators require a univariate base ring');
+  const coefficientRing = base instanceof GlobalPolynomialRing ? base : new GlobalPolynomialRing(base.coefficientDomain, first(base.symbols));
+  const ring = new RecurrenceOperatorAlgebra(coefficientRing, generator);
   return [ring, ring.shiftOperator];
 }
 

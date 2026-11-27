@@ -7,6 +7,7 @@
  * @file SymPy sympy.combinatorics.graycode: binary reflected Gray codes.
  */
 
+import { asInt, type IntLike } from '../ntheory/intutil';
 import { at } from '../core/guard';
 
 /** Options of {@link GrayCode}: the starting bit string or the starting rank. */
@@ -14,7 +15,7 @@ export interface GrayCodeOptions {
   /** The initial Gray codeword. */
   start?: string;
   /** The starting rank in reflected Gray order. */
-  rank?: number | bigint;
+  rank?: IntLike;
 }
 
 /**
@@ -40,19 +41,20 @@ export class GrayCode {
 
   /**
    * Constructs a `GrayCode`.
-   * @param n - The number of bits.
+   * @param dimension - The number of bits.
    * @param opts - The settings described by {@link GrayCodeOptions}.
    * @throws RangeError when the bit width is not a positive integer or the starting string exceeds the bit width.
    */
-  constructor(n: number, opts: GrayCodeOptions = {}) {
-    if (n < 1 || !Number.isInteger(n)) throw new RangeError(`Gray code dimension must be a positive integer, not ${n}`);
+  constructor(dimension: IntLike, opts: GrayCodeOptions = {}) {
+    const n = Number(asInt(dimension, 'dimension'));
+    if (n < 1) throw new RangeError(`Gray code dimension must be a positive integer, not ${n}`);
     this.n = n;
     if (opts.start !== undefined) {
       if (opts.start.length > n) throw new RangeError(`Gray code start has length ${opts.start.length} but should not be greater than ${n}`);
       this.#current = opts.start;
     } else if (opts.rank !== undefined) {
       const sel = this.selections;
-      this.#rank = ((BigInt(opts.rank) % sel) + sel) % sel;
+      this.#rank = ((asInt(opts.rank) % sel) + sel) % sel;
       this.#current = GrayCode.unrank(n, this.#rank);
     }
   }
@@ -145,9 +147,9 @@ export class GrayCode {
    * @returns The formatted text.
    * @see SymPy `sympy.combinatorics.graycode.GrayCode.unrank`
    */
-  static unrank(n: number, rank: number | bigint): string {
+  static unrank(n: number, rank: IntLike): string {
     let out = '';
-    let k = BigInt(rank);
+    let k = asInt(rank);
     for (let m = n; m > 1; m--) {
       const half = 1n << BigInt(m - 1);
       if (k < half) out += '0';

@@ -120,8 +120,8 @@ function primitiveRootPrimePower2(p: bigint, e: bigint): bigint {
  * primitiveRoot(50, { smallest: false }); // => 27
  * ```
  */
-export function primitiveRoot(pIn: IntLike, opts: { smallest?: boolean } = {}): bigint | NoMatchResult {
-  const smallest = opts.smallest ?? true;
+export function primitiveRoot(pIn: IntLike, opts: boolean | { smallest?: boolean } = {}): bigint | NoMatchResult {
+  const smallest = typeof opts === 'boolean' ? opts : opts.smallest ?? true;
   const p = asInt(pIn);
   if (p <= 1n) throw new RangeError('p should be an integer greater than 1');
   if (p <= 4n) return p - 1n;

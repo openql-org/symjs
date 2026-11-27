@@ -252,7 +252,7 @@ export class FpGroup {
    * @returns The resulting symbolic expression.
    * @see SymPy `sympy.combinatorics.fp_groups.FpGroup.order`
    */
-  order(_strategy: CosetStrategy = 'relator_based'): Expr {
+  order(_strategy: CosetStrategy | { strategy?: CosetStrategy } = 'relator_based'): Expr {
     if (this.#order !== undefined) return this.#order;
     if (this.cosetTableCache !== undefined) this.#order = Rational.of(this.cosetTableCache.table.length);
     else if (this.relators.length === 0) this.#order = this.freeGroup.order();

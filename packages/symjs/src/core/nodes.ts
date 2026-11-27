@@ -14,6 +14,7 @@
  */
 
 import { InvariantError, NotImplementedError, NotLoadedError, SympifyError } from './errors';
+import type { ExpandHints } from '../simplify/expand';
 import type { Kind } from './kind';
 import { at } from './guard';
 import { classOf } from './callable';
@@ -108,6 +109,8 @@ export type Substitution =
 
 /** Facts attached to a symbol, such as whether it is real, positive, or commutative. */
 export interface Assumptions {
+  /** Whether the symbol represents a scalar quantity. */
+  readonly scalar?: boolean;
   /** Whether the symbol is algebraic. */
   readonly algebraic?: boolean;
   /** Whether the symbol is antihermitian. */
@@ -352,7 +355,7 @@ export interface Impl {
   float?(num: number | bigint | string | Expr, dps?: number | '', precision?: number): Expr;
   diffVariables(e: Expr, ...variables: (Expr | number | bigint | readonly [Expr, ExprLike])[]): Expr;
   coeff(e: Expr, x: ExprLike, n: number, right: boolean): Expr;
-  expand(e: Expr): Expr;
+  expand(e: Expr, hints?: ExpandHints): Expr;
   simplify(e: Expr): Expr;
   evalf(e: Expr, n?: number | NumericValues, opts?: EvalfOptions): Expr;
   isComparable(e: Expr): boolean;
@@ -981,13 +984,14 @@ export abstract class Expr {
     return impl.coeff(this, x, n, right);
   }
   /**
-   * Expands with the default hints, as {@link expand}.
+   * Expands with the given hints, as {@link expand}.
    *
+   * @param hints - Expansion rules and recursion settings.
    * @returns The expanded expression.
    * @see SymPy `sympy.core.expr.Expr.expand`
    */
-  expand(): Expr {
-    return impl.expand(this);
+  expand(hints?: ExpandHints): Expr {
+    return impl.expand(this, hints);
   }
   /**
    * Simplifies with the default options, as {@link simplify}.
@@ -1053,9 +1057,9 @@ export abstract class Expr {
    * ex`tan(x)`.rewrite('sin'); // => 2*sin(x)**2/sin(2*x)
    * ```
    */
-  rewrite(target: string, opts?: { pattern?: readonly string[]; deep?: boolean; hints?: Readonly<Record<string, Expr>> }): Expr {
+  rewrite(target: string | Constant, opts?: { pattern?: readonly string[]; deep?: boolean; hints?: Readonly<Record<string, Expr>> }): Expr {
     if (!impl.rewrite) notLoaded('rewrite', 'simplify');
-    return impl.rewrite(this, target, opts);
+    return impl.rewrite(this, typeof target === 'string' ? target : target.name, opts);
   }
   /**
    * Alias of {@link Expr.evalf}.

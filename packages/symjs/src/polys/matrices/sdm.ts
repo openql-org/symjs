@@ -338,10 +338,11 @@ export class SDM {
    * @returns The matrix with the specified sparse rows.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.from_dod`
    */
-  static fromDod(dod: ReadonlyMap<number, ReadonlyMap<number, Expr>>, shape: Shape, domain: Domain): SDM {
+  static fromDod(dod: ReadonlyMap<number, ReadonlyMap<number, ExprLike>>, shape: Shape, domain: Domain): SDM {
     const sdm: SdmRows = new Map();
     for (const [i, row] of dod) {
-      for (const [j, e] of row) {
+      for (const [j, value] of row) {
+        const e = element(value);
         if (domain.isZero(e)) continue;
         const r = sdm.get(i) ?? new Map<number, Expr>();
         r.set(j, e);
@@ -370,9 +371,10 @@ export class SDM {
    * @returns The matrix with the specified nonzero entries.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.from_dok`
    */
-  static fromDok(dok: ReadonlyMap<readonly [number, number], Expr>, shape: Shape, domain: Domain): SDM {
+  static fromDok(dok: ReadonlyMap<readonly [number, number], ExprLike>, shape: Shape, domain: Domain): SDM {
     const sdm: SdmRows = new Map();
-    for (const [[i, j], e] of dok) {
+    for (const [[i, j], value] of dok) {
+      const e = element(value);
       if (domain.isZero(e)) continue;
       const r = sdm.get(i) ?? new Map<number, Expr>();
       r.set(j, e);
@@ -1136,12 +1138,12 @@ export function sdmIrref(A: ReadonlyMap<number, ReadonlyMap<number, Expr>>, K: D
  * sdmRrefDen(A, ZZ); // => [{0: {0: -2}, 1: {1: -2}}, -2, [0, 1]]
  * ```
  */
-export function sdmRrefDen(A: ReadonlyMap<number, ReadonlyMap<number, Expr>>, K: Domain): [SdmRows, Expr, number[]] {
+export function sdmRrefDen(A: ReadonlyMap<number, ReadonlyMap<number, ExprLike>>, K: Domain): [SdmRows, Expr, number[]] {
   if (!A.size) return [new Map(), K.one, []];
   if (A.size === 1) {
-    const Ai = first([...A.values()]);
+    const Ai = new Map([...first([...A.values()])].map(([j, e]) => [j, element(e)]));
     const j = minKey(Ai);
-    return [new Map([[0, new Map(Ai)]]), getOrThrow(Ai, j), [j]];
+    return [new Map([[0, Ai]]), getOrThrow(Ai, j), [j]];
   }
   const ex = (a: Expr, b: Expr): Expr => (isExact(K) ? exquo(K, a, b) : K.quo(a, b));
   const rowsInOrder = [...A].sort(([a], [b]) => a - b).map(([, r]) => r);
@@ -1153,7 +1155,8 @@ export function sdmRrefDen(A: ReadonlyMap<number, ReadonlyMap<number, Expr>>, K:
   const div = (a: Expr): Expr => (divisor === undefined ? a : ex(a, divisor));
   const ARows = [...rowsInOrder].sort((a, b) => minKey(a) - minKey(b));
   for (const Ai0 of ARows) {
-    const Ai: SdmRow = new Map([...Ai0].filter(([j]) => !colToRowReduced.has(j)));
+    const Ai: SdmRow = new Map();
+    for (const [j, e] of Ai0) if (!colToRowReduced.has(j)) Ai.set(j, element(e));
     const AiCancel: SdmRow = new Map();
     for (const j of [...colToRowUnreduced.keys()].filter((c) => Ai.has(c))) {
       const Aij = getOrThrow(Ai, j);

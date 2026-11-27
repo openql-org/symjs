@@ -540,3 +540,13 @@ it('preserves interval boundaries and solves branch equalities when simplifying 
     .equals(Piecewise([add(1, x), Lt(x, 0)], [add(1, y), true]))).toBe(true);
   expect(simplify(new Piecewise([S.One, S.true])).equals(S.One)).toBe(true);
 });
+
+it('uses a positional radical search bound and simplifies exponential conditions', () => {
+  expect(String(nthroot(parse('3 + 2*sqrt(2)'), 2, 2))).toBe('1 + sqrt(2)');
+  const [x, y] = symbols('x y');
+  const condition = new Rel('Eq', new Pow(S.E, x.add(y)), S.One);
+  const expression = piecewise([1, condition], [0, true]);
+  expect(simplify(expression).equals(expression)).toBe(true);
+  const n = symbol('n', { integer: true });
+  expect(simplify(new Pow(S.E, mul(2, pi, I, n))).equals(1)).toBe(true);
+});

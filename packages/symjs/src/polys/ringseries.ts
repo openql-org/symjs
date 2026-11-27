@@ -657,6 +657,7 @@ export function rsLog(p: SeriesPoly, x: SeriesPoly, prec: ExprLike): SeriesPoly 
  * @param x - Generator with respect to which the series is expanded.
  * @param prec - Truncation order in the series variable.
  * @returns The resulting truncated series.
+ * @param options - Set `concur` to zero or false to accumulate successive powers in order.
  * @see SymPy `sympy.polys.ring_series.rs_series_from_list`
  * @example
  * ```ts
@@ -666,10 +667,18 @@ export function rsLog(p: SeriesPoly, x: SeriesPoly, prec: ExprLike): SeriesPoly 
  * rsSeriesFromList(R.fromExpr(ex`x**2 + x + 1`), [1, 2, 3], x, 4); // => 6*x**3 + 11*x**2 + 8*x + 6
  * ```
  */
-export function rsSeriesFromList(p: SeriesPoly, c: readonly ExprLike[], x: SeriesPoly, prec: ExprLike): SeriesPoly {
+export function rsSeriesFromList(p: SeriesPoly, c: readonly ExprLike[], x: SeriesPoly, prec: ExprLike, options: { concur?: 0 | 1 | boolean } = {}): SeriesPoly {
   const q = lift(p), i = index(p, x), order = rat(prec);
   let result = q.ring.zero;
-  c.forEach((coefficient, k) => { result = result.add(integerPower(q, BigInt(k), i, order).mul(coefficient)); });
+  if (options.concur === false || options.concur === 0) {
+    let power = q.ring.one;
+    for (const coefficient of c) {
+      result = result.add(power.mul(coefficient));
+      power = product(power, q, i, order);
+    }
+  } else {
+    c.forEach((coefficient, k) => { result = result.add(integerPower(q, BigInt(k), i, order).mul(coefficient)); });
+  }
   return restore(p, result);
 }
 /**

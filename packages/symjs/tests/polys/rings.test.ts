@@ -720,3 +720,12 @@ describe('cancel over a fraction field with an associated ring (SymPy PolyElemen
     expect(c.clearDenoms().map(String)).toEqual(['1', '(z/2 + 1)*w']);
   });
 });
+
+it('coerces native domain rationals before evaluating polynomial generators', () => {
+  const half = new sj.MPQ(1n, 2n);
+  expect(show(s.add(1).call(half))).toBe('3/2');
+  expect(show(s.add(1).compose(s, half))).toBe('3/2');
+  expect(() => t.call(half)).toThrow(sj.CoercionFailed);
+  const nested = new PolyRing('z', G);
+  expect(String(nested.domain)).toBe('ZZ[x,y]');
+});

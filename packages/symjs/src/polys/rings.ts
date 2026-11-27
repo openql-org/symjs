@@ -11,7 +11,7 @@
  */
 
 import { ExactQuotientFailed, NotImplementedError, PolynomialError } from '../core/errors';
-import { at, cast, defined, first } from '../core/guard';
+import { at, defined, first } from '../core/guard';
 import type { FracField } from './fields';
 import type { ExprLike } from '../core/nodes';
 import { Add, Constant, Expr, Mul, Pow, Rational, Sym } from '../core/nodes';
@@ -46,6 +46,7 @@ import {
 import type { Monom } from './compatibility';
 import type { Domain } from './domains';
 import { CoercionFailed, EX, FractionField, IntegerRing, PolynomialRing as PolynomialDomain, QQ, RR, ZZ } from './domains';
+import { PythonMPQ } from './domains/pythonrational';
 import { AlgebraicField } from './domains/algebraicfield';
 import { constructDomain } from './constructor';
 import type { MonomialOrdering } from './orderings';
@@ -64,6 +65,8 @@ export type RingSymbols = string | Expr | readonly (string | Expr)[];
 export type DomainLike = Domain | string;
 /** A monomial order or its name (lex, grlex, grevlex, ilex, ...). */
 export type OrderLike = MonomialOrdering | string;
+
+type CoefficientInput = ExprLike | PythonMPQ;
 
 const ORDERS: Readonly<Record<string, MonomialOrdering>> = { lex, grlex, grevlex, ilex, igrlex, igrevlex };
 
@@ -162,11 +165,11 @@ export class PolyRing extends IPolys<PolyElement> {
    * @param order - Monomial order used to compare terms.
    * @throws GeneratorsError when a generator also belongs to the coefficient domain.
    */
-  constructor(symbols: RingSymbols, domain: DomainLike = ZZ, order: OrderLike = lex) {
+  constructor(symbols: RingSymbols, domain: DomainLike | PolyRing = ZZ, order: OrderLike = lex) {
     super();
     this.symbols = parseSymbols(symbols);
     this.ngens = this.symbols.length;
-    this.domain = parseDomain(domain);
+    this.domain = domain instanceof PolyRing ? new PolynomialDomain(domain.domain, domain.symbols, domain.order.toString()) : parseDomain(domain);
     this.order = parseOrder(order);
     const shared = this.domain.symbols.filter((s) => this.symbols.some((t) => t.key === s.key));
     if (shared.length) throw new GeneratorsError("polynomial ring and it's ground domain share generators");
@@ -269,12 +272,12 @@ export class PolyRing extends IPolys<PolyElement> {
    * @throws CoercionFailed when the value cannot be represented in the target domain.
    * @see SymPy `sympy.polys.rings.PolyRing.domain_new`
    */
-  domainNew(element: ExprLike | PolyElement): Expr {
+  domainNew(element: CoefficientInput | PolyElement): Expr {
     if (element instanceof PolyElement) {
       if (element.isGround) return element.const();
       throw new CoercionFailed(`cannot convert ${element.toString()} to ${this.domain.toString()}`);
     }
-    return groundConvert(this.domain, element);
+    return groundConvert(this.domain, element instanceof PythonMPQ ? Rational.of(element.numerator, element.denominator) : element);
   }
 
   /**
@@ -311,12 +314,13 @@ export class PolyRing extends IPolys<PolyElement> {
    * @throws TypeError when the input is not a polynomial, term map, coefficient list or expression.
    * @see SymPy `sympy.polys.rings.PolyRing.ring_new`
    */
-  ringNew(element: PolyElement | ReadonlyMap<Monom, ExprLike> | readonly unknown[] | ExprLike): PolyElement {
+  ringNew(element: PythonMPQ | PolyElement | ReadonlyMap<Monom, ExprLike> | readonly unknown[] | ExprLike): PolyElement {
     if (element instanceof PolyElement) {
       if (this.isElement(element)) return element;
       if (element.ring.ngens === this.ngens && element.ring.symbols.every((s, i) => s.key === at(this.symbols, i).key)) return this.fromTerms(element.listterms());
       throw new NotImplementedError('conversion');
     }
+    if (element instanceof PythonMPQ) return this.groundNew(this.domainNew(element));
     if (element instanceof Map) return this.fromDict(element);
     if (Array.isArray(element)) {
       const list: readonly unknown[] = element;
@@ -612,7 +616,7 @@ function isPairs<T>(x: unknown): x is readonly (readonly [GenLike, T])[] {
   return Array.isArray(x);
 }
 
-function isMapArg(x: unknown): x is ReadonlyMap<PolyElement, PolyElement | ExprLike> {
+function isMapArg(x: unknown): x is ReadonlyMap<PolyElement, PolyElement | CoefficientInput> {
   return x instanceof Map;
 }
 
@@ -693,7 +697,7 @@ export class PolyElement {
    * @see SymPy `sympy.polys.rings.PolyElement.parent`
    */
   parent(): Domain {
-    return this.ring.domain.polyRing(...this.ring.symbols.map((s) => cast(s, Sym)));
+    return this.ring.domain.polyRing(...this.ring.symbols);
   }
 
   private make(terms: Iterable<readonly [Monom, Expr]>): PolyElement {
@@ -1932,7 +1936,7 @@ export class PolyElement {
    * @throws RangeError when the number of evaluation values is outside the range from one to the number of generators.
    * @see SymPy `sympy.polys.rings.PolyElement.__call__`
    */
-  call(...values: ExprLike[]): PolyElement | Expr {
+  call(...values: CoefficientInput[]): PolyElement | Expr {
     if (!(values.length > 0 && values.length <= this.ring.ngens)) throw new RangeError(`expected at least 1 and at most ${this.ring.ngens} values, got ${values.length}`);
     return this.evaluate(values.map((v, i) => [at(this.ring.gens, i), v] as const));
   }
@@ -1945,7 +1949,7 @@ export class PolyElement {
    * @returns The specialized polynomial or ground value.
    * @see SymPy `sympy.polys.rings.PolyElement.evaluate`
    */
-  evaluate(x: GenLike | readonly (readonly [GenLike, ExprLike])[], a?: ExprLike): PolyElement | Expr {
+  evaluate(x: GenLike | readonly (readonly [GenLike, CoefficientInput])[], a?: CoefficientInput): PolyElement | Expr {
     if (isPairs(x)) {
       const pairs = x;
       if (!pairs.length) return this;
@@ -1976,7 +1980,7 @@ export class PolyElement {
    * @returns Apply the indicated substitutions to the root sum.
    * @see SymPy `sympy.polys.rings.PolyElement.subs`
    */
-  subs(x: GenLike | readonly (readonly [GenLike, ExprLike])[], a?: ExprLike): PolyElement {
+  subs(x: GenLike | readonly (readonly [GenLike, CoefficientInput])[], a?: CoefficientInput): PolyElement {
     if (isPairs(x)) {
       const pairs = x;
       return pairs.reduce<PolyElement>((f, [X, v]) => f.subs(X, v), this);
@@ -2033,10 +2037,10 @@ export class PolyElement {
    * @throws RangeError when the substitutions are not generator and value pairs.
    * @see SymPy `sympy.polys.rings.PolyElement.compose`
    */
-  compose(x: GenLike | readonly (readonly [GenLike, PolyElement | ExprLike])[] | ReadonlyMap<PolyElement, PolyElement | ExprLike>, a?: PolyElement | ExprLike): PolyElement {
+  compose(x: GenLike | readonly (readonly [GenLike, PolyElement | CoefficientInput])[] | ReadonlyMap<PolyElement, PolyElement | CoefficientInput>, a?: PolyElement | CoefficientInput): PolyElement {
     const R = this.ring;
-    let reps: (readonly [GenLike, PolyElement | ExprLike])[];
-    if (isPairs<PolyElement | ExprLike>(x)) reps = [...x];
+    let reps: (readonly [GenLike, PolyElement | CoefficientInput])[];
+    if (isPairs<PolyElement | CoefficientInput>(x)) reps = [...x];
     else if (isMapArg(x)) reps = [...x].sort((p, q) => R.index(p[0]) - R.index(q[0]));
     else if (a !== undefined) reps = [[x, a]];
     else throw new RangeError('expected a generator, value pair a sequence of such pairs');

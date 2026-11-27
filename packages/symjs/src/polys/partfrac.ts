@@ -9,8 +9,8 @@
 import { NotImplementedError } from '../core/errors';
 import { at, defined, first } from '../core/guard';
 import { apartFull } from './rootsum';
-import type { Expr, ExprLike } from '../core/nodes';
-import { Mul, Pow, Rational, S, Sym } from '../core/nodes';
+import type { ExprLike } from '../core/nodes';
+import { Expr, Mul, Pow, Rational, S, Sym } from '../core/nodes';
 import { add, mul, pow, sympify } from '../core/ops';
 import { linearEqToMatrix, linsolve } from '../matrices/linsys';
 import { rebuild as impl_rebuild } from '../core/traverse';
@@ -26,14 +26,14 @@ export interface ApartOptions {
   /** The domain the denominator is factored over (QQ_I, QQ<sqrt(2)>, ...). */
   domain?: string;
   /** An algebraic extension to factor the denominator over. */
-  extension?: readonly Expr[];
+  extension?: Expr | readonly Expr[];
   /** Factor over the Gaussian rationals. */
   gaussian?: boolean;
 }
 
 /** The factors of the denominator over the requested domain, [content, [factor, multiplicity][]]. */
-function domainFactors(Q: Expr, opts: ApartOptions): [Expr, [Expr, number][]] {
-  const factored = factor(Q, { ...(opts.domain === undefined ? {} : { domain: opts.domain }), ...(opts.extension === undefined ? {} : { extension: opts.extension }), ...(opts.gaussian === undefined ? {} : { gaussian: opts.gaussian }) });
+function domainFactors(Q: Expr, opts: Omit<ApartOptions, 'extension'> & { extension?: readonly Expr[] }): [Expr, [Expr, number][]] {
+  const factored = factor(Q, opts);
   let content: Expr = S.One;
   const factors: [Expr, number][] = [];
   for (const f of factored instanceof Mul ? factored.args : [factored]) {
@@ -87,7 +87,8 @@ export function apart(fIn: ExprLike, xIn?: Sym, opts: ApartOptions = {}): Expr {
   const r = rPoly.asExpr();
   const gens = sortGens([...Q.freeSymbols()].filter((s) => s instanceof Sym));
   const overDomain = opts.domain !== undefined || opts.extension !== undefined || opts.gaussian !== undefined;
-  const [content, factors0] = overDomain ? domainFactors(expandMul(Q), opts) : factorListInt(expandMul(Q), gens);
+  const coefficientOptions = { domain: opts.domain, extension: opts.extension instanceof Expr ? [opts.extension] : opts.extension, gaussian: opts.gaussian };
+  const [content, factors0] = overDomain ? domainFactors(expandMul(Q), coefficientOptions) : factorListInt(expandMul(Q), gens);
   let c: Expr = content;
   const factors: [Expr, number][] = [];
   for (const [g, k] of factors0) {
@@ -95,7 +96,6 @@ export function apart(fIn: ExprLike, xIn?: Sym, opts: ApartOptions = {}): Expr {
     else c = mul(c, pow(g, k));
   }
   const Qx = mul(...factors.map(([g, k]) => pow(g, k)));
-  const coefficientOptions = { domain: opts.domain, extension: opts.extension, gaussian: opts.gaussian };
   const denominator = overDomain ? Poly.from(Qx, [x], coefficientOptions) : undefined;
   // unknown numerators A_ij of degree deg(g) - 1
   const unknowns: Sym[] = [];

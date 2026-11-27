@@ -811,3 +811,9 @@ it('normalizes real-field factors by their maximum coefficient', () => {
   expect(coefficient.toNumber()).toBe(2);
   expect(factors.map(([p, n]) => [String(p), n])).toEqual([['x + 0.5', 1]]);
 });
+
+it('factors native ground expressions in supported coefficient domains', () => {
+  const c = new sj.Expression(2);
+  expect(show(Q.dupFactorList(c))).toBe('[2, []]');
+  expect(() => new PolyRing('x y', EX).dmpFactorList(c)).toThrow(sj.DomainError);
+});

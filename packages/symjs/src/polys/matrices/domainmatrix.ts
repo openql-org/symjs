@@ -28,7 +28,6 @@ import { DDM } from './ddm';
 import { canonicalUnit, cofactors, convertFrom, denom, domainOfExprs, elemEq, element, elemStr, gcd, hasAssocRing, isNegative, isQQ, isZZ, lcm, quo, rat } from './domainops';
 import { DomainScalar } from './domainscalar';
 import { DMBadInputError, DMDomainError, DMFormatError, DMNonInvertibleMatrixError, DMNonSquareMatrixError, DMNotAField, DMShapeError } from './exceptions';
-import type { RrefMethod } from './rref';
 import { dmRref, dmRrefDen } from './rref';
 import { SDM } from './sdm';
 
@@ -372,7 +371,7 @@ export class DomainMatrix {
    * @returns The operands over a common domain.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.unify`
    */
-  unify(...others: DomainMatrix[]): DomainMatrix[];
+  unify(...others: [...DomainMatrix[], { fmt: string }] | DomainMatrix[]): DomainMatrix[];
   /**
    * Converts the operands to a common coefficient domain.
    *
@@ -381,8 +380,13 @@ export class DomainMatrix {
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.unify`
    */
   unify(other: DomainScalar): [DomainMatrix, DomainScalar];
-  unify(...others: (DomainMatrix | DomainScalar)[]): (DomainMatrix | DomainScalar)[] {
-    const all = [this, ...others];
+  unify(...others: (DomainMatrix | DomainScalar | { fmt: string })[]): (DomainMatrix | DomainScalar)[] {
+    const options = others.at(-1);
+    if (options && 'fmt' in options) {
+      if (options.fmt !== 'dense' && options.fmt !== 'sparse') throw new RangeError('expected a dense or sparse matrix format');
+      return this.unifyFmt(others.filter((m): m is DomainMatrix => m instanceof DomainMatrix), options.fmt);
+    }
+    const all = [this, ...others.filter((m): m is DomainMatrix | DomainScalar => m instanceof DomainMatrix || m instanceof DomainScalar)];
     if (new Set(all.map((m) => m.domain.toString())).size === 1) return all;
     const domain = all.map((m) => m.domain).reduce((x, y) => x.unify(y));
     return all.map((m) => m.convertTo(domain));
@@ -458,7 +462,7 @@ export class DomainMatrix {
    * @returns The matrix reconstructed from its nonzero entries and their positions.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_flat_nz`
    */
-  fromFlatNz(elements: readonly Expr[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): DomainMatrix {
+  fromFlatNz(elements: readonly ExprLike[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): DomainMatrix {
     return this.fromRep(this.rep instanceof SDM ? SDM.fromFlatNz(elements, data, domain) : DDM.fromFlatNz(elements, data, domain));
   }
   /**
@@ -479,7 +483,7 @@ export class DomainMatrix {
    * @returns The matrix with the specified sparse rows.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_dod`
    */
-  static fromDod(dod: ReadonlyMap<number, ReadonlyMap<number, Expr>>, shape: Shape, domain: Domain): DomainMatrix {
+  static fromDod(dod: ReadonlyMap<number, ReadonlyMap<number, ExprLike>>, shape: Shape, domain: Domain): DomainMatrix {
     return new DomainMatrix(SDM.fromDod(dod, shape, domain));
   }
   /**
@@ -490,7 +494,7 @@ export class DomainMatrix {
    * @returns The matrix with the specified sparse rows.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_dod_like`
    */
-  fromDodLike(dod: ReadonlyMap<number, ReadonlyMap<number, Expr>>, domain: Domain = this.domain): DomainMatrix {
+  fromDodLike(dod: ReadonlyMap<number, ReadonlyMap<number, ExprLike>>, domain: Domain = this.domain): DomainMatrix {
     return this.fromRep(this.rep instanceof SDM ? SDM.fromDod(dod, this.shape, domain) : DDM.fromDod(dod, this.shape, domain));
   }
   /**
@@ -511,7 +515,7 @@ export class DomainMatrix {
    * @returns The matrix with the specified nonzero entries.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_dok`
    */
-  static fromDok(dok: ReadonlyMap<readonly [number, number], Expr>, shape: Shape, domain: Domain): DomainMatrix {
+  static fromDok(dok: ReadonlyMap<readonly [number, number], ExprLike>, shape: Shape, domain: Domain): DomainMatrix {
     return new DomainMatrix(SDM.fromDok(dok, shape, domain));
   }
   /**
@@ -955,7 +959,7 @@ export class DomainMatrix {
    * pivots; // => [0, 1]
    * ```
    */
-  rref(opts: { method?: RrefMethod } = {}): [DomainMatrix, number[]] {
+  rref(opts: { method?: string } = {}): [DomainMatrix, number[]] {
     return dmRref(this, opts);
   }
   /**
@@ -965,7 +969,7 @@ export class DomainMatrix {
    * @returns The reduced numerator matrix, denominator and pivot indices.
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.rref_den`
    */
-  rrefDen(opts: { method?: RrefMethod; keepDomain?: boolean } = {}): [DomainMatrix, Expr, number[]] {
+  rrefDen(opts: { method?: string; keepDomain?: boolean } = {}): [DomainMatrix, Expr, number[]] {
     return dmRrefDen(this, opts);
   }
   /**
@@ -1397,7 +1401,7 @@ export class DomainMatrix {
  * DM([[1, 2], [3, 4]], ZZ).toString(); // => DomainMatrix([[1, 2], [3, 4]], (2, 2), ZZ)
  * ```
  */
-export function DM(rows: readonly (readonly ExprLike[])[], domain: Domain): DomainMatrix {
+export function DM(rows: readonly (readonly (ExprLike | readonly ExprLike[])[])[], domain: Domain): DomainMatrix {
   return DomainMatrix.fromList(rows, domain);
 }
 

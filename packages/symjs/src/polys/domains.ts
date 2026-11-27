@@ -17,9 +17,9 @@
 import { ExactQuotientFailed, NotImplementedError } from '../core/errors';
 import { at, defined, expectType, first } from '../core/guard';
 import type { ExprLike } from '../core/nodes';
-import { Add, Expr, Float, Mul, Pow, Rational, S, Sym } from '../core/nodes';
+import { Add, Dummy, Expr, Float, Mul, Pow, Rational, S, Sym } from '../core/nodes';
 import { add, mul, neg, pow, sympify } from '../core/ops';
-import { freeSymbols } from '../core/traverse';
+import { freeSymbols, xreplace } from '../core/traverse';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
 import { limitDenominator } from '../core/numberutils';
 import { NoMatch, isNoMatch, type NoMatchResult } from '../core/truth';
@@ -157,7 +157,7 @@ export interface GeneratorDomain extends Domain {
   /** The coefficient domain (SymPy domain). */
   readonly domain: Domain;
   /** The generators over the coefficient domain (SymPy symbols). */
-  readonly gens: readonly Sym[];
+  readonly gens: readonly Expr[];
   /**
    * Rebuilds the domain over another coefficient domain.
    *
@@ -175,8 +175,8 @@ export const domainHooks: {
   freeModule?: (K: Domain, rank: IntLike) => FreeModule;
   ideal?: (K: Domain, gens: readonly ExprLike[]) => ModuleImplementedIdeal;
   quotientRing?: (K: Domain, ideal: ModuleImplementedIdeal | readonly ExprLike[]) => QuotientRing;
-  compositeRing?: (K: Domain, gens: readonly Sym[]) => GeneratorDomain;
-  compositeField?: (K: Domain, gens: readonly Sym[]) => GeneratorDomain;
+  compositeRing?: (K: Domain, gens: readonly Expr[]) => GeneratorDomain;
+  compositeField?: (K: Domain, gens: readonly Expr[]) => GeneratorDomain;
   complexField?: (prec: number) => Domain;
 } = {};
 
@@ -188,8 +188,6 @@ function notACoefficient(a: unknown): boolean {
 
 /** The kinds of domains that SymPy unify distinguishes. @internal */
 export type UnificationKind = 'ZZ' | 'QQ' | 'RR' | 'CC' | 'ALG' | 'ZZ_I' | 'QQ_I' | 'EX' | 'EXRAW' | 'other';
-
-const isSym = (e: unknown): e is Sym => e instanceof Sym;
 
 /** The generators of both lists, the common ones in a consistent order (SymPy _unify_gens). @internal */
 export function unifyGens(fIn: readonly Expr[], gIn: readonly Expr[]): Expr[] {
@@ -223,7 +221,7 @@ const isGenerator = (e: Expr, gens: readonly Expr[], ring: boolean): boolean => 
  * integer powers (nonnegative ones only for a ring); over EX any
  * subexpression free of the generators is a coefficient.
  */
-function isRationalIn(e: Expr, gens: readonly Sym[], ground: Ground, ring: boolean): boolean {
+function isRationalIn(e: Expr, gens: readonly Expr[], ground: Ground, ring: boolean): boolean {
   if (e instanceof Rational) return ground !== 'ZZ' || e.isInteger || !ring;
   if (e instanceof Float) return ground === 'RR';
   if (isGenerator(e, gens, ring)) return true;
@@ -253,7 +251,7 @@ export abstract class Domain {
   /** The numeric ground domain under the symbols. */
   abstract readonly ground: Ground;
   /** The symbols of a polynomial ring or fraction field (empty for ZZ, QQ, RR). */
-  readonly symbols: readonly Sym[] = [];
+  readonly symbols: readonly Expr[] = [];
   /**
    * Whether every nonzero element is invertible.
    *
@@ -687,7 +685,7 @@ export abstract class Domain {
    * @returns The generated polynomial ring.
    * @see SymPy `sympy.polys.domains.domain.Domain.poly_ring`
    */
-  polyRing(...gens: Sym[]): GeneratorDomain {
+  polyRing(...gens: Expr[]): GeneratorDomain {
     if (isGroundDomain(this) || this instanceof PolynomialRing) return new PolynomialRing(this, gens);
     return defined(domainHooks.compositeRing, 'composite domains')(this, gens);
   }
@@ -698,7 +696,7 @@ export abstract class Domain {
    * @returns The generated fraction field.
    * @see SymPy `sympy.polys.domains.domain.Domain.frac_field`
    */
-  fracField(...gens: Sym[]): GeneratorDomain {
+  fracField(...gens: Expr[]): GeneratorDomain {
     if (isGroundDomain(this) || this instanceof SymbolicDomain) return new FractionField(this, gens);
     return defined(domainHooks.compositeField, 'composite domains')(this, gens);
   }
@@ -709,7 +707,7 @@ export abstract class Domain {
    * @returns The polynomial with coefficient-domain generators made explicit.
    * @see SymPy `sympy.polys.domains.domain.Domain.inject`
    */
-  inject(...symbols: Sym[]): GeneratorDomain {
+  inject(...symbols: Expr[]): GeneratorDomain {
     return this.polyRing(...symbols);
   }
   /**
@@ -834,11 +832,11 @@ export abstract class Domain {
     return [];
   }
   /** The coefficient domain and generators of a composite domain (K[x], K(x)); false for a simple domain. @internal */
-  protected get compositeParts(): readonly [Domain, readonly Sym[]] | false {
+  protected get compositeParts(): readonly [Domain, readonly Expr[]] | false {
     return false;
   }
   /** The composite domain of the same kind over K in the generators. @internal */
-  protected recompose(_K: Domain, _gens: readonly Sym[]): Domain {
+  protected recompose(_K: Domain, _gens: readonly Expr[]): Domain {
     throw new NotImplementedError(`${this.toString()} is not a composite domain`);
   }
   /**
@@ -909,7 +907,7 @@ export abstract class Domain {
     const mixed = p0 !== false && p1 !== false && this.isField !== K1.isField;
     if (mixed && (!g0.isField || !g1.isField) && domain.isField && domain.hasAssocRing) domain = domain.getRing();
     const cls = p0 !== false && (p1 === false || this.isField || !K1.isField) ? this : K1;
-    return cls.recompose(domain, symbols.map((g) => expectType(g, isSym, 'generator')));
+    return cls.recompose(domain, symbols);
   }
   /**
    * Unifies the domains subject to the constraint that the supplied symbols cannot be coefficient-domain
@@ -1706,14 +1704,14 @@ export class ExpressionDomain extends Domain {
  */
 abstract class SymbolicDomain extends Domain {
   readonly ground: Ground;
-  override readonly symbols: readonly Sym[];
+  override readonly symbols: readonly Expr[];
   /** The coefficient domain (SymPy domain). */
   readonly domain: Domain;
   /** The generators over the coefficient domain (SymPy symbols). */
-  readonly gens: readonly Sym[];
+  readonly gens: readonly Expr[];
   /** The monomial order of the generators (SymPy order). */
   readonly order: string;
-  constructor(coefficients: Ground | Domain, gens: readonly Sym[], order = 'lex') {
+  constructor(coefficients: Ground | Domain, gens: readonly Expr[], order = 'lex') {
     super();
     this.domain = typeof coefficients === 'string' ? GROUNDS[coefficients] : coefficients;
     this.ground = this.domain.ground;
@@ -1743,7 +1741,7 @@ abstract class SymbolicDomain extends Domain {
   override characteristic(): bigint {
     return this.domain.characteristic();
   }
-  override inject(...symbols: Sym[]): GeneratorDomain {
+  override inject(...symbols: Expr[]): GeneratorDomain {
     if (symbols.some((s) => this.symbols.some((t) => t.key === s.key))) throw new GeneratorsError(`common generators in (${this.gens.map((g) => str(g)).join(', ')}) and (${symbols.map((g) => str(g)).join(', ')})`);
     return this.recompose(this.domain, [...this.gens, ...symbols]);
   }
@@ -1752,11 +1750,11 @@ abstract class SymbolicDomain extends Domain {
     const K = this.domain.drop(...symbols);
     return gens.length ? this.recompose(K, gens) : K;
   }
-  protected override get compositeParts(): readonly [Domain, readonly Sym[]] {
+  protected override get compositeParts(): readonly [Domain, readonly Expr[]] {
     return [this.domain, this.gens];
   }
   /** The same kind of domain with other generators over K. */
-  protected abstract override recompose(K: Domain, gens: readonly Sym[]): GeneratorDomain;
+  protected abstract override recompose(K: Domain, gens: readonly Expr[]): GeneratorDomain;
   override get hasAssocRing(): boolean {
     return true;
   }
@@ -1767,7 +1765,7 @@ abstract class SymbolicDomain extends Domain {
   }
   /** e with its numbers converted to elements of the ground domain where they are (3.0 in ZZ, sqrt(7) in RR). */
   private groundCoefficients(e: Expr): Expr {
-    if (e instanceof Rational || e instanceof Sym) return e;
+    if (e instanceof Rational || e instanceof Sym || this.symbols.some((g) => g.key === e.key)) return e;
     if (freeSymbols(e).size === 0) return GROUNDS[this.ground].contains(e) ? GROUNDS[this.ground].fromSympy(e) : e;
     if (e instanceof Add) return add(...e.args.map((a) => this.groundCoefficients(a)));
     if (e instanceof Mul) return mul(...e.args.map((a) => this.groundCoefficients(a)));
@@ -1787,6 +1785,8 @@ const isTermMap = (x: unknown): x is ReadonlyMap<unknown, unknown> => x instance
  * @see SymPy `sympy.polys.domains.polynomialring.PolynomialRing`
  */
 export class PolynomialRing extends SymbolicDomain {
+  // Keep sum and product generators atomic while expanding polynomial coefficients.
+  private readonly placeholders = this.gens.filter((g) => g instanceof Add || g instanceof Mul).map((g) => [g, new Dummy('gen')] as const);
   /**
    * Whether every nonzero element is invertible.
    *
@@ -1801,7 +1801,9 @@ export class PolynomialRing extends SymbolicDomain {
    * @returns The normalized expression.
    */
   canon(e: Expr): Expr {
-    return expandMul(e);
+    if (!this.placeholders.length) return expandMul(e);
+    const expanded = expandMul(xreplace(e, this.placeholders));
+    return xreplace(expanded, this.placeholders.map(([g, d]) => [d, g]));
   }
   /**
    * Builds an element from a number, expression, or monomial-to-coefficient map.
@@ -1824,7 +1826,7 @@ export class PolynomialRing extends SymbolicDomain {
     if (!isTermMap(a)) return super.toSympy(a);
     const terms = [...a].map(([m, c]) => {
       const monom: unknown[] = Array.isArray(m) ? m : [m];
-      return mul(this.dom.toSympy(c), ...monom.map((k, i) => pow(at(this.symbols, i), Number(k))));
+      return mul(this.domain.toSympy(c), ...monom.map((k, i) => pow(at(this.gens, i), Number(k))));
     });
     return this.canon(add(...terms));
   }
@@ -1846,21 +1848,23 @@ export class PolynomialRing extends SymbolicDomain {
    * @returns The terms {monomial: coefficient} of an element.
    */
   override toDict(aIn: unknown): Map<number[], unknown> {
-    const a = this.canon(this.toSympy(aIn));
+    const a = expandMul(xreplace(this.toSympy(aIn), this.placeholders));
+    const generators = this.gens.map((g) => xreplace(g, this.placeholders));
     const out = new Map<string, [number[], Expr]>();
     for (const t of a instanceof Add ? a.args : [a]) {
-      const monom = this.symbols.map(() => 0);
+      const monom = generators.map(() => 0);
       const rest: Expr[] = [];
       for (const f of t instanceof Mul ? t.args : [t]) {
-        const [b, k] = f instanceof Pow && f.exp instanceof Rational ? [f.base, Number(f.exp.p)] : [f, 1];
-        const i = this.symbols.findIndex((s) => s.key === b.key);
+        const isPower = f instanceof Pow && f.exp instanceof Rational && f.exp.isInteger && !generators.some((g) => g.key === f.key);
+        const [b, k] = isPower ? [f.base, Number(f.exp.p)] : [f, 1];
+        const i = generators.findIndex((s) => s.key === b.key);
         if (i >= 0) monom[i] = at(monom, i) + k;
         else rest.push(f);
       }
       // the canonical (expanded) element has one term per monomial
       out.set(monom.join(','), [monom, mul(...rest)]);
     }
-    return new Map([...out.values()].filter(([, c]) => !(c instanceof Rational && c.isZero)).map(([m, c]) => [m, this.dom.convert(c)]));
+    return new Map([...out.values()].filter(([, c]) => !(c instanceof Rational && c.isZero)).map(([m, c]) => [m, this.domain.convert(c)]));
   }
   /**
    * Obtains the field in which quotients of domain elements can be formed.
@@ -1903,23 +1907,15 @@ export class PolynomialRing extends SymbolicDomain {
   override canonicalUnit(a: unknown): unknown {
     const terms = [...this.toDict(this.convert(a))];
     if (!terms.length) return this.convert(1);
-    // lex order with the generators of this ring before those of its coefficient domain
-    const rank = this.lexRank();
-    const key = (m: readonly number[]): number[] => rank.map((i) => at(m, i));
     // distinct monomials differ at some position
     const compare = (u: readonly number[], v: readonly number[]): number => {
       const i = u.findIndex((k, j) => k !== at(v, j));
       return at(u, i) - at(v, i);
     };
-    const [, lc] = terms.reduce((best, t) => (compare(key(t[0]), key(best[0])) > 0 ? t : best));
-    return this.convert(GROUNDS[this.ground].canonicalUnit(lc));
+    const [, lc] = terms.reduce((best, t) => (compare(t[0], best[0]) > 0 ? t : best));
+    return this.convert(this.domain.canonicalUnit(lc));
   }
-  /** The positions of the symbols in lex significance: this ring's generators, then the coefficient domain's. */
-  private lexRank(): number[] {
-    const inner = this.domain instanceof PolynomialRing ? this.domain.lexRank() : [];
-    return [...this.gens.map((_, i) => inner.length + i), ...inner];
-  }
-  protected recompose(K: Domain, gens: readonly Sym[]): GeneratorDomain {
+  protected recompose(K: Domain, gens: readonly Expr[]): GeneratorDomain {
     return K.polyRing(...gens);
   }
 }
@@ -1974,7 +1970,7 @@ export class FractionField extends SymbolicDomain {
   setDomain(K: Domain): GeneratorDomain {
     return K.fracField(...this.gens);
   }
-  protected recompose(K: Domain, gens: readonly Sym[]): GeneratorDomain {
+  protected recompose(K: Domain, gens: readonly Expr[]): GeneratorDomain {
     return K.fracField(...gens);
   }
 }

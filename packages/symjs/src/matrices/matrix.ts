@@ -20,6 +20,8 @@ import { isIntegerQ, isNonNegative, isPositive, isZero } from '../core/assumptio
 import { sympifyMethod } from '../core/sympify';
 import { conjugate, fn } from '../functions/elementary/elementary';
 import { evalf, lambdify, toComplex } from '../numeric/evalf';
+import { asInt } from '../ntheory/intutil';
+import { linrecCoeffs } from '../discrete/recurrences';
 import { roots } from '../polys/poly';
 import { latex } from '../printing/latex';
 import { str } from '../printing/str';
@@ -567,15 +569,17 @@ export class Matrix {
   /**
    * Matrix powers by repeated squaring for integers and confluent polynomial interpolation
    * for other exponents. Repeated eigenvalues use the same derivatives as Jordan block powers.
-   * @param n - The order of the square matrix.
+   * @param n - Exponent.
+   * @param options - Select repeated multiplication or Cayley–Hamilton reduction for integer powers.
    * @returns The resulting matrix.
    * @throws NonSquareMatrixError when the matrix is not square.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.pow`
    */
-  pow(n: number | ExprLike): Matrix {
+  pow(n: ExprLike, options: { method?: 'multiply' | 'cayley' } = {}): Matrix {
     if (!this.isSquare) throw new NonSquareMatrixError('Matrix pow: matrix must be square');
     const k = typeof n === 'number' && Number.isInteger(n) ? n : integerValue(sympify(n));
     if (k === undefined) {
+      if (options.method !== undefined) throw new RangeError('matrix power method requires an integer exponent');
       const exp = sympify(n);
       if (this.isDiagonal()) return Matrix.fromFunction(this.rows, this.cols, (i, j) => (i === j ? pow(this.get(i, i), exp) : S.Zero));
       if (this.rows === 2 && this.freeSymbols().size > 0) {
@@ -596,12 +600,18 @@ export class Matrix {
       }
       return this.interpolatedPower(exp);
     }
-    if (k < 0) return this.inv().pow(-k);
+    if (k < 0) return this.inv().pow(-k, options);
     // SymPy MatrixBase.pow: a diagonal or 1x1 matrix is raised entrywise; otherwise the products
     // are simplified as they go (dotprodsimp), here by expanding each entry
     if (k === 0) return Matrix.eye(this.rows);
     if (k === 1) return this;
     if (this.isDiagonal()) return this.map((x) => pow(x, k));
+    if (options.method === 'cayley') {
+      const coefficients = linrecCoeffs(this.charpolyCoeffs().slice(1).map((c) => mul(-1, c)), BigInt(k));
+      let result = Matrix.zeros(this.rows);
+      for (const coefficient of coefficients.reverse()) result = result.mul(this).add(Matrix.eye(this.rows).scale(coefficient));
+      return result;
+    }
     let result: Matrix = this;
     for (const bit of k.toString(2).slice(1)) {
       result = result.product(result, expand);
@@ -990,8 +1000,8 @@ export class Matrix {
    * @returns The result of the comparison.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.equals`
    */
-  equals(o: Matrix): boolean {
-    return this.rows === o.rows && this.cols === o.cols && this.data.every((e, k) => e.key === at(o.data, k).key);
+  equals(o: unknown): boolean {
+    return o instanceof Matrix && this.rows === o.rows && this.cols === o.cols && this.data.every((e, k) => e.key === at(o.data, k).key);
   }
   /**
    * The same class (mutable or immutable) and the
@@ -1257,11 +1267,12 @@ export class Matrix {
    * @throws ShapeError when the column counts differ.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.row_insert`
    */
-  rowInsert(pos: number, o: Matrix): Matrix {
-    if (!Number.isInteger(pos)) throw new TypeError('row insertion position must be an integer');
+  rowInsert(pos: ExprLike, o: Matrix): Matrix {
+    const index = typeof pos === 'number' ? pos : Number(asInt(pos));
+    if (!Number.isInteger(index)) throw new TypeError('row insertion position must be an integer');
     if (this.rows === 0 && this.cols === 0) return o;
     if (o.cols !== this.cols) throw new ShapeError('The matrices have incompatible number of columns.');
-    let p = pos < 0 ? pos + this.rows : pos;
+    let p = index < 0 ? index + this.rows : index;
     p = Math.min(Math.max(p, 0), this.rows);
     const rows = this.toArray();
     return Matrix.of([...rows.slice(0, p), ...o.toArray(), ...rows.slice(p)]);

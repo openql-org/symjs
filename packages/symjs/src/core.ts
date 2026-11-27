@@ -458,15 +458,13 @@ export type { ParseOptions, ParseTransformation } from './parsing/parser';
 export function symbol(name: string, assumptions: Assumptions = {}): SymbolNode {
   return new SymbolNode(name, assumptions);
 }
-type Trim<S extends string> = S extends ` ${infer R}` ? Trim<R> : S extends `${infer R} ` ? Trim<R> : S;
-type SplitNames<S extends string> =
-  Trim<S> extends `${infer A},${infer B}`
-    ? [...SplitNames<A>, ...SplitNames<B>]
-    : Trim<S> extends `${infer A} ${infer B}`
-      ? [...SplitNames<A>, ...SplitNames<B>]
-      : Trim<S> extends ''
-        ? []
-        : [Trim<S>];
+type NormalizeCommas<S extends string> = S extends `${infer A},${infer B}` ? NormalizeCommas<`${A} ${B}`> : S;
+type SplitSpaces<S extends string, Names extends string[] = []> =
+  S extends `${infer A} ${infer B}` ? SplitSpaces<B, A extends '' ? Names : [...Names, A]> :
+  S extends '' ? Names : [...Names, S];
+type SplitNames<S extends string> = S extends `${string}${':' | '\\' | '\n' | '\r' | '\t'}${string}`
+  ? string[]
+  : SplitSpaces<NormalizeCommas<S>>;
 /** Tuple of symbols matching the names in a string literal, e.g. 'x y' -> [Sym, Sym]. */
 type ToSyms<T extends readonly unknown[]> = { [K in keyof T]: SymbolNode };
 /** The tuple of symbols corresponding to the names in a string literal. */
@@ -475,8 +473,8 @@ type ToFunctions<T extends readonly unknown[]> = { [K in keyof T]: ReturnType<ty
 type FunctionTuple<S extends string> = string extends S ? ReturnType<typeof _SymFunction_>[] : ToFunctions<SplitNames<S>>;
 /**
  * Creates symbols from a list of names separated by spaces or commas. Ranges
- * such as `x:3` or `a(1:3)` give numbered names. With a string literal the
- * result is a typed tuple.
+ * such as `x:3` or `a(1:3)` give numbered names. A literal list of ordinary
+ * names separated by spaces or commas gives a typed tuple.
  *
  * @param names - The names.
  * @param assumptions - The assumptions of every symbol (`real`, `positive`, ...); `cls: SymFunction` creates undefined functions.

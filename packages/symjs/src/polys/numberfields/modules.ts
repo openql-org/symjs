@@ -1187,7 +1187,7 @@ export class ModuleElement {
    * @returns Whether the elements represent the same algebraic value.
    * @see SymPy `sympy.polys.numberfields.modules.ModuleElement.equiv`
    */
-  equiv(other: ModuleElement | RationalLike): boolean {
+  equiv(other: unknown): boolean {
     if (this.equals(other)) return true;
     if (other instanceof ModuleElement) {
       const [a, b] = this.unify(other);

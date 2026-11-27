@@ -12,13 +12,14 @@ import { subs } from '../../core/traverse';
 import { Matrix } from '../../matrices/matrix';
 import { FiniteExtension } from '../agca/extensions';
 import type { Domain } from '../domains';
+import type { PythonMPQ } from '../domains/pythonrational';
 import { rootsDict } from '../poly';
 import { CRootOf } from '../rootof';
 import { Poly } from '../sympoly';
 import { DomainMatrix } from './domainmatrix';
 
 /** Eigenvalue, algebraic multiplicity and row basis over the original domain. */
-export type RationalEigenvectors = [Domain, Expr, number, DomainMatrix];
+export type RationalEigenvectors<T extends Expr | PythonMPQ = Expr> = [Domain, T, number, DomainMatrix];
 /** Minimal polynomial, algebraic multiplicity and row basis over its finite extension. */
 export type AlgebraicEigenvectors = [FiniteExtension, Poly, number, DomainMatrix];
 
@@ -60,7 +61,7 @@ export function domEigenvects(A: DomainMatrix, lambda: Sym = new Dummy('lambda')
  * @see SymPy `sympy.polys.matrices.eigen.dom_eigenvects_to_sympy`
  */
 export function domEigenvectsToSympy(
-  rational: readonly RationalEigenvectors[],
+  rational: readonly RationalEigenvectors<Expr | PythonMPQ>[],
   algebraic: readonly AlgebraicEigenvectors[],
   matrix: typeof Matrix | ((entries: readonly Expr[]) => Matrix) = Matrix,
   options: { cubics?: boolean; quartics?: boolean; quintics?: boolean } = {},
