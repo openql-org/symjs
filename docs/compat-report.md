@@ -86,13 +86,14 @@ Fails: translated, the result differs. Todo: not translated yet.
 
 ## Unit-test extraction by source site
 
-A site is an assertion in SymPy's test source, counted once however often a loop runs it. Omitted: every record of the site is an omission (a site with several reasons counts under each).
+A site is a line of SymPy's test source with assertions (65220 assertions on 63763 lines), counted once however often a loop runs it. Omitted: every record of the site is an omission (a site with several reasons counts under each). Unrecorded: no record at all (the replay never reached it).
 
 | Sites | Count |
 | --- | ---: |
-| in the test source | 65220 |
+| in the test source | 63763 |
 | with extracted cases | 46703 |
 | omitted | 17060 |
+| unrecorded | 0 |
 
 | Omission reason | Sites |
 | --- | ---: |

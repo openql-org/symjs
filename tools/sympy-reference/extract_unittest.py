@@ -1141,7 +1141,14 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
     return [event for _, event in capture.events], test_audit, len(transform.sites)
 
 
-def corpus_from_events(events, tests, source_sites, categories=None):
+def source_line_count(source):
+    """The source lines that hold assertion sites (a record names its site by module and line)."""
+    transform = Instrument(source)
+    transform.visit(ast.parse(source))
+    return len({site["line"] for site in transform.sites})
+
+
+def corpus_from_events(events, tests, source_sites, categories=None, source_lines=None):
     cases, omitted, seen = [], [], set()
     for event in events:
         if "reason" in event:
@@ -1163,6 +1170,7 @@ def corpus_from_events(events, tests, source_sites, categories=None):
         return {"examined": len(cs) + sum(reasons.values()), "cases": len(cs), "reasons": dict(sorted(reasons.items()))}
     return {"sympy": sympy.__version__, "cases": cases,
             "extraction": {**audit(), "sourceSites": source_sites,
+                           **({} if source_lines is None else {"sourceLines": source_lines}),
                            "categories": {c: audit(c) for c in (categories if categories is not None else sorted({e["category"] for e in events}))},
                            "omitted": omitted, "tests": tests,
                            "testStatuses": dict(sorted(Counter(t["status"] for t in tests).items()))}}
@@ -1223,7 +1231,7 @@ def extract_category(category, paths, timeout, baseline):
     pretty_use_unicode(False)
     root = Path(sympy.__file__).parent
     start = time.monotonic()
-    events, tests, source_sites = [], [], 0
+    events, tests, source_sites, source_lines = [], [], 0, 0
     retained = set()
     if baseline:
         directory = Path(baseline)
@@ -1244,6 +1252,7 @@ def extract_category(category, paths, timeout, baseline):
         retained = {t["module"] for t in tests}
     for path in paths:
         module = "sympy." + ".".join(path.relative_to(root).with_suffix("").parts)
+        source_lines += source_line_count(path.read_text())
         if module in retained:
             transform = Instrument(path.read_text())
             transform.visit(ast.parse(path.read_text()))
@@ -1255,7 +1264,7 @@ def extract_category(category, paths, timeout, baseline):
         tests.extend(ts)
         source_sites += count
         print(f"{module}: {len(es)} observations, {len(ts)} tests, {time.monotonic() - before:.2f}s", file=sys.stderr, flush=True)
-    corpus = corpus_from_events(events, tests, source_sites, [category])
+    corpus = corpus_from_events(events, tests, source_sites, [category], source_lines)
     corpus["extraction"].update(seconds=round(time.monotonic() - start, 3), retainedModules=len(retained))
     return corpus
 

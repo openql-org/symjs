@@ -46,7 +46,7 @@ interface SiteRecord { module: string; line?: number; reason?: string }
 
 /** The unit-test extraction by source site: extracted sites and the omission reasons of the others. */
 function unitSites(): string[] {
-  const index = readIndex<{ sympy: string; categories: Record<string, Category & { sourceSites: number }> }>('unittest');
+  const index = readIndex<{ sympy: string; categories: Record<string, Category & { sourceSites: number; sourceLines: number }> }>('unittest');
   const key = (r: SiteRecord): string => `${r.module}:${r.line ?? ''}`;
   const extracted = new Set<string>();
   for (const c of readCases<SiteRecord>('unittest')) extracted.add(key(c));
@@ -60,15 +60,18 @@ function unitSites(): string[] {
       sites.add(key(o));
     }
   }
-  const sources = Object.values(index.categories).reduce((n, c) => n + c.sourceSites, 0);
+  const assertions = Object.values(index.categories).reduce((n, c) => n + c.sourceSites, 0);
+  const sources = Object.values(index.categories).reduce((n, c) => n + c.sourceLines, 0);
   const omittedSites = new Set([...omitted.values()].flatMap((s) => [...s]));
+  const unrecorded = sources - extracted.size - omittedSites.size;
   return [
     '', '## Unit-test extraction by source site', '',
-    'A site is an assertion in SymPy\'s test source, counted once however often a loop runs it. Omitted: every record of the site is an omission (a site with several reasons counts under each).', '',
+    `A site is a line of SymPy's test source with assertions (${assertions} assertions on ${sources} lines), counted once however often a loop runs it. Omitted: every record of the site is an omission (a site with several reasons counts under each). Unrecorded: no record at all (the replay never reached it).`, '',
     '| Sites | Count |', '| --- | ---: |',
     `| in the test source | ${sources} |`,
     `| with extracted cases | ${extracted.size} |`,
     `| omitted | ${omittedSites.size} |`,
+    `| unrecorded | ${unrecorded} |`,
     '', '| Omission reason | Sites |', '| --- | ---: |',
     ...[...omitted].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).map(([reason, sites]) => `| ${reason} | ${sites.size} |`),
   ];

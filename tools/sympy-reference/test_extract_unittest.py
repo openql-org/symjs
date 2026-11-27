@@ -644,7 +644,12 @@ def test_matplotlib():
             self.assertEqual(corpus['cases'], [case])
             self.assertEqual(list(corpus['cases'][0]), list(case))
             self.assertEqual(corpus['extraction']['sourceSites'], 1)
+            self.assertEqual(corpus['extraction']['sourceLines'], 1)
             self.assertEqual(corpus['extraction']['retainedModules'], 1)
+
+    def test_source_lines_count_the_lines_of_assertion_sites(self):
+        source = 'def test_f():\n    assert 1 == 1; assert 2 == 2\n    assert 3 == 3\n'
+        self.assertEqual(unit.source_line_count(source), 2)
 
     def test_repeated_omissions_are_losslessly_compacted_and_repacking_is_idempotent(self):
         event = {'module': 'sympy.ntheory.tests.test_digits', 'category': 'ntheory',

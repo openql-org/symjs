@@ -11,6 +11,7 @@
         "private-api": 2
       },
       "sourceSites": 123,
+      "sourceLines": 123,
       "testStatuses": {
         "completed": 18,
         "marked-slow": 2
@@ -43,6 +44,7 @@
         "unsupported-assertion": 7
       },
       "sourceSites": 2186,
+      "sourceLines": 2186,
       "testStatuses": {
         "completed": 146,
         "marked-slow": 1,
@@ -85,6 +87,7 @@
         "unsupported-assertion": 36
       },
       "sourceSites": 543,
+      "sourceLines": 541,
       "testStatuses": {
         "completed": 42,
         "marked-slow": 1,
@@ -120,6 +123,7 @@
         "unsupported-assertion": 3
       },
       "sourceSites": 372,
+      "sourceLines": 372,
       "testStatuses": {
         "completed": 12
       },
@@ -144,6 +148,7 @@
       "cases": 71,
       "reasons": {},
       "sourceSites": 71,
+      "sourceLines": 71,
       "testStatuses": {
         "completed": 10
       },
@@ -181,6 +186,7 @@
         "unsupported-assertion": 38
       },
       "sourceSites": 1274,
+      "sourceLines": 1265,
       "testStatuses": {
         "completed": 169,
         "marked-slow": 3,
@@ -239,6 +245,7 @@
         "unsupported-assertion": 36
       },
       "sourceSites": 1026,
+      "sourceLines": 1001,
       "testStatuses": {
         "completed": 155,
         "marked-slow": 3,
@@ -285,6 +292,7 @@
         "unsupported-raises": 6
       },
       "sourceSites": 9529,
+      "sourceLines": 9329,
       "testStatuses": {
         "completed": 1960,
         "marked-skip": 71,
@@ -355,6 +363,7 @@
         "stateful-iterator-input": 1
       },
       "sourceSites": 185,
+      "sourceLines": 185,
       "testStatuses": {
         "completed": 51
       },
@@ -381,6 +390,7 @@
         "stateful-iterator-input": 2
       },
       "sourceSites": 213,
+      "sourceLines": 205,
       "testStatuses": {
         "completed": 24
       },
@@ -410,6 +420,7 @@
         "stateful-iterator-input": 8
       },
       "sourceSites": 202,
+      "sourceLines": 198,
       "testStatuses": {
         "completed": 14
       },
@@ -450,6 +461,7 @@
         "unsupported-assertion": 420
       },
       "sourceSites": 7194,
+      "sourceLines": 7116,
       "testStatuses": {
         "completed": 542,
         "marked-slow": 14,
@@ -510,6 +522,7 @@
         "unsupported-assertion": 54
       },
       "sourceSites": 1430,
+      "sourceLines": 1410,
       "testStatuses": {
         "completed": 113,
         "marked-slow": 4
@@ -545,6 +558,7 @@
         "non-call-expression": 27
       },
       "sourceSites": 190,
+      "sourceLines": 190,
       "testStatuses": {
         "completed": 32
       },
@@ -583,6 +597,7 @@
         "unsupported-assertion": 30
       },
       "sourceSites": 2261,
+      "sourceLines": 2228,
       "testStatuses": {
         "completed": 413,
         "marked-slow": 36,
@@ -627,6 +642,7 @@
         "non-call-expression": 2
       },
       "sourceSites": 95,
+      "sourceLines": 95,
       "testStatuses": {
         "completed": 12
       },
@@ -674,6 +690,7 @@
         "upstream-skip": 14
       },
       "sourceSites": 960,
+      "sourceLines": 944,
       "testStatuses": {
         "completed": 119,
         "marked-slow": 1,
@@ -719,6 +736,7 @@
         "unsupported-raises": 4
       },
       "sourceSites": 4840,
+      "sourceLines": 4686,
       "testStatuses": {
         "completed": 973,
         "marked-slow": 6,
@@ -800,6 +818,7 @@
         "unsupported-assertion": 1404
       },
       "sourceSites": 1050,
+      "sourceLines": 1039,
       "testStatuses": {
         "completed": 81,
         "marked-slow": 4,
@@ -851,6 +870,7 @@
         "unsupported-raises": 2
       },
       "sourceSites": 294,
+      "sourceLines": 286,
       "testStatuses": {
         "completed": 60,
         "marked-xfail": 3,
@@ -893,6 +913,7 @@
         "unsupported-assertion": 11
       },
       "sourceSites": 1128,
+      "sourceLines": 1033,
       "testStatuses": {
         "completed": 87,
         "marked-xfail": 3,
@@ -943,6 +964,7 @@
         "unsupported-raises": 1
       },
       "sourceSites": 10731,
+      "sourceLines": 10205,
       "testStatuses": {
         "completed": 2208,
         "marked-slow": 6,
@@ -1054,6 +1076,7 @@
         "unsupported-assertion": 85
       },
       "sourceSites": 4121,
+      "sourceLines": 4068,
       "testStatuses": {
         "completed": 614,
         "marked-xfail": 5,
@@ -1103,6 +1126,7 @@
         "upstream-skip": 4
       },
       "sourceSites": 1968,
+      "sourceLines": 1960,
       "testStatuses": {
         "completed": 470,
         "marked-slow": 5,
@@ -1155,6 +1179,7 @@
         "unsupported-assertion": 287
       },
       "sourceSites": 1794,
+      "sourceLines": 1768,
       "testStatuses": {
         "completed": 216,
         "marked-xfail": 8
@@ -1201,6 +1226,7 @@
         "unsupported-assertion": 22
       },
       "sourceSites": 1878,
+      "sourceLines": 1852,
       "testStatuses": {
         "completed": 303,
         "marked-slow": 14,
@@ -1258,6 +1284,7 @@
         "upstream-skip": 2
       },
       "sourceSites": 3740,
+      "sourceLines": 3696,
       "testStatuses": {
         "completed": 543,
         "marked-skip": 4,
@@ -1315,6 +1342,7 @@
         "upstream-skip": 4
       },
       "sourceSites": 1612,
+      "sourceLines": 1582,
       "testStatuses": {
         "completed": 203,
         "marked-slow": 6,
@@ -1361,6 +1389,7 @@
         "unsupported-assertion": 6
       },
       "sourceSites": 103,
+      "sourceLines": 103,
       "testStatuses": {
         "completed": 50
       },
@@ -1404,6 +1433,7 @@
         "unsupported-assertion": 14
       },
       "sourceSites": 2070,
+      "sourceLines": 2032,
       "testStatuses": {
         "completed": 233,
         "marked-xfail": 1,
@@ -1458,6 +1488,7 @@
         "unsupported-assertion": 2
       },
       "sourceSites": 64,
+      "sourceLines": 63,
       "testStatuses": {
         "completed": 33,
         "test-exception:AssertionError": 2
@@ -1500,6 +1531,7 @@
         "unsupported-raises": 2
       },
       "sourceSites": 1176,
+      "sourceLines": 1163,
       "testStatuses": {
         "completed": 395,
         "marked-skip": 3,
@@ -1540,6 +1572,7 @@
         "unsupported-assertion": 26
       },
       "sourceSites": 797,
+      "sourceLines": 768,
       "testStatuses": {
         "completed": 65,
         "marked-xfail": 2
