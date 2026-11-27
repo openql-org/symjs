@@ -632,7 +632,8 @@ it('converts the corpora', async () => {
     // cases whose arguments the public types reject are written as it.todo by the next run
     // CORPUS_TYPE_LOG names a file for each type error of a case with its message
     const typeLog = process.env['CORPUS_TYPE_LOG'];
-    if (typeLog) writeFileSync(typeLog, log.join('\n') + '\n');
+    // (a later round with no type error keeps the file of the round that had them)
+    if (typeLog && log.length > 0) writeFileSync(typeLog, log.join('\n') + '\n');
     writeFileSync(TYPE_ERRORS, JSON.stringify([...new Set([...typeErrors, ...bad])].sort(), null, 1) + '\n');
     writeFileSync(NARROWED, JSON.stringify({ narrowed: [...narrowed].sort(), rejected: [...rejected].sort(), numbers: [...numbered].sort() }, null, 1) + '\n');
     console.log(`type errors: ${bad.size}`);
