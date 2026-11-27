@@ -8,6 +8,7 @@
 import { NotImplementedError, PoleError } from '../core/errors';
 import { Expr } from '../core/nodes';
 import type { ExprLike, SeriesOptions } from '../core/nodes';
+import { Indexed } from '../core/indexed';
 import { Add, Dummy, Derivative, ExtensionExpr, Float, Integral, Fn, Limit, Order, Piecewise, Pow, Rational, S, Special, Sym, impl, registerArithmetic } from '../core/nodes';
 import { add, exp, mul, neg, pow, sympify } from '../core/ops';
 import { Mul, isMulLike } from '../core/nodes';
@@ -356,16 +357,23 @@ export function series(ex: ExprLike, variable?: Expr | SeriesOptions, x0x: ExprL
     return series(ex, variable, x0, n, dir, rest);
   }
   if (variable instanceof Expr && !(variable instanceof Sym)) {
-    const parameter = new Dummy('s');
+    // the expansion in a composite variable: a dummy stands for it
+    const parameter = new Dummy('xi');
     const original = sympify(ex);
     const substituted = subs(original, [[variable, parameter]]);
     if (!substituted.has(parameter)) return original;
-    const point = sympify(x0x);
-    const result = series(substituted, parameter, point, n, dir, opts);
-    const restore = (term: Expr): Expr => term instanceof Order
-      ? O(subs(term.expr, [[parameter, variable]]), undefined, point)
-      : subs(term, [[parameter, variable]]);
-    return result instanceof Add ? new Add(result.args.map(restore)) : restore(result);
+    const result = series(substituted, parameter, x0x, n, dir, opts);
+    if (variable instanceof Indexed) return result.subs(parameter, variable);
+    // each term is restored by itself (an order term of several variables would absorb the others in a new sum)
+    const restore = (term: Expr): Expr => {
+      const restored = term.subs(parameter, variable);
+      return restored instanceof Order && restored.args.length === 1 ? O(restored.expr) : restored;
+    };
+    if (!(result instanceof Add)) return restore(result);
+    const terms = result.args.map(restore);
+    const sum = add(...terms.filter((t) => !(t instanceof Order)));
+    const orders = terms.filter((t) => t instanceof Order);
+    return orders.length === 0 ? sum : new Add([...(sum instanceof Add ? sum.args : [sum]), ...orders]);
   }
   if (!Number.isInteger(n)) throw new TypeError('Series order must be an integer');
   if (!['+', '-'].includes(dir)) throw new RangeError('Series direction must be + or -');

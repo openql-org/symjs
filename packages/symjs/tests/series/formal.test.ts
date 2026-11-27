@@ -227,3 +227,13 @@ it('retains symbolic powers in expansions at infinity', () => {
   expect(String(sj.fps(P('x**n*atan(x)'), x, sj.oo).truncate(4))).toContain('O(x**(n - 4), (x, oo))');
   expect(String(sj.fps(P('x**n/x'), x, sj.oo).truncate(4))).toContain('x**(n - 1)');
 });
+
+it('handles substitutions, printing and limits at infinite expansion points', () => {
+  const f = sj.fps(sj.exp(x), x);
+  expect(f.subsSelf(y)).toBeUndefined();
+  expect(f.subsSelf(x)).toBe(f);
+  expect(sj.latex(f)).toBe(sj.latex(f.infinite));
+  expect(sj.fps(sj.exp(x), x, sj.oo).equals(sj.exp(x))).toBe(true);
+  expect(String(sj.fps(sj.exp(x), x, sj.S.NegativeInfinity).truncate(2))).toBe('O(x**(-2), (x, oo))');
+  expect(sj.fps(x.pow(-2), x, sj.oo)).toBeInstanceOf(sj.FormalPowerSeries);
+});

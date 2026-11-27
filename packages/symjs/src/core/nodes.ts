@@ -72,6 +72,8 @@ export type IntegrateLimitArg = Sym | readonly [ExprLike, ExprLike] | readonly [
 export interface IntegrateOptions {
   /** `'none'` drops the convergence conditions of a definite integral (`'piecewise'`, the default, returns them as a `Piecewise`). */
   conds?: 'piecewise' | 'none';
+  /** Use manual integration rules to construct the antiderivative. */
+  manual?: boolean;
   /** `false` skips the heuristic Risch algorithm. */
   heurisch?: boolean;
 }
@@ -349,7 +351,7 @@ export interface Impl {
   pow(b: ExprLike, e: ExprLike): Expr;
   str(e: Expr): string;
   latex(e: Expr): string;
-  subs(e: Expr, s: Substitution): Expr;
+  subs(e: Expr, s: Substitution, opts?: { hack2?: boolean }): Expr;
   xreplace(e: Expr, s: Substitution): Expr;
   diff(e: Expr, x: Expr, n: ExprLike): Expr;
   float?(num: number | bigint | string | Expr, dps?: number | '', precision?: number): Expr;
@@ -498,7 +500,7 @@ export interface Impl {
    */
   isHypergeometric?(e: Expr, k: Expr): boolean;
   limit(e: Expr, z: Sym, z0: ExprLike, dir?: '+' | '-' | '+-'): Expr;
-  series(e: Expr, x?: Sym | SeriesOptions, x0?: ExprLike | SeriesOptions, n?: number, dir?: '+' | '-', opts?: { logx?: Expr; local?: boolean }): Expr;
+  series(e: Expr, x?: Expr | SeriesOptions, x0?: ExprLike | SeriesOptions, n?: number, dir?: '+' | '-', opts?: { logx?: Expr; local?: boolean }): Expr;
 }
 
 /** An implementation provided by a feature area that has not been imported. */
@@ -902,14 +904,15 @@ export abstract class Expr {
    *
    * @param from - The expression to replace, or the name of a symbol.
    * @param to - The replacement.
+   * @param opts - Preserve a separate numeric factor when rebuilding products with hack2.
    * @returns The expression after the substitution.
    */
-  subs(from: Expr | string, to: ExprLike): Expr;
-  subs(a: Substitution | Expr | string, b?: ExprLike, ...extra: never[]): Expr {
-    if (extra.length) throw new TypeError('subs expects a substitution or a pair of expressions');
+  subs(from: Expr | string, to: ExprLike, opts?: { hack2?: boolean }): Expr;
+  subs(a: Substitution | Expr | string, b?: ExprLike, opts?: { hack2?: boolean } | null, ...extra: never[]): Expr {
+    if (extra.length || (opts !== undefined && (typeof opts !== 'object' || opts === null || opts instanceof Expr))) throw new TypeError('subs expects a substitution or a pair of expressions');
     if (a instanceof Expr || typeof a === 'string') {
       if (b === undefined) throw new TypeError('subs(from, to) requires a replacement');
-      return impl.subs(this, [[typeof a === 'string' ? new Sym(a) : a, b]]);
+      return impl.subs(this, [[typeof a === 'string' ? new Sym(a) : a, b]], opts);
     }
     // SymPy subs raises SympifyError for an old value it cannot convert (a JavaScript Symbol('x'))
     if (typeof a !== 'object') throw new SympifyError(`Cannot convert ${String(a)} to an expression`, a);
@@ -947,7 +950,7 @@ export abstract class Expr {
    * @returns The series.
    * @see SymPy `sympy.core.expr.Expr.series`
    */
-  series(x?: Sym | SeriesOptions, x0: ExprLike | SeriesOptions = 0, n = 6): Expr {
+  series(x?: Expr | SeriesOptions, x0: ExprLike | SeriesOptions = 0, n = 6): Expr {
     return impl.series(this, x, x0, n);
   }
   /**
@@ -1154,7 +1157,8 @@ export abstract class Expr {
    * ex`sin(x) + y + 1`.has(ex`z`); // => False
    * ```
    */
-  has(sub: Expr): boolean {
+  has(sub: Expr | string): boolean {
+    if (typeof sub === 'string') return false;
     if (this.key === sub.key) return true;
     if (this.constructor === sub.constructor && (this instanceof Add || this instanceof Mul)) {
       const commutative = new Set(this.args.filter((a) => a.isCommutative).map((a) => a.key));
@@ -2295,10 +2299,11 @@ export class Derivative extends Expr {
    * Evaluate the derivative in variable order.
    *
    * @returns The evaluated derivative, with unresolved differentiations held symbolically.
+   * @param hints - Evaluation hints. Set deep to evaluate the differentiated expression first.
    * @see SymPy `sympy.core.function.Derivative.doit`
    */
-  doit(): Expr {
-    let result = this.expr;
+  doit(hints: Readonly<Record<string, unknown>> = {}): Expr {
+    let result = hints.deep === true && impl.doit ? impl.doit(this.expr) : this.expr;
     for (const [variable, count] of this.variableOrders) result = impl.diff(result, variable, count);
     return result;
   }

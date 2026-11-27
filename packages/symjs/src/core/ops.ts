@@ -1267,6 +1267,7 @@ export function div(a: ExprLike, b: ExprLike): Expr {
  * is known to be nonnegative.
  *
  * @param x - The argument.
+ * @param opts - Set evaluate to false to preserve the power.
  * @returns The square root.
  * @see SymPy `sympy.functions.elementary.miscellaneous.sqrt`
  * @example
@@ -1282,8 +1283,8 @@ export function div(a: ExprLike, b: ExprLike): Expr {
  * sqrt(8); // => 2*sqrt(2)
  * ```
  */
-export function sqrt(x: ExprLike): Expr {
-  return pow(x, S.Half);
+export function sqrt(x: ExprLike, opts: { evaluate?: boolean } = {}): Expr {
+  return opts.evaluate === false ? new Pow(sympify(x), S.Half) : pow(x, S.Half);
 }
 
 /**
@@ -1418,6 +1419,7 @@ export function root(x: ExprLike, n: ExprLike, k: ExprLike = 0, opts: { evaluate
  * Computes the principal cube root as a power with exponent one third.
  *
  * @param x - The argument of the function.
+ * @param opts - Set evaluate to false to preserve the power.
  * @returns The principal cube root.
  * @see SymPy `sympy.functions.elementary.miscellaneous.cbrt`
  * @example
@@ -1428,8 +1430,8 @@ export function root(x: ExprLike, n: ExprLike, k: ExprLike = 0, opts: { evaluate
  * cbrt(ex`x**3`); // => (x**3)**(1/3)
  * ```
  */
-export function cbrt(x: ExprLike): Expr {
-  return pow(x, Rational.of(1n, 3n));
+export function cbrt(x: ExprLike, opts: { evaluate?: boolean } = {}): Expr {
+  return root(x, 3, 0, opts);
 }
 
 /**

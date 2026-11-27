@@ -428,3 +428,8 @@ describe('InverseMellinTransform.fundamentalStrip', () => {
     expect(new InverseMellinTransform(F, s, x, 0, 1).fundamentalStrip.map(String)).toEqual(['0', '1']);
   });
 });
+
+it('keeps the inverse Mellin transform in Meijer G form', () => {
+  expect(String(inverseMellinTransform(Pm('gamma(s)'), s, x, [0, oo], { asMeijerg: true })))
+    .toBe('meijerg(((1,), ()), ((), ()), 1/x)');
+});

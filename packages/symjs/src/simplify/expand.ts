@@ -845,6 +845,7 @@ export const expand_trig = (e: ExprLike): Expr =>
  *
  * @param e - The input expression.
  * @returns The expanded expression.
+ * @param opts - Whether to expand nested expressions.
  * @see SymPy `sympy.core.function.expand_complex`
  * @example
  * ```ts
@@ -854,8 +855,8 @@ export const expand_trig = (e: ExprLike): Expr =>
  * expandComplex(ex`exp(z)`); // => I*exp(re(z))*sin(im(z)) + exp(re(z))*cos(im(z))
  * ```
  */
-export const expand_complex = (e: ExprLike): Expr =>
-  expand(e, { basic: false, complex: true, power_exp: false, power_base: false, log: false, mul: false, multinomial: false });
+export const expand_complex = (e: ExprLike, opts: { deep?: boolean } = {}): Expr =>
+  expand(e, { ...opts, basic: false, complex: true, power_exp: false, power_base: false, log: false, mul: false, multinomial: false });
 
 impl.expand = expand;
 impl.expandMul = expandMul;

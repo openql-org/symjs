@@ -659,3 +659,30 @@ it('restores an indefinite integral when its substituted endpoint is its variabl
   expect(endpoint.subs(y, x)).toEqual(new Integral([x, x]));
   expect(endpoint.subs(y, z)).toEqual(new Integral([x, x, z]));
 });
+
+it('preserves product factors on substitution and forwards traversal keywords', () => {
+  const [x, y] = sj.symbols('x y');
+  const e = new sj.Mul([sj.rational(2), x, sj.add(y, 1)]);
+  expect(String(e.subs(x, 1, { hack2: true }))).toBe('2*(y + 1)');
+  expect(new sj.Mul([x, y]).subs(x, 1, { hack2: true }).equals(y)).toBe(true);
+  expect(String(sj.use(sj.add(1, x.pow(2)), sj.factor, 0, { kwargs: new Map([['gaussian', true]]) }))).toBe('(x - I)*(x + I)');
+});
+it('can retain duplicate piecewise branches through a fold', () => {
+  const [x] = sj.symbols('x');
+  const c = sj.Gt(x, 0);
+  const p = sj.piecewise([2, c], [1, true]);
+  const q = sj.piecewise([3, c], [2, true]);
+  const sum = new sj.Add([p, q]);
+  expect(String(piecewiseFold(sum, { evaluate: false }))).toBe('Piecewise((5, x > 0), (4, x > 0), (4, x > 0), (3, True))');
+  expect(String(piecewiseFold(sum, { evaluate: null }))).toBe('Piecewise((5, x > 0), (3, True))');
+});
+
+it('substitutes independent expressions in bounded sums and keeps the first duplicate branch', () => {
+  const [x, y] = sj.symbols('x y');
+  const f = sj.sin(y);
+  expect(sj.Sum(f, [x, 0, 2]).subs(f, y).equals(sj.Sum(y, [x, 0, 2]))).toBe(true);
+  const c = sj.Gt(x, 0);
+  const repeated = sj.piecewise([2, c], [3, c], [1, true], { evaluate: false });
+  expect(String(piecewiseFold(repeated, { evaluate: null }))).toBe('Piecewise((2, x > 0), (1, True))');
+  expect(piecewiseFold(repeated, { evaluate: false })).toBe(repeated);
+});

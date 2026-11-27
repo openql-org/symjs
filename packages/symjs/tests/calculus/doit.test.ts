@@ -88,3 +88,11 @@ it('rewrites the sign of a nonzero argument by its absolute value (SymPy sign.do
   const f = sj.SymFunction('f')(y);
   expect(String(sj.doit(sj.subs(sj.diff(sj.Abs(f), y), [[f, sj.add(1, y)]])))).toBe('-y/sqrt(1 - y**2)');
 });
+
+it('forwards manual integration hints to scalar and matrix entries', () => {
+  const integrand = sj.parse('1/sqrt(x**2 - 1)');
+  const integral = sj.integral(integrand, [x, -2, -1]);
+  const expected = '-log(4 - 2*sqrt(3)) + log(2)';
+  expect(String(sj.doit(integral, { manual: true }))).toBe(expected);
+  expect(String(sj.doit(sj.Matrix.of([[integral]]), { manual: true }).get(0, 0))).toBe(expected);
+});

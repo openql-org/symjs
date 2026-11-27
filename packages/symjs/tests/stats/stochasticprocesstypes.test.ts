@@ -274,3 +274,8 @@ describe('states that are strings', () => {
     expect(s(round(P(Eq(new Str('Rainy'), Y.at(3)), Eq(Y.at(1), new Str('Cloudy'))), 2))).toBe('0.36');
   });
 });
+
+it('constructs a Bernoulli process with named probability and outcomes', () => {
+  expect(String(BernoulliProcess('B', { p: Rational.of(1, 2) }))).toBe(String(BernoulliProcess('B', Rational.of(1, 2))));
+  expect(() => BernoulliProcess('B', { p: 2, success: 'yes', failure: 'no' })).toThrow(RangeError);
+});

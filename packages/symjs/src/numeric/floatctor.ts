@@ -6,8 +6,7 @@
  * decimal strings, rounding of doubles, integers and exact numbers.
  */
 
-import type { Expr } from '../core/nodes';
-import { Constant, Float, Rational, S, Special } from '../core/nodes';
+import { Expr, Constant, Float, Rational, S, Special } from '../core/nodes';
 import { defined, first } from '../core/guard';
 import * as F from './mpf';
 import { evalAdaptive } from './mpeval';
@@ -51,8 +50,23 @@ function decimalIsInteger(s: string): boolean {
  * float(ex`3`, ''); // => 3.
  * ```
  */
-export function float(num: number | bigint | string | Expr, dpsIn?: number | '', precision?: number): Expr {
+export function float(num: number | bigint | string | Expr | readonly [0 | 1, number | bigint, number, number?], dpsIn?: number | '', precision?: number | ''): Expr {
   if (dpsIn !== undefined && precision !== undefined) throw new RangeError('Both decimal and binary precision supplied');
+  if (precision === '') return float(num, '');
+  if (typeof num === 'object' && !(num instanceof Expr)) {
+    if (dpsIn === '') throw new RangeError('Cannot infer decimal digits from a raw floating-point tuple');
+    const [sign, man, exponent, bits] = num;
+    const significand = BigInt(man);
+    if (significand === 0n) {
+      if (exponent === 0) return S.Zero;
+      if (sign === 0 && exponent === -123 && bits === -1) return S.NaN;
+      if (sign === 0 && exponent === -456 && bits === -2) return S.Infinity;
+      if (sign === 1 && exponent === -789 && bits === -3) return S.NegativeInfinity;
+      throw new RangeError('Malformed zero-mantissa float');
+    }
+    if (significand < 0n) throw new RangeError('Expected an unsigned float mantissa');
+    return Float.fromPrec({ man: sign === 1 ? -significand : significand, exp: BigInt(exponent) }, precision ?? F.dpsToPrec(dpsIn ?? 15));
+  }
   let dps = dpsIn;
   let n: number | string | Expr = typeof num === 'bigint' ? String(num) : num;
   if (n instanceof Rational && n.isInteger) n = String(n.p);

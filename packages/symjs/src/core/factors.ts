@@ -35,7 +35,7 @@ function asCoeffAddTerm(e: Expr): [Expr, Expr] {
 const sign = (e: Expr): number => Math.sign(e.toNumber());
 
 /** A Map input of Factors (its values are converted by sympify). */
-const isExprMap = (x: unknown): x is ReadonlyMap<Expr, ExprLike> => x instanceof Map;
+const isExprMap = (x: unknown): x is ReadonlyMap<ExprLike, ExprLike> => x instanceof Map;
 
 /**
  * A product as base -> exponent (SymPy Factors).
@@ -55,11 +55,11 @@ export class Factors {
    *
    * @param factors - The product or base-to-exponent mapping.
    */
-  constructor(factors?: Factors | ExprLike | ReadonlyMap<Expr, ExprLike> | null) {
+  constructor(factors?: Factors | ExprLike | ReadonlyMap<ExprLike, ExprLike> | null) {
     this.factors = Factors.build(factors);
   }
 
-  private static build(input: Factors | ExprLike | ReadonlyMap<Expr, ExprLike> | null | undefined): ExprMap<Expr> {
+  private static build(input: Factors | ExprLike | ReadonlyMap<ExprLike, ExprLike> | null | undefined): ExprMap<Expr> {
     if (input instanceof Factors) return new ExprMap(input.factors);
     if (input === undefined || input === null) return new ExprMap();
     if (isExprMap(input)) {

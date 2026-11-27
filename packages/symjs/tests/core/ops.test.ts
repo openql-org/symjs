@@ -781,3 +781,14 @@ describe('rational of JavaScript numbers', () => {
     expect(() => rational(1, 0)).toThrow(RangeError);
   });
 });
+
+it('keeps requested square and cube roots unevaluated', () => {
+  expect(sj.sqrt(4, { evaluate: false })).toBeInstanceOf(Pow);
+  expect(sj.cbrt(8, { evaluate: false })).toBeInstanceOf(Pow);
+});
+
+it('raises zero to bounded exponents and inverts a complex square root', () => {
+  expect(String(pow(0, sj.AccumBounds(0, 2)))).toBe('AccumBounds(0, 1)');
+  expect(pow(0, sj.AccumBounds(1, 2))).toBe(S.Zero);
+  expect(String(pow(add(3, mul(4, I)), rational(-1, 2)))).toBe('(2 - I)/5');
+});

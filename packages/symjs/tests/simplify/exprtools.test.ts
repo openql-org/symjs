@@ -262,3 +262,7 @@ it('extracts factors independent of integral variables and common square roots',
   expect(String(factorTerms(integral(S.Zero)))).toBe('0');
   expect(String(factorTerms(parse('sqrt(2)+sqrt(10)'), { radical: true }))).toBe('sqrt(2)*(1 + sqrt(5))');
 });
+
+it('accepts a positional primitive flag when factoring a common divisor', () => {
+  expect(String(gcdTerms(parse('2*x + 2'), 1))).toBe('2*(x + 1)');
+});

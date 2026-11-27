@@ -436,14 +436,15 @@ export function canonicalFree(base: readonly number[], gensIn: readonly PermLike
  * permAfDirectProduct([[1, 0, 2, 3], [0, 1, 3, 2]], [[1, 0]], false); // => [[1, 0, 2, 3, 4, 5], [0, 1, 3, 2, 4, 5], [0, 1, 2, 3, 5, 4]]
  * ```
  */
-export function permAfDirectProduct(gens1: readonly (readonly number[])[], gens2: readonly (readonly number[])[], signed = true): Af[] {
-  const s = signed ? 2 : 0;
+export function permAfDirectProduct(gens1: readonly (readonly number[])[], gens2: readonly (readonly number[])[], signed: boolean | 0 | 1 = true): Af[] {
+  const hasSign = Boolean(signed);
+  const s = hasSign ? 2 : 0;
   const n1 = at(gens1, 0).length - s;
   const n2 = at(gens2, 0).length - s;
   const start = range(n1);
   const end = range(n1 + n2, n1);
   return [
-    ...gens1.map((gen) => (signed ? [...gen.slice(0, -2), ...end, at(gen, gen.length - 2) + n2, last(gen) + n2] : [...gen, ...end])),
+    ...gens1.map((gen) => (hasSign ? [...gen.slice(0, -2), ...end, at(gen, gen.length - 2) + n2, last(gen) + n2] : [...gen, ...end])),
     ...gens2.map((gen) => [...start, ...gen.map((x) => x + n1)]),
   ];
 }
@@ -500,8 +501,8 @@ export function bsgsDirectProduct(base1: readonly number[], gens1: readonly Perm
  * getSymmetricGroupSgs(3); // => [[0, 1], [(4)(0 1), (4)(1 2)]]
  * ```
  */
-export function getSymmetricGroupSgs(n: number, antisym = false): [number[], Permutation[]] {
-  const [base, gens] = getSymmetricGroupSgsAf(n, antisym);
+export function getSymmetricGroupSgs(n: number, antisym: boolean | 0 | 1 = false): [number[], Permutation[]] {
+  const [base, gens] = getSymmetricGroupSgsAf(n, Boolean(antisym));
   return [base, toPerms(gens)];
 }
 

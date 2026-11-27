@@ -542,7 +542,7 @@ export class LineNode extends LinearEntity {
    *
    * @returns Whether the supplied entity encloses this one.
    */
-  override enclosedBy(): boolean {
+  override enclosedBy(_container?: GeometryEntity): boolean {
     return false;
   }
 }
@@ -655,7 +655,7 @@ export class RayNode extends LinearEntity {
    *
    * @returns Whether the supplied entity encloses this one.
    */
-  override enclosedBy(): boolean {
+  override enclosedBy(_container?: GeometryEntity): boolean {
     return false;
   }
 }

@@ -474,6 +474,7 @@ export class FormalPowerSeries extends SeriesBase {
    *
    * @param other - Other operand.
    * @param x - Variable of the expansion.
+   * @param _n - Optional truncation order for the SymPy call form. The result retains all coefficients.
    * @returns The product series.
    * @throws RangeError when the expansion variables, points or directions differ.
    * @see SymPy `sympy.series.formal.FormalPowerSeries.product`
@@ -486,7 +487,7 @@ export class FormalPowerSeries extends SeriesBase {
    * f.product(fps(sin(x), x), x).truncate(4); // => x + x**2 + x**3/3 + O(x**4)
    * ```
    */
-  product(other: FormalPowerSeries, x?: Sym): FormalPowerSeries {
+  product(other: FormalPowerSeries, x?: Sym, _n?: number): FormalPowerSeries {
     this.check(other, x);
     return new FormalPowerSeries(mul(this.fn, other.fn), this.x, this.x0, this.direction);
   }
@@ -495,6 +496,7 @@ export class FormalPowerSeries extends SeriesBase {
    *
    * @param other - Other operand.
    * @param x - Variable of the expansion.
+   * @param _n - Optional truncation order for the SymPy call form. The result retains all coefficients.
    * @returns The composite series.
    * @throws RangeError when the expansions have incompatible variables, points or directions, or the inner series has a nonzero constant term.
    * @see SymPy `sympy.series.formal.FormalPowerSeries.compose`
@@ -507,7 +509,7 @@ export class FormalPowerSeries extends SeriesBase {
    * f.compose(fps(sin(x), x), x).truncate(); // => 1 + x + x**2/2 - x**4/8 - x**5/15 + O(x**6)
    * ```
    */
-  compose(other: FormalPowerSeries, x?: Sym): FormalPowerSeries {
+  compose(other: FormalPowerSeries, x?: Sym, _n?: number): FormalPowerSeries {
     this.check(other, x);
     if (!isZeroExpr(other.coeff(0))) throw new RangeError('The formal power series of the inner function should not have any constant coefficient term.');
     return new FormalPowerSeries(subs(this.fn, [[this.x, other.fn]]), this.x, this.x0, this.direction);
@@ -515,6 +517,8 @@ export class FormalPowerSeries extends SeriesBase {
   /**
    * Inverts a formal power series with a nonzero constant term.
    *
+   * @param _x - Optional expansion variable in the SymPy call form.
+   * @param _n - Optional truncation order. The result retains all coefficients.
    * @returns The series of 1/f, for a series with a constant term.
    * @throws RangeError when the constant term is zero.
    * @see SymPy `sympy.series.formal.FormalPowerSeries.inverse`
@@ -527,7 +531,7 @@ export class FormalPowerSeries extends SeriesBase {
    * f.inverse().truncate(); // => 1 - x + x**2/2 - x**3/6 + x**4/24 - x**5/120 + O(x**6)
    * ```
    */
-  inverse(): FormalPowerSeries {
+  inverse(_x?: Sym, _n?: number): FormalPowerSeries {
     if (isZeroExpr(this.coeff(0))) throw new RangeError('Constant coefficient should exist for an inverse of a formal power series to exist.');
     return new FormalPowerSeries(pow(this.fn, -1), this.x, this.x0, this.direction);
   }

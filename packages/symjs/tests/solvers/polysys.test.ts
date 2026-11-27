@@ -250,3 +250,13 @@ it('distinguishes a ground basis from a polynomial without radical roots', () =>
   expect(solvePolySystem(P(['y-x', 'y-x-1']), [x, y], options)).toBe(NoMatch);
   expect(solvePolySystem(P(['x**5-x+1']), [x], options)).toEqual([]);
 });
+
+it('reads polynomial options and enforces strict radical solutions', () => {
+  const [x] = symbols('x');
+  expect(sj.solveGeneric([x.sub(1)], new Map([['gens', [x]]])).map((row) => row.map(String))).toEqual([['1']]);
+  const y = sj.symbol('y');
+  const equation = sj.Poly.from(x, [x, y]);
+  expect(() => sj.solveBiquadratic(equation, equation, [x, y])).toThrow(sj.SolveFailed);
+  const opts = new Map<string, unknown>([['gens', [x]], ['domain', sj.ZZ]]);
+  expect(() => sj.solveGeneric([parse('x**5-x+1')], opts, { strict: true })).toThrow(sj.UnsolvableFactorError);
+});

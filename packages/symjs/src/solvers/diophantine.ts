@@ -1501,7 +1501,7 @@ function mergeSolution(v: readonly Sym[], varT: readonly Sym[], solution: readon
 type DiopResult = { tuple: (Expr | null)[] } | { list: Expr[][] };
 
 /** diop_solve (internal). */
-function diopSolveImpl(eq: Expr, param: Expr): DiopResult {
+function diopSolveImpl(eq: Expr, param: Expr | null): DiopResult {
   const t = classify(eq);
   switch (t.name) {
     case 'linear':
@@ -1551,7 +1551,7 @@ const tupleOrEmpty = (s: readonly (Expr | null)[]): Expr[] | typeof EmptySet => 
  * diopSolve(ex`2*x + 3*y - 5`); // => [3*t_0 - 5, 5 - 2*t_0]
  * ```
  */
-export function diopSolve(eq: ExprLike, param: Sym = DEFAULT_PARAM): Expr[] | Expr[][] | typeof EmptySet {
+export function diopSolve(eq: ExprLike, param: Sym | null = DEFAULT_PARAM): Expr[] | Expr[][] | typeof EmptySet {
   const e = sympify(eq);
   const r = diopSolveImpl(e, param);
   return 'list' in r ? r.list : tupleOrEmpty(r.tuple);
@@ -1625,7 +1625,7 @@ function baseSolutionLinearImpl(cIn: bigint, aIn: bigint, bIn: bigint, tIn: Expr
  * baseSolutionLinear(5, 2, 3); // => [-5, 5]
  * ```
  */
-export function baseSolutionLinear(c: ExprLike | bigint, a: ExprLike | bigint, b: ExprLike | bigint, t?: Expr): [Expr, Expr] | typeof EmptySet {
+export function baseSolutionLinear(c: ExprLike | bigint, a: ExprLike | bigint, b: ExprLike | bigint, t?: Expr | null): [Expr, Expr] | typeof EmptySet {
   return baseSolutionLinearImpl(asBig(c), asBig(a), asBig(b), t ?? null) ?? EmptySet;
 }
 

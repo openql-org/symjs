@@ -5,7 +5,7 @@
 // function. Expected values are SymPy 1.14's.
 
 import { describe, expect, it } from 'vitest';
-import { FiniteSet, Interval, Matrix, Permutation, Poly, ex, sstr, symbols } from '../../src';
+import { AppliedPredicate, FiniteSet, Interval, Matrix, Permutation, Poly, Q, Rel, ex, sstr, symbols } from '../../src';
 
 const [x] = symbols('x');
 const s = (v: unknown): string => sstr(v as never);
@@ -67,4 +67,10 @@ it('inverts symbols, permutations and modular expressions', () => {
 
 it('returns the distinct atoms of a sum', () => {
   expect([...x.add(1).atoms()].map(String).sort()).toEqual(['1', 'x']);
+});
+
+it('inverts relations and predicates without a modulus', () => {
+  const positive = Q.positive(x);
+  if (positive instanceof AppliedPredicate) expect(String(positive.invert())).toBe('~Q.positive(x)');
+  expect(String(new Rel('Lt', x, ex`0`).invert())).toBe('x >= 0');
 });

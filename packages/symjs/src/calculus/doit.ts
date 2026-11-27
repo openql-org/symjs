@@ -37,6 +37,7 @@ export function antiderivativeAt(F: Expr, v: Sym, b: Expr): Expr {
  * A matrix is evaluated entry by entry (SymPy MatrixBase.doit).
  *
  * @param ex - The expression to transform.
+ * @param options - Select manual integration when evaluating integrals.
  * @returns The evaluated expression, with unresolved operations held symbolically.
  * @see SymPy `sympy.core.basic.Basic.doit`
  * @example
@@ -46,18 +47,18 @@ export function antiderivativeAt(F: Expr, v: Sym, b: Expr): Expr {
  * doit(ex`2*exp(1/2)`); // => 2*exp(1/2)
  * ```
  */
-export function doit(ex: Matrix): Matrix;
-export function doit(ex: ExprLike): Expr;
-export function doit(ex: ExprLike | Matrix): Expr | Matrix {
-  if (ex instanceof Matrix) return ex.map((e) => doit(e));
+export function doit(ex: Matrix, options?: { manual?: boolean }): Matrix;
+export function doit(ex: ExprLike, options?: { manual?: boolean }): Expr;
+export function doit(ex: ExprLike | Matrix, options: { manual?: boolean } = {}): Expr | Matrix {
+  if (ex instanceof Matrix) return ex.map((e) => doit(e, options));
   const go = (x: Expr): Expr => {
     const y = x.args.length && !(x instanceof ExtensionExpr && !x.doitDeep) ? rebuild(x, x.args.map(go)) : x;
     if (y instanceof Integral) {
       const [, , a, b] = y.args;
       const f = y.integrand;
       const v = cast(y.variable, Sym, 'integration variable');
-      if (a && !b) return antiderivativeAt(integrate(f, v), v, a);
-      return a && b ? integrate(f, v, [a, b]) : integrate(f, v);
+      if (a && !b) return antiderivativeAt(integrate(f, v, options), v, a);
+      return a && b ? integrate(f, v, [a, b], options) : integrate(f, v, options);
     }
     if (y instanceof Limit) return limit(at(y.args, 0), cast(y.args[1], Sym, 'limit variable'), at(y.args, 2), y.dir);
     if (y instanceof Concrete) return doitConcrete(y);

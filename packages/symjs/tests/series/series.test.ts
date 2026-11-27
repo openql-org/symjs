@@ -1019,3 +1019,23 @@ it('expands in a composite expression and restores its order variables', () => {
   expect(series(x, sum)).toBe(x);
   expect(series(sum, sum, 0, 3).equals(sum)).toBe(true);
 });
+
+it('expands about indexed and composite variables', () => {
+  const [a, i, x, y] = symbols('a i x y');
+  expect(sstr(series(sj.sin(x.add(1)), x.add(1), 0, 3))).toBe('1 + x + O((x + 1)**3, (x, -1))');
+  const ai = new sj.IndexedBase(a).at(i);
+  expect(sstr(series(sj.sin(ai), ai, 0, 3))).toBe('a[i] + O(a[i]**3)');
+  expect(sstr(series(sj.exp(x.mul(y)), x.mul(y), 0, 2))).toBe('1 + x*y + O(x**2*y**2, x, y)');
+});
+
+it('restores a composite variable in sums with and without an order term', () => {
+  const [x] = symbols('x');
+  const s = x.add(1);
+  expect(sstr(series(s.pow(2).add(s), s, 0, 6))).toBe('x + (x + 1)**2 + 1');
+  expect(sstr(series(s.pow(2).mul(sj.cos(s)), s, 0, 3))).toBe('(x + 1)**2 + O((x + 1)**3, (x, -1))');
+});
+
+it('requires an integral expansion order', () => {
+  const x = symbol('x');
+  expect(() => series(x, x, 0, 1.5)).toThrow(TypeError);
+});

@@ -19,6 +19,7 @@ import { Add, Dummy, Mul, Rational, S, Sym, impl, registerHeadResolver } from '.
 import { isNegative, isNonNegative, isNonZero, isPositive, isReal, isZero } from '../../core/assumptions';
 import { add, couldExtractMinusSign, mul, neg, pow, splitCoeff, sub } from '../../core/ops';
 import { at, first, getOrThrow } from '../../core/guard';
+import { callableClass } from '../../core/callable';
 import { piecewise, rel } from '../../core/logic';
 import { freeSymbols, subs } from '../../core/traverse';
 import { derivative } from '../../core/undef';
@@ -86,16 +87,37 @@ class RealDistributionCall extends DefinedFunctionCall {
   override adjointSelf(): Expr {
     return this;
   }
-  /** Arguments excluding the default value at the step's discontinuity. */
+}
+
+/**
+ * An unevaluated Heaviside step function (the class of `Heaviside`).
+ * @see SymPy `sympy.functions.special.delta_functions.Heaviside`
+ * @internal
+ */
+export class HeavisideNode extends RealDistributionCall {
+  /**
+   * Constructs an unevaluated step function.
+   * @param x - The argument.
+   * @param h0 - The value at the discontinuity.
+   */
+  constructor(x: Expr, h0: Expr = S.Half) {
+    super('Heaviside', [x, h0], heavisideDefinition);
+  }
+  /**
+   * The printed arguments with the default midpoint value omitted.
+   * @returns The argument and any nondefault value at zero.
+   * @see SymPy `sympy.functions.special.delta_functions.Heaviside.pargs`
+   */
   get pargs(): readonly Expr[] {
-    return this.name === 'Heaviside' && at(this.args, 1).key === S.Half.key ? this.args.slice(0, 1) : this.args;
+    return at(this.args, 1).key === S.Half.key ? this.args.slice(0, 1) : this.args;
   }
   override printStr(print: (e: Expr) => string): string {
     return `${this.name}(${this.pargs.map(print).join(', ')})`;
   }
 }
 
-registerHeadResolver(RealDistributionCall, (call) => call.name === 'Heaviside' ? Heaviside : DiracDelta);
+registerHeadResolver(RealDistributionCall, () => DiracDelta);
+registerHeadResolver(HeavisideNode, () => Heaviside);
 
 const heavisideDefinition: FunctionDefinition = {
   nargs: [1, 2],
@@ -106,7 +128,7 @@ const heavisideDefinition: FunctionDefinition = {
     if (isPositive(x) === true) return S.One;
     if (isZero(x) === true) return H0;
     if (isNonZero(im(x)) === true) throw new RangeError('Heaviside is defined only for real arguments');
-    return new RealDistributionCall('Heaviside', [x, H0], heavisideDefinition);
+    return new HeavisideNode(x, H0);
   },
   fdiff: (args, i) => {
     if (i !== 0) throw new ArgumentIndexError('Heaviside has a derivative only in its first argument');
@@ -286,13 +308,14 @@ function singularityAsHeaviside(x: Expr, a: Expr, n: Expr): Expr | undefined {
  * @see SymPy `sympy.functions.special.delta_functions.Heaviside`
  * @example
  * ```ts
- * import { Heaviside } from '@symjs/symjs';
+ * import { Heaviside, symbols } from '@symjs/symjs';
  * Heaviside(9); // => 1
+ * const [x] = symbols('x');
+ * Heaviside(x) instanceof Heaviside; // => True
  * ```
  */
-export function Heaviside(x: ExprLike, H0?: ExprLike): Expr {
-  return H0 === undefined ? heavisideDef(x) : heavisideDef(x, H0);
-}
+export const Heaviside = /* @__PURE__ */ callableClass(HeavisideNode, (x: ExprLike, H0?: ExprLike): Expr => (H0 === undefined ? heavisideDef(x) : heavisideDef(x, H0)));
+export type Heaviside = HeavisideNode;
 
 /**
  * The Dirac delta distribution and its k-th derivative.

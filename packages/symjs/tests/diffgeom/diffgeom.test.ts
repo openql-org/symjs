@@ -444,3 +444,15 @@ describe('connections, curvature and integral curves', () => {
 it('returns the dual basis in coordinate order', () => {
   expect(R2R.baseOneforms()).toEqual([R2R.baseOneform(0), R2R.baseOneform(1)]);
 });
+
+it('checks the signature and row count of coordinate relations supplied as arrays', () => {
+  const patch = new Patch('P', new Manifold('M', 1));
+  const relation = new Map<[string, string], Expr[][]>();
+  relation.set(['U', 'V'], [[t], [add(t, 1)]]);
+  const u = new CoordSystem('U', patch, [t], relation);
+  expect(String(u.transform(new CoordSystem('V', patch), [2]).get(0, 0))).toBe('3');
+  relation.set(['U', 'V'], [[t]]);
+  expect(() => new CoordSystem('U', patch, [t], relation)).toThrow(TypeError);
+  relation.set(['U', 'V'], [[S.One], [t]]);
+  expect(() => new CoordSystem('U', patch, [t], relation)).toThrow(TypeError);
+});

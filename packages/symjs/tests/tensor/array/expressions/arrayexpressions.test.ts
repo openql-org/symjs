@@ -265,3 +265,9 @@ it('retains contractions of a single array when splitting index links', () => {
   const expr = new C(M, [0, 1]);
   expect(expr.splitMultipleContractions()).toBe(expr);
 });
+
+it('parenthesizes additive array element parents in both printers', () => {
+  const element = new ArrayElement(parse('x + y'), [0]);
+  expect(str(element)).toBe('(x + y)[0]');
+  expect(latex(element)).toBe('{{\\left(x + y\\right)}_{0}}');
+});

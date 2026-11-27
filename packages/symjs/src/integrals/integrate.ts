@@ -1695,7 +1695,7 @@ function integrateSym(ex: ExprLike, x: Sym, limits: readonly [ExprLike, ExprLike
       if (sign === -1) return S.Zero;
     }
   }
-  const F0 = opts.heurisch ? (opts.conds === 'none' ? heurisch(f, x) : heurischWrapper(f, x))
+  const F0 = opts.manual ? manualintegrate(f, x) : opts.heurisch ? (opts.conds === 'none' ? heurisch(f, x) : heurischWrapper(f, x))
     : f instanceof Piecewise ? integratePiecewise(f, x) : (new Integrator(x, opts.conds === 'none', limits?.some(v => !sympify(v).isNumber)).integrate(f) ?? otherMethods(f, x));
   if (opts.heurisch && limits && F0 instanceof Piecewise && F0.pairs.every(([, c]) => !c.has(x)) && singularPoints(f, x, sympify(limits[0]), sympify(limits[1]))?.length === 0) {
     return piecewise(...F0.pairs.map(([v, c]): [Expr, Expr] => {

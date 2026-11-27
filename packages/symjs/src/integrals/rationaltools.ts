@@ -341,7 +341,7 @@ function couldExtractMinusSign(e: Expr): boolean {
  * ratint(parse('1/(x**2 + 2*a*x + a**2)'), x); // => -1/(a + x)
  * ```
  */
-export function ratint(f: Expr, x: Sym, opts: { real?: boolean } = {}): Expr | undefined {
+export function ratint(f: Expr, x: Sym, opts: { real?: boolean | null; symbol?: Sym | string } = {}): Expr | undefined {
   const [pe, qe] = asNumerDenom(f);
   let p0: Poly;
   let q0: Poly;
@@ -362,18 +362,17 @@ export function ratint(f: Expr, x: Sym, opts: { real?: boolean } = {}): Expr | u
   const [q2, r] = P(Pe, x).div(Q);
   result = add(result, g, q2.integrate(x).asExpr());
   if (!r.isZero) {
+    const t = opts.symbol instanceof Sym ? new Dummy(opts.symbol.name, { commutative: opts.symbol.isCommutative }) : new Dummy(opts.symbol ?? 't');
     // Avoid the coefficient swell of resultants over rational functions in t.
     if (Q.degree() > (rationalPoly(r) && rationalPoly(Q) && hasLargeFactor(Q) ? MAX_RATIONAL_LOG_DEGREE : MAX_LOG_DEGREE)) {
       // For square-free Q, the residue at a root a is r(a)/Q'(a).
       // This exact logarithmic RootSum avoids coefficient swell in a
       // resultant over rational functions of an auxiliary variable.
-      const t = new Dummy('t');
       const qt = xreplace(Q.asExpr(), [[x, t]]);
       const residue = mul(xreplace(r.asExpr(), [[x, t]]), pow(xreplace(Q.diff(x).asExpr(), [[x, t]]), -1));
       const logarithms = RootSum(qt, t, Lambda(t, mul(residue, log(add(x, mul(-1, t))))));
       return mul(coeff, add(result, logarithms));
     }
-    const t = new Dummy('t');
     const L = ratintLogpart(r, Q, x, t);
     const real = opts.real ?? atoms(f).every((e) => e.key === x.key || isReal(e) === true);
     const eps: Expr[] = [];

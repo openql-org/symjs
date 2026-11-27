@@ -25,9 +25,10 @@ import { UnevaluatedExpr } from '../core/classes';
 import { modInverse } from '../core/numberutils';
 import { inverse as fn_inverse } from '../core/inverse';
 import { argsCnc as fn_argsCnc, asCoeffAdd as fn_asCoeffAdd, asCoeffExponent as fn_asCoeffExponent, asCoefficientsDict as fn_asCoefficientsDict, asContentPrimitive as fn_asContentPrimitive, asDummy as fn_asDummy, asExpr as fn_asExpr, asIndependent as fn_asIndependent, asNumerDenom as fn_asNumerDenom, asPowersDict as fn_asPowersDict, asRealImag as fn_asRealImag, asTerms as fn_asTerms, asTwoTerms as fn_asTwoTerms, copy as fn_copy, isAlgebraicExpr as fn_isAlgebraicExpr, isConstant as fn_isConstant, isPolynomial as fn_isPolynomial, isRationalFunction as fn_isRationalFunction, normal as fn_normal, nseries as fn_nseries, primitive as fn_primitive, removeO as fn_removeO } from '../core/methods';
-import { Add, Derivative, Expr, Float, isNum, Integral, Limit, Mul, Order, Piecewise, Pow, Sym, Wild, WildFunction } from '../core/nodes';
+import { Add, Derivative, Expr, Float, isNum, Integral, Rel, Limit, Mul, Order, Piecewise, Pow, Sym, Wild, WildFunction } from '../core/nodes';
 import { sympify, asBaseExp as fn_asBaseExp, couldExtractMinusSign as fn_couldExtractMinusSign } from '../core/ops';
 import { asCoefficient as fn_asCoefficient, extractAdditively as fn_extractAdditively, extractMultiplicatively as fn_extractMultiplicatively, getO as fn_getO, isMeromorphic as fn_isMeromorphic, matches as fn_matches } from '../core/public';
+import { not } from '../core/boolalg';
 import { AppliedPredicate, refine as fn_refine, type Assumption } from '../core/refine';
 import { SubsNode } from '../core/subsnode';
 import type { NoMatchResult } from '../core/truth';
@@ -316,7 +317,7 @@ declare module '../core/nodes' {
        * @see SymPy `sympy.core.expr.Expr.invert`
        */
       invert(this: Permutation): Permutation;
-      invert(this: Sym): Expr;
+      invert(this: Sym | Rel | AppliedPredicate): Expr;
       invert(...args: Rest<typeof fn_invert>): ReturnType<typeof fn_invert>;
       /**
        * The method form of {@link isAlgebraicExpr}, with this object as the first argument.
@@ -441,7 +442,7 @@ declare module '../core/nodes' {
        * The method form of {@link doit}, with this object as the first argument.
        * @see SymPy `sympy.core.basic.Basic.doit`
        */
-      doit(): Expr;
+      doit(options?: { manual?: boolean }): Expr;
       /**
        * The method form of {@link principalValue}, with this object as the first argument.
        * @see SymPy `sympy.integrals.integrals.Integral.principal_value`
@@ -1145,6 +1146,7 @@ defineMethods(Expr, {
     if (other === undefined) {
       if (self instanceof Permutation) return self.inverse();
       if (self instanceof Sym) return notFn(self);
+      if (self instanceof Rel || self instanceof AppliedPredicate) return not(self);
       throw new TypeError('invert requires a modulus for this expression');
     }
     if (isNum(self) && !(other instanceof Poly)) {

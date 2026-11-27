@@ -761,19 +761,19 @@ function inverseMellinRational(F: Expr, s: Sym, x: Expr, strip: readonly [Expr |
 }
 
 /** SymPy _inverse_mellin_transform: [f, cond]. */
-function inverseMellinTransformImpl(F0: Expr, s: Sym, x_: Expr, strip: readonly [Expr | undefined, Expr | undefined]): [Expr, Expr] {
+function inverseMellinTransformImpl(F0: Expr, s: Sym, x_: Expr, strip: readonly [Expr | undefined, Expr | undefined], asMeijerg: boolean): [Expr, Expr] {
   const x = new Dummy('t', { positive: true });
   const F = rewrite(F0, 'gamma');
   for (const g of [factor(F), expandMul(F), expand(F)]) {
     if (g instanceof Add) {
-      const ress = g.args.map((G) => inverseMellinTransformImpl(G, s, x, strip));
+      const ress = g.args.map((G) => inverseMellinTransformImpl(G, s, x, strip, asMeijerg));
       let res = add(...ress.map((r) => r[0]));
       // SymPy: factor(res, gens=Heaviside atoms), a full factorization when there are none
-      if (!some(res, isHeaviside) && !some(res, (n) => n instanceof MeijerG)) res = factor(together(res));
+      if (!asMeijerg && !some(res, isHeaviside) && !some(res, (n) => n instanceof MeijerG)) res = factor(together(res));
       return [subs(res, [[x, x_]]), and(...ress.map((r) => r[1]))];
     }
     const gs = gammasimp(g);
-    if (isRationalFunction(gs, [s])) {
+    if (!asMeijerg && isRationalFunction(gs, [s])) {
       return [subs(inverseMellinRational(gs, s, x, strip), [[x, x_]]), S.true];
     }
     let rg: RewrittenGamma;
@@ -787,8 +787,11 @@ function inverseMellinTransformImpl(F0: Expr, s: Sym, x_: Expr, strip: readonly 
     const z = mul(C, pow(pow(x, e), -1));
     const G = meijerg(an, ap, bm, bq, z);
     // the table of closed forms, then SymPy's hyperexpand where it leaves no G-function
-    const hx = hyperexpand(G);
-    const h = meijergClosedForm(an, ap, bm, bq, C, e, x) ?? (some(hx, (n) => n instanceof MeijerG || n instanceof Piecewise) ? G : hx);
+    let h: Expr = G;
+    if (!asMeijerg) {
+      const hx = hyperexpand(G);
+      h = meijergClosedForm(an, ap, bm, bq, C, e, x) ?? (some(hx, (n) => n instanceof MeijerG || n instanceof Piecewise) ? G : hx);
+    }
     const delta = sub(add(bm.length, an.length), mul(ap.length + an.length + bm.length + bq.length, S.Half));
     const nu = sub(add(...bm, ...bq), add(...an, ...ap));
     const argz = abs(arg(z));
@@ -886,7 +889,7 @@ export class InverseMellinTransform extends GenericIntegralTransform {
   protected computeTransform(F: Expr, s: Sym, x: Sym, hints: TransformHints): TransformResult {
     if (some(F, (n) => n instanceof Fn && n.has(s) && !ALLOWED.has(n.name))) throw new IntegralTransformError('Inverse Mellin', F, 'Component not recognised');
     if (some(F, (n) => n instanceof Pow && !isExpPow(n) && n.base.has(s) && !n.exp.has(s) && !isRat(n.exp))) throw new IntegralTransformError('Inverse Mellin', F, 'Component not recognised');
-    const r = inverseMellinTransformImpl(F, s, x, this.#stripOrUndefined());
+    const r = inverseMellinTransformImpl(F, s, x, this.#stripOrUndefined(), hints.asMeijerg === true);
     return hints.noconds === false ? r : r[0];
   }
 }

@@ -504,14 +504,14 @@ export function boundSymbols(e: Expr): Expr[] {
 
 export const substitutionHooks: { order?: (o: Order, old: Expr, replacement: Expr) => Expr | undefined } = {};
 
-function subsOne(e: Expr, old: Expr, nw: Expr): Expr {
+function subsOne(e: Expr, old: Expr, nw: Expr, hack2 = false): Expr {
   if (e.key === old.key) return nw;
   if (e instanceof Sym && old instanceof Pow && e.key === old.base.key) {
     const power = new Pow(e, S.One);
     const result = evalSubs(power, old, nw);
     if (result !== undefined && result !== power) return result;
   }
-  if (e.args.length === 0) return e instanceof Sym ? (e.substituteInner((x) => subsOne(x, old, nw)) ?? e) : e;
+  if (e.args.length === 0) return e instanceof Sym ? (e.substituteInner((x) => subsOne(x, old, nw, hack2)) ?? e) : e;
   // Derivative._eval_subs preserves the independent differentiation variables.
   if (e instanceof Derivative && old instanceof Sym) {
     const variables = e.variableOrders.map(([v]) => v);
@@ -524,13 +524,13 @@ function subsOne(e: Expr, old: Expr, nw: Expr): Expr {
     const result = substitutionHooks.order?.(e, old, nw);
     if (result !== undefined) return result;
   }
-  if (e instanceof SubsNode) return e.subsSelf(old, nw, (x) => subsOne(x, old, nw));
+  if (e instanceof SubsNode) return e.subsSelf(old, nw, (x) => subsOne(x, old, nw, hack2));
   if (e instanceof Concrete && !(old instanceof Sym)) {
     const oldSymbols = new Set([...freeSymbols(old)].map(s => s.key));
     let bodyInScope = true as boolean;
     const limits = e.limits.reverse().map(([k, a, b]) => {
       if (!bodyInScope) return [k, a, b];
-      const bounds = [k, subsOne(a, old, nw), subsOne(b, old, nw)];
+      const bounds = [k, subsOne(a, old, nw, hack2), subsOne(b, old, nw, hack2)];
       if ([...freeSymbols(k)].some(s => oldSymbols.has(s.key))) bodyInScope = false;
       return bounds;
     });
@@ -539,7 +539,7 @@ function subsOne(e: Expr, old: Expr, nw: Expr): Expr {
       if ([...freeSymbols(nw)].some(s => variables.has(s.key) && !old.args.some(a => a.equals(s)))) throw new RangeError('Substitution cannot create dummy dependencies');
       bodyInScope = true;
     }
-    return new Concrete(e.kind2, [bodyInScope ? subsOne(e.function, old, nw) : e.function, ...limits.reverse().flat()]);
+    return new Concrete(e.kind2, [bodyInScope ? subsOne(e.function, old, nw, hack2) : e.function, ...limits.reverse().flat()]);
   }
   // the variable of an indefinite integral replaced: the antiderivative at that point (SymPy (x, b) limit)
   if (e instanceof Integral && e.args.length === 2 && e.variable.key === old.key && !(nw instanceof Sym)) return new Integral([e.integrand, old, nw]);
@@ -550,25 +550,25 @@ function subsOne(e: Expr, old: Expr, nw: Expr): Expr {
       // boundSymbols found the variables of an extension node through its bindings
       const b = defined(e.bindings(), 'bindings');
       const fixed = new Set([...b.variables, ...b.scope]);
-      const args = e.args.map((a, i) => (fixed.has(i) ? a : subsOne(a, old, nw)));
+      const args = e.args.map((a, i) => (fixed.has(i) ? a : subsOne(a, old, nw, hack2)));
       return args.some((a, i) => a !== e.args[i]) ? e.withArgs(args) : e;
     }
     if (e instanceof Integral) {
       // only the limits are substituted ((x, b) or (x, a, b))
       const lims = e.args.slice(2);
-      const lims2 = lims.map((l) => subsOne(l, old, nw));
+      const lims2 = lims.map((l) => subsOne(l, old, nw, hack2));
       return lims2.every((l, i) => l === lims[i]) ? e : rebuild(e, [e.integrand, e.variable, ...lims2]);
     }
-    const args = e.args.map((a, i) => (i === 0 || (i - 1) % 3 === 0 ? a : subsOne(a, old, nw)));
+    const args = e.args.map((a, i) => (i === 0 || (i - 1) % 3 === 0 ? a : subsOne(a, old, nw, hack2)));
     return args.some((a, i) => a !== e.args[i]) ? rebuild(e, args) : e;
   }
   if (e.kind === 'Set') {
     // a set binding a variable substitutes like SymPy's _eval_subs
-    const rs = defined(impl.subsSet, 'sets')(e, old, nw, (x) => subsOne(x, old, nw));
+    const rs = defined(impl.subsSet, 'sets')(e, old, nw, (x) => subsOne(x, old, nw, hack2));
     if (rs !== undefined) return rs;
   }
   if (e instanceof ExtensionExpr || e instanceof BoolOp) {
-    const own = e.subsSelf(old, nw, (x) => subsOne(x, old, nw));
+    const own = e.subsSelf(old, nw, (x) => subsOne(x, old, nw, hack2));
     if (own !== undefined) return own;
   }
   const r = evalSubs(e, old, nw);
@@ -576,20 +576,27 @@ function subsOne(e: Expr, old: Expr, nw: Expr): Expr {
   if (e instanceof Piecewise) {
     const pairs: [Expr, Expr][] = [];
     for (const [value, condition] of e.pairs) {
-      const substituted = subsOne(condition, old, nw);
+      const substituted = subsOne(condition, old, nw, hack2);
       if (substituted === S.false) continue;
-      pairs.push([subsOne(value, old, nw), substituted]);
+      pairs.push([subsOne(value, old, nw, hack2), substituted]);
       if (substituted === S.true) break;
     }
     return piecewise(...pairs);
   }
-  const args = e.args.map((a) => subsOne(a, old, nw));
+  const args = e.args.map((a) => subsOne(a, old, nw, hack2));
   if (e instanceof Integral && args.length === 3 && at(args, 1).equals(at(args, 2))) return new Integral(args.slice(0, 2));
   if (e instanceof Derivative && old instanceof Sym && e.expr.key !== old.key && first(args).key !== e.expr.key) {
     const introduced = new Set([...nw.freeSymbols()].map((v) => v.key));
     if (e.variableCount.some(([v]) => introduced.has(v.key) && !old.has(v) && e.expr.has(v))) return new SubsNode([e, old, nw]);
   }
-  return args.some((a, i) => a !== e.args[i]) ? rebuild(e, args) : e;
+  if (!args.some((a, i) => a !== e.args[i])) return e;
+  const result = rebuild(e, args);
+  if (hack2 && e instanceof Mul && !(result instanceof Mul)) {
+    const coefficient = mul(...args.filter(isNum));
+    const rest = mul(...args.filter((a) => !isNum(a)));
+    return coefficient.equals(1) ? rest : new Mul([coefficient, rest]);
+  }
+  return result;
 }
 
 /** SymPy _nodes, including the order stored in a derivative's variable tuple. */
@@ -627,7 +634,7 @@ function substitutionSize(e: Expr): number {
  * subs(ex`x/y`, [[x, 0], [y, 0]], { simultaneous: true }); // => nan
  * ```
  */
-export function subs(e: Expr, s: Substitution, opts: { simultaneous?: boolean } = {}): Expr {
+export function subs(e: Expr, s: Substitution, opts: { simultaneous?: boolean; hack2?: boolean } = {}): Expr {
   let pairs = toPairs(s);
   if (!Array.isArray(s)) {
     // unordered mapping (SymPy dict): more complex keys first, then by sort key
@@ -643,7 +650,7 @@ export function subs(e: Expr, s: Substitution, opts: { simultaneous?: boolean } 
     return xreplace(r, pairs.map(([, n], i) => [at(dummies, i), n] as const));
   }
   let r = e;
-  for (const [o, n] of pairs) r = subsOne(r, o, n);
+  for (const [o, n] of pairs) r = subsOne(r, o, n, opts.hack2);
   return r;
 }
 
@@ -715,7 +722,7 @@ export function some(e: Expr, pred: (e: Expr) => boolean): boolean {
   return e.args.some((a) => some(a, pred));
 }
 
-impl.subs = (e, s) => subs(e, s);
+impl.subs = subs;
 impl.xreplace = xreplace;
 impl.freeSymbols = freeSymbols;
 
@@ -726,6 +733,7 @@ impl.freeSymbols = freeSymbols;
  * @param e - The input expression.
  * @param func - The transformation to apply to each selected subexpression.
  * @param level - The depth at which to apply the function, counting the root as zero.
+ * @param opts - Keyword arguments to forward as the transformation options.
  * @returns The expression with the transformation applied at the given depth.
  * @see SymPy `sympy.core.traversal.use`
  * @example
@@ -735,9 +743,21 @@ impl.freeSymbols = freeSymbols;
  * use(ex`(x + 1)**2`, expand, 0); // => x**2 + 2*x + 1
  * ```
  */
-export function use(e: ExprLike, func: (x: Expr) => Expr, level = 0): Expr {
+export function use<K extends string, V>(e: ExprLike, func: (x: Expr, options: Partial<Record<K, V>>) => Expr, level: number, opts: { kwargs: ReadonlyMap<K, V> }): Expr;
+export function use(e: ExprLike, func: (x: Expr) => Expr, level?: number): Expr;
+export function use<K extends string, V>(e: ExprLike, ...args: [func: (x: Expr) => Expr, level?: number] |
+  [func: (x: Expr, options: Partial<Record<K, V>>) => Expr, level: number, opts: { kwargs: ReadonlyMap<K, V> }]): Expr {
+  let transform: (x: Expr) => Expr;
+  if (args.length === 3) {
+    const kwargs: Partial<Record<K, V>> = {};
+    for (const [key, value] of args[2].kwargs) {
+      Object.defineProperty(kwargs, key, { value, enumerable: true });
+    }
+    transform = (x) => args[0](x, kwargs);
+  } else transform = args[0];
+  const level = args[1] ?? 0;
   const go = (x: Expr, k: number): Expr => {
-    if (k === 0) return func(x);
+    if (k === 0) return transform(x);
     if (x.args.length === 0) return x;
     return rebuild(
       x,
@@ -834,6 +854,7 @@ export const piecewiseFoldHooks: { normalizeIte?: (condition: Expr) => Expr } = 
  * arguments.
  *
  * @param e - The input expression.
+ * @param opts - Set evaluate to false to preserve duplicate conditions, or null to remove duplicates only.
  * @returns An equivalent piecewise expression with combined branch conditions.
  * @see SymPy `sympy.functions.elementary.piecewise.piecewise_fold`
  * @example
@@ -843,14 +864,14 @@ export const piecewiseFoldHooks: { normalizeIte?: (condition: Expr) => Expr } = 
  * piecewiseFold(Piecewise([1, ex`x > 0`], [2, true]).add(3)); // => Piecewise((4, x > 0), (5, True))
  * ```
  */
-export function piecewiseFold(e: Expr): Expr {
+export function piecewiseFold(e: Expr, opts: { evaluate?: boolean | null } = {}): Expr {
   if (e.isAtom) return e;
   if (e instanceof Piecewise) {
     const pairs: (readonly [Expr, Expr])[] = [];
     let changed = false;
     const original = e.pairs;
     for (const [index, [value, condition]] of original.entries()) {
-      const folded = piecewiseFold(value);
+      const folded = piecewiseFold(value, opts);
       let c = condition;
       if (condition instanceof BoolOp ? condition.op === 'ITE' : condition instanceof ExtensionExpr && condition.name === 'ITE') {
         const test = at(condition.args, 0);
@@ -868,9 +889,10 @@ export function piecewiseFold(e: Expr): Expr {
         changed ||= folded !== value || c !== condition;
       }
     }
-    return changed ? piecewise(...pairs) : e;
+    const repeated = new Set(pairs.map(([, condition]) => condition.key)).size !== pairs.length;
+    return changed || (repeated && opts.evaluate !== false) ? foldedBranches(pairs, opts.evaluate) : e;
   }
-  const args = e.args.map(piecewiseFold);
+  const args = e.args.map((a) => piecewiseFold(a, opts));
   const i = args.findIndex((a) => a instanceof Piecewise);
   if (i < 0 || e instanceof ExtensionExpr || e instanceof BoolOp) return args.some((a, j) => a !== e.args[j]) ? rebuild(e, args) : e;
   const pairs: (readonly [Expr, Expr])[] = [];
@@ -880,14 +902,23 @@ export function piecewiseFold(e: Expr): Expr {
     const v = piecewiseFold(rebuild(e, args.map((a, j) => {
       if (j === i) return ei;
       // Equal condition sequences select the same branch, avoiding a Cartesian product.
-      if (a instanceof Piecewise && a.pairs.map(([, c]) => c.key).join(";") === conditions) return at(a.pairs, index)[0];
+      if (opts.evaluate !== false && a instanceof Piecewise && a.pairs.map(([, c]) => c.key).join(";") === conditions) return at(a.pairs, index)[0];
       return a;
-    })));
+    })), opts);
     // a branch that is a Piecewise itself (another argument was one) is flattened into the conditions
     if (v instanceof Piecewise) for (const [ej, cj] of v.pairs) pairs.push([ej, and(ci, cj)]);
     else pairs.push([v, ci]);
   }
-  return piecewise(...pairs);
+  return foldedBranches(pairs, opts.evaluate);
+}
+
+function foldedBranches(pairs: (readonly [Expr, Expr])[], evaluate: boolean | null | undefined): Expr {
+  if (evaluate === null) {
+    const unique = new Map<string, readonly [Expr, Expr]>();
+    for (const pair of pairs) if (!unique.has(pair[1].key)) unique.set(pair[1].key, pair);
+    return piecewise(...unique.values(), { evaluate: false });
+  }
+  return piecewise(...pairs, { evaluate });
 }
 
 impl.piecewiseFold = piecewiseFold;

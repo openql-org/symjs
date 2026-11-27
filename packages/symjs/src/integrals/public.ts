@@ -35,7 +35,7 @@ import { finiteSet } from '../sets/sets';
  *
  * @param f - The integrand.
  * @param x - The integration variable.
- * @param opts - `real` controls real logarithms and arctangents.
+ * @param opts - `real` controls real logarithms and arctangents. `symbol` names the auxiliary logarithm variable.
  * @returns The rational-function integral, or `NoMatch`.
  * @see SymPy `sympy.integrals.rationaltools.ratint`
  * @example
@@ -47,7 +47,7 @@ import { finiteSet } from '../sets/sets';
  * ratint(ex`1/(x**2 + 1)`, x, { real: false }); // => -I*log(x - I)/2 + I*log(x + I)/2
  * ```
  */
-export const ratint = (f: ExprLike | readonly [ExprLike, ExprLike], x: Sym, opts: { real?: boolean } = {}): Expr | NoMatchResult =>
+export const ratint = (f: ExprLike | readonly [ExprLike, ExprLike], x: Sym, opts: { real?: boolean | null; symbol?: Sym | string } = {}): Expr | NoMatchResult =>
   orNoMatch(RT.ratint(isPair(f) ? div(f[0], f[1]) : sympify(f), x, opts));
 
 const isPair = (f: ExprLike | readonly [ExprLike, ExprLike]): f is readonly [ExprLike, ExprLike] => Array.isArray(f);
@@ -103,6 +103,7 @@ export const logToReal = (h: Poly, q: Poly, x: Sym, t: Sym): Expr | NoMatchResul
  *
  * @param f - The integrand.
  * @param x - The integration variable.
+ * @param opts - Use `conds: 'none'` for the generic antiderivative without a zero-frequency branch.
  * @returns The antiderivative, or `NoMatch` when the method does not apply.
  * @see SymPy `sympy.integrals.trigonometry.trigintegrate`
  * @example
@@ -113,10 +114,10 @@ export const logToReal = (h: Poly, q: Poly, x: Sym, t: Sym): Expr | NoMatchResul
  * trigintegrate(ex`sin(x)**2`, x); // => x/2 - sin(x)*cos(x)/2
  * ```
  */
-export const trigintegrate = (f: ExprLike, x: Sym): Expr | NoMatchResult => {
+export const trigintegrate = (f: ExprLike, x: Sym, opts: { conds?: 'piecewise' | 'none' } = {}): Expr | NoMatchResult => {
   const g = rewriteSinCos(sympify(f));
   // sin(a*x)**0*cos(a*x)**0
-  return g.equals(S.One) ? x : orNoMatch(TR.trigintegrate(g, x));
+  return g.equals(S.One) ? x : orNoMatch(TR.trigintegrate(g, x, opts.conds));
 };
 
 /** tan, cot, sec and csc written with sin and cos (SymPy f.rewrite('sincos') in trigintegrate). */

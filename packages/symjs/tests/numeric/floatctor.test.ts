@@ -79,3 +79,16 @@ describe('Float constructor (SymPy Float)', () => {
     }
   });
 });
+
+it('reads finite and special raw binary floats', () => {
+  expect(float([0, 0, 0]).toNumber()).toBe(0);
+  expect(float([0, 5, 0]).toNumber()).toBe(5);
+  expect(() => float([1, 0, 3, -1])).toThrow(RangeError);
+  expect(() => float([0, -1, 0])).toThrow(RangeError);
+  expect(float([0, 7, 1, 3]).toNumber()).toBe(14);
+  expect(float([1, 7n, 1, 3], undefined, 12).toNumber()).toBe(-14);
+  expect(() => float([0, 7, 1, 3], '')).toThrow(RangeError);
+  expect(st(float([0, 0, -456, -2]))).toBe('oo');
+  expect(st(float([1, 0, -789, -3]))).toBe('-oo');
+  expect(st(float([0, 0, -123, -1]))).toBe('nan');
+});

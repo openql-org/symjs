@@ -41,3 +41,21 @@ it('infers a unique differentiation variable and checks symbol classes', () => {
   // @ts-expect-error Only a symbolic function class can replace the Symbol constructor.
   expect(() => sj.symbols('x', { cls: Number })).toThrow(TypeError);
 });
+
+it('accepts anonymous dummy assumptions and keyword forms of numeric precision', () => {
+  expect(sj.Dummy({ positive: true }).assumptions.positive).toBe(true);
+  expect(() => sj.Dummy({ zero: true, finite: false })).toThrow(sj.InconsistentAssumptions);
+  expect(() => sj.Float('1.23', { dps: 3, precision: '' })).toThrow(RangeError);
+  expect(String(sj.Float('1.20', { precision: '' }))).toBe('1.20');
+  const [x] = sj.symbols('x');
+  expect(sj.diff(x.pow(3), x, { simplify: true }).equals(x.pow(2).mul(3))).toBe(true);
+  expect(sj.diff(x, x, { simplify: false }).equals(1)).toBe(true);
+});
+
+it('checks differentiation and negation arity and differentiates a Boolean expression', () => {
+  const [x, y] = sj.symbols('x y');
+  expect(() => sj.diff(x.add(y))).toThrow(RangeError);
+  expect(() => Reflect.apply(sj.diff, undefined, [x, sj.SymFunction('f')])).toThrow(TypeError);
+  expect(() => Reflect.apply(sj.Not, undefined, [])).toThrow(TypeError);
+  expect(String(sj.diff(sj.And(x, y), x))).toBe('Piecewise((0, Eq(y, False)), (1, True))');
+});

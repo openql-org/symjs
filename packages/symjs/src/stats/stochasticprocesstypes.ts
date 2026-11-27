@@ -1568,9 +1568,7 @@ export class BernoulliProcessNode extends DiscreteTimeStochasticProcess implemen
  * Constructs a sequence of independent Bernoulli trials.
  *
  * @param sym - Name or symbol for the random variable.
- * @param p - Probability of a successful trial.
- * @param success - Value assigned to a successful trial.
- * @param failure - Value assigned to an unsuccessful trial.
+ * @param args - Success probability and optional trial outcomes, supplied positionally or as an options object.
  * @returns The stochastic process.
  * @throws RangeError when the success probability lies outside `[0, 1]`.
  * @see SymPy `sympy.stats.stochastic_process_types.BernoulliProcess`
@@ -1584,8 +1582,12 @@ export class BernoulliProcessNode extends DiscreteTimeStochasticProcess implemen
  */
 export const BernoulliProcess = /* @__PURE__ */ callableClass(
   BernoulliProcessNode,
-  (sym: string | Sym, p: ExprLike, success: ExprLike | string = 1, failure: ExprLike | string = 0): BernoulliProcessNode =>
-    new BernoulliProcessNode([symbolConverter(sym), sympify(p), symSympify(success), symSympify(failure)]),
+  (sym: string | Sym, ...args: [p: ExprLike, success?: ExprLike | string, failure?: ExprLike | string] | [options: { p: ExprLike; success?: ExprLike | string; failure?: ExprLike | string }]): BernoulliProcessNode => {
+    const first = args[0];
+    const { p, success = 1, failure = 0 } = typeof first === 'object' && !(first instanceof Expr)
+      ? first : { p: first, success: args[1], failure: args[2] };
+    return new BernoulliProcessNode([symbolConverter(sym), sympify(p), symSympify(success), symSympify(failure)]);
+  },
 );
 export type BernoulliProcess = BernoulliProcessNode;
 

@@ -271,18 +271,19 @@ export class CoordSystem extends ExtensionExpr {
      */
     readonly patch: Patch,
     symbols?: readonly (Sym | string)[],
-    relations: CoordinateRelations = new Map(),
+    relations: ReadonlyMap<readonly [string, string], CoordinateRelation | readonly (readonly ExprLike[])[]> = new Map(),
   ) {
     const names =
       symbols?.map((s) => (typeof s === 'string' ? new Sym(s, { real: true }) : new Sym(s.name, s.assumptions))) ??
       Array.from({ length: patch.dim }, (_, i) => new Sym(`${name}_${i}`, { real: true }));
     const rel = new Map<readonly [string, string], readonly [readonly Sym[], readonly Expr[]]>();
     for (const [key, value] of [...relations].sort(([a], [b]) => a.join('\0').localeCompare(b.join('\0')))) {
-      const [signature, expr] =
-        value instanceof Lambda
-          ? [value.variables.map((v) => instance(v, Sym)), instance(value.expr, Tuple).args]
-          : value;
-      rel.set(key, [signature, expr.map(sympify)]);
+      if (value instanceof Lambda) {
+        rel.set(key, [value.variables.map((v) => instance(v, Sym)), instance(value.expr, Tuple).args]);
+      } else {
+        if (value.length !== 2) throw new TypeError('A coordinate relation needs a signature and expressions');
+        rel.set(key, [at(value, 0).map((v) => instance(v, Sym)), at(value, 1).map(sympify)]);
+      }
     }
     super(name, [
       patch,

@@ -696,7 +696,7 @@ export class PermuteDims extends ArrayExpr {
      *
      * @see SymPy `sympy.tensor.array.expressions.array_expressions.PermuteDims.expr`
      */
-    readonly expr: Expr, permutation?: PermutationLike, opts: { indexOrderOld?: string; indexOrderNew?: string } = {}) {
+    readonly expr: Expr, permutation?: PermutationLike, opts: { indexOrderOld?: string | readonly string[]; indexOrderNew?: string | readonly string[] } = {}) {
     let perm = permutation;
     if (perm === undefined) {
       const old = opts.indexOrderOld, next = opts.indexOrderNew;
