@@ -17,6 +17,7 @@ import { at, defined, expectType } from '../../core/guard';
 import type { ExprLike } from '../../core/nodes';
 import { Expr, Float, Rational, S } from '../../core/nodes';
 import { add, mul, neg, pow, sympify } from '../../core/ops';
+import type { DDM } from './ddm';
 import type { Domain } from '../domains';
 import { exquo, isExact } from './domainops';
 import { DMDomainError, DMNonInvertibleMatrixError, DMNonSquareMatrixError, DMShapeError } from './exceptions';
@@ -66,7 +67,8 @@ function rowsOf(a: ExprLike[][], K?: Domain): Expr[][] {
 }
 
 /** Copies of read-only rows with every value converted to a domain element or expression. */
-const rowsCopy = (a: readonly (readonly ExprLike[])[], K?: Domain): Expr[][] => a.map((row) => row.map((x) => elem(x, K)));
+type DenseInput = DDM | readonly (readonly ExprLike[])[];
+const rowsCopy = (a: DenseInput, K?: Domain): Expr[][] => ('data' in a ? a.data : a).map((row) => row.map((x) => elem(x, K)));
 
 /**
  * Interchanges the rows and columns of a dense matrix.
@@ -374,7 +376,7 @@ export function ddmIdet(aIn: ExprLike[][], K: Domain): Expr {
  * inverse; // => [[-2, 1], [3/2, -1/2]]
  * ```
  */
-export function ddmIinv(ainv: ExprLike[][], aIn: readonly (readonly ExprLike[])[], K: Domain): void {
+export function ddmIinv(ainv: (ExprLike | null)[][] | DDM, aIn: DenseInput, K: Domain): void {
   const a = rowsCopy(aIn, K);
   if (!K.isField) throw new DMDomainError('Not a field');
   const m = a.length;
@@ -384,7 +386,8 @@ export function ddmIinv(ainv: ExprLike[][], aIn: readonly (readonly ExprLike[])[
   const aug = a.map((row, i) => [...row, ...Array.from({ length: n }, (_, j) => (i === j ? K.one : K.zero))]);
   const pivots = ddmIrref(aug, false, K);
   if (pivots.length !== n || pivots.some((p, i) => p !== i)) throw new DMNonInvertibleMatrixError('Matrix det == 0; not invertible.');
-  ainv.splice(0, ainv.length, ...aug.map((row) => row.slice(n)));
+  const destination = 'data' in ainv ? ainv.data : ainv;
+  destination.splice(0, destination.length, ...aug.map((row) => row.slice(n)));
 }
 
 /**
@@ -494,16 +497,18 @@ export function ddmIlu(aIn: ExprLike[][], K?: Domain): [number, number][] {
  * x; // => [[-4], [9/2]]
  * ```
  */
-export function ddmIluSolve(xIn: unknown[][], LIn: readonly (readonly ExprLike[])[], UIn: readonly (readonly ExprLike[])[], swaps: readonly (readonly [number, number])[], bIn: readonly (readonly ExprLike[])[], K?: Domain): void {
+export function ddmIluSolve(xIn: unknown[][] | DDM, LIn: DenseInput, UIn: DenseInput, swaps: readonly (readonly [number, number])[], bIn: DenseInput, K?: Domain): void {
   const o = opsOf(K);
+  const destination = 'data' in xIn ? xIn.data : xIn;
   const [L, U] = [rowsCopy(LIn, K), rowsCopy(UIn, K)];
-  const x: Expr[][] = xIn.map((): Expr[] => []);
+  const x: Expr[][] = destination.map((): Expr[] => []);
   const m = U.length;
   if (!m) return;
   const n = at(U, 0).length;
-  const m2 = bIn.length;
+  const rhs = 'data' in bIn ? bIn.data : bIn;
+  const m2 = rhs.length;
   if (!m2) throw new DMShapeError('Shape mismtch');
-  const nb = at(bIn, 0).length;
+  const nb = at(rhs, 0).length;
   if (m !== m2) throw new DMShapeError('Shape mismtch');
   if (m < n) throw new NotImplementedError('Underdetermined');
   const b = rowsCopy(bIn, K);
@@ -524,7 +529,7 @@ export function ddmIluSolve(xIn: unknown[][], LIn: readonly (readonly ExprLike[]
       let rhs = defined(at(y, i)[k]);
       for (let j = i + 1; j < n; j++) rhs = o.sub(rhs, o.mul(at(at(U, i), j), at(at(x, j), k)));
       at(x, i)[k] = o.div(rhs, Uii);
-      at(xIn, i)[k] = at(at(x, i), k);
+      at(destination, i)[k] = at(at(x, i), k);
     }
   }
 }
@@ -544,7 +549,7 @@ export function ddmIluSolve(xIn: unknown[][], LIn: readonly (readonly ExprLike[]
  * ddmBerk([[1, 2], [3, 4]], ZZ); // => [[1], [-5], [-2]]
  * ```
  */
-export function ddmBerk(MIn: readonly (readonly ExprLike[])[], K: Domain): Expr[][] {
+export function ddmBerk(MIn: DenseInput, K: Domain): Expr[][] {
   const M = rowsCopy(MIn, K);
   const m = M.length;
   if (!m) return [[K.one]];

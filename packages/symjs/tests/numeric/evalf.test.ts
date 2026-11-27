@@ -3,7 +3,7 @@
 
 // Tests of src/numeric/evalf.ts.
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as sj from '../../src';
 import { add, complexAccuracy, exp, getIntegerPart, I, mul, NoMatch, Rational, S, sqrt, symbol, symbols } from '../../src';
 import type { Expr } from '../../src';
@@ -404,4 +404,19 @@ it('retains symbolic indexed expressions during numeric evaluation', () => {
   const x = sj.symbol('x');
   const entry = new sj.IndexedBase('A').at(x);
   expect(entry.evalf().equals(entry)).toBe(true);
+});
+
+it('binds a single formal argument in SymPy argument order', () => {
+  expect(sj.lambdify(x, x.add(1))(2)).toEqual({ re: 3, im: 0 });
+  expect(sj.lambdify(x, 4)(2)).toEqual({ re: 4, im: 0 });
+  expect(() => sj.lambdify(x.add(y), x)).toThrow(SyntaxError);
+});
+
+it('rejects a concrete sum with no numerical implementation', () => {
+  const hook = vi.spyOn(impl, 'evalConcrete').mockReturnValue(undefined);
+  try {
+    expect(() => sj.lambdify(new sj.Concrete('Sum', [x, x, S.Zero, y]), [y])).toThrow(TypeError);
+  } finally {
+    hook.mockRestore();
+  }
 });

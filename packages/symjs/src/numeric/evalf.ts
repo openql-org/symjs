@@ -521,8 +521,28 @@ const isVector = (a: number | C | readonly (number | C)[]): a is readonly (numbe
  * lambdify(ex`exp(I*x)`, [x])(Math.PI).re; // => -1
  * ```
  */
-export function lambdify(ex: ExprLike, params: readonly Sym[]): (...args: (number | C | readonly (number | C)[])[]) => C {
-  const e = sympify(ex);
+export function lambdify(ex: ExprLike, params: readonly Sym[]): (...args: (number | C | readonly (number | C)[])[]) => C;
+/**
+ * Compiles an expression of a single formal parameter in SymPy argument order.
+ *
+ * @param parameter - Symbol bound to the argument of the numerical function.
+ * @param expression - Expression to evaluate.
+ * @returns The numeric function.
+ * @see SymPy `sympy.utilities.lambdify.lambdify`
+ */
+export function lambdify(parameter: Expr, expression: ExprLike): (...args: (number | C | readonly (number | C)[])[]) => C;
+export function lambdify(first: ExprLike, second?: readonly Sym[] | ExprLike): (...args: (number | C | readonly (number | C)[])[]) => C {
+  if (second === undefined) throw new TypeError('lambdify requires arguments and an expression');
+  let params: readonly Sym[];
+  let e: Expr;
+  if (typeof second !== 'object' || second instanceof Expr) {
+    if (!(first instanceof Sym)) throw new SyntaxError('expected a symbol as a formal parameter');
+    params = [first];
+    e = sympify(second);
+  } else {
+    params = second;
+    e = sympify(first);
+  }
   const index = new Map(params.map((p, i) => [p.name, i]));
   // a DeferredVector parameter X takes an array; the symbol X[k] is its k-th entry
   const vectors = new Map(params.flatMap((p, i) => (p instanceof DeferredVector ? [[p.name, i] as const] : [])));

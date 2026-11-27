@@ -689,3 +689,14 @@ it('handles integer validation, sliced palindromes and matrix graph edges', asyn
   expect(I.connectedComponents(graph)).toEqual([[0, 1, 2, 3]]);
   expect(I.stronglyConnectedComponents(graph)).toEqual([[0, 1, 2], [3]]);
 });
+
+it('converts symbolic integer bit patterns and rejects negative or symbolic values', () => {
+  expect(ibin(sj.Rational.of(5))).toEqual([1, 0, 1]);
+  expect(() => ibin(new sj.Float(-0.5))).toThrow(RangeError);
+  expect(() => ibin(new Sym('n'))).toThrow(TypeError);
+});
+
+it('rejects expression reconstruction callbacks for nested arrays', () => {
+  // @ts-expect-error Sequence flattening accepts options, while expression flattening accepts a constructor.
+  expect(() => flatten([1, [2]], () => sj.S.Zero)).toThrow(TypeError);
+});

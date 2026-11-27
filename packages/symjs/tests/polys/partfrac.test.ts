@@ -70,3 +70,9 @@ describe('apart over an extension of QQ (SymPy 1.14 values)', () => {
     for (const [e, o, want] of cases) expect(sj.str(sj.apart(sj.parse(e), x, o))).toBe(want);
   });
 });
+
+it('accepts a single algebraic extension for partial fractions', () => {
+  const expression = P('1/(x**2 - 2)');
+  const radical = sj.sqrt(2);
+  expect(apart(expression, x, { extension: radical })).toEqual(apart(expression, x, { extension: [radical] }));
+});

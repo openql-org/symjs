@@ -1522,3 +1522,13 @@ it('rejects a set used as a mapping expression or a scalar used as a superset', 
   expect(() => Sets.imageSet(x, F(x), Sets.Integers)).toThrow(TypeError);
   expect(() => Reflect.apply(Sets.isSubset, undefined, [Sets.Integers, x])).toThrow(RangeError);
 });
+
+it('accepts symbolic boolean atoms for interval openness', () => {
+  expect(Sets.interval(1, 2, sj.S.true, sj.S.false)).toEqual(I(1, 2, true, false));
+});
+
+it('accepts matrix symbols as ConditionSet variables', () => {
+  const x = sj.symbol('x');
+  const matrix = sj.MatrixSymbol('A', 2, 2);
+  expect(String(Sets.conditionSet(matrix, sj.Gt(x, 0)))).toBe('ConditionSet(A, x > 0)');
+});

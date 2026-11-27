@@ -416,7 +416,7 @@ export interface PrimeDecompOptions {
   /** The discriminant of the field. */
   dK?: Rational | bigint | number;
   /** The nilradical of ZK modulo p, if already known. */
-  radical?: Submodule;
+  radical?: Submodule | null;
 }
 
 /**

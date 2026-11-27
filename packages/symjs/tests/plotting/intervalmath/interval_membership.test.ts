@@ -100,3 +100,10 @@ expect(() => op("xor", a, 1)).toThrow();
 });
 
 void [symbol, iv, membership, op, unary, bool, item, lengthOf, iterator, nextItem, range, hashInterval, intervalLambda, Abs, acos, acosh, And, asin, asinh, atan, atanh, ceil, cos, cosh, exp, floor, imax, imin, log, log10, Or, sin, sinh, sqrt, tan, tanh];
+
+it('supports function calls and construction for the same membership class', () => {
+  const value = li.intervalMembership(true, false);
+  expect(value).toBeInstanceOf(li.intervalMembership);
+  expect([...value]).toEqual([...new li.intervalMembership(true, false)]);
+  expect(value.length).toBe(2);
+});

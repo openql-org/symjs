@@ -857,6 +857,6 @@ export const expand_trig = (e: ExprLike): Expr =>
 export const expand_complex = (e: ExprLike): Expr =>
   expand(e, { basic: false, complex: true, power_exp: false, power_base: false, log: false, mul: false, multinomial: false });
 
-impl.expand = (e) => expand(e);
+impl.expand = expand;
 impl.expandMul = expandMul;
 impl.asRealImagExpand = (e) => asRealImagExpand(e);

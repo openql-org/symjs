@@ -31,7 +31,7 @@ import { PREC, floatString, precedence, str } from '../printing/str';
 import { expand } from '../simplify/expand';
 import { cancel, fraction } from '../simplify/rational';
 import type { Domain } from './domains';
-import { EX, FractionField, groundRational, IntegerRing, PolynomialRing, QQ, RationalField, RealField, ZZ } from './domains';
+import { EX, Expression, FractionField, groundRational, IntegerRing, PolynomialRing, QQ, RationalField, RealField, ZZ } from './domains';
 import { AlgebraicField } from './domains/algebraicfield';
 import { FiniteField } from './domains/finitefield';
 import { GaussianDomain, GaussianIntegerRing, GaussianRationalField, QQ_I } from './domains/gaussiandomains';
@@ -830,8 +830,8 @@ export abstract class IPolys<P extends CompatElement<P>> {
    * @returns Their product.
    * @see SymPy `sympy.polys.compatibility.IPolys.dup_expand`
    */
-  dupExpand(polys: readonly P[]): P {
-    return polys.reduce((a, b) => a.mul(b), this.one);
+  dupExpand(polys: readonly (P | ExprLike)[]): P {
+    return polys.reduce<P>((a, b) => a.mul(b), this.one);
   }
   /**
    * Multiplies all the supplied polynomial factors.
@@ -2149,7 +2149,9 @@ export abstract class IPolys<P extends CompatElement<P>> {
    * @returns The content and factor–multiplicity pairs.
    * @see SymPy `sympy.polys.compatibility.IPolys.dmp_factor_list`
    */
-  dmpFactorList(f: P): [Expr, [P, number][]] {
+  dmpFactorList(f: P | Expression): [Expr, [P, number][]] {
+    if (this.domain === EX) throw new DomainError('factorization not supported over EX');
+    if (f instanceof Expression) return this.dmpFactorList(this.groundNew(f.ex));
     if (this.domain instanceof GaussianIntegerRing) {
       const K = this.domain;
       const [c, factors] = Poly.from(f.asExpr(), this.symbols, { domain: QQ_I }).factorList();
@@ -2188,7 +2190,7 @@ export abstract class IPolys<P extends CompatElement<P>> {
    * @returns The coefficient and factor–multiplicity pairs.
    * @see SymPy `sympy.polys.compatibility.IPolys.dup_factor_list`
    */
-  dupFactorList(f: P): [Expr, [P, number][]] {
+  dupFactorList(f: P | Expression): [Expr, [P, number][]] {
     return this.dmpFactorList(f);
   }
   /**

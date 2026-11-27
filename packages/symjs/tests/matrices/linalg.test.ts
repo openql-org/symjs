@@ -808,3 +808,11 @@ it('computes Fourier eigenspaces in even and odd coordinates', () => {
   const asymmetric = Matrix.diag(I, 1, 2, 3, 4);
   expect(L.eigenvects(asymmetric)).toHaveLength(5);
 });
+
+it('solves systems using Bird determinants', () => {
+  for (const matrix of [Matrix.eye(0), M([[2, 1], [1, 2]]), M([[2, 1, 3], [0, 3, 1], [1, 0, 1]])]) {
+    const rhs = Matrix.eye(matrix.rows);
+    expect(L.cramerSolve(matrix, rhs, { detMethod: 'bird' }).equals(L.cramerSolve(matrix, rhs))).toBe(true);
+  }
+  expect(() => L.cramerSolve(M([[1, 2]]), M([[3]]), { detMethod: 'bird' })).toThrow(sj.DMShapeError);
+});

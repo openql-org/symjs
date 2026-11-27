@@ -21,3 +21,10 @@ it('computes exact Cauchy and Mignotte bounds over ZZ and QQ', () => {
   expect(() => dupCauchyUpperBound([x,1],QQ)).toThrow('unexpected type');
   expect(() => dupMignotteSepBoundSquared([x,0,1],QQ)).toThrow('unexpected type');
 });
+
+it('uses the coefficient domain when converting native elements', () => {
+  expect(String(dupCauchyUpperBound([QQ.new(1, 2), QQ.new(1)], QQ))).toBe('3');
+  for (const bound of [dupCauchyUpperBound, dupCauchyLowerBound]) {
+    expect(() => bound([ZZ_I.new(1, 0), ZZ_I.new(1, 0)], ZZ_I)).toThrow(DomainError);
+  }
+});

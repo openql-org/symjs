@@ -1985,3 +1985,16 @@ it('factors a noncommutative indexed base as a single operator', () => {
   const x = new Sym('x');
   expect(sj.factorNc(base.add(x.mul(base))).equals(x.add(1).mul(base))).toBe(true);
 });
+
+it('evaluates successive generators and accepts root isolation options', () => {
+  const p = sj.Poly.from(x.add(y), [x, y]);
+  expect(p.eval([])).toBe(p);
+  expect(String(p.eval([2, 3]))).toBe('5');
+  expect(() => p.eval([1, 2, 3])).toThrow(RangeError);
+  const square = sj.Poly.from(x.pow(2), [x]);
+  expect(() => square.refineRoot(-1, 1, { checkSqf: true })).toThrow(sj.PolynomialError);
+  const q = sj.Poly.from(x.pow(2).sub(2), [x]);
+  const eps = sj.Rational.of(1, 10);
+  expect(q.intervals(undefined, { eps })).toEqual(q.intervals(eps));
+  expect(q.refineRoot(1, 2, { steps: 2, checkSqf: true })).toEqual(q.refineRoot(1, 2, undefined, 2));
+});

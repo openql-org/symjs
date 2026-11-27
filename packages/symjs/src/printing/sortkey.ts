@@ -273,19 +273,18 @@ function monomialKey(order: string, m: number[]): NumKey {
  * ```
  */
 export function asOrderedTerms(e: Expr, order?: TermOrder): Expr[] {
+  const all = isAddLike(e) ? e.args : [e];
+  const orders = all.filter((t) => t instanceof Order);
+  if (orders.length) {
+    const monomialOrder = order?.replace(/^rev-/, '');
+    return [...lexOrder(all.filter((t) => !(t instanceof Order)), monomialOrder).reverse(), ...lexOrder(orders, monomialOrder).reverse()];
+  }
   if (order !== undefined) {
     const reverse = order.startsWith('rev-');
     const sorted = lexOrder(isAddLike(e) ? e.args : [e], reverse ? order.slice(4) : order);
     return reverse ? sorted.reverse() : sorted;
   }
   // a MatAdd splits into its terms like an Add (SymPy MatAdd derives from Add)
-  const all = isAddLike(e) ? e.args : [e];
-  const orders = all.filter((t) => t instanceof Order);
-  if (orders.length > 0) {
-    // SymPy: with Order terms, the other terms are sorted in reverse (ascending degree) and O comes last
-    const rest = all.filter((t) => !(t instanceof Order));
-    return [...lexOrder(rest).reverse(), ...orders];
-  }
   const terms = all;
   // Special case: Add(positive Number, Mul(negative Number, expr)) keeps the number first (1 - x**2)
   if (terms.length === 2) {

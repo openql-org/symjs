@@ -25,8 +25,9 @@ function isPolyLike(a: unknown): a is { asExpr(): Expr; gens: readonly Expr[] } 
  * unchanged(sin, ex`x`); // => True
  * ```
  */
-export function unchanged<A extends unknown[]>(func: (...args: A) => Expr, ...args: A): boolean {
+export function unchanged<const A extends unknown[]>(func: (...args: NoInfer<A>) => unknown, ...args: A): boolean {
   const result = func(...args);
+  if (!(result instanceof Expr)) return false;
   const name = func.name.replace(/Node$/, '');
   const relationNames: Readonly<Record<string, string>> = { Eq: 'Equality', Ne: 'Unequality', Lt: 'StrictLessThan', Le: 'LessThan', Gt: 'StrictGreaterThan', Ge: 'GreaterThan' };
   if (sympyClassName(result).toLowerCase() !== (relationNames[name] ?? name).toLowerCase()) return false;

@@ -5,7 +5,7 @@
 // function. Expected values are SymPy 1.14's.
 
 import { describe, expect, it } from 'vitest';
-import { FiniteSet, Interval, Matrix, Poly, ex, sstr, symbols } from '../../src';
+import { FiniteSet, Interval, Matrix, Permutation, Poly, ex, sstr, symbols } from '../../src';
 
 const [x] = symbols('x');
 const s = (v: unknown): string => sstr(v as never);
@@ -56,4 +56,15 @@ it('dispatches numeric modular inverses and polynomial inverses', () => {
   expect(String(ex`2`.invert(ex`x + 1`))).toBe('1/2');
   expect(String(ex`2`.invert(Poly.from(ex`x + 1`, [x])))).toBe('1/2');
   expect(String(x.invert(ex`x + 1`))).toBe('-1');
+});
+
+it('inverts symbols, permutations and modular expressions', () => {
+  expect(s(x.invert())).toBe('~x');
+  const cycle = new Permutation([1, 2, 0]);
+  expect(cycle.invert()).toEqual(cycle.inverse());
+  expect(() => Reflect.apply(Reflect.get(x, 'invert'), ex`1 + x`, [])).toThrow(TypeError);
+});
+
+it('returns the distinct atoms of a sum', () => {
+  expect([...x.add(1).atoms()].map(String).sort()).toEqual(['1', 'x']);
 });

@@ -14,7 +14,7 @@
  * order, global or local.
  */
 
-import { Add, Float, Mul, Pow, Rational, type Expr } from '../core/nodes';
+import { Add, Float, Mul, Pow, Rational, type Expr, type ExprLike } from '../core/nodes';
 import { add, mul, pow, sympify } from '../core/ops';
 import { at, defined, first } from '../core/guard';
 import { type Domain, domainArith } from './domains';
@@ -345,7 +345,7 @@ function polyDict(e: Expr, gens: readonly Expr[]): [number[], Expr][] {
  * sdmFromVector([ex`x**2 + y**2`, ex`2*z`], lex, QQ).map(([monomial]) => monomial); // => [[1, 0, 0, 1], [0, 2, 0, 0], [0, 0, 2, 0]]
  * ```
  */
-export function sdmFromVector(vecIn: readonly Expr[], O: SdmOrder, K: Domain, opts: { gens?: readonly Expr[] } = {}): SdmTerm[] {
+export function sdmFromVector(vecIn: readonly ExprLike[], O: SdmOrder, K: Domain, opts: { gens?: readonly Expr[] } = {}): SdmTerm[] {
   const vec = vecIn.map((v) => expand(sympify(v)));
   const gens = opts.gens ?? vectorGens(vec);
   const dic = new Map<SdmMonomial, unknown>();

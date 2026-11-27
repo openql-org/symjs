@@ -8,6 +8,8 @@
  * module augmentation would otherwise resolve to the augmented module's export of the same name.
  */
 
+import { Permutation } from '../combinatorics/permutations';
+import { notFn } from '../logic/boolalg';
 import { getn as fn_getn } from '../calculus';
 import { atoms as fn_atoms, dummyEq as fn_dummyEq, hasFree as fn_hasFree, hasXfree as fn_hasXfree, rcall as fn_rcall } from '../core/methods';
 import { match as fn_match } from '../core/public';
@@ -313,6 +315,8 @@ declare module '../core/nodes' {
        * The method form of {@link invert}, with this object as the first argument.
        * @see SymPy `sympy.core.expr.Expr.invert`
        */
+      invert(this: Permutation): Permutation;
+      invert(this: Sym): Expr;
       invert(...args: Rest<typeof fn_invert>): ReturnType<typeof fn_invert>;
       /**
        * The method form of {@link isAlgebraicExpr}, with this object as the first argument.
@@ -1137,7 +1141,12 @@ defineMethods(Expr, {
   gammasimp: fn_gammasimp,
   getO: fn_getO,
   getn: fn_getn,
-  invert: (self: Expr, other: Parameters<typeof fn_invert>[1], ...gens: Expr[]) => {
+  invert: (self: Expr, other?: Parameters<typeof fn_invert>[1], ...gens: Expr[]) => {
+    if (other === undefined) {
+      if (self instanceof Permutation) return self.inverse();
+      if (self instanceof Sym) return notFn(self);
+      throw new TypeError('invert requires a modulus for this expression');
+    }
     if (isNum(self) && !(other instanceof Poly)) {
       const modulus = sympify(other);
       if (modulus.isNumber) return modInverse(self, modulus);

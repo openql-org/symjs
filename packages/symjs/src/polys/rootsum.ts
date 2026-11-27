@@ -328,7 +328,7 @@ export function apartList(fIn: ExprLike, x: Sym): [Expr, Poly, PartfracTerm[], S
  * assemblePartfracList(apartList(ex`(2*x**3 - 2*x)/(x - 1)**2`, x)); // => 2*x + 4 + 4/(x - 1)
  * ```
  */
-export function assemblePartfracList(list: [Expr, Poly, PartfracTerm[], Sym]): Expr {
+export function assemblePartfracList(list: [ExprLike, Poly, PartfracTerm[], Sym]): Expr {
   const [common, polyPart, terms, w] = list;
   const parts: Expr[] = [polyPart.asExpr()];
   for (const [r, nf, df, ex] of terms) {

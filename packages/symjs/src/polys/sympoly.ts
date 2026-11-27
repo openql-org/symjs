@@ -74,6 +74,8 @@ export interface PolyConstructionOptions extends PolynomialDomainOptions {
 }
 /** Options of Poly.intervals: the real bounds of the roots and the fast refinement of SymPy. */
 export interface IntervalsOptions {
+  /** Maximum width of an isolating interval. */
+  eps?: Rational;
   inf?: Rational;
   sup?: Rational;
   fast?: boolean;
@@ -1529,7 +1531,13 @@ export class Poly {
    * @throws DomainError when the evaluation point is incompatible with the coefficient domain.
    * @see SymPy `sympy.polys.polytools.Poly.eval`
    */
-  eval(a: ExprLike, gen?: Expr, auto = true): Expr | Poly {
+  eval(a: ExprLike | readonly ExprLike[], gen?: Expr, auto = true): Expr | Poly {
+    if (typeof a === 'object' && !(a instanceof Expr)) {
+      if (a.length > this.gens.length) throw new RangeError('too many values for polynomial evaluation');
+      if (a.length === 0) return this;
+      const result = this.eval(first(a), first(this.gens), auto);
+      return result instanceof Poly ? result.eval(a.slice(1), undefined, auto) : result;
+    }
     const g = gen ?? first(this.gens);
     const p = this.finiteModulus;
     let value=p===undefined?sympify(a):finiteCoefficient(sympify(a),p,this.finiteSymmetric);
@@ -1697,7 +1705,8 @@ export class Poly {
    * @see SymPy `sympy.polys.polytools.Poly.intervals`
    */
   intervals(eps: Rational | undefined, opts: IntervalsOptions & { all: true }): [[[Rational, Rational], number][], [[Expr, Expr], number][]];
-  intervals(eps?: Rational, opts: IntervalsOptions & { all?: boolean } = {}): [[Rational, Rational], number][] | [[[Rational, Rational], number][], [[Expr, Expr], number][]] {
+  intervals(tolerance?: Rational, opts: IntervalsOptions & { all?: boolean } = {}): [[Rational, Rational], number][] | [[[Rational, Rational], number][], [[Expr, Expr], number][]] {
+    const eps = tolerance ?? opts.eps;
     if(this.finiteModulus!==undefined)throw new DomainError('isolation of roots not supported over finite domains');
     if (eps !== undefined && !eps.isPositive) throw new RangeError("'eps' must be a positive rational");
     if (this.isGround) return opts.all ? [[], []] : [];
@@ -1725,11 +1734,14 @@ export class Poly {
    * @throws RangeError when the requested tolerance is not a positive rational.
    * @see SymPy `sympy.polys.polytools.Poly.refine_root`
    */
-  refineRoot(s: Rational, t: Rational, eps?: Rational, steps?: number, fast = false): [Rational, Rational] {
-    if(this.finiteModulus!==undefined)throw new DomainError('real root refinement not supported over finite domains');
-    if (eps !== undefined && !eps.isPositive) throw new RangeError("'eps' must be a positive rational");
-    // SymPy refines the polynomial itself (check_sqf=False), one step when neither eps nor steps is given
-    return refineRealRoot(this.denseInts(), s, t, { eps, steps: steps ?? (eps === undefined ? 1 : undefined), fast });
+  refineRoot(s: ExprLike, t: ExprLike, eps?: Rational | { eps?: Rational; steps?: number; fast?: boolean; checkSqf?: boolean }, steps?: number, fast = false): [Rational, Rational] {
+    if (this.finiteModulus !== undefined) throw new DomainError('real root refinement not supported over finite domains');
+    const options = eps instanceof Rational || eps === undefined ? { eps, steps, fast } : eps;
+    if (options.checkSqf && !this.isSqf) throw new PolynomialError('only square-free polynomials supported');
+    if (options.eps !== undefined && !options.eps.isPositive) throw new RangeError("'eps' must be a positive rational");
+    return refineRealRoot(this.denseInts(), asRational(sympify(s), 'left endpoint'), asRational(sympify(t), 'right endpoint'), {
+      eps: options.eps, steps: options.steps ?? (options.eps === undefined ? 1 : undefined), fast: options.fast,
+    });
   }
 
   /**

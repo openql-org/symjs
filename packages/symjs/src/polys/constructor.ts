@@ -162,7 +162,7 @@ export interface ConstructDomainOptions {
   /** Prefer a field: QQ over ZZ, K(x) over K[x]. */
   field?: boolean;
   /** Make algebraic coefficients elements of an algebraic field. */
-  extension?: boolean | readonly ExprLike[];
+  extension?: boolean | readonly ExprLike[] | null;
   /** Allow (true) or forbid (false) polynomial rings and fraction fields; by default allowed for independent symbols. */
   composite?: boolean;
 }

@@ -213,3 +213,8 @@ it('checks integer exponents and derivative orders at the public boundary', () =
   expect(() => f.diff(Number.NaN, 0)).toThrow(TypeError);
   expect(() => f.diff(1, Number.NaN)).toThrow(TypeError);
 });
+
+it('constructs the defining polynomial from a sparse power map', () => {
+  const element = new ANP(1, new Map([[2, QQ.new(1)], [0, QQ.new(1)]]), QQ);
+  expect(element.modToList().map(String)).toEqual(['1', '0', '1']);
+});

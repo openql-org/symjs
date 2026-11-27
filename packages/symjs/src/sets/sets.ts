@@ -704,9 +704,9 @@ export class Interval extends SetExpr {
 }
 
 /** Interval(a, b) with open ends; empty or degenerate intervals simplify. */
-export function interval(aIn: ExprLike, bIn: ExprLike, leftOpenIn = false, rightOpenIn = false): SetExpr {
-  let leftOpen = leftOpenIn;
-  let rightOpen = rightOpenIn;
+export function interval(aIn: ExprLike, bIn: ExprLike, leftOpenIn: boolean | Expr = false, rightOpenIn: boolean | Expr = false): SetExpr {
+  let leftOpen = leftOpenIn instanceof BoolAtom ? leftOpenIn.value : leftOpenIn;
+  let rightOpen = rightOpenIn instanceof BoolAtom ? rightOpenIn.value : rightOpenIn;
   const a = sympify(aIn);
   const b = sympify(bIn);
   if (isReal(a) === false || isReal(b) === false || isReal(add(b, neg(a))) === false) throw new RangeError('Interval endpoints must be extended real');

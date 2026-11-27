@@ -359,3 +359,7 @@ it('reduces a symbolic argument by its assumptions first (SymPy a % m)', () => {
   expect(isNthpowResidue(8n, 3, 7)).toBe(true);
   expect(() => isNthpowResidue(new Sym('plain151'), 3, 2)).toThrow();
 });
+
+it('accepts the positional smallest-root flag', () => {
+  expect(primitiveRoot(17, false)).toBe(primitiveRoot(17, { smallest: false }));
+});

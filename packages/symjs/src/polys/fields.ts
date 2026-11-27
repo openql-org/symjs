@@ -125,8 +125,8 @@ export class FracField {
    * @throws RangeError when the element belongs to a different field.
    * @see SymPy `sympy.polys.fields.FracField.index`
    */
-  index(gen: FracElement): number {
-    if (!this.isElement(gen)) throw new RangeError('expected an element of this field');
+  index(gen: unknown): number {
+    if (!(gen instanceof FracElement && this.equals(gen.field))) throw new RangeError('expected an element of this field');
     return this.ring.index(gen.toPoly());
   }
   /**

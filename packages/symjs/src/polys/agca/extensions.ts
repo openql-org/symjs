@@ -612,7 +612,7 @@ export class FiniteExtension {
 class ExtensionDomain extends Domain {
   readonly ground = 'EX' as const;
   readonly isField: boolean;
-  override readonly symbols: readonly Sym[];
+  override readonly symbols: readonly Expr[];
   constructor(readonly extension: FiniteExtension) {
     super();
     this.isField = extension.isField;

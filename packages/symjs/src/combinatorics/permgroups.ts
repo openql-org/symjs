@@ -1522,12 +1522,13 @@ export class PermutationGroupNode extends ExtensionExpr {
    * @returns Whether the object is subgroup.
    * @see SymPy `sympy.combinatorics.perm_groups.PermutationGroup.is_subgroup`
    */
-  isSubgroup(G: PermutationGroupNode | SymmetricPermutationGroupNode, strict = true): boolean {
+  isSubgroup(G: PermutationGroupNode | SymmetricPermutationGroupNode, strict: boolean | 0 | 1 = true): boolean {
     if (G instanceof SymmetricPermutationGroupNode) return this.degree === G.degree;
     if (this.equals0(G) || at(this.generators, 0).size === 0) return true;
     if (G.order() % this.order() !== 0n) return false;
-    if (!(this.degree === G.degree || (this.degree < G.degree && !strict))) return false;
-    return this.generators.every((g) => G.contains(g, strict));
+    const exactDegree = Boolean(strict);
+    if (!(this.degree === G.degree || (this.degree < G.degree && !exactDegree))) return false;
+    return this.generators.every((g) => G.contains(g, exactDegree));
   }
 
   /** Structural equality (SymPy ==). */

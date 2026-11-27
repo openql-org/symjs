@@ -12,7 +12,7 @@
  * sparse PolyRing and FracField over the coefficient domain.
  */
 
-import type { Expr, ExprLike, Sym } from '../../core/nodes';
+import type { Expr, ExprLike } from '../../core/nodes';
 import { sympify } from '../../core/ops';
 import { str } from '../../printing/str';
 import { CoercionFailed, Domain, domainHooks, type GeneratorDomain } from '../domains';
@@ -24,18 +24,18 @@ import { PolyRing } from '../rings';
 abstract class CompositeDomain extends Domain {
   readonly ground;
   /** The generators (SymPy symbols). */
-  override readonly symbols: readonly Sym[];
+  override readonly symbols: readonly Expr[];
   constructor(
     /** The coefficient domain (SymPy domain). */
     readonly domain: Domain,
-    symbols: readonly Sym[],
+    symbols: readonly Expr[],
   ) {
     super();
     this.ground = domain.ground;
     this.symbols = symbols;
   }
   /** The generators over the coefficient domain. */
-  get gens(): readonly Sym[] {
+  get gens(): readonly Expr[] {
     return this.symbols;
   }
   /** The coefficient domain (SymPy dom). */
@@ -75,7 +75,7 @@ abstract class CompositeDomain extends Domain {
   override characteristic(): bigint {
     return this.domain.characteristic();
   }
-  override inject(...symbols: Sym[]): GeneratorDomain {
+  override inject(...symbols: Expr[]): GeneratorDomain {
     if (symbols.some((s) => this.symbols.some((t) => t.key === s.key))) throw new GeneratorsError(`common generators in (${this.symbols.map((g) => str(g)).join(', ')}) and (${symbols.map((g) => str(g)).join(', ')})`);
     return this.recompose(this.domain, [...this.symbols, ...symbols]);
   }
@@ -84,10 +84,10 @@ abstract class CompositeDomain extends Domain {
     const K = this.domain.drop(...symbols);
     return rest.length ? this.recompose(K, rest) : K;
   }
-  protected override get compositeParts(): readonly [Domain, readonly Sym[]] {
+  protected override get compositeParts(): readonly [Domain, readonly Expr[]] {
     return [this.domain, this.symbols];
   }
-  protected abstract override recompose(K: Domain, symbols: readonly Sym[]): GeneratorDomain;
+  protected abstract override recompose(K: Domain, symbols: readonly Expr[]): GeneratorDomain;
 }
 
 /** K[x, ...] over a non-ground coefficient domain (SymPy PolynomialRing). */
@@ -95,7 +95,7 @@ export class CompositePolynomialRing extends CompositeDomain {
   readonly isField = false;
   protected readonly brackets = ['[', ']'] as const;
   private readonly ring: PolyRing;
-  constructor(domain: Domain, symbols: readonly Sym[]) {
+  constructor(domain: Domain, symbols: readonly Expr[]) {
     super(domain, symbols);
     this.ring = new PolyRing([...symbols], domain);
   }
@@ -118,7 +118,7 @@ export class CompositePolynomialRing extends CompositeDomain {
     const p = this.ring.fromExpr(this.toSympy(this.convert(a)));
     return this.convert(this.domain.toSympy(this.domain.canonicalUnit(this.domain.convert(p.LC))));
   }
-  protected recompose(K: Domain, symbols: readonly Sym[]): GeneratorDomain {
+  protected recompose(K: Domain, symbols: readonly Expr[]): GeneratorDomain {
     return K.polyRing(...symbols);
   }
 }
@@ -128,7 +128,7 @@ export class CompositeFractionField extends CompositeDomain {
   readonly isField = true;
   protected readonly brackets = ['(', ')'] as const;
   private readonly field: FracField;
-  constructor(domain: Domain, symbols: readonly Sym[]) {
+  constructor(domain: Domain, symbols: readonly Expr[]) {
     super(domain, symbols);
     this.field = new FracField([...symbols], domain);
   }
@@ -144,7 +144,7 @@ export class CompositeFractionField extends CompositeDomain {
   setDomain(K: Domain): GeneratorDomain {
     return K.fracField(...this.symbols);
   }
-  protected recompose(K: Domain, symbols: readonly Sym[]): GeneratorDomain {
+  protected recompose(K: Domain, symbols: readonly Expr[]): GeneratorDomain {
     return K.fracField(...symbols);
   }
 }

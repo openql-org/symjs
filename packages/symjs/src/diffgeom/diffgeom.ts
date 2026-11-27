@@ -4,7 +4,7 @@
 /** Differential geometry on coordinate patches (SymPy 1.14 diffgeom.py). */
 import { splitSuperSub } from '../printing/conventions';
 import { Add, Mul, Pow, Expr, ExtensionExpr, Sym, Dummy, S } from '../core/nodes';
-import type { ExprLike } from '../core/nodes';
+import type { Constant, ExprLike } from '../core/nodes';
 import { Matrix } from '../matrices/matrix';
 import { ImmutableDenseNDimArray, NDimArray } from '../tensor/ndimarray';
 import { LambdaNode as Lambda } from '../core/lambda';
@@ -666,7 +666,7 @@ export class CoordinateSymbol extends Sym {
    * @returns The coordinate expressed in the requested chart when a transformation exists.
    * @see SymPy `sympy.diffgeom.diffgeom.CoordinateSymbol.rewrite`
    */
-  override rewrite(to: string | CoordSystem): Expr {
+  override rewrite(to: string | Constant | CoordSystem): Expr {
     return to instanceof CoordSystem ? to.transform(this.coordSys).get(this.index, 0) : super.rewrite(to);
   }
 }
@@ -784,6 +784,9 @@ export class Point extends ExtensionExpr {
  * ```
  */
 export class BaseScalarField extends ExtensionExpr {
+  /** Zero-based coordinate direction in the chart. */
+  readonly index: number;
+
   /**
    * Constructs an instance of `BaseScalarField`.
    *
@@ -797,15 +800,12 @@ export class BaseScalarField extends ExtensionExpr {
      * @see SymPy `sympy.diffgeom.diffgeom.BaseScalarField.coord_sys`
      */
     readonly coordSys: CoordSystem,
-    /**
-     * Zero-based coordinate direction in the chart.
-     *
-     * @see SymPy `sympy.diffgeom.diffgeom.BaseScalarField.index`
-     */
-    readonly index: number,
+    index: ExprLike,
   ) {
-    super('BaseScalarField', [coordSys, sympify(index)]);
-    at(coordSys.coordinateNames, index);
+    const coordinate = sympify(index);
+    super('BaseScalarField', [coordSys, coordinate]);
+    this.index = indexValue(coordinate);
+    at(coordSys.coordinateNames, this.index);
   }
   /**
    * Identifies the patch on which this object is defined.

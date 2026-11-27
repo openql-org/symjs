@@ -271,3 +271,9 @@ it('takes integer powers only (SymPy test_DomainMatrix_pow)', () => {
   expect(() => A.pow(Rational.of(1, 2))).toThrow(TypeError);
   expect(() => A.pow(0.5)).toThrow(TypeError);
 });
+
+it('unifies domain matrices using a trailing format option', () => {
+  const dense = A();
+  expect(dense.unify(dense.toSparse(), { fmt: 'sparse' }).map((m) => m.rep.fmt)).toEqual(['sparse', 'sparse']);
+  expect(() => dense.unify({ fmt: 'invalid' })).toThrow(RangeError);
+});

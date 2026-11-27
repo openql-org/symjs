@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { Float, Rational, S as Scalars } from '../../../src/core';
 import type { Domain } from '../../../src/polys/domains';
 import { QQ, RR, ZZ } from '../../../src/polys/domains';
-import { SDM, sdmBerk } from '../../../src/polys/matrices/sdm';
+import { SDM, sdmBerk, sdmRrefDen } from '../../../src/polys/matrices/sdm';
 import { EXRAW } from '../../../src/polys/domains/expressionrawdomain';
 import { DDM } from '../../../src/polys/matrices/ddm';
 import { DMBadInputError, DMDomainError, DMShapeError } from '../../../src/polys/matrices/exceptions';
@@ -199,4 +199,15 @@ it('preserves zero times infinity in sparse raw-expression products', () => {
   expect(String(inf.matmul(SDM.zeros([2, 2], EXRAW)))).toBe('{0: {0: nan, 1: nan}}');
   expect(String(SDM.zeros([1, 1], EXRAW).matmul(SDM.fromList([[Scalars.Infinity]], [1, 1], EXRAW)))).toBe('{0: {0: nan}}');
   expect(String(SDM.zeros([0, 1], EXRAW).matmul(SDM.zeros([1, 0], EXRAW)))).toBe('{}');
+});
+
+it('sympifies sparse numeric input before filtering zeros or selecting a pivot', () => {
+  const row = new Map([[0, 0], [1, 3]]);
+  const fromRows = SDM.fromDod(new Map([[0, row]]), [1, 2], ZZ);
+  const fromKeys = SDM.fromDok(new Map<readonly [number, number], number>([[[0, 0], 0], [[0, 1], 3]]), [1, 2], ZZ);
+  expect(s(fromRows.toList())).toBe('[[0, 3]]');
+  expect(s(fromKeys.toList())).toBe('[[0, 3]]');
+  const [, denominator, pivots] = sdmRrefDen(new Map([[0, new Map([[1, 3]])]]), ZZ);
+  expect(denominator).toEqual(q(3));
+  expect(pivots).toEqual([1]);
 });

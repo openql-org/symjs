@@ -985,3 +985,10 @@ it('round trips smoothness descriptions, factorizations and computed rows', () =
   expect(smoothnessP(new Mul([new Pow(R(4n), R(2n)), new Pow(R(2n), R(6n))]), { visual: false })).toEqual(smoothnessP(1024));
   expect(() => smoothnessP('invalid')).toThrow(RangeError);
 });
+
+it('normalizes mixed integer representations in smoothness tuples', () => {
+  const expected = [-1n, [[3n, [2n, 2n, 2n]]]];
+  expect(smoothnessP([-1, [[3, [2, 2, 2]]]], { visual: false })).toEqual(expected);
+  expect(smoothnessP([-1n, [[3, [2n, 2n, 2n]]]], { visual: false })).toEqual(expected);
+  expect(smoothnessP([-1n, [[3n, [2, 2n, 2n]]]], { visual: false })).toEqual(expected);
+});

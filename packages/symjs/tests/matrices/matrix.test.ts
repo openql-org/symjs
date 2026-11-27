@@ -124,6 +124,10 @@ describe('arithmetic', () => {
   it('powers', () => {
     expect(s(M.pow(-1))).toBe('Matrix([[-2, 1], [3/2, -1/2]])');
     expect(s(M.pow(0))).toBe('Matrix([[1, 0], [0, 1]])');
+    expect(M.pow(5, { method: 'cayley' }).equals(M.pow(5, { method: 'multiply' }))).toBe(true);
+    expect(M.pow(-2, { method: 'cayley' }).equals(M.pow(-2))).toBe(true);
+    expect(() => M.pow(Rational.of(1, 2), { method: 'multiply' })).toThrow(RangeError);
+    expect(M.equals(1)).toBe(false);
     expect(s(M.pow(3))).toBe('Matrix([[37, 54], [81, 118]])');
     // SymPy: NonSquareMatrixError
     expect(() => Matrix.row(1, 2, 3).pow(2)).toThrow(RangeError);
@@ -556,4 +560,10 @@ describe('Matrix.rref', () => {
     expect(Matrix.of([[1, 2], [2, 4]]).rref({ pivots: false }).equals(Matrix.of([[1, 2], [0, 0]]))).toBe(true);
     expect(Matrix.of([[1, 2], [2, 4]]).rref({ iszerofunc: (e) => e.equals(0), pivots: true })[1]).toEqual([0]);
   });
+});
+
+it('inserts rows at exact symbolic integer indices', () => {
+  const column = Matrix.col(1, 3);
+  expect(column.rowInsert(Rational.of(1), Matrix.col(2)).equals(Matrix.col(1, 2, 3))).toBe(true);
+  expect(() => column.rowInsert(Rational.of(1, 2), Matrix.col(2))).toThrow(RangeError);
 });

@@ -104,6 +104,8 @@ export interface TrigsimpOptions {
  * trigsimp(ex`3*tanh(x)**7 - 2/coth(x)**7`); // => tanh(x)**7
  * ```
  */
+export function trigsimp(ex: ExprLike): Expr;
+export function trigsimp(ex: ExprLike, opts?: TrigsimpOptions): Expr;
 export function trigsimp(ex: ExprLike, opts: TrigsimpOptions = {}): Expr {
   const expr = sympify(ex);
   // (SymPy Relational._eval_trigsimp: both sides)

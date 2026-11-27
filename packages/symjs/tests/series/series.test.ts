@@ -1011,3 +1011,11 @@ it('applies explicit and default expansion options in either series signature', 
   expect(series(f, x, options).equals(series(f, x, 1, 2, '-'))).toBe(true);
   expect(sj.aseries(P('1/x'), x, {}).equals(P('1/x'))).toBe(true);
 });
+
+it('expands in a composite expression and restores its order variables', () => {
+  const [x, y] = symbols('x y');
+  const sum = x.add(y);
+  expect(String(series(sj.cos(sum), sum, undefined, 4, undefined, { x0: 0 }))).toBe('1 - (x + y)**2/2 + O(x**4 + x**3*y + x**2*y**2 + x*y**3 + y**4, x, y)');
+  expect(series(x, sum)).toBe(x);
+  expect(series(sum, sum, 0, 3).equals(sum)).toBe(true);
+});

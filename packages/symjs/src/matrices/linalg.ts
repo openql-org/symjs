@@ -10,6 +10,7 @@
  */
 
 import { at, defined, expectType, first, last } from '../core/guard';
+import { DMShapeError } from '../polys/matrices/exceptions';
 import { UPoly } from '../polys/poly';
 import { isNegative, isPositive, isReal, isZero } from '../core/assumptions';
 import { toTruth, truthAnd, truthNot } from '../core/truth';
@@ -2227,10 +2228,27 @@ export function luSolve(M: Matrix, rhs: Matrix): Matrix {
   return upperTriangularSolve(U, lowerTriangularSolve(L, b));
 }
 
+/** Bird's division-free determinant, using the upper triangular transform of each iterate. */
+function birdDeterminant(matrix: Matrix): Expr {
+  if (!matrix.isSquare) throw new DMShapeError('Bird determinant requires a square matrix');
+  const n = matrix.rows;
+  if (!n) return S.One;
+  let current = matrix;
+  for (let step = 1; step < n; step++) {
+    const diagonal: Expr[] = Array.from({ length: n }, () => S.Zero);
+    for (let i = n - 2; i >= 0; i--) diagonal[i] = at(diagonal, i + 1).sub(current.get(i + 1, i + 1));
+    const upper = Matrix.fromFunction(n, n, (i, j) => i < j ? current.get(i, j) : i === j ? at(diagonal, i) : S.Zero);
+    current = upper.mul(matrix);
+  }
+  const determinant = current.get(0, 0);
+  return n % 2 ? determinant : mul(-1, determinant);
+}
+
 /**
  * Solves a square linear system using ratios of determinants.
  * @param M - The input matrix.
  * @param rhs - The right-hand side of the linear system.
+ * @param options - Select Bird’s division-free method or the default determinant.
  * @returns The resulting matrix.
  * @see SymPy `sympy.matrices.matrixbase.MatrixBase.cramer_solve`
  * @example
@@ -2239,11 +2257,12 @@ export function luSolve(M: Matrix, rhs: Matrix): Matrix {
  * cramerSolve(Matrix.of([[0, -6, 1], [0, -6, -1], [-5, -2, 3]]), Matrix.col(-30, -18, -26)).toArray(); // => [[0], [4], [-6]]
  * ```
  */
-export function cramerSolve(M: Matrix, rhs: Matrix): Matrix {
-  const d = M.det();
+export function cramerSolve(M: Matrix, rhs: Matrix, options: { detMethod?: 'bird' | 'berkowitz' } = {}): Matrix {
+  const determinant = options.detMethod === 'bird' ? birdDeterminant : (matrix: Matrix) => matrix.det();
+  const d = determinant(M);
   return Matrix.fromFunction(rhs.rows, rhs.cols, (col, sol) => {
     const Mi = M.map((e, i, j) => (j === col ? rhs.get(i, sol) : e));
-    return mul(Mi.det(), pow(d, -1));
+    return mul(determinant(Mi), pow(d, -1));
   });
 }
 

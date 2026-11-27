@@ -342,14 +342,30 @@ function singularityLocalForm(e: Expr, x: Sym, fromLeft: boolean): Expr {
  * series(ex`tan(x)`, x, 2, 3, '-'); // => tan(2) + (2 - x)*(-tan(2)**2 - 1) + (2 - x)**2*(tan(2)**3 + tan(2)) + O((x - 2)**3, (x, 2))
  * ```
  */
-export function series(ex: ExprLike, variable?: Sym | SeriesOptions, x0x: ExprLike | SeriesOptions = 0, n = 6, dir: '+' | '-' = '+', opts: { logx?: Expr; local?: boolean; algebraic?: boolean } = {}): Expr {
-  if (variable !== undefined && !(variable instanceof Sym)) {
+export function series(ex: ExprLike, variable?: Expr | SeriesOptions, x0x: ExprLike | SeriesOptions = 0, n = 6, dir: '+' | '-' = '+', opts: Pick<SeriesOptions, 'x0' | 'logx' | 'local' | 'algebraic'> = {}): Expr {
+  if (variable !== undefined && !(variable instanceof Expr)) {
     const options = variable;
     return series(ex, undefined, options.x0 ?? 0, options.n ?? n, options.dir ?? dir, { ...opts, ...options });
   }
   if (typeof x0x === 'object' && !(x0x instanceof Expr)) {
     const options = x0x;
     return series(ex, variable, options.x0 ?? 0, options.n ?? n, options.dir ?? dir, { ...opts, ...options });
+  }
+  if (opts.x0 !== undefined) {
+    const { x0, ...rest } = opts;
+    return series(ex, variable, x0, n, dir, rest);
+  }
+  if (variable instanceof Expr && !(variable instanceof Sym)) {
+    const parameter = new Dummy('s');
+    const original = sympify(ex);
+    const substituted = subs(original, [[variable, parameter]]);
+    if (!substituted.has(parameter)) return original;
+    const point = sympify(x0x);
+    const result = series(substituted, parameter, point, n, dir, opts);
+    const restore = (term: Expr): Expr => term instanceof Order
+      ? O(subs(term.expr, [[parameter, variable]]), undefined, point)
+      : subs(term, [[parameter, variable]]);
+    return result instanceof Add ? new Add(result.args.map(restore)) : restore(result);
   }
   if (!Number.isInteger(n)) throw new TypeError('Series order must be an integer');
   if (!['+', '-'].includes(dir)) throw new RangeError('Series direction must be + or -');

@@ -18,7 +18,7 @@ import type { Domain } from './domains';
 import { UnificationFailed } from './polyerrors';
 import { PythonMPQ } from './domains/pythonrational';
 
-import { dmpFromDict, dmpValidate, dmpNormal, dmpConvert, dmpGround, dmpCopy, dmpToDict, dmpZeroP, dmpOneP, dmpDegreeIn, dmpDegreeList, dmpGroundLC, dmpGroundTC, dmpGroundNth, dmpZero, dmpExclude, groundEquals } from './densebasic';
+import { dupFromRawDict, dmpFromDict, dmpValidate, dmpNormal, dmpConvert, dmpGround, dmpCopy, dmpToDict, dmpZeroP, dmpOneP, dmpDegreeIn, dmpDegreeList, dmpGroundLC, dmpGroundTC, dmpGroundNth, dmpZero, dmpExclude, groundEquals } from './densebasic';
 import type { DensePoly } from './densebasic';
 import { dmpAbs, dmpNeg, dmpAdd, dmpSub, dmpMul, dmpSqr, dmpPow, dmpMulGround, dmpQuoGround, dmpExquoGround, dmpDiv, dmpExquo, dmpPdiv, dmpPexquo, dmpMaxNorm, dmpL1Norm } from './densearith';
 import type * as DenseTools from './densetools';
@@ -103,13 +103,13 @@ export class ANP {
    */
   constructor(
     rep: unknown,
-    mod: readonly unknown[],
+    mod: readonly unknown[] | ReadonlyMap<number, unknown>,
     /** The ground coefficient domain. @see SymPy `sympy.polys.polyclasses.ANP.dom` */
     readonly dom: Domain = QQ,
   ) {
     const conv = (a: unknown): PythonMPQ => QQ.convert(a);
     this.rep = strip(Array.isArray(rep) ? (rep as unknown[]).map(conv) : [conv(rep)]);
-    this.mod = strip(mod.map(conv));
+    this.mod = strip(('get' in mod ? dupFromRawDict(mod, dom) : mod).map(conv));
   }
   private per(rep: QP): ANP {
     return new ANP(polyDivmod(rep, this.mod)[1], this.mod, this.dom);

@@ -54,7 +54,9 @@ import { requiresPartial } from '../conventions';
 import { isFunctionClass, isUndefinedFunction } from '../../core/undef';
 import type { FunctionClassLike } from '../../core/undef';
 import { asOrderedFactors, asOrderedTerms, compareKeys, sortKey, sympyFunctionName } from '../sortkey';
-import type { Key } from '../sortkey';
+import type { Cycle } from '../../combinatorics';
+import type { Domain, FracElement, GroebnerBasis, Module, ModuleHomomorphism, ModuleImplementedIdeal, PolyElement, PolynomialRingBase, QuotientModule, QuotientRing } from '../../polys';
+import type { Key, TermOrder } from '../sortkey';
 import { PREC, floatString, permCyclic, precedence, str } from '../str';
 import { DOTS, rangePrintForm, setArgsOrdered, setClass } from '../sets';
 import { hasSymbolicBounds, isSequence, sequencePrintset } from '../sequences';
@@ -88,6 +90,8 @@ export interface PrettyOptions {
   readonly wrapLine?: boolean;
   /** Number of columns before line breaking (default 80). */
   readonly numColumns?: number;
+  /** Monomial order used to display terms of sums. */
+  readonly order?: TermOrder | 'none';
   /** Term order of sums: 'lex' (SymPy's default) or 'none' (as stored). */
   readonly orderTerms?: 'lex' | 'none';
   /** Full precision of floats: 'auto' (default: only at top level), true or false. */
@@ -98,7 +102,7 @@ export interface PrettyOptions {
    */
   readonly mulSymbol?: string;
   /** Letter of the imaginary unit in unicode mode: 'i' (default, ⅈ) or 'j' (ⅉ). */
-  readonly imaginaryUnit?: 'i' | 'j';
+  readonly imaginaryUnit?: string;
   /** Prints exponents 1/n as roots (default true); false prints x**(1/3) as a power. */
   readonly rootNotation?: boolean;
   /** Uses the single-character square root sign when unambiguous (default true). */
@@ -141,6 +145,15 @@ export type Printable =
   | MatrixLike
   | FunctionClassLike
   | PrettyTuple
+  | Cycle
+  | Domain
+  | GroebnerBasis
+  | Module
+  | ModuleHomomorphism
+  | ModuleImplementedIdeal
+  | FracElement
+  | PolyElement
+  | ReadonlySet<Printable>
   | readonly Printable[]
   | ReadonlyMap<Printable, Printable>;
 
@@ -193,6 +206,20 @@ function dictKeySortKey(k: Printable): Key | undefined {
   }
   return undefined;
 }
+
+const unicodeDomains: Readonly<Partial<Record<string, string>>> = { ZZ: 'ℤ', QQ: 'ℚ', RR: 'ℝ', CC: 'ℂ' };
+
+function sortedItems(items: Printable[]): Printable[] {
+  const keys = items.map(dictKeySortKey);
+  const sortable = keys.filter((k): k is Key => k !== undefined);
+  if (sortable.length !== keys.length) return items;
+  return sortable.map((key, i) => ({ key, i })).sort((a, b) => compareKeys(a.key, b.key)).map(({ i }) => at(items, i));
+}
+
+const isComposite = (d: Domain): d is Domain & { domain: Domain; gens: readonly Expr[]; order?: string } => 'domain' in d && 'gens' in d;
+const isOldRing = (d: Domain): d is PolynomialRingBase => 'coefficientDomain' in d;
+const isQuotientRing = (d: Domain): d is QuotientRing => 'baseIdeal' in d;
+const isQuotientModule = (m: Module): m is QuotientModule => 'killedModule' in m;
 
 /** SymPy `is_Boolean` (boolean functions and atoms; not relations or symbols). */
 function isBooleanNode(e: Expr): boolean {
@@ -310,7 +337,7 @@ const never: Parenthesize = () => false;
  */
 export class PrettyPrinter {
   /** The formatting settings for this printer. */
-  readonly settings: Required<Omit<PrettyOptions, 'mulSymbol'>> & { readonly mulSymbol: string | undefined };
+  readonly settings: Required<Omit<PrettyOptions, 'mulSymbol' | 'order' | 'imaginaryUnit'>> & { readonly order?: TermOrder | 'none'; readonly imaginaryUnit: 'i' | 'j'; readonly mulSymbol: string | undefined };
   /** SymPy `_print_level`: the nesting depth of the current `print` call. */
   private level = 0;
 
@@ -328,6 +355,7 @@ export class PrettyPrinter {
       useUnicode: options.useUnicode ?? prettyUseUnicode(),
       wrapLine: options.wrapLine ?? true,
       numColumns: options.numColumns ?? 80,
+      order: options.order,
       orderTerms: options.orderTerms ?? 'lex',
       fullPrec: options.fullPrec ?? 'auto',
       mulSymbol: options.mulSymbol,
@@ -406,7 +434,45 @@ export class PrettyPrinter {
       const special = isUndefinedFunction(e) ? undefined : names[e.functionName];
       return new PrettyForm(special ? special[this.useUnicode ? 0 : 1] : prettySymbol(e.functionName));
     }
+    if (e instanceof Set) return e.size ? this.printSeq(sortedItems([...e]), '{', '}') : new PrettyForm('set()');
+    if ('asExpr' in e) return new PrettyForm(e.toString());
+    if ('list' in e && 'isEmpty' in e) return new PrettyForm(e.toString().replace(/\)(\(\d+\))$/, ')'));
+    if ('fromSympy' in e) return this.printDomain(e);
+    if ('exprs' in e) {
+      const polys = e.exprs.map((p) => p instanceof Add ? this.printAdd(p, asOrderedTerms(p, e.order)) : this.print(p));
+      const args = [this.printSeq(polys, '[', ']', ', ', never, false), ...e.gens, 'domain=' + this.domainName(e.domain), 'order=' + e.order];
+      return PrettyForm.of(PrettyForm.of(this.printSeq(args).parens()).left('GroebnerBasis'));
+    }
+    if ('ambient' in e) {
+      if (isQuotientModule(e)) return this.print(e.base).div(this.print(e.killedModule));
+      if (e === e.ambient) return this.print(e.ring).pow(this.print(e.rank));
+      return this.printSeq(e.gens.map((g) => g.data), '<', '>');
+    }
+    if ('reduceElement' in e) return this.printSeq(e.gens, '<', '>');
+    if ('restrictDomain' in e) {
+      const matrix = this.printMatrix({ rows: e.codomain.rank, cols: e.domain.rank, get: (i, j) => at(at(e.matrix, j).data, i) });
+      matrix.baseline = Math.floor(matrix.height() / 2);
+      return PrettyForm.of(matrix.right(' : ', this.print(e.domain), ' ' + hobj('-', 2) + '> ', this.print(e.codomain)));
+    }
     throw new TypeError('pretty: cannot print this value');
+  }
+
+  private domainName(name: string): string {
+    if (!this.useUnicode) return name;
+    return unicodeDomains[name] ?? name;
+  }
+
+  private printDomain(d: Domain): PrettyForm {
+    if (isQuotientRing(d)) return this.print(d.ring).div(this.print(d.baseIdeal));
+    if (isOldRing(d) || isComposite(d)) {
+      const field = d.isField;
+      const args: Printable[] = isOldRing(d) ? [...d.symbols] : [...d.gens];
+      if (isComposite(d) && d.order && d.order !== 'lex') args.push('order=' + d.order);
+      const gens = this.printSeq(args, field ? '(' : '[', field ? ')' : ']');
+      return PrettyForm.of(gens.left(this.print(isOldRing(d) ? d.coefficientDomain : d.domain)));
+    }
+    if (this.useUnicode && 'mod' in d) return new PrettyForm(prettySymbol('ℤ_' + String(d.mod)));
+    return new PrettyForm(this.domainName(d.toString()));
   }
 
   private printExpr(e: Expr): PrettyForm {
@@ -525,17 +591,7 @@ export class PrettyPrinter {
   }
 
   private printDict(d: ReadonlyMap<Printable, Printable>): PrettyForm {
-    let entries = [...d.entries()];
-    // SymPy sorts the keys by default_sort_key (keys that are not numbers, strings or expressions keep their order)
-    const keys = entries.map(([k]) => dictKeySortKey(k));
-    const sortable = keys.filter((k): k is Key => k !== undefined);
-    if (sortable.length === keys.length) {
-      entries = sortable
-        .map((k, i) => [k, i] as const)
-        .sort((p, q) => compareKeys(p[0], q[0]))
-        .map(([, i]) => at(entries, i));
-    }
-    const items = entries.map(([k, v]) => PrettyForm.of(StringPict.next(this.print(k), ': ', this.print(v))));
+    const items = sortedItems([...d.keys()]).map((k) => PrettyForm.of(StringPict.next(this.print(k), ': ', this.print(getOrThrow(d, k)))));
     return this.printSeq(items, '{', '}');
   }
 
@@ -732,11 +788,12 @@ export class PrettyPrinter {
   // ---- arithmetic ---------------------------------------------------------
 
   private orderedTerms(e: Add): Expr[] {
-    return this.settings.orderTerms === 'none' ? [...e.args] : asOrderedTerms(e);
+    const order = this.settings.order;
+    if (order === 'none' || order === undefined && this.settings.orderTerms === 'none') return [...e.args];
+    return asOrderedTerms(e, order);
   }
 
-  private printAdd(e: Add): PrettyForm {
-    const terms = this.orderedTerms(e);
+  private printAdd(e: Add, terms = this.orderedTerms(e)): PrettyForm {
     const pforms: (PrettyForm | undefined)[] = [];
     const indices: [number, Rational][] = [];
 
@@ -802,7 +859,7 @@ export class PrettyPrinter {
       if (negone) return new PrettyForm(`-${obj.s}`, obj.baseline, obj.binding);
       return obj;
     }
-    const factors = this.settings.orderTerms === 'none' || args.length < 2 ? [...args] : asOrderedFactors(product);
+    const factors = (this.settings.order ?? this.settings.orderTerms) === 'none' || args.length < 2 ? [...args] : asOrderedFactors(product);
     const a: Expr[] = [];
     const b: Expr[] = [];
     for (const item of factors) {

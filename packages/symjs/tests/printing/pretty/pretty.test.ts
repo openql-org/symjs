@@ -1111,3 +1111,28 @@ it('prints partitions, categories and symbolic ranges', () => {
   expect(pretty(sj.Category('C'))).toBe('C');
   expect(pretty(sj.Range.of(0, sj.symbol('m')), { useUnicode: false })).toBe('Range(m)');
 });
+
+it('prints polynomial domains and modules using the selected alphabet', () => {
+  const x = sym('x');
+  const ascii = (value: Printable) => pretty(value, { useUnicode: false });
+  const unicode = (value: Printable) => pretty(value, { useUnicode: true });
+  expect(ascii(new Set([3, 1, 2]))).toBe('{1, 2, 3}');
+  expect(ascii(new Set())).toBe('set()');
+  expect(ascii(new sj.Cycle(1, 2).call(5))).toBe('(1 2)');
+  expect(unicode(sj.GF(5))).toBe('ℤ₅');
+  expect(unicode(sj.EX)).toBe('EX');
+  expect(unicode(sj.QQ.fracField(x))).toBe('ℚ(x)');
+  expect(ascii(new sj.PolynomialRing(sj.QQ, [x], 'grlex'))).toBe('QQ[x, order=grlex]');
+  const ring = new sj.PolynomialRingBase(sj.QQ, [x], 'grevlex');
+  const module = ring.freeModule(1);
+  const submodule = module.submodule([x]);
+  expect(ascii(module)).toBe('     1\nQQ[x] ');
+  expect(ascii(submodule)).toBe('<[x]>');
+  expect(ascii(new sj.QuotientModule(module, submodule))).toContain('<[x]>');
+  expect(ascii(ring.quotientRing([x]))).toContain('<x>');
+  expect(ascii(sj.homomorphism(module, module, [[0]]))).toContain('[0] : QQ[x]');
+  expect(ascii(new sj.PolyRing([x], sj.QQ).fromExpr(x))).toBe('x');
+  const basis = new sj.GroebnerBasis([x.pow(2)], [x], 'ZZ', 'lex');
+  expect(ascii(basis).split('\n')[0]?.trimStart()).toMatch(/^\/\[ 2\]/);
+  expect(ascii(new sj.GroebnerBasis([x.add(1), x], [x], 'QQ', 'lex'))).toBe('GroebnerBasis([x + 1, x], x, domain=QQ, order=lex)');
+});

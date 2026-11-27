@@ -166,3 +166,10 @@ it('checks encoded clauses against a shared real assignment using their supplied
   expect(L.satisfiable(new sj.EncodedCNF([[0]]))).toBe(false);
   expect(() => L.satisfiable(new sj.EncodedCNF([[1]], [[sj.Q.positive, 1]]))).toThrow(TypeError);
 });
+
+it('selects recursive DPLL and returns its model for the original symbols', () => {
+  expect(dict(L.satisfiable(A, { algorithm: 'dpll' }))).toBe('{A: True}');
+  expect(L.satisfiable(sj.S.false, { algorithm: 'dpll' })).toBe(false);
+  expect(L.satisfiable(And(Or(A, B), Or(Not(A), B), Or(A, Not(B)), Or(Not(A), Not(B))), { algorithm: 'dpll' })).toBe(false);
+  expect(() => plTrue('A')).toThrow(RangeError);
+});

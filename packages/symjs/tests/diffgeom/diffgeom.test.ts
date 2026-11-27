@@ -440,3 +440,7 @@ describe('connections, curvature and integral curves', () => {
     expect(() => intcurveDiffequ(dx, t, start)).toThrow(RangeError);
   });
 });
+
+it('returns the dual basis in coordinate order', () => {
+  expect(R2R.baseOneforms()).toEqual([R2R.baseOneform(0), R2R.baseOneform(1)]);
+});

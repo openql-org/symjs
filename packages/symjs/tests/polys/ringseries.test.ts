@@ -197,3 +197,10 @@ it('retains the highest Newton power sum after multiplying the logarithmic deriv
   expect(String(rs.rsNewton(f, x, 4))).toBe('8*x**4 + 4*x**2 + 2');
   expect(String(rs.rsNewton(f, x, 5))).toBe('8*x**4 + 4*x**2 + 2');
 });
+
+it('evaluates coefficient lists using successive truncated powers', () => {
+  for (const concur of [false, 0] as const) {
+    const series = rs.rsSeriesFromList(x, [3, 2, 1, 9], x, 3, { concur });
+    expect(series.toString()).toBe('x**2 + 2*x + 3');
+  }
+});
