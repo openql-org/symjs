@@ -17,6 +17,7 @@ import type { Assumptions, Expr as ExprNode, ExprLike as ExprLikeT } from './cor
 import { Add as AddNode, Float as FloatNode, Expr as ExprClass, Derivative as DerivativeNode, Dummy as DummyNode, Mul as MulNode, Piecewise as PiecewiseNode, Pow as PowNode, Sym as SymbolNode, registerHead, Rational as RationalNode, impl } from './core/nodes';
 import type { Head } from './core/nodes';
 import { expandSymbolNames as expandNames } from './core/numberutils';
+export type { AtomFilter } from './core/methods';
 import { derivative as derivativeFn } from './core/undef';
 import { piecewise as piecewiseFn } from './core/logic';
 import { add as addFn, mul as mulFn, pow as powFn, sympify as sympifyFn } from './core/ops';

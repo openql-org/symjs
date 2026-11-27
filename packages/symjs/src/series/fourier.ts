@@ -49,7 +49,7 @@ export class FourierSeries extends SeriesBase {
   /** What x is replaced with in the terms (shiftx, scalex). */
   private readonly xmap: Expr;
   /** The factor of every term (scale). */
-  private readonly factor: Expr;
+  private readonly termFactor: Expr;
   /** The constant added to the series (shift). */
   private readonly offset: Expr;
   /**
@@ -84,7 +84,7 @@ export class FourierSeries extends SeriesBase {
     this.L = mul(sub(b, a), Rational.of(1n, 2n));
     this.source = transform?.source ?? fn;
     this.xmap = transform?.xmap ?? x;
-    this.factor = transform?.factor ?? S.One;
+    this.termFactor = transform?.factor ?? S.One;
     this.offset = transform?.offset ?? S.Zero;
   }
   /**
@@ -114,7 +114,7 @@ export class FourierSeries extends SeriesBase {
         const finite = and(new Rel('Gt', n, S.NegativeInfinity), new Rel('Lt', n, S.Infinity));
         integral = piecewise(...integral.pairs.map(([value, cond]) => [value, cond === S.true ? cond : and(finite, cond)] as const));
       }
-      const term = mul(this.factor, constant, integral, trig(this.arg(n)), pow(this.L, -1));
+      const term = mul(this.termFactor, constant, integral, trig(this.arg(n)), pow(this.L, -1));
       return SeqFormula(term, [term.equals(0) ? new Dummy('k') : n, S.One, S.Infinity]);
     };
     return `FourierSeries(${print(this.fn)}, (${print(this.x)}, ${print(this.a)}, ${print(this.b)}), (${print(this.a0())}, ${print(sequence(cos))}, ${print(sequence(sin))}))`;
@@ -154,7 +154,7 @@ export class FourierSeries extends SeriesBase {
     if (!this.a.equals(other.a) || !this.b.equals(other.b)) throw new RangeError('Both series should have the same period');
     const rename = (e: Expr) => subs(e, [[other.x, this.x]]);
     if (!this.xmap.equals(rename(other.xmap))) return super.add(other);
-    const source = add(mul(this.factor, this.source), rename(mul(other.factor, other.source)));
+    const source = add(mul(this.termFactor, this.source), rename(mul(other.termFactor, other.source)));
     const offset = add(this.offset, rename(other.offset));
     if (!source.has(this.x)) return add(source, offset);
     return new FourierSeries(add(this.fn, rename(other.fn)), this.x, this.a, this.b, {
@@ -220,7 +220,7 @@ export class FourierSeries extends SeriesBase {
    */
   a0(): Expr {
     const c = simplify(mul(integrate(this.source, this.x, [this.a, this.b]), Rational.of(1n, 2n), pow(this.L, -1)));
-    return add(mul(c, this.factor), this.offset);
+    return add(mul(c, this.termFactor), this.offset);
   }
   /**
    * Obtains the cosine coefficient for a positive harmonic index.
@@ -230,7 +230,7 @@ export class FourierSeries extends SeriesBase {
    * @see SymPy `sympy.series.fourier.FourierSeries.an`
    */
   an(k: ExprLike): Expr {
-    return mul(this.coefficient(k, cos), this.factor);
+    return mul(this.coefficient(k, cos), this.termFactor);
   }
   /**
    * Obtains the sine coefficient for a positive harmonic index.
@@ -240,7 +240,7 @@ export class FourierSeries extends SeriesBase {
    * @see SymPy `sympy.series.fourier.FourierSeries.bn`
    */
   bn(k: ExprLike): Expr {
-    return mul(this.coefficient(k, sin), this.factor);
+    return mul(this.coefficient(k, sin), this.termFactor);
   }
   /** The terms of order k (k = 0 is the constant term). */
   protected override evalTerm(k: Expr): Expr {
@@ -274,7 +274,7 @@ export class FourierSeries extends SeriesBase {
     return new FourierSeries(fnew, this.x, this.a, this.b, {
       source: this.source,
       xmap: change.xmap ?? this.xmap,
-      factor: change.factor ?? this.factor,
+      factor: change.factor ?? this.termFactor,
       offset: change.offset ?? this.offset,
     });
   }
@@ -303,7 +303,7 @@ export class FourierSeries extends SeriesBase {
    */
   scale(s: ExprLike): FourierSeries {
     const v = this.independent(s);
-    return this.transformed(mul(this.fn, v), { factor: mul(this.factor, v), offset: mul(this.offset, v) });
+    return this.transformed(mul(this.fn, v), { factor: mul(this.termFactor, v), offset: mul(this.offset, v) });
   }
   /**
    * Translates the argument of the function represented by the Fourier series.

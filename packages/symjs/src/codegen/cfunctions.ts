@@ -329,8 +329,10 @@ abstract class CFunctionBase extends ExtensionExpr {
   asDummy(): Expr {
     return methods.asDummy(this);
   }
-  atoms(pred?: (a: Expr) => boolean): Expr[] {
-    return methods.atoms(this, pred);
+  atoms(predicate: (atom: Expr) => boolean): Expr[];
+  atoms(...filters: methods.AtomFilter[]): Expr[];
+  atoms(...filters: methods.AtomFilter[]): Expr[] {
+    return methods.atoms(this, ...filters);
   }
   classKey(): Key {
     return classKeyOf(this);

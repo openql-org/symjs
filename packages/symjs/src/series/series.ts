@@ -698,7 +698,7 @@ export function leadterm(ex: ExprLike, x: Sym): [Expr, Expr] {
       if (coefficient.key !== S.Zero.key) return [coefficient, best[1]];
     }
   }
-  const factors = e instanceof Mul ? e.args : [e];
+  const factors: readonly Expr[] = e instanceof Mul ? e.args : [e];
   const powers = factors.filter(irrational);
   if (powers.length === 0) {
     try {

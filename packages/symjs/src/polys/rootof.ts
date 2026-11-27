@@ -131,22 +131,22 @@ class CRootOfNode extends ExtensionExpr {
     return defined(this.numericValue(n instanceof Rational ? n.toNumber() : n));
   }
   /** The polynomial of the root, primitive over ZZ (SymPy's PurePoly). */
-  private get factor(): Factor {
+  private get rootFactor(): Factor {
     return factorOf(this.poly, this.gen);
   }
   /** The number of real roots of the polynomial (SymPy len(_reals_cache[poly])). */
   private get realCount(): number {
-    return realCountOf(this.factor);
+    return realCountOf(this.rootFactor);
   }
   /** The isolating rectangle of a non-real root (SymPy _get_interval). */
   private getInterval(): ComplexInterval {
-    const f = this.factor;
+    const f = this.rootFactor;
     const ivs = complexesCache.get(f.key) ?? getComplexes([f]).map(([u]) => u);
     return at(ivs, this.index - this.realCount);
   }
   /** Store a refined rectangle (SymPy _set_interval). */
   private setInterval(iv: ComplexInterval): void {
-    getOrThrow(complexesCache, this.factor.key)[this.index - this.realCount] = iv;
+    getOrThrow(complexesCache, this.rootFactor.key)[this.index - this.realCount] = iv;
   }
   private static readonly realIntervals = new Map<string, [Rational, Rational]>();
   /**

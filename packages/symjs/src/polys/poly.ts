@@ -832,7 +832,7 @@ function symbolicBinomialRoots(c: Expr, n: number, leading: Expr = S.One, consta
   // (a*x**3 + (a + 1)**5: (-1/a)**(1/3)*(a + 1)**(5/3), and 4*(a + b)*x**4 + 1: (-1/(4*a + 4*b))**(1/4))
   const symbolicLeading = freeSymbols(leading).size > 0;
   const fs = factorE(symbolicLeading ? constant : base);
-  const factors = fs instanceof Mul ? fs.args : fs instanceof Pow ? [fs] : [];
+  const factors: readonly Expr[] = fs instanceof Mul ? fs.args : fs instanceof Pow ? [fs] : [];
   if (factors.length) {
     const powers = factors.filter((f): f is Pow => f instanceof Pow && f.base instanceof Add && f.exp instanceof Rational && f.exp.isInteger);
     const extracted: readonly Expr[] = powers;

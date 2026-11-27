@@ -9,6 +9,12 @@
  */
 
 import { getn as fn_getn } from '../calculus';
+import { atoms as fn_atoms, dummyEq as fn_dummyEq, hasFree as fn_hasFree, hasXfree as fn_hasXfree, rcall as fn_rcall } from '../core/methods';
+import { match as fn_match } from '../core/public';
+import { replace as fn_replace } from '../core/match';
+import { factor as fn_factor } from '../polys/sympoly';
+import { basicCompare as fn_compare } from '../core/compare';
+import { isSame as fn_isSame } from '../core/methods';
 import { fdiff as fn_fdiff } from '../calculus/diff';
 import { doit as fn_doit } from '../calculus/doit';
 import { asFiniteDifference as fn_asFiniteDifference } from '../calculus/finitediff';
@@ -111,6 +117,33 @@ declare module '../core/nodes' {
       asFiniteDifference(...args: Rest<typeof fn_asFiniteDifference>): ReturnType<typeof fn_asFiniteDifference>;
   }
   interface Expr {
+      /** Compare in SymPy's canonical ordering. @see SymPy `sympy.core.basic.Basic.compare` */
+      compare(other: Expr): number;
+      /** Compare structure and numeric types. @see SymPy `sympy.core.basic.Basic.is_same` */
+      isSame(...args: Rest<typeof fn_isSame>): ReturnType<typeof fn_isSame>;
+      /** Evaluate deferred operations in the expression. @see SymPy `sympy.core.basic.Basic.doit` */
+      doit(): import('../integrals/transforms/base').TransformResult;
+      /** Collect atoms, optionally filtered by type. @see SymPy `sympy.core.basic.Basic.atoms` */
+      atoms(predicate: (atom: Expr) => boolean): Iterable<Expr | number>;
+      atoms(...args: Rest<typeof fn_atoms>): Iterable<Expr | number>;
+      /** Match a wildcard pattern. @see SymPy `sympy.core.basic.Basic.match` */
+      match(...args: Rest<typeof fn_match>): ReturnType<typeof fn_match>;
+      /** Match this pattern against another expression. @see SymPy `sympy.core.basic.Basic.matches` */
+      matches(expr: import('../core/nodes').ExprLike): Map<Expr, Expr> | import('../core/truth').NoMatchResult;
+      /** Factor the expression. @see SymPy `sympy.core.expr.Expr.factor` */
+      factor(...args: Rest<typeof fn_factor>): ReturnType<typeof fn_factor>;
+      /** Rename bound variables without capture. @see SymPy `sympy.core.basic.Basic.as_dummy` */
+      asDummy(...args: Rest<typeof fn_asDummy>): ReturnType<typeof fn_asDummy>;
+      /** Compare up to dummy-variable renaming. @see SymPy `sympy.core.basic.Basic.dummy_eq` */
+      dummyEq(...args: Rest<typeof fn_dummyEq>): ReturnType<typeof fn_dummyEq>;
+      /** Test free occurrence. @see SymPy `sympy.core.basic.Basic.has_free` */
+      hasFree(...args: Rest<typeof fn_hasFree>): ReturnType<typeof fn_hasFree>;
+      /** Test exact free subexpressions. @see SymPy `sympy.core.basic.Basic.has_xfree` */
+      hasXfree(...args: Rest<typeof fn_hasXfree>): ReturnType<typeof fn_hasXfree>;
+      /** Recursively apply callable subexpressions. @see SymPy `sympy.core.basic.Basic.rcall` */
+      rcall(...args: Rest<typeof fn_rcall>): import('../core/nodes').ExprLike;
+      /** Replace matching subexpressions. @see SymPy `sympy.core.basic.Basic.replace` */
+      replace(...args: Rest<typeof fn_replace>): ReturnType<typeof fn_replace>;
       /**
        * The method form of {@link apart}, with this object as the first argument.
        * @see SymPy `sympy.core.expr.Expr.apart`
@@ -1048,6 +1081,19 @@ defineMethods(Derivative, {
   asFiniteDifference: fn_asFiniteDifference,
 });
 defineMethods(Expr, {
+  compare: fn_compare,
+  isSame: fn_isSame,
+  doit: fn_doit,
+  atoms: (self: Expr, ...filters: Rest<typeof fn_atoms>) => new Set(fn_atoms(self, ...filters)),
+  match: fn_match,
+  matches: fn_matches,
+  factor: fn_factor,
+  asDummy: fn_asDummy,
+  dummyEq: fn_dummyEq,
+  hasFree: fn_hasFree,
+  hasXfree: fn_hasXfree,
+  rcall: fn_rcall,
+  replace: fn_replace,
   apart: fn_apart,
   argsCnc: fn_argsCnc,
   asBaseExp: fn_asBaseExp,

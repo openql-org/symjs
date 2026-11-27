@@ -18,6 +18,7 @@ import { Eq, piecewise } from './logic';
 import { iterArgs, traversalArgs } from './containers';
 import { SubsNode } from './subsnode';
 import { BasicNode } from './basic';
+import { SymFunction } from './undef';
 import { Indexed } from './indexed';
 import { at, getOrThrow } from './guard';
 import { ordered } from './match';
@@ -976,13 +977,16 @@ export function asNumerDenom(eIn: ExprLike): [Expr, Expr] {
   return [e, S.One];
 }
 
+/** A constructor, representative atom, or a predicate selecting atomic leaves. */
+export type AtomFilter = Expr | ((a: Expr) => unknown) | { readonly prototype: Expr } | typeof SymFunction | undefined;
+
 /**
  * Atoms of the expression, optionally filtered by a predicate.
  *
  * @remarks
  * For `(1 + x + 2*sin(y + I*pi)).atoms()`, SymPy displays `{1, 2, pi, y, x, I}`.
  * @param eIn - The input expression.
- * @param pred - The predicate that selects matching expressions.
+ * @param predicate - The predicate that selects matching expressions.
  * @returns The distinct matching atoms.
  * @see SymPy `sympy.core.basic.Basic.atoms`
  * @example
@@ -992,14 +996,26 @@ export function asNumerDenom(eIn: ExprLike): [Expr, Expr] {
  * atoms(ex`x + 2*sin(y + I*pi) + 1`); // => [1, x, 2, y, I, pi]
  * ```
  */
-export function atoms(eIn: ExprLike, pred: (a: Expr) => boolean = () => true): Expr[] {
+export function atoms(eIn: ExprLike, predicate: (atom: Expr) => boolean): Expr[];
+/** Collect atoms selected by constructors or representative instances; without filters, collect leaves. */
+export function atoms(eIn: ExprLike, ...filters: AtomFilter[]): Expr[];
+export function atoms(eIn: ExprLike, ...filters: AtomFilter[]): Expr[] {
   const e = sympify(eIn);
   const out = new Map<string, Expr>();
-  const go = (x: Expr) => {
-    if (x.args.length === 0) {
-      if (pred(x)) out.set(x.key, x);
-      return;
+  const accepts = (x: Expr, filter: AtomFilter): boolean => {
+    if (filter === undefined) return x.args.length === 0;
+    if (filter instanceof Expr) {
+      if (filter instanceof Rational && filter.isInteger) return x instanceof Rational && x.isInteger;
+      if (filter instanceof Constant) return x instanceof Constant && x.name === filter.name;
+      return Object.getPrototypeOf(filter).isPrototypeOf(x);
     }
+    if (typeof filter !== 'function') throw new TypeError('atoms requires a type, representative atom or predicate');
+    if (filter === SymFunction) return x instanceof Fn || x instanceof UndefFn;
+    if (filter.prototype instanceof Expr || filter.prototype === Expr.prototype || Object.hasOwn(filter, Symbol.hasInstance)) return x instanceof filter;
+    return x.args.length === 0 && Reflect.apply(filter, undefined, [x]) === true;
+  };
+  const go = (x: Expr) => {
+    if (filters.length ? filters.some(filter => accepts(x, filter)) : x.args.length === 0) out.set(x.key, x);
     x.args.forEach(go);
   };
   go(e);
@@ -1200,11 +1216,11 @@ export function asTwoTerms(eIn: ExprLike): [Expr, Expr] {
  * hasXfree(ex`x + 1`, [ex`x`]); // => True
  * ```
  */
-export function hasXfree(eIn: ExprLike, items: readonly Expr[]): boolean {
+export function hasXfree(eIn: ExprLike, items: readonly Expr[] | ReadonlySet<Expr>): boolean {
   const e = sympify(eIn);
-  const keys = new Set(items.map((i) => i.key));
-  const go = (x: Expr): boolean => keys.has(x.key) || x.args.some(go);
-  return go(e);
+  const keys = new Set([...items].map((i) => i.key));
+  for (const node of iterFreeArgs(e)) if (keys.has(node.key)) return true;
+  return false;
 }
 
 /**

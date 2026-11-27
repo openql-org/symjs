@@ -26,8 +26,8 @@ import { match as matchExpr } from '../core/public';
 import type { NoMatchResult } from '../core/truth';
 import type { Assumption } from '../core/refine';
 import { refine as refineExpr } from '../core/refine';
-import { LambdaNode } from '../core/lambda';
-import { rebuild, xreplace as xreplaceExpr } from '../core/traverse';
+import { rcall as rcallExpr, type AtomFilter } from '../core/methods';
+import { xreplace as xreplaceExpr } from '../core/traverse';
 import { isHypergeometric as isHypergeometricExpr } from '../simplify/gammasimp';
 import type { EvalfOptions, ExprLike, NumericValues, Substitution } from '../core/nodes';
 import { BoolAtom, Derivative, Expr, ExtensionExpr, Integral, Rational, Rel, S, UndefFn, compareExpr } from '../core/nodes';
@@ -831,12 +831,14 @@ export abstract class NDimArray extends ExtensionExpr {
   /**
    * Collects atomic subexpressions of the elements that satisfy the optional predicate.
    *
-   * @param pred - Predicate applied to expression nodes.
+   * @param predicate - Predicate applied to expression nodes.
    * @returns The matching atoms.
    * @see SymPy `sympy.tensor.array.dense_ndim_array.ImmutableDenseNDimArray.atoms`
    */
-  atoms(pred?: (a: Expr) => boolean): Expr[] {
-    return atomsExpr(this, pred);
+  atoms(predicate: (atom: Expr) => boolean): Expr[];
+  atoms(...filters: AtomFilter[]): Expr[];
+  atoms(...filters: AtomFilter[]): Expr[] {
+    return atomsExpr(this, ...filters);
   }
   /**
    * Provides the class component of the canonical ordering key.
@@ -1003,8 +1005,8 @@ export abstract class NDimArray extends ExtensionExpr {
    * @returns The array of transformed elements.
    * @see SymPy `sympy.tensor.array.dense_ndim_array.ImmutableDenseNDimArray.rcall`
    */
-  rcall(...args: ExprLike[]): this {
-    const call = (e: Expr): Expr => (e instanceof LambdaNode ? e.call(...args) : e.args.length ? rebuild(e, e.args.map(call)) : e);
+  rcall(...args: (ExprLike | null)[]): this {
+    const call = (e: Expr): Expr => rcallExpr(e, ...args);
     return this.applyfunc(call);
   }
   /**
