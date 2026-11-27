@@ -421,7 +421,7 @@ def test_Function():
         self.assertEqual([[a['p'] for a in args] for args, _ in table['entries']], [['0', '0'], ['0', '1']])
         self.assertEqual([value['name'] for _, value in table['entries']], ['x', 'y'])
         self.assertEqual(corpus['extraction']['reasons'], {})
-        self.assertEqual(unit.fill_tables({'args': [None]}, {0: [((object(),), 1)]}), {'reason': 'unserializable-input'})
+        self.assertEqual(unit.fill_tables({'args': [None]}, {0: [((object(),), 1)]}), {'reason': 'unserializable-input', 'detail': 'object'})
 
     def test_decorators_dependencies_and_timeouts(self):
         corpus = self.extract('''

@@ -16,7 +16,7 @@
         "completed": 18,
         "marked-slow": 2
       },
-      "seconds": 1.463,
+      "seconds": 1.982,
       "retainedModules": 0,
       "shards": [
         {
@@ -35,12 +35,15 @@
       "examined": 2636,
       "cases": 2245,
       "reasons": {
+        "Python test class sympy.assumptions.tests.test_query.test_type_extensibility.<locals>.MyType requires Python method execution": 1,
+        "Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution": 1,
+        "Python test class sympy.assumptions.tests.test_refine.test_func_args.<locals>.MyClass requires Python method execution": 1,
         "duplicate": 316,
         "marked-slow": 2,
         "marked-xfail": 25,
         "not-executed": 3,
         "not-exported-api": 32,
-        "unserializable-input": 6,
+        "unserializable-input": 3,
         "unsupported-assertion": 7
       },
       "sourceSites": 2186,
@@ -50,7 +53,7 @@
         "marked-slow": 1,
         "marked-xfail": 10
       },
-      "seconds": 29.012,
+      "seconds": 68.346,
       "retainedModules": 0,
       "shards": [
         {
@@ -60,7 +63,7 @@
         }
       ],
       "auditFile": "assumptions.audit.json",
-      "auditBytes": 79904,
+      "auditBytes": 80442,
       "modules": [
         "sympy.assumptions.tests.test_assumptions_2",
         "sympy.assumptions.tests.test_context",
@@ -93,7 +96,7 @@
         "marked-slow": 1,
         "marked-xfail": 4
       },
-      "seconds": 13.019,
+      "seconds": 26.041,
       "retainedModules": 0,
       "shards": [
         {
@@ -103,7 +106,7 @@
         }
       ],
       "auditFile": "calculus.audit.json",
-      "auditBytes": 23727,
+      "auditBytes": 24499,
       "modules": [
         "sympy.calculus.tests.test_accumulationbounds",
         "sympy.calculus.tests.test_euler",
@@ -127,7 +130,7 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 4.337,
+      "seconds": 5.216,
       "retainedModules": 0,
       "shards": [
         {
@@ -137,7 +140,7 @@
         }
       ],
       "auditFile": "categories.audit.json",
-      "auditBytes": 8809,
+      "auditBytes": 9675,
       "modules": [
         "sympy.categories.tests.test_baseclasses",
         "sympy.categories.tests.test_drawing"
@@ -152,7 +155,7 @@
       "testStatuses": {
         "completed": 10
       },
-      "seconds": 0.222,
+      "seconds": 0.262,
       "retainedModules": 0,
       "shards": [
         {
@@ -168,19 +171,22 @@
       ]
     },
     "combinatorics": {
-      "examined": 403796,
-      "cases": 2196,
+      "examined": 3540,
+      "cases": 2191,
       "reasons": {
+        "Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 8,
         "duplicate": 489,
         "marked-slow": 21,
         "marked-xfail": 6,
         "non-boolean-assertion": 6,
         "non-call-expression": 138,
-        "not-exported-api": 51,
+        "not-executed": 1,
+        "not-exported-api": 38,
         "private-api": 530,
-        "python-runtime-api": 400274,
+        "python-runtime-api": 20,
         "serialization-error": 2,
         "stateful-iterator-input": 17,
+        "test-timeout": 7,
         "unserializable-input": 14,
         "unstable-result-representation": 14,
         "unsupported-assertion": 38
@@ -188,21 +194,22 @@
       "sourceSites": 1274,
       "sourceLines": 1265,
       "testStatuses": {
-        "completed": 169,
+        "completed": 168,
         "marked-slow": 3,
-        "marked-xfail": 3
+        "marked-xfail": 3,
+        "test-timeout": 1
       },
-      "seconds": 133.942,
+      "seconds": 176.482,
       "retainedModules": 0,
       "shards": [
         {
           "file": "combinatorics.json",
-          "cases": 2196,
-          "bytes": 1355921
+          "cases": 2191,
+          "bytes": 1452893
         }
       ],
       "auditFile": "combinatorics.audit.json",
-      "auditBytes": 79520,
+      "auditBytes": 82585,
       "modules": [
         "sympy.combinatorics.tests.test_coset_table",
         "sympy.combinatorics.tests.test_fp_groups",
@@ -251,7 +258,7 @@
         "marked-slow": 3,
         "marked-xfail": 2
       },
-      "seconds": 93.55,
+      "seconds": 89.372,
       "retainedModules": 0,
       "shards": [
         {
@@ -261,7 +268,7 @@
         }
       ],
       "auditFile": "concrete.audit.json",
-      "auditBytes": 61690,
+      "auditBytes": 62584,
       "modules": [
         "sympy.concrete.tests.test_delta",
         "sympy.concrete.tests.test_gosper",
@@ -352,7 +359,7 @@
         "optional-dependency": 10,
         "test-exception:Failed": 1
       },
-      "seconds": 62.294,
+      "seconds": 119.321,
       "retainedModules": 0,
       "shards": [
         {
@@ -362,7 +369,7 @@
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 763016,
+      "auditBytes": 789058,
       "modules": [
         "sympy.core.tests.test_args",
         "sympy.core.tests.test_arit",
@@ -419,7 +426,7 @@
       "testStatuses": {
         "completed": 51
       },
-      "seconds": 3.421,
+      "seconds": 4.161,
       "retainedModules": 0,
       "shards": [
         {
@@ -446,7 +453,7 @@
       "testStatuses": {
         "completed": 24
       },
-      "seconds": 2.726,
+      "seconds": 3.028,
       "retainedModules": 0,
       "shards": [
         {
@@ -476,7 +483,7 @@
       "testStatuses": {
         "completed": 14
       },
-      "seconds": 1.733,
+      "seconds": 2.954,
       "retainedModules": 0,
       "shards": [
         {
@@ -520,7 +527,7 @@
         "marked-xfail": 8,
         "optional-dependency": 1
       },
-      "seconds": 296.369,
+      "seconds": 263.293,
       "retainedModules": 0,
       "shards": [
         {
@@ -530,7 +537,7 @@
         }
       ],
       "auditFile": "functions.audit.json",
-      "auditBytes": 339863,
+      "auditBytes": 349688,
       "modules": [
         "sympy.functions.combinatorial.tests.test_comb_factorials",
         "sympy.functions.combinatorial.tests.test_comb_numbers",
@@ -579,7 +586,7 @@
         "completed": 113,
         "marked-slow": 4
       },
-      "seconds": 11.822,
+      "seconds": 46.676,
       "retainedModules": 0,
       "shards": [
         {
@@ -589,7 +596,7 @@
         }
       ],
       "auditFile": "geometry.audit.json",
-      "auditBytes": 91168,
+      "auditBytes": 92088,
       "modules": [
         "sympy.geometry.tests.test_curve",
         "sympy.geometry.tests.test_ellipse",
@@ -614,7 +621,7 @@
       "testStatuses": {
         "completed": 32
       },
-      "seconds": 15.138,
+      "seconds": 19.763,
       "retainedModules": 0,
       "shards": [
         {
@@ -657,7 +664,7 @@
         "marked-tooslow": 1,
         "marked-xfail": 36
       },
-      "seconds": 418.804,
+      "seconds": 507.864,
       "retainedModules": 0,
       "shards": [
         {
@@ -667,7 +674,7 @@
         }
       ],
       "auditFile": "integrals.audit.json",
-      "auditBytes": 318390,
+      "auditBytes": 325695,
       "modules": [
         "sympy.integrals.tests.test_deltafunctions",
         "sympy.integrals.tests.test_failing_integrals",
@@ -699,7 +706,7 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 0.214,
+      "seconds": 0.283,
       "retainedModules": 0,
       "shards": [
         {
@@ -750,7 +757,7 @@
         "marked-xfail": 4,
         "upstream-skip": 3
       },
-      "seconds": 35.605,
+      "seconds": 123.731,
       "retainedModules": 0,
       "shards": [
         {
@@ -760,7 +767,7 @@
         }
       ],
       "auditFile": "logic.audit.json",
-      "auditBytes": 88539,
+      "auditBytes": 94965,
       "modules": [
         "sympy.logic.tests.test_boolalg",
         "sympy.logic.tests.test_dimacs",
@@ -772,6 +779,20 @@
       "examined": 7206,
       "cases": 5093,
       "reasons": {
+        "Python test class sympy.matrices.tests.test_commonmatrix.ArithmeticOnlyMatrix requires Python method execution": 36,
+        "Python test class sympy.matrices.tests.test_commonmatrix.CalculusOnlyMatrix requires Python method execution": 5,
+        "Python test class sympy.matrices.tests.test_commonmatrix.OperationsOnlyMatrix requires Python method execution": 47,
+        "Python test class sympy.matrices.tests.test_commonmatrix.PropertiesOnlyMatrix requires Python method execution": 59,
+        "Python test class sympy.matrices.tests.test_commonmatrix.ShapingOnlyMatrix requires Python method execution": 45,
+        "Python test class sympy.matrices.tests.test_commonmatrix.SpecialOnlyMatrix requires Python method execution": 19,
+        "Python test class sympy.matrices.tests.test_commonmatrix.test_non_matmul.<locals>.foo requires Python method execution": 2,
+        "Python test class sympy.matrices.tests.test_matrices.ReductionsOnlyMatrix requires Python method execution": 85,
+        "Python test class sympy.matrices.tests.test_matrices.SubspaceOnlyMatrix requires Python method execution": 11,
+        "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index1 requires Python method execution": 2,
+        "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index2 requires Python method execution": 2,
+        "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index1 requires Python method execution": 2,
+        "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution": 2,
+        "Python test class sympy.matrices.tests.test_matrixbase.test_non_matmul.<locals>.foo requires Python method execution": 2,
         "deprecated-api": 4,
         "duplicate": 637,
         "marked-slow": 52,
@@ -779,12 +800,12 @@
         "non-boolean-assertion": 10,
         "non-call-expression": 191,
         "not-executed": 32,
-        "not-exported-api": 150,
+        "not-exported-api": 147,
         "optional-dependency": 42,
         "private-api": 69,
         "python-runtime-api": 193,
         "stateful-iterator-input": 85,
-        "unserializable-input": 383,
+        "unserializable-input": 67,
         "unsupported-assertion": 246,
         "unsupported-raises": 4
       },
@@ -796,17 +817,17 @@
         "marked-xfail": 9,
         "optional-dependency": 12
       },
-      "seconds": 65.393,
+      "seconds": 193.603,
       "retainedModules": 0,
       "shards": [
         {
           "file": "matrices.json",
           "cases": 5093,
-          "bytes": 9170375
+          "bytes": 9173377
         }
       ],
       "auditFile": "matrices.audit.json",
-      "auditBytes": 331934,
+      "auditBytes": 360474,
       "modules": [
         "sympy.matrices.expressions.tests.test_adjoint",
         "sympy.matrices.expressions.tests.test_applyfunc",
@@ -878,7 +899,7 @@
         "optional-dependency": 3,
         "test-timeout": 2
       },
-      "seconds": 273.967,
+      "seconds": 347.938,
       "retainedModules": 0,
       "shards": [
         {
@@ -888,7 +909,7 @@
         }
       ],
       "auditFile": "ntheory.audit.json",
-      "auditBytes": 88439,
+      "auditBytes": 89039,
       "modules": [
         "sympy.ntheory.tests.test_bbp_pi",
         "sympy.ntheory.tests.test_continued_fraction",
@@ -929,7 +950,7 @@
         "marked-xfail": 3,
         "test-exception:RecursionError": 2
       },
-      "seconds": 20.97,
+      "seconds": 24.125,
       "retainedModules": 0,
       "shards": [
         {
@@ -939,7 +960,7 @@
         }
       ],
       "auditFile": "parsing.audit.json",
-      "auditBytes": 50611,
+      "auditBytes": 51033,
       "modules": [
         "sympy.parsing.tests.test_custom_latex",
         "sympy.parsing.tests.test_implicit_multiplication_application",
@@ -972,7 +993,7 @@
         "marked-xfail": 3,
         "optional-dependency": 32
       },
-      "seconds": 4.67,
+      "seconds": 6.134,
       "retainedModules": 0,
       "shards": [
         {
@@ -982,7 +1003,7 @@
         }
       ],
       "auditFile": "plotting.audit.json",
-      "auditBytes": 217109,
+      "auditBytes": 228534,
       "modules": [
         "sympy.plotting.intervalmath.tests.test_interval_functions",
         "sympy.plotting.intervalmath.tests.test_interval_membership",
@@ -1033,7 +1054,7 @@
         "test-exception:TypeError": 1,
         "upstream-skip": 62
       },
-      "seconds": 427.078,
+      "seconds": 299.571,
       "retainedModules": 0,
       "shards": [
         {
@@ -1043,7 +1064,7 @@
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 703377,
+      "auditBytes": 714322,
       "modules": [
         "sympy.polys.agca.tests.test_extensions",
         "sympy.polys.agca.tests.test_homomorphisms",
@@ -1150,7 +1171,7 @@
         "test-exception:NameError": 1,
         "test-timeout": 2
       },
-      "seconds": 280.761,
+      "seconds": 271.444,
       "retainedModules": 0,
       "shards": [
         {
@@ -1160,7 +1181,7 @@
         }
       ],
       "auditFile": "printing.audit.json",
-      "auditBytes": 392197,
+      "auditBytes": 408484,
       "modules": [
         "sympy.printing.pretty.tests.test_pretty",
         "sympy.printing.tests.test_conventions",
@@ -1199,7 +1220,7 @@
         "marked-xfail": 12,
         "upstream-skip": 2
       },
-      "seconds": 378.643,
+      "seconds": 258.655,
       "retainedModules": 0,
       "shards": [
         {
@@ -1209,7 +1230,7 @@
         }
       ],
       "auditFile": "series.audit.json",
-      "auditBytes": 125631,
+      "auditBytes": 129379,
       "modules": [
         "sympy.series.tests.test_approximants",
         "sympy.series.tests.test_aseries",
@@ -1250,7 +1271,7 @@
         "completed": 216,
         "marked-xfail": 8
       },
-      "seconds": 7.15,
+      "seconds": 27.061,
       "retainedModules": 0,
       "shards": [
         {
@@ -1260,7 +1281,7 @@
         }
       ],
       "auditFile": "sets.audit.json",
-      "auditBytes": 101606,
+      "auditBytes": 107912,
       "modules": [
         "sympy.sets.tests.test_conditionset",
         "sympy.sets.tests.test_contains",
@@ -1275,6 +1296,7 @@
       "examined": 2292,
       "cases": 1525,
       "reasons": {
+        "Python test class sympy.simplify.tests.test_simplify.test_polymorphism.<locals>.A requires Python method execution": 1,
         "duplicate": 76,
         "marked-slow": 103,
         "marked-tooslow": 1,
@@ -1288,7 +1310,6 @@
         "serialization-error": 1,
         "stateful-iterator-input": 83,
         "test-utility": 64,
-        "unserializable-input": 1,
         "unsupported-assertion": 22
       },
       "sourceSites": 1878,
@@ -1299,17 +1320,17 @@
         "marked-tooslow": 1,
         "marked-xfail": 17
       },
-      "seconds": 47.942,
+      "seconds": 120.381,
       "retainedModules": 0,
       "shards": [
         {
           "file": "simplify.json",
           "cases": 1525,
-          "bytes": 1207854
+          "bytes": 1209309
         }
       ],
       "auditFile": "simplify.audit.json",
-      "auditBytes": 146351,
+      "auditBytes": 146886,
       "modules": [
         "sympy.simplify.tests.test_combsimp",
         "sympy.simplify.tests.test_cse",
@@ -1361,7 +1382,7 @@
         "test-timeout": 1,
         "upstream-skip": 1
       },
-      "seconds": 856.01,
+      "seconds": 830.331,
       "retainedModules": 0,
       "shards": [
         {
@@ -1371,7 +1392,7 @@
         }
       ],
       "auditFile": "solvers.audit.json",
-      "auditBytes": 401829,
+      "auditBytes": 403559,
       "modules": [
         "sympy.solvers.diophantine.tests.test_diophantine",
         "sympy.solvers.ode.tests.test_lie_group",
@@ -1418,7 +1439,7 @@
         "optional-dependency": 10,
         "upstream-skip": 2
       },
-      "seconds": 34.76,
+      "seconds": 95.091,
       "retainedModules": 0,
       "shards": [
         {
@@ -1428,7 +1449,7 @@
         }
       ],
       "auditFile": "stats.audit.json",
-      "auditBytes": 72810,
+      "auditBytes": 73174,
       "modules": [
         "sympy.stats.tests.test_compound_rv",
         "sympy.stats.tests.test_continuous_rv",
@@ -1461,7 +1482,7 @@
       "testStatuses": {
         "completed": 50
       },
-      "seconds": 0.159,
+      "seconds": 0.207,
       "retainedModules": 0,
       "shards": [
         {
@@ -1471,7 +1492,7 @@
         }
       ],
       "auditFile": "strategies.audit.json",
-      "auditBytes": 24325,
+      "auditBytes": 24497,
       "modules": [
         "sympy.strategies.branch.tests.test_core",
         "sympy.strategies.branch.tests.test_tools",
@@ -1507,7 +1528,7 @@
         "marked-xfail": 1,
         "test-timeout": 5
       },
-      "seconds": 612.118,
+      "seconds": 638.558,
       "retainedModules": 0,
       "shards": [
         {
@@ -1517,7 +1538,7 @@
         }
       ],
       "auditFile": "tensor.audit.json",
-      "auditBytes": 196707,
+      "auditBytes": 199758,
       "modules": [
         "sympy.tensor.array.expressions.tests.test_array_expressions",
         "sympy.tensor.array.expressions.tests.test_arrayexpr_derivatives",
@@ -1561,7 +1582,7 @@
         "completed": 33,
         "test-exception:AssertionError": 2
       },
-      "seconds": 0.224,
+      "seconds": 0.28,
       "retainedModules": 0,
       "shards": [
         {
@@ -1571,7 +1592,7 @@
         }
       ],
       "auditFile": "unify.audit.json",
-      "auditBytes": 13625,
+      "auditBytes": 13809,
       "modules": [
         "sympy.unify.tests.test_rewrite",
         "sympy.unify.tests.test_sympy",
@@ -1582,19 +1603,29 @@
       "examined": 25656,
       "cases": 556,
       "reasons": {
+        "Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution": 4,
+        "Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_iterables.test_flatten.<locals>.MyOp requires Python method execution": 2,
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test1 requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test2 requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test3 requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution": 1,
+        "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 1,
         "duplicate": 6,
         "marked-skip": 3,
         "marked-slow": 5,
         "marked-xfail": 104,
         "non-call-expression": 189,
         "not-executed": 6,
-        "not-exported-api": 21259,
+        "not-exported-api": 21257,
         "optional-dependency": 134,
         "private-api": 3,
         "python-runtime-api": 3112,
         "stateful-iterator-input": 85,
         "test-utility": 2,
-        "unserializable-input": 16,
+        "unserializable-input": 4,
         "unsupported-assertion": 174,
         "unsupported-raises": 2
       },
@@ -1607,7 +1638,7 @@
         "marked-xfail": 147,
         "optional-dependency": 69
       },
-      "seconds": 39.873,
+      "seconds": 56.191,
       "retainedModules": 0,
       "shards": [
         {
@@ -1617,7 +1648,7 @@
         }
       ],
       "auditFile": "utilities.audit.json",
-      "auditBytes": 195453,
+      "auditBytes": 197518,
       "modules": [
         "sympy.utilities.tests.test_decorator",
         "sympy.utilities.tests.test_enumerative",
@@ -1645,7 +1676,7 @@
         "completed": 65,
         "marked-xfail": 2
       },
-      "seconds": 50.075,
+      "seconds": 28.917,
       "retainedModules": 0,
       "shards": [
         {
@@ -1655,7 +1686,7 @@
         }
       ],
       "auditFile": "vector.audit.json",
-      "auditBytes": 25382,
+      "auditBytes": 25987,
       "modules": [
         "sympy.vector.tests.test_coordsysrect",
         "sympy.vector.tests.test_dyadic",
@@ -2414,5 +2445,5 @@
   ],
   "timeoutSeconds": 120,
   "jobs": 2,
-  "lastRunSeconds": 62.895
+  "lastRunSeconds": 2456.494
 }

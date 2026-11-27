@@ -348,7 +348,8 @@ class Instrument(ast.NodeTransformer):
                 lhs = ast.copy_location(ast.Compare(lhs.left, [ast.In()], lhs.comparators), lhs)
                 rhs, op = ast.Constant(False), "falsy"
             else:
-                return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("unsupported-assertion"))), node), node]
+                form = "Compare:" + ",".join(type(o).__name__ for o in lhs.ops)
+                return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("unsupported-assertion"), ast.Constant(form))), node), node]
         derived = self.derived(lhs, site, op, rhs)
         if derived is not None:
             node.test = ast.copy_location(derived, node.test)
@@ -526,8 +527,8 @@ def fill_tables(record, tables):
     try:
         extract.DUMMY_IDS.clear()
         entries = {i: [[[extract.ser(x) for x in xs], extract.ser(v)] for xs, v in calls] for i, calls in tables.items()}
-    except extract.Unsupported:
-        return {"reason": "unserializable-input"}
+    except extract.Unsupported as error:
+        return {"reason": "unserializable-input", "detail": str(error)[:120]}
     args = list(record["args"])
     for i, rows in entries.items():
         args[i] = {"t": "JsTable", "entries": json_numbers(rows)}
@@ -647,8 +648,9 @@ class Capture:
         return {"module": self.module, "category": self.category, "test": self.test,
                 "line": self.sites[site]["line"], "src": self.sites[site]["src"]}
 
-    def omit(self, site, reason):
-        self.events.append((site, {**self.metadata(site), "reason": reason}))
+    def omit(self, site, reason, detail=None):
+        """An omitted site; `detail` names what was not supported (a Python type, an assertion form)."""
+        self.events.append((site, {**self.metadata(site), "reason": reason, **({} if detail is None else {"detail": detail})}))
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         if not name.startswith(".") and (delegated := delegated_call(function, args, kwargs)) is not None:
@@ -770,7 +772,9 @@ class Capture:
         except extract.PythonRuntime:
             return {"reason": "python-runtime-api"}
         except extract.Unsupported as error:
-            return {"reason": str(error) if str(error).startswith("Python test class ") else "unserializable-input"}
+            if str(error).startswith("Python test class "):
+                return {"reason": str(error)}
+            return {"reason": "unserializable-input", "detail": str(error)[:120]}
         except Exception:
             return {"reason": "serialization-error"}
 
@@ -828,7 +832,7 @@ class Capture:
 
     def finish(self, site, record, op, expected, **extra):
         if "reason" in record:
-            self.omit(site, record["reason"])
+            self.omit(site, record["reason"], record.get("detail"))
             return
         if (type(expected).__module__ or "").startswith(("_pytest.", "pytest")):
             # pytest.approx(...): an approximate comparison helper of the test runner
@@ -969,11 +973,11 @@ class Capture:
         elif not result:
             self.omit(site, "reference-assertion-failed")
         elif "reason" in record:
-            self.omit(site, record["reason"])
+            self.omit(site, record["reason"], record.get("detail"))
         elif op in ("truthy", "falsy") and not (projected is None or isinstance(projected, (bool, sympy.logic.boolalg.BooleanAtom))):
             self.omit(site, "python-runtime-api" if default_truth(projected) else "non-boolean-assertion")
         elif op == "is" and not (isinstance(rhs, type) or any(rhs is v for v in (True, False, None))):
-            self.omit(site, "unsupported-assertion")
+            self.omit(site, "unsupported-assertion", "is:" + type(rhs).__name__)
         elif projection in ("str", "repr") and python_representation(value):
             self.omit(site, "python-object-representation")
         elif projection in ("str", "repr"):
