@@ -3458,7 +3458,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_matrix:3514", () => {
+  it("test_pretty_matrix:3514", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Matrix.of([[MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(0)), rational(0), rational(0)], [rational(0), MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(1)), rational(0)], [rational(0), rational(0), MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(2))]]), { useUnicode: true, wrapLine: false }))).toBe('\u23a1v\u0307_msc_00     0         0    \u23a4\n\u23a2                            \u23a5\n\u23a2   0      v\u0307_msc_01     0    \u23a5\n\u23a2                            \u23a5\n\u23a3   0         0      v\u0307_msc_02\u23a6');
@@ -3484,7 +3484,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3549", () => {
+  it("test_pretty_ndim_arrays:3549", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3493,7 +3493,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3550", () => {
+  it("test_pretty_ndim_arrays:3550", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3502,7 +3502,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3564", () => {
+  it("test_pretty_ndim_arrays:3564", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3511,7 +3511,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3565", () => {
+  it("test_pretty_ndim_arrays:3565", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3520,7 +3520,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3589", () => {
+  it("test_pretty_ndim_arrays:3589", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3529,7 +3529,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3590", () => {
+  it("test_pretty_ndim_arrays:3590", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3538,7 +3538,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3628", () => {
+  it("test_pretty_ndim_arrays:3628", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3547,7 +3547,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3629", () => {
+  it("test_pretty_ndim_arrays:3629", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3556,7 +3556,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3647", () => {
+  it("test_pretty_ndim_arrays:3647", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3565,7 +3565,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3648", () => {
+  it("test_pretty_ndim_arrays:3648", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3574,7 +3574,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3670", () => {
+  it("test_pretty_ndim_arrays:3670", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3583,7 +3583,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3671", () => {
+  it("test_pretty_ndim_arrays:3671", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3592,7 +3592,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3693", () => {
+  it("test_pretty_ndim_arrays:3693", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3601,7 +3601,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3694", () => {
+  it("test_pretty_ndim_arrays:3694", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3628,7 +3628,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3549 (2)", () => {
+  it("test_pretty_ndim_arrays:3549 (2)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3637,7 +3637,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3550 (2)", () => {
+  it("test_pretty_ndim_arrays:3550 (2)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3646,7 +3646,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3564 (2)", () => {
+  it("test_pretty_ndim_arrays:3564 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3655,7 +3655,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3565 (2)", () => {
+  it("test_pretty_ndim_arrays:3565 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3664,7 +3664,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3589 (2)", () => {
+  it("test_pretty_ndim_arrays:3589 (2)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3673,7 +3673,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3590 (2)", () => {
+  it("test_pretty_ndim_arrays:3590 (2)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3682,7 +3682,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3628 (2)", () => {
+  it("test_pretty_ndim_arrays:3628 (2)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3691,7 +3691,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3629 (2)", () => {
+  it("test_pretty_ndim_arrays:3629 (2)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3700,7 +3700,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3647 (2)", () => {
+  it("test_pretty_ndim_arrays:3647 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3709,7 +3709,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3648 (2)", () => {
+  it("test_pretty_ndim_arrays:3648 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3718,7 +3718,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3670 (2)", () => {
+  it("test_pretty_ndim_arrays:3670 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3727,7 +3727,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3671 (2)", () => {
+  it("test_pretty_ndim_arrays:3671 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3736,7 +3736,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3693 (2)", () => {
+  it("test_pretty_ndim_arrays:3693 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3745,7 +3745,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3694 (2)", () => {
+  it("test_pretty_ndim_arrays:3694 (2)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3772,7 +3772,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3549 (3)", () => {
+  it("test_pretty_ndim_arrays:3549 (3)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3781,7 +3781,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3550 (3)", () => {
+  it("test_pretty_ndim_arrays:3550 (3)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3790,7 +3790,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3564 (3)", () => {
+  it("test_pretty_ndim_arrays:3564 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3799,7 +3799,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3565 (3)", () => {
+  it("test_pretty_ndim_arrays:3565 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3808,7 +3808,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3647 (3)", () => {
+  it("test_pretty_ndim_arrays:3647 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3817,7 +3817,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3648 (3)", () => {
+  it("test_pretty_ndim_arrays:3648 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3826,7 +3826,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3670 (3)", () => {
+  it("test_pretty_ndim_arrays:3670 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3835,7 +3835,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3671 (3)", () => {
+  it("test_pretty_ndim_arrays:3671 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3844,7 +3844,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3693 (3)", () => {
+  it("test_pretty_ndim_arrays:3693 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3853,7 +3853,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3694 (3)", () => {
+  it("test_pretty_ndim_arrays:3694 (3)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3880,7 +3880,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3549 (4)", () => {
+  it("test_pretty_ndim_arrays:3549 (4)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3889,7 +3889,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3550 (4)", () => {
+  it("test_pretty_ndim_arrays:3550 (4)", () => {
     const [x, y, z, w] = symbols('x y z w');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3898,7 +3898,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3564 (4)", () => {
+  it("test_pretty_ndim_arrays:3564 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3907,7 +3907,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3565 (4)", () => {
+  it("test_pretty_ndim_arrays:3565 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3916,7 +3916,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3647 (4)", () => {
+  it("test_pretty_ndim_arrays:3647 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3925,7 +3925,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3648 (4)", () => {
+  it("test_pretty_ndim_arrays:3648 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3934,7 +3934,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3670 (4)", () => {
+  it("test_pretty_ndim_arrays:3670 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3943,7 +3943,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3671 (4)", () => {
+  it("test_pretty_ndim_arrays:3671 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3952,7 +3952,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3693 (4)", () => {
+  it("test_pretty_ndim_arrays:3693 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3961,7 +3961,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ndim_arrays:3694 (4)", () => {
+  it("test_pretty_ndim_arrays:3694 (4)", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -3970,7 +3970,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_diffgeom_print_WedgeProduct:3708", () => {
+  it("test_diffgeom_print_WedgeProduct:3708", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(WedgeProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 1))), { useUnicode: true, wrapLine: false }))).toBe('\u2146 x\u2227\u2146 y');
@@ -3978,7 +3978,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_diffgeom_print_WedgeProduct:3709", () => {
+  it("test_diffgeom_print_WedgeProduct:3709", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(WedgeProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 1))), { useUnicode: false, wrapLine: false }))).toBe('d x/\\d y');
@@ -3986,7 +3986,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3715", () => {
+  it("test_Adjoint:3715", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), { useUnicode: false, wrapLine: false }))).toBe(' +\nX ');
@@ -3994,7 +3994,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3716", () => {
+  it("test_Adjoint:3716", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatAdd(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe('       +\n(X + Y) ');
@@ -4002,7 +4002,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3717", () => {
+  it("test_Adjoint:3717", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatAdd(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), Adjoint(new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe(' +    +\nX  + Y ');
@@ -4010,7 +4010,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3718", () => {
+  it("test_Adjoint:3718", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatMul(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe('     +\n(X*Y) ');
@@ -4018,7 +4018,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3719", () => {
+  it("test_Adjoint:3719", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatMul(Adjoint(new MatrixSymbol('Y', rational(2), rational(2))), Adjoint(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe(' +  +\nY *X ');
@@ -4026,7 +4026,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3720", () => {
+  it("test_Adjoint:3720", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatPow(new MatrixSymbol('X', rational(2), rational(2)), rational(2))), { useUnicode: false, wrapLine: false }))).toBe('    +\n/ 2\\ \n\\X / ');
@@ -4034,7 +4034,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3721", () => {
+  it("test_Adjoint:3721", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatPow(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), rational(2)), { useUnicode: false, wrapLine: false }))).toBe('    2\n/ +\\ \n\\X / ');
@@ -4042,7 +4042,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3722", () => {
+  it("test_Adjoint:3722", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(Inverse(new MatrixSymbol('X', rational(2), rational(2)), rational(-1))), { useUnicode: false, wrapLine: false }))).toBe('     +\n/ -1\\ \n\\X  / ');
@@ -4050,7 +4050,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3723", () => {
+  it("test_Adjoint:3723", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Inverse(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), rational(-1)), { useUnicode: false, wrapLine: false }))).toBe('    -1\n/ +\\  \n\\X /  ');
@@ -4058,7 +4058,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3724", () => {
+  it("test_Adjoint:3724", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(Transpose(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe('    +\n/ T\\ \n\\X / ');
@@ -4066,7 +4066,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3725", () => {
+  it("test_Adjoint:3725", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(Adjoint(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe('    T\n/ +\\ \n\\X / ');
@@ -4074,7 +4074,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3726", () => {
+  it("test_Adjoint:3726", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), { useUnicode: true, wrapLine: false }))).toBe(' \u2020\nX ');
@@ -4082,7 +4082,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3727", () => {
+  it("test_Adjoint:3727", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatAdd(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('       \u2020\n(X + Y) ');
@@ -4090,7 +4090,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3728", () => {
+  it("test_Adjoint:3728", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatAdd(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), Adjoint(new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe(' \u2020    \u2020\nX  + Y ');
@@ -4098,7 +4098,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3729", () => {
+  it("test_Adjoint:3729", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatMul(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('     \u2020\n(X\u22c5Y) ');
@@ -4106,7 +4106,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3730", () => {
+  it("test_Adjoint:3730", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatMul(Adjoint(new MatrixSymbol('Y', rational(2), rational(2))), Adjoint(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe(' \u2020  \u2020\nY \u22c5X ');
@@ -4114,7 +4114,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3731", () => {
+  it("test_Adjoint:3731", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatPow(new MatrixSymbol('X', rational(2), rational(2)), rational(2))), { useUnicode: true, wrapLine: false }))).toBe('    \u2020\n\u239b 2\u239e \n\u239dX \u23a0 ');
@@ -4122,7 +4122,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3733", () => {
+  it("test_Adjoint:3733", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatPow(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), rational(2)), { useUnicode: true, wrapLine: false }))).toBe('    2\n\u239b \u2020\u239e \n\u239dX \u23a0 ');
@@ -4130,7 +4130,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3735", () => {
+  it("test_Adjoint:3735", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(Inverse(new MatrixSymbol('X', rational(2), rational(2)), rational(-1))), { useUnicode: true, wrapLine: false }))).toBe('     \u2020\n\u239b -1\u239e \n\u239dX  \u23a0 ');
@@ -4138,7 +4138,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3737", () => {
+  it("test_Adjoint:3737", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Inverse(Adjoint(new MatrixSymbol('X', rational(2), rational(2))), rational(-1)), { useUnicode: true, wrapLine: false }))).toBe('    -1\n\u239b \u2020\u239e  \n\u239dX \u23a0  ');
@@ -4146,7 +4146,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3739", () => {
+  it("test_Adjoint:3739", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(Transpose(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('    \u2020\n\u239b T\u239e \n\u239dX \u23a0 ');
@@ -4154,7 +4154,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3741", () => {
+  it("test_Adjoint:3741", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(Adjoint(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('    T\n\u239b \u2020\u239e \n\u239dX \u23a0 ');
@@ -4162,7 +4162,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3744", () => {
+  it("test_Adjoint:3744", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), { useUnicode: true, wrapLine: false }))).toBe('      \u2020\n\u23a11  2\u23a4 \n\u23a2    \u23a5 \n\u23a33  4\u23a6 ');
@@ -4170,7 +4170,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3749", () => {
+  it("test_Adjoint:3749", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(MatAdd(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('            \u2020\n\u239b\u23a11  2\u23a4    \u239e \n\u239c\u23a2    \u23a5 + X\u239f \n\u239d\u23a33  4\u23a6    \u23a0 ');
@@ -4178,7 +4178,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Adjoint:3754", () => {
+  it("test_Adjoint:3754", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Adjoint(BlockMatrix(Matrix.of([[OneMatrix(rational(2), rational(2)), new MatrixSymbol('X', rational(2), rational(2))], [sympifyMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), ZeroMatrix(rational(2), rational(2))]]))), { useUnicode: true, wrapLine: false }))).toBe('           \u2020\n\u23a1  \ud835\udfd9     X\u23a4 \n\u23a2         \u23a5 \n\u23a2\u23a11  2\u23a4   \u23a5 \n\u23a2\u23a2    \u23a5  \ud835\udfd8\u23a5 \n\u23a3\u23a33  4\u23a6   \u23a6 ');
@@ -4186,7 +4186,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3767", () => {
+  it("test_Transpose:3767", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(new MatrixSymbol('X', rational(2), rational(2))), { useUnicode: false, wrapLine: false }))).toBe(' T\nX ');
@@ -4194,7 +4194,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3768", () => {
+  it("test_Transpose:3768", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatAdd(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe('       T\n(X + Y) ');
@@ -4202,7 +4202,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3769", () => {
+  it("test_Transpose:3769", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatAdd(Transpose(new MatrixSymbol('X', rational(2), rational(2))), Transpose(new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe(' T    T\nX  + Y ');
@@ -4210,7 +4210,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3770", () => {
+  it("test_Transpose:3770", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatMul(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe('     T\n(X*Y) ');
@@ -4218,7 +4218,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3771", () => {
+  it("test_Transpose:3771", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatMul(Transpose(new MatrixSymbol('Y', rational(2), rational(2))), Transpose(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: false, wrapLine: false }))).toBe(' T  T\nY *X ');
@@ -4226,7 +4226,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3772", () => {
+  it("test_Transpose:3772", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatPow(new MatrixSymbol('X', rational(2), rational(2)), rational(2))), { useUnicode: false, wrapLine: false }))).toBe('    T\n/ 2\\ \n\\X / ');
@@ -4234,7 +4234,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3773", () => {
+  it("test_Transpose:3773", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatPow(Transpose(new MatrixSymbol('X', rational(2), rational(2))), rational(2)), { useUnicode: false, wrapLine: false }))).toBe('    2\n/ T\\ \n\\X / ');
@@ -4242,7 +4242,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3774", () => {
+  it("test_Transpose:3774", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(Inverse(new MatrixSymbol('X', rational(2), rational(2)), rational(-1))), { useUnicode: false, wrapLine: false }))).toBe('     T\n/ -1\\ \n\\X  / ');
@@ -4250,7 +4250,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3775", () => {
+  it("test_Transpose:3775", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Inverse(Transpose(new MatrixSymbol('X', rational(2), rational(2))), rational(-1)), { useUnicode: false, wrapLine: false }))).toBe('    -1\n/ T\\  \n\\X /  ');
@@ -4258,7 +4258,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3776", () => {
+  it("test_Transpose:3776", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(new MatrixSymbol('X', rational(2), rational(2))), { useUnicode: true, wrapLine: false }))).toBe(' T\nX ');
@@ -4266,7 +4266,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3777", () => {
+  it("test_Transpose:3777", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatAdd(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('       T\n(X + Y) ');
@@ -4274,7 +4274,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3778", () => {
+  it("test_Transpose:3778", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatAdd(Transpose(new MatrixSymbol('X', rational(2), rational(2))), Transpose(new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe(' T    T\nX  + Y ');
@@ -4282,7 +4282,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3779", () => {
+  it("test_Transpose:3779", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatMul(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('     T\n(X\u22c5Y) ');
@@ -4290,7 +4290,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3780", () => {
+  it("test_Transpose:3780", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatMul(Transpose(new MatrixSymbol('Y', rational(2), rational(2))), Transpose(new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe(' T  T\nY \u22c5X ');
@@ -4298,7 +4298,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3781", () => {
+  it("test_Transpose:3781", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatPow(new MatrixSymbol('X', rational(2), rational(2)), rational(2))), { useUnicode: true, wrapLine: false }))).toBe('    T\n\u239b 2\u239e \n\u239dX \u23a0 ');
@@ -4306,7 +4306,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3783", () => {
+  it("test_Transpose:3783", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatPow(Transpose(new MatrixSymbol('X', rational(2), rational(2))), rational(2)), { useUnicode: true, wrapLine: false }))).toBe('    2\n\u239b T\u239e \n\u239dX \u23a0 ');
@@ -4314,7 +4314,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3785", () => {
+  it("test_Transpose:3785", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(Inverse(new MatrixSymbol('X', rational(2), rational(2)), rational(-1))), { useUnicode: true, wrapLine: false }))).toBe('     T\n\u239b -1\u239e \n\u239dX  \u23a0 ');
@@ -4322,7 +4322,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3787", () => {
+  it("test_Transpose:3787", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Inverse(Transpose(new MatrixSymbol('X', rational(2), rational(2))), rational(-1)), { useUnicode: true, wrapLine: false }))).toBe('    -1\n\u239b T\u239e  \n\u239dX \u23a0  ');
@@ -4330,7 +4330,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3790", () => {
+  it("test_Transpose:3790", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), { useUnicode: true, wrapLine: false }))).toBe('      T\n\u23a11  2\u23a4 \n\u23a2    \u23a5 \n\u23a33  4\u23a6 ');
@@ -4338,7 +4338,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3795", () => {
+  it("test_Transpose:3795", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(MatAdd(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('            T\n\u239b\u23a11  2\u23a4    \u239e \n\u239c\u23a2    \u23a5 + X\u239f \n\u239d\u23a33  4\u23a6    \u23a0 ');
@@ -4346,7 +4346,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Transpose:3800", () => {
+  it("test_Transpose:3800", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Transpose(BlockMatrix(Matrix.of([[OneMatrix(rational(2), rational(2)), new MatrixSymbol('X', rational(2), rational(2))], [sympifyMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), ZeroMatrix(rational(2), rational(2))]]))), { useUnicode: true, wrapLine: false }))).toBe('           T\n\u23a1  \ud835\udfd9     X\u23a4 \n\u23a2         \u23a5 \n\u23a2\u23a11  2\u23a4   \u23a5 \n\u23a2\u23a2    \u23a5  \ud835\udfd8\u23a5 \n\u23a3\u23a33  4\u23a6   \u23a6 ');
@@ -4354,7 +4354,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Trace_issue_9044:3837", () => {
+  it("test_pretty_Trace_issue_9044:3837", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Trace(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), { useUnicode: false, wrapLine: false }))).toBe('  /[1  2]\\\ntr|[    ]|\n  \\[3  4]/');
@@ -4362,7 +4362,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Trace_issue_9044:3838", () => {
+  it("test_pretty_Trace_issue_9044:3838", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Trace(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), { useUnicode: true, wrapLine: false }))).toBe('  \u239b\u23a11  2\u23a4\u239e\ntr\u239c\u23a2    \u23a5\u239f\n  \u239d\u23a33  4\u23a6\u23a0');
@@ -4370,7 +4370,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Trace_issue_9044:3840", () => {
+  it("test_pretty_Trace_issue_9044:3840", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new Add([Trace(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), Trace(Matrix.of([[rational(2), rational(4)], [rational(6), rational(8)]]))]), { useUnicode: false, wrapLine: false }))).toBe('  /[1  2]\\     /[2  4]\\\ntr|[    ]| + tr|[    ]|\n  \\[3  4]/     \\[6  8]/');
@@ -4378,7 +4378,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Trace_issue_9044:3841", () => {
+  it("test_pretty_Trace_issue_9044:3841", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new Add([Trace(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), Trace(Matrix.of([[rational(2), rational(4)], [rational(6), rational(8)]]))]), { useUnicode: true, wrapLine: false }))).toBe('  \u239b\u23a11  2\u23a4\u239e     \u239b\u23a12  4\u23a4\u239e\ntr\u239c\u23a2    \u23a5\u239f + tr\u239c\u23a2    \u23a5\u239f\n  \u239d\u23a33  4\u23a6\u23a0     \u239d\u23a36  8\u23a6\u23a0');
@@ -4848,7 +4848,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixExpressions:3919", () => {
+  it("test_MatrixExpressions:3919", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
@@ -4857,7 +4857,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixExpressions:3920", () => {
+  it("test_MatrixExpressions:3920", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
@@ -4866,7 +4866,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixExpressions:3934", () => {
+  it("test_MatrixExpressions:3934", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -4876,7 +4876,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixExpressions:3935", () => {
+  it("test_MatrixExpressions:3935", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -4886,7 +4886,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_dotproduct:3946", () => {
+  it("test_pretty_dotproduct:3946", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
@@ -4895,7 +4895,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_dotproduct:3947", () => {
+  it("test_pretty_dotproduct:3947", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(DotProduct(Matrix.of([[rational(1), rational(2), rational(3)]]), Matrix.of([[rational(1), rational(3), rational(4)]])), { useUnicode: false, wrapLine: false }))).toBe('[1  2  3]*[1  3  4]');
@@ -4903,7 +4903,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_dotproduct:3948", () => {
+  it("test_pretty_dotproduct:3948", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
     try {
@@ -4912,7 +4912,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_dotproduct:3949", () => {
+  it("test_pretty_dotproduct:3949", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(DotProduct(Matrix.of([[rational(1), rational(2), rational(3)]]), Matrix.of([[rational(1), rational(3), rational(4)]])), { useUnicode: true, wrapLine: false }))).toBe('[1  2  3]\u22c5[1  3  4]');
@@ -4920,7 +4920,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Determinant:3955", () => {
+  it("test_pretty_Determinant:3955", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Determinant(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), { useUnicode: true, wrapLine: false }))).toBe('\u25021  2\u2502\n\u2502    \u2502\n\u25023  4\u2502');
@@ -4928,7 +4928,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Determinant:3956", () => {
+  it("test_pretty_Determinant:3956", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Determinant(Inverse(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), rational(-1))), { useUnicode: true, wrapLine: false }))).toBe('\u2502      -1\u2502\n\u2502\u23a11  2\u23a4  \u2502\n\u2502\u23a2    \u23a5  \u2502\n\u2502\u23a33  4\u23a6  \u2502');
@@ -4936,7 +4936,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Determinant:3962", () => {
+  it("test_pretty_Determinant:3962", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Determinant(new MatrixSymbol('X', rational(2), rational(2))), { useUnicode: true, wrapLine: false }))).toBe('\u2502X\u2502');
@@ -4944,7 +4944,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Determinant:3963", () => {
+  it("test_pretty_Determinant:3963", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Determinant(MatAdd(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), new MatrixSymbol('X', rational(2), rational(2)))), { useUnicode: true, wrapLine: false }))).toBe('\u2502\u23a11  2\u23a4    \u2502\n\u2502\u23a2    \u23a5 + X\u2502\n\u2502\u23a33  4\u23a6    \u2502');
@@ -4952,7 +4952,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Determinant:3967", () => {
+  it("test_pretty_Determinant:3967", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Determinant(BlockMatrix(Matrix.of([[OneMatrix(rational(2), rational(2)), new MatrixSymbol('X', rational(2), rational(2))], [sympifyMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), ZeroMatrix(rational(2), rational(2))]]))), { useUnicode: true, wrapLine: false }))).toBe('\u2502  \ud835\udfd9     X\u2502\n\u2502         \u2502\n\u2502\u23a11  2\u23a4   \u2502\n\u2502\u23a2    \u23a5  \ud835\udfd8\u2502\n\u2502\u23a33  4\u23a6   \u2502');
@@ -5735,7 +5735,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ImageSet:4555", () => {
+  it("test_pretty_ImageSet:4555", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
@@ -5744,7 +5744,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ImageSet:4556", () => {
+  it("test_pretty_ImageSet:4556", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
@@ -5807,7 +5807,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ImageSet:4604", () => {
+  it("test_pretty_ImageSet:4604", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
@@ -5816,7 +5816,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_ImageSet:4605", () => {
+  it("test_pretty_ImageSet:4605", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6323,7 +6323,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_FourierSeries:4860", () => {
+  it("test_pretty_FourierSeries:4860", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6332,7 +6332,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_FourierSeries:4861", () => {
+  it("test_pretty_FourierSeries:4861", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6341,7 +6341,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_FormalPowerSeries:4895", () => {
+  it("test_pretty_FormalPowerSeries:4895", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6350,7 +6350,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_FormalPowerSeries:4896", () => {
+  it("test_pretty_FormalPowerSeries:4896", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6577,7 +6577,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_RootSum:5086", () => {
+  it("test_pretty_RootSum:5086", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6587,7 +6587,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_RootSum:5087", () => {
+  it("test_pretty_RootSum:5087", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6597,7 +6597,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_RootSum:5101", () => {
+  it("test_pretty_RootSum:5101", () => {
     const [x, z] = symbols('x z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -6606,7 +6606,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_RootSum:5102", () => {
+  it("test_pretty_RootSum:5102", () => {
     const [x, z] = symbols('x z');
     const unicode = pprintUseUnicode(false);
     try {
@@ -7819,7 +7819,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_geometry:6379", () => {
+  it("test_pretty_geometry:6379", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Ray2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(2), new Add([rational(1), fn('tan', [new Mul([rational(1, 50), pi])], { evaluate: false })]), { evaluate: false })), { useUnicode: false, wrapLine: false }))).toBe('Ray2D(Point2D(1, 1), Point2D(2, tan(pi/50) + 1))');
@@ -8043,7 +8043,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_RandomDomain:6505", () => {
+  it("test_RandomDomain:6505", () => {
     const x1 = new Sym('x1');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8052,7 +8052,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_RandomDomain:6508", () => {
+  it("test_RandomDomain:6508", () => {
     const d1 = new Sym('d1');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8061,7 +8061,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_RandomDomain:6512", () => {
+  it("test_RandomDomain:6512", () => {
     const [a, b] = symbols('a b');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8803,7 +8803,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_UnevaluatedExpr:7126", () => {
+  it("test_pretty_UnevaluatedExpr:7126", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8812,7 +8812,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_UnevaluatedExpr:7136", () => {
+  it("test_pretty_UnevaluatedExpr:7136", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8821,7 +8821,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_UnevaluatedExpr:7145", () => {
+  it("test_pretty_UnevaluatedExpr:7145", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8830,7 +8830,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_UnevaluatedExpr:7153", () => {
+  it("test_pretty_UnevaluatedExpr:7153", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -8847,7 +8847,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixElement_printing:7176", () => {
+  it("test_MatrixElement_printing:7176", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatrixElement(new MatrixSymbol('A', rational(1), rational(3)), rational(0), rational(0)), { useUnicode: false, wrapLine: false }))).toBe('A_00');
@@ -8855,7 +8855,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixElement_printing:7177", () => {
+  it("test_MatrixElement_printing:7177", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatrixElement(new MatrixSymbol('A', rational(1), rational(3)), rational(0), rational(0)), { useUnicode: true, wrapLine: false }))).toBe('A\u2080\u2080');
@@ -8863,7 +8863,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixElement_printing:7181", () => {
+  it("test_MatrixElement_printing:7181", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new Mul([rational(3), MatrixElement(new MatrixSymbol('A', rational(1), rational(3)), rational(0), rational(0))]), { useUnicode: false, wrapLine: false }))).toBe('3*A_00');
@@ -8871,7 +8871,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixElement_printing:7182", () => {
+  it("test_MatrixElement_printing:7182", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new Mul([rational(3), MatrixElement(new MatrixSymbol('A', rational(1), rational(3)), rational(0), rational(0))]), { useUnicode: true, wrapLine: false }))).toBe('3\u22c5A\u2080\u2080');
@@ -8879,7 +8879,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixElement_printing:7187", () => {
+  it("test_MatrixElement_printing:7187", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatrixElement(MatAdd(MatMul(rational(-1), new MatrixSymbol('B', rational(1), rational(3))), new MatrixSymbol('A', rational(1), rational(3))), rational(0), rational(0)), { useUnicode: false, wrapLine: false }))).toBe('(-B + A)[0, 0]');
@@ -8887,7 +8887,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixElement_printing:7188", () => {
+  it("test_MatrixElement_printing:7188", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatrixElement(MatAdd(MatMul(rational(-1), new MatrixSymbol('B', rational(1), rational(3))), new MatrixSymbol('A', rational(1), rational(3))), rational(0), rational(0)), { useUnicode: true, wrapLine: false }))).toBe('(-B + A)[0, 0]');
@@ -8946,7 +8946,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_MatrixSymbol_printing:7230", () => {
+  it("test_MatrixSymbol_printing:7230", () => {
     const [n, a] = symbols('n a');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9030,7 +9030,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7291", () => {
+  it("test_pretty_print_tensor_expr:7291", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9039,7 +9039,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7292", () => {
+  it("test_pretty_print_tensor_expr:7292", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9048,7 +9048,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7307", () => {
+  it("test_pretty_print_tensor_expr:7307", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9057,7 +9057,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7308", () => {
+  it("test_pretty_print_tensor_expr:7308", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9066,7 +9066,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7323", () => {
+  it("test_pretty_print_tensor_expr:7323", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9075,7 +9075,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7324", () => {
+  it("test_pretty_print_tensor_expr:7324", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9084,7 +9084,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7339", () => {
+  it("test_pretty_print_tensor_expr:7339", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9093,7 +9093,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7340", () => {
+  it("test_pretty_print_tensor_expr:7340", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9102,7 +9102,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7355", () => {
+  it("test_pretty_print_tensor_expr:7355", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9111,7 +9111,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7356", () => {
+  it("test_pretty_print_tensor_expr:7356", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9120,7 +9120,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7371", () => {
+  it("test_pretty_print_tensor_expr:7371", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9129,7 +9129,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7372", () => {
+  it("test_pretty_print_tensor_expr:7372", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9138,7 +9138,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7387", () => {
+  it("test_pretty_print_tensor_expr:7387", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9147,7 +9147,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7388", () => {
+  it("test_pretty_print_tensor_expr:7388", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9156,7 +9156,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7403", () => {
+  it("test_pretty_print_tensor_expr:7403", () => {
     const [x, dim_L] = symbols('x dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9165,7 +9165,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7404", () => {
+  it("test_pretty_print_tensor_expr:7404", () => {
     const [x, dim_L] = symbols('x dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9174,7 +9174,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7419", () => {
+  it("test_pretty_print_tensor_expr:7419", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9183,7 +9183,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_expr:7420", () => {
+  it("test_pretty_print_tensor_expr:7420", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9192,7 +9192,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7450", () => {
+  it("test_pretty_print_tensor_partial_deriv:7450", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9201,7 +9201,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7451", () => {
+  it("test_pretty_print_tensor_partial_deriv:7451", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9210,7 +9210,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7470", () => {
+  it("test_pretty_print_tensor_partial_deriv:7470", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9219,7 +9219,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7471", () => {
+  it("test_pretty_print_tensor_partial_deriv:7471", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9228,7 +9228,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7490", () => {
+  it("test_pretty_print_tensor_partial_deriv:7490", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9237,7 +9237,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7491", () => {
+  it("test_pretty_print_tensor_partial_deriv:7491", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9246,7 +9246,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7510", () => {
+  it("test_pretty_print_tensor_partial_deriv:7510", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9255,7 +9255,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7511", () => {
+  it("test_pretty_print_tensor_partial_deriv:7511", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9264,7 +9264,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7530", () => {
+  it("test_pretty_print_tensor_partial_deriv:7530", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9273,7 +9273,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7531", () => {
+  it("test_pretty_print_tensor_partial_deriv:7531", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9282,7 +9282,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7542", () => {
+  it("test_pretty_print_tensor_partial_deriv:7542", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9291,7 +9291,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7553", () => {
+  it("test_pretty_print_tensor_partial_deriv:7553", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9300,7 +9300,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7563", () => {
+  it("test_pretty_print_tensor_partial_deriv:7563", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9309,7 +9309,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7564", () => {
+  it("test_pretty_print_tensor_partial_deriv:7564", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9318,7 +9318,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7574", () => {
+  it("test_pretty_print_tensor_partial_deriv:7574", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9327,7 +9327,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7575", () => {
+  it("test_pretty_print_tensor_partial_deriv:7575", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9336,7 +9336,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7594", () => {
+  it("test_pretty_print_tensor_partial_deriv:7594", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9345,7 +9345,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_print_tensor_partial_deriv:7595", () => {
+  it("test_pretty_print_tensor_partial_deriv:7595", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9354,7 +9354,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_issue_15560:7602", () => {
+  it("test_issue_15560:7602", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatMul(new MatrixSymbol('a', rational(1), rational(1)), KroneckerProduct(new MatrixSymbol('a', rational(1), rational(1)), new MatrixSymbol('a', rational(1), rational(1)))), { useUnicode: false, wrapLine: false }))).toBe('a*(a x a)');
@@ -9441,7 +9441,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7663", () => {
+  it("test_matrixSymbolBold:7663", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Trace(new MatrixSymbol('A', rational(2), rational(2))), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('tr(\ud835\udc00)');
@@ -9449,7 +9449,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7669", () => {
+  it("test_matrixSymbolBold:7669", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatMul(rational(-1), new MatrixSymbol('A', rational(3), rational(3))), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('-\ud835\udc00');
@@ -9457,7 +9457,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7670", () => {
+  it("test_matrixSymbolBold:7670", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatAdd(MatMul(rational(-1), new MatrixSymbol('B', rational(3), rational(3))), MatMul(rational(-1), new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3))), new MatrixSymbol('A', rational(3), rational(3))), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('-\ud835\udc01 -\ud835\udc00\u22c5\ud835\udc01 + \ud835\udc00');
@@ -9465,7 +9465,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7671", () => {
+  it("test_matrixSymbolBold:7671", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(MatAdd(MatMul(rational(-1), new MatrixSymbol('B', rational(3), rational(3))), MatMul(rational(-1), new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3))), MatMul(rational(-1), new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3)), new MatrixSymbol('C', rational(3), rational(3)))), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('-\ud835\udc01 -\ud835\udc00\u22c5\ud835\udc01 -\ud835\udc00\u22c5\ud835\udc01\u22c5\ud835\udc02');
@@ -9473,7 +9473,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7674", () => {
+  it("test_matrixSymbolBold:7674", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new MatrixSymbol('Addot', rational(3), rational(3)), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('\ud835\udc00\u0308');
@@ -9481,7 +9481,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7676", () => {
+  it("test_matrixSymbolBold:7676", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new MatrixSymbol('omega', rational(3), rational(3)), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('\u03c9');
@@ -9489,7 +9489,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7678", () => {
+  it("test_matrixSymbolBold:7678", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new MatrixSymbol('omeganorm', rational(3), rational(3)), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('\u2016\u03c9\u2016');
@@ -9497,7 +9497,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7685", () => {
+  it("test_matrixSymbolBold:7685", () => {
     const [b, alpha] = symbols('b alpha');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9506,7 +9506,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7690", () => {
+  it("test_matrixSymbolBold:7690", () => {
     const [b, alpha] = symbols('b alpha');
     const unicode = pprintUseUnicode(false);
     try {
@@ -9515,7 +9515,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_matrixSymbolBold:7693", () => {
+  it("test_matrixSymbolBold:7693", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new MatrixSymbol('A_2', rational(3), rational(3)), { useUnicode: true, wrapLine: false, matSymbolStyle: 'bold' }))).toBe('\ud835\udc00\u2082');
@@ -9619,7 +9619,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_str_special_matrices:7719", () => {
+  it("test_str_special_matrices:7719", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(Identity(rational(4)), { useUnicode: true, wrapLine: false }))).toBe('\ud835\udd40');
@@ -9651,7 +9651,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_str_special_matrices:7723", () => {
+  it("test_str_special_matrices:7723", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(OneMatrix(rational(2), rational(2)), { useUnicode: true, wrapLine: false }))).toBe('\ud835\udfd9');
@@ -9857,7 +9857,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_hadamard_power:7768", () => {
+  it("test_hadamard_power:7768", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -9867,7 +9867,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_hadamard_power:7769", () => {
+  it("test_hadamard_power:7769", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -9877,7 +9877,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_hadamard_power:7782", () => {
+  it("test_hadamard_power:7782", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -9887,7 +9887,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_hadamard_power:7783", () => {
+  it("test_hadamard_power:7783", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -9897,7 +9897,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_hadamard_power:7798", () => {
+  it("test_hadamard_power:7798", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -9907,7 +9907,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_hadamard_power:7799", () => {
+  it("test_hadamard_power:7799", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -10052,7 +10052,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_symbolic_probability:7917", () => {
+  it("test_symbolic_probability:7917", () => {
     const [X, mu] = symbols('X mu');
     const sigma = new Sym('sigma', { positive: true });
     const unicode = pprintUseUnicode(false);
@@ -10062,7 +10062,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_symbolic_probability:7918", () => {
+  it("test_symbolic_probability:7918", () => {
     const [X, mu] = symbols('X mu');
     const sigma = new Sym('sigma', { positive: true });
     const unicode = pprintUseUnicode(false);
@@ -10072,7 +10072,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_symbolic_probability:7919", () => {
+  it("test_symbolic_probability:7919", () => {
     const [X, mu] = symbols('X mu');
     const sigma = new Sym('sigma', { positive: true });
     const unicode = pprintUseUnicode(false);
@@ -10082,7 +10082,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_symbolic_probability:7921", () => {
+  it("test_symbolic_probability:7921", () => {
     const [X, mu, Y] = symbols('X mu Y');
     const sigma = new Sym('sigma', { positive: true });
     const unicode = pprintUseUnicode(false);

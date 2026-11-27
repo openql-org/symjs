@@ -44,7 +44,7 @@ import {
   impl,
   isNum,
 } from '../../core/nodes';
-import { at, defined, getOrThrow, last } from '../../core/guard';
+import { at, cast, defined, getOrThrow, last, pair } from '../../core/guard';
 import { couldExtractMinusSign, splitCoeff } from '../../core/ops';
 import { numNeg } from '../../core/num';
 import { BoolOp } from '../../core/boolalg';
@@ -221,6 +221,31 @@ interface PermutationLike {
 const isPermutationLike = (e: ExtensionExpr): e is ExtensionExpr & PermutationLike => e.name === 'Permutation' && 'cyclicForm' in e;
 const isHyperLike = (e: ExtensionExpr): e is ExtensionExpr & HyperLike => e.name === 'hyper' && 'ap' in e && 'bq' in e;
 const isMeijerLike = (e: ExtensionExpr): e is ExtensionExpr & MeijerLike => e.name === 'meijerg' && 'an' in e && 'bother' in e;
+
+/** Dimensions and row-major entries shared by dense and sparse arrays. */
+interface ArrayLikeExpr extends ExtensionExpr {
+  readonly shape: readonly number[];
+  flatElements(): Expr[];
+}
+
+function isNDimArray(e: ExtensionExpr): e is ArrayLikeExpr {
+  return e.name.endsWith('NDimArray') && 'flatElements' in e;
+}
+
+function isExtension(e: Printable, ...names: string[]): boolean {
+  return e instanceof ExtensionExpr && names.includes(e.name);
+}
+
+function decimalIndex(index: Expr): string {
+  return index instanceof Rational ? String(index.p / index.q) : String(Math.trunc(index.toNumber()));
+}
+
+function application(func: PrettyForm, args: PrettyForm): PrettyForm {
+  const form = PrettyForm.of(func.right(args), Binding.FUNC);
+  form.prettyFunc = func;
+  form.prettyArgs = args;
+  return form;
+}
 
 function isMatrixLike(x: unknown): x is MatrixLike {
   if (typeof x !== 'object' || x === null) return false;
@@ -529,10 +554,7 @@ export class PrettyPrinter {
     const args = opts.sort === true ? [...args0].sort(byKey) : args0;
     const prettyFunc = new PrettyForm(prettySymbol(funcName));
     const prettyArgs = PrettyForm.of(this.printSeq(args, undefined, undefined, opts.delimiter ?? ', ').parens(opts.left ?? '(', opts.right ?? ')'));
-    const pform = PrettyForm.of(StringPict.next(prettyFunc, prettyArgs), Binding.FUNC);
-    pform.prettyFunc = prettyFunc;
-    pform.prettyArgs = prettyArgs;
-    return pform;
+    return application(prettyFunc, prettyArgs);
   }
 
   private printFn(e: Fn): PrettyForm {
@@ -1209,9 +1231,10 @@ export class PrettyPrinter {
       case 'UniversalSet':
         return new PrettyForm(u ? defined(prettyAtom('Universe')) : 'UniversalSet');
       case 'ImageSet': {
-        const [v, expr, base] = [at(e.args, 0), at(e.args, 1), at(e.args, 2)];
+        const [v, expr] = [at(e.args, 0), at(e.args, 1)];
         const inn = u ? defined(prettyAtom('SmallElementOf')) : 'in';
-        const S = this.printSeq([v, inn, base], undefined, undefined, ' ');
+        const vars = e.args.length > 3 ? v.args : [v];
+        const S = this.printSeq(vars.map((variable, i) => this.printSeq([variable, inn, at(e.args, i + 2)], undefined, undefined, ' ')));
         return this.hprintVseparator(this.print(expr), S, '{', '}', ' ', true);
       }
       case 'ConditionSet': {
@@ -1237,9 +1260,12 @@ export class PrettyPrinter {
 
   private printMatrix(m: MatrixLike): PrettyForm {
     if (prettyHooks.matrix) return prettyHooks.matrix(m, this);
-    const D = this.printMatrixContents(m);
-    D.baseline = Math.floor(D.height() / 2);
-    return PrettyForm.of(D.parens('[', ']'));
+    return this.encloseMatrix(this.printMatrixContents(m));
+  }
+
+  private encloseMatrix(contents: PrettyForm, left = '[', right = ']'): PrettyForm {
+    contents.baseline = Math.floor(contents.height() / 2);
+    return PrettyForm.of(contents.parens(left, right));
   }
 
   /**
@@ -1256,12 +1282,16 @@ export class PrettyPrinter {
       for (let j = 0; j < m.cols; j++) row.push(this.print(m.get(i, j)));
       Ms.push(row);
     }
+    return this.matrixGrid(Ms, m.cols);
+  }
+
+  private matrixGrid(Ms: PrettyForm[][], cols: number): PrettyForm {
     const maxw: number[] = [];
-    for (let j = 0; j < m.cols; j++) maxw.push(Math.max(0, ...Ms.map((r) => at(r, j).width())));
+    for (let j = 0; j < cols; j++) maxw.push(Math.max(0, ...Ms.map((r) => at(r, j).width())));
     let D: PrettyForm | undefined;
-    for (let i = 0; i < m.rows; i++) {
+    for (let i = 0; i < Ms.length; i++) {
       let Drow: PrettyForm | undefined;
-      for (let j = 0; j < m.cols; j++) {
+      for (let j = 0; j < cols; j++) {
         let s = at(at(Ms, i), j);
         const [left, right] = centerPad(s.width(), at(maxw, j));
         s = PrettyForm.of(s.right(right));
@@ -1282,6 +1312,62 @@ export class PrettyPrinter {
       D = PrettyForm.of(D.below(Drow));
     }
     return D ?? new PrettyForm('');
+  }
+
+  private printArray(e: ArrayLikeExpr): PrettyForm {
+    const { shape } = e;
+    let cells = e.flatElements().map((entry) => this.print(entry));
+    if (!cells.length) return this.emptyPrinter(e);
+    // Pair axes from the inside out. An unpaired outer axis is a row vector.
+    for (let axis = shape.length - 1; axis >= 0; axis -= 2) {
+      const cols = at(shape, axis);
+      const rows = axis > 0 ? at(shape, axis - 1) : 1;
+      const blocks: PrettyForm[] = [];
+      for (let start = 0; start < cells.length; start += rows * cols) {
+        const grid = Array.from({ length: rows }, (_, i) => cells.slice(start + i * cols, start + (i + 1) * cols));
+        const block = this.encloseMatrix(this.matrixGrid(grid, cols));
+        blocks.push(axis > 0 && rows === 1 ? this.encloseMatrix(block) : block);
+      }
+      cells = blocks;
+    }
+    return at(cells, 0);
+  }
+
+  private printTensor(tensor: Expr, assignments?: DictNode): PrettyForm {
+    const head = at(tensor.args, 0);
+    let middle = new StringPict(str(at(head.args, 0)));
+    let top = new StringPict(' '.repeat(middle.width()));
+    let bottom = top;
+    let previousUp: boolean | undefined;
+    let previousMapped = false;
+    for (const index of at(tensor.args, 1).args) {
+      const up = at(index.args, 2).equals(S.true);
+      const value = assignments?.containsKey(index) ? assignments.get(index) : undefined;
+      const mapped = value !== undefined;
+      let label = this.print(at(index.args, 0));
+      if (mapped) label = PrettyForm.of(label.right('=', this.print(value)));
+      if ((mapped || previousMapped) && previousUp === up) {
+        if (up) top = new StringPict(...top.right(','));
+        else bottom = new StringPict(...bottom.right(','));
+      }
+      const padding = ' '.repeat(label.width());
+      top = new StringPict(...top.right(up ? label : padding));
+      middle = new StringPict(...middle.right(padding));
+      bottom = new StringPict(...bottom.right(up ? padding : label));
+      previousMapped = mapped;
+      previousUp = up;
+    }
+    return PrettyForm.of(PrettyForm.of(middle.above(top)).below(bottom));
+  }
+
+  private printPartialDerivative(args: readonly Expr[]): PrettyForm {
+    const d = new PrettyForm(this.useUnicode ? '∂' : 'd');
+    const variables = args.slice(1).reverse();
+    const denominator = this.printSeq(variables.map((v) => PrettyForm.of(d.right(this.print(v)))), undefined, undefined, ' ');
+    const numerator = variables.length > 1 ? d.pow(this.print(variables.length)) : d;
+    const fraction = PrettyForm.of(numerator.below(LINE, denominator));
+    fraction.baseline++;
+    return PrettyForm.of(fraction.right(PrettyForm.of(this.print(at(args, 0)).parens())), Binding.MUL);
   }
 
   /**
@@ -1391,12 +1477,112 @@ export class PrettyPrinter {
       // SymPy _print_SeqFormula (and SeqPer, SeqAdd, SeqMul): the first terms as a list
       return this.printSeq(sequencePrintset(e).map((t) => (t === DOTS ? (u ? defined(prettyAtom('Dots')) : '...') : t)), '[', ']');
     }
+    if ('asBoolean' in e && typeof e.asBoolean === 'function' && 'hasBoolean' in e && e.hasBoolean) {
+      return PrettyForm.of(this.print(e.asBoolean()).left('Domain: '));
+    }
+    if (e.name === 'FourierSeries' && 'truncate' in e && typeof e.truncate === 'function') {
+      const [fn, variable] = pair(e.args);
+      if (!fn.has(variable)) return this.print(fn);
+      return PrettyForm.add(this.print(e.truncate()), new PrettyForm(u ? '…' : '...'));
+    }
+    if (e.name === 'FormalPowerSeries' && 'infinite' in e) return this.print(cast(e.infinite, Expr));
+    if ('ambientDimension' in e && 'isPoint' in e) return this.emptyPrinter(e);
+    if (isNDimArray(e)) return this.printArray(e);
     if (isPermutationLike(e)) return this.printPermutation(e);
     if (isHyperLike(e)) return this.printHyper(e);
     if (isMeijerLike(e)) return this.printMeijer(e);
     // SymPy _print_Dict: a SymPy Dict prints like a dict
     if (e instanceof DictNode) return this.print(new Map(e.items()));
     switch (e.name) {
+      case 'Tensor':
+        return this.printTensor(e);
+      case 'TensorElement':
+        return this.printTensor(at(e.args, 0), cast(at(e.args, 1), DictNode));
+      case 'PartialDerivative':
+        return this.printPartialDerivative(e.args);
+      case 'TensAdd':
+        return PrettyForm.add(...e.args.map((a) => this.print(a)));
+      case 'TensMul': {
+        const forms = e.args.map((a) => this.print(a));
+        return PrettyForm.mul(at(forms, 0), ...forms.slice(1));
+      }
+      case 'MatrixSymbol':
+        return new PrettyForm(prettySymbol(str(e), this.settings.matSymbolStyle === 'bold'));
+      case 'Transpose':
+      case 'Adjoint':
+      case 'Inverse':
+      case 'MatPow': {
+        const base = at(e.args, 0);
+        let form = this.print(base);
+        const power = e.name === 'Inverse' || e.name === 'MatPow';
+        if (!isExtension(base, 'MatrixSymbol', 'ImmutableDenseMatrix') && (power || !isExtension(base, 'BlockMatrix', 'BlockDiagMatrix'))) {
+          form = PrettyForm.of(form.parens());
+        }
+        const exponent = power ? this.print(at(e.args, 1)) : new PrettyForm(e.name === 'Transpose' ? 'T' : u ? '†' : '+');
+        return form.pow(exponent);
+      }
+      case 'Trace': {
+        const matrix = PrettyForm.of(this.print(at(e.args, 0)).parens());
+        matrix.baseline = Math.floor(matrix.height() / 2);
+        return PrettyForm.of(matrix.left('tr'));
+      }
+      case 'Determinant': {
+        const arg = at(e.args, 0);
+        const matrix = 'matrix' in arg ? arg.matrix : 'blocks' in arg ? arg.blocks : undefined;
+        return this.encloseMatrix(isMatrixLike(matrix) ? this.printMatrixContents(matrix) : this.print(arg), '|', '|');
+      }
+      case 'ElementwiseApplyFunction': {
+        const func = PrettyForm.of(this.print(at(e.args, 0)).parens());
+        return application(PrettyForm.of(func.right(u ? '˳' : '.')), PrettyForm.of(this.print(at(e.args, 1)).parens()));
+      }
+      case 'MatrixElement': {
+        const [parent, i, j] = [at(e.args, 0), at(e.args, 1), at(e.args, 2)];
+        if (isExtension(parent, 'MatrixSymbol') && i.isNumber && j.isNumber) {
+          return new PrettyForm(prettySymbol(`${str(parent)}_${decimalIndex(i)}${decimalIndex(j)}`));
+        }
+        return application(PrettyForm.of(this.print(parent).parens()), this.printSeq([i, j], '[', ']', ', ', never, false));
+      }
+      case 'HadamardPower': {
+        const exp = at(e.args, 1);
+        const power = this.print(exp);
+        const exponent = precedence(exp) < PREC.MUL ? PrettyForm.of(power.parens()) : power;
+        return this.print(at(e.args, 0)).pow(PrettyForm.of(exponent.left(u ? '∘' : '.'), Binding.LINE));
+      }
+      case 'KroneckerProduct':
+        return this.printSeq(e.args, undefined, undefined, u ? ' ⨂ ' : ' x ', (x) => isExtension(x, 'MatAdd', 'MatMul'));
+      case 'DotProduct': {
+        const [a, b] = pair(e.args);
+        return PrettyForm.mul(this.print(a), this.print(b));
+      }
+      case 'Identity':
+        return new PrettyForm(u ? '𝕀' : 'I');
+      case 'OneMatrix':
+        return new PrettyForm(u ? '𝟙' : '1');
+      case 'UnevaluatedExpr':
+        return this.print(at(e.args, 0));
+      case 'RootSum': {
+        const [poly, func] = pair(e.args);
+        const identity = func.args.length === 2 && at(func.args, 0).equals(last(func.args));
+        return PrettyForm.of(PrettyForm.of(this.printSeq(identity ? [poly] : [poly, func]).parens()).left('RootSum'));
+      }
+      case 'BaseScalarField':
+        return new PrettyForm(prettySymbol(str(e)));
+      case 'Differential': {
+        const field = at(e.args, 0);
+        const d = u ? 'ⅆ' : 'd';
+        const form = this.print(field);
+        return isExtension(field, 'BaseScalarField') ? PrettyForm.of(form.left(d + ' ')) : PrettyForm.of(PrettyForm.of(form.parens()).left(d));
+      }
+      case 'WedgeProduct':
+        return this.printSeq(e.args, undefined, undefined, u ? '∧' : '/\\', (a) => a instanceof Expr && precedence(a) <= PREC.MUL);
+      case 'Probability':
+        return this.printFunction('P', e.args);
+      case 'Expectation':
+        return this.printFunction('E', e.args, { left: '[', right: ']' });
+      case 'Variance':
+        return this.printFunction('Var', e.args);
+      case 'Covariance':
+        return this.printFunction('Cov', e.args);
       case 'ImmutableDenseMatrix':
         if ('matrix' in e && isMatrixLike(e.matrix)) return this.printMatrix(e.matrix);
         return this.printFunction(e.name,e.args);

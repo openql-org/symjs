@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as sj from '../../../src';
 import { Add, ExtensionExpr, Fn, Integral, Mul, Pow, Rational, S } from '../../../src/core/nodes';
 import type { Expr } from '../../../src/core/nodes';
+import { BaseScalarField, Differential, R2R } from '../../../src/diffgeom';
 import { Implies, ITE } from '../../../src/logic';
 import { pagerPrint, pprint, pprintTryUseUnicode, pprintUseUnicode, pretty, PrettyForm, prettyHooks, prettyPrint, PrettyPrinter, PrettyTuple, prettyUseUnicode } from '../../../src/printing/pretty';
 import type { PrettyOptions, Printable } from '../../../src/printing/pretty';
@@ -26,6 +27,38 @@ it('prints explicit matrices inside symbolic products, sums and blocks (SymPy 1.
   }
   // User extension nodes can share a printer name without exposing matrix data.
   for(const name of ['ImmutableDenseMatrix','BlockMatrix','BlockDiagMatrix'])expect(pretty(new Ext(name,[],0))).toBe(`${name}()`);
+});
+
+it('prints rank-zero arrays and preserves the shape of empty arrays', () => {
+  expect(pretty(sj.Array([sym('x')], []))).toBe('x');
+  expect(pretty(sj.Array([]))).toBe('ImmutableDenseNDimArray([], (0,))');
+});
+
+it('separates adjacent lower tensor indices when one has a component value', () => {
+  const L = sj.TensorIndexType('L');
+  const i = sj.TensorIndex('i', L, false);
+  const j = sj.TensorIndex('j', L, false);
+  const tensor = sj.TensorHead('H', [L, L]).at(i, j);
+  expect(pretty(sj.TensorElement(tensor, new Map([[i, 1]])))).toBe('      \nH     \n i=1,j');
+});
+
+it('prints the constant term of a constant Fourier series', () => {
+  expect(pretty(sj.fourierSeries(5, sym('x')))).toBe('5');
+});
+
+it('groups sums inside Kronecker products and compound differential fields', () => {
+  const A = sj.MatrixSymbol('A', 2, 2);
+  const B = sj.MatrixSymbol('B', 2, 2);
+  const x = new BaseScalarField(R2R, 0);
+  expect(pretty(sj.KroneckerProduct(sj.MatAdd(A, B), B), { useUnicode: true })).toBe('(A + B) ⨂ B');
+  expect(pretty(Differential(sj.pow(x, 2)), { useUnicode: true })).toBe(' ⎛ 2⎞\nⅆ⎝x ⎠');
+});
+
+it('prints numeric matrix subscripts in decimal without rounding large integer indices', () => {
+  const big = 9007199254740993n;
+  const A = sj.MatrixSymbol('A', R(big + 1n), 3);
+  expect(pretty(sj.MatrixElement(A, R(big), S.Zero), { useUnicode: false })).toBe('A_90071992547409930');
+  expect(pretty(sj.MatrixElement(A, S.Zero, new sj.Float(2)), { useUnicode: false })).toBe('A_02');
 });
 
 /** [SymPy source, symjs builder, ASCII output, unicode output, options]. */
