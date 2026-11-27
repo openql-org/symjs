@@ -14,6 +14,7 @@ import { pyIsClose } from '../../packages/symjs/tests/sympy-str';
 import * as sj from '../../packages/symjs/src';
 import * as dg from '@symjs/symjs/diffgeom';
 import * as categories from '../../packages/symjs/src/categories';
+import { intervalEvaluate } from '../../packages/symjs/src/plotting/series';
 import * as plotting from '../../packages/symjs/src/plotting';
 import * as parsing from '../../packages/symjs/src/parsing';
 import * as strategyTree from '../../packages/symjs/src/strategies/tree';
@@ -22,6 +23,11 @@ import { Commutator as SecondQuantCommutator } from '../../packages/physics-quan
 // Category dispatch selects diffgeom.Point; the root geometry Point keeps its name.
 export const publicApi: Record<string, unknown> = { ...dg, ...sj, ...parsing };
 import { equivalent } from '../../packages/symjs/tests/sympy-equivalent';
+import * as risch from '../../packages/symjs/src/integrals/risch';
+import * as rischBase from '../../packages/symjs/src/integrals/rischbase';
+import * as rde from '../../packages/symjs/src/integrals/rde';
+import * as prde from '../../packages/symjs/src/integrals/prde';
+import { KPoly } from '../../packages/symjs/src/integrals/rischpoly';
 import { GrowableGrid } from '../../packages/symjs/src/categories/diagram_drawing';
 import { Tr } from '../../packages/physics-quantum/src';
 import { portFor, printingFixtureFunction, withPrintingContext } from './ports';
@@ -270,6 +276,8 @@ const fmtItem = (v: unknown): string => {
 };
 
 export function fmt(v: unknown): string {
+  if (v instanceof plotting.intervalmath.interval) return v.toString().replaceAll('Infinity', 'inf');
+  if (v instanceof KPoly) return fmt(sj.Poly.from(v.asExpr(), [v.gen]));
   if (v instanceof sj.DomainMatrix && v.domain === sj.EX) {
     const row = (entries: readonly Expr[]): JsList => new JsList(entries.map((e) => sj.EX.convert(e)));
     const data = v.rep instanceof sj.DDM
@@ -533,6 +541,8 @@ function matches0(v: unknown, expected: string, got: string): boolean {
   if (v instanceof sj.PuiseuxPoly && expected === '0') return v.equals(0);
   // SymPy Monomial equality accepts its exponent tuple, independently of its printed generators.
   if (v instanceof sj.Monomial) {
+    const match = /^Monomial\(\(([+-]?\d+(?:, [+-]?\d+)*,?)?\)\)$/.exec(expected);
+    if (match) return v.equals((match[1]?.match(/[+-]?\d+/g) ?? []).map(Number));
     if (expected.startsWith('(')) return matches(new JsTuple([...v.exponents]), expected);
     const terms = expected.split(/(?<!\*)\*(?!\*)/).map((term) => /^([A-Za-z_]\w*)\*\*(-?\d+)$/.exec(term));
     if (terms.length === v.exponents.length && terms.every((term) => term !== null)) {
@@ -967,9 +977,103 @@ function orderNode(e: unknown, rest: unknown[]): Expr {
   throw new TypeError('An Order variable must be a symbol');
 }
 
+let tensorRuleRestorations: (() => void)[] | undefined;
+
 export function deserialize(tree: Tree): unknown {
   if (tree['unsupportedClass']) throw new Unsupported(String(tree['unsupportedClass']));
   switch (tree.t) {
+    case 'PlotInterval': {
+      const endpoint = (v: unknown): number => v === 'inf' ? Infinity : v === '-inf' ? -Infinity : Number(v);
+      return new plotting.intervalmath.interval(endpoint(tree['start']), endpoint(tree['end']), { isValid: tree['valid'] as boolean | null ?? 'unknown' });
+    }
+    case 'PlotLambda': {
+      const params = (tree['params'] as Tree[]).map(t => asExpr(deserialize(t)));
+      const expr = asExpr(deserialize(tree['body'] as Tree));
+      return (...values: plotting.intervalmath.interval[]) => intervalEvaluate(expr, new Map(params.map((p, i) => [p.key, values[i]!])));
+    }
+    case 'PlotLineSeries': {
+      const argument = (t: Tree): unknown => {
+        const value = deserialize(t);
+        if (t.t === 'Float' && t['py'] && value instanceof sj.Float) return value.value;
+        if (value instanceof JsLambda) return (...values: number[]) => {
+          const result = value.call(...values.map(x => sj.sympify(x))).toComplex();
+          return result.im === 0 ? result.re : result;
+        };
+        return toJs(value, true);
+      };
+      const options = Object.fromEntries(Object.entries(tree['options'] as Record<string, Tree>).map(([k, t]) => {
+        const value = argument(t);
+        return [camel(k), value instanceof Map && k !== 'params' ? Object.fromEntries(value) : value];
+      }));
+      const args = (tree['exprs'] as Tree[]).map(argument);
+      const constructors = { Parametric2DLineSeries: plotting.Parametric2DLineSeries, Parametric3DLineSeries: plotting.Parametric3DLineSeries, LineOver1DRangeSeries: plotting.LineOver1DRangeSeries };
+      const ctor = constructors[tree['cls'] as keyof typeof constructors];
+      const series = Reflect.construct(ctor, [...args, (tree['range'] as Tree[]).map(argument), tree['label'] ?? sj.NoMatch, options]);
+      series.polesLocations = [...tree['poles'] as number[]];
+      return series;
+    }
+    case 'MathMLPrinter': {
+      const settings = printOptions(Object.fromEntries(Object.entries(tree['settings'] as Record<string, Tree>).map(([k, v]) => [k, deserialize(v)])));
+      return tree['cls'] === 'MathMLContentPrinter' ? new sj.MathMLContentPrinter(settings) : new sj.MathMLPresentationPrinter(settings);
+    }
+    case 'MathMLText':
+      return sj.MathMLElement.createTextNode(String(tree['data']));
+    case 'PolyOption': return sj.Options.optionType(String(tree['name']));
+    case 'Monomial': return new sj.Monomial(tree['exponents'] as number[], (tree['gens'] as Tree[]).map(t => asExpr(deserialize(t))));
+    case 'DMF': {
+      const domain = definedOr(deserializeDomain(tree['domain'] as Tree), 'DMF domain');
+      const symbols = Array.from({ length: Number(tree['level']) + 1 }, (_, i) => new Sym(`_x${i}`));
+      const coeffs = (v: unknown): unknown => v instanceof JsTuple ? v.items.map(coeffs) : domain.toSympy(v);
+      if (symbols.length === 1) {
+        const ring = domain.oldPolyRing(symbols[0]!);
+        const poly = (t: Tree) => ring.fromList(coeffs(deserialize(t)) as Expr[]);
+        return ring.getField().frac(poly(tree['num'] as Tree), poly(tree['den'] as Tree));
+      }
+      const field = new sj.FracField(symbols, domain);
+      const poly = (t: Tree) => field.ring.fromList(coeffs(deserialize(t)) as unknown[]);
+      return new sj.FracElement(field, poly(tree['num'] as Tree), poly(tree['den'] as Tree));
+    }
+    case 'FactLogic': {
+      const args = (tree['args'] as Tree[]).map(t => t.t === 'Str' ? new Sym(String(t['v'])) : asExpr(deserialize(t)));
+      return tree['op'] === 'And' ? sj.and(...args) : tree['op'] === 'Or' ? sj.or(...args) : sj.not(args[0]!);
+    }
+    case 'GrowableGrid': {
+      const cells = tree['cells'] as Tree[][];
+      const grid = new GrowableGrid<unknown>(Number(tree['width']), cells.length);
+      cells.forEach((row, i) => row.forEach((t, j) => grid.set(i, j, deserialize(t) ?? sj.NoMatch)));
+      return grid;
+    }
+    case 'MPNumber': {
+      const ctx = new sj.MPContext(Number(tree['prec']));
+      ctx.pretty = Boolean(tree['pretty']);
+      type Part = string | { man: string; exp: string };
+      const value = (p: Part) => typeof p === 'string' ? p : { man: BigInt(p.man), exp: BigInt(p.exp) };
+      const parts = (tree['parts'] as Part[]).map(value);
+      // A stored mantissa may have been created before the working precision was reduced.
+      const precision = ctx.prec;
+      for (const part of parts) if (typeof part !== 'string') ctx.prec = Math.max(ctx.prec, part.man.toString(2).replace('-', '').length);
+      const number = parts.length === 1 ? ctx.mpf(parts[0]) : ctx.mpc(parts[0], parts[1]);
+      ctx.prec = precision;
+      return number;
+    }
+    case 'DifferentialExtension': {
+      type Polynomial = { gen: Tree; coeffs: Tree[] };
+      const expr = (t: Tree) => asExpr(deserialize(t));
+      const poly = (p: Polynomial) => KPoly.fromCoeffs(p.coeffs.map(expr), deserialize(p.gen) as Sym);
+      const de = new sj.DifferentialExtension({
+        x: deserialize(tree['x'] as Tree) as Sym,
+        T: (tree['T'] as Tree[]).map(t => deserialize(t) as Sym),
+        D: (tree['D'] as Polynomial[]).map(poly),
+        exts: tree['exts'] as ('none' | 'exp' | 'log')[],
+        extargs: (tree['extargs'] as Tree[]).map(expr),
+        Tfuncs: (tree['Tfuncs'] as Tree[]).map(t => lambdaAsNode(deserialize(t)) as sj.Lambda),
+      }, undefined, { dummy: Boolean(tree['dummy']) });
+      for (const key of ['f', 'newf'] as const) if (tree[key]) de[key] = expr(tree[key] as Tree);
+      for (const key of ['fa', 'fd'] as const) if (tree[key]) de[key] = poly(tree[key] as Polynomial);
+      de.backsubs = (tree['backsubs'] as [Tree, Tree][]).map(([a, b]) => [expr(a), expr(b)]);
+      while (de.level > Number(tree['level'])) de.decrementLevel();
+      return de;
+    }
     case 'Diffgeom': {
       if ('ref' in tree) {
         const name = camel(String(tree['ref']));
@@ -1318,7 +1422,7 @@ export function deserialize(tree: Tree): unknown {
     case 'ArrayElement':
       return new sj.ArrayElement(deserialize(tree['parent'] as Tree) as Expr, (tree['indices'] as Tree[]).map((d) => deserialize(d) as Expr));
     case 'ArrayExpression': {
-      const cls = ({ ArrayTensorProduct: sj.ArrayTensorProduct, ArrayAdd: sj.ArrayAdd, ZeroArray: sj.ZeroArray })[tree['cls'] as 'ArrayTensorProduct' | 'ArrayAdd' | 'ZeroArray'];
+      const cls = ({ ArrayTensorProduct: sj.ArrayTensorProduct, ArrayAdd: sj.ArrayAdd, ZeroArray: sj.ZeroArray, OneArray: sj.OneArray })[tree['cls'] as 'ArrayTensorProduct' | 'ArrayAdd' | 'ZeroArray' | 'OneArray'];
       return new cls(...(tree['args'] as Tree[]).map((d) => deserialize(d) as Expr));
     }
     case 'ArrayAxes': {
@@ -1582,7 +1686,11 @@ export function deserialize(tree: Tree): unknown {
       return new sj.Permutation(tree['array'] as number[]);
     case 'PermutationGroup':
       return sj.PermutationGroup((tree['generators'] as Tree[]).map((g) => deserialize(g) as sj.Permutation));
-    case 'TensorIndexType': return sj.TensorIndexType(String(tree['name']), { dim: deserialize(tree['dim'] as Tree) as Expr, dummyName: String(tree['dummyName']) });
+    case 'TensorIndexType': return sj.TensorIndexType(String(tree['name']), {
+      dim: deserialize(tree['dim'] as Tree) as Expr, dummyName: String(tree['dummyName']),
+      epsDim: tree['epsDim'] ? asExpr(deserialize(tree['epsDim'] as Tree)) : undefined,
+      metricSymmetry: tree['metricSymmetry'] as 0 | 1 | -1 | null | undefined, metricName: tree['metricName'] as string | undefined,
+    });
     case 'TensorIndex': return sj.TensorIndex(String(tree['name']), deserialize(tree['type'] as Tree) as sj.TensorIndexType, Boolean(tree['up']));
     case 'TensorSymmetry':
       // a general slot symmetry by its base and strong generating set
@@ -1670,7 +1778,18 @@ export function deserialize(tree: Tree): unknown {
       if (tree['rotation'] !== undefined) polyhedron.rotate(new sj.Permutation(tree['rotation'] as number[]));
       return polyhedron;
     }
-    case 'TensorHead': return sj.TensorHead(String(tree['name']), (tree['types'] as Tree[]).map((t) => deserialize(t) as sj.TensorIndexType), deserialize(tree['symmetry'] as Tree) as sj.TensorSymmetry);
+    case 'TensorHead': {
+      const group = tree['comm'] ? asExpr(deserialize(tree['comm'] as Tree)) : S.Zero;
+      for (const [other, relation] of tree['rules'] as [Tree, 0 | 1 | null][] ?? []) {
+        const target = asExpr(deserialize(other));
+        const manager = sj.TensorManager;
+        const previous = manager.getComm(manager.commSymbols2i(group), manager.commSymbols2i(target));
+        if (previous === (relation ?? 'none')) continue;
+        tensorRuleRestorations?.push(() => manager.setComm(group, target, previous === 'none' ? null : previous));
+        manager.setComm(group, target, relation);
+      }
+      return sj.TensorHead(String(tree['name']), (tree['types'] as Tree[]).map(t => deserialize(t) as sj.TensorIndexType), deserialize(tree['symmetry'] as Tree) as sj.TensorSymmetry, group);
+    }
     case 'Tensor': return new sj.Tensor(deserialize(tree['head'] as Tree) as sj.TensorHead, (tree['indices'] as Tree[]).map((t) => deserialize(t) as sj.TensorIndex));
     case 'TensMul': return sj.mul(...(tree['args'] as Tree[]).map((t) => deserialize(t) as Expr));
     case 'Cycle': {
@@ -2624,6 +2743,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   Float: (args, kw) => {
     for (const k of Object.keys(kw)) if (!['dps', 'precision'].includes(k)) throw new Unsupported(`Float kwarg ${k}`);
     let num = args[0];
+    if (num instanceof sj.RealElement) num = num.toSympy();
     if (num instanceof JsTuple) {
       // an mpf tuple (sign, mantissa, exponent[, bitcount]) at the given decimal precision
       const [sign, mantissa, exponent] = num.items;
@@ -2900,6 +3020,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   sympify: (args, kw) => {
     for (const k of Object.keys(kw)) if (!['rational', 'evaluate', 'convert_xor', 'locals'].includes(k)) throw new Unsupported(`kwargs ${k}`);
     const v = args[0];
+    if (v instanceof sj.RealElement || v instanceof sj.ComplexElement) return v.toSympy();
     const localsArg = args[1] instanceof JsDict ? args[1] : kw['locals'] instanceof JsDict ? kw['locals'] : undefined;
     const integrand = (e: Expr, x?: Expr) => sj.integrate(e, asSym(x ?? [...e.freeSymbols()][0]));
     const locals = { factor: (e: Expr) => sj.factor(e), integrate: integrand };
@@ -4964,6 +5085,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   // mpmath mpf.ae(other): equal up to the relative error 2**(-prec + 4) of the working precision (53 bits)
   '.ae': (args, kw, self) => {
     noKw(kw);
+    if (self instanceof sj.RealElement || self instanceof sj.ComplexElement) return self.context.almosteq(self, args[0]);
     const [a, b] = [asExpr(self), asExpr(args[0])];
     const tolerance = sj.mul(sj.pow(2, -49), sj.Max(sj.Abs(a), sj.Abs(b)));
     return sj.Le(sj.Abs(sj.sub(a, b)), tolerance) === S.true;
@@ -6715,6 +6837,11 @@ const DUNDER: Readonly<Record<string, (self: unknown, args: unknown[]) => unknow
   },
   '.__getitem__': (a, [i]) => {
     if (a instanceof JsDefaultDict) return a.entries.find(([key]) => pyEquals(key, i))?.[1] ?? S.Zero;
+    if (a instanceof GrowableGrid) {
+      const [row, col] = (i instanceof JsTuple ? i.items : i as unknown[]).map(intArg);
+      return fromJs(a.get(row!, col!));
+    }
+    if (a instanceof sj.Monomial) return DUNDER['.__getitem__']!([...a.exponents], [i]);
     if (a instanceof sj.Range && i instanceof sj.Slice) {
       const [start, stop, step] = i.toString().split(':').map((part) => part === '' ? undefined : Number(part));
       return a.slice(start, stop, step);
@@ -7015,6 +7142,162 @@ function fromPolyAdapter(args: unknown[], kw: Record<string, unknown>, self?: un
   });
 }
 
+function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Sym[]): Expr {
+  if (fraction instanceof sj.DMF) return sj.subs(fraction.toSympy(), [[fraction.field.ring.gen, symbols[0]!]]);
+  return sj.mul(fraction.numer.asExpr(...symbols), sj.pow(fraction.denom.asExpr(...symbols), -1));
+}
+
+const rischFunctions: Readonly<Record<string, unknown>> = { ...risch, ...rde, ...prde, ...rischBase };
+
+/** Translate SymPy's polynomial and matrix arguments to the Risch algorithms' public representations. */
+function rischAdapter(c: Case): Adapter | undefined {
+  if (!c.args?.some(t => t.t === 'DifferentialExtension')) return undefined;
+  const name = camel(c.fn);
+  const f = rischFunctions[name];
+  if (typeof f !== 'function') return undefined;
+  const convert = (v: unknown): unknown => {
+    if (v instanceof sj.Poly) return KPoly.of(v.asExpr(), v.gens[0] as Sym);
+    if (v instanceof JsTuple || v instanceof JsList) return v.items.map(convert);
+    if (v instanceof sj.MutablePolyDenseMatrix || v instanceof Matrix) {
+      const matrix = v instanceof Matrix ? v : v.toMatrix();
+      return matrix.toArray();
+    }
+    if (v === S.Infinity) return Infinity;
+    return toJs(v, true);
+  };
+  const result = (v: unknown): unknown => v instanceof KPoly ? sj.Poly.from(v.asExpr(), [v.gen]) : Array.isArray(v) ? new JsTuple(v.map(result)) : v ?? null;
+  return (args, kw) => {
+    if (name === 'integrateHyperexponentialPolynomial') {
+      const [p, de, z] = args as [sj.Poly, sj.DifferentialExtension, Sym];
+      const e = p.asExpr();
+      const [num, den, elementary] = risch.integrateHyperexponentialPolynomial(KPoly.of(e, de.t), KPoly.of(e, z), de);
+      return new JsTuple([sj.Poly.from(num, [de.t]), sj.Poly.from(den, [de.t]), elementary]);
+    }
+    if (name === 'constantSystem') {
+      const [matrix, column, de] = args.map(convert) as [Expr[][], Expr[][], sj.DifferentialExtension];
+      const [A, u] = prde.constantSystem(matrix, column.flat(), de);
+      if (args[0] instanceof sj.MutablePolyDenseMatrix && args[1] instanceof sj.MutablePolyDenseMatrix) {
+        return new JsTuple([sj.PolyMatrix.fromList(A.length, args[0].cols, A.flat(), [], args[0].ring),
+          sj.PolyMatrix.fromList(u.length, 1, u, [], args[1].ring)]);
+      }
+      return new JsTuple([new Matrix(A), new Matrix(u.map(v => [v]))]);
+    }
+    const { basic, ...options } = kw;
+    const g = name === 'derivation' && basic === true ? rischBase.derivationBasic : f;
+    const output: unknown = g(...placeArgs(g as (...a: unknown[]) => unknown, args, options, convert));
+    if (!Array.isArray(output)) return result(output);
+    if (['prdeLinearConstraints', 'prdeNoCancelBLarge', 'prdeNoCancelBSmall', 'prdeCancelLiouvillian'].includes(name)) {
+      const [solutions, entries] = output as [KPoly[], Expr[][]];
+      const de = args[args.length - 1] as sj.DifferentialExtension;
+      const linear = name === 'prdeLinearConstraints';
+      const polynomials = solutions.map(p => sj.Poly.from(p.asExpr(), [p.gen], linear ? { field: true } : {}));
+      const columns = entries[0]?.length ?? solutions.length;
+      const matrix = sj.PolyMatrix.fromList(entries.length, columns, entries.flat(), [de.t]);
+      return new JsTuple([linear ? new JsTuple(polynomials) : new JsList(polynomials), matrix]);
+    }
+    // Nested polynomial sequences have list semantics in the Python signatures.
+    const listFields: Record<string, number[]> = {
+      prdeNormalDenom: [2], prdeSpecialDenom: [2], prdeSpde: [2, 3],
+      limitedIntegrateReduce: [5], limitedIntegrate: [1], residueReduce: [0],
+    };
+    return new JsTuple(output.map((item, index) => Array.isArray(item) && listFields[name]?.includes(index)
+      ? new JsList(item.map(result)) : result(item)));
+  };
+}
+
+/** Python receiver protocols whose public TypeScript representation has a different shape. */
+function serializedReceiverAdapter(c: Case): Adapter | undefined {
+  if (c.self?.t === 'Domain' && c.args?.[0]?.t === 'DMF' && ['.is_unit', '.revert', '.exquo'].includes(c.fn)) return ([value, divisor], _kw, receiver) => {
+    const ring = toJs(receiver, false) as sj.PolynomialRingBase;
+    const expr = denseFractionExpr(value as sj.DMF | sj.FracElement, ring.symbols);
+    if (c.fn === '.exquo') return ring.exquo(expr, denseFractionExpr(divisor as sj.DMF | sj.FracElement, ring.symbols));
+    return c.fn === '.is_unit' ? ring.isUnit(expr) : ring.revert(expr);
+  };
+  if (c.self?.t === 'Domain' && c.args?.[0]?.t === 'MPNumber' && ['.is_nonnegative', '.is_nonpositive', '.isNonNegative', '.isNonPositive'].includes(c.fn)) return ([a], _kw, receiver) => {
+    const domain = toJs(receiver, false) as sj.Domain;
+    return ['.is_nonnegative', '.isNonNegative'].includes(c.fn) ? domain.isNonnegative(a) : domain.isNonpositive(a);
+  };
+  if (c.fn === '.convert_from' && c.self?.['name'] === 'QQ_I' && c.args?.[0]?.t === 'MPNumber') return ([value, source]) => {
+    const number = value as sj.ComplexElement;
+    const field = toJs(source, false) as sj.ComplexField;
+    const rational = (x: sj.RealElement) => sj.Rational.of(...field.context.toRational(x));
+    return sj.QQ_I.new(rational(number.real), rational(number.imag));
+  };
+  if (c.fn === '.almosteq' && c.args?.some(t => t.t === 'MPNumber')) return ([a, b], kw, receiver) => {
+    const domain = toJs(receiver, false) as sj.RealField | sj.ComplexField;
+    return domain.context.almosteq(a, b, { relEps: kw['tolerance'] });
+  };
+  if (c.fn === 'apply_beta_to_alpha_route') return ([alpha, beta]) => {
+    const literal = (v: unknown): string => {
+      if (typeof v === 'string') return v;
+      if (v instanceof Sym) return v.name;
+      if (v instanceof sj.BoolOp && v.op === 'Not') return '!' + literal(v.args[0]);
+      throw new Unsupported('expected a signed fact name');
+    };
+    const routes = sj.FactRules.applyBetaToAlphaRoute(
+      new Map((alpha as JsDict).entries.map(([k, v]) => [literal(k), new Set((v as JsSet).items.map(literal))])),
+      (beta as JsTuple).items.map(pair => {
+        const [condition, conclusion] = (pair as JsTuple).items;
+        if (!(condition instanceof sj.BoolOp) || condition.op !== 'And') throw new TypeError('condition must be And');
+        return [condition.args.map(literal), literal(conclusion)];
+      }));
+    const fact = (v: string) => v.startsWith('!') ? { toString: () => `Not(${v.slice(1)})` } : v;
+    return new JsDict([...routes].map(([k, [consequences, candidates]]) =>
+      [fact(k), new JsTuple([new JsSet([...consequences].map(fact)), new JsList(candidates)])]));
+  };
+  if (c.self?.t === 'FactLogic' && c.fn === '.expand') return (_args, _kw, self) => sj.toDnf(asExpr(self));
+  if (c.self?.t === 'MathMLPrinter' && c.fn === '.doprint') return ([value], _kw, printer) =>
+    (printer as sj.MathMLContentPrinter | sj.MathMLPresentationPrinter).doprint(value instanceof JsSet ? sj.FiniteSet.of(...value.items.map(asExpr)) : printable(value) as sj.MathMLPrintable);
+  if (c.self?.t === 'PlotLambda' && c.fn === '.__call__') return (args, _kw, receiver) =>
+    Reflect.apply(receiver as (...xs: unknown[]) => unknown, undefined, args);
+  if ((c.self?.t === 'PlotInterval' || c.args?.[0]?.t === 'PlotInterval' && c.self?.t !== 'PlotLambda') && c.fn.startsWith('.__')) return ([right], _kw, receiver) => {
+    const interval = receiver instanceof plotting.intervalmath.interval ? receiver : new plotting.intervalmath.interval(asExpr(receiver).toNumber());
+    const operand = right instanceof plotting.intervalmath.interval ? right : asExpr(right).toNumber();
+    const compare = { '.__lt__': 'lt', '.__le__': 'le', '.__gt__': 'gt', '.__ge__': 'ge', '.__eq__': 'eq', '.__ne__': 'ne' } as const;
+    const method = compare[c.fn as keyof typeof compare];
+    if (method) return new JsTuple([...interval[method](operand)].map(fromJs));
+    return DUNDER[c.fn]!(interval, [operand]);
+  };
+  if (c.self?.t === 'PolyOption') return ([value], _kw, receiver) => {
+    const spec = receiver as ReturnType<typeof sj.Options.optionType>;
+    if (c.fn === '.preprocess') {
+      const result = spec.preprocess(toJs(value, true));
+      if (c.self?.['name'] === 'order' && typeof result === 'function') return { toString: () => String(result) };
+      if (c.self?.['name'] === 'extension' && Array.isArray(result)) return new JsSet(result);
+      return fromJs(result);
+    }
+    if (c.fn === '.postprocess' && value instanceof JsDict) {
+      const options = new sj.Options([], {});
+      for (const [name, v] of value.entries) options.set(String(name), name === 'gens' ? expressionContainer(v) : toJs(v, true));
+      spec.postprocess?.(options);
+      return null;
+    }
+    throw new Unsupported(`polynomial option method ${c.fn}`);
+  };
+  if (c.fn === '.__truediv__' && ((c.self?.t === 'Symbol' && c.args?.[0]?.t === 'DMF') || (c.self?.t === 'DMF' && c.args?.[0]?.t === 'Symbol'))) {
+    return () => { throw new TypeError('dense fractions require polynomial or coefficient operands'); };
+  }
+  if (c.self?.t === 'DMF' && (c.module === 'sympy.polys.tests.test_polyclasses' || (c.module === 'sympy.polys.domains.tests.test_polynomialring' && c.fn.startsWith('.__')))) return (args, kw, receiver) => {
+    noKw(kw);
+    const f = receiver instanceof sj.DMF
+      ? new sj.FracField([receiver.field.ring.gen], receiver.field.dom).fromExpr(receiver.toSympy()) : receiver as sj.FracElement;
+    const level = f.field.ngens - 1, domain = f.field.domain;
+    const dense = (p: sj.PolyElement) => fromJs(sj.dmpFromDict(new Map(p.terms().map(([m, c]) => [m, domain.convert(c)])), level, domain));
+    if (c.fn === '.num') return dense(f.numer);
+    if (c.fn === '.den') return dense(f.denom);
+    if (c.fn === '.lev') return level;
+    if (c.fn === '.dom') return domain;
+    if (c.fn === '.is_one') return f.numer.equals(f.denom);
+    if (c.fn === '.is_zero') return f.isZero;
+    const name = c.fn.replace(/^\.(?:__)?|__$/g, '');
+    const method = name === 'truediv' || name === 'quo' ? 'div' : name;
+    const result = callMethod(f, [method], args.map(x => x instanceof sj.DMF ? f.field.fromExpr(x.toSympy()) : toJs(x, true)))?.value;
+    if (result instanceof sj.FracElement) return { toString: () => `DMF((${fmt(dense(result.numer))}, ${fmt(dense(result.denom))}), ${domain})` };
+    throw new Unsupported(`dense fraction method ${c.fn}`);
+  };
+  return undefined;
+}
+
 function autoAdapter(c: Case): Adapter | undefined {
   if (c.fn === '.free_symbols' && (c.self?.t === 'FnClass' || c.self?.t === 'UFnClass')) return (_args, kw) => (noKw(kw), new JsSet([]));
   if (c.fn === 'Str') return (args, kw) => {
@@ -7033,10 +7316,10 @@ function autoAdapter(c: Case): Adapter | undefined {
     noKw(kw);
     const terms = args.map((a) => {
       if (typeof a === 'string') return new Sym(a);
-      if (typeof a === 'boolean') return a;
+      if (typeof a === 'boolean' || a instanceof sj.BoolOp) return a;
       throw new RangeError('expected a logic expression');
     });
-    const result = c.fn === 'And' ? sj.And(...terms) : c.fn === 'Or' ? sj.Or(...terms) : sj.Not(terms[0]!);
+    const result = c.fn === 'And' ? sj.And(...terms) : c.fn === 'Or' ? sj.Or(...terms) : sj.toNnf(sj.Not(terms[0]!));
     return result instanceof Sym ? result.name : result;
   };
   if (c.fn === 'ordered') return (args, kw) => {
@@ -7792,6 +8075,7 @@ function autoAdapter(c: Case): Adapter | undefined {
       if (right instanceof sj.PuiseuxPoly && ['.__add__', '.__sub__', '.__mul__', '.__truediv__'].includes(c.fn)) return fromJs(dunder(right.ring.ringNew(left as Expr), [right]));
     }
     const right = args[0];
+    if (c.self?.t === 'DMF' && c.fn === '.__mul__' && right instanceof sj.ModuleElement) return right.mul(asExpr(self0));
     if (!(self0 instanceof sj.MatrixExpr) && right instanceof sj.MatrixExpr) {
       if (c.fn === '.__add__') return right.radd(asMatrixExpression(self0));
       if (c.fn === '.__sub__') return right.rsub(asMatrixExpression(self0));
@@ -7929,7 +8213,7 @@ function autoAdapter(c: Case): Adapter | undefined {
       const upper = name.replace(/_([A-Z])/g, (_m, ch: string) => ch);
       if (self instanceof sj.Piecewise && name === 'args') return new JsTuple(self.pairs.map((pair) => new JsTuple(pair)));
       let m = (self as Record<string, unknown>)[name] ?? (self as Record<string, unknown>)[upper];
-      if (self instanceof sj.PolynomialRingBase && (upper === 'fromGlobalPolynomialRing' || upper === 'convert')) {
+      if (self instanceof sj.PolynomialRingBase && ['fromFractionField', 'fromGlobalPolynomialRing', 'convert'].includes(upper)) {
         const source = toJs(args[1], false);
         const value = args[0];
         const ring = new sj.PolyRing(self.symbols, self.dom);
@@ -7937,6 +8221,15 @@ function autoAdapter(c: Case): Adapter | undefined {
         if (upper === 'convert' && args.length === 1 && value instanceof Expr && c.expected.startsWith('DMP_Python(')) {
           noKw(kw);
           return encode(self.toSympy(self.convert(value)));
+        }
+        if (upper === 'fromFractionField' && source instanceof sj.Domain && (value instanceof sj.DMF || value instanceof sj.FracElement)) {
+          const expr = denseFractionExpr(value, source.symbols);
+          if (self.order.isGlobal === true) {
+            const converted = self.fromFractionField(expr, source);
+            return converted === sj.NoMatch ? null : encode(self.toSympy(converted));
+          }
+          const [n, d] = sj.fraction(self.fromSympy(expr));
+          return { toString: () => `DMF((${fmt(fromJs(encode(n).toList()))}, ${fmt(fromJs(encode(d).toList()))}), ${self.dom})` };
         }
         if (source instanceof sj.PolynomialRingBase && (value instanceof sj.DMPJs || value instanceof sj.DMP)) {
           noKw(kw);
@@ -8156,7 +8449,9 @@ export function runCase(recorded: Case, observe?: (event: CaseObservation) => vo
   const c: Case = recorded.globalEvaluate === false && recorded.kwargs?.['evaluate'] === undefined
     ? { ...recorded, kwargs: { ...recorded.kwargs, evaluate: { t: 'Js', v: false } } } : recorded;
   const replay = () => asDoctest(c, () => c.category === 'printing' ? withPrintingContext(c, () => runCase0(c, observe)) : runCase0(c, observe));
-  if (!c.divideError && !c.randomState) return replay();
+  const parentRules = tensorRuleRestorations;
+  const restored: (() => void)[] = [];
+  tensorRuleRestorations = restored;
   const divide = errorSettings.divide;
   const generator = c.randomState === undefined ? undefined : sj.rng.getState();
   if (c.randomState !== undefined) sj.rng.setState(c.randomState);
@@ -8166,6 +8461,8 @@ export function runCase(recorded: Case, observe?: (event: CaseObservation) => vo
   } finally {
     if (c.divideError) sj.seterr({ divide });
     if (generator !== undefined) sj.rng.setState(generator);
+    for (const undo of restored.reverse()) undo();
+    tensorRuleRestorations = parentRules;
   }
 }
 
@@ -8308,7 +8605,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
         throw error;
       }
     } : undefined;
-  const adapter = quaternionPow ?? randomPrecAdapter(c) ?? arrayFormPrinting ?? cycleRepr ?? inPlaceSimplify ?? solverInvert ?? tensorStateAdapter(c) ?? diophantineStateAdapter(c) ?? diffgeomAdapter(c) ?? ((c.module === 'sympy.integrals.intpoly' || c.module === 'sympy.integrals.tests.test_intpoly') ? intpolyAdapter(c) : undefined) ?? (c.category === 'stats' && STATS_RENAMES[c.fn] !== undefined ? undefined : ADAPTERS[c.fn]) ?? autoAdapter(c);
+  const adapter = serializedReceiverAdapter(c) ?? rischAdapter(c) ?? quaternionPow ?? randomPrecAdapter(c) ?? arrayFormPrinting ?? cycleRepr ?? inPlaceSimplify ?? solverInvert ?? tensorStateAdapter(c) ?? diophantineStateAdapter(c) ?? diffgeomAdapter(c) ?? ((c.module === 'sympy.integrals.intpoly' || c.module === 'sympy.integrals.tests.test_intpoly') ? intpolyAdapter(c) : undefined) ?? (c.category === 'stats' && STATS_RENAMES[c.fn] !== undefined ? undefined : ADAPTERS[c.fn]) ?? autoAdapter(c);
   if (!adapter) return { status: 'unsupported', reason: `no adapter for ${c.fn}` };
   try {
     let self = c.self ? (c.fn === '.rcall' ? deserializeCallable(c.self) : deserialize(c.self)) : undefined;
@@ -8332,12 +8629,14 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       const [name, rows, cols] = self.items;
       self = new JsTuple(sj.powsimp(sj.MatrixSymbol(String(name), asExpr(rows), asExpr(cols)), { deep: true }).args);
     }
-    const rightModule = c.args?.find((v) => ['AGCAElement', 'AGCASubModule'].includes(v.t));
+    const rightModule = c.args?.find((v) => ['AGCAElement', 'AGCASubModule', 'AGCAIdeal'].includes(v.t));
     const rightOwner = rightModule === undefined ? undefined : deserialize(rightModule);
     const owner = self instanceof sj.ModuleElement || self instanceof sj.Module || self instanceof sj.ModuleImplementedIdeal ? self : rightOwner;
     const ownerRing = owner instanceof sj.ModuleElement ? owner.module.ring : owner instanceof sj.Module || owner instanceof sj.ModuleImplementedIdeal ? owner.ring : undefined;
     const coefficient = (v: unknown): unknown => {
-      if (!c.module.startsWith('sympy.polys.agca.') || ownerRing === undefined) return v;
+      if (ownerRing === undefined) return v;
+      if (v instanceof sj.DMF || v instanceof sj.FracElement && (c.self?.t === 'DMF' || c.args?.some(t => t.t === 'DMF'))) return denseFractionExpr(v, ownerRing.symbols);
+      if (!c.module.startsWith('sympy.polys.agca.')) return v;
       if (v instanceof JsList) return new JsList(v.items.map(coefficient));
       if (v instanceof JsTuple) return new JsTuple(v.items.map(coefficient));
       if (v instanceof sj.DMPJs) return new sj.PolyRing(ownerRing.symbols, v.dom).fromDict(new Map([...v.toDict()].map(([m, c]) => [m, v.dom.toSympy(c)]))).asExpr();

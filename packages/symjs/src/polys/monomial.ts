@@ -7,10 +7,11 @@
  * itermonomials.
  */
 
+import { ExactQuotientFailed, NotImplementedError } from '../core/errors';
 import { at } from '../core/guard';
 import { Rational, S, type Expr } from '../core/nodes';
 import { mul, pow } from '../core/ops';
-import { NoMatch, type NoMatchResult } from '../core/truth';
+import { NoMatch, NoMatchResult } from '../core/truth';
 import { asInt, type IntLike } from '../ntheory/intutil';
 import { str } from '../printing/str';
 
@@ -43,12 +44,12 @@ export class Monomial {
    *
    * @param gens - Polynomial generators in the desired order.
    * @returns The symbolic expression.
-   * @throws TypeError when no generators are supplied.
+   * @throws RangeError when no generators are supplied.
    * @see SymPy `sympy.polys.monomials.Monomial.as_expr`
    */
   asExpr(...gens: Expr[]): Expr {
     const g = gens.length ? gens : this.gens;
-    if (!g.length) throw new TypeError(`Cannot convert ${this.toString()} to an expression without generators`);
+    if (!g.length) throw new RangeError(`Cannot convert ${this.toString()} to an expression without generators`);
     return mul(...zip(g, this.exponents).map(([x, k]) => pow(x, k)));
   }
   /**
@@ -85,8 +86,25 @@ export class Monomial {
    */
   mul(o: Monomial | readonly number[]): Monomial {
     const e = o instanceof Monomial ? o.exponents : o;
-    return new Monomial(zip(this.exponents, e).map(([k, l]) => k + l), this.gens);
+    if (!Array.isArray(e)) throw new NotImplementedError('expected a monomial or exponent tuple');
+    return new Monomial(monomialMul(this.exponents, e), this.gens);
   }
+  /**
+   * Divides by a monomial with componentwise smaller or equal powers.
+   *
+   * @param other - Divisor monomial or exponent tuple.
+   * @returns The quotient with the original generators.
+   * @throws ExactQuotientFailed when a quotient exponent would be negative.
+   * @see SymPy `sympy.polys.monomials.Monomial.__truediv__`
+   */
+  div(other: Monomial | readonly number[]): Monomial {
+    const exponents = other instanceof Monomial ? other.exponents : other;
+    if (!Array.isArray(exponents)) throw new NotImplementedError('expected a monomial or exponent tuple');
+    const quotient = monomialDiv(this.exponents, exponents);
+    if (quotient instanceof NoMatchResult) throw new ExactQuotientFailed(`monomial does not divide ${this.toString()}`);
+    return new Monomial(quotient, this.gens);
+  }
+
   /**
    * Computes the monomial GCD by taking componentwise minimum exponents.
    *
@@ -96,7 +114,8 @@ export class Monomial {
    */
   gcd(o: Monomial | readonly number[]): Monomial {
     const e = o instanceof Monomial ? o.exponents : o;
-    return new Monomial(zip(this.exponents, e).map(([k, l]) => Math.min(k, l)), this.gens);
+    if (!Array.isArray(e)) throw new TypeError('expected a monomial or exponent tuple');
+    return new Monomial(monomialGcd(this.exponents, e), this.gens);
   }
   /**
    * Computes the monomial LCM by taking componentwise maximum exponents.
@@ -107,7 +126,8 @@ export class Monomial {
    */
   lcm(o: Monomial | readonly number[]): Monomial {
     const e = o instanceof Monomial ? o.exponents : o;
-    return new Monomial(zip(this.exponents, e).map(([k, l]) => Math.max(k, l)), this.gens);
+    if (!Array.isArray(e)) throw new TypeError('expected a monomial or exponent tuple');
+    return new Monomial(monomialLcm(this.exponents, e), this.gens);
   }
   /**
    * Prints the monomial with explicit powers when generators are given or as an exponent tuple otherwise.

@@ -19,6 +19,12 @@ it('recognizes both orientations and closed cycles of matrix chains', () => {
   expect(str(convertArrayToMatrix(new C(new TP(M, N), [0, 1], [2, 3])))).toBe('Trace(M)*Trace(N)');
   expect(str(convertArrayToMatrix(new C(M, [0, 1])))).toBe('Trace(M)');
 });
+it('drops singleton unit factors in a permuted contraction', async () => {
+  const { DiagMatrix, Identity, OneArray } = await import('../../../../src/index');
+  const x = MatrixSymbol('x', 3, 1);
+  const product = new TP(new OneArray(1), x, new OneArray(1), DiagMatrix(Identity(1)));
+  expect(convertArrayToMatrix(new P(new C(product, [0, 5]), [0, 2, 3, 1])).key).toBe(x.key);
+});
 it('preserves the ordering of independent matrix chains', () => {
   const X = MatrixSymbol('X', 2, 2), Y = MatrixSymbol('Y', 2, 2);
   for (const axes of [[[1, 2], [5, 6]], [[1, 4], [3, 6]]]) {

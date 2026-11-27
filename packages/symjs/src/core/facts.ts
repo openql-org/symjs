@@ -216,6 +216,43 @@ function factExpression(text: string, negate = false): Clauses {
  * @see SymPy `sympy.core.facts.FactRules`
  */
 export class FactRules {
+  /**
+   * Extends single-fact implications with conjunction rules and records the
+   * indices of rules that each resulting chain can still trigger.
+   *
+   * @param alpha - Known consequences of each signed fact name.
+   * @param beta - Conjunctive premises and their implied signed fact.
+   * @returns Each fact's closed consequences and candidate rule indices.
+   * @see SymPy `sympy.core.facts.apply_beta_to_alpha_route`
+   */
+  static applyBetaToAlphaRoute(alpha: ReadonlyMap<string, ReadonlySet<string>>,
+    beta: readonly (readonly [readonly string[], string])[]): Map<string, [Set<string>, number[]]> {
+    const routes = new Map<string, [Set<string>, number[]]>();
+    for (const [fact, implied] of alpha) routes.set(fact, [new Set(implied), []]);
+    for (const [premises] of beta) for (const fact of premises) {
+      if (!routes.has(fact)) routes.set(fact, [new Set(), []]);
+    }
+    let changed: boolean;
+    do {
+      changed = false;
+      for (const [premises, conclusion] of beta) for (const [fact, [implied]] of routes) {
+        const known = (x: string): boolean => x === fact || implied.has(x);
+        if (known(conclusion) || !premises.every(known)) continue;
+        implied.add(conclusion);
+        for (const extra of routes.get(conclusion)?.[0] ?? []) implied.add(extra);
+        changed = true;
+      }
+    } while (changed);
+    beta.forEach(([premises, conclusion], index) => {
+      for (const [fact, [implied, candidates]] of routes) {
+        const known = (x: string): boolean => x === fact || implied.has(x);
+        if (known(conclusion) || known(opposite(conclusion)) || premises.some(p => known(opposite(p)))) continue;
+        if (premises.some(known)) candidates.push(index);
+      }
+    });
+    return routes;
+  }
+
   /** The names of facts mentioned in the rule system. */
   readonly definedFacts: ReadonlySet<string>;
   private readonly clauses: Clauses;

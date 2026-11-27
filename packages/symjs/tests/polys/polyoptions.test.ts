@@ -14,6 +14,12 @@ const [x, y, z] = [new Sym('x'), new Sym('y'), new Sym('z')];
 const show = (o: Options): string => `{${[...o].map(([k, v]) => `'${k}': ${typeof v === 'boolean' ? (v ? 'True' : 'False') : String(v)}`).join(', ')}}`;
 
 describe('Options', () => {
+  it('looks up individual option preprocessors independently of other options', () => {
+    expect(String(Options.optionType('order').preprocess('grlex'))).toBe('grlex');
+    expect(Options.optionType('symmetric').preprocess(1)).toBe(true);
+    expect(() => Options.optionType('unknown')).toThrow(OptionError);
+  });
+
   it('SymPy doctests', () => {
     expect(show(new Options([x, y, z], { domain: 'ZZ' }))).toBe("{'domain': ZZ, 'gens': (x, y, z), 'auto': False}");
     expect(show(buildOptions([x, y, z], new Map([['domain', 'ZZ']])))).toBe("{'domain': ZZ, 'gens': (x, y, z), 'auto': False}");

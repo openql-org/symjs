@@ -3,13 +3,14 @@
 // Ported from SymPy 1.14.0 (polys/domains/old_polynomialring.py),
 // Copyright (c) 2006-2023 SymPy Development Team, BSD 3-Clause (see LICENSE).
 
-import { NotImplementedError } from '../../core/errors';
+import { ExactQuotientFailed, NotImplementedError } from '../../core/errors';
 import { defined } from '../../core/guard';
 import type { Expr, ExprLike, Sym } from '../../core/nodes';
 import { mul, pow, sympify } from '../../core/ops';
 import { fraction, together } from '../../simplify/rational';
 import { str } from '../../printing/str';
 import { CoercionFailed, Domain, domainHooks } from '../domains';
+import { NotReversible } from '../polyerrors';
 import { PolyRing, type OrderLike } from '../rings';
 import type { MonomialOrdering } from '../orderings';
 
@@ -164,6 +165,34 @@ export class PolynomialRingBase extends Domain {
     const p = this.polynomialRing.fromExpr(n);
     if (p.LM.some((degree) => degree !== 0)) return false;
     return this.dom.isUnit(this.dom.convert(p.const()));
+  }
+  /**
+   * Divides two elements exactly, requiring the quotient to belong to this ring.
+   *
+   * @param a - The dividend.
+   * @param b - The divisor.
+   * @returns The quotient as a ring element.
+   * @throws ExactQuotientFailed when the division leaves the ring.
+   * @see SymPy `sympy.polys.domains.old_polynomialring.GeneralizedPolynomialRing.exquo`
+   */
+  override exquo(a: unknown, b: unknown): Expr {
+    const numerator = this.toSympy(this.convert(a)), denominator = this.toSympy(this.convert(b));
+    if (denominator.equals(0)) throw new RangeError('division by zero');
+    if (this.order.isGlobal === true) return this.polynomialRing.fromExpr(numerator).exquo(this.polynomialRing.fromExpr(denominator)).asExpr();
+    try { return this.fromSympy(mul(numerator, pow(denominator, -1))); }
+    catch { throw new ExactQuotientFailed(`${str(denominator)} does not divide ${str(numerator)} in ${this.toString()}`); }
+  }
+  /**
+   * Inverts a unit of the polynomial ring or its localization.
+   *
+   * @param a - The ring element to invert.
+   * @returns Its multiplicative inverse in this ring.
+   * @throws NotReversible when the element has no inverse in the ring.
+   * @see SymPy `sympy.polys.domains.old_polynomialring.PolynomialRingBase.revert`
+   */
+  revert(a: ExprLike): Expr {
+    if (!this.isUnit(a)) throw new NotReversible(`${str(sympify(a))} is not a unit`);
+    return this.exquo(1, a);
   }
   protected override get compositeParts(): readonly [Domain, readonly Sym[]] {
     return [this.dom, this.symbols];

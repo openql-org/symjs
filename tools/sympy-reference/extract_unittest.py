@@ -691,6 +691,13 @@ class Capture:
             extract.DUMMY_IDS.clear()
             record = {"fn": name, "args": [extract.ser(a) for a in args],
                       "kwargs": {k: extract.ser(v) for k, v in kwargs.items()}}
+            # LatexPrinter prints a renamed, unapplied FunctionClass by name.
+            # Calling an instance of that class can still require Python methods.
+            if name == "latex" and len(args) == 1 and record["args"][0].get("t") == "FnClass":
+                cls = args[0]
+                if (isinstance(cls, type) and issubclass(cls, sympy.Function)
+                        and str(cls) == cls.__name__ and not hasattr(sympy, cls.__name__)):
+                    record["args"][0].pop("unsupportedClass", None)
             owner = getattr(function, "__self__", None)
             if not name.startswith(".") and isinstance(owner, sympy.MatrixBase):
                 record["boundMatrix"] = extract.ser(owner)

@@ -22,6 +22,18 @@ const M = (rows: sj.ExprLike[][]): sj.Matrix => sj.Matrix.of(rows);
 const SYM = sj.add(sj.symbol('x_1^2'), sj.symbol('alpha_beta'), sj.symbol('y^a'), sj.symbol('z_a_b'));
 
 describe('mathml (SymPy doctests)', () => {
+  it('preserves raw DOM text and presents bounds, membership and the universal set', () => {
+    const node = MathMLElement.createTextNode('&alpha;');
+    expect(node.nodeValue).toBe(node.data);
+    expect(new MathMLElement('mi').append(node).toxml()).toBe('<mi>&alpha;</mi>');
+    const present = (expr: MathMLPrintable) => new MathMLPresentationPrinter().doprint(expr);
+    expect(present(new Integral([x, x, S.Zero]))).toBe('<mrow><msup><mo>&#x222B;</mo><mn>0</mn></msup><mi>x</mi><mo>&dd;</mo><mi>x</mi></mrow>');
+    expect(new MathMLPresentationPrinter().doprint(null)).toBe('<mi>None</mi>');
+    expect(present(sj.Determinant(M([[1, 2], [3, 4]])))).toBe('<mrow><mo>|</mo>' + present(M([[1, 2], [3, 4]])) + '<mo>|</mo></mrow>');
+    expect(present(sj.UniversalSet)).toBe('<mo>&#x1D54C;</mo>');
+    expect(present(new sj.Contains(x, sj.Naturals))).toBe('<mrow><mi>x</mi><mo>&#x2208;</mo><mi mathvariant="normal">&#x2115;</mi></mrow>');
+    expect(present(sj.AccumBounds(0, 1))).toBe('<mrow><mo>&#10216;</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>&#10217;</mo></mrow>');
+  });
   it('content and presentation MathML of x + 1', () => {
     expect(mathml(sj.add(x, 1))).toBe('<apply><plus/><ci>x</ci><cn>1</cn></apply>');
     expect(mathml(sj.add(x, 1), { printer: 'presentation' })).toBe('<mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow>');

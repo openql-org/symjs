@@ -138,7 +138,7 @@ const SPECS: Readonly<Record<string, OptionSpec>> = {
       throw new OptionError("invalid argument for 'sort' option");
     },
   },
-  order: { default: () => lex, preprocess: (order) => (typeof order === 'string' ? monomialKey(order) : order) },
+  order: { default: () => lex, preprocess: (order) => (typeof order === 'string' ? Object.assign(monomialKey(order), { toString: () => order }) : order) },
   field: { excludes: ['domain', 'split', 'gaussian'], preprocess: boolean('field') },
   greedy: { excludes: ['domain', 'split', 'gaussian', 'extension', 'modulus', 'symmetric'], preprocess: boolean('greedy') },
   composite: { default: () => null, excludes: ['domain', 'split', 'gaussian', 'extension', 'modulus', 'symmetric'], preprocess: boolean('composite') },
@@ -255,6 +255,17 @@ function spec(name: string): OptionSpec {
  * ```
  */
 export class Options extends Map<string, unknown> {
+  /**
+   * Looks up the option definition used to process a single keyword.
+   *
+   * @param name - Registered polynomial option name.
+   * @returns The option's preprocessing and postprocessing operations.
+   * @see SymPy `sympy.polys.polyoptions.Options.__options__`
+   */
+  static optionType(name: string): Readonly<OptionSpec> {
+    return spec(name);
+  }
+
   /**
    * Construct polynomial options from generators and keyword arguments.
    *
