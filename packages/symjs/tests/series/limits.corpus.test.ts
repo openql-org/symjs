@@ -218,7 +218,7 @@ describe("sympy/series/tests/test_limits.py", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(piecewise([new Add([rational(-9, 5), new Mul([rational(1, 5), x])]), Or(Relational(x, rational(4), '>', { evaluate: false }), Relational(x, rational(-1), '<', { evaluate: false }))], [new Pow(fn('abs', [new Add([rational(-3), x])], { evaluate: false }), rational(1, 2)), true], { evaluate: false }), x, rational(-1), '+'))).toBe('2');
   });
-  // a function that did not come from the library
+  // Python test class sympy.series.tests.test_limits.test_basic5.<locals>.my requires Python method execution
   //   assert limit(my(x), x, oo) == Limit(my(x), x, oo)
   //   => Limit(my(x), x, oo, dir='-')
   it.todo("test_basic5:172");

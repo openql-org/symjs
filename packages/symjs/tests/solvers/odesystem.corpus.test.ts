@@ -303,10 +303,10 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
     const t = new Sym('t');
     expect(equivalent(sympyStr(odeMatrixExp(Matrix.of([[rational(0), rational(1)], [rational(-1), rational(0)]]), t)), 'Matrix([[cos(t), sin(t)], [-sin(t), cos(t)]])', [t], { fn: 'matrix_exp', input: 'Matrix([[0, 1], [-1, 0]])' })).toBe(true);
   });
-  // the case takes more than 4 seconds
-  //   assert matrix_exp(A, t) == expAt
-  //   => Matrix([[3*exp(-t)*sin(t) + exp(-t)*cos(t), -5*exp(-t)*sin(t)], [2*exp(-t)*sin(t), -3*exp(-t)*sin(t) + exp(-t)*cos(t)]])
-  it.todo("test_matrix_exp:422");
+  it("test_matrix_exp:422", () => {
+    const t = new Sym('t');
+    expect(equivalent(sympyStr(odeMatrixExp(Matrix.of([[rational(2), rational(-5)], [rational(2), rational(-4)]]), t)), 'Matrix([[3*exp(-t)*sin(t) + exp(-t)*cos(t), -5*exp(-t)*sin(t)], [2*exp(-t)*sin(t), -3*exp(-t)*sin(t) + exp(-t)*cos(t)]])', [t], { fn: 'matrix_exp', input: 'Matrix([[2, -5], [2, -4]])' })).toBe(true);
+  });
   it("test_matrix_exp:439", () => {
     const t = new Sym('t');
     expect(sympyStr(odeMatrixExp(Matrix.of([[rational(21), rational(17), rational(6)], [rational(-5), rational(-1), rational(-6)], [rational(4), rational(4), rational(16)]]), t))).toBe('Matrix([[2*t*exp(16*t) + 5*exp(16*t)/4 - exp(4*t)/4, 2*t*exp(16*t) + 5*exp(16*t)/4 - 5*exp(4*t)/4, exp(16*t)/2 - exp(4*t)/2], [-2*t*exp(16*t) - exp(16*t)/4 + exp(4*t)/4, -2*t*exp(16*t) - exp(16*t)/4 + 5*exp(4*t)/4, -exp(16*t)/2 + exp(4*t)/2], [4*t*exp(16*t), 4*t*exp(16*t), exp(16*t)]])');
@@ -1258,11 +1258,11 @@ describe("sympy/solvers/ode/tests/test_systems.py", () => {
   it.todo("test_dsolve_system:2286");
   it("test_dsolve_system:2287", () => {
     const x = new Sym('x');
-    expect(() => dsolveSystem([Relational(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false })], [new AppliedUndef('f', [x])], x)).toThrow(RangeError);
+    expect(() => dsolveSystem([Relational(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false }), Relational(derivative(new AppliedUndef('g', [x]), [[x, 1]]), new Add([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), '==', { evaluate: false })], [new AppliedUndef('f', [x])], x, undefined, { simplify: true, doit: true })).toThrow(RangeError);
   });
   it("test_dsolve:2305", () => {
     const x = new Sym('x');
-    expect(() => dsolve([new Add([new Mul([rational(-1), x]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Add([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])])])).toThrow(RangeError);
+    expect(() => dsolve([new Add([new Mul([rational(-1), x]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Add([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])])], undefined, {})).toThrow(RangeError);
   });
   it("test_dsolve:2309", () => {
     const [x, y] = symbols('x y');

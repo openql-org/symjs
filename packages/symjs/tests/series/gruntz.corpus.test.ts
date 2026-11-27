@@ -551,10 +551,10 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const x = new Sym('x', { real: true });
     expect(equivalent(sympyStr(gruntz(fn('gamma', [new Add([rational(1, 7), new Pow(x, rational(-1))])]), x, oo)), 'gamma(1/7)', [x], { fn: 'gruntz', input: 'gamma(1/7 + 1/x)' })).toBe(true);
   });
-  // the case takes more than 4 seconds
-  //   assert gruntz(log(x**x)/log(gamma(x)), x, oo) == 1
-  //   => 1
-  it.todo("test_intractable:421");
+  it("test_intractable:421", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(fn('log', [fn('gamma', [x])], { evaluate: false }), rational(-1)), fn('log', [new Pow(x, x)], { evaluate: false })]), x, oo))).toBe('1');
+  });
   it("test_aseries_trig:426", () => {
     expect(sympyStr(cancel(new Add([new Pow(fn('log', [new Mul([rational(1, 2), pi])], { evaluate: false }), rational(-1)), new Mul([rational(-1), new Pow(new Add([new Mul([rational(-1), fn('log', [rational(2)], { evaluate: false })]), fn('log', [pi], { evaluate: false })]), rational(-1))])]), { greedy: true }))).toBe('0');
   });

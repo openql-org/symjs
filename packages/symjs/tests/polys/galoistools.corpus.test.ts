@@ -861,25 +861,25 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyMatches(gfTraceMap([1, 1, 1], [6, 2, 3, 6], [1, 0], rational(11), [1, 1, 4, 9, 1], rational(11), ZZ), '([1, 10, 6, 0], [10])')).toBe(true);
   });
   it("test_gf_irreducible:437", () => {
-    expect(sympyStr(gfIrreducibleP([1, 9], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 9], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible:438", () => {
-    expect(sympyStr(gfIrreducibleP([1, 2, 5], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 2, 5], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible:439", () => {
-    expect(sympyStr(gfIrreducibleP([1, 4, 8, 3], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 4, 8, 3], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible:440", () => {
-    expect(sympyStr(gfIrreducibleP([1, 10, 10, 8, 9], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 10, 10, 8, 9], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible:441", () => {
-    expect(sympyStr(gfIrreducibleP([1, 5, 9, 2, 8, 6], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 5, 9, 2, 8, 6], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible:442", () => {
-    expect(sympyStr(gfIrreducibleP([1, 1, 7, 10, 0, 7, 9], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 1, 7, 10, 0, 7, 9], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible:443", () => {
-    expect(sympyStr(gfIrreducibleP([1, 6, 5, 3, 3, 9, 2, 6], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([1, 6, 5, 3, 3, 9, 2, 6], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible_p:447", () => {
     expect(sympyStr(gfIrredPBenOr([7], rational(11), ZZ))).toBe('True');
@@ -900,22 +900,22 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfIrredPRabin([7, 3, 1], rational(11), ZZ))).toBe('False');
   });
   it("test_gf_irreducible_p:457", () => {
-    expect(sympyStr(gfIrreducibleP([7], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([7], rational(11), ZZ, 'ben-or'))).toBe('True');
   });
   it("test_gf_irreducible_p:458", () => {
-    expect(sympyStr(gfIrreducibleP([7, 3], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([7, 3], rational(11), ZZ, 'ben-or'))).toBe('True');
   });
   it("test_gf_irreducible_p:459", () => {
-    expect(sympyStr(gfIrreducibleP([7, 3, 1], rational(11), ZZ))).toBe('False');
+    expect(sympyStr(gfIrreducibleP([7, 3, 1], rational(11), ZZ, 'ben-or'))).toBe('False');
   });
   it("test_gf_irreducible_p:463", () => {
-    expect(sympyStr(gfIrreducibleP([7], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([7], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible_p:464", () => {
-    expect(sympyStr(gfIrreducibleP([7, 3], rational(11), ZZ))).toBe('True');
+    expect(sympyStr(gfIrreducibleP([7, 3], rational(11), ZZ, 'rabin'))).toBe('True');
   });
   it("test_gf_irreducible_p:465", () => {
-    expect(sympyStr(gfIrreducibleP([7, 3, 1], rational(11), ZZ))).toBe('False');
+    expect(sympyStr(gfIrreducibleP([7, 3, 1], rational(11), ZZ, 'rabin'))).toBe('False');
   });
   it("test_gf_irreducible_p:468", () => {
     expect(() => gfIrreducibleP([7], rational(11), ZZ, 'other')).toThrow(RangeError);
@@ -1035,151 +1035,151 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfEdfZassenhaus([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], rational(8), rational(2), ZZ))).toBe('[[1, 0, 0, 1, 1, 1, 0, 0, 1], [1, 1, 1, 0, 1, 0, 1, 1, 1]]');
   });
   it("test_gf_factor:631", () => {
-    expect(sympyMatches(gfFactor([], rational(11), ZZ), '(0, [])')).toBe(true);
+    expect(sympyMatches(gfFactor([], rational(11), ZZ, 'zassenhaus'), '(0, [])')).toBe(true);
   });
   it("test_gf_factor:632", () => {
-    expect(sympyMatches(gfFactor([1], rational(11), ZZ), '(1, [])')).toBe(true);
+    expect(sympyMatches(gfFactor([1], rational(11), ZZ, 'zassenhaus'), '(1, [])')).toBe(true);
   });
   it("test_gf_factor:633", () => {
-    expect(sympyMatches(gfFactor([1, 1], rational(11), ZZ), '(1, [([1, 1], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 1], rational(11), ZZ, 'zassenhaus'), '(1, [([1, 1], 1)])')).toBe(true);
   });
   it("test_gf_factor:635", () => {
-    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ), '(0, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ, 'zassenhaus'), '(0, [])')).toBe(true);
   });
   it("test_gf_factor:636", () => {
-    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ), '(1, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ, 'zassenhaus'), '(1, [])')).toBe(true);
   });
   it("test_gf_factor:637", () => {
-    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ), '(1, [[1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ, 'zassenhaus'), '(1, [[1, 1]])')).toBe(true);
   });
   it("test_gf_factor:641", () => {
-    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ), '(0, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ, 'berlekamp'), '(0, [])')).toBe(true);
   });
   it("test_gf_factor:642", () => {
-    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ), '(1, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ, 'berlekamp'), '(1, [])')).toBe(true);
   });
   it("test_gf_factor:643", () => {
-    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ), '(1, [[1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ, 'berlekamp'), '(1, [[1, 1]])')).toBe(true);
   });
   it("test_gf_factor:647", () => {
-    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ), '(0, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ, 'zassenhaus'), '(0, [])')).toBe(true);
   });
   it("test_gf_factor:648", () => {
-    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ), '(1, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ, 'zassenhaus'), '(1, [])')).toBe(true);
   });
   it("test_gf_factor:649", () => {
-    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ), '(1, [[1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ, 'zassenhaus'), '(1, [[1, 1]])')).toBe(true);
   });
   it("test_gf_factor:653", () => {
-    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ), '(0, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([], rational(11), ZZ, 'shoup'), '(0, [])')).toBe(true);
   });
   it("test_gf_factor:654", () => {
-    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ), '(1, [])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1], rational(11), ZZ, 'shoup'), '(1, [])')).toBe(true);
   });
   it("test_gf_factor:655", () => {
-    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ), '(1, [[1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 1], rational(11), ZZ, 'shoup'), '(1, [[1, 1]])')).toBe(true);
   });
   it("test_gf_factor:664", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 1, 0], rational(2), ZZ), '(1, [([1, 0], 1), ([1, 1], 1), ([1, 1, 1], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 1, 0], rational(2), ZZ, 'berlekamp'), '(1, [([1, 0], 1), ([1, 1], 1), ([1, 1, 1], 1)])')).toBe(true);
   });
   it("test_gf_factor:667", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 1, 0], rational(2), ZZ), '(1, [([1, 0], 1), ([1, 1], 1), ([1, 1, 1], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 1, 0], rational(2), ZZ, 'zassenhaus'), '(1, [([1, 0], 1), ([1, 1], 1), ([1, 1, 1], 1)])')).toBe(true);
   });
   it("test_gf_factor:670", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 1, 0], rational(2), ZZ), '(1, [([1, 0], 1), ([1, 1], 1), ([1, 1, 1], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 1, 0], rational(2), ZZ, 'shoup'), '(1, [([1, 0], 1), ([1, 1], 1), ([1, 1, 1], 1)])')).toBe(true);
   });
   it("test_gf_factor:677", () => {
-    expect(sympyMatches(gfFactorSqf([1, 0, 0, 1, 0], rational(2), ZZ), '(1, [[1, 0], [1, 1], [1, 1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 0, 0, 1, 0], rational(2), ZZ, 'berlekamp'), '(1, [[1, 0], [1, 1], [1, 1, 1]])')).toBe(true);
   });
   it("test_gf_factor:680", () => {
-    expect(sympyMatches(gfFactorSqf([1, 0, 0, 1, 0], rational(2), ZZ), '(1, [[1, 0], [1, 1], [1, 1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 0, 0, 1, 0], rational(2), ZZ, 'zassenhaus'), '(1, [[1, 0], [1, 1], [1, 1, 1]])')).toBe(true);
   });
   it("test_gf_factor:683", () => {
-    expect(sympyMatches(gfFactorSqf([1, 0, 0, 1, 0], rational(2), ZZ), '(1, [[1, 0], [1, 1], [1, 1, 1]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 0, 0, 1, 0], rational(2), ZZ, 'shoup'), '(1, [[1, 0], [1, 1], [1, 1, 1]])')).toBe(true);
   });
   it("test_gf_factor:692", () => {
-    expect(sympyMatches(gfFactor([1, 8, 1, 8, 10, 8, 1], rational(11), ZZ), '(1, [([1, 1], 1), ([1, 5, 3], 1), ([1, 2, 3, 4], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 8, 1, 8, 10, 8, 1], rational(11), ZZ, 'berlekamp'), '(1, [([1, 1], 1), ([1, 5, 3], 1), ([1, 2, 3, 4], 1)])')).toBe(true);
   });
   it("test_gf_factor:695", () => {
-    expect(sympyMatches(gfFactor([1, 8, 1, 8, 10, 8, 1], rational(11), ZZ), '(1, [([1, 1], 1), ([1, 5, 3], 1), ([1, 2, 3, 4], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 8, 1, 8, 10, 8, 1], rational(11), ZZ, 'zassenhaus'), '(1, [([1, 1], 1), ([1, 5, 3], 1), ([1, 2, 3, 4], 1)])')).toBe(true);
   });
   it("test_gf_factor:698", () => {
-    expect(sympyMatches(gfFactor([1, 8, 1, 8, 10, 8, 1], rational(11), ZZ), '(1, [([1, 1], 1), ([1, 5, 3], 1), ([1, 2, 3, 4], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 8, 1, 8, 10, 8, 1], rational(11), ZZ, 'shoup'), '(1, [([1, 1], 1), ([1, 5, 3], 1), ([1, 2, 3, 4], 1)])')).toBe(true);
   });
   it("test_gf_factor:705", () => {
-    expect(sympyMatches(gfFactor([1, 5, 8, 4], rational(11), ZZ), '(1, [([1, 1], 1), ([1, 2], 2)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 5, 8, 4], rational(11), ZZ, 'berlekamp'), '(1, [([1, 1], 1), ([1, 2], 2)])')).toBe(true);
   });
   it("test_gf_factor:708", () => {
-    expect(sympyMatches(gfFactor([1, 5, 8, 4], rational(11), ZZ), '(1, [([1, 1], 1), ([1, 2], 2)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 5, 8, 4], rational(11), ZZ, 'zassenhaus'), '(1, [([1, 1], 1), ([1, 2], 2)])')).toBe(true);
   });
   it("test_gf_factor:711", () => {
-    expect(sympyMatches(gfFactor([1, 5, 8, 4], rational(11), ZZ), '(1, [([1, 1], 1), ([1, 2], 2)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 5, 8, 4], rational(11), ZZ, 'shoup'), '(1, [([1, 1], 1), ([1, 2], 2)])')).toBe(true);
   });
   it("test_gf_factor:718", () => {
-    expect(sympyMatches(gfFactor([1, 1, 10, 1, 0, 10, 10, 10, 0, 0], rational(11), ZZ), '(1, [([1, 0], 2), ([1, 9, 5], 1), ([1, 3, 0, 8, 5, 2], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 1, 10, 1, 0, 10, 10, 10, 0, 0], rational(11), ZZ, 'berlekamp'), '(1, [([1, 0], 2), ([1, 9, 5], 1), ([1, 3, 0, 8, 5, 2], 1)])')).toBe(true);
   });
   it("test_gf_factor:721", () => {
-    expect(sympyMatches(gfFactor([1, 1, 10, 1, 0, 10, 10, 10, 0, 0], rational(11), ZZ), '(1, [([1, 0], 2), ([1, 9, 5], 1), ([1, 3, 0, 8, 5, 2], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 1, 10, 1, 0, 10, 10, 10, 0, 0], rational(11), ZZ, 'zassenhaus'), '(1, [([1, 0], 2), ([1, 9, 5], 1), ([1, 3, 0, 8, 5, 2], 1)])')).toBe(true);
   });
   it("test_gf_factor:724", () => {
-    expect(sympyMatches(gfFactor([1, 1, 10, 1, 0, 10, 10, 10, 0, 0], rational(11), ZZ), '(1, [([1, 0], 2), ([1, 9, 5], 1), ([1, 3, 0, 8, 5, 2], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 1, 10, 1, 0, 10, 10, 10, 0, 0], rational(11), ZZ, 'shoup'), '(1, [([1, 0], 2), ([1, 9, 5], 1), ([1, 3, 0, 8, 5, 2], 1)])')).toBe(true);
   });
   it("test_gf_factor:732", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ), '(1, [([1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10], 1), ([1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 10], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ, 'berlekamp'), '(1, [([1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10], 1), ([1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 10], 1)])')).toBe(true);
   });
   it("test_gf_factor:735", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ), '(1, [([1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10], 1), ([1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 10], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ, 'zassenhaus'), '(1, [([1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10], 1), ([1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 10], 1)])')).toBe(true);
   });
   it("test_gf_factor:738", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ), '(1, [([1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10], 1), ([1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 10], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ, 'shoup'), '(1, [([1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 10], 1), ([1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 10], 1)])')).toBe(true);
   });
   it("test_gf_factor:753", () => {
-    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ), '(8, [([1, 3], 1), ([1, 8], 1), ([1, 0, 9], 1), ([1, 2, 2], 1), ([1, 9, 2], 1), ([1, 0, 5, 0, 7], 1), ([1, 0, 6, 0, 7], 1), ([1, 0, 0, 0, 1, 0, 0, 0, 6], 1), ([1, 0, 0, 0, 10, 0, 0, 0, 6], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ, 'berlekamp'), '(8, [([1, 3], 1), ([1, 8], 1), ([1, 0, 9], 1), ([1, 2, 2], 1), ([1, 9, 2], 1), ([1, 0, 5, 0, 7], 1), ([1, 0, 6, 0, 7], 1), ([1, 0, 0, 0, 1, 0, 0, 0, 6], 1), ([1, 0, 0, 0, 10, 0, 0, 0, 6], 1)])')).toBe(true);
   });
   it("test_gf_factor:756", () => {
-    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ), '(8, [([1, 3], 1), ([1, 8], 1), ([1, 0, 9], 1), ([1, 2, 2], 1), ([1, 9, 2], 1), ([1, 0, 5, 0, 7], 1), ([1, 0, 6, 0, 7], 1), ([1, 0, 0, 0, 1, 0, 0, 0, 6], 1), ([1, 0, 0, 0, 10, 0, 0, 0, 6], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ, 'zassenhaus'), '(8, [([1, 3], 1), ([1, 8], 1), ([1, 0, 9], 1), ([1, 2, 2], 1), ([1, 9, 2], 1), ([1, 0, 5, 0, 7], 1), ([1, 0, 6, 0, 7], 1), ([1, 0, 0, 0, 1, 0, 0, 0, 6], 1), ([1, 0, 0, 0, 10, 0, 0, 0, 6], 1)])')).toBe(true);
   });
   it("test_gf_factor:759", () => {
-    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ), '(8, [([1, 3], 1), ([1, 8], 1), ([1, 0, 9], 1), ([1, 2, 2], 1), ([1, 9, 2], 1), ([1, 0, 5, 0, 7], 1), ([1, 0, 6, 0, 7], 1), ([1, 0, 0, 0, 1, 0, 0, 0, 6], 1), ([1, 0, 0, 0, 10, 0, 0, 0, 6], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ, 'shoup'), '(8, [([1, 3], 1), ([1, 8], 1), ([1, 0, 9], 1), ([1, 2, 2], 1), ([1, 9, 2], 1), ([1, 0, 5, 0, 7], 1), ([1, 0, 6, 0, 7], 1), ([1, 0, 0, 0, 1, 0, 0, 0, 6], 1), ([1, 0, 0, 0, 10, 0, 0, 0, 6], 1)])')).toBe(true);
   });
   it("test_gf_factor:778", () => {
-    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ), '(8, [([1, 7], 1), ([1, 4, 5], 1), ([1, 6, 8, 2], 1), ([1, 9, 9, 2], 1), ([1, 0, 0, 9, 0, 0, 4], 1), ([1, 2, 0, 8, 4, 6, 4], 1), ([1, 2, 3, 8, 0, 6, 4], 1), ([1, 2, 6, 0, 8, 4, 4], 1), ([1, 3, 3, 1, 6, 8, 4], 1), ([1, 5, 6, 0, 8, 6, 4], 1), ([1, 6, 2, 7, 9, 8, 4], 1), ([1, 10, 4, 7, 10, 7, 4], 1), ([1, 10, 10, 1, 4, 9, 4], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ, 'berlekamp'), '(8, [([1, 7], 1), ([1, 4, 5], 1), ([1, 6, 8, 2], 1), ([1, 9, 9, 2], 1), ([1, 0, 0, 9, 0, 0, 4], 1), ([1, 2, 0, 8, 4, 6, 4], 1), ([1, 2, 3, 8, 0, 6, 4], 1), ([1, 2, 6, 0, 8, 4, 4], 1), ([1, 3, 3, 1, 6, 8, 4], 1), ([1, 5, 6, 0, 8, 6, 4], 1), ([1, 6, 2, 7, 9, 8, 4], 1), ([1, 10, 4, 7, 10, 7, 4], 1), ([1, 10, 10, 1, 4, 9, 4], 1)])')).toBe(true);
   });
   it("test_gf_factor:781", () => {
-    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ), '(8, [([1, 7], 1), ([1, 4, 5], 1), ([1, 6, 8, 2], 1), ([1, 9, 9, 2], 1), ([1, 0, 0, 9, 0, 0, 4], 1), ([1, 2, 0, 8, 4, 6, 4], 1), ([1, 2, 3, 8, 0, 6, 4], 1), ([1, 2, 6, 0, 8, 4, 4], 1), ([1, 3, 3, 1, 6, 8, 4], 1), ([1, 5, 6, 0, 8, 6, 4], 1), ([1, 6, 2, 7, 9, 8, 4], 1), ([1, 10, 4, 7, 10, 7, 4], 1), ([1, 10, 10, 1, 4, 9, 4], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ, 'zassenhaus'), '(8, [([1, 7], 1), ([1, 4, 5], 1), ([1, 6, 8, 2], 1), ([1, 9, 9, 2], 1), ([1, 0, 0, 9, 0, 0, 4], 1), ([1, 2, 0, 8, 4, 6, 4], 1), ([1, 2, 3, 8, 0, 6, 4], 1), ([1, 2, 6, 0, 8, 4, 4], 1), ([1, 3, 3, 1, 6, 8, 4], 1), ([1, 5, 6, 0, 8, 6, 4], 1), ([1, 6, 2, 7, 9, 8, 4], 1), ([1, 10, 4, 7, 10, 7, 4], 1), ([1, 10, 10, 1, 4, 9, 4], 1)])')).toBe(true);
   });
   it("test_gf_factor:784", () => {
-    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ), '(8, [([1, 7], 1), ([1, 4, 5], 1), ([1, 6, 8, 2], 1), ([1, 9, 9, 2], 1), ([1, 0, 0, 9, 0, 0, 4], 1), ([1, 2, 0, 8, 4, 6, 4], 1), ([1, 2, 3, 8, 0, 6, 4], 1), ([1, 2, 6, 0, 8, 4, 4], 1), ([1, 3, 3, 1, 6, 8, 4], 1), ([1, 5, 6, 0, 8, 6, 4], 1), ([1, 6, 2, 7, 9, 8, 4], 1), ([1, 10, 4, 7, 10, 7, 4], 1), ([1, 10, 10, 1, 4, 9, 4], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5], rational(11), ZZ, 'shoup'), '(8, [([1, 7], 1), ([1, 4, 5], 1), ([1, 6, 8, 2], 1), ([1, 9, 9, 2], 1), ([1, 0, 0, 9, 0, 0, 4], 1), ([1, 2, 0, 8, 4, 6, 4], 1), ([1, 2, 3, 8, 0, 6, 4], 1), ([1, 2, 6, 0, 8, 4, 4], 1), ([1, 3, 3, 1, 6, 8, 4], 1), ([1, 5, 6, 0, 8, 6, 4], 1), ([1, 6, 2, 7, 9, 8, 4], 1), ([1, 10, 4, 7, 10, 7, 4], 1), ([1, 10, 10, 1, 4, 9, 4], 1)])')).toBe(true);
   });
   it("test_gf_factor:791", () => {
     expect(sympyStr(gfSqfP([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ))).toBe('True');
   });
   it("test_gf_factor:799", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ), '(1, [([1, 22730, 68144], 1), ([1, 81553, 77449, 86810, 4724], 1), ([1, 86276, 56779, 14859, 31575], 1), ([1, 15347, 95022, 84569, 94508, 92335], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ, 'zassenhaus'), '(1, [([1, 22730, 68144], 1), ([1, 81553, 77449, 86810, 4724], 1), ([1, 86276, 56779, 14859, 31575], 1), ([1, 15347, 95022, 84569, 94508, 92335], 1)])')).toBe(true);
   });
   it("test_gf_factor:802", () => {
-    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ), '(1, [([1, 22730, 68144], 1), ([1, 81553, 77449, 86810, 4724], 1), ([1, 86276, 56779, 14859, 31575], 1), ([1, 15347, 95022, 84569, 94508, 92335], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ, 'shoup'), '(1, [([1, 22730, 68144], 1), ([1, 81553, 77449, 86810, 4724], 1), ([1, 86276, 56779, 14859, 31575], 1), ([1, 15347, 95022, 84569, 94508, 92335], 1)])')).toBe(true);
   });
   it("test_gf_factor:810", () => {
-    expect(sympyMatches(gfFactorSqf([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ), '(1, [[1, 22730, 68144], [1, 81553, 77449, 86810, 4724], [1, 86276, 56779, 14859, 31575], [1, 15347, 95022, 84569, 94508, 92335]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ, 'zassenhaus'), '(1, [[1, 22730, 68144], [1, 81553, 77449, 86810, 4724], [1, 86276, 56779, 14859, 31575], [1, 15347, 95022, 84569, 94508, 92335]])')).toBe(true);
   });
   it("test_gf_factor:813", () => {
-    expect(sympyMatches(gfFactorSqf([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ), '(1, [[1, 22730, 68144], [1, 81553, 77449, 86810, 4724], [1, 86276, 56779, 14859, 31575], [1, 15347, 95022, 84569, 94508, 92335]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], rational(102953), ZZ, 'shoup'), '(1, [[1, 22730, 68144], [1, 81553, 77449, 86810, 4724], [1, 86276, 56779, 14859, 31575], [1, 15347, 95022, 84569, 94508, 92335]])')).toBe(true);
   });
   it("test_gf_factor:821", () => {
     expect(sympyStr(gfSqfP([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ))).toBe('True');
   });
   it("test_gf_factor:827", () => {
-    expect(sympyMatches(gfFactor([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ), '(1, [([1, 44, 26], 1), ([1, 11, 25, 18, 30], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ, 'zassenhaus'), '(1, [([1, 44, 26], 1), ([1, 11, 25, 18, 30], 1)])')).toBe(true);
   });
   it("test_gf_factor:830", () => {
-    expect(sympyMatches(gfFactor([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ), '(1, [([1, 44, 26], 1), ([1, 11, 25, 18, 30], 1)])')).toBe(true);
+    expect(sympyMatches(gfFactor([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ, 'shoup'), '(1, [([1, 44, 26], 1), ([1, 11, 25, 18, 30], 1)])')).toBe(true);
   });
   it("test_gf_factor:836", () => {
-    expect(sympyMatches(gfFactorSqf([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ), '(1, [[1, 44, 26], [1, 11, 25, 18, 30]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ, 'zassenhaus'), '(1, [[1, 44, 26], [1, 11, 25, 18, 30]])')).toBe(true);
   });
   it("test_gf_factor:839", () => {
-    expect(sympyMatches(gfFactorSqf([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ), '(1, [[1, 44, 26], [1, 11, 25, 18, 30]])')).toBe(true);
+    expect(sympyMatches(gfFactorSqf([1, 2, 5, 26, 41, 39, 38], rational(53), ZZ, 'shoup'), '(1, [[1, 44, 26], [1, 11, 25, 18, 30]])')).toBe(true);
   });
   it("test_gf_factor:842", () => {
     expect(() => gfFactor([1, 1], rational(11), ZZ, 'other')).toThrow(RangeError);

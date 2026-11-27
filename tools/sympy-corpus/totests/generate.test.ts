@@ -437,6 +437,15 @@ it('converts the corpora', async () => {
         const same = p.importName('index', 'isSame');
         const expected = equivalentForm && outcome.got !== undefined && H.matchesSympyErratum(c as never, outcome.got) ? outcome.got : c.expected;
         body = p.finish([...p.lines, `expect(${same}(${lhs}, ${rhs}, ${approx})).toBe(${expected === 'True'});`]);
+      } else if (c.op === '!=' && c.expectedOperand && observation && 'value' in observation && observation['value'] instanceof sj.Expr && c.expectedOperand.t !== 'SympifiableMatrix') {
+        // Python's != compares structure: two objects may print alike (a ring generator and its symbol)
+        const left = observation['value'];
+        const right = H.deserialize(c.expectedOperand);
+        if (!(right instanceof sj.Expr)) throw new P.Unprintable('an operand that is not an expression');
+        passing = !tr.quiet(() => tr.unwrap(left).equals(tr.unwrap(right)));
+        const lhs = p.expr(left);
+        const rhs = p.expr(right);
+        body = p.finish([...p.lines, `expect(${lhs}.equals(${rhs})).toBe(false);`]);
       } else if (c.op === '==' && c.expectedOperand && observation && observation['value'] instanceof sj.Matrix) {
         const lhs = p.expr(observation['value']);
         const operand = c.expectedOperand;

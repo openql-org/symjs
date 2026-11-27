@@ -51,11 +51,11 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   it("test_construct_domain:29", () => {
     expect(sympyStr(constructDomain([rational(1, 2), rational(2)], {}), 't')).toBe('(QQ, [MPQ(1,2), MPQ(2,1)])');
   });
-  // the printed result differs (false)
+  // a value without provenance ([object Object] Add)
   //   assert construct_domain([1.0+I]) == (CC, [CC(1.0, 1.0)])
   //   => (CC, [mpc(real='1.0', imag='1.0')])
   it.todo("test_construct_domain:38");
-  // the printed result differs (false)
+  // a value without provenance ([object Object] Add)
   //   assert construct_domain([2.0+3.0*I]) == (CC, [CC(2.0, 3.0)])
   //   => (CC, [mpc(real='2.0', imag='3.0')])
   it.todo("test_construct_domain:39");

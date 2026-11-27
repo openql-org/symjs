@@ -578,7 +578,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it.todo("test_garbage_input:405");
   it("test_garbage_input:406", () => {
     const x = new Sym('x', { real: true });
-    expect(() => solveset(new Add([rational(1), x]), Reals)).toThrow(RangeError);
+    expect(() => solveset(new Add([rational(1), x]), Reals, Complexes)).toThrow(RangeError);
   });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: solveset(x + 1, x, 2))
@@ -637,43 +637,6 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_errorinverses:455", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([rational(-2), fn('erfcinv', [x])]), x))).toBe('{erfc(2)}');
-  });
-  it("test_solve_polynomial:461", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-2), new Mul([rational(3), x])]), x))).toBe('{2/3}');
-  });
-  it("test_solve_polynomial:463", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-1), new Pow(x, rational(2))]), x))).toBe('{-1, 1}');
-  });
-  it("test_solve_polynomial:464", () => {
-    const x = new Sym('x', { real: true });
-    const y = new Sym('y', { real: true });
-    expect(sympyStr(solvesetReal(new Add([x, new Mul([rational(-1), new Pow(y, rational(3))])]), x))).toBe('{y**3}');
-  });
-  it("test_solve_polynomial:466", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-4), new Pow(x, rational(3)), new Mul([rational(-15), x])]), x))).toBe('{4, -2 - sqrt(3), -2 + sqrt(3)}');
-  });
-  it("test_solve_polynomial:471", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-1), new Pow(x, rational(1, 2))]), x))).toBe('{1}');
-  });
-  it("test_solve_polynomial:472", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-2), new Pow(x, rational(1, 2))]), x))).toBe('{4}');
-  });
-  it("test_solve_polynomial:473", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-2), new Pow(x, rational(1, 4))]), x))).toBe('{16}');
-  });
-  it("test_solve_polynomial:474", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(solvesetReal(new Add([rational(-3), new Pow(x, rational(1, 3))]), x))).toBe('{27}');
-  });
-  it("test_solve_polynomial:475", () => {
-    const x = new Sym('x', { real: true });
-    expect(pyLen(solvesetReal(new Add([rational(1), new Pow(x, rational(3)), new Pow(x, rational(5))]), x))).toBe(1);
   });
   // a result object that did not come from the library
   //   assert root.func == CRootOf

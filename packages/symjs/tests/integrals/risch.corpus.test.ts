@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, DifferentialExtension, E, Float, I, Mul, NonElementaryIntegral, NotImplementedError, Poly, Pow, Sym, add, asPoly1t, cancel, expandLog, factor, fn, fracIn, gcdexDiophantine, integerPowers, integral, mul, pi, pow, pprint, pprintUseUnicode, rational, rischIntegrate, symbols } from '../../src';
-import { at, sympyMatches, sympyStr, text } from '../sympy-str';
+import { at, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.integrals.risch", () => {
@@ -235,7 +235,7 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rischIntegrate(new Pow(x, x), x))).toBe('Integral(x**x, x)');
   });
-  // the printed result differs (DifferentialExtension({fa=Poly(t0**2 + t)
+  // the printed result differs (DifferentialExtension({fa=Poly(t1 + t0**)
   //   assert repr(DE) == ("DifferentialExtension(dict([('f', exp(2*x**2) + log(exp(x**2) + 1)), "
   //           "('x', x), ('T', [x, t0, t1]), ('D', [Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), "
   //           "Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')]), ('fa', Poly(t1 + t0**2, t1, domain='ZZ[t0]')), "
@@ -246,12 +246,15 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //           "('dummy', False)]))")
   //   => DifferentialExtension(dict([('f', exp(2*x**2) + log(exp(x**2) + 1)), ('x', x), ('T', [x, t0, t1]), ('D', [Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')]), ('fa', Poly(t1 + t0**2, t1, domain='ZZ[t0]')), ('fd', Poly(1, t1, domain='ZZ')), ('Tfuncs', [Lambda(i, exp(i**2)), Lambda(i, log(t0 + 1))]), ('backsubs', []), ('exts', [None, 'exp', 'log']), ('extargs', [None, x**2, t0 + 1]), ('cases', ['base', 'exp', 'primitive']), ('case', 'primitive'), ('t', t1), ('d', Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')), ('newf', t0**2 + t1), ('level', -1), ('dummy', False)]))
   it.todo("test_DifferentialExtension_printing:731");
-  // the printed result differs (DifferentialExtension({fa=Poly(t0**2 + t)
-  //   assert str(DE) == ("DifferentialExtension({fa=Poly(t1 + t0**2, t1, domain='ZZ[t0]'), "
-  //           "fd=Poly(1, t1, domain='ZZ'), D=[Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), "
-  //           "Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')]})")
-  //   => DifferentialExtension({fa=Poly(t1 + t0**2, t1, domain='ZZ[t0]'), fd=Poly(1, t1, domain='ZZ'), D=[Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), Poly(2*t0*x/(t0 + 1), t1, domain='ZZ(x,t0)')]})
-  it.todo("test_DifferentialExtension_printing:740");
+  it("test_DifferentialExtension_printing:740", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(new DifferentialExtension(new Add([new Pow(E, new Mul([rational(2), new Pow(x, rational(2))])), fn('log', [new Add([rational(1), new Pow(E, new Pow(x, rational(2)))])], { evaluate: false })]), x))).toBe('DifferentialExtension({fa=Poly(t1 + t0**2, t1, domain=\'ZZ[t0]\'), fd=Poly(1, t1, domain=\'ZZ\'), D=[Poly(1, x, domain=\'ZZ\'), Poly(2*x*t0, t0, domain=\'ZZ[x]\'), Poly(2*t0*x/(t0 + 1), t1, domain=\'ZZ(x,t0)\')]})');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_issue_23948:763", () => {
     const x = new Sym('x');
     expect(sympyStr(rischIntegrate(new Mul([new Pow(new Add([new Mul([new Add([new Pow(x, rational(2)), new Pow(x, rational(3)), new Mul([rational(-1), x, fn('log', [rational(5)], { evaluate: false })])]), new Pow(E, new Mul([rational(2), x]))]), new Mul([rational(-1), x, new Pow(E, new Mul([rational(3), x]))]), new Mul([x, new Pow(fn('log', [x], { evaluate: false }), rational(2)), new Pow(E, new Mul([rational(2), x]))]), new Mul([rational(2), new Pow(x, rational(2)), new Pow(E, new Mul([rational(2), x])), fn('log', [x], { evaluate: false })])]), rational(-1)), new Add([new Mul([new Pow(fn('log', [new Add([new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(fn('log', [x], { evaluate: false }), rational(2))]), new Mul([rational(-2), x, fn('log', [x], { evaluate: false })]), new Pow(E, x), fn('log', [rational(5)], { evaluate: false })])], { evaluate: false }), rational(2)), new Add([new Mul([rational(-270), new Pow(x, rational(2))]), new Mul([rational(-116), new Pow(x, rational(5))]), new Mul([rational(-2), new Pow(x, rational(7))]), new Mul([rational(26), new Pow(x, rational(6))]), new Mul([rational(54), new Pow(x, rational(3))]), new Mul([rational(180), new Pow(x, rational(4))]), new Mul([new Pow(fn('log', [x], { evaluate: false }), rational(2)), new Add([new Mul([rational(-270), x]), new Mul([rational(-144), new Pow(x, rational(3))]), new Mul([rational(-2), new Pow(x, rational(5))]), new Mul([rational(28), new Pow(x, rational(4))]), new Mul([rational(324), new Pow(x, rational(2))])])]), new Mul([new Add([new Mul([rational(-540), new Pow(x, rational(2))]), new Mul([rational(-288), new Pow(x, rational(4))]), new Mul([rational(-4), new Pow(x, rational(6))]), new Mul([rational(56), new Pow(x, rational(5))]), new Mul([rational(648), new Pow(x, rational(3))])]), fn('log', [x], { evaluate: false })]), new Mul([new Add([new Mul([rational(-324), new Pow(x, rational(2))]), new Mul([rational(-28), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(5))]), new Mul([rational(144), new Pow(x, rational(3))]), new Mul([rational(270), x])]), new Pow(E, x)]), new Mul([new Add([new Mul([rational(-324), new Pow(x, rational(2))]), new Mul([rational(-28), new Pow(x, rational(4))]), new Mul([rational(2), new Pow(x, rational(5))]), new Mul([rational(144), new Pow(x, rational(3))]), new Mul([rational(270), x])]), fn('log', [rational(5)], { evaluate: false })])])]), new Mul([new Add([new Mul([rational(-324), new Pow(x, rational(2))]), new Mul([rational(-108), new Pow(x, rational(3))]), new Mul([rational(-42), new Pow(x, rational(5))]), new Mul([rational(4), new Pow(x, rational(6))]), new Mul([rational(144), new Pow(x, rational(4))]), new Mul([rational(486), x]), new Mul([new Add([new Mul([rational(-162), x]), new Mul([rational(-108), new Pow(x, rational(3))]), new Mul([rational(-2), new Pow(x, rational(5))]), new Mul([rational(24), new Pow(x, rational(4))]), new Mul([rational(216), new Pow(x, rational(2))])]), new Pow(E, x)]), new Mul([new Add([rational(324), new Mul([rational(-216), new Pow(x, rational(2))]), new Mul([rational(-108), x]), new Mul([rational(-44), new Pow(x, rational(4))]), new Mul([rational(4), new Pow(x, rational(5))]), new Mul([rational(168), new Pow(x, rational(3))])]), fn('log', [x], { evaluate: false })])]), fn('log', [new Add([new Mul([rational(-1), x]), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(fn('log', [x], { evaluate: false }), rational(2))]), new Mul([rational(-2), x, fn('log', [x], { evaluate: false })]), new Pow(E, x), fn('log', [rational(5)], { evaluate: false })])], { evaluate: false })])])]), x))).toBe('(x**4 - 12*x**3 + 54*x**2 - 108*x + 81)*exp(-2*x)*log(-x**2 - 2*x*log(x) - x + exp(x) - log(x)**2 + log(5))**2');

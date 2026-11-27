@@ -798,16 +798,16 @@ describe("sympy/core/tests/test_basic.py", () => {
   //   => False
   it.todo("test_equality:60");
   it("test_equality:61", () => {
-    expect(sympyStr(Basic())).not.toBe('0');
+    expect(Basic().equals(rational(0))).toBe(false);
   });
   it("test_equality:62", () => {
     expect(sympyStr(Basic().equals(rational(0)))).toBe('False');
   });
   it("test_equality:74", () => {
-    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x10a3c9a30>');
+    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x108231d60>');
   });
   it.fails("test_equality:96", () => {
-    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x10a3c8260>');
+    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x108232cf0>');
   });
   it("test_matches_basic:108", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -1207,7 +1207,7 @@ describe("sympy/core/tests/test_basic.py", () => {
   });
   it("test_as_dummy:282", () => {
     const x = new Sym('x', { real: true });
-    expect(sympyStr(asDummy(x))).not.toBe('x');
+    expect(asDummy(x).equals(x)).toBe(false);
   });
   // a result object that did not come from the library
   //   assert D != d and D.func == Dummy and D.is_real is None
@@ -1216,8 +1216,8 @@ describe("sympy/core/tests/test_basic.py", () => {
   it("test_as_dummy:282 (3)", () => {
     expect(sympyStr(isReal(new Dummy('x', {}, 1000000)))).toBe('None');
   });
-  it.fails("test_as_dummy:282 (4)", () => {
-    expect(sympyStr(asDummy(new Dummy('x', { real: true }, 1000000)))).not.toBe('_x');
+  it("test_as_dummy:282 (4)", () => {
+    expect(asDummy(new Dummy('x', { real: true }, 1000000)).equals(new Dummy('x', { real: true }, 1000000))).toBe(false);
   });
   it("test_as_dummy:283", () => {
     expect(sympyStr(new Dummy('Dummy_37641803071281', {}, 1000000).isCommutative)).toBe('True');

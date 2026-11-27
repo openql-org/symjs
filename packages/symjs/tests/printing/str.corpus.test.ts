@@ -1692,10 +1692,15 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the printed result differs ((1 + I)*x + 2)
-  //   assert str((1+I)*xz + 2) == "(1 + 1*I)*x + (2 + 0*I)"
-  //   => (1 + 1*I)*x + (2 + 0*I)
-  it.todo("test_PolyElement:475");
+  it("test_PolyElement:475", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(new PolyRing([x], ZZ_I, 'lex').fromExpr(xreplace(new Mul([x, new Add([rational(1), I])]), [])).add(rational(2)))).toBe('(1 + 1*I)*x + (2 + 0*I)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_FracElement:484", () => {
     const [x, y, z, t, u, v] = symbols('x y z t u v');
     const unicode = pprintUseUnicode(false);
@@ -1901,14 +1906,30 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the printed result differs (1 + I/x)
-  //   assert str((1+i)/xz) == "(1 + 1*I)/x"
-  //   => (1 + 1*I)/x
-  it.todo("test_FracElement:504");
-  // the printed result differs (((1 + I)*x - I)/x)
-  //   assert str(((1+i)*xz - i)/xz) == "((1 + 1*I)*x + (0 + -1*I))/x"
-  //   => ((1 + 1*I)*x + (0 + -1*I))/x
-  it.todo("test_FracElement:505");
+  it("test_FracElement:504", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = new FracField([x], QQ_I, 'lex');
+      const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
+      expect(pyStr(v2.field.groundNew(QQ_I.toSympy(QQ_I['new'](new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n)))).div(v2.field.fieldNew(v2)))).toBe('(1 + 1*I)/x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_FracElement:505", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = new FracField([x], QQ_I, 'lex');
+      const v2 = v1['new'](v1.ring.fromExpr(new Add([new Mul([rational(-1), I]), new Mul([x, new Add([rational(1), I])])])), v1.ring.fromExpr(rational(1)));
+      const v3 = v2.field.fieldNew(v2);
+      const v4 = new FracField([x], QQ_I, 'lex');
+      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(x), v4.ring.fromExpr(rational(1))))))).toBe('((1 + 1*I)*x + (0 + -1*I))/x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_GaussianInteger:509", () => {
     const unicode = pprintUseUnicode(false);
     try {

@@ -29,6 +29,7 @@ import random
 import re
 import signal
 import sys
+import textwrap
 import time
 import types
 import warnings
@@ -573,6 +574,61 @@ def closure_vector(function):
     return vector, functools.wraps(function)(lambda *args, **kwargs: function(*args[:-1], **kwargs))
 
 
+def delegated_call(function, args, kwargs):
+    """A helper of a test module whose body returns one call of another function, as that call.
+
+    upretty(expr) of the pretty-printing tests is pretty(expr, use_unicode=True, wrap_line=False): the
+    case is the public call. Returns (function, args, kwargs), or None for any other function.
+    """
+    if not inspect.isfunction(function) or ".tests." not in (function.__module__ or ""):
+        return None
+    try:
+        tree = ast.parse(textwrap.dedent(inspect.getsource(function)))
+    except (OSError, TypeError, SyntaxError):
+        return None
+    definition = tree.body[0] if tree.body else None
+    if not isinstance(definition, ast.FunctionDef) or definition.decorator_list:
+        return None
+    body = [s for s in definition.body
+            if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant) and isinstance(s.value.value, str))]
+    if len(body) != 1 or not isinstance(body[0], ast.Return) or not isinstance(body[0].value, ast.Call):
+        return None
+    call = body[0].value
+    if not isinstance(call.func, ast.Name) or any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
+        return None
+    target = function.__globals__.get(call.func.id)
+    if not callable(target) or target is function:
+        return None
+    signature = inspect.signature(function)
+    if any(p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD) for p in signature.parameters.values()):
+        return None
+    try:
+        bound = signature.bind(*args, **kwargs)
+    except TypeError:
+        return None
+    bound.apply_defaults()
+
+    def value(node):
+        if isinstance(node, ast.Name) and node.id in bound.arguments:
+            return bound.arguments[node.id]
+        if isinstance(node, ast.Constant):
+            return node.value
+        raise LookupError
+
+    try:
+        new_args = [value(a) for a in call.args]
+        new_kwargs = {k.arg: value(k.value) for k in call.keywords}
+    except LookupError:
+        return None
+    # keyword arguments at the target's defaults are left out (order=None)
+    try:
+        defaults = {name: p.default for name, p in inspect.signature(target).parameters.items()}
+    except (TypeError, ValueError):
+        defaults = {}
+    new_kwargs = {k: v for k, v in new_kwargs.items() if not (k in defaults and defaults[k] is v)}
+    return target, new_args, new_kwargs
+
+
 class Capture:
     def __init__(self, module, category, sites):
         self.module, self.category, self.sites = module, category, sites
@@ -591,6 +647,9 @@ class Capture:
         self.events.append((site, {**self.metadata(site), "reason": reason}))
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
+        if not name.startswith(".") and (delegated := delegated_call(function, args, kwargs)) is not None:
+            function, args, kwargs = delegated
+            name = getattr(function, "__name__", name)
         try:
             if isinstance(function, type) and (reason := extract.custom_class_reason(function)):
                 return {"reason": reason}

@@ -377,12 +377,12 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rsExp(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(new Add([x, new Mul([rational(-1, 2), new Pow(x, rational(2))]), new Mul([rational(-1, 4), new Pow(x, rational(4))]), new Mul([rational(-1, 6), new Pow(x, rational(6))]), new Mul([rational(-1, 8), new Pow(x, rational(8))]), new Mul([rational(-1, 10), new Pow(x, rational(10))]), new Mul([rational(-1, 12), new Pow(x, rational(12))]), new Mul([rational(-1, 14), new Pow(x, rational(14))]), new Mul([rational(-1, 16), new Pow(x, rational(16))]), new Mul([rational(-1, 18), new Pow(x, rational(18))]), new Mul([rational(-1, 20), new Pow(x, rational(20))]), new Mul([rational(1, 3), new Pow(x, rational(3))]), new Mul([rational(1, 5), new Pow(x, rational(5))]), new Mul([rational(1, 7), new Pow(x, rational(7))]), new Mul([rational(1, 9), new Pow(x, rational(9))]), new Mul([rational(1, 11), new Pow(x, rational(11))]), new Mul([rational(1, 13), new Pow(x, rational(13))]), new Mul([rational(1, 15), new Pow(x, rational(15))]), new Mul([rational(1, 17), new Pow(x, rational(17))]), new Mul([rational(1, 19), new Pow(x, rational(19))])]), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(x, [])), rational(21)))).toBe('x + 1');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_exp(x + a, x, 5) == exp(a)*x**4/24 + exp(a)*x**3/6 + \
   //           exp(a)*x**2/2 + exp(a)*x + exp(a)
   //   => 1/24*(exp(a))*x**4 + 1/6*(exp(a))*x**3 + 1/2*(exp(a))*x**2 + (exp(a))*x + (exp(a))
   it.todo("test_exp:208");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_exp(x + x**2*y + a, x, 5) == exp(a)*x**4*y**2/2 + \
   //               exp(a)*x**4*y/2 + exp(a)*x**4/24 + exp(a)*x**3*y + \
   //               exp(a)*x**3/6 + exp(a)*x**2*y + exp(a)*x**2/2 + exp(a)*x + exp(a)
@@ -448,13 +448,10 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsAtan(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('2*x**8*y**11 - x**8*y**9 + 2*x**7*y**9 - 1/7*x**7*y**7 - 1/3*x**6*y**9 + x**6*y**7 - x**5*y**7 + 1/5*x**5*y**5 - x**4*y**5 - 1/3*x**3*y**3 + x**2*y**3 + x*y');
   });
-  // the printed result differs (false)
-  //   assert rs_atan(x + a, x, 5) == -EX((a**3 - a)/(a**8 + 4*a**6 + 6*a**4 + \
-  //           4*a**2 + 1))*x**4 + EX((3*a**2 - 1)/(3*a**6 + 9*a**4 + \
-  //           9*a**2 + 3))*x**3 - EX(a/(a**4 + 2*a**2 + 1))*x**2 + \
-  //           EX(1/(a**2 + 1))*x + EX(atan(a))
-  //   => -EX(a**3/(a**8 + 4*a**6 + 6*a**4 + 4*a**2 + 1) - a/(a**8 + 4*a**6 + 6*a**4 + 4*a**2 + 1))*x**4 + EX(3*a**2/(3*a**6 + 9*a**4 + 9*a**2 + 3) - 1/(3*a**6 + 9*a**4 + 9*a**2 + 3))*x**3 - EX(a/(a**4 + 2*a**2 + 1))*x**2 + EX(1/(a**2 + 1))*x + EX(atan(a))
-  it.todo("test_atan:277");
+  it("test_atan:277", () => {
+    const [x, y, a] = symbols('x y a');
+    expect(sympyStr(rsAtan(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([a, x]), [])), new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(x, [])), rational(5)))).toBe('-EX(a**3/(a**8 + 4*a**6 + 6*a**4 + 4*a**2 + 1) - a/(a**8 + 4*a**6 + 6*a**4 + 4*a**2 + 1))*x**4 + EX(3*a**2/(3*a**6 + 9*a**4 + 9*a**2 + 3) - 1/(3*a**6 + 9*a**4 + 9*a**2 + 3))*x**3 - EX(a/(a**4 + 2*a**2 + 1))*x**2 + EX(1/(a**2 + 1))*x + EX(atan(a))');
+  });
   it("test_atan:281", () => {
     const [x, y, a] = symbols('x y a');
     expect(sympyStr(rsAtan(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([a, x, new Mul([y, new Pow(x, rational(2))])]), [])), new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(x, [])), rational(4)))).toBe('-EX(2*a/(a**4 + 2*a**2 + 1))*x**3*y + EX(3*a**2/(3*a**6 + 9*a**4 + 9*a**2 + 3) - 1/(3*a**6 + 9*a**4 + 9*a**2 + 3))*x**3 + EX(1/(a**2 + 1))*x**2*y - EX(a/(a**4 + 2*a**2 + 1))*x**2 + EX(1/(a**2 + 1))*x + EX(atan(a))');
@@ -475,13 +472,13 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsTan(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('4/3*x**8*y**11 + 17/45*x**8*y**9 + 4/3*x**7*y**9 + 17/315*x**7*y**7 + 1/3*x**6*y**9 + 2/3*x**6*y**7 + x**5*y**7 + 2/15*x**5*y**5 + x**4*y**5 + 1/3*x**3*y**3 + x**2*y**3 + x*y');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_tan(x + a, x, 5) == (tan(a)**5 + 5*tan(a)**3/3 +
   //           2*tan(a)/3)*x**4 + (tan(a)**4 + 4*tan(a)**2/3 + Rational(1, 3))*x**3 + \
   //           (tan(a)**3 + tan(a))*x**2 + (tan(a)**2 + 1)*x + tan(a)
   //   => ((tan(a))**5 + 5/3*(tan(a))**3 + 2/3*(tan(a)))*x**4 + ((tan(a))**4 + 4/3*(tan(a))**2 + 1/3)*x**3 + ((tan(a))**3 + (tan(a)))*x**2 + ((tan(a))**2 + 1)*x + (tan(a))
   it.todo("test_tan:314");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_tan(x + x**2*y + a, x, 4) == (2*tan(a)**3 + 2*tan(a))*x**3*y + \
   //           (tan(a)**4 + Rational(4, 3)*tan(a)**2 + Rational(1, 3))*x**3 + (tan(a)**2 + 1)*x**2*y + \
   //           (tan(a)**3 + tan(a))*x**2 + (tan(a)**2 + 1)*x + tan(a)
@@ -515,12 +512,12 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsSin(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('1/12*x**8*y**11 - 1/720*x**8*y**9 + 1/12*x**7*y**9 - 1/5040*x**7*y**7 - 1/6*x**6*y**9 + 1/24*x**6*y**7 - 1/2*x**5*y**7 + 1/120*x**5*y**5 - 1/2*x**4*y**5 - 1/6*x**3*y**3 + x**2*y**3 + x*y');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_sin(x + a, x, 5) == sin(a)*x**4/24 - cos(a)*x**3/6 - \
   //           sin(a)*x**2/2 + cos(a)*x + sin(a)
   //   => 1/24*(sin(a))*x**4 - 1/6*(cos(a))*x**3 - 1/2*(sin(a))*x**2 + (cos(a))*x + (sin(a))
   it.todo("test_sin:355");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_sin(x + x**2*y + a, x, 5) == -sin(a)*x**4*y**2/2 - \
   //           cos(a)*x**4*y/2 + sin(a)*x**4/24 - sin(a)*x**3*y - cos(a)*x**3/6 + \
   //           cos(a)*x**2*y - sin(a)*x**2/2 + cos(a)*x + sin(a)
@@ -542,12 +539,12 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsCos(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('1/24*x**8*y**12 - 1/48*x**8*y**10 + 1/40320*x**8*y**8 + 1/6*x**7*y**10 - 1/120*x**7*y**8 + 1/4*x**6*y**8 - 1/720*x**6*y**6 + 1/6*x**5*y**6 - 1/2*x**4*y**6 + 1/24*x**4*y**4 - x**3*y**4 - 1/2*x**2*y**2 + 1');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_cos(x + a, x, 5) == cos(a)*x**4/24 + sin(a)*x**3/6 - \
   //           cos(a)*x**2/2 - sin(a)*x + cos(a)
   //   => 1/24*(cos(a))*x**4 + 1/6*(sin(a))*x**3 - 1/2*(cos(a))*x**2 - (sin(a))*x + (cos(a))
   it.todo("test_cos:381");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_cos(x + x**2*y + a, x, 5) == -cos(a)*x**4*y**2/2 + \
   //           sin(a)*x**4*y/2 + cos(a)*x**4/24 - cos(a)*x**3*y + sin(a)*x**3/6 - \
   //           sin(a)*x**2*y - cos(a)*x**2/2 - sin(a)*x + cos(a)
@@ -585,11 +582,11 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
   //   assert s == rs_sin(1 + x + x**2, x, 5)
   //   => -1/2*(cos(1))*x**4 - 1/6*(cos(1))*x**3 + (cos(1))*x**2 + (cos(1))*x - 11/24*x**4*(sin(1)) - x**3*(sin(1)) - 1/2*x**2*(sin(1)) + (sin(1))
   it.todo("test_cos_sin:408");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert c == rs_cos(x + a, x, 5)
   //   => 1/24*(cos(a))*x**4 + 1/6*(sin(a))*x**3 - 1/2*(cos(a))*x**2 - (sin(a))*x + (cos(a))
   it.todo("test_cos_sin:413");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert s == rs_sin(x + a, x, 5)
   //   => 1/24*(sin(a))*x**4 - 1/6*(cos(a))*x**3 - 1/2*(sin(a))*x**2 + (cos(a))*x + (sin(a))
   it.todo("test_cos_sin:414");
@@ -609,20 +606,14 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsAtanh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('2*x**8*y**11 + x**8*y**9 + 2*x**7*y**9 + 1/7*x**7*y**7 + 1/3*x**6*y**9 + x**6*y**7 + x**5*y**7 + 1/5*x**5*y**5 + x**4*y**5 + 1/3*x**3*y**3 + x**2*y**3 + x*y');
   });
-  // the printed result differs (false)
-  //   assert rs_atanh(x + a, x, 5) == EX((a**3 + a)/(a**8 - 4*a**6 + 6*a**4 - \
-  //           4*a**2 + 1))*x**4 - EX((3*a**2 + 1)/(3*a**6 - 9*a**4 + \
-  //           9*a**2 - 3))*x**3 + EX(a/(a**4 - 2*a**2 + 1))*x**2 - EX(1/(a**2 - \
-  //           1))*x + EX(atanh(a))
-  //   => EX(a**3/(a**8 - 4*a**6 + 6*a**4 - 4*a**2 + 1) + a/(a**8 - 4*a**6 + 6*a**4 - 4*a**2 + 1))*x**4 - EX(3*a**2/(3*a**6 - 9*a**4 + 9*a**2 - 3) + 1/(3*a**6 - 9*a**4 + 9*a**2 - 3))*x**3 + EX(a/(a**4 - 2*a**2 + 1))*x**2 - EX(1/(a**2 - 1))*x + EX(atanh(a))
-  it.todo("test_atanh:432");
-  // the printed result differs (false)
-  //   assert rs_atanh(x + x**2*y + a, x, 4) == EX(2*a/(a**4 - 2*a**2 + \
-  //           1))*x**3*y - EX((3*a**2 + 1)/(3*a**6 - 9*a**4 + 9*a**2 - 3))*x**3 - \
-  //           EX(1/(a**2 - 1))*x**2*y + EX(a/(a**4 - 2*a**2 + 1))*x**2 - \
-  //           EX(1/(a**2 - 1))*x + EX(atanh(a))
-  //   => EX(2*a/(a**4 - 2*a**2 + 1))*x**3*y - EX(3*a**2/(3*a**6 - 9*a**4 + 9*a**2 - 3) + 1/(3*a**6 - 9*a**4 + 9*a**2 - 3))*x**3 - EX(1/(a**2 - 1))*x**2*y + EX(a/(a**4 - 2*a**2 + 1))*x**2 - EX(1/(a**2 - 1))*x + EX(atanh(a))
-  it.todo("test_atanh:436");
+  it("test_atanh:432", () => {
+    const [x, y, a] = symbols('x y a');
+    expect(sympyStr(rsAtanh(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([a, x]), [])), new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(x, [])), rational(5)))).toBe('EX(a**3/(a**8 - 4*a**6 + 6*a**4 - 4*a**2 + 1) + a/(a**8 - 4*a**6 + 6*a**4 - 4*a**2 + 1))*x**4 - EX(3*a**2/(3*a**6 - 9*a**4 + 9*a**2 - 3) + 1/(3*a**6 - 9*a**4 + 9*a**2 - 3))*x**3 + EX(a/(a**4 - 2*a**2 + 1))*x**2 - EX(1/(a**2 - 1))*x + EX(atanh(a))');
+  });
+  it("test_atanh:436", () => {
+    const [x, y, a] = symbols('x y a');
+    expect(sympyStr(rsAtanh(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([a, x, new Mul([y, new Pow(x, rational(2))])]), [])), new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(x, [])), rational(4)))).toBe('EX(2*a/(a**4 - 2*a**2 + 1))*x**3*y - EX(3*a**2/(3*a**6 - 9*a**4 + 9*a**2 - 3) + 1/(3*a**6 - 9*a**4 + 9*a**2 - 3))*x**3 - EX(1/(a**2 - 1))*x**2*y + EX(a/(a**4 - 2*a**2 + 1))*x**2 - EX(1/(a**2 - 1))*x + EX(atanh(a))');
+  });
   it("test_atanh:442", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([new Mul([rational(-12247687, 92876046336), new Pow(x, rational(9))]), new Mul([rational(-1414207, 6879707136), new Pow(x, rational(8))]), new Mul([rational(-9991, 2488320), new Pow(x, rational(5))]), new Mul([rational(-19, 576), new Pow(x, rational(2))]), new Mul([rational(-1, 24), x]), new Mul([rational(161, 10368), new Pow(x, rational(3))]), new Mul([rational(593, 165888), new Pow(x, rational(4))]), new Mul([rational(4049, 35831808), new Pow(x, rational(6))]), new Mul([rational(414665, 501645312), new Pow(x, rational(7))]), fn('atanh', [rational(5)], { evaluate: false })]), [])).compose(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(x, [])), rational(10)))).toBe('EX(-733442653682135/5079158784 + atanh(5))');
@@ -655,12 +646,12 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsSinh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('1/12*x**8*y**11 + 1/720*x**8*y**9 + 1/12*x**7*y**9 + 1/5040*x**7*y**7 + 1/6*x**6*y**9 + 1/24*x**6*y**7 + 1/2*x**5*y**7 + 1/120*x**5*y**5 + 1/2*x**4*y**5 + 1/6*x**3*y**3 + x**2*y**3 + x*y');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_sinh(x + a, x, 5) == 1/24*x**4*(sinh(a)) + 1/6*x**3*(cosh(a)) + 1/\
   //           2*x**2*(sinh(a)) + x*(cosh(a)) + (sinh(a))
   //   => 1/24*(sinh(a))*x**4 + 1/6*(cosh(a))*x**3 + 1/2*(sinh(a))*x**2 + (cosh(a))*x + (sinh(a))
   it.todo("test_sinh:486");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_sinh(x + x**2*y + a, x, 5) == 1/2*(sinh(a))*x**4*y**2 + 1/2*(cosh(a))\
   //           *x**4*y + 1/24*(sinh(a))*x**4 + (sinh(a))*x**3*y + 1/6*(cosh(a))*x**3 + \
   //           (cosh(a))*x**2*y + 1/2*(sinh(a))*x**2 + (cosh(a))*x + (sinh(a))
@@ -682,12 +673,12 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsCosh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('1/24*x**8*y**12 + 1/48*x**8*y**10 + 1/40320*x**8*y**8 + 1/6*x**7*y**10 + 1/120*x**7*y**8 + 1/4*x**6*y**8 + 1/720*x**6*y**6 + 1/6*x**5*y**6 + 1/2*x**4*y**6 + 1/24*x**4*y**4 + x**3*y**4 + 1/2*x**2*y**2 + 1');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_cosh(x + a, x, 5) == 1/24*(cosh(a))*x**4 + 1/6*(sinh(a))*x**3 + \
   //           1/2*(cosh(a))*x**2 + (sinh(a))*x + (cosh(a))
   //   => 1/24*(cosh(a))*x**4 + 1/6*(sinh(a))*x**3 + 1/2*(cosh(a))*x**2 + (sinh(a))*x + (cosh(a))
   it.todo("test_cosh:511");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert rs_cosh(x + x**2*y + a, x, 5) == 1/2*(cosh(a))*x**4*y**2 + 1/2*(sinh(a))\
   //           *x**4*y + 1/24*(cosh(a))*x**4 + (cosh(a))*x**3*y + 1/6*(sinh(a))*x**3 + \
   //           (sinh(a))*x**2*y + 1/2*(cosh(a))*x**2 + (sinh(a))*x + (cosh(a))
@@ -725,11 +716,11 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(at(rsCoshSinh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([rational(1), x, new Pow(x, rational(2))]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(5)), 1))).toBe('1/2*x**4*(cosh(1)) + 13/24*x**4*(sinh(1)) + 1/6*x**3*(cosh(1)) + x**3*(sinh(1)) + x**2*(cosh(1)) + 1/2*x**2*(sinh(1)) + x*(cosh(1)) + (sinh(1))');
   });
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert ch == rs_cosh(x + a, x, 5)
   //   => 1/24*(cosh(a))*x**4 + 1/6*(sinh(a))*x**3 + 1/2*(cosh(a))*x**2 + (sinh(a))*x + (cosh(a))
   it.todo("test_cosh_sinh:541");
-  // the printed result differs (false)
+  // the arguments do not type-check against the public API
   //   assert sh == rs_sinh(x + a, x, 5)
   //   => 1/24*(sinh(a))*x**4 + 1/6*(cosh(a))*x**3 + 1/2*(sinh(a))*x**2 + (cosh(a))*x + (sinh(a))
   it.todo("test_cosh_sinh:542");
@@ -749,12 +740,10 @@ describe("sympy/polys/tests/test_ring_series.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rsTanh(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([x, y]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(3))])]), [])), new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(x, [])), rational(9)))).toBe('4/3*x**8*y**11 - 17/45*x**8*y**9 + 4/3*x**7*y**9 - 17/315*x**7*y**7 - 1/3*x**6*y**9 + 2/3*x**6*y**7 - x**5*y**7 + 2/15*x**5*y**5 - x**4*y**5 - 1/3*x**3*y**3 + x**2*y**3 + x*y');
   });
-  // the printed result differs (false)
-  //   assert rs_tanh(x + a, x, 5) == EX(tanh(a)**5 - 5*tanh(a)**3/3 +
-  //           2*tanh(a)/3)*x**4 + EX(-tanh(a)**4 + 4*tanh(a)**2/3 - QQ(1, 3))*x**3 + \
-  //           EX(tanh(a)**3 - tanh(a))*x**2 + EX(-tanh(a)**2 + 1)*x + EX(tanh(a))
-  //   => EX(tanh(a)**5 - 5*tanh(a)**3/3 + 2*tanh(a)/3)*x**4 - EX(tanh(a)**4 - 4*tanh(a)**2/3 + 1/3)*x**3 + EX(tanh(a)**3 - tanh(a))*x**2 - EX(tanh(a)**2 - 1)*x + EX(tanh(a))
-  it.todo("test_tanh:560");
+  it("test_tanh:560", () => {
+    const [x, y, a] = symbols('x y a');
+    expect(sympyStr(rsTanh(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([a, x]), [])), new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(x, [])), rational(5)))).toBe('EX(tanh(a)**5 - 5*tanh(a)**3/3 + 2*tanh(a)/3)*x**4 - EX(tanh(a)**4 - 4*tanh(a)**2/3 + 1/3)*x**3 + EX(tanh(a)**3 - tanh(a))*x**2 - EX(tanh(a)**2 - 1)*x + EX(tanh(a))');
+  });
   it("test_tanh:565", () => {
     const [x, y, a] = symbols('x y a');
     expect(sympyStr(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(new Add([rational(-970, 3), new Mul([rational(-1000), new Pow(fn('tanh', [a], { evaluate: false }), rational(4))]), new Mul([rational(-99), fn('tanh', [a], { evaluate: false })]), new Mul([rational(100), new Pow(fn('tanh', [a], { evaluate: false }), rational(3))]), new Mul([rational(3970, 3), new Pow(fn('tanh', [a], { evaluate: false }), rational(2))]), new Mul([y, new Add([rational(100), new Mul([rational(-2000), fn('tanh', [a], { evaluate: false })]), new Mul([rational(-100), new Pow(fn('tanh', [a], { evaluate: false }), rational(2))]), new Mul([rational(2000), new Pow(fn('tanh', [a], { evaluate: false }), rational(3))])])])]), [])).compose(new PolyRing([x, y], EX, 'lex').fromExpr(xreplace(y, [])), rational(5)))).toBe('EX(-1000*tanh(a)**4 + 10100*tanh(a)**3 + 2470*tanh(a)**2/3 - 10099*tanh(a) + 530/3)');

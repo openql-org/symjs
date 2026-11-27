@@ -1541,7 +1541,6 @@ export function integrate(ex: ExprLike, ...limits: (IntegrateLimitArg | Integrat
   const last = given[given.length - 1];
   const opts = isOptions(last) ? last : {};
   const variables = integrationLimits(isOptions(last) ? given.slice(0, -1) : given);
-  const integrand = sympify(ex);
   if (variables.length > 1 && variables.every(([, bounds]) => bounds && bounds[0] === S.NegativeInfinity && bounds[1] === S.Infinity)) {
     const result = quadraticIntegral(integrand, variables.map(([v]) => v));
     if (result) return result;

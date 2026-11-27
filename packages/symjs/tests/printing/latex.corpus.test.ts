@@ -3295,24 +3295,14 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_latex_functions:664", () => {
-    const [x, y] = symbols('x y');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(latex(fn('lowergamma', [x, y], { evaluate: false }), {}))).toBe('\\gamma\\left(x, y\\right)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_latex_functions:665", () => {
-    const [x, y] = symbols('x y');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(latex(new Pow(fn('lowergamma', [x, y], { evaluate: false }), rational(2)), {}))).toBe('\\gamma^{2}\\left(x, y\\right)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // Python test class sympy.printing.tests.test_latex.lowergamma requires Python method execution
+  //   assert latex(lowergamma(x, y)) == r'\gamma\left(x, y\right)'
+  //   => \gamma\left(x, y\right)
+  it.todo("test_latex_functions:664");
+  // Python test class sympy.printing.tests.test_latex.lowergamma requires Python method execution
+  //   assert latex(lowergamma(x, y)**2) == r'\gamma^{2}\left(x, y\right)'
+  //   => \gamma^{2}\left(x, y\right)
+  it.todo("test_latex_functions:665");
   it("test_latex_functions:666", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -4264,7 +4254,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a value without provenance ([object Object] FnClass)
+  // Python test class sympy.printing.tests.test_latex.test_function_subclass_different_name.<locals>.mygamma requires Python method execution
   //   assert latex(mygamma) == r"\operatorname{mygamma}"
   //   => \operatorname{mygamma}
   it.todo("test_function_subclass_different_name:811");
@@ -10051,7 +10041,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   //   assert latex(DiracDelta) == r'\delta'
   //   => \delta
   it.todo("test_builtin_no_args:2443");
-  // a value without provenance ([object Object] FnClass)
+  // Python test class sympy.printing.tests.test_latex.lowergamma requires Python method execution
   //   assert latex(lowergamma) == r'\gamma'
   //   => \gamma
   it.todo("test_builtin_no_args:2444");

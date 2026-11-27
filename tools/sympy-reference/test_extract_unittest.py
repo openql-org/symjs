@@ -24,6 +24,32 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual(audit["categories"]["core"]["examined"], audit["examined"])
         return result
 
+    def test_a_helper_returning_one_call_is_recorded_as_that_call(self):
+        import linecache
+        source = textwrap.dedent('''
+            from sympy import *
+            from sympy.printing.pretty import pretty as xpretty
+            x = Symbol("x")
+            def upretty(expr, order=None):
+                """Unicode pretty-printing"""
+                return xpretty(expr, order=order, use_unicode=True, wrap_line=False)
+            def twice(expr):
+                y = expr
+                return xpretty(y)
+            def test_pretty():
+                assert upretty(x) == "x"
+                assert twice(x) == "x"
+        ''')
+        filename = "/fixture/sympy/printing/tests/test_fixture.py"
+        linecache.cache[filename] = (len(source), None, source.splitlines(True), filename)
+        try:
+            events, tests, sites = unit.execute_source(source, "sympy.printing.tests.test_fixture", "printing", filename, 2)
+        finally:
+            linecache.cache.pop(filename, None)
+        cases = [e for e in events if "reason" not in e]
+        self.assertEqual([(c["fn"], c["kwargs"]) for c in cases], [("pretty", {"use_unicode": {"t": "Js", "v": True}, "wrap_line": {"t": "Js", "v": False}})])
+        self.assertEqual([e["reason"] for e in events if "reason" in e], ["not-exported-api"])
+
     def test_tensor_state_is_captured_before_mutation(self):
         corpus = self.extract('''
             from sympy.tensor.tensor import TensorIndexType, TensorHead, tensor_indices

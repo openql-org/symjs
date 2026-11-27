@@ -1351,7 +1351,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   });
   it("test_euler_maclaurin:468", () => {
     const [x, k] = symbols('x k');
-    expect(() => eulerMaclaurin(asInstance(Sum(rational(1), [x, rational(0), rational(1)], [k, rational(0), rational(1)]), Concrete))).toThrow(RangeError);
+    expect(() => eulerMaclaurin(asInstance(Sum(rational(1), [x, rational(0), rational(1)], [k, rational(0), rational(1)]), Concrete), 0, 0, 0)).toThrow(RangeError);
   });
   it("test_evalf_symbolic:489", () => {
     const x = new Sym('x');

@@ -1701,9 +1701,10 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const x = new Sym('x', { even: true });
     expect(sympyStr(x)).toBe('x');
   });
-  it.fails("test_hash_vs_typeinfo_2:753", () => {
+  it("test_hash_vs_typeinfo_2:753", () => {
     const x = new Sym('x');
-    expect(sympyStr(x)).not.toBe('x');
+    const x_ = new Sym('x', { even: true });
+    expect(x.equals(x_)).toBe(false);
   });
   it("test_hash_vs_eq:763", () => {
     expect(sympyStr(isPositive(new Add([rational(1), pi])))).toBe('True');

@@ -4937,8 +4937,6 @@
       "GreaterThan.is_Relational",
       "GreaterThan.is_Vector",
       "GreaterThan.is_Wild",
-      "GroebnerBasis.__eq__",
-      "GroebnerBasis.__ne__",
       "GroebnerBasis.fromiter",
       "GroebnerBasis.is_Add",
       "GroebnerBasis.is_AlgebraicNumber",
@@ -6103,9 +6101,6 @@
       "Mod.is_Relational",
       "Mod.is_Vector",
       "Mod.is_Wild",
-      "Monomial.__eq__",
-      "Monomial.__ne__",
-      "Monomial.__pow__",
       "Monomial.__truediv__",
       "Mul.__floordiv__",
       "Mul.__rfloordiv__",
@@ -27735,9 +27730,11 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution": 3,
+      "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Foo requires Python method execution": 3,
       "non-call-expression": 3,
-      "not-exported-api": 13,
-      "unserializable-input": 9,
+      "not-exported-api": 11,
+      "unserializable-input": 5,
       "unsupported-assertion": 1,
       "unsupported-raises": 2
      },
@@ -28308,11 +28305,19 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution": 275,
+      "Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution": 624,
+      "Python test class sympy.core.tests.test_expr.test_SAGE1.<locals>.MyInt requires Python method execution": 2,
+      "Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution": 3,
+      "Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_expr.test_is_number.<locals>.A requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution": 2,
       "non-call-expression": 5,
       "not-executed": 6,
-      "not-exported-api": 735,
+      "not-exported-api": 734,
       "stateful-iterator-input": 8,
-      "unserializable-input": 1216,
+      "unserializable-input": 308,
       "unsupported-assertion": 34
      },
      "incompleteTests": {}
@@ -28990,13 +28995,21 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F2 requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_function.test_fdiff_argument_index_error.<locals>.myfunc requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.V requires Python method execution": 2,
+      "Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.X requires Python method execution": 2,
+      "Python test class sympy.core.tests.test_function.test_unhandled.<locals>.MyExpr requires Python method execution": 2,
       "non-boolean-assertion": 2,
       "non-call-expression": 20,
       "not-executed": 2,
-      "not-exported-api": 65,
+      "not-exported-api": 61,
       "serialization-error": 6,
       "stateful-iterator-input": 3,
-      "unserializable-input": 8,
+      "unserializable-input": 1,
       "unsupported-assertion": 13,
       "unsupported-raises": 1
      },
@@ -31211,12 +31224,14 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution": 77,
+      "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution": 77,
       "non-call-expression": 58,
       "not-executed": 3,
-      "not-exported-api": 252,
+      "not-exported-api": 238,
       "serialization-error": 3,
       "stateful-iterator-input": 1,
-      "unserializable-input": 154,
+      "unserializable-input": 14,
       "unsupported-assertion": 384,
       "unsupported-raises": 1
      },
@@ -31605,8 +31620,11 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 12,
-      "unserializable-input": 13,
+      "Python test class sympy.core.tests.test_operations.join requires Python method execution": 13,
+      "Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution": 6,
+      "Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution": 1,
+      "unserializable-input": 4,
       "unsupported-assertion": 2
      },
      "incompleteTests": {}
@@ -32361,11 +32379,13 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution": 3,
+      "Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution": 3,
+      "Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution": 4,
       "non-call-expression": 8,
       "not-executed": 14,
       "not-exported-api": 75,
       "stateful-iterator-input": 8,
-      "unserializable-input": 10,
       "unsupported-assertion": 275
      },
      "incompleteTests": {}
@@ -32522,7 +32542,9 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 4,
+      "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution": 2,
       "stateful-iterator-input": 24,
       "unserializable-input": 1,
       "unsupported-assertion": 2
@@ -32824,9 +32846,22 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 20,
+      "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5c requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify2.<locals>.A requires Python method execution": 2,
+      "Python test class sympy.core.tests.test_sympify.test_sympify4.<locals>.A requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.a requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.b requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.c requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.a requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.b requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.c requires Python method execution": 1,
+      "Python test class sympy.core.tests.test_sympify.test_sympify_raises.<locals>.A requires Python method execution": 1,
+      "not-exported-api": 18,
       "stateful-iterator-input": 1,
-      "unserializable-input": 25,
+      "unserializable-input": 13,
       "unsupported-assertion": 9
      },
      "incompleteTests": {}
@@ -51323,9 +51358,10 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution": 2,
       "marked-slow": 51,
       "not-exported-api": 15,
-      "unserializable-input": 3,
+      "unserializable-input": 1,
       "unsupported-assertion": 16
      },
      "incompleteTests": {
@@ -75514,8 +75550,6 @@
       "GMPYRationalField.is_SymbolicRawDomain",
       "GMPYRationalField.is_ZZ",
       "GMPYRationalField.is_ZZ_I",
-      "GroebnerBasis.__eq__",
-      "GroebnerBasis.__ne__",
       "GroebnerBasis.fromiter",
       "GroebnerBasis.is_Add",
       "GroebnerBasis.is_AlgebraicNumber",
@@ -75573,9 +75607,6 @@
       "IntegerRing.is_SymbolicRawDomain",
       "IntegerRing.is_ZZ",
       "IntegerRing.is_ZZ_I",
-      "Monomial.__eq__",
-      "Monomial.__ne__",
-      "Monomial.__pow__",
       "Monomial.__truediv__",
       "Poly.__floordiv__",
       "Poly.__mod__",
@@ -76555,7 +76586,7 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "unserializable-input": 2
+      "Python test class sympy.polys.agca.tests.test_homomorphisms.test_creation.<locals>.dummy requires Python method execution": 2
      },
      "incompleteTests": {}
     },
@@ -76884,17 +76915,20 @@
      "testModule": "sympy.polys.agca.tests.test_modules",
      "testFile": "sympy/polys/agca/tests/test_modules.py",
      "inCorpus": true,
-     "caseCount": 172,
+     "caseCount": 146,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 6,
       "not-exported-api": 24,
       "stateful-iterator-input": 4,
+      "test-exception:AttributeError": 26,
       "unserializable-input": 6,
       "unsupported-assertion": 8
      },
-     "incompleteTests": {}
+     "incompleteTests": {
+      "test-exception:AttributeError": 2
+     }
     },
     "limitations": {
      "pass": true,
@@ -84906,9 +84940,6 @@
       "term_div"
      ],
      "pythonSpecificNames": [
-      "Monomial.__eq__",
-      "Monomial.__ne__",
-      "Monomial.__pow__",
       "Monomial.__truediv__"
      ],
      "internalNames": [],
@@ -86060,8 +86091,8 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 3,
-      "unserializable-input": 1
+      "Python test class sympy.polys.tests.test_partfrac.test_noncommutative.<locals>.foo requires Python method execution": 1,
+      "not-exported-api": 3
      },
      "incompleteTests": {}
     },
@@ -88072,8 +88103,6 @@
       "trunc"
      ],
      "pythonSpecificNames": [
-      "GroebnerBasis.__eq__",
-      "GroebnerBasis.__ne__",
       "GroebnerBasis.fromiter",
       "GroebnerBasis.is_Add",
       "GroebnerBasis.is_AlgebraicNumber",
@@ -88188,15 +88217,16 @@
      "testModule": "sympy.polys.tests.test_polytools",
      "testFile": "sympy/polys/tests/test_polytools.py",
      "inCorpus": true,
-     "caseCount": 1707,
+     "caseCount": 1705,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.polys.tests.test_polytools.test_noncommutative.<locals>.foo requires Python method execution": 3,
       "marked-tooslow": 1,
       "non-call-expression": 7,
       "not-exported-api": 12,
       "stateful-iterator-input": 10,
-      "unserializable-input": 34,
+      "unserializable-input": 31,
       "unsupported-assertion": 27
      },
      "incompleteTests": {
@@ -90380,11 +90410,13 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution": 2,
+      "Python test class sympy.printing.tests.test_latex.test_print_basic.<locals>.UnimplementedExpr requires Python method execution": 3,
       "non-call-expression": 3,
       "not-exported-api": 1,
       "serialization-error": 4,
       "test-timeout": 2,
-      "unserializable-input": 47,
+      "unserializable-input": 42,
       "unsupported-assertion": 9
      },
      "incompleteTests": {
@@ -90514,9 +90546,10 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution": 1,
       "not-executed": 4,
       "not-exported-api": 9,
-      "unserializable-input": 399,
+      "unserializable-input": 398,
       "unsupported-assertion": 2
      },
      "incompleteTests": {}
@@ -90732,17 +90765,23 @@
      "testModule": "sympy.printing.pretty.tests.test_pretty",
      "testFile": "sympy/printing/pretty/tests/test_pretty.py",
      "inCorpus": true,
-     "caseCount": 56,
+     "caseCount": 1192,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution": 1,
+      "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution": 1,
       "non-call-expression": 3,
-      "not-exported-api": 1295,
+      "not-exported-api": 1,
+      "serialization-error": 3,
       "stateful-iterator-input": 1,
-      "unserializable-input": 2,
+      "test-timeout": 2,
+      "unserializable-input": 67,
       "unsupported-assertion": 59
      },
-     "incompleteTests": {}
+     "incompleteTests": {
+      "test-timeout": 1
+     }
     },
     "limitations": {
      "pass": true,
@@ -91263,11 +91302,13 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass1 requires Python method execution": 4,
+      "Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass2 requires Python method execution": 2,
       "non-call-expression": 27,
       "not-executed": 5,
       "not-exported-api": 12,
       "serialization-error": 1,
-      "unserializable-input": 54,
+      "unserializable-input": 48,
       "unsupported-assertion": 5
      },
      "incompleteTests": {}
@@ -100413,7 +100454,7 @@
      "testModule": "sympy.solvers.tests.test_solveset",
      "testFile": "sympy/solvers/tests/test_solveset.py",
      "inCorpus": true,
-     "caseCount": 610,
+     "caseCount": 601,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -100423,13 +100464,15 @@
       "non-call-expression": 11,
       "not-exported-api": 152,
       "stateful-iterator-input": 15,
+      "test-timeout": 11,
       "unserializable-input": 2,
-      "unsupported-assertion": 38,
+      "unsupported-assertion": 37,
       "upstream-skip": 2
      },
      "incompleteTests": {
       "marked-skip": 2,
       "marked-slow": 1,
+      "test-timeout": 1,
       "upstream-skip": 1
      }
     },

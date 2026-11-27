@@ -251,13 +251,13 @@
         "marked-slow": 3,
         "marked-xfail": 2
       },
-      "seconds": 41.265,
+      "seconds": 93.55,
       "retainedModules": 0,
       "shards": [
         {
           "file": "concrete.json",
           "cases": 937,
-          "bytes": 771647
+          "bytes": 776740
         }
       ],
       "auditFile": "concrete.audit.json",
@@ -272,23 +272,75 @@
     },
     "core": {
       "examined": 26543,
-      "cases": 9337,
+      "cases": 9416,
       "reasons": {
+        "Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution": 3,
+        "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Foo requires Python method execution": 3,
+        "Python test class sympy.core.tests.test_cache.test_cached_property.<locals>.A requires Python method execution": 6,
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolInMulOnce requires Python method execution": 6,
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolRemovesOtherSymbols requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution": 6,
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SymbolRemovesOtherSymbols requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_diff.test_diff_no_eval_derivative.<locals>.My requires Python method execution": 3,
+        "Python test class sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_equal.test_cmp_bug2.<locals>.T requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution": 275,
+        "Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution": 624,
+        "Python test class sympy.core.tests.test_expr.test_SAGE1.<locals>.MyInt requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution": 3,
+        "Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_expr.test_is_number.<locals>.A requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F2 requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_function.test_fdiff_argument_index_error.<locals>.myfunc requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.V requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.X requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_function.test_unhandled.<locals>.MyExpr requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution": 77,
+        "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution": 77,
+        "Python test class sympy.core.tests.test_operations.join requires Python method execution": 13,
+        "Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution": 6,
+        "Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution": 3,
+        "Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution": 3,
+        "Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution": 4,
+        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5c requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify2.<locals>.A requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_sympify.test_sympify4.<locals>.A requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.a requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.b requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.c requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.a requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.b requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.c requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_sympify.test_sympify_raises.<locals>.A requires Python method execution": 1,
         "duplicate": 320,
         "marked-skip": 11,
         "marked-xfail": 48,
         "non-boolean-assertion": 114,
         "non-call-expression": 10716,
         "not-executed": 30,
-        "not-exported-api": 2641,
+        "not-exported-api": 2517,
         "optional-dependency": 89,
         "private-api": 233,
         "python-runtime-api": 410,
         "serialization-error": 18,
         "stateful-iterator-input": 61,
         "test-utility": 41,
-        "unserializable-input": 1539,
-        "unsupported-assertion": 929,
+        "unserializable-input": 421,
+        "unsupported-assertion": 935,
         "unsupported-raises": 6
       },
       "sourceSites": 9529,
@@ -300,17 +352,17 @@
         "optional-dependency": 10,
         "test-exception:Failed": 1
       },
-      "seconds": 59.354,
+      "seconds": 199.036,
       "retainedModules": 0,
       "shards": [
         {
           "file": "core.json",
-          "cases": 9337,
-          "bytes": 4209315
+          "cases": 9416,
+          "bytes": 4269583
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 910100,
+      "auditBytes": 912904,
       "modules": [
         "sympy.core.tests.test_args",
         "sympy.core.tests.test_arit",
@@ -468,13 +520,13 @@
         "marked-xfail": 8,
         "optional-dependency": 1
       },
-      "seconds": 119.341,
+      "seconds": 296.369,
       "retainedModules": 0,
       "shards": [
         {
           "file": "functions.json",
           "cases": 10649,
-          "bytes": 5823717
+          "bytes": 5824857
         }
       ],
       "auditFile": "functions.audit.json",
@@ -582,6 +634,7 @@
       "examined": 2477,
       "cases": 1424,
       "reasons": {
+        "Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution": 2,
         "duplicate": 63,
         "marked-slow": 607,
         "marked-tooslow": 1,
@@ -593,7 +646,7 @@
         "private-api": 11,
         "python-runtime-api": 26,
         "test-utility": 10,
-        "unserializable-input": 205,
+        "unserializable-input": 203,
         "unsupported-assertion": 30
       },
       "sourceSites": 2261,
@@ -604,7 +657,7 @@
         "marked-tooslow": 1,
         "marked-xfail": 36
       },
-      "seconds": 179.237,
+      "seconds": 418.804,
       "retainedModules": 0,
       "shards": [
         {
@@ -614,7 +667,7 @@
         }
       ],
       "auditFile": "integrals.audit.json",
-      "auditBytes": 318200,
+      "auditBytes": 318390,
       "modules": [
         "sympy.integrals.tests.test_deltafunctions",
         "sympy.integrals.tests.test_failing_integrals",
@@ -943,9 +996,13 @@
     },
     "polys": {
       "examined": 37096,
-      "cases": 12154,
+      "cases": 12127,
       "reasons": {
-        "duplicate": 6907,
+        "Python test class sympy.polys.agca.tests.test_homomorphisms.test_creation.<locals>.dummy requires Python method execution": 2,
+        "Python test class sympy.polys.tests.test_partfrac.test_noncommutative.<locals>.foo requires Python method execution": 1,
+        "Python test class sympy.polys.tests.test_polytools.test_noncommutative.<locals>.foo requires Python method execution": 3,
+        "deprecated-api": 2,
+        "duplicate": 6906,
         "marked-slow": 74,
         "marked-tooslow": 2,
         "marked-xfail": 11,
@@ -957,34 +1014,36 @@
         "python-runtime-api": 7098,
         "serialization-error": 319,
         "stateful-iterator-input": 172,
+        "test-exception:AttributeError": 26,
         "test-exception:TypeError": 2,
         "test-utility": 50,
-        "unserializable-input": 432,
+        "unserializable-input": 426,
         "unsupported-assertion": 138,
         "unsupported-raises": 1
       },
       "sourceSites": 10731,
       "sourceLines": 10205,
       "testStatuses": {
-        "completed": 2208,
+        "completed": 2206,
         "marked-slow": 6,
         "marked-tooslow": 2,
         "marked-xfail": 4,
         "optional-dependency": 22,
+        "test-exception:AttributeError": 2,
         "test-exception:TypeError": 1,
         "upstream-skip": 62
       },
-      "seconds": 141.107,
+      "seconds": 427.078,
       "retainedModules": 0,
       "shards": [
         {
           "file": "polys.json",
-          "cases": 12154,
-          "bytes": 12129842
+          "cases": 12127,
+          "bytes": 12126568
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 697357,
+      "auditBytes": 703377,
       "modules": [
         "sympy.polys.agca.tests.test_extensions",
         "sympy.polys.agca.tests.test_homomorphisms",
@@ -1058,43 +1117,50 @@
     },
     "printing": {
       "examined": 4759,
-      "cases": 2147,
+      "cases": 3283,
       "reasons": {
-        "duplicate": 269,
+        "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution": 1,
+        "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution": 1,
+        "Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution": 2,
+        "Python test class sympy.printing.tests.test_latex.test_print_basic.<locals>.UnimplementedExpr requires Python method execution": 3,
+        "Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution": 1,
+        "Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass1 requires Python method execution": 4,
+        "Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass2 requires Python method execution": 2,
+        "duplicate": 355,
         "marked-xfail": 8,
         "non-call-expression": 33,
         "not-executed": 9,
-        "not-exported-api": 1409,
+        "not-exported-api": 115,
         "optional-dependency": 5,
         "private-api": 3,
         "python-runtime-api": 265,
         "reference-exception": 1,
-        "serialization-error": 5,
+        "serialization-error": 8,
         "stateful-iterator-input": 9,
-        "test-timeout": 2,
-        "unserializable-input": 509,
+        "test-timeout": 4,
+        "unserializable-input": 562,
         "unsupported-assertion": 85
       },
       "sourceSites": 4121,
       "sourceLines": 4068,
       "testStatuses": {
-        "completed": 614,
+        "completed": 613,
         "marked-xfail": 5,
         "optional-dependency": 2,
         "test-exception:NameError": 1,
-        "test-timeout": 1
+        "test-timeout": 2
       },
-      "seconds": 132.471,
+      "seconds": 280.761,
       "retainedModules": 0,
       "shards": [
         {
           "file": "printing.json",
-          "cases": 2147,
-          "bytes": 1195320
+          "cases": 3283,
+          "bytes": 1984958
         }
       ],
       "auditFile": "printing.audit.json",
-      "auditBytes": 602226,
+      "auditBytes": 392197,
       "modules": [
         "sympy.printing.pretty.tests.test_pretty",
         "sympy.printing.tests.test_conventions",
@@ -1133,13 +1199,13 @@
         "marked-xfail": 12,
         "upstream-skip": 2
       },
-      "seconds": 122.585,
+      "seconds": 378.643,
       "retainedModules": 0,
       "shards": [
         {
           "file": "series.json",
           "cases": 1674,
-          "bytes": 1249763
+          "bytes": 1250271
         }
       ],
       "auditFile": "series.audit.json",
@@ -1264,7 +1330,7 @@
     },
     "solvers": {
       "examined": 8519,
-      "cases": 4618,
+      "cases": 4609,
       "reasons": {
         "duplicate": 68,
         "marked-skip": 5,
@@ -1276,34 +1342,36 @@
         "not-executed": 11,
         "not-exported-api": 359,
         "private-api": 390,
-        "python-runtime-api": 137,
+        "python-runtime-api": 136,
         "stateful-iterator-input": 2158,
+        "test-timeout": 11,
         "test-utility": 14,
         "unserializable-input": 8,
-        "unsupported-assertion": 70,
+        "unsupported-assertion": 69,
         "upstream-skip": 2
       },
       "sourceSites": 3740,
       "sourceLines": 3696,
       "testStatuses": {
-        "completed": 543,
+        "completed": 542,
         "marked-skip": 4,
         "marked-slow": 53,
         "marked-tooslow": 6,
         "marked-xfail": 31,
+        "test-timeout": 1,
         "upstream-skip": 1
       },
-      "seconds": 393.504,
+      "seconds": 856.01,
       "retainedModules": 0,
       "shards": [
         {
           "file": "solvers.json",
-          "cases": 4618,
-          "bytes": 3822046
+          "cases": 4609,
+          "bytes": 3817219
         }
       ],
       "auditFile": "solvers.audit.json",
-      "auditBytes": 399876,
+      "auditBytes": 401829,
       "modules": [
         "sympy.solvers.diophantine.tests.test_diophantine",
         "sympy.solvers.ode.tests.test_lie_group",
@@ -1561,12 +1629,12 @@
     },
     "vector": {
       "examined": 805,
-      "cases": 694,
+      "cases": 709,
       "reasons": {
         "duplicate": 8,
         "marked-xfail": 12,
         "non-call-expression": 11,
-        "not-exported-api": 20,
+        "not-exported-api": 5,
         "private-api": 14,
         "python-runtime-api": 20,
         "unsupported-assertion": 26
@@ -1577,17 +1645,17 @@
         "completed": 65,
         "marked-xfail": 2
       },
-      "seconds": 9.031,
+      "seconds": 50.075,
       "retainedModules": 0,
       "shards": [
         {
           "file": "vector.json",
-          "cases": 694,
-          "bytes": 2103042
+          "cases": 709,
+          "bytes": 2137483
         }
       ],
       "auditFile": "vector.audit.json",
-      "auditBytes": 28350,
+      "auditBytes": 25382,
       "modules": [
         "sympy.vector.tests.test_coordsysrect",
         "sympy.vector.tests.test_dyadic",
@@ -2345,6 +2413,6 @@
     }
   ],
   "timeoutSeconds": 120,
-  "jobs": 4,
-  "lastRunSeconds": 12.019
+  "jobs": 2,
+  "lastRunSeconds": 1618.911
 }

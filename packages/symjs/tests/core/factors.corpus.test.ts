@@ -522,7 +522,7 @@ describe("sympy/core/tests/test_exprtools.py", () => {
   });
   it("test_gcd_terms:210", () => {
     const x = new Sym('x');
-    expect(sympyStr(gcdTerms(Tuple(new Mul([new Pow(new Add([rational(5), new Mul([rational(5), new Pow(x, rational(2))])]), rational(-1)), new Add([rational(2), new Mul([rational(2), x])]), new Add([rational(4), x])]), new Mul([new Pow(new Add([rational(5), new Mul([rational(5), new Pow(x, rational(2))])]), rational(-1)), new Add([rational(2), new Mul([rational(2), x])]), new Add([rational(6), x])]), new Mul([rational(1, 5), new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1)), new Add([rational(2), new Mul([rational(2), x])]), new Add([rational(5), x])])), {}))).not.toBe('6*(x + 1)*(x + 5)/(5*(x**2 + 1))');
+    expect(gcdTerms(Tuple(new Mul([new Pow(new Add([rational(5), new Mul([rational(5), new Pow(x, rational(2))])]), rational(-1)), new Add([rational(2), new Mul([rational(2), x])]), new Add([rational(4), x])]), new Mul([new Pow(new Add([rational(5), new Mul([rational(5), new Pow(x, rational(2))])]), rational(-1)), new Add([rational(2), new Mul([rational(2), x])]), new Add([rational(6), x])]), new Mul([rational(1, 5), new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1)), new Add([rational(2), new Mul([rational(2), x])]), new Add([rational(5), x])])), {}).equals(new Mul([rational(6, 5), new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1)), new Add([rational(1), x]), new Add([rational(5), x])]))).toBe(false);
   });
   it("test_gcd_terms:211", () => {
     const [y, x] = symbols('y x');

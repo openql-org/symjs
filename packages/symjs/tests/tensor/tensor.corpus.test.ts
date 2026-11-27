@@ -1224,10 +1224,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const [D, p] = symbols('D p');
     expect(sympyStr(TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0)).withArgs([p, Tuple(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })), new TensorSymmetry(1, 0), rational(0)]))).toBe('p(Lorentz)');
   });
-  // the printed result differs (false)
-  //   assert p_type.func(*p_type.args) == p_type
-  //   => (TensorIndexType(Lorentz, L, D, D, 1, metric),)
-  it.todo("test_hash:1220");
+  it("test_hash:1220", () => {
+    const D = new Sym('D');
+    expect(sympyStr(Tuple(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })).func(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })))).toBe('(TensorIndexType(Lorentz, L, D, D, 1, metric),)');
+  });
   it("test_hash:1221", () => {
     const D = new Sym('D');
     expect(sympyStr(new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('a', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]).withArgs([TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0)), Tuple(TensorIndex('a', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true))]))).toBe('p(a)');

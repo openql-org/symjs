@@ -1018,10 +1018,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(!fn('cos', [Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53)], { evaluate: false }).equals(Float.fromPrec({ man: 140034387124319n, exp: -47n }, 53)))).toBe('True');
   });
   it("test_Float:558", () => {
-    expect(sympyStr(float(new Float(0.125), 22))).not.toBe('0.125');
+    expect(float(new Float(0.125), 22).equals(new Float(0.125))).toBe(false);
   });
   it("test_Float:561", () => {
-    expect(() => Float(new Float(0.125), '')).toThrow(RangeError);
+    expect(() => float(new Float(0.125), '')).toThrow(RangeError);
   });
   it("test_Float:564", () => {
     expect(sympyStr(float('123 456.123 456'))).toBe('123456.123456000');
@@ -1069,7 +1069,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(() => float('12.3d-4', '')).toThrow(RangeError);
   });
   it("test_Float:587", () => {
-    expect(() => Float(new Float(12.3), '')).toThrow(RangeError);
+    expect(() => float(new Float(12.3), '')).toThrow(RangeError);
   });
   it("test_Float:588", () => {
     expect(() => float('.')).toThrow(RangeError);
@@ -2296,19 +2296,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(rational(-86).bitNot())).toBe('85');
   });
   it("test_abs1:1409", () => {
-    expect(sympyStr(Rational.of(1n, 6n, {}))).not.toBe('-1/6');
+    expect(Rational.of(1n, 6n, {}).equals(rational(-1, 6))).toBe(false);
   });
   it("test_accept_int:1414", () => {
     expect(sympyStr(Float.fromPrec({ man: 1n, exp: 2n }, 53).equals(rational(4)))).toBe('False');
   });
   it("test_accept_int:1415", () => {
-    expect(sympyStr(float(rational(4)))).not.toBe('4');
+    expect(float(rational(4)).equals(rational(4))).toBe(false);
   });
   // the printed result differs (false)
   //   assert Float(4) == 4.0
   //   => 4.0
   it.todo("test_accept_int:1416");
-  // text that is not a string
+  // an operand that is not an expression
   //   assert Float("0.2") != "0.2"
   //   => 0.2
   it.todo("test_dont_accept_str:1420");
@@ -2385,7 +2385,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   });
   it("test_issue_3423:1490", () => {
     const x = new Sym('x');
-    expect(sympyStr(sqrt(new Add([rational(-1), x])))).not.toBe('I*sqrt(1 - x)');
+    expect(sqrt(new Add([rational(-1), x])).equals(new Mul([I, new Pow(new Add([rational(1), new Mul([rational(-1), x])]), rational(1, 2))]))).toBe(false);
   });
   it("test_issue_3449:1495", () => {
     const x = new Sym('x');
@@ -2395,16 +2395,16 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Lt(0, new Float(1e-15)))).toBe('True');
   });
   it("test_issue_4107:1574", () => {
-    expect(sympyStr(new Mul([pi, new Add([rational(10), E])]).add(new Mul([pi, new Add([rational(-10), new Mul([rational(-1), E])])])))).not.toBe('0');
+    expect(new Mul([pi, new Add([rational(10), E])]).add(new Mul([pi, new Add([rational(-10), new Mul([rational(-1), E])])])).equals(rational(0))).toBe(false);
   });
   it("test_issue_4107:1575", () => {
-    expect(sympyStr(new Mul([pi, new Add([rational(10000000000), E])]).add(new Mul([pi, new Add([rational(-10000000000), new Mul([rational(-1), E])])])))).not.toBe('0');
+    expect(new Mul([pi, new Add([rational(10000000000), E])]).add(new Mul([pi, new Add([rational(-10000000000), new Mul([rational(-1), E])])])).equals(rational(0))).toBe(false);
   });
   it("test_issue_4107:1576", () => {
-    expect(sympyStr(new Mul([pi, new Add([rational(100000000000000000000n), E])]).add(new Mul([pi, new Add([rational(-100000000000000000000n), new Mul([rational(-1), E])])])))).not.toBe('0');
+    expect(new Mul([pi, new Add([rational(100000000000000000000n), E])]).add(new Mul([pi, new Add([rational(-100000000000000000000n), new Mul([rational(-1), E])])])).equals(rational(0))).toBe(false);
   });
   it("test_issue_4107:1577", () => {
-    expect(sympyStr(new Mul([pi, new Add([rational(100000000000000000000000000000000000000000000000000000000000000000000000000000000n), E])]).add(new Mul([pi, new Add([rational(-100000000000000000000000000000000000000000000000000000000000000000000000000000000n), new Mul([rational(-1), E])])])))).not.toBe('0');
+    expect(new Mul([pi, new Add([rational(100000000000000000000000000000000000000000000000000000000000000000000000000000000n), E])]).add(new Mul([pi, new Add([rational(-100000000000000000000000000000000000000000000000000000000000000000000000000000000n), new Mul([rational(-1), E])])])).equals(rational(0))).toBe(false);
   });
   it("test_issue_4107:1579", () => {
     expect(sympyStr(expand(new Add([new Mul([pi, new Add([rational(-10), new Mul([rational(-1), E])])]), new Mul([pi, new Add([rational(10), E])])]), {}))).toBe('0');
@@ -2693,25 +2693,25 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(S.Catalan)).toBe('Catalan');
   });
   it("test_Float_eq:1883", () => {
-    expect(sympyStr(float(new Float(0.5), 10))).not.toBe('0.50000000000');
+    expect(float(new Float(0.5), 10).equals(Float.fromPrec({ man: 1n, exp: -1n }, 40))).toBe(false);
   });
   it("test_Float_eq:1883 (2)", () => {
-    expect(sympyStr(float(new Float(0.5), 11))).not.toBe('0.5');
+    expect(float(new Float(0.5), 11).equals(Float.fromPrec({ man: 1n, exp: -1n }, 7))).toBe(false);
   });
   it("test_Float_eq:1887", () => {
-    expect(sympyStr(float(new Float(0.12), 3))).not.toBe('0.1200');
+    expect(float(new Float(0.12), 3).equals(Float.fromPrec({ man: 125829n, exp: -20n }, 17))).toBe(false);
   });
   it("test_Float_eq:1888", () => {
-    expect(sympyStr(float(new Float(0.12), 3))).not.toBe('0.12');
+    expect(float(new Float(0.12), 3).equals(new Float(0.12))).toBe(false);
   });
   it("test_Float_eq:1890", () => {
-    expect(sympyStr(float('.12', 22))).not.toBe('0.12');
+    expect(float('.12', 22).equals(new Float(0.12))).toBe(false);
   });
   it("test_Float_eq:1895", () => {
-    expect(sympyStr(float('1.1'))).not.toBe('11/10');
+    expect(float('1.1').equals(rational(11, 10))).toBe(false);
   });
   it("test_Float_eq:1896", () => {
-    expect(sympyStr(Rational.of(11n, 10n, {}))).not.toBe('1.10000000000000');
+    expect(Rational.of(11n, 10n, {}).equals(Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53))).toBe(false);
   });
   it("test_Float_eq:1898", () => {
     expect(sympyStr(Float.fromPrec({ man: 3n, exp: 0n }, 53).equals(rational(2)))).toBe('False');
@@ -2763,7 +2763,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(equivalent(sympyStr(float(new Float(0.2777777777777778))), '0.2777777777777778', [], { fn: 'Float', input: '0.277777777777778' })).toBe(true);
   });
   it("test_Float_eq:1914", () => {
-    expect(sympyStr(float(new Float(2)))).not.toBe('3');
+    expect(float(new Float(2)).equals(rational(3))).toBe(false);
   });
   it("test_Float_eq:1915", () => {
     expect(sympyStr(Float.fromPrec({ man: 1n, exp: -3n }, 53).equals(rational(1, 8)))).toBe('False');
@@ -2772,14 +2772,14 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(equivalent(sympyStr(Float.fromPrec({ man: 1n, exp: -3n }, 53)), '0.125', [], { fn: 'Float', input: '(0, 1, -3)' })).toBe(true);
   });
   it("test_Float_eq:1917", () => {
-    expect(sympyStr(Float.fromPrec({ man: 1n, exp: -3n }, 53))).not.toBe('1/9');
+    expect(Float.fromPrec({ man: 1n, exp: -3n }, 53).equals(rational(1, 9))).toBe(false);
   });
   it("test_Float_eq:1919", () => {
     expect(sympyStr(rational(2).equals(Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('False');
   });
   it("test_Float_eq:1920", () => {
     const t = new Sym('t', { real: false });
-    expect(sympyStr(t.pow(2))).not.toBe('t**2.0');
+    expect(t.pow(2).equals(new Pow(t, Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe(false);
   });
   it("test_issue_6640:1927", () => {
     expect(sympyStr(isZero(oo))).toBe('False');

@@ -9,11 +9,11 @@ import { add, mul } from '../core/ops';
 import { at, cast } from '../core/guard';
 import { InvariantError, NonlinearError } from '../core/errors';
 import { NoMatch, type NoMatchResult } from '../core/truth';
-import type { Domain } from './domains';
+import { PolynomialRing, type Domain } from './domains';
 import { DomainMatrix } from './matrices/domainmatrix';
 import { PolyRing, type PolyElement } from './rings';
 import { Poly } from './sympoly';
-import { PolynomialRingBase } from './domains/oldpolynomialring';
+import type { PolynomialRingBase } from './domains/oldpolynomialring';
 import { constructDomain } from './constructor';
 
 /**
@@ -70,8 +70,8 @@ export function eqsToMatrix(coeffs: readonly ReadonlyMap<Expr, unknown>[], rhs: 
  * solveLinSys([x.sub(2)], R); // => {x: 2}
  * ```
  */
-export function solveLinSys(eqs: readonly PolyElement[], ringIn: PolyRing | PolynomialRingBase): Map<Expr,Expr> | NoMatchResult {
-  const ring = ringIn instanceof PolyRing ? ringIn : new PolyRing(ringIn.symbols, ringIn.dom, ringIn.order);
+export function solveLinSys(eqs: readonly PolyElement[], ringIn: PolyRing | PolynomialRing | PolynomialRingBase): Map<Expr,Expr> | NoMatchResult {
+  const ring = ringIn instanceof PolyRing ? ringIn : ringIn instanceof PolynomialRing ? new PolyRing(ringIn.gens, ringIn.domain, ringIn.order) : new PolyRing(ringIn.symbols, ringIn.dom, ringIn.order);
   if (!ring.domain.isField) throw new InvariantError('solve_lin_sys requires field coefficients');
   const coeffs: Map<Expr,Expr>[] = [], rhs: Expr[] = [];
   for (const eq of eqs) {
@@ -110,9 +110,9 @@ export function solveLinSys(eqs: readonly PolyElement[], ringIn: PolyRing | Poly
  * sympyEqsToRing([ex`x - y`, ex`a*y + x`], [ex`x`, ex`y`])[0].map(p => p.asExpr()); // => [x - y, a*y + x]
  * ```
  */
-export function sympyEqsToRing(eqs: readonly Expr[], symbols: readonly Expr[]): [PolyElement[], PolynomialRingBase] {
+export function sympyEqsToRing(eqs: readonly Expr[], symbols: readonly Expr[]): [PolyElement[], PolynomialRing] {
   const polys = eqs.map((e) => Poly.from(e, symbols));
   const [domain] = constructDomain(polys.flatMap((p) => p.coeffs()), { field: true, extension: true });
   const ring = new PolyRing(symbols, domain);
-  return [eqs.map((e) => ring.fromExpr(e)), new PolynomialRingBase(domain, symbols.map((s) => cast(s, Sym)), 'lex')];
+  return [eqs.map((e) => ring.fromExpr(e)), new PolynomialRing(domain, symbols.map((s) => cast(s, Sym)))];
 }

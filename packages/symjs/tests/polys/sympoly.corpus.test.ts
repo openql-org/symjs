@@ -8113,15 +8113,15 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_groebner:3606", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyMatches(groebner([], [x, y, z], 'lex', { polys: false }), '[]')).toBe(true);
+    expect(sympyMatches(groebner([], [x, y, z], 'lex', { polys: false, method: 'buchberger' }), '[]')).toBe(true);
   });
   it("test_groebner:3608", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches(groebner([new Add([rational(1), new Pow(x, rational(2))]), new Add([new Pow(x, rational(3)), new Mul([x, new Pow(y, rational(4))])])], [x, y], 'lex', { polys: false }), '[x**2 + 1, y**4 - 1]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([rational(1), new Pow(x, rational(2))]), new Add([new Pow(x, rational(3)), new Mul([x, new Pow(y, rational(4))])])], [x, y], 'lex', { polys: false, method: 'buchberger' }), '[x**2 + 1, y**4 - 1]')).toBe(true);
   });
   it("test_groebner:3609", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyMatches(groebner([new Add([rational(1), new Pow(x, rational(2))]), new Add([new Pow(x, rational(3)), new Mul([x, new Pow(y, rational(4))])]), new Mul([x, y, new Pow(z, rational(3))])], [x, y, z], 'grevlex', { polys: false }), '[y**4 - 1, z**3, x**2 + 1]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([rational(1), new Pow(x, rational(2))]), new Add([new Pow(x, rational(3)), new Mul([x, new Pow(y, rational(4))])]), new Mul([x, y, new Pow(z, rational(3))])], [x, y, z], 'grevlex', { polys: false, method: 'buchberger' }), '[y**4 - 1, z**3, x**2 + 1]')).toBe(true);
   });
   // the printed result differs (false)
   //   assert groebner([x**2 + 1, y**4*x + x**3], x, y, order='lex', polys=True) == \
@@ -8135,38 +8135,38 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_groebner:3613");
   it("test_groebner:3616", () => {
     const x = new Sym('x');
-    expect(sympyMatches(groebner([new Add([rational(-1), new Pow(x, rational(3))]), new Add([rational(-1), new Pow(x, rational(2))])], [], 'lex', { polys: false }), '[x - 1]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([rational(-1), new Pow(x, rational(3))]), new Add([rational(-1), new Pow(x, rational(2))])], [], 'lex', { polys: false, method: 'buchberger' }), '[x - 1]')).toBe(true);
   });
   it("test_groebner:3617", () => {
     const x = new Sym('x');
-    expect(sympyMatches(groebner([Relational(new Pow(x, rational(3)), rational(1), '==', { evaluate: false }), Relational(new Pow(x, rational(2)), rational(1), '==', { evaluate: false })], [], 'lex', { polys: false }), '[x - 1]')).toBe(true);
+    expect(sympyMatches(groebner([Relational(new Pow(x, rational(3)), rational(1), '==', { evaluate: false }), Relational(new Pow(x, rational(2)), rational(1), '==', { evaluate: false })], [], 'lex', { polys: false, method: 'buchberger' }), '[x - 1]')).toBe(true);
   });
   it("test_groebner:3624", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyMatches(groebner([new Add([rational(-1), new Mul([rational(-5), x]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([y, z])]), new Add([new Pow(y, rational(2)), new Mul([rational(2), x]), new Mul([rational(3), x, y])]), new Add([x, new Mul([rational(-3), y]), new Mul([rational(-2), new Pow(z, rational(2))]), new Mul([x, z])])], [x, y, z], 'lex', { modulus: 7n, symmetric: false, polys: false }), '[x + y + z**5 + 6*z**4 + 2*z**3 + 2*z**2 + 3*z + 1, y**2 + 3*y + 4*z**6 + 3*z**5 + 3*z**4 + 3*z**3 + 6*z**2 + 1, y*z + 4*y + z**6 + z**4 + 4*z**3 + 4*z + 1, z**7 + 3*z**6 + 6*z**5 + 3*z**4 + 4*z**3 + z**2 + 6*z + 6]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([rational(-1), new Mul([rational(-5), x]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([y, z])]), new Add([new Pow(y, rational(2)), new Mul([rational(2), x]), new Mul([rational(3), x, y])]), new Add([x, new Mul([rational(-3), y]), new Mul([rational(-2), new Pow(z, rational(2))]), new Mul([x, z])])], [x, y, z], 'lex', { modulus: 7n, symmetric: false, polys: false, method: 'buchberger' }), '[x + y + z**5 + 6*z**4 + 2*z**3 + 2*z**2 + 3*z + 1, y**2 + 3*y + 4*z**6 + 3*z**5 + 3*z**4 + 3*z**3 + 6*z**2 + 1, y*z + 4*y + z**6 + z**4 + 4*z**3 + 4*z + 1, z**7 + 3*z**6 + 6*z**5 + 3*z**4 + 4*z**3 + z**2 + 6*z + 6]')).toBe(true);
   });
   it("test_groebner:3635", () => {
     const [y, x] = symbols('y x');
-    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false }), '[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false, method: 'buchberger' }), '[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]')).toBe(true);
   });
   it("test_groebner:3637", () => {
     const [y, x] = symbols('y x');
-    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [y, x], 'grevlex', { polys: false }), '[x**3 - 2*x**2, -x**2 + 2*y**2, x*y - 2*y]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [y, x], 'grevlex', { polys: false, method: 'buchberger' }), '[x**3 - 2*x**2, -x**2 + 2*y**2, x*y - 2*y]')).toBe(true);
   });
   it("test_groebner:3639", () => {
     const [y, x] = symbols('y x');
-    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [], 'grevlex', { polys: false, field: true }), '[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [], 'grevlex', { polys: false, field: true, method: 'buchberger' }), '[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]')).toBe(true);
   });
   it("test_groebner:3642", () => {
     const x = new Sym('x');
-    expect(sympyMatches(groebner([rational(1)], [x], 'lex', { polys: false }), '[1]')).toBe(true);
+    expect(sympyMatches(groebner([rational(1)], [x], 'lex', { polys: false, method: 'buchberger' }), '[1]')).toBe(true);
   });
   it("test_groebner:3644", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches(groebner([new Add([new Pow(x, rational(2)), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y])])], [x, y], 'lex', { polys: false }), '[1.0*x**2 + 2.0*y]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([new Pow(x, rational(2)), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), y])])], [x, y], 'lex', { polys: false, method: 'buchberger' }), '[1.0*x**2 + 2.0*y]')).toBe(true);
   });
   it("test_groebner:3645", () => {
-    expect(() => groebner([rational(1)], [], 'lex', { polys: false })).toThrow(ComputationFailed);
+    expect(() => groebner([rational(1)], [], 'lex', { polys: false, method: 'buchberger' })).toThrow(ComputationFailed);
   });
   it("test_groebner:3647", () => {
     const x = new Sym('x');
@@ -8182,7 +8182,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_fglm:3665", () => {
     const [a, b, c, d] = symbols('a b c d');
-    expect(sympyMatches(groebner([new Add([a, b, c, d]), new Add([new Mul([a, b]), new Mul([a, d]), new Mul([b, c]), new Mul([b, d])]), new Add([new Mul([a, b, c]), new Mul([a, b, d]), new Mul([a, c, d]), new Mul([b, c, d])]), new Add([rational(-1), new Mul([a, b, c, d])])], [a, b, c, d], 'lex', { polys: false }), '[4*a + 3*d**9 - 4*d**5 - 3*d, 4*b + 4*c - 3*d**9 + 4*d**5 + 7*d, 4*c**2 + 3*d**10 - 4*d**6 - 3*d**2, 4*c*d**4 + 4*c - d**9 + 4*d**5 + 5*d, d**12 - d**8 - d**4 + 1]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([a, b, c, d]), new Add([new Mul([a, b]), new Mul([a, d]), new Mul([b, c]), new Mul([b, d])]), new Add([new Mul([a, b, c]), new Mul([a, b, d]), new Mul([a, c, d]), new Mul([b, c, d])]), new Add([rational(-1), new Mul([a, b, c, d])])], [a, b, c, d], 'lex', { polys: false, method: 'buchberger' }), '[4*a + 3*d**9 - 4*d**5 - 3*d, 4*b + 4*c - 3*d**9 + 4*d**5 + 7*d, 4*c**2 + 3*d**10 - 4*d**6 - 3*d**2, 4*c*d**4 + 4*c - d**9 + 4*d**5 + 5*d, d**12 - d**8 - d**4 + 1]')).toBe(true);
   });
   it("test_fglm:3666", () => {
     const [d, c, b, a] = symbols('d c b a');
@@ -8190,7 +8190,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_fglm:3680", () => {
     const [x, t] = symbols('x t');
-    expect(sympyMatches(groebner([new Add([rational(9), new Mul([rational(-252), new Pow(x, rational(5))]), new Mul([rational(-108), x]), new Mul([rational(-78), new Pow(x, rational(4))]), new Mul([rational(-32), new Pow(x, rational(6))]), new Mul([rational(9), new Pow(x, rational(8))]), new Mul([rational(36), new Pow(x, rational(7))]), new Mul([rational(288), new Pow(x, rational(2))]), new Mul([rational(468), new Pow(x, rational(3))])]), new Add([rational(96), new Mul([rational(-576), x]), new Mul([rational(-256), new Pow(x, rational(6))]), new Mul([rational(-72), new Pow(x, rational(7))]), new Mul([rational(108), t]), new Mul([rational(192), new Pow(x, rational(5))]), new Mul([rational(312), new Pow(x, rational(3))]), new Mul([rational(1280), new Pow(x, rational(4))]), new Mul([rational(-576), t, x]), new Mul([rational(-404), t, new Pow(x, rational(2))]), new Mul([rational(-252), t, new Pow(x, rational(6))]), new Mul([rational(-72), t, new Pow(x, rational(7))]), new Mul([rational(192), t, new Pow(x, rational(5))]), new Mul([rational(312), t, new Pow(x, rational(3))]), new Mul([rational(1260), t, new Pow(x, rational(4))])])], [t, x], 'lex', { polys: false }), '[203577793572507451707*t + 627982239411707112*x**7 - 666924143779443762*x**6 - 10874593056632447619*x**5 + 5119998792707079562*x**4 + 72917161949456066376*x**3 + 20362663855832380362*x**2 - 142079311455258371571*x + 183756699868981873194, 9*x**8 + 36*x**7 - 32*x**6 - 252*x**5 - 78*x**4 + 468*x**3 + 288*x**2 - 108*x + 9]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([rational(9), new Mul([rational(-252), new Pow(x, rational(5))]), new Mul([rational(-108), x]), new Mul([rational(-78), new Pow(x, rational(4))]), new Mul([rational(-32), new Pow(x, rational(6))]), new Mul([rational(9), new Pow(x, rational(8))]), new Mul([rational(36), new Pow(x, rational(7))]), new Mul([rational(288), new Pow(x, rational(2))]), new Mul([rational(468), new Pow(x, rational(3))])]), new Add([rational(96), new Mul([rational(-576), x]), new Mul([rational(-256), new Pow(x, rational(6))]), new Mul([rational(-72), new Pow(x, rational(7))]), new Mul([rational(108), t]), new Mul([rational(192), new Pow(x, rational(5))]), new Mul([rational(312), new Pow(x, rational(3))]), new Mul([rational(1280), new Pow(x, rational(4))]), new Mul([rational(-576), t, x]), new Mul([rational(-404), t, new Pow(x, rational(2))]), new Mul([rational(-252), t, new Pow(x, rational(6))]), new Mul([rational(-72), t, new Pow(x, rational(7))]), new Mul([rational(192), t, new Pow(x, rational(5))]), new Mul([rational(312), t, new Pow(x, rational(3))]), new Mul([rational(1260), t, new Pow(x, rational(4))])])], [t, x], 'lex', { polys: false, method: 'buchberger' }), '[203577793572507451707*t + 627982239411707112*x**7 - 666924143779443762*x**6 - 10874593056632447619*x**5 + 5119998792707079562*x**4 + 72917161949456066376*x**3 + 20362663855832380362*x**2 - 142079311455258371571*x + 183756699868981873194, 9*x**8 + 36*x**7 - 32*x**6 - 252*x**5 - 78*x**4 + 468*x**3 + 288*x**2 - 108*x + 9]')).toBe(true);
   });
   it("test_fglm:3681", () => {
     const [x, t] = symbols('x t');
@@ -8198,7 +8198,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_fglm:3691", () => {
     const [x, y] = symbols('x y');
-    expect(sympyMatches(groebner([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'grlex', { polys: false }), '[x**2 - x - 3*y + 1, -2*x + y**2 + y - 1]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'grlex', { polys: false, method: 'buchberger' }), '[x**2 - x - 3*y + 1, -2*x + y**2 + y - 1]')).toBe(true);
   });
   it("test_fglm:3692", () => {
     const [y, x] = symbols('y x');
@@ -8230,11 +8230,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   });
   it("test_GroebnerBasis:3716", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])]), rational(0)], [x, y], 'grevlex', { polys: false }))).toBe('GroebnerBasis([y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y], x, y, domain=\'ZZ\', order=\'grevlex\')');
+    expect(sympyStr(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])]), rational(0)], [x, y], 'grevlex', { polys: false, method: 'buchberger' }))).toBe('GroebnerBasis([y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y], x, y, domain=\'ZZ\', order=\'grevlex\')');
   });
   it("test_GroebnerBasis:3719", () => {
     const [y, x] = symbols('y x');
-    expect(pyLen(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false }))).toBe(3);
+    expect(pyLen(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false, method: 'buchberger' }))).toBe(3);
   });
   it("test_GroebnerBasis:3721", () => {
     const y = new Sym('y');
@@ -8290,7 +8290,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_GroebnerBasis:3732");
   it("test_GroebnerBasis:3734", () => {
     const [y, x] = symbols('y x');
-    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false }), '[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]')).toBe(true);
+    expect(sympyMatches(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false, method: 'buchberger' }), '[y**3 - 2*y, x**2 - 2*y**2, x*y - 2*y]')).toBe(true);
   });
   // the printed result differs (false)
   //   assert G == tuple(H)
@@ -8306,7 +8306,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it.todo("test_GroebnerBasis:3737");
   it("test_GroebnerBasis:3739", () => {
     const [y, x] = symbols('y x');
-    expect(sympyStr(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false }))).not.toBe('[]');
+    expect(sympyStr(groebner([new Add([new Mul([rational(-2), y]), new Mul([x, y])]), new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(y, rational(2))])])], [x, y], 'grevlex', { polys: false, method: 'buchberger' }))).not.toBe('[]');
   });
   it("test_GroebnerBasis:3743", () => {
     const [y, x] = symbols('y x');
@@ -8538,14 +8538,6 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x', { positive: true });
     expect(sympyStr(factor(new Add([new Mul([rational(10), x]), new Mul([rational(16), new Pow(x, rational(3)), new Pow(new Add([rational(2), new Pow(new Add([new Pow(new Add([rational(-2), new Pow(x, rational(2))]), rational(2)), new Mul([rational(8), new Pow(x, rational(2))])]), rational(1, 2)), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(-2))]), new Mul([rational(-2), x, new Pow(rational(2), rational(4, 5)), new Pow(new Add([rational(2), new Pow(new Add([new Pow(new Add([rational(-2), new Pow(x, rational(2))]), rational(2)), new Mul([rational(8), new Pow(x, rational(2))])]), rational(1, 2)), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(3, 5))])]), { deep: true, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('x*(x**2 + 2)');
   });
-  // a result object that did not come from the library
-  //   assert p * M == M * p == Matrix([[poly(x**2 - 1), poly(x**2 - 1)]])
-  //   => Matrix([[Poly(x**2 - 1, x, domain='ZZ'), Poly(x**2 - 1, x, domain='ZZ')]])
-  it.todo("test_issue_17988:3917");
-  // a result object that did not come from the library
-  //   assert p * M == M * p == Matrix([[poly(x**2 - 1), poly(x**2 - 1)]])
-  //   => Matrix([[Poly(x**2 - 1, x, domain='ZZ'), Poly(x**2 - 1, x, domain='ZZ')]])
-  it.todo("test_issue_17988:3917 (2)");
   it("test_issue_18205:3921", () => {
     expect(sympyStr(cancel(new Mul([new Add([rational(2), I]), new Add([rational(3), new Mul([rational(-1), I])])]), { greedy: true }))).toBe('7 + I');
   });

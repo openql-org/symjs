@@ -900,7 +900,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   it.todo("test_exp_MatrixSymbol:225");
   it("test_exp_fdiff:230", () => {
     const x = new Sym('x');
-    expect(() => new Pow(E, x).fdiff(2)).toThrow(ArgumentIndexError);
+    expect(() => fdiff(new Pow(E, x), 2)).toThrow(ArgumentIndexError);
   });
   it("test_log_values:244", () => {
     expect(sympyStr(log(1))).toBe('0');

@@ -137,10 +137,9 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_evalf_bugs:264", () => {
     expect(sympyStr(new Add([oo, new Mul([oo, I])]).evalf(15, {}))).toBe('oo + oo*I');
   });
-  // the printed result differs (false)
-  //   assert a.evalf() == 3.0
-  //   => 3.0
-  it.todo("test_evalf_integer_parts:279");
+  it.fails("test_evalf_integer_parts:279", () => {
+    expect(sympyStr(fn('floor', [new Add([new Mul([rational(-1), new Pow(E, rational(-1000))]), new Mul([new Pow(fn('log', [rational(2)], { evaluate: false }), rational(-1)), fn('log', [rational(8)], { evaluate: false })])])]).evalf(15, {}))).toBe('3.0');
+  });
   // the printed result differs (false)
   //   assert b.evalf() == 3.0
   //   => 3.0
@@ -430,7 +429,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_issue_8853:542", () => {
     expect(sympyStr(getIntegerPart(rational(-1, 2), 1, new Map(), true), 't')).toBe('(0, 0)');
   });
-  // a function that did not come from the library
+  // Python test class sympy.core.tests.test_evalf.test_issue_17681.<locals>.identity_func requires Python method execution
   //   assert floor(identity_func(S(0))) == 0
   //   => 0
   it.todo("test_issue_17681:551");
@@ -470,7 +469,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   });
   it("test_issue_11151:611", () => {
     const x = new Sym('x');
-    expect(sympyStr(Sum(rational(0), [x, rational(1), rational(2)]))).not.toBe('0');
+    expect(Sum(rational(0), [x, rational(1), rational(2)]).equals(rational(0))).toBe(false);
   });
   // a primitive result that no library call returned
   //   assert evalf(e, 15, {}) == \

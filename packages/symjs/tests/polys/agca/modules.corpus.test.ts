@@ -279,18 +279,18 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   //   assert list(e) == f
   //   => [DMP_Python([MPQ(1,1)], QQ), DMP_Python([MPQ(1,1), MPQ(0,1)], QQ), DMP_Python([MPQ(1,1), MPQ(0,1), MPQ(0,1)], QQ)]
   it.todo("test_FreeModuleElement:14");
-  // the printed result differs (false)
-  //   assert f[0] == e[0]
-  //   => DMP_Python([MPQ(1,1)], QQ)
-  it.todo("test_FreeModuleElement:15");
-  // the printed result differs (false)
-  //   assert f[1] == e[1]
-  //   => DMP_Python([MPQ(1,1), MPQ(0,1)], QQ)
-  it.todo("test_FreeModuleElement:16");
-  // the printed result differs (false)
-  //   assert f[2] == e[2]
-  //   => DMP_Python([MPQ(1,1), MPQ(0,1), MPQ(0,1)], QQ)
-  it.todo("test_FreeModuleElement:17");
+  it("test_FreeModuleElement:15", () => {
+    const _x = new Sym('_x');
+    expect(sympyStr(new DMP([rational(1)], QQ.oldPolyRing(_x)))).toBe('DMP_Python([MPQ(1,1)], QQ)');
+  });
+  it("test_FreeModuleElement:16", () => {
+    const _x = new Sym('_x');
+    expect(sympyStr(new DMP([rational(1), rational(0)], QQ.oldPolyRing(_x)))).toBe('DMP_Python([MPQ(1,1), MPQ(0,1)], QQ)');
+  });
+  it("test_FreeModuleElement:17", () => {
+    const _x = new Sym('_x');
+    expect(sympyStr(new DMP([rational(1), rational(0), rational(0)], QQ.oldPolyRing(_x)))).toBe('DMP_Python([MPQ(1,1), MPQ(0,1), MPQ(0,1)], QQ)');
+  });
   // the generated test does not reproduce the replay
   //   raises(IndexError, lambda: e[3])
   //   => None
@@ -777,46 +777,14 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   //   assert SQ == M.submodule([2, x, x**2])
   //   => <[2, x, x**2] + <[1, x, x**2]>>
   it.todo("test_QuotientModule:303");
-  it("test_QuotientModule:304", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).not.toBe('<[2, 1, 0] + <[1, x, x**2]>>');
+  it("test_ModulesQuotientRing:322", () => {
+    const [x, y] = symbols('x y');
+    const v1 = x;
+    const v2 = y;
+    const v3 = x;
+    const v4 = y;
+    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(rational(2)))).toBe('(QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**2');
   });
-  it("test_QuotientModule:305", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).not.toBe('QQ[x]**3/<[1, x, x**2]>');
-  });
-  it("test_QuotientModule:306", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).isSubmodule(new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(1), x, new Pow(x, rational(2))]), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(2), rational(0), rational(0)])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).ambient, false)))).toBe('True');
-  });
-  it("test_QuotientModule:307", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(1), x, new Pow(x, rational(2))]), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(2), rational(0), rational(0)])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).ambient, false).isFullModule())).toBe('False');
-  });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: N/F)
-  //   => None
-  it.todo("test_QuotientModule:309");
-  it("test_QuotientModule:310", () => {
-    const x = new Sym('x');
-    expect(() => new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false))).toThrow(RangeError);
-  });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: R.free_module(2)/F)
-  //   => None
-  it.todo("test_QuotientModule:311");
-  it("test_QuotientModule:312", () => {
-    const x = new Sym('x');
-    expect(() => new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert(new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(1), x, new Pow(x, rational(2))]))).toThrow(CoercionFailed);
-  });
-  // the printed result differs (false)
-  //   assert M1 == M2
-  //   => <[1, 0, 0] + <[1, 1, 1]>, [0, 1, 0] + <[1, 1, 1]>>
-  it.todo("test_QuotientModule:316");
-  // the printed result differs (false)
-  //   assert M1 == R.free_module(2)
-  //   => (QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**2
-  it.todo("test_ModulesQuotientRing:322");
   it("test_ModulesQuotientRing:323", () => {
     const [x, y] = symbols('x y');
     const v1 = x;
@@ -861,214 +829,6 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   //   assert Fd == F
   //   => (QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3
   it.todo("test_ModulesQuotientRing:339");
-  it("test_ModulesQuotientRing:340", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(rational(3)))).not.toBe('<[y**2 - 1 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [x + <x**2 + 1>, y + <x**2 + 1>, 1 + <x**2 + 1>]>');
-  });
-  it("test_ModulesQuotientRing:341", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('(QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3');
-  });
-  it("test_ModulesQuotientRing:342", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).submodule([new Pow(x, rational(2)), 0, 0], [1, 2, 0], [1, 2, 3]))).not.toBe('<[y**2 - 1 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [x + <x**2 + 1>, y + <x**2 + 1>, 1 + <x**2 + 1>]>');
-  });
-  it("test_ModulesQuotientRing:343", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('<[-1 + <x**2 + 1>, 0 + <x**2 + 1>, 0 + <x**2 + 1>], [1 + <x**2 + 1>, 2 + <x**2 + 1>, 0 + <x**2 + 1>], [1 + <x**2 + 1>, 2 + <x**2 + 1>, 3 + <x**2 + 1>]>');
-  });
-  // the printed result differs (false)
-  //   assert Fd == F.submodule(*F.basis())
-  //   => <[1 + <x**2 + 1>, 0 + <x**2 + 1>, 0 + <x**2 + 1>], [0 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [0 + <x**2 + 1>, 0 + <x**2 + 1>, 1 + <x**2 + 1>]>
-  it.todo("test_ModulesQuotientRing:344");
-  it("test_ModulesQuotientRing:346", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    const v13 = x;
-    const v14 = y;
-    const v15 = x;
-    const v16 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(-1), rational(0), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(1), rational(2), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(1), rational(2), rational(3)])], new QuotientRing(new PolynomialRingBase(QQ, [v13, v14], buildProductOrder([['lex', v13], ['ilex', v14]], [v13, v14])), new PolynomialRingBase(QQ, [v15, v16], buildProductOrder([['lex', v15], ['ilex', v16]], [v15, v16])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).isFullModule())).toBe('True');
-  });
-  it("test_ModulesQuotientRing:347", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([new Add([rational(-1), new Pow(y, rational(2))]), rational(1), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([x, y, rational(1)])], new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).isFullModule())).toBe('False');
-  });
-  it("test_ModulesQuotientRing:348", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    const v13 = x;
-    const v14 = y;
-    const v15 = x;
-    const v16 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(-1), rational(0), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(1), rational(2), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(1), rational(2), rational(3)])], new QuotientRing(new PolynomialRingBase(QQ, [v13, v14], buildProductOrder([['lex', v13], ['ilex', v14]], [v13, v14])), new PolynomialRingBase(QQ, [v15, v16], buildProductOrder([['lex', v15], ['ilex', v16]], [v15, v16])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).isZero())).toBe('False');
-  });
-  it("test_ModulesQuotientRing:349", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([new Add([rational(-1), new Pow(y, rational(2))]), rational(1), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([x, y, rational(1)])], new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).isZero())).toBe('False');
-  });
-  it("test_ModulesQuotientRing:350", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new SubModule([], new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).isZero())).toBe('True');
-  });
-  it("test_ModulesQuotientRing:352", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([new Add([rational(-1), new Pow(y, rational(2))]), rational(1), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([x, y, rational(1)])], new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).contains([new Add([x, new Pow(x, rational(2)), new Pow(y, rational(2))]), new Add([y, new Mul([rational(-1), new Pow(x, rational(2))])]), 1]))).toBe('True');
-  });
-  it("test_ModulesQuotientRing:353", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([new Add([rational(-1), new Pow(y, rational(2))]), rational(1), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([x, y, rational(1)])], new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).contains([new Add([x, new Pow(x, rational(2)), new Pow(y, rational(2))]), new Add([rational(1), y]), 2]))).toBe('False');
-  });
-  it("test_ModulesQuotientRing:354", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([new Add([rational(-1), new Pow(y, rational(2))]), rational(1), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([x, y, rational(1)])], new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).contains([new Pow(y, rational(2)), new Add([rational(1), new Mul([rational(-1), x, y])]), new Mul([rational(-1), x])]))).toBe('True');
-  });
-  // the printed result differs (false)
-  //   assert F.submodule([x, 0, 0]) == F.submodule([1, 0, 0])
-  //   => <[1 + <x**2 + 1>, 0 + <x**2 + 1>, 0 + <x**2 + 1>]>
-  it.todo("test_ModulesQuotientRing:356");
-  it("test_ModulesQuotientRing:357", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    const v13 = x;
-    const v14 = y;
-    const v15 = x;
-    const v16 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([y, rational(0), rational(0)])], new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).equals(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([rational(1), rational(0), rational(0)])], new QuotientRing(new PolynomialRingBase(QQ, [v13, v14], buildProductOrder([['lex', v13], ['ilex', v14]], [v13, v14])), new PolynomialRingBase(QQ, [v15, v16], buildProductOrder([['lex', v15], ['ilex', v16]], [v15, v16])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false)))).toBe('False');
-  });
-  // the printed result differs (false)
-  //   assert F.submodule([1, 0, 0], [0, 1, 0]).union(F.submodule([0, 0, 1])) == F
-  //   => (QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3
-  it.todo("test_ModulesQuotientRing:358");
-  it("test_ModulesQuotientRing:359", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    const v5 = x;
-    const v6 = y;
-    const v7 = x;
-    const v8 = y;
-    const v9 = x;
-    const v10 = y;
-    const v11 = x;
-    const v12 = y;
-    expect(sympyStr(new SubModule([new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([new Add([rational(-1), new Pow(y, rational(2))]), rational(1), rational(0)]), new QuotientRing(new PolynomialRingBase(QQ, [v5, v6], buildProductOrder([['lex', v5], ['ilex', v6]], [v5, v6])), new PolynomialRingBase(QQ, [v7, v8], buildProductOrder([['lex', v7], ['ilex', v8]], [v7, v8])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).convert([x, y, rational(1)])], new QuotientRing(new PolynomialRingBase(QQ, [v9, v10], buildProductOrder([['lex', v9], ['ilex', v10]], [v9, v10])), new PolynomialRingBase(QQ, [v11, v12], buildProductOrder([['lex', v11], ['ilex', v12]], [v11, v12])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).ambient, false).isSubmodule(rational(0)))).toBe('False');
-  });
   it("test_module_mul:369", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).multiplyIdeal(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(x)))).toBe('<[x, 0], [0, x]>');

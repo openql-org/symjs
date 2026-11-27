@@ -850,6 +850,9 @@ describe("sympy/polys/numberfields/tests/test_numbers.py", () => {
   it("test_AlgebraicNumber:114", () => {
     expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}))).not.toBe('sqrt(2) + 3');
   });
+  it("test_AlgebraicNumber:114 (2)", () => {
+    expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}))).not.toBe('sqrt(2) + 3');
+  });
   it("test_AlgebraicNumber:116", () => {
     const x = new Sym('x');
     expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}).equals(x))).toBe('False');

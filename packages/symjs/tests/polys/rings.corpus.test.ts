@@ -6,7 +6,6 @@
 import { describe, expect, it } from 'vitest';
 import { Add, E, EX, ExactQuotientFailed, Float, GF, Mul, MultivariatePolynomialError, PolyRing, Pow, QQ, RR, Sym, ZZ, add, grlex, lex, mul, pow, pprintUseUnicode, rational, ring, sring, symbols, vring, xreplace } from '../../src';
 import { at, pyLen, pyStr, sympyMatches, sympyStr } from '../sympy-str';
-import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.polys.rings", () => {
   it("p1*p2", () => {
@@ -454,7 +453,7 @@ describe("sympy/polys/tests/test_rings.py", () => {
   });
   it("test_sring:173", () => {
     const [x, t, y, z] = symbols('x t y z');
-    expect(equivalent(sympyStr(sring(new Add([x, new Mul([rational(1, 2), t, y]), new Mul([rational(1, 3), z, new Pow(t, rational(2))])]), x, y, z)), '(Polynomial ring in x, y, z over QQ[t] with lex order, x + 1/2*t*y + 1/3*t**2*z)', [x, t, y, z], { fn: 'sring', input: 't**2*z/3 + t*y/2 + x' })).toBe(true);
+    expect(sympyMatches(sring(new Add([x, new Mul([rational(1, 2), t, y]), new Mul([rational(1, 3), z, new Pow(t, rational(2))])]), x, y, z), '(Polynomial ring in x, y, z over QQ[t] with lex order, x + 1/2*t*y + 1/3*t**2*z)')).toBe(true);
   });
   it("test_sring:177", () => {
     const [x, y, t, z] = symbols('x y t z');

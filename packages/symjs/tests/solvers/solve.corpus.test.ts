@@ -2366,7 +2366,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it.todo("test_nsolve:2209");
   it("test_nsolve:2210", () => {
     const [x, y, z] = symbols('x y z');
-    expect(() => nsolve([new Add([rational(3), x, new Mul([rational(-1), y])]), new Add([x, y]), new Add([z, new Mul([rational(-1), y])])], [x, y, z], [rational(-50), rational(50)], {})).toThrow(TypeError);
+    expect(() => nsolve([new Add([rational(3), x, new Mul([rational(-1), y])]), new Add([x, y]), new Add([z, new Mul([rational(-1), y])])], [x, y, z], [-50, 50])).toThrow(TypeError);
   });
   it("test_nsolve:2211", () => {
     const [x, y] = symbols('x y');

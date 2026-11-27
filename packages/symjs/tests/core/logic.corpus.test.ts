@@ -714,11 +714,11 @@ describe("sympy/core/tests/test_logic.py", () => {
     const [a, b] = symbols('a b');
     expect(equivalent(sympyStr(Or(a, b, a)), 'Or(b, a)', [a, b], { fn: 'Or', input: '\'a\'' })).toBe(true);
   });
-  // text that is not a string
+  // an operand that is not an expression
   //   assert Not('a') != '!a'
   //   => !a
   it.todo("test_logic_not:167");
-  // text that is not a string
+  // an operand that is not an expression
   //   assert Not('!a') != 'a'
   //   => a
   it.todo("test_logic_not:168");
@@ -3951,7 +3951,7 @@ describe("sympy/core/tests/test_relational.py", () => {
   it("test_issue_10401:940", () => {
     const z = new Sym('z', { zero: true });
     const nz = new Sym('nz', { zero: false, finite: true });
-    expect(sympyStr(z.div(nz))).not.toBe('0');
+    expect(z.div(nz).equals(rational(0))).toBe(false);
   });
   // a primitive result that no library call returned
   //   assert Eq(inf, -inf) not in (T, F)

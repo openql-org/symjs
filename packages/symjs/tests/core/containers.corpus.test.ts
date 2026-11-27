@@ -89,12 +89,14 @@ describe("sympy/core/tests/test_containers.py", () => {
   //   raises(TypeError, lambda: 1 + Tuple(2, 3))
   //   => None
   it.todo("test_Tuple_concatenation:59");
-  it.fails("test_Tuple_concatenation:65", () => {
-    expect(sympyStr(Tuple(rational(1), rational(2)).concat(Tuple(rational(3), rational(4))))).toBe('(1, 2, 1, 2, 3, 4)');
-  });
-  it("test_Tuple_concatenation:66", () => {
-    expect(sympyStr(Tuple(rational(1), rational(2)).concat(Tuple(rational(3), rational(4))))).toBe('(1, 2, 3, 4)');
-  });
+  // Python test class sympy.core.tests.test_containers.test_Tuple_concatenation.<locals>.Tuple2 requires Python method execution
+  //   assert Tuple(1, 2) + Tuple2(3, 4) == Tuple(1, 2, 1, 2, 3, 4)
+  //   => (1, 2, 1, 2, 3, 4)
+  it.todo("test_Tuple_concatenation:65");
+  // Python test class sympy.core.tests.test_containers.test_Tuple_concatenation.<locals>.Tuple2 requires Python method execution
+  //   assert Tuple2(1, 2) + Tuple(3, 4) == Tuple(1, 2, 3, 4)
+  //   => (1, 2, 3, 4)
+  it.todo("test_Tuple_concatenation:66");
   it("test_Tuple_equality:71", () => {
     expect(sympyStr(rational(2).equals(2))).toBe('True');
   });

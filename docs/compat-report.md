@@ -33,17 +33,17 @@ Fails: translated, the result differs. Todo: not translated yet.
 | plotting | 100.00% | 100.00% | 3 | 0 | 0 | 0 | 0 |
 | polys | 94.08% | 94.02% | 1556 | 1 | 0 | 98 | 0 |
 | printing | 80.00% | 80.00% | 60 | 0 | 0 | 15 | 0 |
-| series | 90.27% | 90.27% | 102 | 0 | 0 | 11 | 0 |
+| series | 89.38% | 89.38% | 101 | 0 | 0 | 12 | 0 |
 | sets | 94.86% | 94.86% | 166 | 0 | 0 | 9 | 0 |
 | simplify | 95.11% | 95.11% | 292 | 0 | 0 | 15 | 0 |
 | solvers | 90.71% | 90.27% | 408 | 2 | 0 | 42 | 0 |
-| stats | 97.55% | 95.55% | 429 | 9 | 1 | 10 | 0 |
+| stats | 97.77% | 95.77% | 430 | 9 | 0 | 10 | 0 |
 | strategies | 37.50% | 37.50% | 3 | 0 | 0 | 5 | 0 |
 | tensor | 94.31% | 94.31% | 265 | 0 | 0 | 16 | 0 |
 | unify | 50.00% | 50.00% | 1 | 0 | 0 | 1 | 0 |
 | utilities | 80.39% | 79.41% | 81 | 1 | 0 | 20 | 0 |
 | vector | 84.34% | 84.34% | 140 | 0 | 0 | 26 | 0 |
-| **all** | **93.97%** | **93.68%** | 9074 | 28 | 4 | 580 | 0 |
+| **all** | **93.97%** | **93.68%** | 9074 | 28 | 3 | 581 | 0 |
 
 ## Unit tests
 
@@ -51,38 +51,38 @@ Fails: translated, the result differs. Todo: not translated yet.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | algebras | 98.50% | 98.50% | 131 | 0 | 0 | 2 | 0 |
 | assumptions | 99.42% | 99.33% | 2230 | 2 | 6 | 7 | 0 |
-| calculus | 96.19% | 96.00% | 504 | 1 | 4 | 16 | 0 |
-| categories | 72.37% | 72.37% | 241 | 0 | 5 | 87 | 0 |
+| calculus | 96.95% | 96.76% | 508 | 1 | 0 | 16 | 0 |
+| categories | 73.87% | 73.87% | 246 | 0 | 0 | 87 | 0 |
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
 | combinatorics | 93.31% | 93.31% | 2049 | 0 | 1 | 146 | 0 |
-| concrete | 97.76% | 91.68% | 859 | 57 | 8 | 13 | 0 |
-| core | 93.98% | 92.39% | 8626 | 149 | 37 | 525 | 0 |
-| crypto | 99.82% | 99.82% | 5058 | 0 | 1 | 8 | 0 |
+| concrete | 98.08% | 92.00% | 862 | 57 | 5 | 13 | 0 |
+| core | 93.90% | 92.32% | 8693 | 149 | 11 | 563 | 0 |
+| crypto | 99.84% | 99.84% | 5059 | 0 | 0 | 8 | 0 |
 | diffgeom | 84.29% | 84.29% | 177 | 0 | 0 | 33 | 0 |
 | discrete | 100.00% | 99.48% | 191 | 1 | 0 | 0 | 0 |
-| functions | 98.00% | 81.84% | 8715 | 1721 | 22 | 191 | 0 |
+| functions | 98.16% | 82.00% | 8732 | 1721 | 3 | 193 | 0 |
 | geometry | 95.01% | 94.46% | 1041 | 6 | 3 | 52 | 0 |
 | holonomic | 95.26% | 95.26% | 181 | 0 | 0 | 9 | 0 |
-| integrals | 95.79% | 90.66% | 1291 | 73 | 3 | 57 | 0 |
+| integrals | 96.07% | 90.94% | 1295 | 73 | 0 | 56 | 0 |
 | liealgebras | 94.62% | 93.55% | 87 | 1 | 0 | 5 | 0 |
 | logic | 98.76% | 98.74% | 7512 | 2 | 0 | 94 | 0 |
-| matrices | 94.23% | 93.76% | 4775 | 24 | 38 | 256 | 0 |
-| ntheory | 99.94% | 99.94% | 45141 | 0 | 8 | 19 | 0 |
-| parsing | 96.89% | 89.63% | 778 | 63 | 12 | 15 | 0 |
+| matrices | 94.88% | 94.40% | 4808 | 24 | 6 | 255 | 0 |
+| ntheory | 99.96% | 99.96% | 45149 | 0 | 0 | 19 | 0 |
+| parsing | 98.27% | 91.01% | 790 | 63 | 0 | 15 | 0 |
 | plotting | 71.43% | 71.43% | 35 | 0 | 0 | 14 | 0 |
-| polys | 92.39% | 91.68% | 11143 | 86 | 192 | 733 | 0 |
-| printing | 97.21% | 97.16% | 2086 | 1 | 3 | 57 | 0 |
-| series | 97.91% | 96.42% | 1614 | 25 | 7 | 28 | 0 |
-| sets | 96.66% | 96.50% | 1793 | 3 | 22 | 40 | 0 |
+| polys | 93.91% | 93.23% | 11306 | 83 | 21 | 717 | 0 |
+| printing | 89.31% | 89.28% | 2931 | 1 | 209 | 142 | 0 |
+| series | 98.15% | 96.71% | 1619 | 24 | 0 | 31 | 0 |
+| sets | 97.31% | 97.15% | 1805 | 3 | 10 | 40 | 0 |
 | simplify | 95.87% | 93.44% | 1425 | 37 | 0 | 63 | 0 |
-| solvers | 94.28% | 92.62% | 4277 | 77 | 39 | 225 | 0 |
+| solvers | 94.94% | 93.25% | 4298 | 78 | 8 | 225 | 0 |
 | stats | 98.32% | 96.99% | 1964 | 27 | 1 | 33 | 0 |
 | strategies | 100.00% | 100.00% | 7 | 0 | 0 | 0 | 0 |
-| tensor | 94.21% | 94.21% | 1840 | 0 | 15 | 98 | 0 |
-| unify | 68.75% | 68.75% | 11 | 0 | 4 | 1 | 0 |
-| utilities | 87.05% | 86.15% | 479 | 5 | 9 | 63 | 0 |
-| vector | 90.49% | 90.49% | 628 | 0 | 3 | 63 | 0 |
-| **all** | **97.23%** | **95.30%** | 116954 | 2365 | 443 | 2955 | 0 |
+| tensor | 94.78% | 94.78% | 1851 | 0 | 5 | 97 | 0 |
+| unify | 93.75% | 93.75% | 15 | 0 | 0 | 1 | 0 |
+| utilities | 88.67% | 87.77% | 488 | 5 | 0 | 63 | 0 |
+| vector | 90.69% | 90.69% | 643 | 0 | 3 | 63 | 0 |
+| **all** | **97.29%** | **95.39%** | 118193 | 2362 | 292 | 3064 | 0 |
 
 ## Unit-test extraction by source site
 
@@ -91,34 +91,98 @@ A site is a line of SymPy's test source with assertions (65220 assertions on 637
 | Sites | Count |
 | --- | ---: |
 | in the test source | 63763 |
-| with extracted cases | 46703 |
-| omitted | 17060 |
+| with extracted cases | 47828 |
+| omitted | 15935 |
 | unrecorded | 0 |
 
 | Omission reason | Sites |
 | --- | ---: |
-| not-exported-api | 4813 |
-| unserializable-input | 2400 |
-| unsupported-assertion | 2102 |
+| not-exported-api | 3546 |
+| unserializable-input | 2346 |
+| unsupported-assertion | 2107 |
 | marked-slow | 1962 |
 | private-api | 1325 |
-| python-runtime-api | 1231 |
+| python-runtime-api | 1230 |
 | optional-dependency | 923 |
-| non-call-expression | 723 |
+| non-call-expression | 721 |
 | marked-xfail | 547 |
 | stateful-iterator-input | 482 |
-| test-timeout | 140 |
+| test-timeout | 153 |
 | not-executed | 136 |
 | test-utility | 114 |
 | non-boolean-assertion | 44 |
-| serialization-error | 38 |
+| serialization-error | 41 |
 | unstable-result-representation | 36 |
+| test-exception:AttributeError | 26 |
 | upstream-skip | 24 |
+| Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution | 22 |
 | marked-skip | 19 |
 | unsupported-raises | 16 |
+| Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution | 14 |
+| Python test class sympy.core.tests.test_operations.join requires Python method execution | 13 |
+| Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution | 11 |
 | marked-tooslow | 9 |
-| deprecated-api | 4 |
+| Python test class sympy.core.tests.test_cache.test_cached_property.<locals>.A requires Python method execution | 6 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolInMulOnce requires Python method execution | 6 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution | 6 |
+| deprecated-api | 5 |
+| Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution | 4 |
+| Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass1 requires Python method execution | 4 |
+| Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_basic.test_equality.<locals>.Foo requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_diff.test_diff_no_eval_derivative.<locals>.My requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution | 3 |
+| Python test class sympy.polys.tests.test_polytools.test_noncommutative.<locals>.foo requires Python method execution | 3 |
+| Python test class sympy.printing.tests.test_latex.test_print_basic.<locals>.UnimplementedExpr requires Python method execution | 3 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolRemovesOtherSymbols requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_constructor_postprocessor.SymbolRemovesOtherSymbols requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_expr.test_SAGE1.<locals>.MyInt requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.V requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.X requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_function.test_unhandled.<locals>.MyExpr requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution | 2 |
+| Python test class sympy.core.tests.test_sympify.test_sympify2.<locals>.A requires Python method execution | 2 |
+| Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution | 2 |
+| Python test class sympy.polys.agca.tests.test_homomorphisms.test_creation.<locals>.dummy requires Python method execution | 2 |
+| Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution | 2 |
+| Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass2 requires Python method execution | 2 |
 | reference-assertion-failed | 2 |
 | test-exception:TypeError | 2 |
+| Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_equal.test_cmp_bug2.<locals>.T requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_expr.test_is_number.<locals>.A requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F2 requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_function.test_fdiff_argument_index_error.<locals>.myfunc requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5c requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.a requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.b requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.c requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.a requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.b requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.c requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify_raises.<locals>.A requires Python method execution | 1 |
+| Python test class sympy.core.tests.test_sympify.test_sympify4.<locals>.A requires Python method execution | 1 |
+| Python test class sympy.polys.tests.test_partfrac.test_noncommutative.<locals>.foo requires Python method execution | 1 |
+| Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution | 1 |
+| Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution | 1 |
+| Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution | 1 |
 | reference-exception | 1 |
 | test-exception:RecursionError | 1 |

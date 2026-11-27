@@ -11,6 +11,7 @@ import { str } from '../../src/printing/str';
 import { QQ, ZZ } from '../../src/polys/domains';
 import { GF } from '../../src/polys/domains/finitefield';
 import { PolyRing } from '../../src/polys/rings';
+import { PolynomialRingBase } from '../../src/polys/domains/oldpolynomialring';
 import { eqsToMatrix, solveLinSys } from '../../src/polys/solvers';
 import refs from './solvers.references.json';
 const x=new Sym('x'),y=new Sym('y'),z=new Sym('z'),a=new Sym('a');
@@ -43,6 +44,13 @@ it('converts symbolic equations to a common polynomial coefficient field', async
   expect(isNoMatch(result)).toBe(false);
   if (isNoMatch(result)) return;
   expect([...result].map(([k,v])=>[str(k),str(v)]).sort(([a],[b])=>String(a).localeCompare(String(b)))).toEqual([['x','0'],['y','0']]);
+});
+
+it('solves over an old-style polynomial ring domain', () => {
+  const [x, y] = [new Sym('x'), new Sym('y')];
+  const R = new PolyRing([x, y], QQ, 'lex');
+  const result = solveLinSys([R.fromExpr(parse('x - 1')), R.fromExpr(parse('y - 2'))], new PolynomialRingBase(QQ, [x, y], 'lex'));
+  expect(isNoMatch(result) ? [] : [...result].map(([k, v]) => [str(k), str(v)])).toEqual([['x', '1'], ['y', '2']]);
 });
 
 it('solves converted rational equations and preserves free parameters', async () => {

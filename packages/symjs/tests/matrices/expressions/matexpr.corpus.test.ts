@@ -671,8 +671,8 @@ describe("sympy/matrices/expressions/tests/test_matadd.py", () => {
   it("test_generic_identity:40", () => {
     expect(sympyStr(MatAdd())).toBe('0');
   });
-  it.fails("test_generic_identity:41", () => {
-    expect(sympyStr(MatAdd())).not.toBe('0');
+  it("test_generic_identity:41", () => {
+    expect(MatAdd().equals(rational(0))).toBe(false);
   });
   it("test_zero_matrix_add:45", () => {
     expect(sympyStr(add(ZeroMatrix(rational(2), rational(2)), ZeroMatrix(rational(2), rational(2))))).toBe('0');
