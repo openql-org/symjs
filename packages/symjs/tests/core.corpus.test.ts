@@ -8216,11 +8216,11 @@ describe("sympy/core/tests/test_count_ops.py", () => {
   it("test_count_ops_visual:111", () => {
     expect(sympyStr(countOpsVisual(Basic()))).toBe('0');
   });
-  it.fails("test_count_ops_visual:112", () => {
+  it("test_count_ops_visual:112", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(countOpsVisual(Basic(Basic(), Basic(x, new Add([x, y])))))).toBe('ADD + 2*BASIC');
   });
-  it.fails("test_count_ops_visual:113", () => {
+  it("test_count_ops_visual:113", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(countOpsVisual(Basic(x, new Add([x, y]))))).toBe('ADD + BASIC');
   });
@@ -8269,7 +8269,7 @@ describe("sympy/core/tests/test_count_ops.py", () => {
   //   assert count(Basic(Tuple(x))) == BASIC + TUPLE
   //   => BASIC + TUPLE
   it.todo("test_count_ops_visual:128");
-  it.fails("test_count_ops_visual:131", () => {
+  it("test_count_ops_visual:131", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(countOpsVisual(Relational(new Add([x, y]), rational(2), '==', { evaluate: false })))).toBe('ADD + EQ');
   });

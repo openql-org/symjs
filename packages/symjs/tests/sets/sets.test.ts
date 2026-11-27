@@ -1333,6 +1333,8 @@ it('preserves tuple signatures and reconstructs multivariate image domains', () 
   expect(String(sj.imageset(tuple, sj.add(x, y), pairs))).toBe('{6, 9}');
   expect(() => Reflect.apply(sj.ImageSet.of, sj.ImageSet, [x, sj.Reals])).toThrow(RangeError);
   expect(() => Reflect.apply(sj.ImageSet.of, sj.ImageSet, [sj.Lambda(x, x), 1])).toThrow(TypeError);
+  const indexed = new sj.IndexedBase('a').at(0);
+  expect(Sets.conditionSet(indexed, sj.Gt(indexed, 1), Sets.Reals)).toBeInstanceOf(sj.ConditionSet);
   expect(() => Reflect.apply(Sets.conditionSet, undefined, [x, sj.Lt(x, 1), x])).toThrow(TypeError);
   expect(Sets.conditionSet(tuple, sj.Gt(x, y), F(2, 3))).toBe(sj.EmptySet);
   expect(Sets.conditionSet(x, sj.Gt(y, x), F(y))).toBeInstanceOf(sj.ConditionSet);
@@ -1519,6 +1521,8 @@ it('preserves an explicitly supplied unbounded interval when adjoining an infini
 });
 
 it('rejects a set used as a mapping expression or a scalar used as a superset', () => {
+  expect(() => Reflect.apply(sj.imageset, undefined, [x, y, sj.symbol('z'), Sets.Integers])).toThrow(RangeError);
+  expect(() => Reflect.apply(sj.imageset, undefined, [sj.Lambda(x, sj.cos(x)), y])).toThrow(RangeError);
   expect(() => Sets.imageSet(x, F(x), Sets.Integers)).toThrow(TypeError);
   expect(() => Reflect.apply(Sets.isSubset, undefined, [Sets.Integers, x])).toThrow(RangeError);
 });

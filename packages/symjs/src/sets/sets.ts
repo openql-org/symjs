@@ -1674,6 +1674,7 @@ export class ConditionSet extends SetExpr {
  * @param exprIn - The expression defining the image.
  * @param base - The domain of the mapping.
  * @returns The set of all values the mapping attains.
+ * @throws RangeError when the domain is not a set.
  * @see SymPy `sympy.sets.sets.imageset`
  * @example
  * ```ts
@@ -1691,17 +1692,19 @@ export function imageSet(v: Expr, exprIn: ExprLike, base: SetExpr): SetExpr;
  * @param lambda - The mapping.
  * @param base - The domain of the mapping.
  * @returns The set of all values the mapping attains.
- * @throws RangeError when the mapping does not have exactly one variable.
+ * @throws RangeError when the domain is not a set or the mapping does not have exactly one variable.
  * @see SymPy `sympy.sets.sets.imageset`
  */
 export function imageSet(lambda: LambdaNode, base: SetExpr): SetExpr;
 export function imageSet(vIn: Expr, exprOrBase: ExprLike | SetExpr, baseIn?: SetExpr): SetExpr {
   if (baseIn === undefined) {
-    if (!(vIn instanceof LambdaNode) || !(exprOrBase instanceof SetExpr)) throw new TypeError('imageset: give a variable, an expression and a set, or a Lambda and a set');
+    if (!(vIn instanceof LambdaNode)) throw new TypeError('imageset: give a variable, an expression and a set, or a Lambda and a set');
+    if (!(exprOrBase instanceof SetExpr)) throw new RangeError('imageset: the domain must be a set');
     const [variable, ...others] = vIn.variables;
     if (variable === undefined || others.length) throw new RangeError('imageset: the Lambda must have one variable');
     return imageSet(variable, vIn.expr, exprOrBase);
   }
+  if (!(baseIn instanceof SetExpr)) throw new RangeError('imageset: the domain must be a set');
   if (exprOrBase instanceof SetExpr) throw new TypeError('imageset: the expression must not be a set');
   const [v, base] = [vIn, baseIn];
   const expr = sympify(exprOrBase);

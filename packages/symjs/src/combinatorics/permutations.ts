@@ -1994,9 +1994,12 @@ export class AppliedPermutation extends ExtensionExpr {
    * Constructs an `AppliedPermutation`.
    * @param perm - The permutation to apply.
    * @param x - The element to examine.
+   * @throws RangeError when the first operand is not a permutation.
+   * @see SymPy `sympy.combinatorics.permutations.AppliedPermutation`
    * @internal
    */
   constructor(perm: Permutation, x: Expr) {
+    if (!(perm instanceof Permutation)) throw new RangeError('AppliedPermutation requires a Permutation instance');
     super('AppliedPermutation', [perm, x]);
   }
 
@@ -2006,11 +2009,14 @@ export class AppliedPermutation extends ExtensionExpr {
    * @param x - The element to examine.
    * @param opts - The options controlling of.
    * @returns The resulting symbolic expression.
+   * @throws RangeError when the first operand is not a permutation.
+   * @see SymPy `sympy.combinatorics.permutations.AppliedPermutation`
    */
   static of(perm: Permutation, x: ExprLike, opts: { evaluate?: boolean } = {}): Expr {
     const e = sympify(x);
+    const applied = new AppliedPermutation(perm, e);
     if ((opts.evaluate ?? true) && e instanceof Rational && e.q === 1n) return perm.apply(e);
-    return new AppliedPermutation(perm, e);
+    return applied;
   }
 
   /**
