@@ -7451,15 +7451,15 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nD_derangements:1236", () => {
     expect(() => nD(undefined, { m: [-1, 2] })).toThrow(RangeError);
   });
-  it.fails("test_nD_derangements:1237", () => {
+  it("test_nD_derangements:1237", () => {
     const x = new Sym('x');
     expect(() => nD(new Map([[1, x]]), {})).toThrow(TypeError);
   });
-  it.fails("test_nD_derangements:1238", () => {
+  it("test_nD_derangements:1238", () => {
     const x = new Sym('x');
     expect(() => nD(undefined, { m: new Map([[1, x]]) })).toThrow(TypeError);
   });
-  it.fails("test_nD_derangements:1239", () => {
+  it("test_nD_derangements:1239", () => {
     const x = new Sym('x');
     expect(() => nD(undefined, { m: new Map([[x, 1]]) })).toThrow(TypeError);
   });

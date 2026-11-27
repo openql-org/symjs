@@ -33,7 +33,7 @@ import { _linsolve } from '../polys/matrices/linsolve';
  * @returns The coefficient matrix and the right-hand-side column.
  * @throws NonlinearError when an equation is nonlinear in the unknowns.
  * @throws RangeError when the unknown list is empty or contains duplicates.
- * @throws TypeError when an equation is a Boolean value or an inequality.
+ * @throws TypeError when the symbols are supplied as a set or an equation is a Boolean value or inequality.
  * @see SymPy `sympy.solvers.solveset.linear_eq_to_matrix`
  * @example
  * ```ts
@@ -47,6 +47,7 @@ import { _linsolve } from '../polys/matrices/linsolve';
  * ```
  */
 export function linearEqToMatrix(eqs: readonly ExprLike[], ...symsIn: (Sym | readonly Sym[])[]): [Matrix, Matrix] {
+  if (symsIn.some((arg) => arg instanceof Set)) throw new TypeError('linearEqToMatrix requires an ordered sequence of symbols');
   const syms = symsIn.flat();
   if (!syms.length) throw new RangeError('linearEqToMatrix: symbols are required');
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linearEqToMatrix: duplicate symbols');

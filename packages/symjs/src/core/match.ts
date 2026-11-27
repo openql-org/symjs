@@ -9,12 +9,14 @@
 
 import type { ExprLike, RelOp } from './nodes';
 import { Add, Constant, Dummy, Derivative, Expr, ExtensionExpr, Float, Fn, Integral, isAddLike, isMulLike, Mul, Order, Pow, Rational, Rel, S, Special, Sym, UndefFn, Wild, WildFunction, impl } from './nodes';
+import { BasicNode } from './basic';
+import { BoolOp } from './boolalg';
 import { ExprMap } from './exprmap';
 import { Concrete } from './concrete';
 import { add, mul, pow, splitCoeff, sympify } from './ops';
 import { rebuild, xreplace } from './traverse';
-import { compareKeys, sortKey } from '../printing/sortkey';
-import { at, defined, first } from './guard';
+import { classKey, compareKeys, sortKey } from '../printing/sortkey';
+import { at, defined, expectType, first } from './guard';
 
 /** Match result: wild key -> [wild, value]. */
 type Dict = Map<string, readonly [Sym, Expr]>;
@@ -598,11 +600,41 @@ export function find(exprIn: ExprLike | string, query: Query): Expr[] | Sym {
 // count_ops
 // ---------------------------------------------------------------------------
 
-/** Operation counts by SymPy name (ADD, MUL, POW, NEG, DIV, SUB, SIN, ...). */
+/**
+ * Counts operations under their SymPy names.
+ *
+ * @param exprIn - The expression to inspect.
+ * @returns The multiplicity of each operation in the expression.
+ * @see SymPy `sympy.core.function.count_ops`
+ */
 export function countOpsMap(exprIn: ExprLike): Map<string, number> {
   const ops = new Map<string, number>();
   const bump = (k: string, n = 1) => ops.set(k, (ops.get(k) ?? 0) + n);
-  const args: Expr[] = [sympify(exprIn)];
+  const root = sympify(exprIn);
+  if (root instanceof BasicNode && (root.name === 'Basic' || root.name === 'Atom')) {
+    // In a Basic tree SymPy counts each non-leaf head, including containers.
+    const pending: Expr[] = [root];
+    while (pending.length) {
+      const node = defined(pending.pop());
+      if (!node.args.length) continue;
+      if (node instanceof BoolOp) {
+        if (node.args.length > 1) bump(node.op.toUpperCase(), node.args.length - 1);
+      } else {
+        const [, , name] = expectType(classKey(node), (key): key is [number, number, string] => Array.isArray(key), 'class key');
+        bump(name.toUpperCase());
+      }
+      pending.push(...node.args);
+    }
+    return ops;
+  }
+  if (root instanceof Rel || root instanceof BoolOp) {
+    bump(root.op.toUpperCase());
+    for (const arg of root.args) {
+      for (const [name, count] of countOpsMap(arg)) bump(name, count);
+    }
+    return ops;
+  }
+  const args: Expr[] = [root];
   while (args.length) {
     let a = defined(args.pop());
     if (a instanceof Rational) {

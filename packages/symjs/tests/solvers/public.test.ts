@@ -36,6 +36,7 @@ it('extracts linear matrices without cancelling nonlinear structure', () => {
   expect(sj.linearEqToMatrix([sj.parseExpr('x + y*(3*x + 2)')], [x]).map(String)).toEqual(['Matrix([[3*y + 1]])', 'Matrix([[-2*y]])']);
   expect(sj.linearEqToMatrix([new sj.Rel('Eq', sj.add(x, 2), sj.S.One)], [x]).map(String)).toEqual(['Matrix([[1]])', 'Matrix([[-1]])']);
   expect(sj.linearEqToMatrix([], [x]).map((m) => [m.rows, m.cols])).toEqual([[0, 1], [0, 1]]);
+  expect(() => Reflect.apply(sj.linearEqToMatrix, undefined, [[], new Set([x, y])])).toThrow(TypeError);
   expect(() => sj.linearEqToMatrix([x], [])).toThrow(RangeError);
   expect(() => sj.linearEqToMatrix([x], [x, x])).toThrow(RangeError);
   expect(() => sj.linearEqToMatrix([sj.S.true], [x])).toThrow(TypeError);

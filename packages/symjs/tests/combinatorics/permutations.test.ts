@@ -710,6 +710,7 @@ describe('AppliedPermutation and apply', () => {
     expect(() => p.apply(3)).toThrow(NotImplementedError);
     expect(() => p.apply(-1)).toThrow(NotImplementedError);
     expect(() => p.apply(new Sym('n', { negative: true }))).toThrow(NotImplementedError);
+    expect(() => Reflect.construct(AppliedPermutation, [[0, 1, 2], new Sym('x')])).toThrow(RangeError);
     expect(AppliedPermutation.of(p, 1).toString()).toBe('2');
     expect(AppliedPermutation.of(p, 1, { evaluate: false }).toString()).toBe('AppliedPermutation((1 2), 1)');
   });

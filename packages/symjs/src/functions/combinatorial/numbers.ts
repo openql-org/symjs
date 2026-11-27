@@ -1498,12 +1498,12 @@ function countSize(n: IntLike): number {
   return size;
 }
 
-function histogram(n: CountingInput, identical = false): number[] {
+function histogram(n: CountingInput, identical = false, sizeOf = countSize): number[] {
   if (typeof n === 'number' || typeof n === 'bigint' || n instanceof Expr) {
-    const size = countSize(n);
+    const size = sizeOf(n);
     return identical ? [size] : Array<number>(size).fill(1);
   }
-  if (n instanceof Map) return [...n.values()].map((v: IntLike) => countSize(v)).filter((v) => v > 0);
+  if (n instanceof Map) return [...n.values()].map((v: IntLike) => sizeOf(v)).filter((v) => v > 0);
   const counts = new Map<string, number>();
   for (const item of n) {
     const key = valueKey(item);
@@ -1576,6 +1576,7 @@ export function nP(n: CountingInput, k?: IntLike, opts: { replacement?: boolean 
  * @param opts - `n` gives the size or `m` the multiplicities instead of a collection. `brute` is accepted as an algorithm hint.
  * @returns The number of derangements.
  * @throws RangeError when the input does not specify exactly one collection, size or multiplicity distribution.
+ * @throws TypeError when a size or multiplicity is not an integer.
  * @see SymPy `sympy.functions.combinatorial.numbers.nD`
  * @example
  * ```ts
@@ -1587,13 +1588,21 @@ export function nP(n: CountingInput, k?: IntLike, opts: { replacement?: boolean 
 export function nD(i?: CountingInput, opts: { brute?: boolean; n?: IntLike; m?: Iterable<IntLike> | Map<IntLike, IntLike> } = {}): bigint {
   if ([i, opts.n, opts.m].filter((v) => v !== undefined).length !== 1) throw new RangeError('supply exactly one of i, n, or m');
   if (i !== undefined && (typeof i === 'number' || typeof i === 'bigint' || i instanceof Expr)) throw new TypeError('items must be a sequence or multiset');
+  const multiplicity = (value: IntLike): number => {
+    const integer = asInt(sympify(value));
+    if (integer === undefined) throw new TypeError('expecting integer values');
+    return countSize(integer);
+  };
   let counts: number[];
   if (opts.m !== undefined) {
     if (!(Symbol.iterator in Object(opts.m))) throw new TypeError('multiplicities must be iterable');
     counts = opts.m instanceof Map
-      ? [...opts.m].flatMap(([m, repeat]: [IntLike, IntLike]) => Array<number>(countSize(repeat)).fill(countSize(m)))
-      : Array.from(opts.m, (v) => countSize(v));
-  } else counts = histogram(defined(i ?? opts.n));
+      ? [...opts.m].flatMap(([m, repeat]: [IntLike, IntLike]) => {
+          const size = multiplicity(m);
+          return Array<number>(multiplicity(repeat)).fill(size);
+        })
+      : Array.from(opts.m, multiplicity);
+  } else counts = histogram(defined(i ?? opts.n), false, multiplicity);
   if (counts.length > 0 && counts.every((c) => c === 1)) {
     let a = 1n, b = 0n;
     for (let j = 2; j <= counts.length; j++) [a, b] = [b, BigInt(j - 1) * (a + b)];

@@ -395,6 +395,8 @@ it('preserves structural discriminators and constrained associative matches', ()
   expect(rawMatch(sj.pow(x, 2), sj.exp(w))).toBeUndefined();
   expect(rawMatch(sj.Ne(x, y), sj.Eq(w, y))).toBeUndefined();
   expect(rawMatch(sj.Tuple(x), sj.Dict([[w, y]]))).toBeUndefined();
+  expect(rawMatch(sj.Tuple(x), sj.pow(w, 2))).toBeUndefined();
+  expect(rawMatch(sj.S.One, new sj.Pow(x, sj.rational(2)))).toBeUndefined();
   expect(rawMatch(sj.rational(1), sj.pow(w, n))).toEqual(new Map([['n_', '0']]));
   expect(rawMatch(sj.rational(3), new sj.Add([sj.rational(1), w]))).toEqual(new Map([['w_', '2']]));
   expect(rawMatch(sj.mul(2, x), new sj.Add([w, w]))).toEqual(new Map([['w_', 'x']]));
@@ -481,4 +483,15 @@ it('propagates an exceptional rewrite of a bound pattern argument', async () => 
   const pattern = new sj.BoolOp('Or', [new sj.Rel('Eq', x, sj.S.One), new Unrebuildable(x)]);
   const input = new sj.BoolOp('Or', [new sj.Rel('Eq', sj.S.Two, sj.S.One), new Unrebuildable(sj.S.Two)]);
   expect(() => sj.match(input, pattern)).toThrow(RangeError);
+});
+
+it('counts Basic heads structurally and relations by their short names', () => {
+  const [a, b, c] = sj.symbols('a b c');
+  const sum = sj.add(a, b, c);
+  expect(String(sj.countOpsVisual(sj.Basic(sj.Basic(), sum)))).toBe('ADD + BASIC');
+  expect(sj.countOps(sj.Basic(sj.And(a, b, c)))).toBe(3);
+  expect(String(sj.countOpsVisual(sj.Basic(sj.Not(a))))).toBe('BASIC');
+  expect(sj.countOps(sj.Atom(sum))).toBe(2);
+  expect(sj.countOps(sj.genericExpr(sum))).toBe(2);
+  expect(String(sj.countOpsVisual(sj.And(sj.Eq(sum, 0), c)))).toBe('2*ADD + AND + EQ');
 });
