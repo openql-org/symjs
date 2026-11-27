@@ -41,6 +41,16 @@ export interface RrefOptions {
   iszerofunc?: (e: Expr) => boolean;
 }
 
+/** Explicit options for eigenvalues, following SymPy's keyword arguments. */
+export interface EigenvalsOptions {
+  /** Return repeated eigenvalues as a list instead of a multiplicity map. */
+  multiple?: boolean;
+  /** Simplify each root (default true). */
+  simplify?: boolean;
+  /** Raise when not all roots can be found (default true). */
+  errorWhenIncomplete?: boolean;
+}
+
 /** Matrix operations implemented in the linear algebra module, which imports this one. @internal */
 export const matrixHooks: { rref?: (m: Matrix, opts: RrefOptions) => [Matrix, number[]] } = {};
 
@@ -870,13 +880,27 @@ export class Matrix {
   }
 
   /**
-   * Eigenvalues (with multiplicity) as roots of the characteristic polynomial.
-   * @param simplifyRoots - Whether to simplify the eigenvalues.
-   * @param errorWhenIncomplete - Whether to raise an error if some roots are missing.
-   * @returns The resulting expressions in order.
+   * Eigenvalues as roots of the characteristic polynomial. Explicit options return
+   * a multiplicity map unless `multiple: true`; the legacy boolean form returns a list.
+   * @param options - Explicit options, or the legacy root-simplification flag.
+   * @returns A multiplicity map with explicit options, or a list when `multiple` is true or legacy arguments are used.
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.eigenvals`
    */
-  eigenvals(simplifyRoots = true, errorWhenIncomplete = true): Expr[] {
+  eigenvals(options: EigenvalsOptions & { multiple: true }): Expr[];
+  eigenvals(options: EigenvalsOptions & { multiple?: false }): ExprMap<number>;
+  eigenvals(options: EigenvalsOptions): Expr[] | ExprMap<number>;
+  eigenvals(simplifyRoots?: boolean, errorWhenIncomplete?: boolean): Expr[];
+  eigenvals(options: boolean | EigenvalsOptions = true, incomplete = true): Expr[] | ExprMap<number> {
+    const simplifyRoots = typeof options === 'boolean' ? options : options.simplify ?? true;
+    const errorWhenIncomplete = typeof options === 'boolean' ? incomplete : options.errorWhenIncomplete ?? true;
+    const values = this.eigenvalueList(simplifyRoots, errorWhenIncomplete);
+    if (typeof options === 'boolean' || options.multiple === true) return values;
+    const result = new ExprMap<number>();
+    for (const value of values) result.set(value, (result.get(value) ?? 0) + 1);
+    return result;
+  }
+
+  private eigenvalueList(simplifyRoots: boolean, errorWhenIncomplete: boolean): Expr[] {
     // SymPy _eigenvals: a triangular matrix has its diagonal entries as eigenvalues, in order
     const n = this.rows;
     const isZero = (e: Expr): boolean => e instanceof Rational && e.isZero;

@@ -257,7 +257,7 @@ export function coeff(eIn: ExprLike, xIn: ExprLike, n = 1, right = false, first 
  * [independent, dependent].
  *
  * @param eIn - The input expression.
- * @param deps - The expressions that the independent part must be free of.
+ * @param dependencies - The expressions that the independent part must be free of.
  * @param opts - `asAdd` requests additive separation when true and multiplicative separation when false.
  * @returns The independent part followed by the dependent part.
  * @remarks SymPy returns the tuple `(2*y, x)` for the example below.
@@ -269,7 +269,15 @@ export function coeff(eIn: ExprLike, xIn: ExprLike, n = 1, right = false, first 
  * asIndependent(ex`2*x*y`, [ex`x`]); // => [2*y, x]
  * ```
  */
-export function asIndependent(eIn: ExprLike, deps: readonly Expr[], opts: { asAdd?: boolean } = {}): [Expr, Expr] {
+export function asIndependent(eIn: ExprLike, ...dependencies: (Expr | readonly Expr[] | { asAdd?: boolean })[]): [Expr, Expr] {
+  const deps: Expr[] = [];
+  let opts: { asAdd?: boolean } = {};
+  const isList = (value: Expr | readonly Expr[] | { asAdd?: boolean }): value is readonly Expr[] => Array.isArray(value);
+  for (const dependency of dependencies) {
+    if (dependency instanceof Expr) deps.push(dependency);
+    else if (isList(dependency)) deps.push(...dependency);
+    else opts = dependency;
+  }
   const e = sympify(eIn);
   if (isZeroE(e)) return [e, e];
   // SymPy isinstance(self, Add); a MatAdd or MatMul is then not split (SymPy compares func with Add and Mul)
@@ -698,7 +706,7 @@ function symsOrAll(e: Expr, syms: readonly Expr[]): Expr[] {
  * Tests whether an expression is polynomial in the specified generators.
  *
  * @param eIn - The input expression.
- * @param syms - The generators to consider.
+ * @param generators - The generators to consider.
  * @returns True if an expression is polynomial in the specified generators, otherwise false.
  * @see SymPy `sympy.core.expr.Expr.is_polynomial`
  * @example
@@ -708,7 +716,8 @@ function symsOrAll(e: Expr, syms: readonly Expr[]): Expr[] {
  * isPolynomial(ex`(x**2 + 1)**4`); // => True
  * ```
  */
-export function isPolynomial(eIn: ExprLike, syms: readonly Expr[] = []): boolean {
+export function isPolynomial(eIn: ExprLike, ...generators: (Expr | readonly Expr[])[]): boolean {
+  const syms = generators.flatMap(generator => generator instanceof Expr ? [generator] : [...generator]);
   const e = sympify(eIn);
   const s = symsOrAll(e, syms);
   if (s.length === 0) return true;
@@ -731,7 +740,7 @@ export function isPolynomial(eIn: ExprLike, syms: readonly Expr[] = []): boolean
  * Tests whether an expression is a quotient of polynomials in the generators.
  *
  * @param eIn - The input expression.
- * @param syms - The generators to consider.
+ * @param generators - The generators to consider.
  * @returns True if an expression is a quotient of polynomials in the generators, otherwise false.
  * @see SymPy `sympy.core.expr.Expr.is_rational_function`
  * @example
@@ -742,7 +751,8 @@ export function isPolynomial(eIn: ExprLike, syms: readonly Expr[] = []): boolean
  * isRationalFunction(ex`x**2`); // => True
  * ```
  */
-export function isRationalFunction(eIn: ExprLike, syms: readonly Expr[] = []): boolean {
+export function isRationalFunction(eIn: ExprLike, ...generators: (Expr | readonly Expr[])[]): boolean {
+  const syms = generators.flatMap(generator => generator instanceof Expr ? [generator] : [...generator]);
   const e = sympify(eIn);
   // A symbol's metadata, such as a random variable's support, is not part of the rational function.
   const nonfinite = (x: Expr): boolean => x instanceof Special || (!(x instanceof Sym) && x.args.some(nonfinite));
@@ -1783,7 +1793,7 @@ export function normal(eIn: ExprLike): Expr {
  * with `series`, which gives exactly the terms below the order (SymPy's
  * _eval_nseries may give fewer).
  */
-type NseriesOptions = { dir?: '+' | '-'; logx?: Expr; cdir?: number };
+type NseriesOptions = { dir?: '+' | '-'; logx?: Expr; cdir?: number; n?: number; x0?: ExprLike };
 
 /**
  * Expands an expression as a truncated series around the specified point.
@@ -1806,9 +1816,13 @@ type NseriesOptions = { dir?: '+' | '-'; logx?: Expr; cdir?: number };
  * ```
  */
 export function nseries(
-  eIn: ExprLike, variable?: Sym, x0: ExprLike = 0, n = 6,
+  eIn: ExprLike, variable?: Sym | NseriesOptions, x0: ExprLike | NseriesOptions = 0, n: number | NseriesOptions = 6,
   directionOrOptions: '+' | '-' | NseriesOptions = '+', options: { logx?: Expr } = {},
 ): Expr {
+  const inherited = typeof directionOrOptions === 'string' ? { ...options, dir: directionOrOptions } : directionOrOptions;
+  if (variable !== undefined && !(variable instanceof Sym)) return nseries(eIn, undefined, variable.x0 ?? 0, variable.n ?? 6, { ...inherited, ...variable });
+  if (typeof x0 === 'object' && !(x0 instanceof Expr)) return nseries(eIn, variable, x0.x0 ?? 0, x0.n ?? 6, { ...inherited, ...x0 });
+  if (typeof n === 'object') return nseries(eIn, variable, n.x0 ?? x0, n.n ?? 6, { ...inherited, ...n });
   const opts = typeof directionOrOptions === 'string' ? { ...options, dir: directionOrOptions } : directionOrOptions;
   const e = sympify(eIn);
   const fs = [...freeSymbols(e)].filter((s) => s instanceof Sym);

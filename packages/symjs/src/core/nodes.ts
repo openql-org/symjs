@@ -48,6 +48,22 @@ export type ExprKind =
 /** Anything that can be turned into an expression. */
 export type ExprLike = Expr | number | bigint;
 
+/** Keyword options for a local series expansion. */
+export interface SeriesOptions {
+  /** Expansion point (default zero). */
+  x0?: ExprLike;
+  /** Order of the omitted terms (default six). */
+  n?: number;
+  /** Direction of approach. */
+  dir?: '+' | '-';
+  /** Logarithm placeholder for a formal expansion. */
+  logx?: Expr;
+  /** Use local expansion rules. */
+  local?: boolean;
+  /** Permit algebraic series expansion. */
+  algebraic?: boolean;
+}
+
 /** A limit of `integrate`: a variable, a variable followed by `[a, b]`, or the array `[x, a, b]`. */
 export type IntegrateLimitArg = Sym | readonly [ExprLike, ExprLike] | readonly [Sym, ExprLike, ExprLike];
 
@@ -479,7 +495,7 @@ export interface Impl {
    */
   isHypergeometric?(e: Expr, k: Expr): boolean;
   limit(e: Expr, z: Sym, z0: ExprLike, dir?: '+' | '-' | '+-'): Expr;
-  series(e: Expr, x: Sym, x0?: ExprLike, n?: number, dir?: '+' | '-', opts?: { logx?: Expr; local?: boolean }): Expr;
+  series(e: Expr, x?: Sym | SeriesOptions, x0?: ExprLike | SeriesOptions, n?: number, dir?: '+' | '-', opts?: { logx?: Expr; local?: boolean }): Expr;
 }
 
 /** An implementation provided by a feature area that has not been imported. */
@@ -927,7 +943,7 @@ export abstract class Expr {
    * @returns The series.
    * @see SymPy `sympy.core.expr.Expr.series`
    */
-  series(x: Sym, x0: ExprLike = 0, n = 6): Expr {
+  series(x?: Sym | SeriesOptions, x0: ExprLike | SeriesOptions = 0, n = 6): Expr {
     return impl.series(this, x, x0, n);
   }
   /**

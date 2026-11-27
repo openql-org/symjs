@@ -126,6 +126,7 @@ export type {
   ComplexValue,
   NumericValues,
   EvalfOptions,
+  SeriesOptions,
   Substitution,
   Assumptions,
   FnName,
@@ -463,27 +464,39 @@ type SplitNames<S extends string> =
 type ToSyms<T extends readonly unknown[]> = { [K in keyof T]: SymbolNode };
 /** The tuple of symbols corresponding to the names in a string literal. */
 export type SymbolTuple<S extends string> = string extends S ? SymbolNode[] : ToSyms<SplitNames<S>>;
+type ToFunctions<T extends readonly unknown[]> = { [K in keyof T]: ReturnType<typeof _SymFunction_> };
+type FunctionTuple<S extends string> = string extends S ? ReturnType<typeof _SymFunction_>[] : ToFunctions<SplitNames<S>>;
 /**
  * Creates symbols from a list of names separated by spaces or commas. Ranges
  * such as `x:3` or `a(1:3)` give numbered names. With a string literal the
  * result is a typed tuple.
  *
  * @param names - The names.
- * @param assumptions - The assumptions of every symbol (`real`, `positive`, ...).
+ * @param assumptions - The assumptions of every symbol (`real`, `positive`, ...); `cls: SymFunction` creates undefined functions.
  * @returns The symbols, in the order of the names.
  * @see SymPy `sympy.core.symbol.symbols`
  * @example
  * ```ts
- * import { isReal, symbols } from '@symjs/symjs';
+ * import { isReal, symbols, SymFunction } from '@symjs/symjs';
  *
  * symbols('x,y'); // => [x, y]
  * symbols('x:5'); // => [x0, x1, x2, x3, x4]
  * symbols('x5:10,y:3'); // => [x5, x6, x7, x8, x9, y0, y1, y2]
  * const [theta] = symbols('theta', { real: true });
  * isReal(theta); // => True
+ * const [g] = symbols('g', { cls: SymFunction });
+ * g(theta); // => g(theta)
  * ```
  */
-export function symbols<S extends string>(names: S, assumptions: Assumptions = {}): SymbolTuple<S> {
+export function symbols<S extends string>(names: S, assumptions: Assumptions & { cls: typeof _SymFunction_ }): FunctionTuple<S>;
+export function symbols<S extends string>(names: S, assumptions?: Assumptions): SymbolTuple<S>;
+export function symbols<S extends string>(names: S, options: Assumptions & { cls?: typeof _SymFunction_ } = {}): SymbolTuple<S> | FunctionTuple<S> {
+  const { cls, ...assumptions } = options;
+  if (cls !== undefined) {
+    if (cls !== _SymFunction_) throw new TypeError('symbols: cls must be SymFunction');
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the literal name list determines the tuple length, as for SymbolTuple below
+    return expandNames(names).map((n) => _SymFunction_(n, { assumptions })) as FunctionTuple<S>;
+  }
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the tuple length is computed from the literal type S, which the type system cannot relate to the runtime split
   return expandNames(names).map((n) => new SymbolNode(n, assumptions)) as SymbolTuple<S>;
 }

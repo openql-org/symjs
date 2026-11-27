@@ -335,8 +335,9 @@ export function integerNthroot(y: bigint, n: number | bigint): [bigint, boolean]
  * trailing(24n); // => 3
  * ```
  */
-export function trailing(nIn: bigint): number {
-  let n = nIn;
+export function trailing(nIn: bigint | number): number {
+  if (typeof nIn === 'number' && !Number.isSafeInteger(nIn)) throw new RangeError('trailing requires a safe integer or bigint');
+  let n = BigInt(nIn);
   n = babs(n);
   if (n === 0n) return 0;
   let k = 0;
