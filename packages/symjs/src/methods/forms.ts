@@ -148,6 +148,11 @@ declare module '../core/nodes' {
       /** Replace exact subtrees simultaneously. @see SymPy `sympy.core.basic.Basic.xreplace` */
       xreplace(...args: Rest<typeof fn_xreplace>): ReturnType<typeof fn_xreplace>;
       /**
+       * The method form of {@link fdiff}, with this object as the first argument.
+       * @see SymPy `sympy.core.function.Function.fdiff`
+       */
+      fdiff(...args: Rest<typeof fn_fdiff>): ReturnType<typeof fn_fdiff>;
+      /**
        * The method form of {@link apart}, with this object as the first argument.
        * @see SymPy `sympy.core.expr.Expr.apart`
        */
@@ -1099,6 +1104,7 @@ defineMethods(Expr, {
   replace: fn_replace,
   xreplace: fn_xreplace,
   apart: fn_apart,
+  fdiff: fn_fdiff,
   argsCnc: fn_argsCnc,
   asBaseExp: fn_asBaseExp,
   asCoeffExponent: fn_asCoeffExponent,

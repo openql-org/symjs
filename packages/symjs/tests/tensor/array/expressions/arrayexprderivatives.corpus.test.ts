@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Array, ArrayAdd, ArrayContraction, ArrayDerivative, ArrayDiagonal, ArrayElement, ArraySymbol, ArrayTensorProduct, DiagMatrix, DiagonalMatrix, Dummy, ElementwiseApplyFunction, HadamardPower, HadamardProduct, Identity, IndexedBase, KroneckerProduct, Lambda, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, PermuteDims, Pow, Rational, Reshape, Sum, Sym, Trace, Transpose, ZeroArray, add, arrayDerive, convertArrayToIndexed, convertArrayToMatrix, convertIndexedToArray, convertMatrixToArray, doit, dummyEq, fn, identifyRemovableIdentityMatrices, mul, pow, symbols } from '../../../../src';
-import { sympyMatches, sympyStr } from '../../../sympy-str';
+import { asInstance, sympyMatches, sympyStr } from '../../../sympy-str';
 
 describe("doctests of sympy.tensor.array.expressions", () => {
   it("A.shape", () => {
@@ -373,10 +373,10 @@ describe("sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(Identity(k), MatMul(Trace(new MatrixSymbol('A', k, k)), Identity(k)), Identity(k)), [0, 5], [1, 3]).splitMultipleContractions())).toBe('ArrayContraction(ArrayTensorProduct(I, Trace(A)*I, I), (0, 5), (1, 3))');
   });
-  // the arguments do not type-check against the public API
-  //   assert convert_array_to_matrix(cg).doit() == Trace(A) * I
-  //   => Trace(A)*I
-  it.todo("test_arrayexpr_convert_array_to_diagonalized_vector:218");
+  it("test_arrayexpr_convert_array_to_diagonalized_vector:218", () => {
+    const k = new Sym('k');
+    expect(sympyStr(asInstance(asInstance(MatMul(asInstance(Trace(new MatrixSymbol('A', k, k)), Trace), asInstance(Identity(k), Identity)), MatMul).doit(), MatMul))).toBe('Trace(A)*I');
+  });
   it("test_arrayexpr_convert_array_to_diagonalized_vector:223", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayTensorProduct(new MatrixSymbol('A', k, k), new MatrixSymbol('a', k, Rational.of(1n, 1n, { gcd: 1n }))), [1, 2]).splitMultipleContractions())).toBe('ArrayContraction(ArrayTensorProduct(A, a), (1, 2))');

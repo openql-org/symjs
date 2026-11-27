@@ -57,131 +57,131 @@ describe("doctests of sympy.solvers.simplex", () => {
 describe("sympy/solvers/tests/test_simplex.py", () => {
   it("test_lp:34", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('-2');
+    expect(sympyStr(subs(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('-2');
   });
   it("test_lp:36", () => {
     const [y, z, x] = symbols('y z x');
-    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(2n, 1n, { gcd: 1n }), z])]), Rational.of(3n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(2n, 1n, { gcd: 1n }), z])]), Rational.of(3n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:36 (2)", () => {
     const [x, z, y] = symbols('x z y');
-    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), z])]), Rational.of(-2n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), z])]), Rational.of(-2n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:36 (3)", () => {
     const [y, x, z] = symbols('y x z');
-    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(7n, 1n, { gcd: 1n }), z])]), Rational.of(5n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(7n, 1n, { gcd: 1n }), z])]), Rational.of(5n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:36 (4)", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:36 (5)", () => {
     const [y, x, z] = symbols('y x z');
-    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:36 (6)", () => {
     const [z, x, y] = symbols('z x y');
-    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(2n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:45", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('-25/7');
+    expect(sympyStr(subs(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('-25/7');
   });
   it("test_lp:47", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), z])]), Rational.of(3n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), z])]), Rational.of(3n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:47 (2)", () => {
     const [x, z, y] = symbols('x z y');
-    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y])]), Rational.of(-2n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y])]), Rational.of(-2n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:47 (3)", () => {
     const [y, z, x] = symbols('y z x');
-    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(-7n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-5n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(-7n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(-5n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:47 (4)", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:47 (5)", () => {
     const [y, x, z] = symbols('y x z');
-    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:47 (6)", () => {
     const [z, x, y] = symbols('z x y');
-    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(0n, 1n, { gcd: 1n })], [z, Rational.of(5n, 7n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:57", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('-2');
+    expect(sympyStr(subs(new Add([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('-2');
   });
   it("test_lp:59", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), z])]), Rational.of(-4n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), z])]), Rational.of(-4n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:59 (2)", () => {
     const [x, z, y] = symbols('x z y');
-    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y])]), Rational.of(8n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-3n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y])]), Rational.of(8n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:59 (3)", () => {
     const [y, z, x] = symbols('y z x');
-    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(-7n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(10n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(-7n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(10n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:59 (4)", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:59 (5)", () => {
     const [y, x, z] = symbols('y x z');
-    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:59 (6)", () => {
     const [z, x, y] = symbols('z x y');
-    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:81", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('-4');
+    expect(sympyStr(subs(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Rational.of(-5n, 1n, { gcd: 1n }), z])]), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('-4');
   });
   it("test_lp:83", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), z])]), Rational.of(-4n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([x, new Mul([Rational.of(-1n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: 1n, exp: 1n }, 53), z])]), Rational.of(-4n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (2)", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: -3n, exp: 0n }, 53), z])]), Rational.of(8n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([new Mul([Rational.of(-1n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), y]), new Mul([Float.fromPrec({ man: -3n, exp: 0n }, 53), z])]), Rational.of(8n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (3)", () => {
     const [y, z, x] = symbols('y z x');
-    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(-7n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(10n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(new Add([y, new Mul([Rational.of(-7n, 1n, { gcd: 1n }), z]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), x])]), Rational.of(10n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (4)", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(x, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (5)", () => {
     const [y, x, z] = symbols('y x z');
-    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(y, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:83 (6)", () => {
     const [z, x, y] = symbols('z x y');
-    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(z, Rational.of(0n, 1n, { gcd: 1n }), '>=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(0n, 1n, { gcd: 1n })], [y, Rational.of(4n, 1n, { gcd: 1n })], [z, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:124", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(x, new Map([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('3');
+    expect(sympyStr(subs(x, new Map<Sym, Rational>([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('3');
   });
   it("test_lp:126", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(Relational(x, y, '==', { evaluate: false }), new Map([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(x, y, '==', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:126 (2)", () => {
     const [y, z, x] = symbols('y z x');
-    expect(sympyStr(subs(Relational(y, z, '==', { evaluate: false }), new Map([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(y, z, '==', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_lp:126 (3)", () => {
     const [z, x, y] = symbols('z x y');
-    expect(sympyStr(subs(Relational(z, Rational.of(3n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('True');
+    expect(sympyStr(subs(Relational(z, Rational.of(3n, 1n, { gcd: 1n }), '<=', { evaluate: false }), new Map<Sym, Rational>([[x, Rational.of(3n, 1n, { gcd: 1n })], [y, Rational.of(3n, 1n, { gcd: 1n })], [z, Rational.of(3n, 1n, { gcd: 1n })]])))).toBe('True');
   });
   it("test_simplex:143", () => {
     const [x, y] = symbols('x y');

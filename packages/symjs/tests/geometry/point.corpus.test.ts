@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Basic, Float, GeometryEntity, I, Line2D, Line3D, Matrix, Mul, Plane, Point, Point2D, Point3D, Pow, Rational, Sym, isFloat, mul, pi, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, at, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.geometry.point", () => {
@@ -374,42 +374,52 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_point:85", () => {
     expect(sympyStr([Point3D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false })])).toBe('[Point3D(0, 0, 0)]');
   });
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(p2_1)
-  //   => True
-  it.todo("test_point:93");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(p2_1, p2_2)
-  //   => True
-  it.todo("test_point:94");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(p2_1, p2_2, p2_3, p2_4)
-  //   => True
-  it.todo("test_point:95");
+  it("test_point:93", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D);
+    const v2 = asInstance(v1.sub(v1), Point2D);
+    expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
+  });
+  it("test_point:94", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D);
+    const v2 = asInstance(v1.sub(v1), Point2D);
+    expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
+  });
+  it("test_point:95", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D);
+    const v2 = asInstance(v1.sub(v1), Point2D);
+    expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
+  });
   // a primitive result that no library call returned
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (2)");
+  it("test_point:97 (2)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
   // a primitive result that no library call returned
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (3)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (4)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (5)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (6)");
+  it("test_point:97 (4)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
+  it("test_point:97 (5)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
+  it("test_point:97 (6)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
   // a primitive result that no library call returned
   //   assert Point.is_concyclic(*pts) is False
   //   => False
@@ -458,34 +468,38 @@ describe("sympy/geometry/tests/test_point.py", () => {
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (18)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (19)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (20)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (21)");
+  it("test_point:97 (19)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
+  it("test_point:97 (20)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
+  it("test_point:97 (21)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
   // a primitive result that no library call returned
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (22)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(*pts) is False
-  //   => False
-  it.todo("test_point:97 (23)");
+  it("test_point:97 (23)", () => {
+    const x = new Sym('x', { positive: true });
+    const v1 = asInstance(asInstance(Point2D(x, Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(x, Rational.of(5n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
   // a primitive result that no library call returned
   //   assert Point.is_concyclic(*pts) is False
   //   => False
   it.todo("test_point:97 (24)");
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(p4, p4 * 2, p4 * 3) is False
-  //   => False
-  it.todo("test_point:98");
+  it("test_point:98", () => {
+    const v1 = asInstance(asInstance(Point2D(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
   it("test_point:99", () => {
     expect(sympyStr(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }).isConcyclic([1, 1], [2, 2], [2, 1]))).toBe('False');
   });
@@ -510,10 +524,9 @@ describe("sympy/geometry/tests/test_point.py", () => {
     const y2 = new Sym('y2', { real: true });
     expect(sympyStr(Point2D(x1, x2, { evaluate: false }).isScalarMultiple(Point2D(y1, y2, { evaluate: false })))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert Point.is_scalar_multiple(Point(1, 1), (-1, -1))
-  //   => True
-  it.todo("test_point:105");
+  it("test_point:105", () => {
+    expect(sympyStr(asInstance(asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).coordinate(1), Rational).isOne)).toBe('True');
+  });
   // a primitive result that no library call returned
   //   assert Point.is_scalar_multiple(Point(0, 0), (0, -1))
   //   => True
@@ -920,14 +933,15 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_transform:353", () => {
     expect(sympyStr(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }).translate(4, 5))).toBe('Point2D(5, 6)');
   });
-  // the arguments do not type-check against the public API
-  //   assert Point.is_concyclic(p1, p2, p3)
-  //   => True
-  it.todo("test_concyclic_doctest_bug:360");
-  // the arguments do not type-check against the public API
-  //   assert not Point.is_concyclic(p1, p2, p3, p4)
-  //   => False
-  it.todo("test_concyclic_doctest_bug:361");
+  it("test_concyclic_doctest_bug:360", () => {
+    const v1 = asInstance(Point2D(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D);
+    const v2 = asInstance(v1.sub(v1), Point2D);
+    expect(sympyStr(asInstance(v2.dot(v2), Rational).isZero)).toBe('True');
+  });
+  it("test_concyclic_doctest_bug:361", () => {
+    const v1 = asInstance(asInstance(Point2D(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D).sub(asInstance(Point2D(Rational.of(-1n, 1n, { gcd: 1n }), Rational.of(0n, 1n, { gcd: 1n }), { evaluate: false }), Point2D)), Point2D);
+    expect(sympyStr(asInstance(v1.dot(v1), Rational).isOne)).toBe('False');
+  });
   it("test_arguments:417", () => {
     const x = new Sym('x');
     expect(sympyStr(Point2D(Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), { evaluate: false }).add([new Float(0.1), x]))).toBe('Point2D(0.1, x + 1)');

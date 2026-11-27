@@ -13,6 +13,7 @@
  */
 
 import { at } from './guard';
+import { InconsistentAssumptions } from './errors';
 
 /** The facts each fact implies (a fact `name` is true, `!name` false). */
 const FULL_IMPLICATIONS: Readonly<Record<string, string>> = {
@@ -145,7 +146,7 @@ export function deduceFacts(kb: Map<string, boolean>, facts: readonly (readonly 
       kb.set(k, v);
       return true;
     }
-    if (old !== v) throw new RangeError(`inconsistent assumptions: ${k}=${String(v)} contradicts ${k}=${String(old)}`);
+    if (old !== v) throw new InconsistentAssumptions(`inconsistent assumptions: ${k}=${String(v)} contradicts ${k}=${String(old)}`);
     return false;
   };
   let pending: readonly (readonly [string, boolean])[] = facts;
@@ -270,7 +271,7 @@ export class FactRules {
    *
    * @param facts - The known fact values.
    * @returns The supplied facts together with their implied values.
-   * @throws RangeError when the facts imply contradictory values.
+   * @throws InconsistentAssumptions when the facts imply contradictory values.
    */
   deduce(facts: Readonly<Record<string, boolean>>): Map<string, boolean> {
     const known = new Map(Object.entries(facts));

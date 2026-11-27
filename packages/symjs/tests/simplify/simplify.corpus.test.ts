@@ -1011,7 +1011,7 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert Ap == A.subs(*reversed(rep.popitem()))
   //   => Matrix([[1, 2, 3], [4, 5, 6*_x]])
   it.todo("test_posify:553");

@@ -41,17 +41,17 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   it("test_DomainScalar_add:59", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).add(new DomainScalar(QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ)))).toBe('MPQ(3,1)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: A + 1.5)
-  //   => None
-  it.todo("test_DomainScalar_add:61");
+  it("test_DomainScalar_add:61", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).add(new Float(1.5))).toThrow(TypeError);
+  });
   it("test_DomainScalar_sub:66", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).sub(new DomainScalar(QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ)))).toBe('MPQ(-1,1)');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: A - 1.5)
-  //   => None
-  it.todo("test_DomainScalar_sub:68");
+  it("test_DomainScalar_sub:68", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).sub(new Float(1.5))).toThrow(TypeError);
+  });
   it("test_DomainScalar_mul:74", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).mul(new DomainScalar(QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ)))).toBe('MPQ(2,1)');
   });
@@ -63,30 +63,30 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   //   assert B * 2 == DomainScalar(QQ(4), QQ)
   //   => MPQ(4,1)
   it.todo("test_DomainScalar_mul:76");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: A * 1.5)
-  //   => None
-  it.todo("test_DomainScalar_mul:78");
+  it.fails("test_DomainScalar_mul:78", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new DomainScalar(ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ).mul(new Float(1.5))).toThrow(TypeError);
+  });
   it("test_DomainScalar_floordiv:84", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(-5n, 1n, { gcd: 1n })), ZZ).floordiv(new DomainScalar(QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ)))).toBe('MPQ(-5,2)');
   });
   it("test_DomainScalar_floordiv:86", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(-5n, 1n, { gcd: 1n })), ZZ).floordiv(new DomainScalar(ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ)))).toBe('-3');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: A // 1.5)
-  //   => None
-  it.todo("test_DomainScalar_floordiv:88");
+  it("test_DomainScalar_floordiv:88", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new DomainScalar(ZZ.fromSympy(Rational.of(-5n, 1n, { gcd: 1n })), ZZ).floordiv(new Float(1.5))).toThrow(TypeError);
+  });
   it("test_DomainScalar_mod:94", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ).mod(new DomainScalar(QQ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), QQ)))).toBe('MPQ(0,1)');
   });
   it("test_DomainScalar_mod:96", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ).mod(new DomainScalar(ZZ.fromSympy(Rational.of(2n, 1n, { gcd: 1n })), ZZ)))).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: A % 1.5)
-  //   => None
-  it.todo("test_DomainScalar_mod:98");
+  it("test_DomainScalar_mod:98", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => new DomainScalar(ZZ.fromSympy(Rational.of(5n, 1n, { gcd: 1n })), ZZ).mod(new Float(1.5))).toThrow(TypeError);
+  });
   it("test_DomainScalar_pow:114", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(Rational.of(-5n, 1n, { gcd: 1n })), ZZ).pow(2))).toBe('25');
   });

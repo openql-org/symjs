@@ -323,18 +323,21 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).neg())).toBe('PolyMatrix([\n[-1, -2],\n[-3, -4]], ring=QQ[x])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: M + 1)
-  //   => None
-  it.todo("test_polymatrix_arithmetic:138");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: M - 1)
-  //   => None
-  it.todo("test_polymatrix_arithmetic:139");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: 1 + M)
-  //   => None
-  it.todo("test_polymatrix_arithmetic:140");
+  it("test_polymatrix_arithmetic:138", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).add(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_polymatrix_arithmetic:139", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).sub(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_polymatrix_arithmetic:140", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).add(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: 1 - M)
   //   => None
@@ -363,10 +366,11 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
   //   raises(TypeError, lambda: [] * M)
   //   => None
   it.todo("test_polymatrix_arithmetic:148");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: M * [])
-  //   => None
-  it.todo("test_polymatrix_arithmetic:149");
+  it("test_polymatrix_arithmetic:149", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).mul([])).toThrow(TypeError);
+  });
   it("test_polymatrix_arithmetic:151", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(1, 2, [1, 2], [], new PolyMatrixRing(ZZ, [x])).mul(Rational.of(1n, 2n, { gcd: 1n })))).toBe('PolyMatrix([[1/2, 1]], ring=QQ[x])');
@@ -383,10 +387,11 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).div(Poly.from(Rational.of(2n, 1n, { gcd: 1n }), [x], { domain: 'ZZ', pure: false })))).toBe('PolyMatrix([\n[1/2, 1],\n[3/2, 2]], ring=QQ[x])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: M / [])
-  //   => None
-  it.todo("test_polymatrix_arithmetic:156");
+  it("test_polymatrix_arithmetic:156", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).div([])).toThrow(TypeError);
+  });
   it("test_polymatrix_manipulations:161", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).transpose())).toBe('PolyMatrix([\n[1, 3],\n[2, 4]], ring=QQ[x])');

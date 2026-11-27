@@ -96,6 +96,11 @@ export { assumptions, checkAssumptions, commonAssumptions, failingAssumptions } 
 export type { AssumptionName, AssumptionValues } from './core/checkassumptions';
 export {
   SympifyError,
+  InconsistentAssumptions,
+  BadSignatureError,
+  BadArgumentsError,
+  ArgumentIndexError,
+  IndexException,
   PoleError,
   PrecisionExhausted,
   EvalfValueError,

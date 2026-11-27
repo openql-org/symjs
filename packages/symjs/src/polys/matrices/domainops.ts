@@ -37,6 +37,8 @@ export const rat = (e: Expr): Rational => expectType(e, isRational, 'rational do
 
 /** Equal domain elements (elements are kept in canonical form). */
 export const elemEq = (a: Expr, b: Expr): boolean => a.key === b.key;
+/** A matrix element given as a number (a Python int of SymPy's tests) as an expression. */
+export const element = (x: ExprLike): Expr => sympify(x);
 
 export const isZZ = (K: Domain): boolean => K instanceof IntegerRing;
 export const isQQ = (K: Domain): boolean => K instanceof RationalField;

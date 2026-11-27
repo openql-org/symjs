@@ -15,10 +15,15 @@
  *
  * Usage: `bun run corpus:report` writes `docs/compat-report.md` and lists the equivalent cases in
  * `docs/compat-equivalent-cases.md`.
+ *
+ * The report also counts the unit-test extraction by source site (an assertion in SymPy's test
+ * source, counted once however often a loop runs it): sites with extracted cases, and the sites
+ * whose every record is an omission, by reason.
  */
 
 import { writeFileSync } from 'node:fs';
 import type { Reporter, TestCase, TestModule } from 'vitest/node';
+import { readCases, readCorpusFile, readIndex, type Category } from './corpus';
 
 type Corpus = 'doctests' | 'unit tests';
 
@@ -36,6 +41,38 @@ interface Tally {
 const empty = (): Tally => ({ exact: 0, equivalent: 0, fails: 0, todo: 0, stale: 0 });
 const total = (t: Tally): number => t.exact + t.equivalent + t.fails + t.todo + t.stale;
 const percent = (n: number, t: Tally): string => (total(t) === 0 ? '-' : `${((100 * n) / total(t)).toFixed(2)}%`);
+
+interface SiteRecord { module: string; line?: number; reason?: string }
+
+/** The unit-test extraction by source site: extracted sites and the omission reasons of the others. */
+function unitSites(): string[] {
+  const index = readIndex<{ sympy: string; categories: Record<string, Category & { sourceSites: number }> }>('unittest');
+  const key = (r: SiteRecord): string => `${r.module}:${r.line ?? ''}`;
+  const extracted = new Set<string>();
+  for (const c of readCases<SiteRecord>('unittest')) extracted.add(key(c));
+  const omitted = new Map<string, Set<string>>();
+  for (const summary of Object.values(index.categories)) {
+    for (const o of readCorpusFile<{ omitted: SiteRecord[] }>('unittest', summary.auditFile).omitted) {
+      if (extracted.has(key(o))) continue;
+      const reason = o.reason ?? 'unknown';
+      const sites = omitted.get(reason) ?? new Set<string>();
+      omitted.set(reason, sites);
+      sites.add(key(o));
+    }
+  }
+  const sources = Object.values(index.categories).reduce((n, c) => n + c.sourceSites, 0);
+  const omittedSites = new Set([...omitted.values()].flatMap((s) => [...s]));
+  return [
+    '', '## Unit-test extraction by source site', '',
+    'A site is an assertion in SymPy\'s test source, counted once however often a loop runs it. Omitted: every record of the site is an omission (a site with several reasons counts under each).', '',
+    '| Sites | Count |', '| --- | ---: |',
+    `| in the test source | ${sources} |`,
+    `| with extracted cases | ${extracted.size} |`,
+    `| omitted | ${omittedSites.size} |`,
+    '', '| Omission reason | Sites |', '| --- | ---: |',
+    ...[...omitted].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).map(([reason, sites]) => `| ${reason} | ${sites.size} |`),
+  ];
+}
 
 function origin(test: TestCase): { corpus: Corpus; category: string } | undefined {
   const group = test.parent.type === 'suite' ? test.parent.name : '';
@@ -104,6 +141,7 @@ export default class CorpusReport implements Reporter {
       'Fails: translated, the result differs. Todo: not translated yet.',
     ];
     for (const [corpus, rows] of tallies) lines.push('', `## ${corpus[0]?.toUpperCase() ?? ''}${corpus.slice(1)}`, '', ...table(rows));
+    lines.push(...unitSites());
     if (stale.length > 0) lines.push('', '## Stale cases', '', ...stale.map((s) => `- ${s}`));
     writeFileSync(new URL('../../docs/compat-report.md', import.meta.url), lines.join('\n') + '\n');
     const listed = [

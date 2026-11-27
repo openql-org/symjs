@@ -85,6 +85,7 @@ it('preserves explicit base shapes through indexing and substitution', () => {
   expect(sj.latex(A)).toBe('A');
   expect(sj.latex(A.at(i, j))).toBe('{A}_{i,j}');
   expect(() => A.at(i)).toThrow('Rank mismatch');
+  expect(() => A.at(i)).toThrow(sj.IndexException);
   const B = new sj.IndexedBase('B');
   expect(B.shape).toBe(sj.NoMatch);
   expect(B.withArgs(B.args).equals(B)).toBe(true);
@@ -113,7 +114,7 @@ it('inherits and preserves base assumptions without changing a symbolic label', 
 
 it('validates indexed constructors and evaluates substituted sequence entries', () => {
   const a = new sj.IndexedBase('A');
-  expect(() => new sj.Indexed([a])).toThrow(RangeError);
+  expect(() => new sj.Indexed([a])).toThrow(sj.IndexException);
   expect(() => new sj.Indexed([a.at(i), j])).toThrow(TypeError);
   const tuple = sj.Tuple(10, 20);
   expect(String(a.at(1).subs(a, tuple))).toBe('20');

@@ -18,7 +18,7 @@ import type { Domain } from '../domains';
 import { ExpressionRawDomain } from '../domains/expressionrawdomain';
 import type { Shape, Slice } from './ddm';
 import { DDM, ddmHooks, sliceIndices } from './ddm';
-import { convertFrom, elemEq, elemRepr, elemStr, exquo, hasAssocField, inv, isExact } from './domainops';
+import { convertFrom, elemEq, element, elemRepr, elemStr, exquo, hasAssocField, inv, isExact } from './domainops';
 import { DMBadInputError, DMDomainError, DMShapeError } from './exceptions';
 
 /** A sparse row: column -> nonzero element. */
@@ -81,7 +81,7 @@ export class SDM {
    * @throws DMBadInputError when a stored index is outside the declared shape.
    */
   constructor(
-    elemsdict: ReadonlyMap<number, ReadonlyMap<number, Expr>>,
+    elemsdict: ReadonlyMap<number, ReadonlyMap<number, ExprLike>>,
     shape: Shape,
     /**
      * The coefficient domain.
@@ -91,7 +91,7 @@ export class SDM {
     readonly domain: Domain,
   ) {
     const [m, n] = shape;
-    this.data = new Map([...elemsdict].map(([i, r]) => [i, new Map(r)] as const));
+    this.data = new Map([...elemsdict].map(([i, r]) => [i, new Map([...r].map(([j, e]) => [j, element(e)] as const))] as const));
     this.shape = [m, n];
     this.rows = m;
     this.cols = n;
@@ -231,11 +231,12 @@ export class SDM {
    * @throws DMBadInputError when the entries do not match the specified matrix shape.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.from_list`
    */
-  static fromList(ddm: readonly (readonly Expr[])[], shape: Shape, domain: Domain): SDM {
+  static fromList(ddm: readonly (readonly ExprLike[])[], shape: Shape, domain: Domain): SDM {
+    const rows = ddm.map((row) => row.map(element));
     const [m, n] = shape;
-    if (!(ddm.length === m && ddm.every((row) => row.length === n))) throw new DMBadInputError('Inconsistent row-list/shape');
+    if (!(rows.length === m && rows.every((row) => row.length === n))) throw new DMBadInputError('Inconsistent row-list/shape');
     const sdm: SdmRows = new Map();
-    ddm.forEach((row, i) => {
+    rows.forEach((row, i) => {
       const r: SdmRow = new Map();
       row.forEach((e, j) => !domain.isZero(e) && r.set(j, e));
       if (r.size) sdm.set(i, r);
@@ -282,11 +283,11 @@ export class SDM {
    * @throws DMBadInputError when the entries do not match the specified matrix shape.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.from_list_flat`
    */
-  static fromListFlat(elements: readonly Expr[], shape: Shape, domain: Domain): SDM {
+  static fromListFlat(elements: readonly ExprLike[], shape: Shape, domain: Domain): SDM {
     const [m, n] = shape;
     if (elements.length !== m * n) throw new DMBadInputError('Inconsistent flat-list shape');
     const sdm: SdmRows = new Map();
-    elements.forEach((e, k) => {
+    elements.map(element).forEach((e, k) => {
       if (domain.isZero(e)) return;
       const i = Math.floor(k / n);
       const row = sdm.get(i) ?? new Map<number, Expr>();
@@ -314,9 +315,9 @@ export class SDM {
    * @returns The matrix reconstructed from its nonzero entries and their positions.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.from_flat_nz`
    */
-  static fromFlatNz(elements: readonly Expr[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): SDM {
+  static fromFlatNz(elements: readonly ExprLike[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): SDM {
     const [indices, shape] = data;
-    return SDM.fromDok(new Map(indices.map((ij, k) => [ij, at(elements, k)] as const)), shape, domain);
+    return SDM.fromDok(new Map(indices.map((ij, k) => [ij, element(at(elements, k))] as const)), shape, domain);
   }
   /**
    * The nonzero elements as row -> column -> element.
@@ -469,10 +470,11 @@ export class SDM {
    * @returns The matrix with the specified diagonal.
    * @see SymPy `sympy.polys.matrices.sdm.SDM.diag`
    */
-  static diag(diagonal: readonly Expr[], domain: Domain, shape?: Shape): SDM {
+  static diag(diagonal: readonly ExprLike[], domain: Domain, shape?: Shape): SDM {
+    const values = diagonal.map(element);
     const sdm: SdmRows = new Map();
-    diagonal.forEach((v, i) => !domain.isZero(v) && sdm.set(i, new Map([[i, v]])));
-    return new SDM(sdm, shape ?? [diagonal.length, diagonal.length], domain);
+    values.forEach((v, i) => !domain.isZero(v) && sdm.set(i, new Map([[i, v]])));
+    return new SDM(sdm, shape ?? [values.length, values.length], domain);
   }
   /**
    * Interchanges the rows and columns.

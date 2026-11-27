@@ -5,7 +5,7 @@
  * @file Symbolic differentiation.
  */
 
-import { NotImplementedError } from '../core/errors';
+import { ArgumentIndexError, NotImplementedError } from '../core/errors';
 import { at, first, last } from '../core/guard';
 import { isPositive, isReal } from '../core/assumptions';
 import { Eq, piecewise } from '../core/logic';
@@ -343,7 +343,7 @@ impl.diff = diff;
  * @param argindex - The one-based index of the argument.
  * @returns The partial derivative evaluated at the arguments of the application.
  * @throws TypeError when the expression is not a function application.
- * @throws RangeError when the argument index is outside the function's arity.
+ * @throws ArgumentIndexError when the argument index is outside the arguments the function can be differentiated in.
  * @see SymPy `sympy.core.function.Function.fdiff`
  * @example
  * ```ts
@@ -355,8 +355,8 @@ impl.diff = diff;
 export function fdiff(f: ExprLike, argindex = 1): Expr {
   const e = sympify(f);
   if (!(e instanceof Fn || e instanceof UndefFn || e instanceof DefinedFunctionCall)) throw new TypeError(`fdiff: ${e.toString()} is not a function application`);
-  if (!Number.isInteger(argindex) || argindex < 1 || argindex > e.args.length) throw new RangeError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);
-  if (unavailablePartials[e.name]?.includes(argindex)) throw new RangeError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);
+  if (!Number.isInteger(argindex) || argindex < 1 || argindex > e.args.length) throw new ArgumentIndexError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);
+  if (unavailablePartials[e.name]?.includes(argindex)) throw new ArgumentIndexError(`fdiff: invalid argument index ${argindex} of ${e.toString()}`);
   const i = argindex - 1;
   const a = at(e.args, i);
   if (e instanceof Fn && e.name === 'abs') return fn('sign', [a]);

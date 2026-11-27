@@ -19,6 +19,7 @@ const K = QQ.algebraicField(sqrt(2)) as AlgebraicField;
 describe('AlgebraicField', () => {
   it('names and elements', () => {
     expect([String(K), String(ZZ.algebraicField(sqrt(2))), String(QQ.algebraicField(sqrt(2), sqrt(3))), String(K.algebraicField(sqrt(3)))]).toEqual(['QQ<sqrt(2)>', 'QQ<sqrt(2)>', 'QQ<sqrt(2) + sqrt(3)>', 'QQ<sqrt(2) + sqrt(3)>']);
+    expect(String(QQ.algebraicField(new AlgebraicNumber(sqrt(2))))).toBe('QQ<sqrt(2)>');
     expect(String(K.new([1, 2]))).toBe('ANP([MPQ(1,1), MPQ(2,1)], [MPQ(1,1), MPQ(0,1), MPQ(-2,1)], QQ)');
     expect(() => new AlgebraicField(ZZ, sqrt(2))).toThrow(DomainError);
     expect(String(new AlgebraicField(QQ, new AlgebraicNumber(sqrt(2))))).toBe('QQ<sqrt(2)>');

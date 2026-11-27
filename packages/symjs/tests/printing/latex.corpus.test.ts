@@ -6,8 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Float, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerSet, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rebuild, symbols, sympifyMatrix, translate, xreplace, yn } from '../../src';
-import { at, pyStr, text } from '../sympy-str';
+import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpr, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rebuild, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
+import { asInstance, at, pyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.latex", () => {
   it("latex((2*tau)**Rational(7,2))", () => {
@@ -980,20 +980,33 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert latex(k.primes_above(19)[0]) == \
-  //           r"\left(19, \zeta^{2} + 5 \zeta + 1\right)"
-  //   => \left(19, \zeta^{2} + 5 \zeta + 1\right)
-  it.todo("test_latex_basic:217");
-  // the arguments do not type-check against the public API
-  //   assert latex(k.primes_above(19)[0], order='old') == \
-  //              r"\left(19, 1 + 5 \zeta + \zeta^{2}\right)"
-  //   => \left(19, 1 + 5 \zeta + \zeta^{2}\right)
-  it.todo("test_latex_basic:219");
-  // the arguments do not type-check against the public API
-  //   assert latex(k.primes_above(7)[0]) == r"\left(7\right)"
-  //   => \left(7\right)
-  it.todo("test_latex_basic:221");
+  it("test_latex_basic:217", () => {
+    const zeta = new Sym('zeta');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 19n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), asInstance(toCol([1n, 5n, 1n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1), {}))).toBe('\\left(19, \\zeta^{2} + 5 \\zeta + 1\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_basic:219", () => {
+    const zeta = new Sym('zeta');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 19n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), asInstance(toCol([1n, 5n, 1n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1), { order: 'old' }))).toBe('\\left(19, 1 + 5 \\zeta + \\zeta^{2}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_basic:221", () => {
+    const zeta = new Sym('zeta');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new PrimeIdeal(new Submodule(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), new DomainMatrix([[ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n }))], [ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(0n, 1n, { gcd: 1n })), ZZ.fromSympy(Rational.of(1n, 1n, { gcd: 1n }))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), 7n, asInstance(makeModElt(new PowerBasis(new AlgebraicField(QQ, new AlgebraicNumber(zeta, [1, 0], { minpoly: Poly.from(new Add([Rational.of(1n, 1n, { gcd: 1n }), new Pow(new Dummy('x', {}, 1000000), Rational.of(2n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(3n, 1n, { gcd: 1n })), new Pow(new Dummy('x', {}, 1000000), Rational.of(4n, 1n, { gcd: 1n })), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'zeta' }))), asInstance(toCol([0n, 0n, 0n, 0n]), DomainMatrix), 1n), PowerBasisElement), 4, 1), {}))).toBe('\\left(7\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_latex_basic:223", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -1169,7 +1182,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(And(x, y), { symbolNames: new Map([[x, 'x_i'], [y, 'y_i']]) }))).toBe('x_i \\wedge y_i');
+      expect(text(latex(And(x, y), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_i']]) }))).toBe('x_i \\wedge y_i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1178,7 +1191,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(And(x, y, z), { symbolNames: new Map([[x, 'x_i'], [y, 'y_i'], [z, 'z_i']]) }))).toBe('x_i \\wedge y_i \\wedge z_i');
+      expect(text(latex(And(x, y, z), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_i'], [z, 'z_i']]) }))).toBe('x_i \\wedge y_i \\wedge z_i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1187,7 +1200,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Or(x, y), { symbolNames: new Map([[x, 'x_i'], [y, 'y_i']]) }))).toBe('x_i \\vee y_i');
+      expect(text(latex(Or(x, y), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_i']]) }))).toBe('x_i \\vee y_i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1196,7 +1209,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Or(x, y, z), { symbolNames: new Map([[x, 'x_i'], [y, 'y_i'], [z, 'z_i']]) }))).toBe('x_i \\vee y_i \\vee z_i');
+      expect(text(latex(Or(x, y, z), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_i'], [z, 'z_i']]) }))).toBe('x_i \\vee y_i \\vee z_i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1205,7 +1218,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [z, x, y] = symbols('z x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Or(z, And(x, y)), { symbolNames: new Map([[x, 'x_i'], [y, 'y_i'], [z, 'z_i']]) }))).toBe('z_i \\vee \\left(x_i \\wedge y_i\\right)');
+      expect(text(latex(Or(z, And(x, y)), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_i'], [z, 'z_i']]) }))).toBe('z_i \\vee \\left(x_i \\wedge y_i\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1214,7 +1227,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(Implies(x, y), { symbolNames: new Map([[x, 'x_i'], [y, 'y_i']]) }))).toBe('x_i \\Rightarrow y_i');
+      expect(text(latex(Implies(x, y), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_i']]) }))).toBe('x_i \\Rightarrow y_i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -5878,16 +5891,24 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert latex(d) == \
-  //           r'\left\{ 1 : 1, \  x : 3, \  x^{2} : 2, \  x^{3} : 4\right\}'
-  //   => \left\{ 1 : 1, \  x : 3, \  x^{2} : 2, \  x^{3} : 4\right\}
-  it.todo("test_latex_dict:1435");
-  // the arguments do not type-check against the public API
-  //   assert latex(D) == \
-  //           r'\left\{ 1 : 1, \  x : 3, \  x^{2} : 2, \  x^{3} : 4\right\}'
-  //   => \left\{ 1 : 1, \  x : 3, \  x^{2} : 2, \  x^{3} : 4\right\}
-  it.todo("test_latex_dict:1438");
+  it("test_latex_dict:1435", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Map<Expr, Rational>([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Rational.of(2n, 1n, { gcd: 1n })], [x, Rational.of(3n, 1n, { gcd: 1n })], [new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), Rational.of(4n, 1n, { gcd: 1n })]]), {}))).toBe('\\left\\{ 1 : 1, \\  x : 3, \\  x^{2} : 2, \\  x^{3} : 4\\right\\}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_dict:1438", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Map<Expr, Rational>([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n })], [new Pow(x, Rational.of(2n, 1n, { gcd: 1n })), Rational.of(2n, 1n, { gcd: 1n })], [x, Rational.of(3n, 1n, { gcd: 1n })], [new Pow(x, Rational.of(3n, 1n, { gcd: 1n })), Rational.of(4n, 1n, { gcd: 1n })]]), {}))).toBe('\\left\\{ 1 : 1, \\  x : 3, \\  x^{2} : 2, \\  x^{3} : 4\\right\\}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_latex_list:1444", () => {
     const [omega1, a, alpha] = symbols('omega1 a alpha');
     const unicode = pprintUseUnicode(false);
@@ -7309,10 +7330,11 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: latex(x*y, method="garbage"))
-  //   => None
-  it.todo("test_settings:1790");
+  it("test_settings:1790", () => {
+    const [x, y] = symbols('x y');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => latex(new Mul([x, y]), { method: 'garbage' })).toThrow(TypeError);
+  });
   it("test_latex_numbers:1794", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -7666,7 +7688,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Add([x, y]), { symbolNames: new Map([[x, 'x_i'], [y, 'y_j']]) }))).toBe('x_i + y_j');
+      expect(text(latex(new Add([x, y]), { symbolNames: new Map<Sym, string>([[x, 'x_i'], [y, 'y_j']]) }))).toBe('x_i + y_j');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -8204,7 +8226,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_categories:2030", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new DiagramGrid(Diagram(new Map([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))), {}))).toBe('\\begin{array}{cc}\nA & B \\\\\n & C \n\\end{array}');
+      expect(text(latex(new DiagramGrid(Diagram(new Map<NamedMorphism, SetExpr>([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))), {}))).toBe('\\begin{array}{cc}\nA & B \\\\\n & C \n\\end{array}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10601,7 +10623,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3,j,k=2,l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3,j,k=2,l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10619,7 +10641,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2,l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2,l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10628,7 +10650,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2}{}_{l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2}{}_{l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10637,7 +10659,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3,j}{}_{k=2,l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), Rational.of(3n, 1n, { gcd: 1n })], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), Rational.of(2n, 1n, { gcd: 1n })]])), {}))).toBe('K{}^{i=3,j}{}_{k=2,l}');
     } finally {
       pprintUseUnicode(unicode);
     }

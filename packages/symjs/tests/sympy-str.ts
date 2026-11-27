@@ -12,7 +12,24 @@
  */
 
 import * as sj from '../src';
-export { cast as asInstance } from '../src/core/guard';
+
+/** The value as an instance of a class (a generated test narrows a broadly typed result to its runtime class). */
+export function asInstance<T>(v: unknown, cls: { readonly prototype: T }): T {
+  if (!isInstanceOf(v, cls)) throw new TypeError(`asInstance: the value is not an instance of ${String(Reflect.get(cls, 'name'))}`);
+  return v;
+}
+
+const isInstanceOf = <T>(v: unknown, cls: { readonly prototype: T }): v is T => typeof cls === 'function' && v instanceof cls;
+
+/** The array members of a type (a result typed as an array or an absent result). */
+type ItemsOf<T> = [Extract<T, readonly unknown[]>] extends [never] ? readonly unknown[] : Extract<T, readonly unknown[]>;
+const isItems = <T>(v: T): v is T & ItemsOf<T> => Array.isArray(v);
+
+/** The value as an array (a generated test narrows a result typed as an array or an absent result). */
+export function asItems<T>(v: T): ItemsOf<T> {
+  if (!isItems(v)) throw new TypeError('asItems: the value is not an array');
+  return v;
+}
 
 /** Python math.isclose with its default tolerances for real numeric leaves. */
 export function pyIsClose(x: sj.Expr, y: sj.Expr): boolean {
@@ -97,6 +114,15 @@ export function at(items: readonly unknown[], index: number): unknown {
   const v = items[index];
   if (v === undefined) throw new RangeError(`at: no item ${index}`);
   return v;
+}
+
+/** Python's AttributeError on reading an attribute: the property is absent, or reading it throws. */
+export function attributeAbsent(v: unknown, name: string): boolean {
+  try {
+    return Reflect.get(Object(v), name) === undefined;
+  } catch {
+    return true;
+  }
 }
 
 /** Python's str() of a result: a string is itself, anything else prints like sympyStr. */

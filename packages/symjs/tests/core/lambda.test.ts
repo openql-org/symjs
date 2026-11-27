@@ -11,6 +11,17 @@ import { Expr, NoMatch, latex, parse, sstr, symbols } from '../../src';
 const [x, y] = symbols('x y');
 
 describe('small core nodes', () => {
+  it('rejects a signature that is not symbols and tuples of symbols, as SymPy BadSignatureError', () => {
+    const tuple = (...items: Expr[]) => sj.Tuple(...items);
+    expect(() => sj.Lambda(sj.Rational.of(1), x)).toThrow(sj.BadSignatureError);
+    expect(() => sj.Lambda([x, x], sj.add(x, 2))).toThrow(sj.BadSignatureError);
+    expect(() => sj.Lambda([tuple(x, x), y], x)).toThrow(sj.BadSignatureError);
+    expect(() => sj.Lambda([tuple(y, sj.Rational.of(1)), sj.Rational.of(2)], x)).toThrow(TypeError);
+    expect(sj.Lambda([tuple(x, y)], sj.add(x, y)).call(tuple(sj.Rational.of(1), sj.Rational.of(2))).toString()).toBe('3');
+    expect(sj.Lambda(new sj.IndexedBase('A').at(x), x).toString()).toBe('Lambda(A[x], x)');
+    expect(() => sj.Lambda([x, y], sj.add(x, y)).call(1, 2, 3)).toThrow(sj.BadArgumentsError);
+    expect(() => sj.Lambda([x, y], sj.add(x, y)).call(1)).toThrow(TypeError);
+  });
   it('prints Lambda and checks the number of arguments', () => {
     const f = sj.Lambda([x, y], sj.add(x, y));
     expect(sj.latex(f)).toBe('\\left( \\left( x, \\  y\\right) \\mapsto x + y \\right)');

@@ -41,6 +41,12 @@ export class Program {
   private readonly symbols = new Map<string, { token: string; name: string; assume: Record<string, boolean> }>();
   private indent = '';
 
+  /**
+   * `narrow` names the exported class to check a library value against (its runtime class), or `[]`
+   * for an array; `typeName` gives the type shared by values (the items of a map literal).
+   */
+  constructor(private readonly options: { narrow?: (n: Node) => string | undefined; typeName?: (values: unknown[]) => string | undefined } = {}) {}
+
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
     if (v instanceof Negated) return this.count(v.inner, seen);
@@ -111,7 +117,14 @@ export class Program {
     }
     if (typeof v === 'string') return quote(v);
     if (Array.isArray(v)) return `[${v.map((x) => this.expr(x)).join(', ')}]`;
-    if (v instanceof Map) return `new Map(${v.size ? `[${[...v].map(([a, b]) => `[${this.expr(a)}, ${this.expr(b)}]`).join(', ')}]` : ''})`;
+    if (v instanceof Map) {
+      // TypeScript infers a map's key and value types from its first entry: items of several classes are typed
+      const k = v.size > 1 ? this.options.typeName?.([...v.keys()]) : undefined;
+      const x = k !== undefined ? this.options.typeName?.([...v.values()]) : undefined;
+      const type = (t: string): string => (['number', 'bigint', 'string', 'boolean'].includes(t) ? t : this.ref('index', t));
+      const types = k !== undefined && x !== undefined ? `<${type(k)}, ${type(x)}>` : '';
+      return `new Map${types}(${v.size ? `[${[...v].map(([a, b]) => `[${this.expr(a)}, ${this.expr(b)}]`).join(', ')}]` : ''})`;
+    }
     if (v instanceof Set) return `new Set(${v.size ? `[${[...v].map((a) => this.expr(a)).join(', ')}]` : ''})`;
     if (typeof v === 'function') {
       const info = callbackInfo(v);
@@ -143,6 +156,17 @@ export class Program {
       text = this.nodeText(n);
     } finally {
       this.active.delete(n);
+    }
+    // a value typed more broadly than its class (an Expr that is a Sum) is checked against its class
+    // (a static method of an exported class, Rational.of or Poly.from, is typed precisely)
+    const narrow = (n.k === 'call' || n.k === 'get' || (n.k === 'method' && n.obj.k !== 'ref')) && this.construction(n) === undefined;
+    const cls = narrow ? this.options.narrow?.(n) : undefined;
+    if (cls === '[]') {
+      this.helpers.add('asItems');
+      text = `asItems(${text})`;
+    } else if (cls !== undefined) {
+      this.helpers.add('asInstance');
+      text = `asInstance(${text}, ${this.ref('index', cls)})`;
     }
     if ((this.uses.get(n) ?? 0) > 1 && n.k !== 'get') {
       const name = `v${++this.counter}`;
@@ -276,7 +300,7 @@ export class Program {
     const body = info.bodies[0];
     const names = Array.from({ length: info.params }, (_, i) => `p${i}`);
     this.params.set(info, names);
-    if (body === undefined) return `(${names.join(', ')}) => undefined`;
+    if (body === undefined) return `(${names.map((n) => `_${n}`).join(', ')}) => undefined`;
     const saved = this.indent;
     const savedLines = this.lines.length;
     this.indent += '  ';
@@ -285,8 +309,11 @@ export class Program {
     const result = this.expr(body.result);
     const inner = this.lines.splice(savedLines);
     this.indent = saved;
-    if (!inner.length) return `(${names.join(', ')}) => ${result.startsWith('{') ? `(${result})` : result}`;
-    return `(${names.join(', ')}) => {\n${inner.join('\n')}\n${saved}  return ${result};\n${saved}}`;
+    // a parameter the body does not read is marked unused
+    const text = [result, ...inner].join('\n');
+    const params = names.map((n) => (new RegExp(`\\b${n}\\b`).test(text) ? n : `_${n}`)).join(', ');
+    if (!inner.length) return `(${params}) => ${result.startsWith('{') ? `(${result})` : result}`;
+    return `(${params}) => {\n${inner.join('\n')}\n${saved}  return ${result};\n${saved}}`;
   }
 }
 

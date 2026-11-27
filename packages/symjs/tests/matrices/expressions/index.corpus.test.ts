@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, BlockMatrix, DiagMatrix, Dummy, ElementwiseApplyFunction, HadamardPower, HadamardProduct, Identity, KroneckerDelta, Lambda, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, OneMatrix, Pow, Rational, Sum, Sym, Trace, Transpose, Tuple, doit, dummyEq, fn, fromIndexSummation, pprintUseUnicode, symbols } from '../../../src';
-import { pyStr, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("sympy/matrices/expressions/tests/test_derivatives.py", () => {
   it("test_matrix_derivative_by_scalar:67", () => {
@@ -417,14 +417,14 @@ describe("sympy/matrices/expressions/tests/test_derivatives.py", () => {
     const k = new Sym('k');
     expect(sympyStr(MatMul(Transpose(new MatrixSymbol('a', k, Rational.of(1n, 1n, { gcd: 1n }))), HadamardProduct(new MatrixSymbol('A', k, k), new MatrixSymbol('B', k, k), new MatrixSymbol('X', k, k)), new MatrixSymbol('b', k, Rational.of(1n, 1n, { gcd: 1n }))).diff(new MatrixSymbol('X', k, k)))).toBe('HadamardProduct(a*b.T, A, B)');
   });
-  // the arguments do not type-check against the public API
-  //   assert expr.diff(x).doit() == 2*DiagMatrix(x)
-  //   => 2*DiagMatrix(x)
-  it.todo("test_derivatives_of_hadamard_expressions:465");
-  // the arguments do not type-check against the public API
-  //   assert expr.diff(x).doit() == 2*DiagMatrix(x)
-  //   => 2*DiagMatrix(x)
-  it.todo("test_derivatives_of_hadamard_expressions:468");
+  it("test_derivatives_of_hadamard_expressions:465", () => {
+    const k = new Sym('k');
+    expect(sympyStr(asInstance(asInstance(MatMul(Rational.of(2n, 1n, { gcd: 1n }), asInstance(DiagMatrix(new MatrixSymbol('x', k, Rational.of(1n, 1n, { gcd: 1n }))), DiagMatrix)), MatMul).doit(), MatMul))).toBe('2*DiagMatrix(x)');
+  });
+  it("test_derivatives_of_hadamard_expressions:468", () => {
+    const k = new Sym('k');
+    expect(sympyStr(asInstance(asInstance(MatMul(Rational.of(2n, 1n, { gcd: 1n }), asInstance(DiagMatrix(new MatrixSymbol('x', k, Rational.of(1n, 1n, { gcd: 1n }))), DiagMatrix)), MatMul).doit(), MatMul))).toBe('2*DiagMatrix(x)');
+  });
   it("test_derivatives_of_hadamard_expressions:471", () => {
     const k = new Sym('k');
     expect(sympyStr(HadamardPower(new MatrixSymbol('x', k, Rational.of(1n, 1n, { gcd: 1n })), Rational.of(1n, 2n, { gcd: 1n })).diff(new MatrixSymbol('x', k, Rational.of(1n, 1n, { gcd: 1n }))))).toBe('(1/2)*DiagMatrix(HadamardPower(x, -1/2))');
@@ -447,14 +447,12 @@ describe("sympy/matrices/expressions/tests/test_indexing.py", () => {
     const j = new Sym('j', { integer: true });
     expect(sympyStr(MatAdd(new MatrixSymbol('X', l, m), new MatrixSymbol('Y', l, m)).at(i, j))).toBe('X[i, j] + Y[i, j]');
   });
-  // the arguments do not type-check against the public API
-  //   assert (A*y)[0, 0] == A[0, 0]*y[0, 0] + A[0, 1]*y[1, 0]
-  //   => A[0, 0]*x[0, 0] + A[0, 1]*x[1, 0]
-  it.todo("test_mul_index:49");
-  // the arguments do not type-check against the public API
-  //   assert (A*B).as_mutable() == (A.as_mutable() * B.as_mutable())
-  //   => Matrix([[A[0, 0]*B[0, 0] + A[0, 1]*B[1, 0], A[0, 0]*B[0, 1] + A[0, 1]*B[1, 1]], [A[1, 0]*B[0, 0] + A[1, 1]*B[1, 0], A[1, 0]*B[0, 1] + A[1, 1]*B[1, 1]]])
-  it.todo("test_mul_index:50");
+  it("test_mul_index:49", () => {
+    expect(sympyStr(asInstance(asInstance(MatMul(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('x', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }))), MatMul).at(0, 0), Add))).toBe('A[0, 0]*x[0, 0] + A[0, 1]*x[1, 0]');
+  });
+  it("test_mul_index:50", () => {
+    expect(sympyStr(asInstance(asInstance(MatMul(new MatrixSymbol('A', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })), new MatrixSymbol('B', Rational.of(2n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))), MatMul).asMutable(), Matrix))).toBe('Matrix([[A[0, 0]*B[0, 0] + A[0, 1]*B[1, 0], A[0, 0]*B[0, 1] + A[0, 1]*B[1, 1]], [A[1, 0]*B[0, 0] + A[1, 1]*B[1, 0], A[1, 0]*B[0, 1] + A[1, 1]*B[1, 1]]])');
+  });
   it("test_mul_index:56", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });

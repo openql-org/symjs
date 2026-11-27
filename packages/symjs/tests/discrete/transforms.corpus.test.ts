@@ -93,10 +93,11 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_fft_ifft:25", () => {
     expect(sympyStr(fft([new Add([Rational.of(9n, 4n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), I])]), new Mul([Rational.of(-7n, 4n, { gcd: 1n }), I]), new Add([Rational.of(3n, 4n, { gcd: 1n }), I]), new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(-1n, 4n, { gcd: 1n }), I])])]))).toBe('[1 + 2*I, 3 + 4*I, 5 + 6*I, 0]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: fft(x))
-  //   => None
-  it.todo("test_fft_ifft:28");
+  it("test_fft_ifft:28", () => {
+    const x = new Sym('x', { real: true });
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => fft(x)).toThrow(TypeError);
+  });
   it("test_fft_ifft:29", () => {
     const x = new Sym('x', { real: true });
     expect(() => ifft([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])])).toThrow(RangeError);
@@ -107,10 +108,11 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_ntt_intt:47", () => {
     expect(sympyStr(intt([15, 801133602, 738493201, 334102277, 998244350, 849020224, 259751156, 12232587], 998244353))).toBe('[0, 1, 2, 3, 4, 5, 0, 0]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: ntt(x, p))
-  //   => None
-  it.todo("test_ntt_intt:52");
+  it("test_ntt_intt:52", () => {
+    const x = new Sym('x', { integer: true });
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => ntt(x, 998244353)).toThrow(TypeError);
+  });
   it("test_ntt_intt:53", () => {
     const x = new Sym('x', { integer: true });
     expect(() => intt([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])], 998244353)).toThrow(RangeError);
@@ -142,10 +144,11 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_fwht_ifwht:76", () => {
     expect(sympyStr(fwht([new Add([Rational.of(533n, 672n, { gcd: 1n }), new Mul([Rational.of(3n, 2n, { gcd: 1n }), I])]), new Add([Rational.of(23n, 224n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I])]), Rational.of(1n, 672n, { gcd: 1n }), new Add([Rational.of(107n, 224n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])]), new Add([Rational.of(155n, 672n, { gcd: 1n }), new Mul([Rational.of(3n, 2n, { gcd: 1n }), I])]), new Add([Rational.of(-103n, 224n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), I])]), Rational.of(-377n, 672n, { gcd: 1n }), new Add([Rational.of(-19n, 224n, { gcd: 1n }), new Mul([Rational.of(-1n, 1n, { gcd: 1n }), I])])]))).toBe('[1/2 + 2*I, 3/7 + 4*I, 5/6 + 6*I, 7/3, 9/4, 0, 0, 0]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: fwht(x))
-  //   => None
-  it.todo("test_fwht_ifwht:80");
+  it("test_fwht_ifwht:80", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => fwht(x)).toThrow(TypeError);
+  });
   it("test_fwht_ifwht:88", () => {
     const x = new Sym('x');
     expect(sympyStr(ifwht([x, new Mul([Rational.of(2n, 1n, { gcd: 1n }), x]), new Mul([Rational.of(3n, 1n, { gcd: 1n }), new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([Rational.of(4n, 1n, { gcd: 1n }), new Pow(x, Rational.of(3n, 1n, { gcd: 1n }))])]))).toBe('[x**3 + 3*x**2/4 + 3*x/4, -x**3 + 3*x**2/4 - x/4, -x**3 - 3*x**2/4 + 3*x/4, x**3 - 3*x**2/4 - x/4]');
@@ -221,12 +224,14 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_mobius_transform:151", () => {
     expect(sympyStr(inverseMobiusTransform([Rational.of(1873n, 168n, { gcd: 1n }), Rational.of(69n, 7n, { gcd: 1n }), Rational.of(77n, 8n, { gcd: 1n }), 9], { subset: false }))).toBe('[2/3, 6/7, 5/8, 9]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: mobius_transform(x, subset=True))
-  //   => None
-  it.todo("test_mobius_transform:153");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: inverse_mobius_transform(y, subset=False))
-  //   => None
-  it.todo("test_mobius_transform:154");
+  it("test_mobius_transform:153", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => mobiusTransform(x, { subset: true })).toThrow(TypeError);
+  });
+  it("test_mobius_transform:154", () => {
+    const y = new Sym('y');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => inverseMobiusTransform(y, { subset: false })).toThrow(TypeError);
+  });
 });

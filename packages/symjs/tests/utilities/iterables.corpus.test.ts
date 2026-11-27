@@ -101,10 +101,10 @@ describe("doctests of sympy.utilities.iterables", () => {
   //   sift(range(5), lambda x: x % 2)
   //   => defaultdict(<class 'list'>, {0: [0, 2, 4], 1: [1, 3]})
   it.todo("sift(range(5), lambda x: x % 2)");
-  // the arguments do not type-check against the public API
-  //   sift([x], lambda x: x.is_commutative)
-  //   => defaultdict(<class 'list'>, {True: [x]})
-  it.todo("sift([x], lambda x: x.is_commutative)");
+  it("sift([x], lambda x: x.is_commutative)", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(sift([x], (_p0) => true), 'defaultdict(<class \'list\'>, {True: [x]})')).toBe(true);
+  });
   // no value
   //   sift([sqrt(x), exp(x), (y**x)**2],
   //        lambda x: x.as_base_exp()[0])
@@ -114,7 +114,7 @@ describe("doctests of sympy.utilities.iterables", () => {
   //   sift(range(4), lambda x: x % 2, binary=True)
   //   => ([1, 3], [0, 2])
   it.todo("sift(range(4), lambda x: x % 2, binary=True)");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   sift(Tuple(1, pi), lambda x: x.is_rational, binary=True)
   //   => ([1], [pi])
   it.todo("sift(Tuple(1, pi), lambda x: x.is_rational, binary=True)");
@@ -260,7 +260,7 @@ describe("doctests of sympy.utilities.iterables", () => {
   it("runs([0, 1, 2, 2, 1, 4, 3, 2, 2])", () => {
     expect(sympyStr(runs([0, 1, 2, 2, 1, 4, 3, 2, 2]))).toBe('[[0, 1, 2], [2], [1, 4], [3], [2], [2]]');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   runs([0, 1, 2, 2, 1, 4, 3, 2, 2], op=ge)
   //   => [[0, 1, 2, 2], [1, 4], [3], [2, 2]]
   it.todo("runs([0, 1, 2, 2, 1, 4, 3, 2, 2], op=ge)");

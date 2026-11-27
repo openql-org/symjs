@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Array, ImmutableSparseNDimArray, Matrix, Mul, MutableDenseNDimArray, MutableSparseMatrix, MutableSparseNDimArray, Pow, Rational, Sym, diff, fn, mul, pprintUseUnicode, simplify, slice, symbols } from '../../src';
-import { pyItems, pyLen, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, pyItems, pyLen, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.tensor.array.dense_ndim_array", () => {
   it("a[0, 0]", () => {
@@ -38,7 +38,7 @@ describe("doctests of sympy.tensor.array.dense_ndim_array", () => {
   });
   it("a[i, j].subs({i: 1, j: 1})", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map([[i, 1], [j, 1]])))).toBe('3');
+    expect(sympyStr(Array([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 1], [j, 1]])))).toBe('3');
   });
 });
 
@@ -126,7 +126,7 @@ describe("doctests of sympy.tensor.array.sparse_ndim_array", () => {
   });
   it("a[i, j].subs({i: 0, j: 0})", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map([[i, 0], [j, 0]])))).toBe('0');
+    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(0n, 1n, { gcd: 1n }), Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 0], [j, 0]])))).toBe('0');
   });
 });
 
@@ -891,10 +891,10 @@ describe("sympy/tensor/array/tests/test_ndim_array.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(simplify(Array([new Mul([new Pow(new Add([new Mul([x, new Pow(fn('cos', [y], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))]), new Mul([x, new Pow(fn('sin', [y], { evaluate: false }), Rational.of(2n, 1n, { gcd: 1n }))])]), Rational.of(-1n, 1n, { gcd: 1n })), new Add([x, new Pow(x, Rational.of(2n, 1n, { gcd: 1n }))])]), new Mul([Rational.of(2n, 1n, { gcd: 1n }), fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })])], [2]), { inverse: false, rational: false, doit: true }))).toBe('[x + 1, sin(2*x)]');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: A - B)
-  //   => None
-  it.todo("test_issue_20222:58");
+  it("test_issue_20222:58", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(Array([Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })], [2, 2]), Array).sub(Matrix.of([[Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n })], [Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })]]))).toThrow(TypeError);
+  });
   it("test_issue_17851:65", () => {
     expect(sympyMatches(Array([], [0]).shape, '(0,)')).toBe(true);
   });

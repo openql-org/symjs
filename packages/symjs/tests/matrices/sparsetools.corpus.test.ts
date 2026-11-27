@@ -32,26 +32,26 @@ describe("doctests of sympy.matrices.sparsetools", () => {
 });
 
 describe("sympy/matrices/tests/test_sparsetools.py", () => {
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: banded())
-  //   => None
-  it.todo("test_banded:46");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: banded(1))
-  //   => None
-  it.todo("test_banded:47");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: banded(1, 2))
-  //   => None
-  it.todo("test_banded:48");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: banded(1, 2, 3))
-  //   => None
-  it.todo("test_banded:49");
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: banded(1, 2, 3, 4))
-  //   => None
-  it.todo("test_banded:50");
+  it.fails("test_banded:46", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => banded()).toThrow(TypeError);
+  });
+  it("test_banded:47", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => banded(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_banded:48", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => banded(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_banded:49", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => banded(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
+  it("test_banded:50", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => banded(Rational.of(1n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_banded:51", () => {
     expect(() => banded(new Map([[0, [1, 2]]]), { rows: Rational.of(1n, 1n, { gcd: 1n }) })).toThrow(RangeError);
   });
@@ -71,7 +71,7 @@ describe("sympy/matrices/tests/test_sparsetools.py", () => {
     expect(sympyStr(banded(Rational.of(2n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), new Map()))).toBe('Matrix([[0, 0, 0, 0], [0, 0, 0, 0]])');
   });
   it("test_banded:59", () => {
-    expect(sympyStr(banded(new Map([[0, 0], [1, 0]])))).toBe('Matrix(0, 0, [])');
+    expect(sympyStr(banded(new Map<number, number>([[0, 0], [1, 0]])))).toBe('Matrix(0, 0, [])');
   });
   it("test_banded:60", () => {
     expect(sympyStr(banded(new Map([[0, Matrix.of([[Rational.of(1n, 1n, { gcd: 1n })], [Rational.of(2n, 1n, { gcd: 1n })]])]])))).toBe('Matrix([[1], [2]])');
@@ -83,7 +83,7 @@ describe("sympy/matrices/tests/test_sparsetools.py", () => {
     expect(sympyStr(banded(new Map([[1, [1, 2, 3]], [-1, [4, 5, 6]]])))).toBe('Matrix([[0, 1, 0, 0], [4, 0, 2, 0], [0, 5, 0, 3], [0, 0, 6, 0]])');
   });
   it("test_banded:68", () => {
-    expect(sympyStr(banded(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), new Map([[-1, 1], [0, 2], [1, 3]])))).toBe('Matrix([[2, 3, 0, 0], [1, 2, 3, 0], [0, 1, 2, 3]])');
+    expect(sympyStr(banded(Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }), new Map<number, number>([[-1, 1], [0, 2], [1, 3]])))).toBe('Matrix([[2, 3, 0, 0], [1, 2, 3, 0], [0, 1, 2, 3]])');
   });
   // a function that did not come from the library
   //   assert banded(5, {0: s, 2: s}) == \

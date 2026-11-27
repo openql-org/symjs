@@ -824,10 +824,11 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
   it("test_issue_5933:459", () => {
     expect(sympyStr(Gt(Rational.of(1n, 1n, { gcd: 1n }), new Float(1e-12)))).toBe('True');
   });
-  // the error class AttributeError is not public
-  //   raises(AttributeError, lambda: collect(a*b + b*a, a))
-  //   => None
-  it.todo("test_issue_14608:465");
+  it("test_issue_14608:465", () => {
+    const a = new Sym('a', { commutative: false });
+    const b = new Sym('b', { commutative: false });
+    expect(() => collect(new Add([new Mul([a, b]), new Mul([b, a])]), a)).toThrow(TypeError);
+  });
   it("test_issue_14608:466", () => {
     const [x, y] = symbols('x y');
     const a = new Sym('a', { commutative: false });

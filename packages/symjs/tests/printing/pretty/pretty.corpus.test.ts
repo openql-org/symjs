@@ -399,10 +399,10 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: pretty(I, imaginary_unit=I))
-  //   => None
-  it.todo("test_imaginary_unit:7712");
+  it.fails("test_imaginary_unit:7712", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => pretty(I, { imaginaryUnit: I })).toThrow(TypeError);
+  });
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: pretty(I, imaginary_unit="kkk"))
   //   => None

@@ -28,6 +28,113 @@ export class SympifyError extends TypeError {
 }
 
 /**
+ * Assumptions that contradict each other, such as a symbol that is both real and imaginary
+ * (SymPy InconsistentAssumptions).
+ *
+ * @see SymPy `sympy.core.facts.InconsistentAssumptions`
+ */
+export class InconsistentAssumptions extends RangeError {
+  /**
+   * Creates an `InconsistentAssumptions` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'InconsistentAssumptions';
+  }
+}
+
+/**
+ * A Lambda signature that is not made of symbols and tuples of symbols, or that repeats a symbol
+ * (SymPy BadSignatureError).
+ *
+ * @see SymPy `sympy.core.function.BadSignatureError`
+ */
+export class BadSignatureError extends TypeError {
+  /**
+   * Creates a `BadSignatureError` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'BadSignatureError';
+  }
+}
+
+/**
+ * An argument index outside the arguments a function can be differentiated in
+ * (SymPy ArgumentIndexError).
+ *
+ * @see SymPy `sympy.core.function.ArgumentIndexError`
+ */
+export class ArgumentIndexError extends RangeError {
+  /**
+   * Creates an `ArgumentIndexError` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'ArgumentIndexError';
+  }
+}
+
+/**
+ * An indexed object used with the wrong number of indices, or without indices
+ * (SymPy IndexException).
+ *
+ * @see SymPy `sympy.tensor.indexed.IndexException`
+ */
+export class IndexException extends Error {
+  /**
+   * Creates an `IndexException` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'IndexException';
+  }
+}
+
+/**
+ * A Lambda called with arguments that do not match its signature (SymPy BadArgumentsError).
+ *
+ * @see SymPy `sympy.core.function.BadArgumentsError`
+ */
+export class BadArgumentsError extends TypeError {
+  /**
+   * Creates a `BadArgumentsError` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'BadArgumentsError';
+  }
+}
+
+/**
+ * A polynomial system that a solver cannot handle, such as one with infinitely many solutions
+ * (SymPy SolveFailed).
+ *
+ * @see SymPy `sympy.solvers.polysys.SolveFailed`
+ */
+export class SolveFailed extends Error {
+  /**
+   * Creates a `SolveFailed` error.
+   *
+   * @param message - The diagnostic message.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'SolveFailed';
+  }
+}
+
+/**
  * A series or limit computation met a pole (SymPy PoleError).
  *
  * @see SymPy `sympy.core.function.PoleError`

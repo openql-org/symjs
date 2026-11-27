@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DiagMatrix, DiagonalMatrix, DiagonalOf, Identity, KroneckerDelta, MatMul, Matrix, MatrixElement, MatrixSymbol, Mul, Q, Rational, S, Sym, Transpose, ask, diagonalizeVector, subs, symbols } from '../../../src';
-import { sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, asItems, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.matrices.expressions.diagonal", () => {
   it("D[1, 2]", () => {
@@ -74,15 +74,15 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   });
   it("test_DiagonalMatrix:33", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(subs(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), i, j)]), new Map([[i, Rational.of(0n, 1n, { gcd: 1n })], [j, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('x[0, 0]');
+    expect(sympyStr(subs(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), i, j)]), new Map<Sym, Rational>([[i, Rational.of(0n, 1n, { gcd: 1n })], [j, Rational.of(0n, 1n, { gcd: 1n })]])))).toBe('x[0, 0]');
   });
   it("test_DiagonalMatrix:34", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(subs(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), i, j)]), new Map([[i, Rational.of(0n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('0');
+    expect(sympyStr(subs(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), i, j)]), new Map<Sym, Rational>([[i, Rational.of(0n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('0');
   });
   it("test_DiagonalMatrix:35", () => {
     const [i, j] = symbols('i j');
-    expect(sympyStr(subs(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), i, j)]), new Map([[i, Rational.of(1n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x[1, 1]');
+    expect(sympyStr(subs(new Mul([KroneckerDelta(i, j), MatrixElement(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n })), i, j)]), new Map<Sym, Rational>([[i, Rational.of(1n, 1n, { gcd: 1n })], [j, Rational.of(1n, 1n, { gcd: 1n })]])))).toBe('x[1, 1]');
   });
   it("test_DiagonalMatrix:36", () => {
     const n = new Sym('n');
@@ -138,12 +138,9 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(DiagonalMatrix(new MatrixSymbol('x', n, m)).at(m, 4))).not.toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert (
-  //           DiagonalMatrix(MatrixSymbol('x', 3, 4))*
-  //           DiagonalMatrix(MatrixSymbol('x', 4, 2))).shape == (3, 2)
-  //   => (3, 2)
-  it.todo("test_DiagonalMatrix:65");
+  it("test_DiagonalMatrix:65", () => {
+    expect(sympyMatches(asItems(asInstance(MatMul(asInstance(DiagonalMatrix(new MatrixSymbol('x', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n }))), DiagonalMatrix), asInstance(DiagonalMatrix(new MatrixSymbol('x', Rational.of(4n, 1n, { gcd: 1n }), Rational.of(2n, 1n, { gcd: 1n }))), DiagonalMatrix)), MatMul).shape), '(3, 2)')).toBe(true);
+  });
   it("test_DiagonalOf:73", () => {
     const n = new Sym('n');
     expect(sympyStr([n, S.One], 't')).toBe('(n, 1)');

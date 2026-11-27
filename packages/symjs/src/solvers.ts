@@ -146,6 +146,7 @@ export {
   solvePolySystem,
   solveTriangulated,
 } from './solvers/polysys';
+export { SolveFailed } from './core/errors';
 export {
 } from './solvers/recurr';
 

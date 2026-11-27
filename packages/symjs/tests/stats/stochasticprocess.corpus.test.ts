@@ -16,10 +16,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const X = new Sym('X');
     expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(X, {}).at(Rational.of(0n, 1n, { gcd: 1n })), new StochasticPSpace([X, new DiscreteMarkovChainNode([X, Range.of(Rational.of(0n, 1n, { gcd: 1n }), new Dummy('n', { integer: true, nonnegative: true }, 1000000), Rational.of(1n, 1n, { gcd: 1n })), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]), new UnspecifiedDistribution()]))))).toBe('Expectation(X[0])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: DiscreteMarkovChain(1))
-  //   => None
-  it.todo("test_DiscreteMarkovChain:49");
+  it("test_DiscreteMarkovChain:49", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => DiscreteMarkovChain(Rational.of(1n, 1n, { gcd: 1n }))).toThrow(TypeError);
+  });
   it("test_DiscreteMarkovChain:50", () => {
     const X = new Sym('X');
     const t = new Sym('t', { positive: true, integer: true });
@@ -103,10 +103,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const Sunny = new Sym('Sunny', { real: true });
     expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(Rational.of(0n, 1n, { gcd: 1n })), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([Rainy, Cloudy, Sunny]), new MatrixSymbol('_T', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(3n, 1n, { gcd: 1n }))]), new UnspecifiedDistribution()]))))).toBe('Expectation(Y[0])');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: DiscreteMarkovChain("Y", {1: 1}))
-  //   => None
-  it.todo("test_DiscreteMarkovChain:83");
+  it("test_DiscreteMarkovChain:83", () => {
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => DiscreteMarkovChain('Y', new Map([[1, 1]]))).toThrow(TypeError);
+  });
   it("test_DiscreteMarkovChain:85", () => {
     const t = new Sym('t', { positive: true, integer: true });
     expect(sympyStr(fn('ceiling', [new Add([Rational.of(-1n, 2n, { gcd: 1n }), new Mul([Rational.of(1n, 2n, { gcd: 1n }), t])])]))).toBe('ceiling(t/2 - 1/2)');
@@ -156,10 +156,11 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   it("test_DiscreteMarkovChain:111", () => {
     expect(sympyStr(round(Float.fromPrec({ man: 2476979795053773n, exp: -51n }, 53), 2))).toBe('1.10');
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: DiscreteMarkovChain("Z", [0, 1, 2], symbols('M')))
-  //   => None
-  it.todo("test_DiscreteMarkovChain:114");
+  it("test_DiscreteMarkovChain:114", () => {
+    const M = new Sym('M');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => DiscreteMarkovChain('Z', [0, 1, 2], M)).toThrow(TypeError);
+  });
   it("test_DiscreteMarkovChain:115", () => {
     expect(() => DiscreteMarkovChain('Z', [0, 1, 2], new MatrixSymbol('T', Rational.of(3n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })))).toThrow(RangeError);
   });

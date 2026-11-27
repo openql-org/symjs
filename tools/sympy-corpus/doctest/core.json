@@ -1015,5 +1015,6 @@
 {"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":true},{"t":"Js","v":false}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_or([True, False])","expected":"True"},
 {"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":true},{"t":"Js","v":null}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_or([True, None])","expected":"True"},
 {"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":false}],"list":true}],"kwargs":{},"category":"core","module":"sympy.core.logic","src":"fuzzy_or([False, False])","expected":"False"},
-{"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":null}],"list":true}],"kwargs":{},"text":true,"category":"core","module":"sympy.core.logic","src":"print(fuzzy_or([False, None]))","expected":"None"}
+{"fn":"fuzzy_or","args":[{"t":"Tuple","items":[{"t":"Js","v":false},{"t":"Js","v":null}],"list":true}],"kwargs":{},"text":true,"category":"core","module":"sympy.core.logic","src":"print(fuzzy_or([False, None]))","expected":"None"},
+{"fn":".register_handlerclass","unsupportedArg":"AssocOpDispatcher","category":"core","module":"sympy.core.operations","src":"add.register_handlerclass((Add, NewAdd), NewAdd)","expected":"None"}
 ]

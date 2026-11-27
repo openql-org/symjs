@@ -20,7 +20,7 @@ export {
   permutationRepr,
   permutationStr,
 } from './permutations';
-export type { CycleArgs, PermutationInput, PermutationOptions, PermutationPrintOptions, RandomOptions } from './permutations';
+export type { CycleArgs, PermutationInput, PermutationInt, PermutationOptions, PermutationPrintOptions, RandomOptions } from './permutations';
 export { GrayCode, binToGray, getSubsetFromBitstring, grayToBin, graycodeSubsets, randomBitstring } from './graycode';
 export type { GrayCodeOptions } from './graycode';
 export { IntegerPartition, Partition, RGSEnum, RGSGeneralized, RGSRank, RGSUnrank, randomIntegerPartition } from './partitions';

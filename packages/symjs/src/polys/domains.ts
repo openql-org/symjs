@@ -34,6 +34,7 @@ import { RealElement, ComplexElement, MPContext } from './domains/mpelements';
 import { PythonMPQ } from './domains/pythonrational';
 import { GeneratorsError, UnificationFailed } from './polyerrors';
 import type { FreeModule } from './agca/modules';
+import type { AlgebraicNumber } from './numberfields';
 import type { ModuleImplementedIdeal } from './agca/ideals';
 import type { PolynomialRingBase } from './domains/oldpolynomialring';
 import type { QuotientRing } from './domains/quotientring';
@@ -168,7 +169,7 @@ export interface GeneratorDomain extends Domain {
 
 /** Hooks set by the modules of the domains that depend on heavier machinery (algebraic fields). @internal */
 export const domainHooks: {
-  algebraicField?: (K: Domain, exts: readonly ExprLike[]) => Domain;
+  algebraicField?: (K: Domain, exts: readonly (ExprLike | AlgebraicNumber)[]) => Domain;
   polynomialRing?: (K: Domain, gens: readonly Sym[]) => PolynomialRingBase;
   freeModule?: (K: Domain, rank: IntLike) => FreeModule;
   ideal?: (K: Domain, gens: readonly ExprLike[]) => ModuleImplementedIdeal;
@@ -573,7 +574,7 @@ export abstract class Domain {
    * @returns The extension field.
    * @see SymPy `sympy.polys.domains.domain.Domain.algebraic_field`
    */
-  algebraicField(...exts: ExprLike[]): Domain {
+  algebraicField(...exts: (ExprLike | AlgebraicNumber)[]): Domain {
     return defined(domainHooks.algebraicField, 'algebraic field module')(this, exts);
   }
   /**

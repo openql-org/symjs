@@ -203,6 +203,11 @@ it('solves polynomial objects in the requested order, correcting SymPy biquadrat
   expect(sj.solveGeneric([sj.Poly.from(parse('x-y+5')), sj.Poly.from(parse('x+y-3'))], [x,y]).map((r) => r.map(String))).toEqual([['-1','4']]);
   expect(() => sj.solveBiquadratic(sj.Poly.from(x), sj.Poly.from(y), [x])).toThrow(RangeError);
   expect(() => sj.solveBiquadratic(sj.Poly.from(parse('x**3')), sj.Poly.from(y), [x,y])).toThrow(RangeError);
+  // SymPy test_solve_biquadratic: a system with infinitely many solutions
+  for (const [f, g] of [['x*y - y', 'x**2 - x'], ['x*y - x', 'y**2 - y']] as const) {
+    expect(() => sj.solveBiquadratic(sj.Poly.from(parse(f), [x, y]), sj.Poly.from(parse(g), [x, y]), [x, y])).toThrow(sj.SolveFailed);
+  }
+  expect(sj.solveBiquadratic(sj.Poly.from(parse('x**2 + 1'), [x, y]), sj.Poly.from(parse('x**2 - 1'), [x, y]), [x, y])).toEqual([]);
 });
 it('preserves polynomial generators and coefficient domains while factoring systems', () => {
   const polys = P(['(a-1)*(x-2)', '(b-3)*(x-2)', 'c']).map((e) => sj.Poly.from(e, [x], {domain:'ZZ[a,b,c]'}));

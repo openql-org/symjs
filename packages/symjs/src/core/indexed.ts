@@ -13,6 +13,7 @@ import { at } from './guard';
 import { cast } from './guard';
 import { TupleNode } from './containers';
 import { NoMatch, isNoMatch } from './truth';
+import { IndexException } from './errors';
 import type { NoMatchResult } from './truth';
 
 /** An explicit N-dimensional array (tensor/ndimarray), recognised without importing it. */
@@ -38,10 +39,10 @@ export class Indexed extends ExtensionExpr {
    *
    * @param args - The indexed base followed by the subscripts.
    * @throws TypeError when the base is already indexed.
-   * @throws RangeError when no index is supplied.
+   * @throws IndexException when no index is supplied.
    */
   constructor(args: readonly Expr[]) {
-    if (args.length < 2) throw new RangeError('Indexed needs at least one index.');
+    if (args.length < 2) throw new IndexException('Indexed needs at least one index.');
     const base = at(args, 0);
     if (base instanceof Indexed) throw new TypeError('Indexed requires an unindexed base.');
     super('Indexed', [base instanceof Sym ? new IndexedBase(base) : base, ...args.slice(1)]);
@@ -268,11 +269,11 @@ export class IndexedBase extends ExtensionExpr {
    *
    * @param indices - The subscripts in axis order.
    * @returns The indexed component of the base.
-   * @throws RangeError when the number of subscripts differs from the rank.
+   * @throws IndexException when the number of subscripts differs from the rank.
    */
   at(...indices: ExprLike[]): Indexed {
     const shape = this.shape;
-    if (!isNoMatch(shape) && shape.length !== indices.length) throw new RangeError('Rank mismatch.');
+    if (!isNoMatch(shape) && shape.length !== indices.length) throw new IndexException('Rank mismatch.');
     return new Indexed([this, ...indices.map(sympify)]);
   }
   /**

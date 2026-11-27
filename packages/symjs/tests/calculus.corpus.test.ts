@@ -973,7 +973,7 @@ describe("sympy/series/tests/test_nseries.py", () => {
   });
   it("test_issue_5925:553", () => {
     const [x, y, z] = symbols('x y z');
-    expect(sympyStr(subs(new Add([new Pow(new Add([x, y]), Rational.of(1n, 2n, { gcd: 1n })), O(z, z, Rational.of(0n, 1n, { gcd: 1n }))]), new Map([[x, Rational.of(1n, 1n, { gcd: 1n })], [y, Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('sqrt(3) + O(z)');
+    expect(sympyStr(subs(new Add([new Pow(new Add([x, y]), Rational.of(1n, 2n, { gcd: 1n })), O(z, z, Rational.of(0n, 1n, { gcd: 1n }))]), new Map<Sym, Rational>([[x, Rational.of(1n, 1n, { gcd: 1n })], [y, Rational.of(2n, 1n, { gcd: 1n })]])))).toBe('sqrt(3) + O(z)');
   });
   it("test_exp_2:557", () => {
     const x = new Sym('x');

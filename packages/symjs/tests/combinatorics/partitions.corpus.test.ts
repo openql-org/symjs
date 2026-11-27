@@ -22,7 +22,7 @@ describe("doctests of sympy.combinatorics.partitions", () => {
   //   => False
   it.todo("a == b");
   it("IntegerPartition({1:3, 2:1})", () => {
-    expect(sympyStr(new IntegerPartition(new Map([[1, 3], [2, 1]])))).toBe('[2, 1, 1, 1]');
+    expect(sympyStr(new IntegerPartition(new Map<number, number>([[1, 3], [2, 1]])))).toBe('[2, 1, 1, 1]');
   });
   // no value
   //   IntegerPartition([1]*3 + [2] + [3]*4).as_dict()

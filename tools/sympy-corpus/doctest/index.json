@@ -7157,11 +7157,11 @@
     }
   ],
   "extraction": {
-    "examined": 26286,
+    "examined": 26316,
     "reasons": {
-      "statement-or-setup": 14459,
-      "non-call-expression": 610,
-      "reference-exception": 319,
+      "statement-or-setup": 14473,
+      "non-call-expression": 611,
+      "reference-exception": 325,
       "printing-expression": 31,
       "external-TeX-rendering": 9,
       "rendering-backend-construction: rendering is done by connector packages": 30,
@@ -7540,6 +7540,14 @@
     [
       "polys",
       1
+    ],
+    [
+      "calculus",
+      8
+    ],
+    [
+      "core",
+      1
     ]
   ],
   "categories": {
@@ -7568,12 +7576,12 @@
       "auditBytes": 4285
     },
     "calculus": {
-      "cases": 598,
+      "cases": 606,
       "shards": [
         {
           "file": "calculus.json",
-          "cases": 598,
-          "bytes": 346261
+          "cases": 606,
+          "bytes": 351590
         }
       ],
       "auditFile": "calculus.audit.json",
@@ -7597,23 +7605,23 @@
         {
           "file": "combinatorics.json",
           "cases": 606,
-          "bytes": 317945
+          "bytes": 320645
         }
       ],
       "auditFile": "combinatorics.audit.json",
       "auditBytes": 26108
     },
     "core": {
-      "cases": 1017,
+      "cases": 1018,
       "shards": [
         {
           "file": "core.json",
-          "cases": 1017,
-          "bytes": 361615
+          "cases": 1018,
+          "bytes": 361811
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 39926
+      "auditBytes": 40911
     },
     "crypto": {
       "cases": 80,

@@ -67,7 +67,7 @@ describe("doctests of sympy.tensor.array.array_comprehension", () => {
     const i = new Sym('i');
     expect(sympyStr(doit(ArrayComprehensionMap(() => Rational.of(1n, 1n, { gcd: 1n }), [i, Rational.of(1n, 1n, { gcd: 1n }), Rational.of(4n, 1n, { gcd: 1n })])))).toBe('[1, 1, 1, 1]');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   b.doit()
   //   => [2, 3, 4, 5]
   it.todo("b.doit() (2)");
@@ -154,10 +154,11 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
     const [i, j, k] = symbols('i j k');
     expect(pyLen(ArrayComprehension(i, [j, new Add([Rational.of(1n, 1n, { gcd: 1n }), k]), new Add([Rational.of(5n, 1n, { gcd: 1n }), k])]))).toBe(5);
   });
-  // the arguments do not type-check against the public API
-  //   raises(TypeError, lambda: ArrayComprehension(i*j, (i, 1, 3), (j, 2, [1, 3, 2])))
-  //   => None
-  it.todo("test_array_comprehension:44");
+  it("test_array_comprehension:44", () => {
+    const [i, j] = symbols('i j');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => ArrayComprehension(new Mul([i, j]), [i, 1, 3], [j, 2, [1, 3, 2]])).toThrow(TypeError);
+  });
   it("test_array_comprehension:45", () => {
     const [i, j] = symbols('i j');
     expect(() => ArrayComprehension(new Mul([i, j]), [i, 1, 3], [j, 2, 1])).toThrow(RangeError);
@@ -209,7 +210,7 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
   //   assert expr.subs(k, 4) == ArrayComprehensionMap(lambda i: i+1, (i, 1, 4))
   //   => ArrayComprehensionMap((i, 1, 4))
   it.todo("test_arraycomprehensionmap:63");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert expr.subs(k, 4).doit() == ImmutableDenseNDimArray([2, 3, 4, 5])
   //   => [2, 3, 4, 5]
   it.todo("test_arraycomprehensionmap:64");

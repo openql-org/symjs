@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { Sym, latex, str } from '../../src';
 import { AlternatingGroup, Coset, Cycle, CyclicGroup, DihedralGroup, Permutation, PermutationGroup, SymmetricGroup, SymmetricPermutationGroup } from '../../src/combinatorics';
-import { NoMatch } from '../../src/core/truth';
+import { NoMatch, isNoMatch } from '../../src/core/truth';
 import { seed } from '../../src/ntheory/random';
 
 const P = (...a: number[]): Permutation => new Permutation(...a);
@@ -90,7 +90,8 @@ describe('Schreier-Sims', () => {
   });
   it('ranks and unranks, NoMatch outside the group', () => {
     const D = DihedralGroup(6);
-    expect([D.cosetRank(P(0, 1).mul(P(2, 5))), D.cosetUnrank(-1), D.cosetUnrank(12), D.index(pg(P(0, 1).mul(P(2, 5))))]).toEqual([NoMatch, NoMatch, NoMatch, NoMatch]);
+    expect([D.cosetRank(P(0, 1).mul(P(2, 5))), D.cosetUnrank(-1), D.cosetUnrank(12), D.index(pg(P(0, 1).mul(P(2, 5))))]).toEqual([NoMatch, NoMatch, NoMatch, NoMatch]);    const r = D.cosetUnrank(5);
+    expect(isNoMatch(r) ? r : D.cosetRank(r.arrayForm)).toBe(5n);
   });
 });
 

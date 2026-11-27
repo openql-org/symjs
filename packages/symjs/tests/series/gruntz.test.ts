@@ -156,6 +156,11 @@ it('cancels the logarithm of the most rapidly varying exponential', async () => 
   expect(new Gruntz().mrvLeadterm(expression, x).map(String)).toEqual(['1', '1']);
 });
 
+it('approaches from the right by default', () => {
+  expect(sstr(gruntz(P('1/x'), x, P('0')))).toBe('oo');
+  expect(sstr(gruntz(P('1/x'), x, P('0'), '-'))).toBe('-oo');
+});
+
 it('rewrites nested exponentials when combining comparable growth rates', () => {
   expect(G('(exp(x) + exp(x - exp(-x)))*exp(-x)')).toBe('2');
 });

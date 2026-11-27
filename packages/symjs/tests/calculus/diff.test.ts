@@ -233,6 +233,13 @@ describe('diff of an Order without the series module', () => {
 
 describe('fdiff', () => {
   // SymPy Function.fdiff(argindex)
+  it('is a method of function applications and throws ArgumentIndexError outside the arguments', () => {
+    const [n, a, b] = sj.symbols('n a b');
+    expect(String(sj.sin(x).fdiff())).toBe('cos(x)');
+    expect(String(f(x, y).fdiff(2))).toBe(String(sj.fdiff(f(x, y), 2)));
+    expect(() => sj.fdiff(sj.jacobi(n, a, b, x), 5)).toThrow(sj.ArgumentIndexError);
+    expect(() => sj.sin(x).fdiff(2)).toThrow(RangeError);
+  });
   const [x, y] = sj.symbols('x y');
   const f = sj.SymFunction('f');
   const P = (s: string) => sj.parse(s, { locals: { DiracDelta: sj.DiracDelta, Heaviside: sj.Heaviside, f } as never });

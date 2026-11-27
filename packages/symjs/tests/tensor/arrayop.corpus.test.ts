@@ -1149,35 +1149,35 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   });
   it("test_symbolic_indexing:405", () => {
     const [x, y, z, w, i, j] = symbols('x y z w i j');
-    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map([[i, 0], [j, 0]])))).toBe('x');
+    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 0], [j, 0]])))).toBe('x');
   });
   it("test_symbolic_indexing:406", () => {
     const [x, i, j] = symbols('x i j');
-    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map([[i, 0], [j, 0]])))).toBe('2');
+    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 0], [j, 0]])))).toBe('2');
   });
   it("test_symbolic_indexing:405 (2)", () => {
     const [x, y, z, w, i, j] = symbols('x y z w i j');
-    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map([[i, 0], [j, 1]])))).toBe('y');
+    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 0], [j, 1]])))).toBe('y');
   });
   it("test_symbolic_indexing:406 (2)", () => {
     const [x, i, j] = symbols('x i j');
-    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map([[i, 0], [j, 1]])))).toBe('3*x');
+    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 0], [j, 1]])))).toBe('3*x');
   });
   it("test_symbolic_indexing:405 (3)", () => {
     const [x, y, z, w, i, j] = symbols('x y z w i j');
-    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map([[i, 1], [j, 0]])))).toBe('z');
+    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 1], [j, 0]])))).toBe('z');
   });
   it("test_symbolic_indexing:406 (3)", () => {
     const [x, i, j] = symbols('x i j');
-    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map([[i, 1], [j, 0]])))).toBe('4');
+    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 1], [j, 0]])))).toBe('4');
   });
   it("test_symbolic_indexing:405 (4)", () => {
     const [x, y, z, w, i, j] = symbols('x y z w i j');
-    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map([[i, 1], [j, 1]])))).toBe('w');
+    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 1], [j, 1]])))).toBe('w');
   });
   it("test_symbolic_indexing:406 (4)", () => {
     const [x, i, j] = symbols('x i j');
-    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map([[i, 1], [j, 1]])))).toBe('5');
+    expect(sympyStr(ImmutableSparseNDimArray([Rational.of(2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), x]), Rational.of(4n, 1n, { gcd: 1n }), Rational.of(5n, 1n, { gcd: 1n })], [2, 2]).get(i, j).subs(new Map<Sym, number>([[i, 1], [j, 1]])))).toBe('5');
   });
   it("test_symbolic_indexing:408", () => {
     const [A, x, y, z, w] = symbols('A x y z w');
@@ -1193,7 +1193,7 @@ describe("sympy/tensor/array/tests/test_immutable_ndim_array.py", () => {
   });
   it("test_symbolic_indexing:413", () => {
     const [x, y, z, w, i, j] = symbols('x y z w i j');
-    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), i])]), j).subs(new Map([[i, 1], [j, 0]])))).toBe('z');
+    expect(sympyStr(Array([x, y, z, w], [2, 2]).get(new Add([Rational.of(-2n, 1n, { gcd: 1n }), new Mul([Rational.of(3n, 1n, { gcd: 1n }), i])]), j).subs(new Map<Sym, number>([[i, 1], [j, 0]])))).toBe('z');
   });
   it("test_symbolic_indexing:415", () => {
     const [x, y, z, w, i] = symbols('x y z w i');

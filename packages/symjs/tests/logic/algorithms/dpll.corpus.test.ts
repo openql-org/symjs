@@ -139,7 +139,7 @@ describe("doctests of sympy.logic.algorithms.dpll", () => {
     expect(sympyStr(plTrueIntRepr(new Set([1, 2]), new Map([[1, false]])))).toBe('None');
   });
   it("pl_true_int_repr({1, 2}, {1: False, 2: False})", () => {
-    expect(sympyStr(plTrueIntRepr(new Set([1, 2]), new Map([[1, false], [2, false]])))).toBe('False');
+    expect(sympyStr(plTrueIntRepr(new Set([1, 2]), new Map<number, boolean>([[1, false], [2, false]])))).toBe('False');
   });
   it("unit_propagate([A | B, D | ~B, B], B)", () => {
     const [A, B, D] = symbols('A B D');

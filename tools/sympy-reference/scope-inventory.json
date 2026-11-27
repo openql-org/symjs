@@ -1732,12 +1732,10 @@
       "MatrixBase.zero",
       "MatrixExpr.shape",
       "MatrixSymbol.name",
-      "Max.fdiff",
       "Max.flatten",
       "Max.identity",
       "Max.make_args",
       "Max.zero",
-      "Min.fdiff",
       "Min.flatten",
       "Min.identity",
       "Min.make_args",
@@ -21198,13 +21196,13 @@
      "unresolvedBases": []
     },
     "doctests": {
-     "pass": false,
-     "caseCount": 31,
+     "pass": true,
+     "caseCount": 37,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {},
-     "unaccountedExamples": 6,
+     "unaccountedExamples": 0,
      "notSelected": false
     },
     "unitTests": {
@@ -28550,7 +28548,6 @@
       "FactKB",
       "FactKB.deduce_all_facts",
       "FactRules.print_rules",
-      "InconsistentAssumptions",
       "Prover",
       "Prover.process_rule",
       "Prover.rules_alpha",
@@ -28697,9 +28694,6 @@
       "Application.subs",
       "Application.xreplace",
       "AppliedUndef.name",
-      "ArgumentIndexError",
-      "BadArgumentsError",
-      "BadSignatureError",
       "DefinedFunction",
       "DefinedFunction.args",
       "DefinedFunction.assumptions0",
@@ -29175,9 +29169,10 @@
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
+      "reference-exception": 6,
       "unsupported-result-type": 9
      },
-     "unaccountedExamples": 6,
+     "unaccountedExamples": 0,
      "notSelected": false
     },
     "unitTests": {
@@ -31587,17 +31582,17 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 7,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
-      "non-call-expression": 4,
+      "non-call-expression": 5,
       "not-exported-api": 2,
       "private-api": 3,
       "statement-or-setup": 1
      },
-     "unaccountedExamples": 1,
+     "unaccountedExamples": 0,
      "notSelected": false
     },
     "unitTests": {
@@ -34439,12 +34434,10 @@
       "KroneckerDelta.is_only_below_fermi",
       "KroneckerDelta.killable_index",
       "KroneckerDelta.preferred_index",
-      "Max.fdiff",
       "Max.flatten",
       "Max.identity",
       "Max.make_args",
       "Max.zero",
-      "Min.fdiff",
       "Min.flatten",
       "Min.identity",
       "Min.make_args",
@@ -41310,12 +41303,10 @@
       "IdentityFunction.signature",
       "IdentityFunction.subs",
       "IdentityFunction.variables",
-      "Max.fdiff",
       "Max.flatten",
       "Max.identity",
       "Max.make_args",
       "Max.zero",
-      "Min.fdiff",
       "Min.flatten",
       "Min.identity",
       "Min.make_args",
@@ -52237,14 +52228,14 @@
     },
     "doctests": {
      "pass": false,
-     "caseCount": 6,
+     "caseCount": 8,
      "gapCount": 0,
      "failingIds": [],
      "disallowedExclusions": {},
      "disallowedOmissions": {
       "not-exported-api": 16
      },
-     "unaccountedExamples": 2,
+     "unaccountedExamples": 0,
      "notSelected": false
     },
     "unitTests": {
@@ -100246,10 +100237,8 @@
    ],
    "completeness": {
     "publicApi": {
-     "pass": false,
-     "missingNames": [
-      "SolveFailed"
-     ],
+     "pass": true,
+     "missingNames": [],
      "pythonSpecificNames": [],
      "internalNames": [],
      "unresolvedBases": []
@@ -109692,7 +109681,6 @@
      "missingNames": [
       "Idx.label",
       "Idx.name",
-      "IndexException",
       "Indexed.name",
       "Indexed.shape",
       "IndexedBase.label",
