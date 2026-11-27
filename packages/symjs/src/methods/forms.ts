@@ -12,6 +12,7 @@ import { getn as fn_getn } from '../calculus';
 import { atoms as fn_atoms, dummyEq as fn_dummyEq, hasFree as fn_hasFree, hasXfree as fn_hasXfree, rcall as fn_rcall } from '../core/methods';
 import { match as fn_match } from '../core/public';
 import { replace as fn_replace } from '../core/match';
+import { xreplace as fn_xreplace } from '../core/traverse';
 import { factor as fn_factor } from '../polys/sympoly';
 import { basicCompare as fn_compare } from '../core/compare';
 import { isSame as fn_isSame } from '../core/methods';
@@ -144,6 +145,8 @@ declare module '../core/nodes' {
       rcall(...args: Rest<typeof fn_rcall>): import('../core/nodes').ExprLike;
       /** Replace matching subexpressions. @see SymPy `sympy.core.basic.Basic.replace` */
       replace(...args: Rest<typeof fn_replace>): ReturnType<typeof fn_replace>;
+      /** Replace exact subtrees simultaneously. @see SymPy `sympy.core.basic.Basic.xreplace` */
+      xreplace(...args: Rest<typeof fn_xreplace>): ReturnType<typeof fn_xreplace>;
       /**
        * The method form of {@link apart}, with this object as the first argument.
        * @see SymPy `sympy.core.expr.Expr.apart`
@@ -1094,6 +1097,7 @@ defineMethods(Expr, {
   hasXfree: fn_hasXfree,
   rcall: fn_rcall,
   replace: fn_replace,
+  xreplace: fn_xreplace,
   apart: fn_apart,
   argsCnc: fn_argsCnc,
   asBaseExp: fn_asBaseExp,

@@ -45,3 +45,12 @@ it('exposes canonical comparison and exact numeric-type comparison', () => {
   expect(Rational.of(1).isSame(new Float(1))).toBe(false);
   expect(Rational.of(1).isSame(new Float(1), (a, b) => a.toComplex().re === b.toComplex().re)).toBe(true);
 });
+
+it('replaces exact subtrees simultaneously through the expression method', () => {
+  const [x, y, z] = symbols('x y z');
+  expect(ex`x**2 + x**4`.xreplace(new Map([[ex`x**2`, y]])).equals(ex`y + x**4`)).toBe(true);
+  const product = ex`x*y*z`;
+  expect(product.xreplace(new Map([[ex`x*y`, ex`pi`]]))).toBe(product);
+  expect(ex`2*x`.xreplace(new Map([[ex`2*x`, y], [x, z]]))).toBe(y);
+  expect(ex`x + y`.xreplace(new Map([[x, y], [y, z]])).equals(ex`y + z`)).toBe(true);
+});
