@@ -177,7 +177,7 @@ function dsolveSystemAll(eqsIn: readonly ExprLike[], funcsIn: readonly UndefFn[]
   });
   const funcs = funcsIn ?? findFunctions(eqs);
   const n = funcs.length;
-  if (n === 0 || eqs.length !== n) throw new TypeError('dsolve: as many equations as functions are needed');
+  if (n === 0 || eqs.length !== n) throw new RangeError('dsolve: as many equations as functions are needed');
   const t = cast(first(first(funcs).args), Sym);
   if (funcs.some((f) => f.args.length !== 1 || !first(f.args).equals(t))) throw new RangeError('system functions must depend on one common variable');
   const primitive = (e: Expr): Expr => options.doit === false && !isZero(e) ? new Integral([e,t]) : integrate(e,t);

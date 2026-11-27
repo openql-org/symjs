@@ -1142,11 +1142,14 @@ export class PolyElement {
    *
    * @param n - Exponent or degree.
    * @returns The element raised to the specified exponent.
-   * @throws RangeError when the exponent is not a nonnegative integer or both base and exponent are zero.
+   * @throws TypeError when the exponent is not an integer.
+   * @throws RangeError when the exponent is negative or both base and exponent are zero.
    * @see SymPy `sympy.polys.rings.PolyElement.__pow__`
    */
   pow(n: IntLike): PolyElement {
-    const k = intArg(n, 'exponent');
+    const exponent = sympify(n);
+    if (!(exponent instanceof Rational && exponent.isInteger)) throw new TypeError(`exponent must be an integer, got ${exponent.toString()}`);
+    const k = Number(exponent.p);
     if (k < 0) throw new RangeError(`exponent must be a non-negative integer, got ${k}`);
     if (k === 0) {
       if (this.isZero) throw new RangeError('0**0');

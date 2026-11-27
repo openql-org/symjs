@@ -88,7 +88,7 @@ function parseIndexed(expr: Expr, ranges: readonly IndexRange[] = []): IndexedRe
     for (const [variable, lower, upper] of expr.limits) {
       const axis = result.indices.findIndex((i) => i.key === variable.key);
       if (axis < 0) throw new RangeError('summation index is not present in the array entries');
-      if (lower.key !== '0' || add(upper, 1).key !== at(getShape(result.expression), axis).key) throw new NotImplementedError('array conversion requires summation over a complete axis');
+      if (lower.key !== '0' || add(upper, 1).key !== at(getShape(result.expression), axis).key) throw new RangeError('array conversion requires summation over a complete axis');
       result = { expression: new ArrayContraction(result.expression, [axis]).doit(), indices: result.indices.filter((_, k) => k !== axis) };
     }
     return result;

@@ -13,7 +13,7 @@
  * elements, numeric ranges and linear image sets.
  */
 
-import { NotImplementedError } from '../core/errors';
+import { BadSignatureError, NotImplementedError } from '../core/errors';
 import type { Truth } from '../core/truth';
 import type { ExprLike } from '../core/nodes';
 import { Add, BoolAtom, Constant, Expr, ExtensionExpr, Float, Fn, Dummy, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, WildFunction, impl } from '../core/nodes';
@@ -123,7 +123,10 @@ export abstract class SetExpr extends Expr {
    * @returns The result of the inclusion test, or `'unknown'` when undecidable.
    * @see SymPy `sympy.sets.sets.Set.__le__`
    */
-  le(other: SetExpr): Truth { return isSubset(this, other) ?? 'unknown'; }
+  le(other: SetExpr): Truth {
+    if (!(other instanceof SetExpr)) throw new TypeError('Inclusion requires two sets');
+    return isSubset(this, other) ?? 'unknown';
+  }
   /**
    * Tests whether this set is a superset of the other set.
    *
@@ -131,7 +134,10 @@ export abstract class SetExpr extends Expr {
    * @returns The result of the inclusion test, or `'unknown'` when undecidable.
    * @see SymPy `sympy.sets.sets.Set.__ge__`
    */
-  ge(other: SetExpr): Truth { return isSubset(other, this) ?? 'unknown'; }
+  ge(other: SetExpr): Truth {
+    if (!(other instanceof SetExpr)) throw new TypeError('Inclusion requires two sets');
+    return other.le(this);
+  }
   /**
    * Tests whether this set is a proper subset of the other set.
    *
@@ -670,6 +676,7 @@ export class Interval extends SetExpr {
     return 'Interval';
   }
   protected computeKey(): string {
+    if (isNegOo(this.start) && isOo(this.end) && this.leftOpen && this.rightOpen) return Reals.key;
     return `Interval(${this.start.key},${this.end.key},${this.leftOpen},${this.rightOpen})`;
   }
   /**
@@ -1267,11 +1274,12 @@ function rangeContains(r: Range, x: Expr): Expr | undefined {
  */
 export function range(startIn: ExprLike, stopIn?: ExprLike, stepIn: ExprLike = 1): SetExpr {
   let [start, stop, step] = stopIn === undefined ? [S.Zero, sympify(startIn), sympify(stepIn)] : [sympify(startIn), sympify(stopIn), sympify(stepIn)];
-  if (step instanceof Rational && step.isZero) throw new TypeError('Range: step cannot be 0');
+  if (step instanceof Rational && step.isZero) throw new RangeError('Range: step cannot be 0');
   for (const w of [start, stop, step]) {
+    if (w instanceof TupleNode) throw new TypeError('Range expects integer arguments');
     if (w instanceof Sym && (w.assumptions.infinite === true || w.assumptions.finite === false)) throw new RangeError('Range requires a finite integer or signed infinity');
     if (isInf(w) || (hasSymbol(w) && isIntegerQ(w) !== false)) continue;
-    if (!(w instanceof Rational && w.isInteger)) throw new TypeError('Range: finite arguments to Range must be integers');
+    if (!(w instanceof Rational && w.isInteger)) throw new RangeError('Range: finite arguments to Range must be integers');
   }
   let end: Expr = stop;
   let nul = false;
@@ -1291,7 +1299,7 @@ export function range(startIn: ExprLike, stopIn?: ExprLike, stepIn: ExprLike = 1
     const span = mul(step, add(stop, neg(start)));
     if ((span instanceof Special && span.name === 'nan') || cmpReal(span, S.Zero) !== 1) nul = true;
     else if (step instanceof Rational && isInf(stop) && step.p !== 1n && step.p !== -1n) {
-      throw new TypeError(`Range: step size must be ${step.isNegative ? -1 : 1} in this case`);
+      throw new RangeError(`Range: step size must be ${step.isNegative ? -1 : 1} in this case`);
     }
   } else {
     const oostep = isInf(step);
@@ -1908,11 +1916,17 @@ export function conditionSet(symIn: Expr, conditionIn: ExprLike | boolean, baseI
   let sym = symIn;
   let base = baseIn;
   let condition: Expr = typeof conditionIn === 'boolean' ? (conditionIn ? S.true : S.false) : sympify(conditionIn);
+  const flatten = (v: Expr): readonly Expr[] => v instanceof TupleNode ? v.args.flatMap(flatten) : [v];
+  const variables = flatten(sym);
+  if (new Set(variables.map((v) => v.key)).size !== variables.length) throw new BadSignatureError('Duplicate symbols detected');
   if (!(base instanceof SetExpr)) throw new TypeError('ConditionSet requires a set domain');
   if (condition instanceof FiniteSet) condition = and(...condition.args.map((e) => Eq(e, 0)));
   else if (!(condition instanceof Contains)) condition = asBoolean(condition);
   if (condition === S.true) return base;
   if (condition === S.false || base === EmptySet) return EmptySet;
+  for (const v of variables) {
+    if (!(v instanceof Sym || (v instanceof ExtensionExpr && ['Indexed', 'IndexedBase', 'MatrixSymbol', 'ArraySymbol'].includes(v.name)))) throw new RangeError(`${String(v)} is not symbol-like`);
+  }
   const predicate = new LambdaNode([sym, condition]);
   if (base instanceof ConditionSet && !sameSignature(sym, base.variable)) throw new TypeError('Incompatible ConditionSet signatures');
   if (base instanceof Interval && contains(base, sym) === S.false) throw new TypeError('ConditionSet symbol lies outside the domain');
@@ -2929,7 +2943,7 @@ export function union(...sets0: SetExpr[]): SetExpr {
     if (!absorbed) rest.push(pt);
   }
   ivs = mergeIntervals(ivs);
-  const out: SetExpr[] = ivs.map((iv) => (isNegOo(iv.start) && isOo(iv.end) ? Reals : iv));
+  const out: SetExpr[] = ivs.map((iv) => (isNegOo(iv.start) && isOo(iv.end) && !sets.includes(iv) ? Reals : iv));
   if (rest.length) out.push(finiteSet(...rest));
   out.push(...mergeProducts(others));
   if (out.length === 1) return first(out);
@@ -3547,7 +3561,10 @@ export function asRelational(s: SetExpr, x: Expr): Expr {
     return or(...s.args.map((a) => asRelational(a, x)));
   }
   if (s instanceof SetOp && s.op === 'Intersection') return and(...s.args.map((a) => asRelational(a, x)));
-  if (s instanceof ProductSetNode && x instanceof TupleNode && s.args.length === x.args.length && x.args.every((v) => v instanceof Sym)) return and(...s.args.map((a, i) => asRelational(a, at(x.args, i))));
+  if (s instanceof ProductSetNode) {
+    if (!(x instanceof TupleNode) || s.args.length !== x.args.length || !x.args.every((v) => v instanceof Sym)) throw new RangeError('ProductSet requires one symbol per factor');
+    return and(...s.args.map((a, i) => asRelational(a, at(x.args, i))));
+  }
   if (s instanceof ConditionSet) return sameSignature(s.variable, x)
     ? and(contains(s.base, x), new LambdaNode([s.variable, s.condition]).call(x)) : S.false;
   if (s instanceof SetOp && s.op === 'Complement') return and(asRelational(at(s.args, 0), x), not(asRelational(at(s.args, 1), x)));

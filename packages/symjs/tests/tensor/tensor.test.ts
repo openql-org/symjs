@@ -729,3 +729,10 @@ it('uses ordinary power dispatch without component replacements', () => {
   expect(A.pow(2).equals(sj.pow(A, 2))).toBe(true);
   expect(() => A.at(i).pow(2)).toThrow('No power on abstract tensors');
 });
+
+it('prints index type arguments inside tuples and dictionaries', () => {
+  const L = TensorIndexType('Lorentz', { dummyName: 'L', dim: 4 });
+  expect(String(sj.Tuple(L))).toBe('(TensorIndexType(Lorentz, L, 4, 4, 1, metric),)');
+  const T = TensorIndexType('T', { metricSymmetry: null });
+  expect(String(sj.Dict([[T, L]]))).toBe('{TensorIndexType(T, T, dim_T, dim_T, None, metric): TensorIndexType(Lorentz, L, 4, 4, 1, metric)}');
+});

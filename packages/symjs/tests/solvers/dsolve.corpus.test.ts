@@ -569,7 +569,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(derivative(new AppliedUndef('f', [x]), [[x, 1]]), undefined, { hint: 'best' }))).toBe('Eq(f(x), C1)');
   });
-  it.fails("test_dsolve_ics:93", () => {
+  it("test_dsolve_ics:93", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve(new Add([new Mul([rational(-1), new Pow(new AppliedUndef('f', [x]), rational(1, 2))]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), undefined, { ics: [[new AppliedUndef('f', [rational(1)]), rational(1)]] })).toThrow(NotImplementedError);
   });
@@ -1040,7 +1040,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(classifyOde(new Add([new Mul([new Add([new Pow(x, rational(2)), new Pow(new AppliedUndef('f', [x]), rational(2))]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Mul([rational(-2), x, new AppliedUndef('f', [x])])]), new AppliedUndef('f', [x]), {}), 't')).toBe('(\'factorable\', \'1st_exact\', \'1st_homogeneous_coeff_best\', \'1st_homogeneous_coeff_subs_indep_div_dep\', \'1st_homogeneous_coeff_subs_dep_div_indep\', \'1st_power_series\', \'lie_group\', \'1st_exact_Integral\', \'1st_homogeneous_coeff_subs_indep_div_dep_Integral\', \'1st_homogeneous_coeff_subs_dep_div_indep_Integral\')');
   });
-  it.fails("test_issue_4825:784", () => {
+  it("test_issue_4825:784", () => {
     const y = new Sym('y', { real: true });
     const x = new Sym('x', { real: true });
     expect(() => dsolve(new Add([new Mul([rational(-1), y, new AppliedUndef('f', [x, y])]), derivative(new AppliedUndef('f', [x, y]), [[x, 1]])]), new AppliedUndef('f', [x]))).toThrow(RangeError);
@@ -1050,7 +1050,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
   //           {'order': 0, 'default': None, 'ordered_hints': ()}
   //   => {'order': 0, 'default': None, 'ordered_hints': ()}
   it.todo("test_issue_4825:785");
-  it.fails("test_issue_4825:788", () => {
+  it("test_issue_4825:788", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
     expect(() => dsolve(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new AppliedUndef('f', [y]))).toThrow(RangeError);
@@ -1163,7 +1163,7 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(homogeneousOrder(new Add([y, new Mul([rational(-1), fn('log', [x], { evaluate: false })])]), x, y))).toBe('None');
   });
-  it.fails("test_issue_5095:837", () => {
+  it("test_issue_5095:837", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve(new Pow(derivative(new AppliedUndef('f', [x]), [[x, 1]]), rational(2)), new AppliedUndef('f', [x]), { hint: 'fdsjf' })).toThrow(RangeError);
   });
@@ -1291,11 +1291,11 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(checkodesol(new Add([derivative(new Mul([y, new AppliedUndef('f', [x])]), [[x, 1]]), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), new Add([C1, new Mul([C2, new Pow(E, new Mul([rational(-1), x, y]))])]), new AppliedUndef('f', [x])), 't')).toBe('(True, 0)');
   });
-  it.fails("test_issue_16146:1021", () => {
+  it("test_issue_16146:1021", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve([derivative(new AppliedUndef('f', [x]), [[x, 1]]), derivative(new AppliedUndef('g', [x]), [[x, 1]])], [new AppliedUndef('f', [x]), new AppliedUndef('g', [x]), new AppliedUndef('h', [x])])).toThrow(RangeError);
   });
-  it.fails("test_issue_16146:1022", () => {
+  it("test_issue_16146:1022", () => {
     const x = new Sym('x', { real: true });
     expect(() => dsolve([derivative(new AppliedUndef('f', [x]), [[x, 1]]), derivative(new AppliedUndef('g', [x]), [[x, 1]])], [new AppliedUndef('f', [x])])).toThrow(RangeError);
   });

@@ -809,7 +809,7 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveUnivariateInequality(Relational(new Mul([new Pow(new Add([rational(-2), x]), rational(-1)), new Add([I, new Mul([new Add([rational(-1), x]), new Add([rational(-2), x])])]), new Add([new Mul([rational(2), I]), new Mul([new Add([rational(-1), x]), new Add([rational(-2), x])])])]), rational(0), '>', { evaluate: false }), x, { relational: true }))).toBe('Eq(x, 1)');
   });
-  it.fails("test_solve_univariate_inequality:299", () => {
+  it("test_solve_univariate_inequality:299", () => {
     const x = new Sym('x');
     expect(() => solveUnivariateInequality(Relational(new Mul([new Pow(x, rational(-1)), new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(-3), I, x])])]), rational(0), '<', { evaluate: false }), x)).toThrow(RangeError);
   });
@@ -845,7 +845,7 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
     const x = new Sym('x');
     expect(() => solveUnivariateInequality(Relational(new Pow(x, rational(2)), new Add([rational(-1), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]), '<', { evaluate: false }), x, { relational: true })).toThrow(NotImplementedError);
   });
-  it.fails("test_solve_univariate_inequality:324", () => {
+  it("test_solve_univariate_inequality:324", () => {
     const x = new Sym('x');
     expect(() => solveUnivariateInequality(Relational(new Pow(x, rational(2)), new Mul([I, new Add([rational(-1), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))])]), '<', { evaluate: false }), x)).toThrow(NotImplementedError);
   });

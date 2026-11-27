@@ -59,7 +59,7 @@ const int = (n: number): Expr => Rational.of(n);
  * import { FiniteDistributionHandmade, FiniteRV, density, ex } from '@symjs/symjs';
  *
  * const X = FiniteRV('X', [[0, ex`1/4`], [1, ex`3/4`]]);
- * (density(X) as FiniteDistributionHandmade).pmf(1); // => 3/4
+ * (density(X) as FiniteDistributionHandmade).pdf(1); // => 3/4
  * ```
  */
 export class FiniteDistributionHandmade extends SingleFiniteDistribution {
@@ -81,17 +81,23 @@ export class FiniteDistributionHandmade extends SingleFiniteDistribution {
     return new FiniteDensity(cast(this.arg(0), DictNode).items());
   }
   /**
-   * Selects the stored probability for a matching value, using zero outside the finite support.
+   * Builds the symbolic probability mass function from the finite density.
    *
-   * @param xIn - Outcome at which to evaluate the probability mass.
-   * @returns The probability of the supplied outcome.
+   * @param _x - The argument accepted by SymPy’s handmade distribution.
+   * @returns The probability mass function as a lambda.
    * @see SymPy `sympy.stats.frv_types.FiniteDistributionHandmade.pmf`
    */
-  pmf(xIn: ExprLike): Expr {
+  pmf(_x: ExprLike): ReturnType<typeof Lambda> {
     const x = new Sym('x');
-    const f = Lambda(x, piecewise(...cast(this.arg(0), DictNode).items().map(([k, v]) => [v, Eq(k, x)] as const), [S.Zero, true]));
-    return f.call(xIn);
+    return Lambda(x, piecewise(...cast(this.arg(0), DictNode).items().map(([k, v]) => [v, Eq(k, x)] as const), [S.Zero, true]));
   }
+
+  /** Evaluates the handmade mass function at an outcome.
+   * @param x - The outcome.
+   * @returns The probability mass.
+   * @see SymPy `sympy.stats.frv_types.FiniteDistributionHandmade.pmf`
+   */
+  override pdf(x: ExprLike): Expr { return this.pmf(x).call(x); }
   /**
    * Specifies the set on which the probability law is supported.
    *

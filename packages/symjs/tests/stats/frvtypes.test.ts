@@ -368,7 +368,8 @@ describe('FiniteRV (SymPy test_FiniteRV)', () => {
     expect(str(call(quantile(F), p))).toBe('Piecewise((nan, p > 1), (1, p <= 1/2), (2, p <= 3/4), (3, True))');
     expect(str(pspace(F).domain.asBoolean())).toBe('Eq(F, 1) | Eq(F, 2) | Eq(F, 3)');
     expect(str(F.pspace.domain.set)).toBe('{1, 2, 3}');
-    expect(str(dist(F).pmf(2))).toBe('1/4');
+    expect(str(dist(F).pmf(2))).toBe('Lambda(x, Piecewise((1/2, Eq(x, 1)), (1/4, Eq(x, 2) | Eq(x, 3)), (0, True)))');
+    expect(str(dist(F).pdf(2))).toBe('1/4');
     expect(() => FiniteRV('F', new Map([[1, S.Half], [2, S.Half], [3, S.Half]]), { check: true })).toThrow('Total Probability must be 1.');
     expect(() => FiniteRV('F', new Map([[1, S.Half], [2, R(-1, 2)], [3, S.One]]), { check: true })).toThrow('Probability at a point must be between 0 and 1.');
     // an invalid density is not checked by default

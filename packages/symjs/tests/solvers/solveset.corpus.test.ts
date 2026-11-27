@@ -576,7 +576,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   //   raises(ValueError, lambda: solveset((x, y), x))
   //   => None
   it.todo("test_garbage_input:405");
-  it.fails("test_garbage_input:406", () => {
+  it("test_garbage_input:406", () => {
     const x = new Sym('x', { real: true });
     expect(() => solveset(new Add([rational(1), x]), Reals)).toThrow(RangeError);
   });
@@ -2227,39 +2227,39 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Pow(x, rational(1, 2)), x, Complexes))).toBe('{0}');
   });
-  it.fails("test_issue_14987:2575", () => {
+  it("test_issue_14987:2575", () => {
     const x = new Sym('x');
     expect(() => linearEqToMatrix([new Pow(x, rational(2))], [x])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2577", () => {
+  it("test_issue_14987:2577", () => {
     const [a, y, x] = symbols('a y x');
     expect(() => linearEqToMatrix([new Add([new Mul([rational(-1), a]), new Mul([rational(2), y]), new Mul([x, new Add([rational(1), new Mul([rational(-3), new Pow(x, rational(-1))])])])])], [x, y])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2579", () => {
+  it("test_issue_14987:2579", () => {
     const x = new Sym('x');
     expect(() => linearEqToMatrix([new Add([rational(-3), new Mul([new Pow(new Add([rational(-3), x]), rational(-1)), new Add([new Pow(x, rational(2)), new Mul([rational(-3), x])])])])], [x])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2581", () => {
+  it("test_issue_14987:2581", () => {
     const x = new Sym('x');
     expect(() => linearEqToMatrix([new Add([rational(7), new Pow(new Add([rational(1), x]), rational(3)), new Mul([rational(-1), new Pow(x, rational(3))]), new Mul([rational(-3), new Pow(x, rational(2))])])], [x])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2583", () => {
+  it("test_issue_14987:2583", () => {
     const [y, x] = symbols('y x');
     expect(() => linearEqToMatrix([new Add([y, new Mul([x, new Add([rational(1), new Pow(x, rational(-1))])])])], [x, y])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2585", () => {
+  it("test_issue_14987:2585", () => {
     const [y, x] = symbols('y x');
     expect(() => linearEqToMatrix([new Mul([y, new Add([rational(1), x])])], [x, y])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2587", () => {
+  it("test_issue_14987:2587", () => {
     const [x, y] = symbols('x y');
     expect(() => linearEqToMatrix([Relational(new Pow(x, rational(-1)), new Add([y, new Pow(x, rational(-1))]), '==', { evaluate: false })], [x, y])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2589", () => {
+  it("test_issue_14987:2589", () => {
     const [y, x] = symbols('y x');
     expect(() => linearEqToMatrix([Relational(new Mul([y, new Pow(x, rational(-1))]), new Add([y, new Mul([y, new Pow(x, rational(-1))])]), '==', { evaluate: false })], [x, y])).toThrow(RangeError);
   });
-  it.fails("test_issue_14987:2591", () => {
+  it("test_issue_14987:2591", () => {
     const [x, y] = symbols('x y');
     expect(() => linearEqToMatrix([Relational(new Mul([x, new Add([rational(1), x])]), new Add([y, new Pow(x, rational(2))]), '==', { evaluate: false })], [x, y])).toThrow(RangeError);
   });
@@ -2658,7 +2658,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   //           linear_coeffs(x + 2*x**2 + x**3, x, x**2))
   //   => None
   it.todo("test_linear_coeffs:3067");
-  it.fails("test_linear_coeffs:3069", () => {
+  it("test_linear_coeffs:3069", () => {
     const x = new Sym('x');
     expect(() => linearCoeffs(new Add([new Pow(x, rational(-1)), new Mul([new Pow(x, rational(-1)), new Add([rational(-1), x])])]), x)).toThrow(RangeError);
   });

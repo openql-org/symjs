@@ -191,6 +191,13 @@ export class DeferredVector extends Sym {
     super(name, assumptions);
   }
   /**
+   * Formats the deferred vector with its constructor and name.
+   * @returns The representation of the vector.
+   * @see SymPy `sympy.matrices.matrixbase.DeferredVector.__repr__`
+   */
+  repr(): string { return `DeferredVector('${this.name}')`; }
+
+  /**
    * Selects a component of the indexed symbol.
    *
    * @param i - The zero-based index.

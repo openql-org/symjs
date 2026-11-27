@@ -84,8 +84,8 @@ describe('ntheory intutil: Python and gmpy semantics', () => {
     expect([2.3, 2.7, 2.5, 3.5, -2.5, -3.5, 0.5].map(pyRound)).toEqual([2, 3, 2, 4, -2, -4, 0]);
   });
   it('int(), as_int and _as_int_ceiling', () => {
-    expect(() => asInt(2.5)).toThrow(TypeError);
-    expect(() => asInt(Rational.of(1n, 2n))).toThrow(TypeError);
+    expect(() => asInt(2.5)).toThrow(RangeError);
+    expect(() => asInt(Rational.of(1n, 2n))).toThrow(RangeError);
     expect(asInt(Rational.of(6n))).toBe(6n);
     expect(truncInt(sqrt(2).neg())).toBe(-1n);
     expect(truncInt(sqrt(2))).toBe(1n);

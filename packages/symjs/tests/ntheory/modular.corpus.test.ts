@@ -86,7 +86,7 @@ describe("sympy/ntheory/tests/test_modular.py", () => {
   it("test_modular:32", () => {
     expect(sympyStr(solveCongruence([1, 3], [1, 2], [2, 4]))).toBe('None');
   });
-  it.fails("test_modular:33", () => {
+  it("test_modular:33", () => {
     expect(() => solveCongruence([3, new Float(12.1)], [4, 35], [2, 17])).toThrow(RangeError);
   });
 });

@@ -292,6 +292,16 @@ export class TensorIndexTypeNode extends ExtensionExpr {
     });
   }
   /**
+   * Prints the full index-type constructor inside a symbolic container.
+   * @param print - The printer for constructor arguments.
+   * @returns The constructor representation.
+   * @see SymPy `sympy.tensor.tensor.TensorIndexType`
+   */
+  printNestedStr(print: (e: Expr) => string): string {
+    const args = this.args.map((arg, i) => i === 4 && arg instanceof TupleNode ? 'None' : print(arg));
+    return `TensorIndexType(${args.join(', ')})`;
+  }
+  /**
    * Formats the expression in plain text.
    *
    * @returns The formatted expression.
@@ -1283,6 +1293,7 @@ export class Tensor extends TensExpr {
       if (index instanceof Mul && index.args.length === 2 && first(index.args).equals(-1) && at(index.args, 1) instanceof Sym) {
         return new TensorIndexNode(cast(at(index.args, 1), Sym).name, at(types, i), false);
       }
+      if (index instanceof Mul) throw new RangeError('Expected a symbol or its negation as an index');
       throw new TypeError(`index not understood: ${index.toString()}`);
     });
     const structure = IndexStructure.fromIndices(parsed);
@@ -3312,6 +3323,7 @@ registerArithmetic((op, args) => {
     case 'sub':
       return tensAdd(first(args), neg(at(args, 1)));
     case 'pow':
-      throw new RangeError(isTens(first(args)) ? 'No power on abstract tensors (and no division by a tensor)' : 'a tensor cannot be an exponent');
+      if (isTens(first(args))) throw new RangeError('No power on abstract tensors (and no division by a tensor)');
+      throw new NotImplementedError('a tensor cannot be an exponent');
   }
 });

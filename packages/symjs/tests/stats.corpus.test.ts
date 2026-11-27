@@ -58,7 +58,7 @@ describe("doctests of sympy.stats", () => {
     const X = new Sym('X');
     expect(sympyStr(P(Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new FiniteDistributionHandmade([Dict([[rational(1), rational(1, 3)], [rational(2), rational(1, 6)], [rational(3), rational(1, 4)], [rational(4), rational(1, 4)]])])])), rational(3), '>', { evaluate: false })))).toBe('1/4');
   });
-  it.fails("dist.pmf(x)", () => {
+  it("dist.pmf(x)", () => {
     const x = new Sym('x', { positive: true, integer: true });
     expect(sympyStr(new FiniteDistributionHandmade([Dict([[rational(1), rational(1, 3)], [rational(2), rational(1, 6)], [rational(3), rational(1, 4)], [rational(4), rational(1, 4)]])]).pmf(x))).toBe('Lambda(x, Piecewise((1/3, Eq(x, 1)), (1/6, Eq(x, 2)), (1/4, Eq(x, 3) | Eq(x, 4)), (0, True)))');
   });

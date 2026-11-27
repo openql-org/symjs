@@ -18,6 +18,13 @@ import { at, cast } from './guard';
 import { ordered } from './match';
 import { compareKeys, sortKey } from '../printing/sortkey';
 
+type Printer = (e: Expr) => string;
+
+/** SymPy containers use the printer for children whose standalone str is abbreviated. */
+function printItem(e: Expr & { printNestedStr?(print: Printer): string }, print: Printer): string {
+  return e.printNestedStr?.(print) ?? print(e);
+}
+
 /**
  * An immutable sequence of expressions.
  *
@@ -131,7 +138,8 @@ export class TupleNode extends ExtensionExpr {
    * @returns The formatted string.
    */
   override printStr(print: (e: Expr) => string): string {
-    return this.args.length === 1 ? `(${print(at(this.args, 0))},)` : `(${this.args.map(print).join(', ')})`;
+    const body = this.args.map((arg) => printItem(arg, print)).join(', ');
+    return `(${body}${this.args.length === 1 ? ',' : ''})`;
   }
 }
 
@@ -265,7 +273,7 @@ export class DictNode extends ExtensionExpr {
    * @returns The formatted string.
    */
   override printStr(print: (e: Expr) => string): string {
-    return `{${this.sortedItems().map((t) => `${print(at(t.args, 0))}: ${print(at(t.args, 1))}`).join(', ')}}`;
+    return `{${this.sortedItems().map((t) => `${printItem(at(t.args, 0), print)}: ${printItem(at(t.args, 1), print)}`).join(', ')}}`;
   }
   /**
    * Formats the key-value pairs as a LaTeX mapping.

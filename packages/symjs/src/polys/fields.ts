@@ -15,7 +15,6 @@ import type { IntLike } from '../ntheory/intutil';
 import { str } from '../printing/str';
 import { decomposePower } from '../simplify/exprtools';
 import { fraction } from '../simplify/rational';
-import { intArg } from './compatibility';
 import { CoercionFailed, ZZ } from './domains';
 import type { Domain } from './domains';
 import { lex } from './orderings';
@@ -452,8 +451,11 @@ export class FracElement {
    * @see SymPy `sympy.polys.fields.FracElement.__pow__`
    */
   pow(exponent: IntLike): FracElement {
-    const n = intArg(exponent, 'exponent');
-    return n < 0 ? this.rawNew(this.denom.pow(-n), this.numer.pow(-n)) : this.rawNew(this.numer.pow(n), this.denom.pow(n));
+    const n = sympify(exponent);
+    if (n instanceof Rational && n.isNegative) {
+      return this.rawNew(this.denom, this.numer).pow(Rational.of(-n.p, n.q));
+    }
+    return this.rawNew(this.numer.pow(n), this.denom.pow(n));
   }
   /**
    * Differentiates the fraction with respect to the generator.

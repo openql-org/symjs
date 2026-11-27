@@ -460,20 +460,20 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(rsolve(new Add([new Pow(rational(2), n), new Pow(rational(3), n), new AppliedUndef('y', [n]), new AppliedUndef('y', [new Add([rational(1), n])])]), new AppliedUndef('y', [n])))).toBe('(-1)**n*C0 - 2**n/3 - 3**n/4');
   });
-  it.fails("test_rsolve_raises:209", () => {
+  it("test_rsolve_raises:209", () => {
     const k = new Sym('k', { integer: true });
     const n = new Sym('n', { integer: true });
     expect(() => rsolve(new Add([new Mul([rational(-1), new AppliedUndef('y', [new Add([rational(1), k])])]), new AppliedUndef('y', [n])]), new AppliedUndef('y', [n]))).toThrow(RangeError);
   });
-  it.fails("test_rsolve_raises:210", () => {
+  it("test_rsolve_raises:210", () => {
     const n = new Sym('n', { integer: true });
     expect(() => rsolve(new Add([new Mul([rational(-1), new AppliedUndef('y', [new Add([rational(1), n])])]), new AppliedUndef('y', [n])]), new AppliedUndef('x', [n]))).toThrow(RangeError);
   });
-  it.fails("test_rsolve_raises:211", () => {
+  it("test_rsolve_raises:211", () => {
     const n = new Sym('n', { integer: true });
     expect(() => rsolve(new Add([new Mul([rational(-1), new AppliedUndef('x', [new Add([rational(1), n])])]), new AppliedUndef('y', [n])]), new AppliedUndef('y', [n]))).toThrow(RangeError);
   });
-  it.fails("test_rsolve_raises:212", () => {
+  it("test_rsolve_raises:212", () => {
     const n = new Sym('n', { integer: true });
     expect(() => rsolve(new Add([new Mul([rational(-1), new Pow(n, rational(1, 2)), new AppliedUndef('y', [new Add([rational(1), n])])]), new AppliedUndef('y', [n])]), new AppliedUndef('y', [n]))).toThrow(RangeError);
   });
@@ -481,7 +481,7 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(() => rsolve(new Add([new Mul([rational(-1), new AppliedUndef('y', [new Add([rational(1), n])])]), new AppliedUndef('y', [n])]), new AppliedUndef('y', [n]), [[new AppliedUndef('x', [rational(0)]), rational(0)]])).toThrow(RangeError);
   });
-  it.fails("test_rsolve_raises:214", () => {
+  it("test_rsolve_raises:214", () => {
     const n = new Sym('n', { integer: true });
     expect(() => rsolve(new Add([new Pow(rational(2), n), fn('cos', [n], { evaluate: false }), new AppliedUndef('y', [n]), new AppliedUndef('y', [new Add([rational(1), n])])]), new AppliedUndef('y', [n]))).toThrow(RangeError);
   });

@@ -598,7 +598,7 @@ describe("sympy/vector/tests/test_vector.py", () => {
   it("test_vector_args:322", () => {
     expect(() => BaseVector(3, asInstance(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[1, 0, 0], [0, 1, 0], [0, 0, 1]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D))).toThrow(RangeError);
   });
-  it.fails("test_vector_args:323", () => {
+  it("test_vector_args:323", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => BaseVector(rational(0), asInstance(Vector.zero, VectorZero))).toThrow(TypeError);
   });

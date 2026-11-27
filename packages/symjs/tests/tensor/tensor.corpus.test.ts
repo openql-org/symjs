@@ -573,7 +573,7 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(() => new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 1)), [TensorIndex('a', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('b', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]).pow(2)).toThrow(RangeError);
   });
-  it.fails("test_TensExpr:525", () => {
+  it("test_TensExpr:525", () => {
     const dim_L = new Sym('dim_L');
     expect(() => rational(2).pow(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 1)), [TensorIndex('a', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('b', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]))).toThrow(NotImplementedError);
   });
@@ -2613,7 +2613,7 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const [dim_L, x, y] = symbols('dim_L x y');
     expect(() => TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)).at(new Add([x, y]))).toThrow(TypeError);
   });
-  it.fails("test_tensor_alternative_construction:1887", () => {
+  it("test_tensor_alternative_construction:1887", () => {
     const [dim_L, x] = symbols('dim_L x');
     expect(() => TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)).at(new Mul([rational(2), x]))).toThrow(RangeError);
   });

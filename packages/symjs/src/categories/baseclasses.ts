@@ -98,7 +98,7 @@ export abstract class Morphism extends ExtensionExpr {
    * @throws RangeError when the arrows have incompatible endpoints.
    * @see SymPy `sympy.categories.baseclasses.Morphism.__mul__`
    */
-  override mul(other: ExprLike): Morphism { return this.compose(cast(other, Morphism, 'composition requires a morphism')); }
+  override mul(other: ExprLike): Morphism { return compositeMorphism([other, this]); }
   /**
    * Indicates whether the expression represents a scalar.
    *
@@ -278,11 +278,15 @@ export class CompositeMorphismNode extends Morphism {
   override printLatex(print: (e: Expr) => string): string { return `${[...this.components].reverse().map((m) => print(new Sym(m.name))).join('\\circ ')}:${print(this.domain)}\\rightarrow ${print(this.codomain)}`; }
 }
 
-function compositeMorphism(components: readonly Morphism[]): Morphism {
+function compositeMorphism(input: readonly unknown[]): Morphism {
+  const components = input.map((m) => {
+    if (!(m instanceof Morphism)) throw new TypeError('All components must be morphisms.');
+    return m;
+  });
   if (!components.length) throw new RangeError('A composite needs at least one morphism.');
   const normalized: Morphism[] = [];
   for (let i = 0; i < components.length; i++) {
-    const m = cast(at(components, i), Morphism, 'All components must be morphisms.');
+    const m = at(components, i);
     if (i && !at(components, i - 1).codomain.equals(m.domain)) throw new RangeError('Uncomposable morphisms.');
     if (m instanceof CompositeMorphismNode) normalized.push(...m.components);
     else if (!(m instanceof IdentityMorphismNode)) normalized.push(m);
@@ -307,7 +311,7 @@ function compositeMorphism(components: readonly Morphism[]): Morphism {
  * ```
  */
 export const CompositeMorphism = /* @__PURE__ */ callableClass(CompositeMorphismNode, (...components: Morphism[] | [readonly Morphism[]]): Morphism =>
-  compositeMorphism(Array.isArray(components[0]) ? components[0] : components.map((m) => cast(m, Morphism))));
+  compositeMorphism(Array.isArray(components[0]) ? components[0] : components));
 export type CompositeMorphism = CompositeMorphismNode;
 
 /**

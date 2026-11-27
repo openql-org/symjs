@@ -81,7 +81,7 @@ describe("sympy/ntheory/tests/test_bbp_pi.py", () => {
   it("test_hex_pi_nth_digits:126", () => {
     expect(() => piHexDigits(rational(0), rational(-1))).toThrow(RangeError);
   });
-  it.fails("test_hex_pi_nth_digits:127", () => {
+  it("test_hex_pi_nth_digits:127", () => {
     expect(() => piHexDigits(new Float(3.14))).toThrow(RangeError);
   });
   it("test_hex_pi_nth_digits:134", () => {

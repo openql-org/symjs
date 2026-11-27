@@ -2264,7 +2264,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_hstack:184 (2)", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]).hstack(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]), Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]])))).toBe('Matrix([[0, 1, 2, 0, 1, 2, 0, 1, 2], [3, 4, 5, 3, 4, 5, 3, 4, 5], [6, 7, 8, 6, 7, 8, 6, 7, 8], [9, 10, 11, 9, 10, 11, 9, 10, 11]])');
   });
-  it.fails("test_hstack:189", () => {
+  it("test_hstack:189", () => {
     expect(() => Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]).hstack(Matrix.of([[rational(0), rational(1), rational(2), rational(3)], [rational(3), rational(4), rational(5), rational(6)], [rational(6), rational(7), rational(8), rational(9)]]))).toThrow(ShapeError);
   });
   it("test_hstack:190", () => {
@@ -2286,7 +2286,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_vstack:205 (2)", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]).vstack(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]), Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]])))).toBe('Matrix([[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])');
   });
-  it.fails("test_vstack:218", () => {
+  it("test_vstack:218", () => {
     expect(() => Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11)]]).vstack(Matrix.of([[rational(0), rational(1), rational(2), rational(3)], [rational(3), rational(4), rational(5), rational(6)], [rational(6), rational(7), rational(8), rational(9)]]))).toThrow(ShapeError);
   });
   it("test_vstack:219", () => {
@@ -2488,7 +2488,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Matrix.of([[new Mul([x, y])]]).map((p0) => subs(p0, [[x, new Add([rational(-1), y])], [y, new Add([rational(-1), x])]], { simultaneous: true })))).toBe('Matrix([[(x - 1)*(y - 1)]])');
   });
-  it.fails("test_permute:390", () => {
+  it("test_permute:390", () => {
     expect(() => Matrix.of([[rational(1), rational(2), rational(3), rational(4)], [rational(5), rational(6), rational(7), rational(8)], [rational(9), rational(10), rational(11), rational(12)]]).permute([[0, 5]], { orientation: 'rows', direction: 'forward' })).toThrow(RangeError);
   });
   // the arguments do not type-check against the public API
@@ -2788,7 +2788,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     const x = new Sym('x');
     expect(() => companion(Poly.from(new Add([rational(1), new Mul([rational(2), x])]), [x], { domain: 'ZZ', pure: false }))).toThrow(RangeError);
   });
-  it.fails("test_companion:781", () => {
+  it("test_companion:781", () => {
     const [x, y] = symbols('x y');
     expect(() => companion(Poly.from(new Mul([x, y]), [x, y], { domain: 'ZZ', pure: false }))).toThrow(RangeError);
   });
@@ -2807,11 +2807,11 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_rmul_pr19860:814", () => {
     expect(sympyStr(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]).mul(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])))).toBe('Matrix([[7, 10], [15, 22]])');
   });
-  it.fails("test_issue_18956:820", () => {
+  it("test_issue_18956:820", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
   });
-  it.fails("test_issue_18956:821", () => {
+  it("test_issue_18956:821", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
   });
@@ -4110,7 +4110,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_diagonalization:2306", () => {
     expect(sympyStr(linalg.isSymmetric(Matrix.of([[rational(-3), rational(1)], [rational(-3), rational(20)], [rational(3), rational(10)]]), true))).toBe('False');
   });
-  it.fails("test_diagonalization:2307", () => {
+  it("test_diagonalization:2307", () => {
     expect(() => diagonalize(Matrix.of([[rational(-3), rational(1)], [rational(-3), rational(20)], [rational(3), rational(10)]]), false)).toThrow(NonSquareMatrixError);
   });
   it("test_diagonalization:2312", () => {
@@ -4334,7 +4334,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2646", () => {
     expect(() => linalg.reshape(Matrix.of([[rational(1)], [rational(2)]]), 4, 6)).toThrow(RangeError);
   });
-  it.fails("test_errors:2647", () => {
+  it("test_errors:2647", () => {
     expect(() => MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).copyinMatrix(1, 0, Matrix.of([[rational(1)], [rational(2)]]))).toThrow(ShapeError);
   });
   // the generated test does not reproduce the replay
@@ -4345,10 +4345,10 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2651", () => {
     expect(() => Matrix.of([[rational(1), rational(2), rational(3)], [rational(2), rational(3), rational(0)]]).inv()).toThrow(NonSquareMatrixError);
   });
-  it.fails("test_errors:2652", () => {
+  it("test_errors:2652", () => {
     expect(() => Matrix.of([[rational(1), rational(2)]]).rowJoin(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))).toThrow(ShapeError);
   });
-  it.fails("test_errors:2654", () => {
+  it("test_errors:2654", () => {
     expect(() => Matrix.of([[rational(1)], [rational(2)]]).colJoin(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))).toThrow(ShapeError);
   });
   it("test_errors:2656", () => {
@@ -4377,17 +4377,17 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2665", () => {
     expect(() => Matrix.of([[rational(1)], [rational(2)], [rational(3)]]).dot(rational(1))).toThrow(TypeError);
   });
-  it.fails("test_errors:2666", () => {
+  it("test_errors:2666", () => {
     expect(() => dot(Matrix.of([[rational(1)], [rational(2)], [rational(3)]]), Matrix.of([[rational(1)], [rational(2)]]), false, 'maths')).toThrow(ShapeError);
   });
-  it.fails("test_errors:2667", () => {
+  it("test_errors:2667", () => {
     expect(() => dot(Matrix.of([[rational(1)], [rational(2)]]), Matrix.col(), false, 'maths')).toThrow(ShapeError);
   });
   it("test_errors:2668", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1)], [rational(2)]]), Matrix).dot('a')).toThrow(TypeError);
   });
-  it.fails("test_errors:2669", () => {
+  it("test_errors:2669", () => {
     expect(() => dot(Matrix.of([[rational(1)], [rational(2)]]), Matrix.col(rational(1), rational(2), rational(3)), false, 'maths')).toThrow(ShapeError);
   });
   it("test_errors:2670", () => {
@@ -5297,7 +5297,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_issue_11944:3301", () => {
     expect(sympyStr(Matrix.of([[rational(1)]]).vstack(Matrix.of([[rational(1)]])))).toBe('Matrix([[1], [1]])');
   });
-  it.fails("test_cross:3320", () => {
+  it("test_cross:3320", () => {
     expect(() => cross(Matrix.of([[rational(1), rational(1)]]), Matrix.of([[rational(1), rational(1)]]))).toThrow(ShapeError);
   });
   it("test_hat_vee:3327", () => {
@@ -5674,7 +5674,7 @@ describe("sympy/matrices/tests/test_repmatrix.py", () => {
   it("test_matrix_inv_mod:45", () => {
     expect(sympyStr(invMod(Matrix.of([[rational(1), rational(6), rational(1)], [rational(4), rational(1), rational(5)], [rational(3), rational(2), rational(5)]]), 7n))).toBe('Matrix([[6, 0, 3], [6, 6, 4], [1, 6, 1]])');
   });
-  it.fails("test_matrix_inv_mod:47", () => {
+  it("test_matrix_inv_mod:47", () => {
     expect(() => invMod(Matrix.of([[rational(1), rational(2)], [rational(3), rational(3, 4)]]), 2n)).toThrow(RangeError);
   });
   // the generated test does not reproduce the replay

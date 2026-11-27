@@ -1481,6 +1481,30 @@ export function integral(ex: ExprLike, ...limits: readonly (ExprLike | readonly 
   return result;
 }
 
+/** Integrate a convergent power of a positive diagonal quadratic over real space.
+ * Scaling each coordinate to a unit quadratic gives the radial beta integral.
+ */
+function quadraticIntegral(f: Expr, variables: Sym[]): R {
+  const [scale, kernel] = asIndependent(f, variables, { asAdd: false });
+  if (!(kernel instanceof Pow && kernel.exp instanceof Rational)) return undefined;
+  const halfDimension = Rational.of(variables.length, 2);
+  const decay = numNeg(kernel.exp);
+  const excess = add(decay, numNeg(halfDimension));
+  if (isPositive(excess) !== true) return undefined;
+  let constant = kernel.base;
+  let determinant: Expr = S.One;
+  for (const x of variables) {
+    const terms = polyCoefficients(constant, x);
+    const weight = terms?.get(2);
+    if (terms?.size !== 2 || !terms.has(0) || !weight || isPositive(weight) !== true || variables.some((v) => weight.has(v))) return undefined;
+    determinant = mul(determinant, weight);
+    constant = getOrThrow(terms, 0);
+  }
+  if (isPositive(constant) !== true) return undefined;
+  return mul(scale, pow(S.Pi, halfDimension), pow(constant, mul(-1, excess)), fnErf('gamma', [excess]),
+    pow(mul(sqrt(determinant), fnErf('gamma', [decay])), -1));
+}
+
 /**
  * Integrates an expression: the antiderivative, or the definite integral over a
  * range. Each variable is a symbol `x` (an antiderivative), `x` followed by its
@@ -1517,8 +1541,13 @@ export function integrate(ex: ExprLike, ...limits: (IntegrateLimitArg | Integrat
   const last = given[given.length - 1];
   const opts = isOptions(last) ? last : {};
   const variables = integrationLimits(isOptions(last) ? given.slice(0, -1) : given);
+  const integrand = sympify(ex);
+  if (variables.length > 1 && variables.every(([, bounds]) => bounds && bounds[0] === S.NegativeInfinity && bounds[1] === S.Infinity)) {
+    const result = quadraticIntegral(integrand, variables.map(([v]) => v));
+    if (result) return result;
+  }
   // the first variable is the innermost integral, as in SymPy
-  return variables.reduce<Expr>((f, [v, range]) => integrateSym(f, v, range, opts), sympify(ex));
+  return variables.reduce<Expr>((f, [v, range]) => integrateSym(f, v, range, opts), integrand);
 }
 
 /** The options of integrate, as opposed to its limits. */

@@ -82,8 +82,9 @@ export function banded(...args: BandedArgs): MutableSparseMatrix {
   const a: readonly (BandedDiagonals | BandedOptions | IntLike)[] = args;
   const int = (n: BandedDiagonals | BandedOptions | IntLike): number => {
     if (isDiagonals(n) || isOptions(n)) throw badInput();
-    return Number(asInt(n));
+    try { return Number(asInt(n)); } catch { throw badInput(); }
   };
+  if (a.length === 0) throw badInput();
   const specIn = at(a, -1);
   const opts = a[1];
   if (a.length === 3) [rows, cols] = [int(at(a, 0)), int(at(a, 1))];

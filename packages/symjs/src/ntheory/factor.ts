@@ -74,7 +74,7 @@ export function multiplicityInFactorial(pIn: IntLike, nIn: IntLike): bigint {
  * @param nIn - Number or unevaluated factorial to examine.
  * @returns The exponent with which the factor divides the value.
  * @throws RangeError when the multiplicity is undefined for the supplied values.
- * @throws TypeError when the values cannot be interpreted as integers or rationals.
+ * @throws RangeError when the values cannot be interpreted as integers or rationals.
  * @see SymPy `sympy.ntheory.factor_.multiplicity`
  * @example
  * ```ts
@@ -104,7 +104,7 @@ export function multiplicity(pIn: IntLike, nIn: IntLike): bigint {
     const k = first(ne.args);
     if (k instanceof Rational && k.q === 1n && k.p >= 0n) return multiplicityInFactorial(pe.p, k.p);
   }
-  throw new TypeError(`expecting ints or fractions, got ${pe.toString()} and ${ne.toString()}`);
+  throw new RangeError(`expecting ints or fractions, got ${pe.toString()} and ${ne.toString()}`);
 }
 
 // ---------------------------------------------------------------------------
@@ -321,7 +321,7 @@ function perfectPowerBig(nIn: bigint, candidatesIn: readonly bigint[] | undefine
  * @param candidates - Exponents to consider.
  * @param opts - Exponent selection and trial-division settings.
  * @returns The base and exponent, or `false` if no power qualifies.
- * @throws TypeError when the expression cannot be interpreted as an integer or rational.
+ * @throws RangeError when the expression cannot be interpreted as an integer or rational.
  * @see SymPy `sympy.ntheory.factor_.perfect_power`
  * @example
  * ```ts
@@ -340,7 +340,7 @@ export function perfectPower(n: bigint | number, candidates?: readonly (bigint |
  * @param candidates - Exponents to consider.
  * @param opts - Exponent selection and trial-division settings.
  * @returns The base and exponent, or `false` if no power qualifies.
- * @throws TypeError when the expression cannot be interpreted as an integer or rational.
+ * @throws RangeError when the expression cannot be interpreted as an integer or rational.
  * @see SymPy `sympy.ntheory.factor_.perfect_power`
  */
 export function perfectPower(n: IntLike, candidates?: readonly (bigint | number)[], opts?: PerfectPowerOptions): [bigint | Rational, bigint] | false;
@@ -349,7 +349,10 @@ export function perfectPower(nIn: IntLike, candidatesIn?: readonly (bigint | num
   const factor = opts.factor ?? true;
   const candidates = candidatesIn?.map((c) => BigInt(c));
   const e = typeof nIn === 'bigint' || typeof nIn === 'number' ? Rational.of(asInt(nIn)) : sympify(nIn);
-  if (!(e instanceof Rational)) throw new TypeError(`${e.toString()} is not an integer`);
+  if (!(e instanceof Rational)) {
+    if (e.freeSymbols().size) throw new TypeError('Cannot determine the sign of a symbolic perfect power');
+    throw new RangeError(`${e.toString()} is not an integer`);
+  }
   if (e.q === 1n) return perfectPowerBig(e.p, candidates, big, factor);
   if (e.p < 0n) {
     const pos = Rational.of(-e.p, e.q);

@@ -22,6 +22,6 @@ describe('pi_hex_digits', () => {
   it('rejects negative or non-integer arguments', () => {
     expect(() => piHexDigits(-1)).toThrow(RangeError);
     expect(() => piHexDigits(0, -1)).toThrow(RangeError);
-    expect(() => piHexDigits(0.5)).toThrow(TypeError);
+    expect(() => piHexDigits(0.5)).toThrow(RangeError);
   });
 });

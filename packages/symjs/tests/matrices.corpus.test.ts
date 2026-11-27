@@ -302,7 +302,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     const x = new Sym('x');
     expect(() => companion(Poly.from(new Add([rational(1), new Mul([rational(2), x])]), [x], { domain: 'ZZ', pure: false }))).toThrow(RangeError);
   });
-  it.fails("test_companion:1212", () => {
+  it("test_companion:1212", () => {
     const [x, y] = symbols('x y');
     expect(() => companion(Poly.from(new Mul([x, y]), [x, y], { domain: 'ZZ', pure: false }))).toThrow(RangeError);
   });
@@ -321,11 +321,11 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_rmul_pr19860:1243", () => {
     expect(sympyStr(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]).mul(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])))).toBe('Matrix([[7, 10], [15, 22]])');
   });
-  it.fails("test_issue_18956:1249", () => {
+  it("test_issue_18956:1249", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
   });
-  it.fails("test_issue_18956:1250", () => {
+  it("test_issue_18956:1250", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
   });

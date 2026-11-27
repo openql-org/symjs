@@ -638,27 +638,27 @@ describe("sympy/tensor/array/expressions/tests/test_convert_indexed_to_array.py"
     const k = new Sym('k');
     expect(sympyStr(convertArrayToMatrix(new ArrayContraction(new ArrayTensorProduct(new ArrayAdd(new MatrixSymbol('P', k, k), new PermuteDims(new MatrixSymbol('P', k, k), [1, 0])), new ArrayAdd(new ArrayTensorProduct(new MatrixSymbol('M', k, k), new MatrixSymbol('N', k, k)), new ArrayTensorProduct(new MatrixSymbol('N', k, k), new MatrixSymbol('M', k, k)))), [0, 3], [1, 4])))).toBe('M*P*N + M*P.T*N + N*P*M + N*P.T*M');
   });
-  it.fails("test_arrayexpr_convert_indexed_to_array_out_of_bounds:165", () => {
+  it("test_arrayexpr_convert_indexed_to_array_out_of_bounds:165", () => {
     const [k, i] = symbols('k i');
     expect(() => convertIndexedToArray(Sum(MatrixElement(new MatrixSymbol('M', k, k), i, i), [i, rational(0), rational(4)]))).toThrow(RangeError);
   });
-  it.fails("test_arrayexpr_convert_indexed_to_array_out_of_bounds:167", () => {
+  it("test_arrayexpr_convert_indexed_to_array_out_of_bounds:167", () => {
     const [k, i] = symbols('k i');
     expect(() => convertIndexedToArray(Sum(MatrixElement(new MatrixSymbol('M', k, k), i, i), [i, rational(0), k]))).toThrow(RangeError);
   });
-  it.fails("test_arrayexpr_convert_indexed_to_array_out_of_bounds:169", () => {
+  it("test_arrayexpr_convert_indexed_to_array_out_of_bounds:169", () => {
     const [k, i] = symbols('k i');
     expect(() => convertIndexedToArray(Sum(MatrixElement(new MatrixSymbol('M', k, k), i, i), [i, rational(1), new Add([rational(-1), k])]))).toThrow(RangeError);
   });
-  it.fails("test_arrayexpr_convert_indexed_to_array_out_of_bounds:172", () => {
+  it("test_arrayexpr_convert_indexed_to_array_out_of_bounds:172", () => {
     const [k, i, j, m] = symbols('k i j m');
     expect(() => convertIndexedToArray(Sum(new Mul([MatrixElement(new MatrixSymbol('M', k, k), i, j), MatrixElement(new MatrixSymbol('N', k, k), j, m)]), [j, rational(0), rational(4)]))).toThrow(RangeError);
   });
-  it.fails("test_arrayexpr_convert_indexed_to_array_out_of_bounds:174", () => {
+  it("test_arrayexpr_convert_indexed_to_array_out_of_bounds:174", () => {
     const [k, i, j, m] = symbols('k i j m');
     expect(() => convertIndexedToArray(Sum(new Mul([MatrixElement(new MatrixSymbol('M', k, k), i, j), MatrixElement(new MatrixSymbol('N', k, k), j, m)]), [j, rational(0), k]))).toThrow(RangeError);
   });
-  it.fails("test_arrayexpr_convert_indexed_to_array_out_of_bounds:176", () => {
+  it("test_arrayexpr_convert_indexed_to_array_out_of_bounds:176", () => {
     const [k, i, j, m] = symbols('k i j m');
     expect(() => convertIndexedToArray(Sum(new Mul([MatrixElement(new MatrixSymbol('M', k, k), i, j), MatrixElement(new MatrixSymbol('N', k, k), j, m)]), [j, rational(1), new Add([rational(-1), k])]))).toThrow(RangeError);
   });

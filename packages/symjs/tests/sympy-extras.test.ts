@@ -56,8 +56,8 @@ describe('matrix methods', () => {
     expect(s(sj.lll(L))).toBe('Matrix([[10, -3, -2, 8, -4], [3, -9, 8, 1, -11], [-3, 13, -9, -3, -9], [-12, -7, -11, 9, -1]])');
     const [B, T] = sj.lllTransform(L);
     expect(T.mul(L).equals(B)).toBe(true);
-    expect(() => sj.lll(L, sj.Rational.of(1n, 5n))).toThrow(RangeError);
-    expect(() => sj.lll(M([[1], [2]]))).toThrow(RangeError);
+    expect(() => sj.lll(L, sj.Rational.of(1n, 5n))).toThrow(sj.DMValueError);
+    expect(() => sj.lll(M([[1], [2]]))).toThrow(sj.DMShapeError);
   });
 
   it('Householder forms and SVD', () => {

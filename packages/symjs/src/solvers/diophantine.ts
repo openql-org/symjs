@@ -2477,7 +2477,7 @@ function descentImpl(A: bigint, B: bigint): [bigint, bigint, bigint] {
     return [A * y, z, x];
   }
   const w = sqrtMod(A, B);
-  if (isNoMatch(w)) throw new RangeError(`no solution of x**2 = ${A}*y**2 + ${B}*z**2`);
+  if (isNoMatch(w)) throw new TypeError(`no solution of x**2 = ${A}*y**2 + ${B}*z**2`);
   const [x0, z0] = gaussianReduceImpl(w, A, B);
   const t = fdiv(x0 ** 2n - A * z0 ** 2n, B);
   const t2 = squareFactorInt(t);

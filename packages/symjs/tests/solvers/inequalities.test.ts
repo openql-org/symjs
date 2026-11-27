@@ -346,7 +346,7 @@ describe('notEmptyIn', () => {
     expect(show(Q.notEmptyIn(intersection(finiteSet(x), interval(p('-oo'), 2, true, true)), x))).toBe('Interval.open(-oo, 2)');
     expect(show(Q.notEmptyIn(intersection(finiteSet(x), interval(0, 2, true, false)), x))).toBe('Interval.Lopen(0, 2)');
     // SymPy raises ValueError
-    expect(() => Q.notEmptyIn(interval(0, 1), x)).toThrow(NotImplementedError);
+    expect(() => Q.notEmptyIn(interval(0, 1), x)).toThrow(RangeError);
   });
 });
 
@@ -773,7 +773,7 @@ it('solves real equations by their outer function', () => {
 it('validates the domain and tests candidate points in a finite set', () => {
   // @ts-expect-error A scalar is an invalid domain.
   expect(() => solveset(x, x, SS.One)).toThrow(TypeError);
-  expect(() => solveset(x, Reals)).toThrow(TypeError);
+  expect(() => solveset(x, Reals)).toThrow(RangeError);
   expect(solveset(1)).toBe(sj.EmptySet);
   expect(String(solveset(p('Eq(x,1)'), x, finiteSet(1, 2)))).toBe('{1}');
   expect(solveset(p('x-y'), x, finiteSet(1))).toBeInstanceOf(ConditionSet);

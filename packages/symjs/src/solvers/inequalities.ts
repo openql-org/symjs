@@ -324,9 +324,14 @@ function solveSign(input: Expr, op: RelOp, x: Sym, domain: SetExpr): SetExpr {
   // SymPy restricts an ordered comparison to the zeros of its imaginary part.
   if (op !== 'Eq' && op !== 'Ne' && f0.has(S.I)) {
     const real = new Dummy('real', { real: true });
-    const imaginary = xreplace(asRealImag(expandMul(xreplace(f0, [[x, real]])))[1], [[real, x]]);
+    const onRealLine = xreplace(f0, [[x, real]]);
+    if (isReal(x) === undefined && isReal(onRealLine) === false) throw new TypeError('Cannot order a nonreal expression');
+    const imaginary = xreplace(asRealImag(expandMul(onRealLine))[1], [[real, x]]);
     if (!imaginary.equals(S.Zero)) {
-      if (!imaginary.has(x)) throw new TypeError('Nonreal ordering');
+      if (!imaginary.has(x)) {
+        if (isZero(imaginary) !== false) throw new NotImplementedError('Cannot determine whether the imaginary part vanishes');
+        throw new RangeError('The inequality has a nonzero imaginary part throughout the domain');
+      }
       const [lo, hi] = bounds(domain);
       const candidates = realZeros(imaginary, x, lo, hi);
       return intersection(finiteSet(...candidates.filter((point) => {
@@ -758,7 +763,7 @@ function linearInequality(r: Rel, x: Sym): Expr {
 export function solveset(fIn: ExprLike, symbol?: ExprLike, domain: SetExpr = Complexes): SetExpr {
   const f = sympify(fIn);
   if (!(domain instanceof SetExpr)) throw new TypeError('solveset: a set domain is required');
-  if (symbol instanceof SetExpr) throw new TypeError('solveset: expected a scalar unknown');
+  if (symbol instanceof SetExpr) throw new RangeError('solveset: expected a scalar unknown');
   const free = [...f.freeSymbols()];
   if (symbol === undefined && free.length > 1) throw new RangeError('solveset: specify an unknown for multivariate expressions');
   const target = symbol === undefined ? free[0] : sympify(symbol);
@@ -1876,7 +1881,7 @@ export function notEmptyIn(setIn: SetExpr, x: Sym, ...otherSymbols: Sym[]): SetE
   if (setIn instanceof SetOp && setIn.op === 'Union') return union(...setIn.args.map((part) => notEmptyIn(part, x)));
   const parts: readonly SetExpr[] = setIn instanceof SetOp && setIn.op === 'Intersection' ? setIn.args : [setIn];
   const fset = parts.find((p): p is FiniteSet => p instanceof FiniteSet);
-  if (!fset) throw new NotImplementedError('not_empty_in: FiniteSet intersected with an Interval expected');
+  if (!fset) throw new RangeError('not_empty_in: FiniteSet intersected with an Interval expected');
   const target = intersection(...parts.filter((part) => part !== fset));
   const targets = target instanceof SetOp && target.op === 'Union' ? target.args : [target];
   const solveRel = (r: Expr): SetExpr => r instanceof BoolAtom ? r.value ? Reals : EmptySet : cast(solveUnivariateInequality(r, x, { relational: false }), SetExpr, 'solution set');

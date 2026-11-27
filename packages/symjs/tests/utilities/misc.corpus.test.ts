@@ -403,31 +403,31 @@ describe("sympy/utilities/tests/test_misc.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_as_int:130", () => {
+  it("test_as_int:130", () => {
     expect(() => asInt(true)).toThrow(RangeError);
   });
-  it.fails("test_as_int:131", () => {
+  it("test_as_int:131", () => {
     expect(() => asInt(new Float(1.1))).toThrow(RangeError);
   });
-  it.fails("test_as_int:132", () => {
+  it("test_as_int:132", () => {
     expect(() => asInt([])).toThrow(RangeError);
   });
-  it.fails("test_as_int:133", () => {
+  it("test_as_int:133", () => {
     expect(() => asInt(nan)).toThrow(RangeError);
   });
-  it.fails("test_as_int:134", () => {
+  it("test_as_int:134", () => {
     expect(() => asInt(oo)).toThrow(RangeError);
   });
-  it.fails("test_as_int:135", () => {
+  it("test_as_int:135", () => {
     expect(() => asInt(S.NegativeInfinity)).toThrow(RangeError);
   });
-  it.fails("test_as_int:136", () => {
+  it("test_as_int:136", () => {
     expect(() => asInt(zoo)).toThrow(RangeError);
   });
-  it.fails("test_as_int:142", () => {
+  it("test_as_int:142", () => {
     expect(() => asInt(new Float(1e+23))).toThrow(RangeError);
   });
-  it.fails("test_as_int:143", () => {
+  it("test_as_int:143", () => {
     expect(() => asInt(Float.fromPrec({ man: 18889465931478580854803n, exp: -74n }, 76))).toThrow(RangeError);
   });
   it("test_as_int:144", () => {

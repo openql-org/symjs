@@ -554,7 +554,7 @@ describe("sympy/sets/tests/test_conditionset.py", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(new ConditionSet(n, Relational(n, y, '<', { evaluate: false }), Integers).subs(n, x))).toBe('ConditionSet(n, n < y, Integers)');
   });
-  it.fails("test_subs_CondSet:173", () => {
+  it("test_subs_CondSet:173", () => {
     const x = new Sym('x');
     expect(() => ConditionSet.of(new Add([rational(1), x]), Relational(x, rational(1), '<', { evaluate: false }), Integers)).toThrow(RangeError);
   });
@@ -694,7 +694,7 @@ describe("sympy/sets/tests/test_conditionset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ConditionSet.of(x, new Contains(x, new ConditionSet(x, Relational(new Add([x, fn('sin', [x], { evaluate: false })]), rational(0), '>', { evaluate: false }), interval(rational(-1), rational(1), false, false))), Reals))).toBe('ConditionSet(x, x + sin(x) > 0, Interval(-1, 1))');
   });
-  it.fails("test_duplicate:289", () => {
+  it("test_duplicate:289", () => {
     const [a, x] = symbols('a x');
     expect(() => ConditionSet.of(Tuple(a, a), Relational(x, rational(0), '<', { evaluate: false }), UniversalSet)).toThrow(BadSignatureError);
   });
@@ -2249,15 +2249,15 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(And(Or(Relational(x, rational(1), '==', { evaluate: false }), Relational(x, rational(2), '==', { evaluate: false })), Or(Relational(y, rational(3), '==', { evaluate: false }), Relational(y, rational(4), '==', { evaluate: false }))))).toBe('(Eq(x, 1) | Eq(x, 2)) & (Eq(y, 3) | Eq(y, 4))');
   });
-  it.fails("test_ProductSet:660", () => {
+  it("test_ProductSet:660", () => {
     const x = new Sym('x');
     expect(() => asRelational(ProductSet(finiteSet(rational(1), rational(2)), finiteSet(rational(3), rational(4))), x)).toThrow(RangeError);
   });
-  it.fails("test_ProductSet:661", () => {
+  it("test_ProductSet:661", () => {
     const x = new Sym('x');
     expect(() => asRelational(ProductSet(finiteSet(rational(1), rational(2)), finiteSet(rational(3), rational(4))), Tuple(x, rational(1)))).toThrow(RangeError);
   });
-  it.fails("test_ProductSet:662", () => {
+  it("test_ProductSet:662", () => {
     const [x, y] = symbols('x y');
     expect(() => asRelational(ProductSet(interval(rational(0), rational(1), false, false)), Tuple(x, y))).toThrow(RangeError);
   });
@@ -3181,19 +3181,19 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_issue_10337:1426", () => {
     expect(sympyStr(!finiteSet(rational(2)).equals(rational(3)))).toBe('True');
   });
-  it.fails("test_issue_10337:1427", () => {
+  it("test_issue_10337:1427", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(finiteSet(rational(2)), FiniteSet).lt(rational(3))).toThrow(TypeError);
   });
-  it.fails("test_issue_10337:1428", () => {
+  it("test_issue_10337:1428", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(finiteSet(rational(2)), FiniteSet).le(rational(3))).toThrow(TypeError);
   });
-  it.fails("test_issue_10337:1429", () => {
+  it("test_issue_10337:1429", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(finiteSet(rational(2)), FiniteSet).gt(rational(3))).toThrow(TypeError);
   });
-  it.fails("test_issue_10337:1430", () => {
+  it("test_issue_10337:1430", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(finiteSet(rational(2)), FiniteSet).ge(rational(3))).toThrow(TypeError);
   });

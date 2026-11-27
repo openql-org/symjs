@@ -1306,7 +1306,7 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_residue:79", () => {
     expect(sympyStr(isQuadResidue(rational(13122380800), rational(13604889600)))).toBe('True');
   });
-  it.fails("test_residue:82", () => {
+  it("test_residue:82", () => {
     expect(() => isQuadResidue(new Float(1.1), rational(2))).toThrow(RangeError);
   });
   it("test_residue:83", () => {

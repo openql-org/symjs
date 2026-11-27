@@ -318,8 +318,8 @@ export class BaseVectorNode extends Vector implements ScaledBase {
    * @throws TypeError when a supplied coordinate system is not a `CoordSys3D`.
    */
   constructor(index: number, system: CoordSysBase, prettyStr?: string, latexStr?: string) {
-    if (!Number.isInteger(index) || index < 0 || index > 2) throw new RangeError('index must be 0, 1 or 2');
     if (!(system instanceof CoordSysBase)) throw new TypeError('system should be a CoordSys3D');
+    if (!Number.isInteger(index) || index < 0 || index > 2) throw new RangeError('index must be 0, 1 or 2');
     super('BaseVector', []);
     this.index = index;
     this.system = system;

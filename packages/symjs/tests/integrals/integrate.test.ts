@@ -4,7 +4,7 @@
 // Tests of src/integrals/integrate.ts.
 // Indefinite and definite integration. Expected values are those of SymPy 1.14.
 
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 import * as sj from '../../src';
 import { Sym, parse, integrate, symbols, diff, doit, latex, sstr } from '../../src';
 import { Expr, impl } from '../../src/core/nodes';
@@ -1046,4 +1046,24 @@ it('integrates by the substitutions of SymPy URule when the other rules fail', (
   expect(sstr(integrate(P('x**3/(x**2*sqrt(x**2 + 1) + sqrt(x**2 + 1))'), x))).toBe('sqrt(x**2 + 1) + 1/sqrt(x**2 + 1)');
   expect(sstr(integrate(P('log(x)**(1/2)*x'), x))).toBe('sqrt(2)*(sqrt(2)*x**2*sqrt(-log(x)) + sqrt(pi)*erfc(sqrt(2)*sqrt(-log(x)))/2)*sqrt(log(x))/(4*sqrt(-log(x)))');
   expect(sstr(integrate(P('sqrt(log(x))*x**2'), x))).toBe('sqrt(3)*(sqrt(3)*x**3*sqrt(-log(x)) + sqrt(pi)*erfc(sqrt(3)*sqrt(-log(x)))/2)*sqrt(log(x))/(9*sqrt(-log(x)))');
+});
+
+it('normalizes multivariate Student densities and scaled positive quadratic kernels', () => {
+  const wholeX = [x, sj.S.NegativeInfinity, sj.oo] as const;
+  const wholeY = [y, sj.S.NegativeInfinity, sj.oo] as const;
+  const density = sj.density(sj.MultivariateT('T', [0, 0], sj.Matrix.eye(2), 2));
+  assert.instanceOf(density, sj.MultivariateTDistribution);
+  expect(integrate(density.pdf(x, y), wholeX, wholeY).equals(sj.S.One)).toBe(true);
+  expect(sstr(integrate(P('1/(3+4*x**2+9*y**2)**3'), wholeY, wholeX))).toBe('pi/108');
+});
+
+it('uses iterated integration outside the convergent positive quadratic family', () => {
+  const X = [x, sj.S.NegativeInfinity, sj.oo] as const;
+  const Y = [y, sj.S.NegativeInfinity, sj.oo] as const;
+  expect(String(integrate(0, X, Y))).toBe('0');
+  expect(String(integrate(P('1/(1+x**4)**2'), X, Y))).toBe('oo');
+  for (const source of ['1/(1+x**2+y**2)', '1/(-3+x**2+y**2)**2']) {
+    const f = P(source);
+    expect(String(integrate(f, X, Y))).toBe(String(integrate(integrate(f, X), Y)));
+  }
 });

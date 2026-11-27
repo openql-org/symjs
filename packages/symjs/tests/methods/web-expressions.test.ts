@@ -12,7 +12,8 @@ it('exposes factor, deferred evaluation and wildcard matching on expressions', (
   expect(isNoMatch(result)).toBe(false);
   if (!isNoMatch(result)) expect(result.get(p)?.equals(ex`x + 1`)).toBe(true);
   expect(isNoMatch(x.match(ex`sin(x)`))).toBe(true);
-  expect(ex`x**2`.replace(x, Rational.of(2)).toString()).toBe('4');
+  const replaced = ex`x**2`.replace(x, Rational.of(2));
+  expect(replaced instanceof Rational && replaced.equals(4)).toBe(true);
 });
 
 it('accepts constructors, representatives and predicates in atoms', () => {

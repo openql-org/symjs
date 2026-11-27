@@ -203,7 +203,7 @@ export function seterr(opts: { divide?: boolean } = {}): void {
  *
  * @see SymPy `sympy.solvers.solveset.NonlinearError`
  */
-export class NonlinearError extends Error {
+export class NonlinearError extends RangeError {
   /**
    * Creates a `NonlinearError` error.
    *

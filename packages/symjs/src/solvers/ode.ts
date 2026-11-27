@@ -207,7 +207,7 @@ function dsolveSingle(eqIn: ExprLike, fx: Expr, opts: DsolveOptions): Expr | Exp
   const x = fx.args[0];
   const eq = asEquation(eqIn);
   const n = odeOrder(eq, fx);
-  if (n === 0) throw new TypeError('dsolve: not a differential equation');
+  if (n === 0) throw new RangeError('dsolve: not a differential equation');
   if (opts.hint === '1st_power_series') {
     const ics = opts.ics ?? [];
     const terms = opts.n ?? 6;
