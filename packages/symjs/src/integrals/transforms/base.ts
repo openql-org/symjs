@@ -52,6 +52,8 @@ export class IntegralTransformError extends NotImplementedError {
 
 /** Hints of the transforms. */
 export interface TransformHints {
+  /** Return inverse Mellin transforms as Meijer G functions. */
+  asMeijerg?: boolean;
   /** Simplify the result (default depends on the transform). */
   simplify?: boolean;
   /** Returns only the transformed expression, without convergence conditions. */

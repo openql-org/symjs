@@ -951,7 +951,7 @@ function makeCircle(c: PointNode, r: Expr): GeometryEntity {
   return new CircleNode(as2D(c), r);
 }
 
-type EllipseArg = PointInput | ExprLike | EllipseOptions | undefined;
+type EllipseArg = PointInput | ExprLike | EllipseOptions | undefined | null;
 
 /**
  * Constructs an axis-aligned ellipse specified by its center and radii or eccentricity.
@@ -978,7 +978,7 @@ export const Ellipse = /* @__PURE__ */ callableClass(EllipseNode, (...args: Elli
   };
   const c = pos[0];
   const asExprLike = (v: unknown): ExprLike | undefined => (v instanceof Expr || typeof v === 'number' || typeof v === 'bigint' ? v : undefined);
-  return newEllipse(c === undefined ? undefined : toInput(c), asExprLike(pos[1]) ?? opt('hradius'), asExprLike(pos[2]) ?? opt('vradius'), asExprLike(pos[3]) ?? opt('eccentricity'));
+  return newEllipse(c == null ? undefined : toInput(c), asExprLike(pos[1]) ?? opt('hradius'), asExprLike(pos[2]) ?? opt('vradius'), asExprLike(pos[3]) ?? opt('eccentricity'));
 });
 export type Ellipse = EllipseNode;
 

@@ -11,6 +11,7 @@
 import type { Expr, ExprLike, Sym } from '../core/nodes';
 import { at, defined } from '../core/guard';
 import { add, mul, sympify } from '../core/ops';
+import { NotImplementedError } from '../core/errors';
 import { BoolAtom, Rel } from '../core/nodes';
 import type { NoMatchResult, Truth, UnsolvedResult } from '../core/truth';
 import { orNoMatch, orUnsolved, toTruth } from '../core/truth';
@@ -46,7 +47,7 @@ import { _linsolve } from '../polys/matrices/linsolve';
  * //   [1, -1, 0]])
  * ```
  */
-export function linearEqToMatrix(eqs: readonly ExprLike[], ...symsIn: (Sym | readonly Sym[])[]): [Matrix, Matrix] {
+export function linearEqToMatrix(eqs: readonly ExprLike[], ...symsIn: (Expr | readonly Expr[])[]): [Matrix, Matrix] {
   const syms = symsIn.flat();
   if (!syms.length) throw new RangeError('linearEqToMatrix: symbols are required');
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linearEqToMatrix: duplicate symbols');
@@ -164,6 +165,7 @@ export function homogeneousOrder(eq: ExprLike, ...symbols: Expr[]): Expr | NoMat
  *
  * @param f - The function or expression to analyze.
  * @param x - The independent variable.
+ * @param options - Set check to verify invariance under the period shift.
  * @returns A period, or `NoMatch` if none is found.
  * @see SymPy `sympy.calculus.util.periodicity`
  * @example
@@ -174,8 +176,15 @@ export function homogeneousOrder(eq: ExprLike, ...symbols: Expr[]): Expr | NoMat
  * periodicity(ex`sin(x)*cos(x)`, x); // => pi
  * ```
  */
-export function periodicity(f: ExprLike, x: Sym): Expr | NoMatchResult {
-  return orNoMatch(I.periodicity(f, x));
+export function periodicity(f: ExprLike, x: Sym, options: { check?: boolean } = {}): Expr | NoMatchResult {
+  const period = I.periodicity(f, x);
+  if (options.check && period !== undefined) {
+    const expr = sympify(f);
+    if (!expr.subs(x, add(x, period)).simplify().equals(expr.simplify())) {
+      throw new NotImplementedError('The period of the given function cannot be verified');
+    }
+  }
+  return orNoMatch(period);
 }
 
 /**

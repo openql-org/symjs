@@ -8,6 +8,7 @@
 
 import type { ExprLike } from './nodes';
 import { Dummy, Expr, ExtensionExpr, Sym, impl } from './nodes';
+import { TupleNode } from './containers';
 import { sympify } from './ops';
 import { at } from './guard';
 import { BadArgumentsError, BadSignatureError } from './errors';
@@ -158,16 +159,26 @@ function checkSignature(variables: readonly unknown[]): void {
   variables.forEach(check);
 }
 
+type SignatureItem = ExprLike | readonly SignatureItem[];
+
+function signatureItem(item: SignatureItem): Expr {
+  if (typeof item === 'number' || typeof item === 'bigint' || item instanceof Expr) return sympify(item);
+  return new TupleNode(item.map(signatureItem));
+}
+
 /**
  * Constructs a symbolic function with the given variable or array of variables and body `expr`.
  *
+ * @param variables - The parameter or nested parameter sequence.
+ * @param expr - The function body.
+ * @returns A function with the given signature.
  * @throws BadSignatureError when the variables are not symbols and tuples of symbols, or repeat a symbol.
  * @see SymPy `sympy.core.function.Lambda`
  */
-export function Lambda(variables: Expr | readonly Expr[], expr: ExprLike): LambdaNode {
-  const vs: readonly unknown[] = variables instanceof Expr ? [variables] : Array.isArray(variables) ? variables : [variables];
+export function Lambda(variables: Expr | readonly SignatureItem[], expr: ExprLike): LambdaNode {
+  const vs = variables instanceof Expr ? [variables] : variables.map(signatureItem);
   checkSignature(vs);
-  return new LambdaNode([...(variables instanceof Expr ? [variables] : variables), sympify(expr)]);
+  return new LambdaNode([...vs, sympify(expr)]);
 }
 
 /**

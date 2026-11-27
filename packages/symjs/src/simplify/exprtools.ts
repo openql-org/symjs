@@ -301,7 +301,7 @@ function gcdTermsCore(terms0: Expr[], isprimitive: boolean, fraction: boolean): 
  * Recursively extracts common factors from the terms of sums in the expression.
  *
  * @param termsIn - The terms in.
- * @param opts - `isprimitive` indicates primitive input, `clear` clears coefficient denominators and `fraction` allows a common denominator.
+ * @param options - The positional primitive flag, or settings where `isprimitive` indicates primitive input, `clear` clears coefficient denominators and `fraction` allows a common denominator.
  * @returns The sum with its greatest common term factored out.
  * @see SymPy `sympy.core.exprtools.gcd_terms`
  * @example
@@ -312,7 +312,8 @@ function gcdTermsCore(terms0: Expr[], isprimitive: boolean, fraction: boolean): 
  * gcdTerms(ex`x/2 + 1/x`); // => (x**2 + 2)/(2*x)
  * ```
  */
-export function gcdTerms(termsIn: ExprLike, opts: { isprimitive?: boolean; clear?: boolean; fraction?: boolean } = {}): Expr {
+export function gcdTerms(termsIn: ExprLike, options: boolean | 0 | 1 | { isprimitive?: boolean; clear?: boolean; fraction?: boolean } = {}): Expr {
+  const opts = typeof options === 'object' ? options : { isprimitive: Boolean(options) };
   const terms = sympify(termsIn);
   const clear = opts.clear ?? true;
   if (terms instanceof Add) return gcdTermsOf([...terms.args], opts);

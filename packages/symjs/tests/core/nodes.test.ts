@@ -31,6 +31,9 @@ it('rejects three positional arguments to subs', () => {
   const b = sj.Basic();
   // @ts-expect-error SymPy accepts one or two positional arguments.
   expect(() => b.subs(b, sj.Basic(b), sj.Basic(b, b))).toThrow(TypeError);
+  for (const args of [[b, b, null], [b, b, 1], [b, b, {}, 1]]) {
+    expect(() => Reflect.apply(b.subs.bind(b), b, args)).toThrow(TypeError);
+  }
 });
 
 const { I, oo, nan, pi } = sj;
@@ -509,4 +512,10 @@ describe('Float construction (SymPy Float(num, dps))', () => {
 it('exposes basic search operands and requires a name for an explicit dummy index', () => {
   expect(sj.Basic(x, y).searchArgs()).toEqual([x, y]);
   expect(() => new sj.Dummy(undefined, {}, 7)).toThrow(TypeError);
+});
+
+it('distinguishes string patterns and handles explicit derivative hints', () => {
+  const x = new sj.Sym('x');
+  expect(x.has('x')).toBe(false);
+  expect(new sj.Derivative([x, x]).doit({ deep: true }).equals(1)).toBe(true);
 });

@@ -5,7 +5,7 @@
 // function. Expected values are SymPy 1.14's.
 
 import { describe, expect, it } from 'vitest';
-import { FiniteSet, Interval, Matrix, Poly, ex, sstr, symbols } from '../../src';
+import { AppliedPredicate, FiniteSet, Interval, Matrix, Poly, Q, Rel, ex, sstr, symbols } from '../../src';
 
 const [x] = symbols('x');
 const s = (v: unknown): string => sstr(v as never);
@@ -56,4 +56,11 @@ it('dispatches numeric modular inverses and polynomial inverses', () => {
   expect(String(ex`2`.invert(ex`x + 1`))).toBe('1/2');
   expect(String(ex`2`.invert(Poly.from(ex`x + 1`, [x])))).toBe('1/2');
   expect(String(x.invert(ex`x + 1`))).toBe('-1');
+});
+
+it('inverts relations and predicates without a modulus', () => {
+  const positive = Q.positive(x);
+  if (positive instanceof AppliedPredicate) expect(String(positive.invert())).toBe('~Q.positive(x)');
+  expect(String(new Rel('Lt', x, ex`0`).invert())).toBe('x >= 0');
+  expect(() => Reflect.apply(x.invert.bind(x), x, [])).toThrow(TypeError);
 });

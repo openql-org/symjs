@@ -45,6 +45,7 @@ export type Face = readonly number[];
 export type Polytope3D = readonly [readonly PointLike[], ...Face[]];
 /** A 2D record of gradient_terms: [term, x degree, y degree, value over the boundary]. */
 export type MonomialRecord2D = [Expr, number, number, ExprLike];
+type BoundaryRecord2D = readonly [ExprLike, number, number, ExprLike | null];
 /** A 3D record of gradient_terms: [term, x, y, z degrees, total degree, x index, z index, value over the face]. */
 export type MonomialRecord3D = [Expr, number, number, number, number, number, number, ExprLike];
 /** The 3D records of gradient_terms grouped by total degree, then by x degree. */
@@ -60,7 +61,7 @@ const isPolygonLike = (p: unknown): p is PolygonLike => typeof p === 'object' &&
 const isHyperplaneList = (p: readonly Hyperplane[] | Polytope3D): p is readonly Hyperplane[] => p[0].length === 2;
 const isSegmentList = (f: unknown): f is readonly SegmentLike[] => Array.isArray(f) && f.every((s) => typeof s === 'object' && s !== null && 'points' in s);
 const isFaceList = (f: unknown): f is readonly Face[] => Array.isArray(f) && f.every((s) => Array.isArray(s) && s.every((i) => typeof i === 'number'));
-const isTable2D = (v: unknown): v is readonly MonomialRecord2D[] => Array.isArray(v) && v.every((r) => Array.isArray(r) && r.length === 4);
+const isTable2D = (v: unknown): v is readonly BoundaryRecord2D[] => Array.isArray(v) && v.every((r) => Array.isArray(r) && r.length === 4);
 const isTable3D = (v: unknown): v is readonly MonomialTable3D[number][] => Array.isArray(v) && v.every((r) => Array.isArray(r) && r.every((s) => Array.isArray(s)));
 
 /** The sign of a comparison that must be decidable (SymPy raises TypeError for an undecidable relational). */
@@ -466,7 +467,7 @@ export function integrationReductionDynamic(
   yIndex: number,
   maxIndex: number,
   x0: PointLike,
-  monomialValues: readonly MonomialRecord2D[] | readonly MonomialTable3D[number][],
+  monomialValues: readonly BoundaryRecord2D[] | readonly MonomialTable3D[number][],
   monomIndex: number,
   vertices?: readonly PointLike[],
   hpParam?: Hyperplane,
@@ -480,8 +481,8 @@ export function integrationReductionDynamic(
     if (!expr.isNumber) {
       const [, xDegree, yDegree] = at(records, monomIndex);
       // a degree 0 contributes nothing (SymPy multiplies the value at index 0 by 0)
-      const xValue = xDegree > 0 ? at(at(records, monomIndex - maxIndex + xIndexIn - 2), 3) : 0;
-      const yValue = yDegree > 0 ? at(at(records, monomIndex - 1), 3) : 0;
+      const xValue = xDegree > 0 ? defined(at(records, monomIndex - maxIndex + xIndexIn - 2)[3], 'previous boundary value') : 0;
+      const yValue = yDegree > 0 ? defined(at(records, monomIndex - 1)[3], 'previous boundary value') : 0;
       value = add(value, mul(xDegree, xValue, at(p0, 0)), mul(yDegree, yValue, at(p0, 1)));
     }
     const segs = expectType(facets, isSegmentList, 'facets');

@@ -70,7 +70,7 @@ export function domainCheck(f: ExprLike, symbol: Sym, p: ExprLike): boolean {
  * linearCoeffs(ex`2*x + 3`, x); // => [2, 3]
  * ```
  */
-export function linearCoeffs(eq: ExprLike, ...syms: Sym[]): Expr[] {
+export function linearCoeffs(eq: ExprLike, ...syms: Expr[]): Expr[] {
   if (new Set(syms.map((s) => s.key)).size !== syms.length) throw new RangeError('linearCoeffs: duplicate symbols');
   const zero = (): Expr[] => Array.from({ length: syms.length + 1 }, () => S.Zero);
   const visit = (e: Expr): Expr[] => {

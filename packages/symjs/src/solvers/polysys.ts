@@ -22,7 +22,7 @@ import { compareKeys, sortKey } from '../printing/sortkey';
 import type { PolyConstructionOptions } from '../polys/sympoly';
 import { Poly, factorListExpr, sortGens } from '../polys/sympoly';
 import { PolynomialRing } from '../polys/domains';
-import { preprocessDomain } from '../polys/polyoptions';
+import { Options, preprocessDomain } from '../polys/polyoptions';
 import { expand } from '../simplify/expand';
 import { radsimp } from '../simplify/sqrtdenest';
 import { Eq } from '../core/logic';
@@ -113,7 +113,9 @@ export function factorSystemPoly(polys: readonly Poly[]): Poly[][] {
 }
 
 /**
- * Solves polynomial objects in the specified generator order.
+ * Solves polynomial equations in the specified generator order.
+ *
+ * @param opts - Set strict to require all roots to be expressible in radicals.
  *
  * @param polys - Listing all the polynomial equations that are needed to be solved.
  * @param gens - The ordered polynomial generators.
@@ -127,8 +129,14 @@ export function factorSystemPoly(polys: readonly Poly[]): Poly[][] {
  * solveGeneric([Poly.from(ex`x**2 - 1`, [x])], [x]); // => [[-1], [1]]
  * ```
  */
-export function solveGeneric(polys: readonly Poly[], gens: readonly Sym[]): Expr[][] {
-  return solvePolySystem(polys.map((p) => p.asExpr()), gens);
+export function solveGeneric(polys: readonly (Poly | ExprLike)[], gens: readonly Sym[] | ReadonlyMap<string, unknown>, opts: { strict?: boolean } = {}): Expr[][] {
+  const expressions = polys.map((p) => p instanceof Poly ? p.asExpr() : sympify(p));
+  if (!('get' in gens)) return solvePolySystem(expressions, gens, opts);
+  const options = new Options(null, gens);
+  const variables = options.gens.map((g) => cast(g, Sym));
+  const domain = options.domain;
+  const system = domain ? expressions.map((e) => Poly.from(e, variables, { domain }).asExpr()) : expressions;
+  return solvePolySystem(system, variables, opts);
 }
 
 /**

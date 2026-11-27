@@ -380,7 +380,7 @@ export class PlaneNode extends GeometryEntity {
    * @returns True for perpendicularity.
    * @see SymPy `sympy.geometry.plane.Plane.is_perpendicular`
    */
-  isPerpendicular(l: GeometryEntity): boolean {
+  isPerpendicular(l: GeometryEntity | readonly ExprLike[]): boolean {
     if (isLinear3D(l)) {
       const c = cross(Matrix.col(...directionRatioOf(l)), Matrix.col(...this.normalVector.args));
       return c.data.every((e) => isZeroQ(e) === true);
@@ -526,7 +526,7 @@ const defd = <T>(e: T | undefined): T => defined(e, 'coordinate');
 const asPoint = (e: Expr): PointNode => cast(e, PointNode, 'Point');
 const asLinear = (e: Expr): LinearEntity => cast(e, LinearEntity, 'linear entity');
 
-const isLinear3D = (e: GeometryEntity): e is LinearEntity => e instanceof LinearEntity && e.ambientDimension === 3 && /3D$/.test(e.name);
+const isLinear3D = (e: unknown): e is LinearEntity => e instanceof LinearEntity && e.ambientDimension === 3 && /3D$/.test(e.name);
 const directionRatioOf = (l: LinearEntity): Expr[] => as3D(l.p1).directionRatio(as3D(l.p2));
 
 /** SymPy Plane.__new__(p1, a=None, b=None, normal_vector=...). */

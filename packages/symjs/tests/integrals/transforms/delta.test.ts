@@ -5,7 +5,7 @@
 // Heaviside, DiracDelta and SingularityFunction. Expected values are those of SymPy 1.14.
 
 import { describe, expect, it } from 'vitest';
-import { I, S, Sym, adjoint, conjugate, fdiff, diff, DiracDelta, Heaviside, SingularityFunction, evalf, expand, isHeaviside, isSimple, isSingularityFunction, latex, parse, rewrite, subs, symbols } from '../../../src';
+import { I, S, Sym, atan2, adjoint, conjugate, fdiff, diff, DiracDelta, Heaviside, SingularityFunction, evalf, expand, isHeaviside, isSimple, isSingularityFunction, latex, parse, rewrite, subs, symbols } from '../../../src';
 import { canonicalCondition } from '../../../src/integrals/transforms/delta';
 import { sign as sjSign, sstr } from '../../../src';
 
@@ -274,4 +274,16 @@ describe('derivatives and Heaviside forms of sign, Max and Min (SymPy test_compl
     expect(s(rewrite(parse('Min(3, x)'), 'Heaviside'))).toBe('x*Heaviside(3 - x) + 3*Heaviside(x - 3)');
     expect(s(rewrite(parse('Max(x, y)'), 'Heaviside'))).toBe('x*Heaviside(x - y) + y*Heaviside(-x + y)');
   });
+});
+
+it('exposes the arguments of an unevaluated step', () => {
+  const step = Heaviside(x, 0);
+  expect(step).toBeInstanceOf(Heaviside);
+  if (step instanceof Heaviside) expect(step.pargs).toEqual([x, S.Zero]);
+  expect(new Heaviside(x).pargs).toEqual([x]);
+  expect(Heaviside(2)).toBe(S.One);
+});
+
+it('evaluates the infinite-axis atan2 branch through the step function', () => {
+  expect(String(atan2(x, S.NegativeInfinity))).toBe('2*pi*Heaviside(re(x)) - pi');
 });

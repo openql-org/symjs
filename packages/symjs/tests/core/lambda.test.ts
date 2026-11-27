@@ -99,3 +99,15 @@ it('protects a Lambda binding during substitution', () => {
   expect(String(f.subs(x, 1))).toBe('Lambda(x, x + y)');
   expect(String(f.subs(y, 2))).toBe('Lambda(x, x + 2)');
 });
+
+it('retains nested array signatures when binding tuple arguments', () => {
+  const f = sj.Lambda([[x, [y]]], sj.sub(x, y));
+  expect(f.call(sj.Tuple(5, sj.Tuple(2))).equals(3)).toBe(true);
+  expect(() => sj.Lambda([[x, x]], 1)).toThrow(sj.BadSignatureError);
+  expect(() => sj.Lambda([[x, 1n]], 1)).toThrow(sj.BadSignatureError);
+});
+
+it('also checks the signature when reconstructing a Lambda from its operands', () => {
+  expect(() => new sj.Lambda([sj.S.One, x])).toThrow(TypeError);
+  expect(() => new sj.Lambda([x, x, x])).toThrow(TypeError);
+});

@@ -1117,3 +1117,9 @@ it('returns dictionary solutions for scalar input and linear expression-valued t
 it('solves for an unknown when coefficient matching gives no solutions', () => {
   expect(solve(parse('x*y*z - 1'), [x, y])).toMatchObject([[{ key: parse('1/(y*z)').key }, { key: y.key }]]);
 });
+
+it('controls forced combination of logarithms in scalar equations', () => {
+  const eq = parse('z-log(x)+log(y/x/(y**2/x**2-1))');
+  expect(solve(eq, x, { force: true })).toHaveLength(2);
+  expect(() => solve(eq, x, { force: false })).toThrow(NotImplementedError);
+});

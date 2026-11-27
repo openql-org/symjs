@@ -53,3 +53,8 @@ describe('trigintegrate', () => {
     expect(T('sin(x)**2*tan(x)')).toBe('None');
   });
 });
+
+it('omits the zero-frequency branch when requested', () => {
+  const x = new Sym('x');
+  expect(String(trigintegrate(parse('cos(a*x)'), x, 'none'))).toBe('sin(a*x)/a');
+});

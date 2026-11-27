@@ -32,6 +32,8 @@ describe('MatrixPSpace', () => {
   it('space, domain and value', () => {
     const M = new MatrixGammaDistribution([toMatrixArg(1), toMatrixArg(2), toMatrixArg([[2, 1], [1, 2]])]);
     const MP = new MatrixPSpace([new Sym('M'), M, toMatrixArg(2), toMatrixArg(2)]);
+    expect(new MatrixPSpace('M', M, 2, 2).equals(MP)).toBe(true);
+    expect(new MatrixPSpace(new Sym('M'), M, 2, 2).equals(MP)).toBe(true);
     expect(MP.distribution).toBe(M);
     expect(str(MP)).toBe('MatrixPSpace(M, MatrixGammaDistribution(1, 2, Matrix([[2, 1], [1, 2]])), 2, 2)');
     expect(str(MP.domain)).toBe('Domain: {M} in MatrixSet(2, 2, Reals)');

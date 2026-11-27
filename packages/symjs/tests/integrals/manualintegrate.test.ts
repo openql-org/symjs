@@ -276,3 +276,20 @@ it('substitutes with a separate case for a symbolic denominator that may vanish 
   expect(sstr(sj.manualintegrate(parse('sqrt(1+sqrt(x))'), x))).toBe('4*(sqrt(x) + 1)**(5/2)/5 - 4*(sqrt(x) + 1)**(3/2)/3');
   expect(sstr(sj.manualintegrate(parse('sqrt(1+sqrt(a*x+1))'), x))).toBe('Piecewise((2*(2*(sqrt(a*x + 1) + 1)**(5/2)/5 - 2*(sqrt(a*x + 1) + 1)**(3/2)/3)/a, Ne(a, 0)), (sqrt(2)*x, True))');
 });
+
+it('skips nonzero denominator factors when specializing a substitution', () => {
+  const a = new Sym('a');
+  const b = new Sym('b', { nonzero: true });
+  const integrand = sj.sqrt(sj.add(1, sj.sqrt(sj.add(1, sj.mul(a, b, x)))));
+  const primitive = sj.manualintegrate(integrand, x);
+  expect(String(primitive)).toContain('Ne(a, 0)');
+  expect(primitive.subs(a, 0).equals(sj.mul(sj.sqrt(2), x))).toBe(true);
+});
+
+it('distinguishes unsupported scalar derivatives from errors in a substitution rule', () => {
+  const u = new Sym('u');
+  const unsupported = sj.defineFunction('unsupported', { fdiff() { throw new TypeError('non-scalar derivative'); } });
+  const invalid = sj.defineFunction('invalid', { fdiff() { throw new RangeError('invalid derivative'); } });
+  expect(sj.findSubstitutions(unsupported(x), x, u)).toEqual([]);
+  expect(() => sj.findSubstitutions(invalid(x), x, u)).toThrow('invalid derivative');
+});

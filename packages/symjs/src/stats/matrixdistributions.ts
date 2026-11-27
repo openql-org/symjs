@@ -97,10 +97,11 @@ export class MatrixPSpace extends PSpace {
   /**
    * Constructs a new `MatrixPSpace`.
    *
-   * @param args - Operands in the order `sym`, `distribution`, `dim_n`, `dim_m`.
+   * @param input - The name, distribution, row count and column count, or the four expression operands in an array.
    * @throws RangeError when a dimension is not known to be an integer.
    */
-  constructor(args: readonly Expr[]) {
+  constructor(...input: [args: readonly Expr[]] | [symbol: string | Sym, distribution: MatrixDistribution, rows: ExprLike, columns: ExprLike]) {
+    const args = input.length === 1 ? input[0] : [symbolConverter(input[0]), input[1], sympify(input[2]), sympify(input[3])];
     const [n, m] = [at(args, 2), at(args, 3)];
     if (!(isIntegerQ(n) === true && isIntegerQ(m) === true)) throw new RangeError('Dimensions should be integers');
     super([symbolConverter(at(args, 0)), cast(at(args, 1), MatrixDistribution, 'matrix distribution'), n, m], 'MatrixPSpace');

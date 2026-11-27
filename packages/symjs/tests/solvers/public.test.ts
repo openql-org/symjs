@@ -4,7 +4,7 @@
 // Tests of src/solvers/public.ts: the monotonicity wrappers; expected values from SymPy 1.14.
 
 import { describe, expect, it } from 'vitest';
-import { isDecreasing, isStrictlyDecreasing, isStrictlyIncreasing, oo, parse, symbols, Matrix, EmptySet, linsolveAugmented, solveLinearSystem } from '../../src';
+import { periodicity, NoMatch, NotImplementedError, isDecreasing, isStrictlyDecreasing, isStrictlyIncreasing, oo, parse, symbols, Matrix, EmptySet, linsolveAugmented, solveLinearSystem } from '../../src';
 import type { Expr, Sym } from '../../src';
 import { interval } from '../../src/sets/sets';
 
@@ -80,4 +80,10 @@ describe('linsolve forms', () => {
     expect(() => sj.linsolve(A)).toThrow(RangeError);
     expect(() => sj.linsolve([A, b], x, x, z)).toThrow(RangeError);
   });
+});
+
+it('checks candidate periods by substitution', () => {
+  expect(String(periodicity(parse('tan(x)'), x, { check: true }))).toBe('pi');
+  expect(periodicity(x, x, { check: true })).toBe(NoMatch);
+  expect(() => periodicity(parse('sin(a*x)'), x, { check: true })).toThrow(NotImplementedError);
 });

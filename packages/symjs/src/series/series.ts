@@ -7,6 +7,7 @@
 
 import { NotImplementedError, PoleError } from '../core/errors';
 import { Expr } from '../core/nodes';
+import { Indexed } from '../core/indexed';
 import type { ExprLike, SeriesOptions } from '../core/nodes';
 import { Add, Dummy, Derivative, ExtensionExpr, Float, Integral, Fn, Limit, Order, Piecewise, Pow, Rational, S, Special, Sym, impl, registerArithmetic } from '../core/nodes';
 import { add, exp, mul, neg, pow, sympify } from '../core/ops';
@@ -342,7 +343,14 @@ function singularityLocalForm(e: Expr, x: Sym, fromLeft: boolean): Expr {
  * series(ex`tan(x)`, x, 2, 3, '-'); // => tan(2) + (2 - x)*(-tan(2)**2 - 1) + (2 - x)**2*(tan(2)**3 + tan(2)) + O((x - 2)**3, (x, 2))
  * ```
  */
-export function series(ex: ExprLike, variable?: Sym | SeriesOptions, x0x: ExprLike | SeriesOptions = 0, n = 6, dir: '+' | '-' = '+', opts: { logx?: Expr; local?: boolean; algebraic?: boolean } = {}): Expr {
+export function series(ex: ExprLike, variable?: Expr | SeriesOptions, x0x: ExprLike | SeriesOptions = 0, n = 6, dir: '+' | '-' = '+', opts: { logx?: Expr; local?: boolean; algebraic?: boolean } = {}): Expr {
+  if (variable instanceof Expr && !(variable instanceof Sym)) {
+    const temporary = new Dummy('xi');
+    const body = subs(sympify(ex), [[variable, temporary]]);
+    const result = series(body, temporary, x0x, n, dir, opts).subs(temporary, variable);
+    if (variable instanceof Indexed) return result;
+    return mapBottomUp(result, (term) => term instanceof Order && term.args.length === 1 ? O(term.expr) : term);
+  }
   if (variable !== undefined && !(variable instanceof Sym)) {
     const options = variable;
     return series(ex, undefined, options.x0 ?? 0, options.n ?? n, options.dir ?? dir, { ...opts, ...options });

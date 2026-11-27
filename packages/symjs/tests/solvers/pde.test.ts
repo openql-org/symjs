@@ -130,3 +130,14 @@ it('reclassifies parameter specializations before choosing a solution hint', asy
   expect(classifyPde(inhomogeneous, u)).toEqual(['1st_linear_constant_coeff', '1st_linear_constant_coeff_Integral']);
   expect(checkpdesol(inhomogeneous, pdsolve(inhomogeneous, u), u)[0]).toBe(true);
 });
+
+it('uses the solveForFunc hint on implicit equations', () => {
+  const [x, y] = symbols('x y');
+  const f = SymFunction('f')(x, y);
+  const eq = diff(f, x);
+  const sol = Eq(add(f, 1), 2);
+  expect(checkpdesol(eq, sol, { solveForFunc: true })).toEqual([true, S.Zero]);
+  expect(() => checkpdesol(eq, sol)).toThrow('explicit');
+  expect(() => checkpdesol(eq, sol, f, { solveForFunc: false })).toThrow('explicit');
+  expect(() => checkpdesol(eq, Eq(pow(f, 2), 1), f, { solveForFunc: true })).toThrow('explicit');
+});

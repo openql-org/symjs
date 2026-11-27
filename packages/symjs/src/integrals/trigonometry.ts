@@ -51,6 +51,12 @@ const binom = (n: number, k: number): Rational => {
  * trigintegrate), as Piecewise((F/a, Ne(a, 0)), (x or 0, True)); undefined
  * when f has another form.
  *
+ * @param f - The integrand.
+ * @param x - The variable of integration.
+ * @param conds - Whether to include a separate branch at zero frequency.
+ * @returns The antiderivative when the pattern matches.
+ * @see SymPy `sympy.integrals.trigonometry.trigintegrate`
+ *
  * @example
  * ```ts
  * import { parse, symbols, trigintegrate } from '@symjs/symjs';
@@ -59,11 +65,15 @@ const binom = (n: number, k: number): Rational => {
  * trigintegrate(parse('1/sin(x)'), x); // => log(cos(x) - 1)/2 - log(cos(x) + 1)/2
  * ```
  */
-export function trigintegrate(f: Expr, x: Sym): Expr | undefined {
+export function trigintegrate(f: Expr, x: Sym, conds: 'piecewise' | 'none' = 'piecewise'): Expr | undefined {
   const match = matchSinCos(f, x);
   if (match === undefined) return undefined;
   const [a, n, m] = match;
   const zz = n === 0 ? x : S.Zero;
+  const scale = (primitive: Expr): Expr => {
+    const result = mul(primitive, pow(a, -1));
+    return conds === 'none' ? result : piecewise([result, Ne(a, 0)], [zz, true]);
+  };
   const odd = (k: number) => k % 2 !== 0;
   let res: Expr;
   if (odd(n) || odd(m)) {
@@ -79,7 +89,7 @@ export function trigintegrate(f: Expr, x: Sym): Expr | undefined {
       ? [mul(-1, pow(add(1, mul(-1, pow(u, 2))), (n - 1) / 2), pow(u, m)), cos(mul(a, x))]
       : [mul(pow(u, n), pow(add(1, mul(-1, pow(u, 2))), (m - 1) / 2)), sin(mul(a, x))];
     const fx = xreplace(impl.integrate(ff, u), [[u, uu]]);
-    return piecewise([mul(fx, pow(a, -1)), Ne(a, 0)], [zz, true]);
+    return scale(fx);
   }
   // n and m even
   if (Math.abs(n) > Math.abs(m)) {
@@ -98,7 +108,7 @@ export function trigintegrate(f: Expr, x: Sym): Expr | undefined {
   } else {
     res = add(mul(Rational.of(-1, m + 1), pow(cos(x), m + 1), pow(sin(x), n - 1)), mul(Rational.of(n - 1, m + 1), impl.integrate(mul(pow(cos(x), m + 2), pow(sin(x), n - 2)), x)));
   }
-  return piecewise([mul(xreplace(res, [[x, mul(a, x)]]), pow(a, -1)), Ne(a, 0)], [zz, true]);
+  return scale(xreplace(res, [[x, mul(a, x)]]));
 }
 
 /** trigintegrate of an expression of the matched form (the recursion of the reduction formulas). */

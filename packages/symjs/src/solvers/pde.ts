@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 // Ported from SymPy 1.14 solvers/pde.py, BSD-3-Clause; see LICENSE.
-import type { Expr, ExprLike } from '../core/nodes';
+import { Expr, type ExprLike } from '../core/nodes';
 import { Add, Derivative, Dummy, Integral, Mul, Pow, Rational, Rel, S, Sym, UndefFn } from '../core/nodes';
 import { at, cast, first } from '../core/guard';
 import { add, exp, mul, pow, sympify } from '../core/ops';
@@ -195,6 +195,7 @@ function variableCoeff(m: LinearPde, F: ReturnType<typeof SymFunction>): Expr {
  * @param equation - The equation, or an expression equal to zero.
  * @param solutionIn - The proposed solution.
  * @param func - The dependent function applied to its arguments.
+ * @param options - Whether to isolate the dependent function in an implicit solution.
  * @returns The verification flag and the residual after substitution.
  * @throws NotImplementedError when the proposed solution does not isolate the dependent function.
  * @see SymPy `sympy.solvers.pde.checkpdesol`
@@ -204,11 +205,17 @@ function variableCoeff(m: LinearPde, F: ReturnType<typeof SymFunction>): Expr {
  * checkpdesol(ex`x*f(x, y) + Derivative(f(x, y), x)`, ex`Eq(f(x, y), F(4*x - 3*y)*exp(-6*x/25 - 8*y/25))`); // => [False, (x*F(4*x - 3*y) - 6*F(4*x - 3*y)/25 + 4*Subs(Derivative(F(_xi_1), _xi_1), _xi_1, 4*x - 3*y))*exp(-6*x/25 - 8*y/25)]
  * ```
  */
-export function checkpdesol(equation: ExprLike, solutionIn: ExprLike, func?: Expr): [boolean, Expr] {
-  const eq = asEquation(equation), f = dependent(eq, func), solution = sympify(solutionIn);
+export function checkpdesol(equation: ExprLike, solutionIn: ExprLike, func?: Expr | { solveForFunc?: boolean }, options: { solveForFunc?: boolean } = {}): [boolean, Expr] {
+  const eq = asEquation(equation);
+  const f = dependent(eq, func instanceof Expr ? func : undefined);
+  const solution = sympify(solutionIn);
   const rhs = solution instanceof Rel && solution.op === 'Eq'
     ? solution.lhs.equals(f) ? solution.rhs : solution.rhs.equals(f) ? solution.lhs : undefined
     : solution;
+  if (rhs === undefined && (func instanceof Expr ? options : func ?? options).solveForFunc === true) {
+    const roots = solve(asEquation(solution), f);
+    if (roots.length === 1) return checkpdesol(eq, at(roots, 0), f);
+  }
   if (rhs === undefined || rhs.has(f)) throw new NotImplementedError('checkpdesol: supply an explicit solution for the dependent function');
   // Differentiating F(a*x+b*y) introduces a fresh bound dummy on each
   // differentiation. Alpha-normalize those binders before cancelling terms.

@@ -409,7 +409,7 @@ const MAX_DEPTH = 40;
  * c_i: [prod_i g_i**(L*c_i), L*b] with L the least common denominator of the c_i divided by the
  * gcd of the integers L*c_i.
  */
-function logSum(terms: readonly Expr[], x: Sym): [Expr, Expr] | undefined {
+function logSum(terms: readonly Expr[], x: Sym, force: boolean): [Expr, Expr] | undefined {
   const logs: [Rational, Expr][] = [];
   for (const t of terms.filter((u) => u.has(x))) {
     const fs = t instanceof Mul ? t.args : [t];
@@ -420,7 +420,11 @@ function logSum(terms: readonly Expr[], x: Sym): [Expr, Expr] | undefined {
     if (lf.length !== 1 || !(coeff instanceof Rational)) return undefined;
     // c*x is c*log(exp(x))
     if (g?.key === x.key) logs.push([coeff, exp(x)]);
-    else if (g instanceof Fn && g.name === 'log' && g.args.length === 1) logs.push([coeff, first(g.args)]);
+    else if (g instanceof Fn && g.name === 'log' && g.args.length === 1) {
+      const argument = first(g.args);
+      if (!force && ask(Q.positive(argument)) !== true) return undefined;
+      logs.push([coeff, argument]);
+    }
     else return undefined;
   }
   const L = logs.reduce((m, [c]) => (m * c.q) / gcdBig(m, c.q), 1n);
@@ -432,14 +436,17 @@ function logSum(terms: readonly Expr[], x: Sym): [Expr, Expr] | undefined {
 
 const gcdBig = (a: bigint, b: bigint): bigint => (b === 0n ? a : gcdBig(b, a % b));
 
-function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
+type SolveStep = (equation: Expr, symbol: Sym) => Expr[];
+
+function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
+  const recurse: SolveStep = (equation, symbol) => solveRaw(equation, symbol, depth + 1, force);
   if (depth > MAX_DEPTH) throw new NotImplementedError('solve: recursion too deep');
   const f = mapBottomUp(f0, (e) => e instanceof Fn && e.name === 'binomial' && e.has(x) ? expandFunc(e) : e instanceof Pow && e.base === S.E && e.exp instanceof Add && e.exp.has(x) ? expand_power_exp(e) : e);
   const absolute = (e: Expr): Fn | undefined => e instanceof Fn && e.name === 'abs' && e.has(x) ? e : e.args.map(absolute).find((v) => v !== undefined);
   const a = absolute(f);
   if (a !== undefined && ask(Q.real(x)) === true) {
     const u = first(a.args);
-    return [u, mul(-1, u)].flatMap((v) => solveRaw(xreplace(f, [[a, v]]), x, depth + 1)).filter((v) => checkSolution(f, x, v));
+    return [u, mul(-1, u)].flatMap((v) => recurse(xreplace(f, [[a, v]]), x)).filter((v) => checkSolution(f, x, v));
   }
   if (!f.has(x)) return [];
   // a single exponential term or 1/x: isolate it before clearing denominators
@@ -459,7 +466,7 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
         const a = mul(...fs.filter((g) => !g.has(x)));
         const y = mul(-1, add(...f.args.filter((u) => !u.has(x))), pow(a, -1));
         const inv = defined(invertFn(F[0], y, x), 'inverse of exp');
-        return inv[1].flatMap((yy) => solveRaw(add(inv[0], mul(-1, yy)), x, depth + 1));
+        return inv[1].flatMap((yy) => recurse(add(inv[0], mul(-1, yy)), x));
       }
     }
   }
@@ -495,10 +502,10 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
   // products: union of the factors
   if (num instanceof Mul) {
     const sols: Expr[] = [];
-    for (const g of num.args) if (g.has(x)) sols.push(...solveRaw(g, x, depth + 1));
+    for (const g of num.args) if (g.has(x)) sols.push(...recurse(g, x));
     return sols;
   }
-  if (num instanceof Pow && num.exp instanceof Rational && num.exp.isPositive) return solveRaw(num.base, x, depth + 1);
+  if (num instanceof Pow && num.exp instanceof Rational && num.exp.isPositive) return recurse(num.base, x);
   // isolate a single function application: a*F(u) + b = 0
   const terms = num instanceof Add ? num.args : [num];
   const dep = terms.filter((t) => t.has(x));
@@ -510,7 +517,7 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
         const independent = add(...terms.filter((term) => !term.has(x)));
         const coefficient = mul(...factored.args.filter((term) => !term.has(x)));
         const y = mul(-1, independent, pow(coefficient, -1));
-        return solveRaw(add(dependent.base, mul(-1, pow(y, pow(dependent.exp, -1)))), x, depth + 1);
+        return recurse(add(dependent.base, mul(-1, pow(y, pow(dependent.exp, -1)))), x);
       }
     }
   }
@@ -524,13 +531,13 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
       const F = first(fdep);
       const y = mul(-1, b, pow(a, -1));
       if (F instanceof Pow && y.equals(S.One) && F.base.has(x) && F.exp.has(x)) {
-        return [F.exp, add(F.base, -1), add(F.base, 1)].flatMap((g) => solveRaw(g, x, depth + 1)).filter((v) => checksol(f, x, v) === true);
+        return [F.exp, add(F.base, -1), add(F.base, 1)].flatMap((g) => recurse(g, x)).filter((v) => checksol(f, x, v) === true);
       }
       if (F instanceof Fn || (F instanceof Pow && !isExpPower(F))) {
         const inv = invertFn(F, y, x);
         if (inv) {
           const [u, ys] = inv;
-          return ys.flatMap((yy) => solveRaw(add(u, mul(-1, yy)), x, depth + 1));
+          return ys.flatMap((yy) => recurse(add(u, mul(-1, yy)), x));
         }
       }
     }
@@ -540,10 +547,10 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
     const [firstTerm, secondTerm] = [at(terms, 0), at(terms, 1)];
     for (const [lhs, rhs] of [[firstTerm, mul(-1, secondTerm)], [secondTerm, mul(-1, firstTerm)]] as const) {
       if (lhs instanceof Pow && lhs.base.equals(rhs) && lhs.exp.has(x) === false && rhs.has(x)) {
-        return solveRaw(add(pow(rhs, add(lhs.exp, -1)), -1), x, depth + 1);
+        return recurse(add(pow(rhs, add(lhs.exp, -1)), -1), x);
       }
       if (lhs instanceof UndefFn && rhs instanceof UndefFn && lhs.name === rhs.name && lhs.args.length === 1 && rhs.args.length === 1) {
-        return solveRaw(add(first(lhs.args), mul(-1, first(rhs.args))), x, depth + 1);
+        return recurse(add(first(lhs.args), mul(-1, first(rhs.args))), x);
       }
     }
     const exponential = (term: Expr): [Expr, Expr] | undefined => {
@@ -556,17 +563,17 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
     if (lhs && rhs) {
       const rewritten = rewriteExponential(num, x);
       if (!rewritten.equals(num)) {
-        const solved = singleGenerator(rewritten, x, depth);
+        const solved = singleGenerator(rewritten, x, recurse);
         if (solved) return solved;
       }
       const ratio = mul(-1, rhs[0], pow(lhs[0], -1));
-      if (ask(Q.positive(ratio)) === true) return solveRaw(add(lhs[1], mul(-1, rhs[1]), mul(-1, log(ratio))), x, depth + 1);
+      if (ask(Q.positive(ratio)) === true) return recurse(add(lhs[1], mul(-1, rhs[1]), mul(-1, log(ratio))), x);
     }
     const powers = terms.map((term) => (term instanceof Mul ? term.args : [term]).filter((a) => a.has(x)));
     const [a] = at(powers, 0), [b] = at(powers, 1);
     if (a instanceof Pow && b instanceof Pow && !a.base.has(x) && !b.base.has(x) && a.exp.equals(b.exp) && ask(Q.integer(a.exp)) === true) {
       const coefficients = terms.map((term) => mul(...(term instanceof Mul ? term.args : [term]).filter((factor) => !factor.has(x))));
-      return solveRaw(add(mul(a.exp, log(mul(a.base, pow(b.base, -1)))), mul(-1, log(mul(-1, at(coefficients, 1), pow(at(coefficients, 0), -1))))), x, depth + 1);
+      return recurse(add(mul(a.exp, log(mul(a.base, pow(b.base, -1)))), mul(-1, log(mul(-1, at(coefficients, 1), pow(at(coefficients, 0), -1))))), x);
     }
     for (const [lhs, rhs] of [[firstTerm, mul(-1, secondTerm)], [secondTerm, mul(-1, firstTerm)]] as const) {
       if (lhs instanceof Pow && lhs.base.equals(x) && lhs.exp instanceof Rational && rhs instanceof Pow && !rhs.base.has(x) && ask(Q.positive(rhs.base)) === true) {
@@ -575,31 +582,31 @@ function solveRaw(f0: Expr, x: Sym, depth = 0): Expr[] {
       }
     }
   }
-  const rad = singleRadical(num, x, depth);
+  const rad = singleRadical(num, x, recurse);
   if (rad) return rad;
   const multi = radicalsOfX(num, x);
   if (multi) return multi;
   const pair = clearSquareRootPair(num, x);
-  if (pair) return solveRaw(pair, x, depth + 1);
-  const lw = lambertSolve(num, x) ?? tsolveLambert(num, x, depth);
+  if (pair) return recurse(pair, x);
+  const lw = lambertSolve(num, x) ?? tsolveLambert(num, x, recurse);
   if (lw) return lw;
   // sum_i c_i*log(g_i) + b = 0 with rational c_i: prod_i g_i**(L*c_i) = exp(-L*b) (SymPy logcombine with force)
-  const lg = logSum(terms, x);
-  if (lg) return solveRaw(expandMul(add(lg[0], mul(-1, exp(mul(-1, lg[1]))))), x, depth + 1);
-  const gen = singleGenerator(num, x, depth);
+  const lg = logSum(terms, x, force);
+  if (lg) return recurse(expandMul(add(lg[0], mul(-1, exp(mul(-1, lg[1]))))), x);
+  const gen = singleGenerator(num, x, recurse);
   if (gen) return gen;
-  const nested = solveInSubexpression(num, x, depth);
+  const nested = solveInSubexpression(num, x, recurse);
   if (nested) return nested;
-  const trig = solveTrig(num, x, depth);
+  const trig = solveTrig(num, x, recurse);
   if (trig) return trig;
   const rewritten = rewriteExponential(num, x);
   if (!rewritten.equals(num)) {
     const cancelled = cancel(rewritten);
-    return solveRaw(f instanceof Add && f.args.some((term) => term.equals(x)) || polyCoefficients(cancelled, x) ? cancelled : rewritten, x, depth + 1);
+    return recurse(f instanceof Add && f.args.some((term) => term.equals(x)) || polyCoefficients(cancelled, x) ? cancelled : rewritten, x);
   }
   if (some(num, (a) => a instanceof Fn && a.name === 'log')) {
     const expanded = expand_log(num);
-    if (!expanded.equals(num)) return solveRaw(expanded, x, depth + 1);
+    if (!expanded.equals(num)) return recurse(expanded, x);
   }
   throw new NotImplementedError(`solve: cannot solve ${f.toString()} for ${x.name}`);
 }
@@ -629,7 +636,7 @@ function rewriteExponential(e: Expr, x: Sym): Expr {
 }
 
 /** Reduce an equation to a single repeated expression, including linear logarithmic generators. */
-function solveInSubexpression(e: Expr, x: Sym, depth: number): Expr[] | undefined {
+function solveInSubexpression(e: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
   const candidates = new Map<string, Expr>();
   mapBottomUp(e, (term) => {
     if (term instanceof Pow && term.has(x)) {
@@ -646,7 +653,7 @@ function solveInSubexpression(e: Expr, x: Sym, depth: number): Expr[] | undefine
       transformed = expandMul(xreplace(transformed, [[logarithm, add(t, mul(-1, rest))]]));
     }
     if (transformed.has(x) || !transformed.has(t)) continue;
-    return solveRaw(transformed, t, depth + 1).flatMap((value) => solveRaw(add(part, mul(-1, value)), x, depth + 1));
+    return recurse(transformed, t).flatMap((value) => recurse(add(part, mul(-1, value)), x));
   }
   return undefined;
 }
@@ -671,7 +678,7 @@ function clearSquareRootPair(e: Expr, x: Sym): Expr | undefined {
 }
 
 /** Join sine and cosine generators through the tangent half-angle substitution. */
-function solveTrig(e: Expr, x: Sym, depth: number): Expr[] | undefined {
+function solveTrig(e: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
   const functions = new Map<string, Fn>();
   mapBottomUp(e, (term) => {
     if (term instanceof Fn && term.has(x) && ['sin', 'cos', 'tan', 'cot', 'sec', 'csc'].includes(term.name)) functions.set(term.key, term);
@@ -696,7 +703,7 @@ function solveTrig(e: Expr, x: Sym, depth: number): Expr[] | undefined {
         const degree = Math.max(...s.keys());
         const a = getOrThrow(s, degree), b = getOrThrow(c, Math.max(...c.keys()));
         if (degree === Math.max(...c.keys()) && !a.has(x) && !b.has(x) && fraction(cancel(mul(a, pow(b, -1))))[1].isNumber) {
-          return solveRaw(add(mul(a, pow(tan(u), degree)), b), x, depth + 1);
+          return recurse(add(mul(a, pow(tan(u), degree)), b), x);
         }
       }
     }
@@ -717,9 +724,9 @@ function solveTrig(e: Expr, x: Sym, depth: number): Expr[] | undefined {
   const transformed = cancel(xreplace(e, replacements));
   if (transformed.has(x)) return undefined;
   if (isZeroE(transformed)) throw new NotImplementedError('solve: trigonometric identity has infinitely many branches');
-  return solveRaw(transformed, t, depth + 1).filter((v) => !exponential || !v.equals(S.Zero)).flatMap((v) => {
+  return recurse(transformed, t).filter((v) => !exponential || !v.equals(S.Zero)).flatMap((v) => {
     const inverse = exponential ? mul(-2, S.I, log(v)) : mul(2, atan(v));
-    return solveRaw(add(u, mul(-1, inverse)), x, depth + 1);
+    return recurse(add(u, mul(-1, inverse)), x);
   });
 }
 
@@ -731,7 +738,7 @@ function solveTrig(e: Expr, x: Sym, depth: number): Expr[] | undefined {
  * exponentials expanded, like the rational functions of SymPy's polynomial
  * domains.
  */
-function singleGenerator(num: Expr, x: Sym, depth: number): Expr[] | undefined {
+function singleGenerator(num: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
   const pg = polynomialInGenerator(num, x);
   if (!pg) return undefined;
   const [g, rs] = pg;
@@ -742,7 +749,7 @@ function singleGenerator(num: Expr, x: Sym, depth: number): Expr[] | undefined {
   return rs.flatMap((r) => {
     const ys = inv[1].map((yy) => xreplace(yy, [[t, r]]));
     // g(x) itself: the inverse images are the solutions (solving x - y again would expand them)
-    return inv[0].key === x.key ? ys : ys.flatMap((yy) => solveRaw(add(inv[0], mul(-1, yy)), x, depth + 1));
+    return inv[0].key === x.key ? ys : ys.flatMap((yy) => recurse(add(inv[0], mul(-1, yy)), x));
   });
 }
 
@@ -811,7 +818,7 @@ function expGenerator(gens: readonly (Fn | Pow)[], t: Dummy): [Fn | Pow, [Expr, 
  * a**q*g**p = (-b)**q, a polynomial-type equation (SymPy unrad). Spurious
  * candidates are removed by the final check.
  */
-function singleRadical(num: Expr, x: Sym, depth: number): Expr[] | undefined {
+function singleRadical(num: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
   const rads = new Map<string, [Pow, Rational]>();
   const find = (e: Expr) => {
     if (e instanceof Pow && e.exp instanceof Rational && !e.exp.isInteger && e.base.has(x)) rads.set(e.key, [e, e.exp]);
@@ -845,7 +852,7 @@ function singleRadical(num: Expr, x: Sym, depth: number): Expr[] | undefined {
     if (Math.max(...pc.keys()) !== 1) {
       // otherwise the polynomial a**q*g**p - (-b)**q, whose roots (CRootOf among them) are
       // checked numerically against the principal branch
-      const cands = solveRaw(expandMul(add(mul(pow(a, Rational.of(q)), pow(R.base, Rational.of(p))), mul(-1, pow(mul(-1, b), Rational.of(q))))), x, depth + 1);
+      const cands = recurse(expandMul(add(mul(pow(a, Rational.of(q)), pow(R.base, Rational.of(p))), mul(-1, pow(mul(-1, b), Rational.of(q))))), x);
       return cands.filter((c) => {
         const v = evalf(xreplace(num, [[x, c]]), 30).toComplex();
         return Math.hypot(v.re, v.im) < 1e-12;
@@ -858,7 +865,7 @@ function singleRadical(num: Expr, x: Sym, depth: number): Expr[] | undefined {
     return inY?.map((r) => mul(add(r, mul(-1, c1)), pow(b1, -1)));
   }
   const eq = add(mul(pow(a, Rational.of(q)), pow(R.base, Rational.of(p))), mul(-1, pow(mul(-1, b), Rational.of(q))));
-  return solveRaw(expandMul(eq), x, depth + 1);
+  return recurse(expandMul(eq), x);
 }
 
 /**
@@ -1056,7 +1063,7 @@ function xLogForm(eq: Expr, x: Sym): Expr[] | undefined {
  *   g*p**u + R(x) = rhs         ->  log(g) + u*log(p) - log(rhs - R(x)) = 0
  * and a*log(b*x + c) + d*x + f = 0 itself.
  */
-function tsolveLambert(num: Expr, x: Sym, depth: number): Expr[] | undefined {
+function tsolveLambert(num: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
   const direct = lambertLogForm(num, x) ?? xLogForm(num, x);
   if (direct) return direct;
   const terms = num instanceof Add ? num.args : [num];
@@ -1070,7 +1077,7 @@ function tsolveLambert(num: Expr, x: Sym, depth: number): Expr[] | undefined {
   if (BB.length === 1 && B0 instanceof Pow && B0.base.key === B0.exp.key) {
     const B = B0.base;
     const lr = log(mul(rhs, pow(mul(...lfs.filter((g) => !g.has(x))), -1)));
-    return lambertBranches(lr, (k) => exp(lambertW(lr, k))).flatMap((v) => solveRaw(add(B, mul(-1, v)), x, depth + 1));
+    return lambertBranches(lr, (k) => exp(lambertW(lr, k))).flatMap((v) => recurse(add(B, mul(-1, v)), x));
   }
   // the logarithm of a power factor: an exponent free of x times the log of the base, or the exponent times log(p)
   const t = new Dummy('t');
@@ -1119,6 +1126,8 @@ const uniqueKeys = (xs: Expr[]): Expr[] => [...new Map(xs.map((r) => [r.key, r])
 
 /** Options of {@link solve} (SymPy's flags of `solve`). */
 export interface SolveOptions {
+  /** Combine logarithms without requiring their arguments to be positive. */
+  force?: boolean;
   /** Removes the solutions that violate the assumptions on the unknown or make a denominator vanish (default `true`). */
   check?: boolean;
   /** `false` keeps the roots of cubics and quartics as `CRootOf` instead of radicals. */
@@ -1289,14 +1298,14 @@ function solveSingle(e: ExprLike, x?: Expr, opts: SolveOptions = {}): Expr[] {
     }
     return sortExprs(uniqueKeys(solutions));
   }
-  const raw0 = solveRaw(f, v);
+  const raw0 = solveRaw(f, v, 0, opts.force);
   if (opts.check === false && opts.simplify === false && f instanceof Add && f.args.length === 2) {
     const radicands = f.args.map((term) => (term instanceof Mul ? term.args : [term]).find((factor): factor is Pow => factor instanceof Pow && factor.exp.equals(S.Half)));
     if (radicands.every((radical) => radical !== undefined)) {
       // Raw radical elimination can introduce zeros from the denominators of the radicands.
       for (const radical of radicands) {
         for (const denominator of denominators(radical.base)) {
-          if (denominator.has(v) && polyCoefficients(denominator, v)) raw0.push(...solveRaw(denominator, v));
+          if (denominator.has(v) && polyCoefficients(denominator, v)) raw0.push(...solveRaw(denominator, v, 0, opts.force));
         }
       }
     }

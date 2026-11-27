@@ -1544,7 +1544,7 @@ Total: 3403 stable, 26 experimental, 84 deprecated. The root `@symjs/symjs` re-e
 | `Gruntz` | class | stable |
 | `HankelTransform` | class | stable |
 | `HankelTypeTransform` | class | stable |
-| `Heaviside` | function | stable |
+| `Heaviside` | class | stable |
 | `IntegralTransform` | class | stable |
 | `IntegralTransformError` | class | stable |
 | `InverseCosineTransform` | class | stable |

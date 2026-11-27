@@ -448,9 +448,9 @@ export function areCoplanar(...eIn: GeometryEntity[]): boolean {
  * idiff(ex`x**2 + y**2 - 4`, y, x); // => -x/y
  * ```
  */
-export function idiff(eq: ExprLike, yIn: Sym | readonly Sym[] | UndefFn, x: Sym, n = 1): Expr {
+export function idiff(eq: ExprLike, yIn: Sym | UndefFn | readonly (Sym | UndefFn)[], x: Sym, n = 1): Expr {
   const e0 = sympify(eq);
-  let dep: Sym[];
+  let dep: (Sym | UndefFn)[];
   let y: Sym | UndefFn;
   if (Array.isArray(yIn)) {
     dep = [...yIn];

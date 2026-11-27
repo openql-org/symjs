@@ -273,7 +273,7 @@ export { fdiff } from './calculus/diff';
  * `Derivative`.
  *
  * @param ex - The expression to differentiate.
- * @param variables - The variables, each optionally followed by its count, or `[variable, count]` pairs.
+ * @param variables - Differentiation variables and counts or `[variable, count]` pairs, optionally followed by a simplification hint.
  * @returns The derivative.
  * @throws RangeError when no variable is given for an expression without exactly one free symbol, or a count comes first.
  * @see SymPy `sympy.core.function.diff`
@@ -291,15 +291,21 @@ export { fdiff } from './calculus/diff';
  * diff(f(x), [x, n]); // => Derivative(f(x), (x, n))
  * ```
  */
-export function diff(ex: ExprLikeT, ...variables: DiffVariable[]): ExprNode {
+export function diff(ex: ExprLikeT, ...variables: DiffVariable[] | [...DiffVariable[], { simplify: boolean }]): ExprNode {
   const e = sympifyFn(ex);
   let result = e;
-  for (const [x, order] of diffSteps(e, variables)) result = diffOnce(result, x, order);
-  return result;
+  const args: readonly (DiffVariable | { simplify: boolean })[] = variables;
+  const steps = args.filter((v): v is DiffVariable => !isDiffOptions(v));
+  for (const [x, order] of diffSteps(e, steps)) result = diffOnce(result, x, order);
+  const last = variables.at(-1);
+  return last !== undefined && isDiffOptions(last) && last.simplify ? result.simplify() : result;
 }
 
 /** A variable of {@link diff}, the count of the variable before it, or a `[variable, count]` pair. */
 export type DiffVariable = ExprNode | number | bigint | readonly [ExprNode, ExprLikeT];
+
+const isDiffOptions = (v: DiffVariable | { simplify: boolean }): v is { simplify: boolean } =>
+  typeof v === 'object' && !(v instanceof ExprClass) && 'simplify' in v;
 
 const isDiffPair = (v: DiffVariable): v is readonly [ExprNode, ExprLikeT] => Array.isArray(v);
 
@@ -405,7 +411,8 @@ impl.float = floatFn;
  */
 export const Float = /* @__PURE__ */ callableClass(
   FloatNode,
-  (num: number | bigint | string | ExprNode, dps?: number | '', options: { precision?: number } = {}): ExprNode => floatFn(num, dps, options.precision),
+  (num: Parameters<typeof floatFn>[0], dps?: number | '' | { dps?: number | ''; precision?: number | '' }, options: { precision?: number } = {}): ExprNode =>
+    typeof dps === 'object' ? floatFn(num, dps.dps, dps.precision) : floatFn(num, dps, options.precision),
 );
 export type Float = FloatNode;
 export {
@@ -458,15 +465,16 @@ export type { ParseOptions, ParseTransformation } from './parsing/parser';
 export function symbol(name: string, assumptions: Assumptions = {}): SymbolNode {
   return new SymbolNode(name, assumptions);
 }
-type Trim<S extends string> = S extends ` ${infer R}` ? Trim<R> : S extends `${infer R} ` ? Trim<R> : S;
+type CommasToSpaces<S extends string, Prefix extends string = ''> =
+  S extends `${infer A},${infer B}` ? CommasToSpaces<B, `${Prefix}${A} `> : `${Prefix}${S}`;
+type AppendWord<Words extends string[], Word extends string> = Word extends '' ? Words : [...Words, Word];
+type SplitWords<S extends string, Words extends string[] = []> =
+  S extends `${infer A} ${infer B} ${infer Rest}` ? SplitWords<Rest, AppendWord<AppendWord<Words, A>, B>>
+    : S extends `${infer A} ${infer B}` ? SplitWords<B, AppendWord<Words, A>>
+    : S extends '' ? Words : [...Words, S];
+// Ranges and escaped delimiters are expanded by the runtime name parser.
 type SplitNames<S extends string> =
-  Trim<S> extends `${infer A},${infer B}`
-    ? [...SplitNames<A>, ...SplitNames<B>]
-    : Trim<S> extends `${infer A} ${infer B}`
-      ? [...SplitNames<A>, ...SplitNames<B>]
-      : Trim<S> extends ''
-        ? []
-        : [Trim<S>];
+  S extends `${string}${':' | '\\' | '\t' | '\r' | '\n'}${string}` ? string[] : SplitWords<CommasToSpaces<S>>;
 /** Tuple of symbols matching the names in a string literal, e.g. 'x y' -> [Sym, Sym]. */
 type ToSyms<T extends readonly unknown[]> = { [K in keyof T]: SymbolNode };
 /** The tuple of symbols corresponding to the names in a string literal. */
@@ -497,15 +505,13 @@ type FunctionTuple<S extends string> = string extends S ? ReturnType<typeof _Sym
  */
 export function symbols<S extends string>(names: S, assumptions: Assumptions & { cls: typeof _SymFunction_ }): FunctionTuple<S>;
 export function symbols<S extends string>(names: S, assumptions?: Assumptions): SymbolTuple<S>;
-export function symbols<S extends string>(names: S, options: Assumptions & { cls?: typeof _SymFunction_ } = {}): SymbolTuple<S> | FunctionTuple<S> {
+export function symbols(names: string, options: Assumptions & { cls?: typeof _SymFunction_ } = {}): SymbolNode[] | ReturnType<typeof _SymFunction_>[] {
   const { cls, ...assumptions } = options;
   if (cls !== undefined) {
     if (cls !== _SymFunction_) throw new TypeError('symbols: cls must be SymFunction');
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the literal name list determines the tuple length, as for SymbolTuple below
-    return expandNames(names).map((n) => _SymFunction_(n, { assumptions })) as FunctionTuple<S>;
+    return expandNames(names).map((n) => _SymFunction_(n, { assumptions }));
   }
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the tuple length is computed from the literal type S, which the type system cannot relate to the runtime split
-  return expandNames(names).map((n) => new SymbolNode(n, assumptions)) as SymbolTuple<S>;
+  return expandNames(names).map((n) => new SymbolNode(n, assumptions));
 }
 /**
  * The symbols of `names`, as `symbols` creates
@@ -777,7 +783,11 @@ export type Sym = SymbolNode;
  * Dummy('x').equals(Dummy('x')); // => False
  * ```
  */
-export const Dummy = /* @__PURE__ */ callableClass(DummyNode, (name?: string, assumptions: Assumptions = {}): DummyNode => new DummyNode(name, assumptions));
+export const Dummy = /* @__PURE__ */ callableClass(DummyNode, (name?: string | Assumptions, assumptions: Assumptions = {}): DummyNode => {
+  if (typeof name !== 'object') return new DummyNode(name, assumptions);
+  if ('dummyIndex' in name) throw new TypeError('An explicit dummy index requires a name');
+  return new DummyNode(undefined, name);
+});
 export type Dummy = DummyNode;
 registerHead(AddNode, Add);
 registerHead(MulNode, Mul);

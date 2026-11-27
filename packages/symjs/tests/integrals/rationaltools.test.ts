@@ -151,3 +151,10 @@ describe('the parts of ratint', () => {
     expect(isRationalIn(parse('sqrt(x)'), x)).toBe(false);
   });
 });
+
+it('isolates the logarithm variable even when its name matches the integration variable', () => {
+  const x = new Sym('x');
+  for (const symbol of [x, 'x']) {
+    expect(String(ratint(parse('1/(1+x**2)'), x, { real: null, symbol }))).toBe('atan(x)');
+  }
+});

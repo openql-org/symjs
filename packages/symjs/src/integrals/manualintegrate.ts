@@ -92,7 +92,7 @@ export function manualintegrate(f: ExprLike, x: Sym): Expr {
     }
   }
   // HeavisideRule subtracts the boundary value to make the primitive continuous.
-  const factors = e instanceof Mul ? e.args : [e];
+  const factors: readonly Expr[] = e instanceof Mul ? e.args : [e];
   const heaviside = [...factors].reverse().find(isHeaviside);
   if (heaviside !== undefined) {
     const argument = at(heaviside.args, 0);
