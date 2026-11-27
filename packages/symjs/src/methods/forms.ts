@@ -27,6 +27,8 @@ import { asBaseExp as fn_asBaseExp, couldExtractMinusSign as fn_couldExtractMinu
 import { asCoefficient as fn_asCoefficient, extractAdditively as fn_extractAdditively, extractMultiplicatively as fn_extractMultiplicatively, getO as fn_getO, isMeromorphic as fn_isMeromorphic, matches as fn_matches } from '../core/public';
 import { AppliedPredicate, refine as fn_refine, type Assumption } from '../core/refine';
 import { SubsNode } from '../core/subsnode';
+import type { NoMatchResult } from '../core/truth';
+import type { TransformResult } from '../integrals/transforms/base';
 import { extractBranchFactor as fn_extractBranchFactor } from '../functions/elementary/complexes';
 import { piecewiseIntegrate as fn_piecewiseIntegrate } from '../integrals/integrate';
 import { asSum as fn_asSum, principalValue as fn_principalValue } from '../integrals/transform';
@@ -123,14 +125,14 @@ declare module '../core/nodes' {
       /** Compare structure and numeric types. @see SymPy `sympy.core.basic.Basic.is_same` */
       isSame(...args: Rest<typeof fn_isSame>): ReturnType<typeof fn_isSame>;
       /** Evaluate deferred operations in the expression. @see SymPy `sympy.core.basic.Basic.doit` */
-      doit(): import('../integrals/transforms/base').TransformResult;
+      doit(): TransformResult;
       /** Collect atoms, optionally filtered by type. @see SymPy `sympy.core.basic.Basic.atoms` */
       atoms(predicate: (atom: Expr) => boolean): Iterable<Expr | number>;
       atoms(...args: Rest<typeof fn_atoms>): Iterable<Expr | number>;
       /** Match a wildcard pattern. @see SymPy `sympy.core.basic.Basic.match` */
       match(...args: Rest<typeof fn_match>): ReturnType<typeof fn_match>;
       /** Match this pattern against another expression. @see SymPy `sympy.core.basic.Basic.matches` */
-      matches(expr: import('../core/nodes').ExprLike): Map<Expr, Expr> | import('../core/truth').NoMatchResult;
+      matches(expr: ExprLike): Map<Expr, Expr> | NoMatchResult;
       /** Factor the expression. @see SymPy `sympy.core.expr.Expr.factor` */
       factor(...args: Rest<typeof fn_factor>): ReturnType<typeof fn_factor>;
       /** Rename bound variables without capture. @see SymPy `sympy.core.basic.Basic.as_dummy` */
@@ -142,7 +144,7 @@ declare module '../core/nodes' {
       /** Test exact free subexpressions. @see SymPy `sympy.core.basic.Basic.has_xfree` */
       hasXfree(...args: Rest<typeof fn_hasXfree>): ReturnType<typeof fn_hasXfree>;
       /** Recursively apply callable subexpressions. @see SymPy `sympy.core.basic.Basic.rcall` */
-      rcall(...args: Rest<typeof fn_rcall>): import('../core/nodes').ExprLike;
+      rcall(...args: Rest<typeof fn_rcall>): ExprLike;
       /** Replace matching subexpressions. @see SymPy `sympy.core.basic.Basic.replace` */
       replace(...args: Rest<typeof fn_replace>): ReturnType<typeof fn_replace>;
       /** Replace exact subtrees simultaneously. @see SymPy `sympy.core.basic.Basic.xreplace` */

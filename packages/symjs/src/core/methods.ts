@@ -258,8 +258,9 @@ export function coeff(eIn: ExprLike, xIn: ExprLike, n = 1, right = false, first 
  * [independent, dependent].
  *
  * @param eIn - The input expression.
- * @param dependencies - The expressions that the independent part must be free of.
- * @param opts - `asAdd` requests additive separation when true and multiplicative separation when false.
+ * @param dependencies - The expressions that the independent part must be free of (each one or a list),
+ *   optionally followed by options: `asAdd` requests additive separation when true and multiplicative
+ *   separation when false.
  * @returns The independent part followed by the dependent part.
  * @remarks SymPy returns the tuple `(2*y, x)` for the example below.
  * @see SymPy `sympy.core.expr.Expr.as_independent`
