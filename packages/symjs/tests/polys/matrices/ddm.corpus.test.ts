@@ -466,7 +466,7 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_lu_solve:390", () => {
     expect(() => new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))]], [2, 2], QQ).luSolve(new DDM([[QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(2))]], [2, 1], QQ))).toThrow(DMNonInvertibleMatrixError);
   });
-  it.fails("test_DDM_lu_solve:395", () => {
+  it("test_DDM_lu_solve:395", () => {
     expect(() => new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))]], [1, 2], QQ).luSolve(new DDM([[QQ.fromSympy(rational(3))]], [1, 1], QQ))).toThrow(NotImplementedError);
   });
   it("test_DDM_lu_solve:399", () => {
@@ -493,7 +493,7 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_getitem:429", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).getitem(-1, -3))).toBe('7');
   });
-  it.fails("test_DDM_getitem:431", () => {
+  it("test_DDM_getitem:431", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).getitem(3, 3)).toThrow(RangeError);
   });
   it("test_DDM_setitem:441", () => {
@@ -541,16 +541,16 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_extract:475", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([], [1]))).toBe('[]');
   });
-  it.fails("test_DDM_extract:477", () => {
+  it("test_DDM_extract:477", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(4))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).extract([2], [0])).toThrow(RangeError);
   });
-  it.fails("test_DDM_extract:478", () => {
+  it("test_DDM_extract:478", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(4))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).extract([0], [2])).toThrow(RangeError);
   });
-  it.fails("test_DDM_extract:479", () => {
+  it("test_DDM_extract:479", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(4))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).extract([-3], [0])).toThrow(RangeError);
   });
-  it.fails("test_DDM_extract:480", () => {
+  it("test_DDM_extract:480", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(6)), ZZ.fromSympy(rational(4))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).extract([0], [-3])).toThrow(RangeError);
   });
   it("test_DDM_flat:487", () => {

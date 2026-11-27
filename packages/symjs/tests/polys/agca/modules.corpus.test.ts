@@ -527,7 +527,7 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false).isSubmodule(rational(0)))).toBe('False');
   });
-  it.fails("test_SubModulePolyRing_global:132", () => {
+  it("test_SubModulePolyRing_global:132", () => {
     const [x, y] = symbols('x y');
     expect(() => new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false).submodule([1, 0, 0])).toThrow(RangeError);
   });
@@ -613,7 +613,7 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   //           [1, 0, 0], [0, 1, 0]).union(F.submodule([0, 0, 1 + x*y])) == F
   //   => QQ[x,y order=ilex]**3
   it.todo("test_SubModulePolyRing_local:164");
-  it.fails("test_SubModulePolyRing_local:167", () => {
+  it("test_SubModulePolyRing_local:167", () => {
     const [x, y] = symbols('x y');
     expect(() => new SubModule([new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).ambient, false).submodule([1, 0, 0])).toThrow(RangeError);
   });
@@ -638,7 +638,7 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   //           [x, x]) == [R.convert(Rational(1, 4)), R.convert(x/2)]
   //   => [DMF(([MPQ(1,1)], [MPQ(4,1)]), QQ), DMF(([MPQ(1,1), MPQ(0,1)], [MPQ(2,1)]), QQ)]
   it.todo("test_in_terms_of_generators:240");
-  it.fails("test_in_terms_of_generators:242", () => {
+  it("test_in_terms_of_generators:242", () => {
     const x = new Sym('x');
     expect(() => new SubModule([new PolynomialRingBase(QQ, [x], 'ilex').freeModule(2).convert([new Mul([rational(2), x]), rational(0)]), new PolynomialRingBase(QQ, [x], 'ilex').freeModule(2).convert([rational(1), rational(2)])], new PolynomialRingBase(QQ, [x], 'ilex').freeModule(2).ambient, false).inTermsOfGenerators([1, 0])).toThrow(RangeError);
   });

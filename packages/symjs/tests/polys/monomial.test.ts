@@ -9,6 +9,18 @@ import * as sj from '../../src';
 const [x, y] = sj.symbols('x y') as [sj.Sym, sj.Sym];
 
 describe('Monomial', () => {
+  it('compares exponent tuples and preserves the generators under powers', () => {
+    const m = new sj.Monomial([3, 4], [x, y]);
+    expect(m.equals([3, 4])).toBe(true);
+    expect(m.equals(new sj.Monomial([3, 4], [y, x]))).toBe(true);
+    expect(m.equals([3])).toBe(false);
+    expect(m.equals([3, 5])).toBe(false);
+    expect(m.equals(x)).toBe(false);
+    expect(m.pow(0).equals([0, 0])).toBe(true);
+    expect(String(m.pow(2))).toBe('x**6*y**8');
+    expect(() => m.pow(-1)).toThrow(RangeError);
+    expect(() => m.pow(0.5)).toThrow(RangeError);
+  });
   it('operations zip the exponent tuples like SymPy', () => {
     const m = new sj.Monomial([1, 2]);
     expect(String(m.asExpr(x, y))).toBe('x*y**2');

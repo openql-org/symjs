@@ -44,6 +44,11 @@ describe('DDM', () => {
     expect(sliceIndices([-1, null], 3)).toEqual([2]);
     expect(sliceIndices([2, 1], 3)).toEqual([]);
   });
+  it('validates sparse coordinates when restoring dense entries', () => {
+    for (const position of [[-1, 0], [2, 0], [0, -1], [0, 2]] as const) {
+      expect(() => DDM.fromFlatNz([1], [[position], [2, 2]], ZZ)).toThrow(DMBadInputError);
+    }
+  });
   it('indexes and does arithmetic', () => {
     const a = A();
     expect(String(a.getitem(-1, -1))).toBe('4');

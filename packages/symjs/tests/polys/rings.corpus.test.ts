@@ -1205,7 +1205,7 @@ describe("sympy/polys/tests/test_rings.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(pyLen(new PolyRing([x, y, z], QQ, 'lex').fromExpr(xreplace(new Add([new Mul([rational(1, 3), new Pow(x, rational(2))]), new Mul([rational(1, 4), new Pow(y, rational(3))]), new Mul([rational(1, 5), new Pow(z, rational(4))])]), [])).terms())).toBe(3);
   });
-  it.fails("test_PolyElement___truediv__:628", () => {
+  it("test_PolyElement___truediv__:628", () => {
     const [u, v, x, y, z] = symbols('u v x y z');
     expect(() => new PolyRing([u, v], ZZ, 'lex').fromExpr(xreplace(u, [])).truediv(new PolyRing([x, y, z], ZZ.polyRing(u, v), 'lex').fromExpr(xreplace(new Add([u, new Mul([x, new Pow(u, rational(2))])]), [])))).toThrow(ExactQuotientFailed);
   });

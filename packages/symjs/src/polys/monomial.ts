@@ -52,6 +52,31 @@ export class Monomial {
     return mul(...zip(g, this.exponents).map(([x, k]) => pow(x, k)));
   }
   /**
+   * Compares the exponent vectors, independently of the generator names.
+   *
+   * @param other - Monomial or exponent tuple to compare.
+   * @returns Whether both exponent vectors have the same entries.
+   * @see SymPy `sympy.polys.monomials.Monomial.__eq__`
+   */
+  equals(other: unknown): boolean {
+    const exponents = other instanceof Monomial ? other.exponents : other;
+    return Array.isArray(exponents) && exponents.length === this.exponents.length
+      && this.exponents.every((e, i) => e === exponents[i]);
+  }
+
+  /**
+   * Raises the monomial to a nonnegative integer power.
+   *
+   * @param n - Power applied to the monomial.
+   * @returns The monomial with its exponents multiplied by the power.
+   * @see SymPy `sympy.polys.monomials.Monomial.__pow__`
+   */
+  pow(n: number): Monomial {
+    if (!Number.isInteger(n) || n < 0) throw new RangeError('expected a nonnegative integer');
+    return new Monomial(monomialPow(this.exponents, n), this.gens);
+  }
+
+  /**
    * Multiplies monomials by adding their exponent vectors.
    *
    * @param o - Operand to combine or compare with this value.

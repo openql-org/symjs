@@ -12,6 +12,7 @@
  * elements are combined as expressions.
  */
 
+import { NotImplementedError } from '../../core/errors';
 import { at, defined, expectType } from '../../core/guard';
 import type { ExprLike } from '../../core/nodes';
 import { Expr, Float, Rational, S } from '../../core/nodes';
@@ -504,7 +505,7 @@ export function ddmIluSolve(xIn: unknown[][], LIn: readonly (readonly ExprLike[]
   if (!m2) throw new DMShapeError('Shape mismtch');
   const nb = at(bIn, 0).length;
   if (m !== m2) throw new DMShapeError('Shape mismtch');
-  if (m < n) throw new DMShapeError('Underdetermined');
+  if (m < n) throw new NotImplementedError('Underdetermined');
   const b = rowsCopy(bIn, K);
   for (const [i1, i2] of swaps) swap(b, i1, i2);
   const y: Expr[][] = Array.from({ length: m }, () => []);

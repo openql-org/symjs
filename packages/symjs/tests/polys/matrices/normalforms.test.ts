@@ -5,7 +5,6 @@
 
 import { describe, expect, it } from 'vitest';
 import { Rational } from '../../../src/core';
-import { DomainError } from '../../../src/core/errors';
 import { QQ, ZZ } from '../../../src/polys/domains';
 import { DM } from '../../../src/polys/matrices/domainmatrix';
 import { DMDomainError, DMShapeError } from '../../../src/polys/matrices/exceptions';
@@ -30,7 +29,7 @@ describe('normal forms', () => {
     expect(s(smithNormalDecomp(DM([[1], [2]], ZZ)))).toBe('[DomainMatrix([[1], [0]], (2, 1), ZZ), DomainMatrix([[1, 0], [-2, 1]], (2, 2), ZZ), DomainMatrix([[1]], (1, 1), ZZ)]');
     expect(s(smithNormalDecomp(DM([[6, 4], [2, 8]], ZZ)))).toBe('[DomainMatrix([[2, 0], [0, 20]], (2, 2), ZZ), DomainMatrix([[0, 1], [-1, 3]], (2, 2), ZZ), DomainMatrix([[1, -4], [0, 1]], (2, 2), ZZ)]');
     expect(s(invariantFactors(DM([], ZZ)))).toBe('[]');
-    expect(() => invariantFactors(DM([[1]], ZZ.polyRing()))).toThrow(DomainError);
+    expect(() => invariantFactors(DM([[1]], ZZ.polyRing()))).toThrow(RangeError);
   });
   it('Hermite normal form', () => {
     const H = DM([[2, 7, 17, 29, 41], [3, 11, 19, 31, 43], [5, 13, 23, 37, 47]], ZZ);

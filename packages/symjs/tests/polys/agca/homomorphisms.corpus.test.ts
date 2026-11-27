@@ -248,7 +248,7 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
     const x = new Sym('x');
     expect(() => homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(1)])]).sub(rational(1))).toThrow(TypeError);
   });
-  it.fails("test_operations:53", () => {
+  it("test_operations:53", () => {
     const x = new Sym('x');
     expect(() => homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(1)])]).mul(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), rational(0), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(0), rational(1), rational(0)])]))).toThrow(TypeError);
   });

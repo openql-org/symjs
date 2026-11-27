@@ -2637,7 +2637,12 @@ export class DMP {
    * @returns The formatted text.
    */
   toString(): string {
-    return `DMP(${str(this.toSympy())}, ${this.dom.toString()})`;
+    const coefficients = this.rep.map((c) => {
+      const element = this.dom.convert(c);
+      const repr: unknown = Reflect.get(Object(element), 'repr');
+      return typeof repr === 'function' ? String(Reflect.apply(repr, element, [])) : str(c);
+    });
+    return `DMP_Python([${coefficients.join(', ')}], ${this.dom.toString()})`;
   }
 }
 

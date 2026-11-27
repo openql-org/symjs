@@ -172,6 +172,7 @@ export class DomainMatrix {
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_rep`
    */
   static fromRep(rep: DDM | SDM): DomainMatrix {
+    if (!(rep instanceof DDM || rep instanceof SDM)) throw new TypeError('expected a dense or sparse matrix representation');
     return new DomainMatrix(rep);
   }
   /**
@@ -182,7 +183,7 @@ export class DomainMatrix {
    * @see SymPy `sympy.polys.matrices.domainmatrix.DomainMatrix.from_rep`
    */
   fromRep(rep: DDM | SDM): DomainMatrix {
-    return new DomainMatrix(rep);
+    return DomainMatrix.fromRep(rep);
   }
   /**
    * The dense matrix of rows of values converted to the domain.

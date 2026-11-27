@@ -34,6 +34,12 @@ export function sliceIndices(s: Slice, n: number): number[] {
   return Array.from({ length: Math.max(b - a, 0) }, (_, k) => a + k);
 }
 
+/** Normalize a public row or column index before accessing the dense storage. */
+function matrixIndex(i: number, size: number): number {
+  if (!Number.isInteger(i) || i < -size || i >= size) throw new RangeError('matrix index out of range');
+  return i < 0 ? size + i : i;
+}
+
 /** A nonzero element as a Python truth value. */
 const nz = (K: Domain, e: Expr): boolean => !K.isZero(e);
 
@@ -108,7 +114,7 @@ export class DDM {
    * @see SymPy `sympy.polys.matrices.ddm.DDM.getitem`
    */
   getitem(i: number, j: number): Expr {
-    return at(at(this.data, i), j);
+    return at(at(this.data, matrixIndex(i, this.rows)), matrixIndex(j, this.cols));
   }
   /**
    * Set the element at (i, j) in place.
@@ -120,8 +126,7 @@ export class DDM {
    * @see SymPy `sympy.polys.matrices.ddm.DDM.setitem`
    */
   setitem(i: number, j: number, value: ExprLike): void {
-    if (!Number.isInteger(j) || j < -this.cols || j >= this.cols) throw new RangeError('column index out of range');
-    at(this.data, i)[j < 0 ? j + this.cols : j] = element(value);
+    at(this.data, matrixIndex(i, this.rows))[matrixIndex(j, this.cols)] = element(value);
   }
   /**
    * The submatrix of a row slice and a column slice.
@@ -244,6 +249,7 @@ export class DDM {
    */
   static fromFlatNz(elements: readonly ExprLike[], data: readonly [readonly (readonly [number, number])[], Shape], domain: Domain): DDM {
     const [indices, shape] = data;
+    if (indices.some(([i, j]) => i < 0 || i >= shape[0] || j < 0 || j >= shape[1])) throw new DMBadInputError('entry outside matrix shape');
     return DDM.fromDok(new Map(indices.map((ij, k) => [ij, element(at(elements, k))] as const)), shape, domain);
   }
   /**

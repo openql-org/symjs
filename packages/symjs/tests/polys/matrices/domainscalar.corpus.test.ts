@@ -62,7 +62,7 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   it("test_DomainScalar_mul:76", () => {
     expect(sympyStr(asInstance(new DomainScalar(asInstance(QQ.fromSympy(rational(2)), Rational), QQ).mul(2), DomainScalar))).toBe('MPQ(4,1)');
   });
-  it.fails("test_DomainScalar_mul:78", () => {
+  it("test_DomainScalar_mul:78", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new DomainScalar(asInstance(ZZ.fromSympy(rational(1)), Rational), ZZ).mul(new Float(1.5))).toThrow(TypeError);
   });

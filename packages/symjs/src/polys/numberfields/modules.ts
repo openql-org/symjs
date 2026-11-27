@@ -1310,6 +1310,16 @@ export class ModuleElement {
     return this.mul(new PythonMPQ(q, p));
   }
   /**
+   * Divides a rational number by this element in the power basis.
+   *
+   * @param dividend - Rational numerator.
+   * @returns The quotient in power basis coordinates.
+   * @see SymPy `sympy.polys.numberfields.modules.ModuleElement.__rfloordiv__`
+   */
+  rfloordiv(dividend: RationalLike): ModuleElement {
+    return this.overPowerBasis().inverse().mul(dividend);
+  }
+  /**
    * The representative modulo a submodule of this element's module, or modulo a rational times the
    * whole module.
    *

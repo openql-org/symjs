@@ -15,6 +15,7 @@ import { add, mul, sympify } from '../core/ops';
 import * as F from '../numeric/mpf';
 import * as M from '../numeric/mpfun';
 import type { Mpc } from '../numeric/mpfun';
+import { MultivariatePolynomialError } from './polyerrors';
 import { Poly, rootHooks } from './sympoly';
 import { evalAdaptive } from '../numeric/mpeval';
 import { freeSymbols } from '../core/traverse';
@@ -102,6 +103,7 @@ export function nroots(fIn: ExprLike | Poly, n = 15, x?: Sym): Expr[] {
   // numeric generators such as sqrt(2) belong to the coefficients
   const syms = p.gens.filter((g) => freeSymbols(g).size > 0);
   if (syms.length === 1 && p.gens.length > 1) p = Poly.from(p.asExpr(), syms);
+  if (p.isMultivariate) throw new MultivariatePolynomialError('nroots requires a univariate polynomial');
   const coeffs = p.allCoeffs().map((c) => {
     if (!(c instanceof Rational) && freeSymbols(c).size > 0) throw new DomainError('nroots: numeric coefficients expected');
     return c;

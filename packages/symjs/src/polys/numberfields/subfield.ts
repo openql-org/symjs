@@ -3,6 +3,7 @@
 // Based on SymPy 1.14 polys/numberfields/subfield.py, BSD-3-Clause; see LICENSE.
 import type { Expr, ExprLike, Sym } from '../../core/nodes';
 import { Dummy, ExtensionExpr, Float, Pow, Rational, S } from '../../core/nodes';
+import { IsomorphismFailed } from '../polyerrors';
 import { at, defined, expectType } from '../../core/guard';
 import { add, mul, pow, sympify } from '../../core/ops';
 import { asCoefficientsDict } from '../../core/methods';
@@ -346,6 +347,6 @@ export function toNumberField(extension: AlgebraicInput | readonly AlgebraicInpu
   const root = values.length === 1 ? at(values, 0) : add(...values.map((v, i) => mul(at(coefficients, i), v)));
   if (theta === undefined) return new AlgebraicNumber(root);
   const target = value(theta), embedding = representation(root, target);
-  if (isNoMatch(embedding)) throw new NotImplementedError('toNumberField: exact embedding was not found');
+  if (isNoMatch(embedding)) throw new IsomorphismFailed('toNumberField: exact embedding was not found');
   return new AlgebraicNumber(target, embedding);
 }

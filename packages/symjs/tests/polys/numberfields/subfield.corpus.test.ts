@@ -480,7 +480,7 @@ describe("sympy/polys/numberfields/tests/test_subfield.py", () => {
   it("test_to_number_field:290", () => {
     expect(sympyStr(toNumberField(new Pow(rational(2), rational(1, 2)), new AlgebraicNumber(add(new Pow(rational(2), rational(1, 2)), new Pow(rational(3), rational(1, 2))), [rational(1), rational(0)], {})))).toBe('sqrt(2)');
   });
-  it.fails("test_to_number_field:292", () => {
+  it("test_to_number_field:292", () => {
     expect(() => toNumberField(new Pow(rational(2), rational(1, 2)), new Pow(rational(3), rational(1, 2)))).toThrow(IsomorphismFailed);
   });
   it("test_issue_22561:298", () => {

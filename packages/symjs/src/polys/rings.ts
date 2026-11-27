@@ -16,7 +16,7 @@ import type { FracField } from './fields';
 import type { ExprLike } from '../core/nodes';
 import { Add, Constant, Expr, Mul, Pow, Rational, Sym } from '../core/nodes';
 import { expandSymbolNames } from '../core/numberutils';
-import { add, mul, pow, sympify } from '../core/ops';
+import { add, couldExtractMinusSign, mul, pow, sympify } from '../core/ops';
 import { gcd as igcd } from '../core/numbers';
 import { multinomialCoefficients } from '../ntheory/multinomial';
 import type { IntLike } from '../ntheory/intutil';
@@ -794,10 +794,8 @@ export class PolyElement {
   equals(other: unknown): boolean {
     if (other instanceof PolyElement) {
       if (!this.ring.isElement(other)) {
-        const containsRing = (a: PolyElement, b: PolyElement): boolean => a.K instanceof PolynomialDomain && a.K.dom.equals(b.K)
-          && a.K.gens.length === b.ring.ngens && a.K.gens.every((s, i) => s.key === at(b.ring.symbols, i).key);
-        if (this.isGround && containsRing(this, other)) return groundEq(this.const(), other.asExpr());
-        if (other.isGround && containsRing(other, this)) return groundEq(other.const(), this.asExpr());
+        if (this.isGround && this.containsGroundRing(other)) return groundEq(this.const(), other.asExpr());
+        if (other.isGround && other.containsGroundRing(this)) return groundEq(other.const(), this.asExpr());
         return this.isZero && other.isZero;
       }
       if (other.length !== this.length) return false;
@@ -873,19 +871,22 @@ export class PolyElement {
   toString(): string {
     const K = this.K;
     if (this.isZero) return groundStr(K, K.zero);
+    const inner = K instanceof PolynomialDomain ? new PolyRing(K.gens, K.dom, K.order) : undefined;
+    const printCoefficient = (c: Expr): string => inner ? inner.fromExpr(c).toString() : groundStr(K, c);
     const parts: string[] = [];
     for (const [expv, coeff] of this.terms()) {
-      const negative = groundIsNegative(K, coeff);
+      const constant = expv.every((e) => e === 0);
+      const negative = !constant && K === EX ? couldExtractMinusSign(coeff) : groundIsNegative(K, coeff);
       parts.push(negative ? ' - ' : ' + ');
       let scoeff: string;
-      if (expv.every((e) => e === 0)) {
-        scoeff = groundStr(K, coeff);
+      if (constant) {
+        scoeff = printCoefficient(coeff);
         if (negative && scoeff.startsWith('-')) scoeff = scoeff.slice(1);
       } else {
         const c = negative ? K.neg(coeff) : coeff;
         if (groundEq(c, K.one)) scoeff = '';
         else {
-          const s = groundStr(K, c);
+          const s = printCoefficient(c);
           scoeff = groundPrecedence(K, c) < PREC.MUL ? `(${s})` : s;
         }
       }
@@ -1073,6 +1074,12 @@ export class PolyElement {
    */
   neg(): PolyElement {
     return this.make(this.listterms().map(([m, c]) => [m, this.K.neg(c)] as const));
+  }
+
+  /** Whether the other polynomial belongs to this polynomial ring's coefficient domain. */
+  private containsGroundRing(other: PolyElement): boolean {
+    return this.K instanceof PolynomialDomain && this.K.dom.equals(other.K)
+      && this.K.gens.length === other.ring.ngens && this.K.gens.every((s, i) => s.key === at(other.ring.symbols, i).key);
   }
 
   /** The other operand as an element of this ring (a polynomial of the ring or a ground value). */
@@ -1343,6 +1350,8 @@ export class PolyElement {
    * @see SymPy `sympy.polys.rings.PolyElement.__truediv__`
    */
   truediv(o: PolyElement | ExprLike): PolyElement {
+    if (o instanceof PolyElement && o.containsGroundRing(this)) return o.ring.groundNew(this.asExpr()).exquo(o);
+    if (o instanceof PolyElement && this.containsGroundRing(o)) return this.truediv(o.asExpr());
     if (o instanceof PolyElement && !o.isGround) return this.exquo(this.coerce(o));
     const c = o instanceof PolyElement ? o.const() : this.ring.domainNew(o);
     if (groundIsZero(this.K, c)) throw new RangeError('polynomial division');

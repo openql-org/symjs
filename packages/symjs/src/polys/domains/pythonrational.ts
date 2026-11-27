@@ -62,7 +62,9 @@ export class PythonMPQ {
     return this.numerator === 0n ? 0 : this.numerator < 0n ? -1 : 1;
   }
   private static of(x: PythonMPQ | bigint | number): PythonMPQ {
-    return x instanceof PythonMPQ ? x : new PythonMPQ(x);
+    if (x instanceof PythonMPQ) return x;
+    if (typeof x !== 'bigint' && !Number.isInteger(x)) throw new TypeError('expected a rational or integer operand');
+    return new PythonMPQ(x);
   }
   /**
    * Adds the other operand to this value.

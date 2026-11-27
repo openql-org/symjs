@@ -19,7 +19,7 @@ it('creates polynomial presentations with explicit coefficient fields and orders
   expect(String(QQ.oldPolyRing(x).ideal(p('x*x')))).toBe('<x**2>');
   expect(String(QQ.oldPolyRing(x).quotientRing([p('x*x')]))).toBe('QQ[x]/<x**2>');
   const L = new PolynomialRingBase(QQ, [x], 'ilex');
-  expect(String(L)).toBe('QQ[x] order=ilex');
+  expect(String(L)).toBe('QQ[x order=ilex]');
   expect(L.ideal(p('1+x')).reduceElement(1).key).toBe(p('0').key);
   expect(L.freeModule(1).submodule([p('1+x')]).inTermsOfGenerators([1]).map(str)).toEqual(['1/(x + 1)']);
   expect(L.freeModule(1).contains([p('1/(1+x)')])).toBe(true);
@@ -29,9 +29,9 @@ it('creates polynomial presentations with explicit coefficient fields and orders
 it('sets the coefficient domain and finds units of global and local rings (SymPy test_units)', async () => {
   const { RR, ZZ } = await import('../../../src/polys/domains');
   const R = new PolynomialRingBase(RR, [x], 'ilex');
-  expect(String(R.setDomain(GF(5)))).toBe('GF(5)[x] order=ilex');
+  expect(String(R.setDomain(GF(5)))).toBe('GF(5)[x order=ilex]');
   expect(R.isExact).toBe(false);
-  expect(String(R.getExact())).toBe('QQ[x] order=ilex');
+  expect(String(R.getExact())).toBe('QQ[x order=ilex]');
   expect(R.hasCharacteristicZero).toBe(true);
   expect(R.characteristic()).toBe(0n);
   expect(R.hasAssocRing).toBe(true);
