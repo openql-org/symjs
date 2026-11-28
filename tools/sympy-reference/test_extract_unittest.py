@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 """Execution and accounting contracts of the independent unit-test extractor."""
 
+import base64
 import os
 import json
 import textwrap
@@ -23,6 +24,131 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual(audit["examined"], len(result["cases"]) + sum(audit["reasons"].values()))
         self.assertEqual(audit["categories"]["core"]["examined"], audit["examined"])
         return result
+
+    def test_raises_observes_the_first_throwing_operand(self):
+        corpus = self.extract("""
+            from sympy.polys.matrices import DomainMatrix
+            from sympy.polys.matrices.exceptions import DMBadInputError
+            def test_errors():
+                x = Symbol('x')
+                visits = []
+                def value():
+                    visits.append(1)
+                    return x
+                raises(AttributeError, lambda: x.missing(value()))
+                raises(TypeError, lambda: sin(value(), x).args)
+                raises(DMBadInputError, DomainMatrix.from_list_flat, [1], (2, 2), ZZ)
+                raises(TypeError, lambda: FiniteSet(*Complement(Interval(1, 3), FiniteSet(2), evaluate=False)))
+                raises(TypeError, lambda: list(eval("Integer(2)")))
+                assert visits == [1]
+        """)
+        cases = corpus["cases"]
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+        self.assertEqual([(c["fn"], c["raises"]) for c in cases], [
+            (".missing", "AttributeError"), ("sin", "TypeError"),
+            (".from_list_flat", "DMBadInputError"), ("Complement", "TypeError")])
+        self.assertTrue(cases[0]["memberLookup"])
+        self.assertEqual(cases[3]["post"], "tuple")
+        self.assertEqual(cases[3]["kwargs"]["evaluate"]["v"], False)
+
+    def test_positive_length_checks_the_original_collection(self):
+        corpus = self.extract("""
+            def test_length():
+                assert len(FiniteSet(1, 2)) > 0
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["post"], case["expected"]), ("FiniteSet", "positive-length", "True"))
+
+    def test_frame_sensitive_calls_and_reference_printing(self):
+        corpus = self.extract("""
+            def test_eval():
+                from sympy import Add as local_add
+                a = eval("local_add(2, 3)")
+                assert eval("a") == 5
+                assert 5 == eval("a")
+                with evaluate(False):
+                    expr = Add(1, I)
+                    assert Add(1, I) == expr
+                    assert Add(1, 0).args == (1, 0)
+                assert Integer(7) == 7
+        """)
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+        self.assertEqual(corpus["cases"][-1]["expected"], "7")
+
+    def test_exhaustive_predicates_keep_exact_observed_inputs(self):
+        corpus = self.extract("""
+            from sympy.ntheory.primetest import is_euler_pseudoprime
+            def test_sweep():
+                primes = {3, 65537}
+                for n in [0, 3, 8, 65537, 3]:
+                    assert (n in primes) == isprime(n)
+                for p, a in [(5, 2), (13, 1)]:
+                    assert is_euler_pseudoprime(p, a)
+        """)
+        calls = set()
+        for c in corpus["cases"]:
+            sweep = c["integerInputs"]
+            prefix = tuple(int(arg["p"]) for arg in c["args"][:-1])
+            for byte, mask in enumerate(base64.b64decode(sweep["bits"])):
+                for bit in range(8):
+                    if mask & (1 << bit):
+                        calls.add((c["fn"], (*prefix, sweep["start"] + 8 * byte + bit), c["expected"]))
+        self.assertEqual(calls, {
+            ("isprime", (0,), "False"), ("isprime", (8,), "False"),
+            ("isprime", (3,), "True"), ("isprime", (65537,), "True"),
+            ("is_euler_pseudoprime", (5, 2), "True"), ("is_euler_pseudoprime", (13, 1), "True")})
+        self.assertEqual(corpus["extraction"]["reasons"], {"duplicate": 1})
+
+    def test_large_sparse_arrays_preserve_shape_entries_and_mutation(self):
+        corpus = self.extract("""
+            def test_sparse():
+                a = MutableSparseNDimArray({40001: 3}, (10000, 20000))
+                b = MutableSparseNDimArray({40001: 3}, (10000, 20000))
+                assert 2*a == MutableSparseNDimArray({40001: 6}, (10000, 20000))
+                a[2, 1] = 1
+                assert a != b
+                assert len(a._sparse_array) == 1
+        """)
+        product, changed, storage = corpus["cases"]
+        self.assertEqual(product["sparseExpected"]["shape"], [10000, 20000])
+        self.assertEqual(product["sparseExpected"]["entries"], [[40001, {"t": "Rational", "p": "6", "q": "1", "py": True}]])
+        self.assertEqual(changed["fn"], ".__ne__")
+        self.assertEqual(changed["self"]["entries"][0][1]["p"], "1")
+        self.assertEqual(storage["post"], "len")
+
+    def test_fourier_serialization_preserves_bound_formulas_without_truncation(self):
+        import sympy
+        from sympy.series.fourier import FourierSeries
+        x, k = sympy.symbols("x k")
+        series = sympy.fourier_series(x, (x, -sympy.pi, sympy.pi))
+        zero = sympy.SeqFormula(0, (k, 1, sympy.oo))
+        with patch.object(FourierSeries, "truncate", side_effect=AssertionError):
+            self.assertEqual(unit.extract.ser(series)["t"], "FourierSeries")
+            explicit = unit.extract.ser(FourierSeries(x, series.args[1], (0, zero, zero)))
+            self.assertEqual(explicit["coefficients"][1:], [unit.extract.ser(zero)] * 2)
+            self.assertNotEqual(explicit, unit.extract.ser(series))
+
+    def test_unreached_helpers_branches_and_fixture_binding(self):
+        corpus = self.extract("""
+            import pytest
+            @slow
+            def test_slow():
+                def helper():
+                    assert Integer(1) == 1
+                helper()
+            def test_branch():
+                if False:
+                    assert Integer(2) == 2
+            @pytest.mark.parametrize('value', [1])
+            def test_error(value):
+                raise TypeError('inside the test')
+                assert Integer(3) == 3
+            def test_fixture(missing):
+                assert Integer(4) == 4
+        """)
+        self.assertEqual([(e["reason"], e["detail"]) for e in corpus["extraction"]["omitted"]], [
+            ("marked-slow", "enclosing test test_slow"), ("not-executed", "body of if at line 11 (False)"),
+            ("test-exception:TypeError", "inside the test"), ("requires-fixture", "missing a required argument: 'missing'")])
 
     def test_a_helper_returning_one_call_is_recorded_as_that_call(self):
         import linecache
@@ -370,15 +496,15 @@ def test_print():
                 assert Lambda(x, f(x))(1) == 2
         ''')
         cases = corpus['cases']
-        self.assertEqual(cases[0]['test'], '_test_disabled')
-        self.assertEqual([(c['fn'], c.get('pick'), c.get('post')) for c in cases[1:]], [
+        self.assertEqual(corpus["extraction"]["testStatuses"]["not-collected"], 1)
+        self.assertEqual([(c['fn'], c.get('pick'), c.get('post')) for c in cases], [
             ('div', 0, None), ('.all_coeffs', None, 'str-items'), ('Tuple', None, 'len'), ('Tuple', None, 'list'),
             ('Integer', None, 'str'), ('Integer', None, 'repr'), ('expand', None, None), ('Integer', None, None), ('Integer', None, None),
             ('Integer', None, None), ('Integer', None, None), ('.__getitem__', None, None), ('.__call__', None, None)])
-        self.assertEqual(cases[2]['expected'], "['1']")
-        self.assertTrue(cases[5]['text'])
+        self.assertEqual(cases[1]['expected'], "['1']")
+        self.assertTrue(cases[4]['text'])
         self.assertEqual(cases[-2]['args'][0]['t'], 'Slice')
-        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 2, 'python-runtime-api': 4})
+        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 2, 'not-collected': 1, 'python-runtime-api': 4})
 
     def test_str_and_repr_are_replayed_as_printed_text(self):
         corpus = self.extract('''

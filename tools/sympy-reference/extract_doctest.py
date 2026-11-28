@@ -769,6 +769,10 @@ def custom_class_reason(o):
     return None
 
 
+def large_sparse_array(value):
+    return isinstance(value, sympy.tensor.array.SparseNDimArray) and len(value) > MAX_RANGE_ITEMS
+
+
 def ser(o):
     """Keep an explicit marker when legacy serialization erases custom behavior."""
     reason = custom_class_reason(o)
@@ -1273,6 +1277,9 @@ def _ser(o):
                 "limits": [ser(tuple(l)) for l in o.limits]}
     if isinstance(o, _ACo):
         return {"t": "ArrayComprehension", "function": ser(o.function), "limits": [ser(tuple(l)) for l in o.limits]}
+    if large_sparse_array(o):
+        return {"t": "NDimArray", "cls": type(o).__name__, "shape": list(map(int, o.shape)),
+                "entries": [[int(index), ser(value)] for index, value in sorted(o._sparse_array.items())]}
     if isinstance(o, _NDA):
         return {"t": "NDimArray", "cls": type(o).__name__, "shape": [int(k) for k in o.shape], "flat": [ser(i) for i in o._array] if hasattr(o, "_array") else [ser(o[i]) for i in __import__("itertools").product(*[range(k) for k in o.shape])]}
     if isinstance(o, sympy.Idx):
@@ -1539,11 +1546,9 @@ def _ser(o):
     from sympy.series.fourier import FourierSeries as _FS
     from sympy.series.formal import FormalPowerSeries as _FPS
     if type(o) is _FS:
-        # rebuilt by fourier_series(f, (x, a, b)), which a shifted or scaled series is not
         x, a, b = o.args[1]
-        if not _same_series(lambda: sympy.fourier_series(o.function, o.args[1]).truncate(8) - o.truncate(8)):
-            raise Unsupported("FourierSeries")
-        return {"t": "FourierSeries", "f": ser(o.function), "x": ser(x), "a": ser(a), "b": ser(b)}
+        return {"t": "FourierSeries", "f": ser(o.function), "x": ser(x), "a": ser(a), "b": ser(b),
+                "coefficients": [ser(o.a0), ser(o.an), ser(o.bn)]}
     if type(o) is _FPS:
         # rebuilt by fps(f, x, x0, dir)
         if not _same_series(lambda: sympy.fps(o.function, o.x, o.x0, o.dir).polynomial(8) - o.polynomial(8)):

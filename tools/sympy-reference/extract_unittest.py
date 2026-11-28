@@ -12,6 +12,7 @@ are discarded. Nothing is inferred from an unexecuted right-hand side.
 """
 
 import ast
+import base64
 import builtins
 import contextlib
 import copy
@@ -38,6 +39,8 @@ from collections import Counter, defaultdict
 from collections.abc import Iterator
 
 import sympy
+from sympy.ntheory.primetest import is_euler_pseudoprime
+from sympy.tensor.array import SparseNDimArray
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
 
@@ -154,7 +157,7 @@ def test_alarm(signum, frame):
     try:
         extract._alarm(signum, frame)
     except extract.Timeout:
-        raise TestDeadline() from None
+        raise TestDeadline(frame) from None
 
 
 OPERATORS = {"==": operator.eq, "!=": operator.ne, "is": operator.is_, "is not": operator.is_not,
@@ -179,6 +182,11 @@ def raises_call(node):
 # Python builtins applied to a measured value in an assertion (len(f(x)) == 2, str(f(x)) == '...'):
 # the case measures the inner call and the replay applies the same projection to its result.
 PROJECTIONS = {"len", "list", "tuple", "str", "repr", "set"}
+FRAME_BUILTINS = {"eval", "exec", "locals", "globals", "super", "vars", "dir"}
+
+
+def needs_caller_frame(call):
+    return isinstance(call.func, ast.Name) and call.func.id in FRAME_BUILTINS
 
 
 def comprehension_projection(node):
@@ -262,6 +270,8 @@ class Instrument(ast.NodeTransformer):
                 bound = call_hook("bind_result", site, ast.Constant(node.target.id), value)
                 return ast.copy_location(ast.NamedExpr(node.target, bound), node)
         if isinstance(node, ast.Call):
+            if needs_caller_frame(node):
+                return None
             if (isinstance(node.func, ast.Name) and node.func.id == "capture" and len(node.args) == 1
                     and isinstance(node.args[0], ast.Lambda)):
                 body = node.args[0].body
@@ -280,6 +290,8 @@ class Instrument(ast.NodeTransformer):
 
     @staticmethod
     def synthetic(node):
+        if isinstance(node, ast.Attribute) and node.attr == "_sparse_array":
+            return node.attr, node.value, []
         if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Slice):
             return "__getitem__", node.value, [slice_call(node.slice)]
         return extract.synthetic_call(node)
@@ -304,10 +316,13 @@ class Instrument(ast.NodeTransformer):
             return node
         projected = projection(value)
         if (isinstance(names, str) and projected and projected[0] in ("list", "tuple")
-                and isinstance(projected[1], ast.Call)):
+                and isinstance(projected[1], ast.Call) and not needs_caller_frame(projected[1])):
             builtin, inner = projected
             node.value = call_hook("bind_collection", label, ast.Constant(builtin), value.func,
                                    self.assigned_call(label, inner))
+            return node
+        if isinstance(value, ast.Call) and needs_caller_frame(value):
+            node.value = call_hook("unbind", label, value)
             return node
         if isinstance(value, ast.Call):
             node.value = self.assigned_call(label, value)
@@ -327,6 +342,13 @@ class Instrument(ast.NodeTransformer):
 
     def derived(self, lhs, site, op, rhs):
         """A check of a projected call or of a name bound to a measured call, or None."""
+        if (op == "truthy" and isinstance(lhs, ast.Compare) and len(lhs.ops) == 1
+                and isinstance(lhs.ops[0], ast.Gt) and isinstance(lhs.comparators[0], ast.Constant)
+                and type(lhs.comparators[0].value) is int and lhs.comparators[0].value == 0):
+            counted = projection(lhs.left)
+            if counted and counted[0] == "len" and (measured := self.observed(counted[1], site)) is not None:
+                positive = call_hook("positive_length", site, lhs.left.func, measured)
+                return call_hook("check", site, ast.Constant(op), positive, rhs)
         if isinstance(lhs, ast.Compare) and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In):
             value, container = lhs.left, lhs.comparators[0]
             if isinstance(container, (ast.List, ast.Tuple)) and isinstance(value, ast.Call):
@@ -409,6 +431,17 @@ class Instrument(ast.NodeTransformer):
             else:
                 form = "Compare:" + ",".join(type(o).__name__ for o in lhs.ops)
                 return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("unsupported-assertion"), ast.Constant(form))), node), node]
+        # The prime tests compare exhaustive sweeps of native integers. Keep every
+        # observed input while sharing the invariant operands and source metadata.
+        reversed_membership = (op == "==" and isinstance(lhs, ast.Compare)
+                               and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In))
+        predicate, expected = (rhs, lhs) if reversed_membership else (lhs, rhs)
+        if (isinstance(predicate, ast.Call) and isinstance(predicate.func, ast.Name)
+                and not predicate.keywords and all(isinstance(a, ast.Name) for a in predicate.args)
+                and ((predicate is rhs and predicate.func.id == "isprime" and len(predicate.args) == 1)
+                     or (op == "truthy" and predicate.func.id == "is_euler_pseudoprime" and len(predicate.args) == 2))):
+            node.test = call_hook("prime_check", site, ast.Constant(op), expected, predicate.func, *predicate.args)
+            return node
         derived = self.derived(lhs, site, op, rhs)
         if derived is not None:
             node.test = ast.copy_location(derived, node.test)
@@ -416,8 +449,8 @@ class Instrument(ast.NodeTransformer):
         projected = projection(lhs)
         measured = None if projected else self.measured(lhs, site)
         if measured is None:
-            if op == "==" and isinstance(lhs, (ast.Tuple, ast.List, ast.Constant)) and isinstance(rhs, ast.Call):
-                right = self.measured(rhs, site)
+            if (op == "==" and isinstance(lhs, (ast.Tuple, ast.List, ast.Constant)) and isinstance(rhs, ast.Call)
+                    and (right := self.measured(rhs, site)) is not None):
                 node.test = ast.copy_location(call_hook("check_reversed", site, lhs, right), node.test)
                 return node
             form = type(lhs).__name__ if not projected else f"{projected[0]}:{type(projected[1]).__name__}"
@@ -428,24 +461,66 @@ class Instrument(ast.NodeTransformer):
         node.test = ast.copy_location(call_hook("check", site, ast.Constant(op), measured, rhs), node.test)
         return node
 
+    def raised_operand(self, node, site):
+        """Observe eager operands that can raise before their enclosing call starts."""
+        if isinstance(node, ast.Call):
+            if needs_caller_frame(node):
+                return node
+            if isinstance(node.func, ast.Attribute):
+                node.func.value = self.raised_operand(node.func.value, site)
+            elif isinstance(node.func, ast.Call):
+                node.func = self.raised_operand(node.func, site)
+            if (len(node.args) == 1 and isinstance(node.args[0], ast.Starred) and not node.keywords
+                    and isinstance(node.args[0].value, ast.Call)):
+                starred = node.args[0]
+                inner = self.raised_operand(starred.value, site)
+                if inner is not starred.value:
+                    starred.value = call_hook("starred_operand", site, inner)
+            else:
+                node.args = [self.raised_operand(arg, site) for arg in node.args]
+            for keyword in node.keywords:
+                keyword.value = self.raised_operand(keyword.value, site)
+        elif isinstance(node, (ast.BinOp, ast.Subscript, ast.Attribute)):
+            for key, value in ast.iter_fields(node):
+                if isinstance(value, ast.expr):
+                    setattr(node, key, self.raised_operand(value, site))
+        elif isinstance(node, ast.Compare) and len(node.ops) == 1:
+            node.left = self.raised_operand(node.left, site)
+            node.comparators = [self.raised_operand(node.comparators[0], site)]
+        else:
+            return node
+        return self.measured(node, site) or node
+
     def raised_expression(self, value, site):
+        value = copy.deepcopy(value)
         projected = projection(value)
         if projected and projected[0] in ("list", "tuple", "set") and isinstance(projected[1], ast.Call):
-            measured = self.measured(projected[1], site)
+            measured = self.raised_operand(projected[1], site)
+            if measured is projected[1]:
+                return None
             return call_hook("exhaust_for_raises", site, ast.Constant(projected[0]), value.func, measured)
-        return self.measured(value, site)
+        measured = self.raised_operand(value, site)
+        return None if measured is value else measured
 
     def visit_Call(self, node):
         if not raises_call(node):
             return self.generic_visit(node)
         site = self.site(node)
-        if len(node.args) == 2 and isinstance(node.args[1], ast.Lambda):
+        if len(node.args) == 2 and not node.keywords and isinstance(node.args[1], ast.Lambda):
             measured = self.raised_expression(node.args[1].body, site)
             if measured is not None:
                 callback = ast.Lambda(node.args[1].args, measured)
                 return ast.copy_location(call_hook("raises_lambda", site, node.func, node.args[0], callback), node)
+        if (len(node.args) >= 2 and isinstance(node.args[1], (ast.Name, ast.Attribute)) and not node.keywords
+                and not any(isinstance(arg, ast.Starred) for arg in node.args)):
+            target = node.args[1]
+            prepared = (call_hook("method", site, target.value, ast.Constant(target.attr))
+                        if isinstance(target, ast.Attribute) else call_hook("function", site, target))
+            return ast.copy_location(call_hook("raises_callable", site, node.func, node.args[0], prepared, *node.args[2:]), node)
         # Preserve unsupported raises forms and count them when actually reached.
-        return ast.copy_location(call_hook("unmeasured_raises", site, node.func, *node.args), node)
+        original = call_hook("unmeasured_raises", site, node.func, *node.args)
+        original.keywords = node.keywords
+        return ast.copy_location(original, node)
 
     def visit_With(self, node):
         if len(node.items) == 1 and raises_call(node.items[0].context_expr):
@@ -456,7 +531,7 @@ class Instrument(ast.NodeTransformer):
             statement = node.body[0] if len(node.body) == 1 else None
             value = statement.value if isinstance(statement, (ast.Expr, ast.Assign, ast.AnnAssign)) else None
             measured = self.raised_expression(value, site) if value is not None else None
-            if len(context.args) == 1 and measured is not None:
+            if len(context.args) == 1 and not context.keywords and measured is not None:
                 statement.value = measured
                 node.items[0].context_expr = call_hook("raises_context", site, context.func, context.args[0])
                 return node
@@ -488,6 +563,8 @@ TEST_UTILITIES = {
 
 
 # Symbolic type queries implemented by the public isInstance matcher.
+ARRAY_TYPES = (sympy.ImmutableSparseNDimArray, sympy.MutableSparseNDimArray,
+               sympy.ImmutableDenseNDimArray, sympy.MutableDenseNDimArray)
 INSTANCE_CLASSES = frozenset(getattr(sympy, n) for n in (
     "Add", "Mul", "Pow", "Symbol", "Wild", "Dummy", "Number", "Integer", "Rational", "Float",
     "NumberSymbol", "Function", "Derivative", "Atom", "Expr", "Basic", "Equality", "Unequality",
@@ -496,7 +573,7 @@ INSTANCE_CLASSES = frozenset(getattr(sympy, n) for n in (
 
 def iterator_slot(function, args, kwargs):
     """The iterable parameter of public functions that consume it as a sequence."""
-    if not ((args and isinstance(args[0], Iterator)) or any(isinstance(v, Iterator) for v in kwargs.values())):
+    if not (any(isinstance(v, Iterator) for v in args) or any(isinstance(v, Iterator) for v in kwargs.values())):
         return None
     from sympy.crypto.crypto import check_and_join
     from sympy.functions.combinatorial.numbers import nC, nD
@@ -513,6 +590,8 @@ def iterator_slot(function, args, kwargs):
         keys = ("n",)
     elif function is sympy.Poly:
         keys = ("rep",)
+    elif function is sympy.permutedims and len(args) > 1 and isinstance(args[1], Iterator):
+        return 1
     elif function is sympy.prod:
         keys = ("a",)
     elif function is check_and_join:
@@ -693,6 +772,8 @@ def fingerprint(value):
     """
     if isinstance(value, sympy.Basic):
         return "<immutable>"
+    if extract.large_sparse_array(value):
+        return (tuple(value.shape), dict(value._sparse_array))
     try:
         return str(value)
     except Exception:
@@ -777,6 +858,39 @@ class Capture:
         self.exceptions = {}
         self.bindings = {}
         self.printers = {}
+        self.transaction_start = 0
+        self.integer_inputs = {}
+
+    def prime_check(self, site, op, expected, function, *args):
+        actual = function(*args)
+        result = bool(actual) if op == "truthy" else expected == actual
+        if not result:
+            self.omit(site, "reference-assertion-failed")
+        elif ((function is sympy.isprime or function is is_euler_pseudoprime) and type(expected) is bool
+              and all(type(v) is int and 0 <= v < 2**53 for v in args)):
+            # Each bitmap spans at most 65,536 integers, even for widely separated inputs.
+            block, offset = divmod(args[-1], 65536)
+            key = (site, function, args[:-1], expected, block)
+            bits = self.integer_inputs.setdefault(key, bytearray())
+            byte, bit = divmod(offset, 8)
+            if byte >= len(bits):
+                bits.extend(bytes(byte + 1 - len(bits)))
+            if bits[byte] & (1 << bit):
+                self.omit(site, "duplicate")
+            bits[byte] |= 1 << bit
+        else:
+            self.omit(site, "unsupported-assertion", "non-native integer predicate")
+        return result
+
+    def finish_integer_inputs(self):
+        for (site, function, prefix, expected, block), bits in self.integer_inputs.items():
+            first = next(i * 8 + (v & -v).bit_length() - 1 for i, v in enumerate(bits) if v)
+            start = block * 65536
+            args = (*prefix, start + first)
+            record = self.snapshot(site, function.__name__, None, args, {}, function=function)
+            self.finish(site, record, "==", expected, integerInputs={
+                "start": start, "bits": base64.b64encode(bits).decode("ascii")})
+        self.integer_inputs.clear()
 
     def metadata(self, site):
         return {"module": self.module, "category": self.category, "test": self.test,
@@ -784,15 +898,23 @@ class Capture:
 
     def omit(self, site, reason, detail=None):
         """An omitted site; `detail` names what was not supported (a Python type, an assertion form)."""
+        if len(self.events) > self.transaction_start and self.events[-1][0] == site:
+            last = self.events[-1][1]
+            if last.get("reason") == reason and last.get("detail") == detail and last["test"] == self.test:
+                last["count"] = last.get("count", 1) + 1
+                return
         self.events.append((site, {**self.metadata(site), "reason": reason, **({} if detail is None else {"detail": detail})}))
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
+        if (name == ".__contains__" and type(receiver) in (list, tuple, set)
+                and len(args) == 1 and type(args[0]) is int and all(type(i) is int for i in receiver)):
+            return {"reason": "python-runtime-api", "detail": "receiver:" + type(receiver).__name__ + name}
         if not name.startswith(".") and (delegated := delegated_call(function, args, kwargs)) is not None:
             function, args, kwargs = delegated
             name = getattr(function, "__name__", name)
         try:
             if isinstance(function, type) and (reason := extract.custom_class_reason(function)):
-                return {"reason": reason}
+                return {"reason": reason, "detail": function.__qualname__}
             # extract.ser materializes iterators. Before-call capture must never
             # consume the iterator the real test is about to pass to its API.
             if contains_iterator((receiver, args, kwargs)):
@@ -803,7 +925,8 @@ class Capture:
             if deprecated_matrix_input((receiver, args, kwargs)):
                 return {"reason": "deprecated-api"}
             if name.startswith("."):
-                if name[1:].startswith("_") and name not in extract.OPERATOR_FNS:
+                sparse_storage = name == "._sparse_array" and isinstance(receiver, SparseNDimArray)
+                if name[1:].startswith("_") and name not in extract.OPERATOR_FNS and not sparse_storage:
                     return {"reason": "private-api"}
                 if not (extract.is_sympy_operand(receiver, args) or sympy_object(receiver)):
                     return {"reason": "python-runtime-api", "detail": "receiver:" + type(receiver).__name__ + name}
@@ -821,7 +944,7 @@ class Capture:
                     return {"reason": "private-api"}
                 if (not module.startswith("sympy.") or ".tests." in module
                         or module.startswith("sympy.testing.") or name not in public_names(module)):
-                    return {"reason": "not-exported-api"}
+                    return {"reason": "not-exported-api", "detail": f"{module}.{name}"}
             extract.DUMMY_IDS.clear()
             record = {"fn": name, "args": [extract.ser(a) for a in args],
                       "kwargs": {k: extract.ser(v) for k, v in kwargs.items()}}
@@ -836,7 +959,7 @@ class Capture:
             if not name.startswith(".") and isinstance(owner, sympy.MatrixBase):
                 record["boundMatrix"] = extract.ser(owner)
             # a call made under `with evaluate(False)` builds its result unevaluated
-            if not sympy.core.parameters.global_parameters.evaluate and name in ("Max", "Min", ".__add__", ".__sub__"):
+            if not sympy.core.parameters.global_parameters.evaluate and name in ("Max", "Min", ".__add__", ".__sub__", "parse_latex_lark"):
                 record["globalEvaluate"] = False
             if name in ("classof", "srepr"):
                 for arg, tree in zip(args, record["args"]):
@@ -977,7 +1100,7 @@ class Capture:
         except (extract.Timeout, TestDeadline):
             raise
         except BaseException as error:
-            expected = self.exceptions.get(site)
+            expected = self.exceptions.pop(site, None)
             if expected is not None and isinstance(error, expected):
                 if isinstance(expected, tuple):
                     expected = type(error)
@@ -1006,7 +1129,18 @@ class Capture:
         return lambda *args, **kw: self.invoke(site, name, None, function, args, kw)
 
     def method(self, site, receiver, name):
-        function = getattr(receiver, name)
+        try:
+            function = getattr(receiver, name)
+        except AttributeError as error:
+            expected = self.exceptions.pop(site, None)
+            if expected and isinstance(error, expected):
+                if isinstance(receiver, sympy.Basic) or receiver is sympy.Q:
+                    record = self.snapshot(site, "." + name, receiver, [], {})
+                    self.finish(site, record, "is", None, memberLookup=True,
+                                raises=(type(error) if isinstance(expected, tuple) else expected).__name__)
+                else:
+                    self.omit(site, "python-runtime-api", "missing-method:" + type(receiver).__name__ + "." + name)
+            raise
         if isinstance(receiver, types.ModuleType):
             return self.function(site, function)
         return lambda *args, **kw: self.invoke(site, "." + name, receiver, function, args, kw)
@@ -1023,7 +1157,19 @@ class Capture:
             # pytest.approx(...): an approximate comparison helper of the test runner
             self.omit(site, "test-utility")
             return
-        text = str(expected)
+        if extract.large_sparse_array(expected):
+            record = {**record, "sparseExpected": extract.ser(expected)}
+            text = f"{type(expected).__name__}({dict(expected._sparse_array)}, {tuple(expected.shape)})"
+        else:
+            try:
+                if sympy.core.parameters.global_parameters.evaluate:
+                    text = str(expected)
+                else:
+                    with sympy.evaluate(True):
+                        text = str(expected)
+            except RecursionError:
+                self.omit(site, "unserializable-result", "recursive SymPy printer")
+                return
         # Like extract_doctest.py: strings are compared as text, all other values by
         # their str form. Monomials in tuples need str instead of address repr.
         from sympy.polys.monomials import Monomial
@@ -1048,7 +1194,7 @@ class Capture:
         if op == "!=" and self.category == "polys":
             try:
                 comparison = extract.ser(expected)
-                if comparison["t"] == "AGCASubModule":
+                if comparison["t"] == "AGCASubModule" and hasattr(expected, "order"):
                     comparison["componentOrder"] = str(expected.order.args[1][0])
                 case["comparisonTree"] = comparison
             except (extract.Unsupported, extract.PythonRuntime):
@@ -1095,6 +1241,11 @@ class Capture:
             self.finish(site, record, "==", expected)
         return result
 
+    def starred_operand(self, site, value):
+        if type(value) in (sympy.Complement, sympy.SymmetricDifference):
+            return self.exhaust_for_raises(site, "tuple", tuple, value)
+        return value
+
     def exhaust_for_raises(self, site, kind, builtin, value):
         try:
             return builtin(value)
@@ -1102,10 +1253,10 @@ class Capture:
             raise
         except BaseException as error:
             record = self.pending.pop(site)
-            expected = self.exceptions[site]
+            expected = self.exceptions.pop(site)
             if not isinstance(error, expected):
                 self.omit(site, "reference-exception")
-            elif builtin is not getattr(builtins, kind) or not inspect.isgenerator(value):
+            elif builtin is not getattr(builtins, kind) or not (inspect.isgenerator(value) or type(value) in (sympy.Complement, sympy.SymmetricDifference)):
                 self.omit(site, "python-runtime-api", "collection-conversion")
             else:
                 self.finish(site, {**record, "post": kind}, "is", None,
@@ -1113,26 +1264,32 @@ class Capture:
             raise
 
     @contextlib.contextmanager
-    def raises_context(self, site, raises, exception):
+    def expecting(self, site, exception):
         self.exceptions[site] = exception
         try:
-            with raises(exception) as context:
-                yield context
+            yield
+        except BaseException:
+            if site in self.pending and site in self.exceptions:
+                self.omit(site, "reference-did-not-raise")
+            raise
+        else:
+            if site in self.exceptions:
+                self.omit(site, "unsupported-raises", "exception during operand evaluation")
         finally:
             self.exceptions.pop(site, None)
-            if site in self.pending:
-                self.pending.pop(site)
-                self.omit(site, "reference-did-not-raise")
+            self.pending.pop(site, None)
+
+    @contextlib.contextmanager
+    def raises_context(self, site, raises, exception):
+        with self.expecting(site, exception), raises(exception) as context:
+            yield context
+
+    def raises_callable(self, site, raises, exception, function, *args):
+        return self.raises_lambda(site, raises, exception, lambda: function(*args))
 
     def raises_lambda(self, site, raises, exception, callback):
-        self.exceptions[site] = exception
-        try:
+        with self.expecting(site, exception):
             return raises(exception, callback)
-        finally:
-            self.exceptions.pop(site, None)
-            if site in self.pending:
-                self.pending.pop(site)
-                self.omit(site, "reference-did-not-raise")
 
     def bind(self, names, record, value, path=()):
         """Remember which call and unpacking indices produced each assigned name."""
@@ -1238,6 +1395,14 @@ class Capture:
         function = (lambda *a: OPS[name](receiver, *a)) if name in OPS else (lambda: getattr(receiver, name))
         return self.bound_call(names, "." + name, receiver, function, args, {})
 
+    def positive_length(self, site, builtin, value):
+        count = self.project_result(site, "len", builtin, value)
+        if self.pending[site].get("post") == "len":
+            self.pending[site]["post"] = "positive-length"
+        elif "reason" not in self.pending[site]:
+            self.pending[site] = {"reason": "non-call-expression", "detail": "composed-projection"}
+        return count > 0
+
     def project_result(self, site, projection, builtin, value):
         record = self.pending[site]
         expected_builtin = getattr(builtins, "str" if projection == "str-items" else projection)
@@ -1263,6 +1428,12 @@ class Capture:
         return result
 
     def compare(self, site, op, record, projected, rhs):
+        if (record.get("reason") == "non-call-expression" and op in ("==", "!=")
+                and type(projected) in ARRAY_TYPES and type(rhs) in ARRAY_TYPES):
+            name = ".__eq__" if op == "==" else ".__ne__"
+            record = self.snapshot(site, name, projected, [rhs], {})
+            projected, rhs = OPERATORS[op](projected, rhs), True
+            op = "truthy"
         result = OPERATORS[op](projected, rhs)
         if not result:
             self.omit(site, "reference-assertion-failed")
@@ -1282,9 +1453,9 @@ class Capture:
             self.finish(site, record, op, None if op == "falsy" and projected is None else rhs)
         return result
 
-    def unmeasured_raises(self, site, raises, *args):
-        self.omit(site, "unsupported-raises")
-        return raises(*args)
+    def unmeasured_raises(self, site, raises, *args, **kwargs):
+        self.omit(site, "unsupported-raises", "Python callback or raises options")
+        return raises(*args, **kwargs)
 
 
 def mark_name(node):
@@ -1358,17 +1529,53 @@ def parameters(function):
     return rows
 
 
+def unreached_site(tree, site, skipped):
+    """Describe the lexical branch or helper containing an unobserved assertion."""
+    line = site["line"]
+    detail = "after an earlier return or exception"
+    owner = site["owner"]
+    for node in ast.walk(tree):
+        if not getattr(node, "lineno", line + 1) <= line <= getattr(node, "end_lineno", 0):
+            continue
+        if isinstance(node, ast.FunctionDef):
+            if skipped.get(node.name):
+                return skipped[node.name], "enclosing test " + node.name
+            if node.name not in skipped:
+                detail = "helper " + node.name + " was not reached"
+                callers = [f.name for f in tree.body if isinstance(f, ast.FunctionDef)
+                           and any(isinstance(c, ast.Call) and isinstance(c.func, ast.Name)
+                                   and c.func.id == node.name for c in ast.walk(f))]
+                if callers and all(skipped.get(name) for name in callers):
+                    return "not-executed", "helper callers: " + ", ".join(f"{n} ({skipped[n]})" for n in callers)
+                if node.name == owner and not callers and node in tree.body:
+                    return "not-executed", "no test calls helper " + owner
+            for statement in node.body:
+                if statement.lineno >= line:
+                    break
+                if isinstance(statement, ast.Return):
+                    return "not-executed", f"unconditional return at line {statement.lineno}"
+                if isinstance(statement, ast.If) and isinstance(statement.body[-1], ast.Return):
+                    detail = "early return if " + ast.unparse(statement.test)
+        if isinstance(node, (ast.If, ast.For, ast.Try, ast.While)):
+            branch = "else" if node.orelse and node.orelse[0].lineno <= line else "body"
+            condition = " (" + ast.unparse(node.test) + ")" if isinstance(node, (ast.If, ast.While)) else ""
+            detail = f"{branch} of {type(node).__name__.lower()} at line {node.lineno}{condition}"
+    return "not-executed", detail
+
+
 def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS):
     original = ast.parse(source, filename)
     functions = {n.name: n for n in original.body if isinstance(n, ast.FunctionDef)}
     optional = OPTIONAL - ALLOWED_OPTIONAL.get(category, set())
     aliases = optional_aliases(original, optional)
     skipped = {name: skip_reason(n, aliases, functions, optional=optional) for name, n in functions.items()
-               if name.startswith("test") or disabled_test(n, original)}
+               if name.startswith("test")}
+    skipped.update({name: "not-collected" for name, n in functions.items() if disabled_test(n, original)})
     transform = Instrument(source)
     tree = ast.fix_missing_locations(transform.visit(copy.deepcopy(original)))
     capture = Capture(module, category, transform.sites)
     test_audit = []
+    failures = {}
     previous_handler = signal.signal(signal.SIGALRM, test_alarm)
     namespace = {"__name__": module, "__package__": module.rpartition(".")[0],
                  "__file__": filename, "_compat_capture": capture}
@@ -1396,12 +1603,16 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         # The wrappers introduce frames. Keep upstream warning stacklevel tests
         # pointing to the original call site, with the original warning intact.
         frame = sys._getframe(1)
-        level = stacklevel
-        for _ in range(stacklevel - 1):
-            if frame.f_back is not None:
-                frame = frame.f_back
-        while frame.f_code.co_filename == __file__ and frame.f_back is not None:
+        level = 1
+        remaining = max(0, stacklevel - 1)
+        while frame.f_back and (remaining or frame.f_code.co_filename == __file__):
+            if frame.f_code.co_filename != __file__:
+                remaining -= 1
             frame = frame.f_back
+            # warnings.warn skips importlib bootstrap frames when counting levels.
+            while (frame.f_back and "importlib" in frame.f_code.co_filename
+                   and "_bootstrap" in frame.f_code.co_filename):
+                frame = frame.f_back
             level += 1
         return original_warn(message, category, stacklevel=level + 1, source=source, **kwargs)
 
@@ -1433,48 +1644,71 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
             if reason or not callable(function):
                 test_audit.append({"module": module, "test": name, "status": reason or "not-collected"})
                 continue
+            test_start = len(test_audit)
             for index, kwargs in enumerate(parameters(function)):
                 capture.test = name
                 capture.bindings.clear()
                 reason = kwargs.pop("_compat_skip", None)
-                start = len(capture.events)
+                start = capture.transaction_start = len(capture.events)
                 sympy.Dummy._count = int.from_bytes(hashlib.sha256(f"{module}:{name}:{index}".encode()).digest()[:6], "big")
                 random.seed(0)
                 sympy.core.random.seed(0)
                 clear_cache()
                 global_assumptions.clear()
                 global_assumptions.update(saved_assumptions)
+                detail = None
                 try:
                     if reason:
                         continue
-                    inspect.signature(function).bind(**kwargs)
+                    try:
+                        inspect.signature(function).bind(**kwargs)
+                    except TypeError as error:
+                        reason, detail = "requires-fixture", str(error)
+                        continue
                     signal.setitimer(signal.ITIMER_REAL, timeout)
                     with warnings.catch_warnings(), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                         warnings.simplefilter("ignore")
                         function(**kwargs)
+                    capture.finish_integer_inputs()
                     reason = "completed"
-                except (extract.Timeout, TestDeadline):
+                except (extract.Timeout, TestDeadline) as error:
+                    frame = error.args[0] if isinstance(error, TestDeadline) and error.args else None
+                    while frame and frame.f_code.co_filename != filename:
+                        frame = frame.f_back
+                    detail = f"deadline {timeout:g}s" + (f" at line {frame.f_lineno}" if frame else "")
                     reason = "test-timeout"
                     del capture.events[start:]
                 except BaseException as error:
+                    capture.finish_integer_inputs()
                     reason = ("optional-dependency" if isinstance(error, ImportError) else
                               "upstream-skip" if type(error).__name__ in ("Skipped", "SkippedException") else
-                              "requires-fixture" if isinstance(error, TypeError) and not capture.events[start:] and inspect.signature(function).parameters else
                               "test-exception:" + type(error).__name__)
+                    if reason.startswith("test-exception:") or reason == "upstream-skip":
+                        detail = (str(error).splitlines() or [type(error).__name__])[0][:240]
                 finally:
                     signal.setitimer(signal.ITIMER_REAL, 0)
+                    capture.integer_inputs.clear()
                     for site in capture.pending:
-                        capture.omit(site, reason)
+                        capture.omit(site, reason, detail)
                     capture.pending.clear()
                     capture.exceptions.clear()
-                    test_audit.append({"module": module, "test": name, "parameter": index, "status": reason})
+                    test_audit.append({"module": module, "test": name, "parameter": index, "status": reason,
+                                       **({"detail": detail} if detail else {})})
                     if reason != "completed":
                         skipped[name] = reason
+                        failures[name] = detail
+            if any(t["status"] == "completed" for t in test_audit[test_start:]):
+                skipped[name] = None
+                failures.pop(name, None)
         seen = {site for site, _ in capture.events}
         for site, details in enumerate(transform.sites):
             if site not in seen:
                 capture.test = details["owner"]
-                capture.omit(site, skipped.get(details["owner"]) or "not-executed")
+                reason = skipped.get(details["owner"])
+                detail = failures.get(details["owner"])
+                if reason is None:
+                    reason, detail = unreached_site(original, details, skipped)
+                capture.omit(site, reason, detail)
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous_handler)
