@@ -580,7 +580,7 @@ def iterator_slot(function, args, kwargs):
         return None
     from sympy.crypto.crypto import check_and_join
     from sympy.functions.combinatorial.numbers import nC, nD
-    from sympy.logic.algorithms.dpll import unit_propagate_int_repr
+    from sympy.logic.algorithms.dpll import find_unit_clause_int_repr, unit_propagate_int_repr
     from sympy.matrices.common import MatrixOperations
     method = getattr(function, "__func__", None)
     if len(args) == 1 and method in (sympy.Basic.subs, sympy.MatrixBase.subs, MatrixOperations.subs):
@@ -593,11 +593,15 @@ def iterator_slot(function, args, kwargs):
         keys = ("n",)
     elif function is sympy.Poly:
         keys = ("rep",)
+    elif function is sympy.utilities.iterables.take:
+        keys = ("iter",)
+    elif function is sympy.utilities.iterables.uniq:
+        keys = ("seq",)
     elif function is sympy.prod:
         keys = ("a",)
     elif function is check_and_join:
         keys = ("phrase",)
-    elif function is unit_propagate_int_repr:
+    elif function is unit_propagate_int_repr or function is find_unit_clause_int_repr:
         keys = ("clauses",)
     else:
         return None
@@ -872,6 +876,15 @@ class Capture:
             function, args, kwargs = delegated
             name = getattr(function, "__name__", name)
         try:
+            if receiver is sympy.S and name == ".__call__" and args:
+                if args[0] is None:
+                    raise extract.Unsupported("sympify(None)")
+                if type(args[0]) is range:
+                    raise extract.Unsupported("native range coercion")
+            if receiver is sympy.S and name != ".__call__":
+                member = getattr(receiver, name[1:])
+                if not type(member).__module__.startswith("sympy.") or ".tests." in type(member).__module__:
+                    raise extract.Unsupported("custom registry member " + name[1:])
             if isinstance(function, type) and (reason := extract.custom_class_reason(function)):
                 return {"reason": reason}
             # extract.ser materializes iterators. Before-call capture must never
@@ -1017,18 +1030,14 @@ class Capture:
         record = {"reason": "stateful-iterator-input", "detail": "partially-consumed:" + name}
         target = complete["args"][slot] if isinstance(slot, int) else complete["kwargs"][slot]
 
-        def observed():
-            mutable = []
-            for item in source:
-                if not append_iterator_item(complete, target["items"], item):
-                    record["detail"] = "unrecordable-item:" + name
-                    yield item
-                    for remaining in source:
-                        yield remaining
-                    return
-                if not isinstance(item, (sympy.Basic, int, float, complex, str, bytes, type(None))):
-                    mutable.append((item, target["items"][-1]))
-                yield item
+        from sympy.logic.algorithms.dpll import find_unit_clause_int_repr
+        partial = function is sympy.utilities.iterables.take or function is find_unit_clause_int_repr
+        if partial or function is sympy.utilities.iterables.uniq:
+            target.clear()
+            target.update(t="Iterator", items=[])
+        mutable = []
+
+        def finish():
             for item, before in mutable:
                 after = []
                 if not append_iterator_item(complete, after, item) or after[0] != before:
@@ -1036,6 +1045,26 @@ class Capture:
                     return
             record.clear()
             record.update(complete)
+
+        if partial:
+            # These eager functions can return before requesting StopIteration.
+            target["prefix"] = True
+            record["_finishIterator"] = finish
+
+        def observed():
+            for item in source:
+                if not append_iterator_item(complete, target["items"], item):
+                    record.pop("_finishIterator", None)
+                    record["detail"] = "unrecordable-item:" + name
+                    yield item
+                    yield from source
+                    return
+                if not isinstance(item, (sympy.Basic, int, float, complex, str, bytes, type(None))):
+                    mutable.append((item, target["items"][-1]))
+                yield item
+            target.pop("prefix", None)
+            record.pop("_finishIterator", None)
+            finish()
 
         actual = list(args)
         if isinstance(slot, int):
@@ -1060,6 +1089,8 @@ class Capture:
         self.pending[site] = record
         try:
             result = function(*args, **kwargs)
+            if finish := record.pop("_finishIterator", None):
+                finish()
             if tables and "reason" not in record:
                 self.pending[site] = fill_tables(record, tables)
             if site in self.printers:
@@ -1165,6 +1196,11 @@ class Capture:
                 self.omit(site, "unstable-result-representation", type(expected).__name__)
                 return
         case = {**self.metadata(site), **{k: v for k, v in record.items() if k != "_dummyIds"}, "expected": text, "op": op, **extra}
+        if record.get("self", {}).get("t") == "SingletonRegistry" and op in ("==", "!="):
+            if type(expected) is bool:
+                case["expectedOperand"] = {"t": "Js", "v": expected}
+            elif isinstance(expected, sympy.logic.boolalg.BooleanAtom):
+                case["expectedOperand"] = {"t": "BooleanAtom", "v": bool(expected)}
         if self.category == "matrices":
             from sympy.matrices.common import _MinimalMatrix
             if op == "!=" and record["fn"] == ".identity":
@@ -1386,7 +1422,10 @@ class Capture:
 
     def bound_call(self, names, name, receiver, function, args, kwargs):
         record, args, kwargs = self.prepare(None, name, receiver, function, args, kwargs)
-        return self.bind(names, record, function(*args, **kwargs))
+        result = function(*args, **kwargs)
+        if finish := record.pop("_finishIterator", None):
+            finish()
+        return self.bind(names, record, result)
 
     def bind_function(self, names, function):
         name = getattr(function, "__name__", "")

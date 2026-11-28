@@ -152,6 +152,10 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
       : rhs instanceof Subset && value instanceof Subset && value.equals(rhs);
     return equal === (c.op === '==') ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
   }
+  if (c.op === '==' && c.expectedOperand && observation && 'value' in observation &&
+      (c.expectedOperand.t === 'BooleanAtom' || c.expectedOperand.t === 'Js' && typeof c.expectedOperand['v'] === 'boolean')) {
+    return equalsSerializedOperand(observation.value, c.expectedOperand) ? { status: 'pass' } : { status: 'fail', got: fmt(observation.value) };
+  }
   if (c.op === '==' && c.expectedOperand && observation && 'value' in observation && observation.value instanceof Matrix) {
     const operand = c.expectedOperand;
     const rhs = operand.t === 'SympifiableMatrix'

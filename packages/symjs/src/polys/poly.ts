@@ -460,9 +460,9 @@ export function rootsInRadicals(ex: ExprLike | Poly, xOrOpts?: Sym | (RootOption
 
 /** Roots repeated by multiplicity (the list form used internally). */
 export function roots(ex: ExprLike, x: Sym, opts: FindRootOptions = {}): Expr[] {
-  const { filter, strict, ...formulas } = opts;
+  const { filter, predicate, strict, ...formulas } = opts;
   const result = findRoots(ex, x, formulas);
-  const selected = result.filter((r) => {
+  let selected = result.filter((r) => {
     switch (filter) {
       case undefined:
       case 'C': return true;
@@ -473,6 +473,13 @@ export function roots(ex: ExprLike, x: Sym, opts: FindRootOptions = {}): Expr[] 
       default: throw new RangeError(`invalid root filter: ${String(filter)}`);
     }
   });
+  if (predicate) {
+    const accepted = new ExprMap<boolean>();
+    for (const r of selected) {
+      if (!accepted.has(r)) accepted.set(r, r.equals(S.Zero) || predicate(r));
+    }
+    selected = selected.filter(r => accepted.get(r));
+  }
   if (strict && selected.length < Math.max(0, ...defined(polyCoefficients(ex, x)).keys())) throw new UnsolvableFactorError('not all roots are expressible with the selected formulas');
   return selected;
 }
@@ -494,6 +501,8 @@ export interface RootOptions {
   trig?: boolean;
   /** Keep only the roots in the integers, rationals, reals, imaginary numbers or complex numbers. */
   filter?: 'Z' | 'Q' | 'R' | 'I' | 'C';
+  /** Predicate applied once to each distinct nonzero root after domain filtering. */
+  predicate?: (root: Expr) => boolean;
   /** Throw `UnsolvableFactorError` when some roots cannot be given in radicals. */
   strict?: boolean;
 }

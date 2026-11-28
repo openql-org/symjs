@@ -18,6 +18,7 @@ import * as categories from '../../packages/symjs/src/categories';
 import { intervalEvaluate } from '../../packages/symjs/src/plotting/series';
 import * as plotting from '../../packages/symjs/src/plotting';
 import * as parsing from '../../packages/symjs/src/parsing';
+import { allcombinations } from '../../packages/symjs/src/unify/core';
 import * as strategyTree from '../../packages/symjs/src/strategies/tree';
 import { rubik } from '../../packages/symjs/src/combinatorics/generators';
 import { Commutator as SecondQuantCommutator } from '../../packages/physics-quantum/src/secondquant';
@@ -47,7 +48,7 @@ import { orderedValues } from '../../packages/symjs/src/utilities/values';
 // ---------------------------------------------------------------------------
 
 export class JsIterator {
-  constructor(readonly items: readonly unknown[]) {}
+  constructor(readonly items: readonly unknown[], readonly prefix = false) {}
 }
 export class JsList {
   constructor(readonly items: readonly unknown[]) {}
@@ -1117,6 +1118,21 @@ let tensorRuleRestorations: (() => void)[] | undefined;
 export function deserialize(tree: Tree): unknown {
   if (tree['unsupportedClass']) throw new Unsupported(String(tree['unsupportedClass']));
   switch (tree.t) {
+    case 'QuantumTrace': return Tr(asExpr(deserialize(tree['operand'] as Tree)), (tree['indices'] as Tree[]).map(i => asExpr(deserialize(i))));
+    case 'UnificationCompound': return sj.usympy.deconstruct(asExpr(deserialize(tree['expr'] as Tree)));
+    case 'SingletonRegistry': return S;
+    case 'BooleanAtom': return tree['v'] ? S.true : S.false;
+    case 'NativeComplex': return deserialize(tree['expr'] as Tree);
+    case 'QuotientRingElement': {
+      const ring = deserialize(tree['ring'] as Tree);
+      if (!(ring instanceof sj.QuotientRing)) throw new Unsupported('expected a quotient ring');
+      return new sj.QuotientRingElement(ring, asExpr(deserialize(tree['value'] as Tree)));
+    }
+    case 'SymmetricDifference': return new sj.SymmetricDifferenceNode((tree['args'] as Tree[]).map(a => asSet(deserialize(a))));
+    case 'ArrayElementwiseApplyFunc':
+      return new sj.ArrayElementwiseApplyFunc(lambdaAsNode(deserialize(tree['function'] as Tree)) as sj.Lambda, asExpr(deserialize(tree['expr'] as Tree)));
+    case 'IntervalMembership':
+      return new plotting.intervalmath.intervalMembership(tree['value'] as boolean | null ?? 'unknown', tree['valid'] as boolean | null ?? 'unknown');
     case 'PlotInterval': {
       const endpoint = (v: unknown): number => v === 'inf' ? Infinity : v === '-inf' ? -Infinity : Number(v);
       return new plotting.intervalmath.interval(endpoint(tree['start']), endpoint(tree['end']), { isValid: tree['valid'] as boolean | null ?? 'unknown' });
@@ -1126,6 +1142,7 @@ export function deserialize(tree: Tree): unknown {
       const expr = asExpr(deserialize(tree['body'] as Tree));
       return (...values: plotting.intervalmath.interval[]) => intervalEvaluate(expr, new Map(params.map((p, i) => [p.key, values[i]!])));
     }
+    case 'PlotSurfaceSeries':
     case 'PlotLineSeries': {
       const argument = (t: Tree): unknown => {
         const value = deserialize(t);
@@ -1141,6 +1158,16 @@ export function deserialize(tree: Tree): unknown {
         return [camel(k), value instanceof Map && k !== 'params' ? Object.fromEntries(value) : value];
       }));
       const args = (tree['exprs'] as Tree[]).map(argument);
+      if (tree.t === 'PlotSurfaceSeries') {
+        const surfaces = { SurfaceOver2DRangeSeries: plotting.SurfaceOver2DRangeSeries, ParametricSurfaceSeries: plotting.ParametricSurfaceSeries, ContourSeries: plotting.ContourSeries };
+        const ranges = (tree['ranges'] as Tree[][]).map(range => range.map(argument));
+        return Reflect.construct(surfaces[tree['cls'] as keyof typeof surfaces], [...args, ...ranges, tree['label'], options]);
+      }
+      if (tree['cls'] === 'List2DSeries') {
+        const series = new plotting.List2DSeries(args[0] as plotting.PlotBound[], args[1] as plotting.PlotBound[], String(tree['label']), options);
+        series.polesLocations = [...tree['poles'] as number[]];
+        return series;
+      }
       const constructors = { Parametric2DLineSeries: plotting.Parametric2DLineSeries, Parametric3DLineSeries: plotting.Parametric3DLineSeries, LineOver1DRangeSeries: plotting.LineOver1DRangeSeries };
       const ctor = constructors[tree['cls'] as keyof typeof constructors];
       const series = Reflect.construct(ctor, [...args, (tree['range'] as Tree[]).map(argument), tree['label'] ?? sj.NoMatch, options]);
@@ -1957,7 +1984,7 @@ export function deserialize(tree: Tree): unknown {
       }));
     }
     case 'Iterator':
-      return new JsIterator((tree['items'] as Tree[]).map(deserialize));
+      return new JsIterator((tree['items'] as Tree[]).map(deserialize), tree['prefix'] === true);
     case 'Type':
       return new TypeRef(tree['name'] as string);
     case 'Wild': {
@@ -2676,6 +2703,11 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     const obj = asExpr(args[0]);
     return sj.rebuild(obj, obj.args).equals(obj);
+  },
+  find_unit_clause_int_repr: (args, kw) => {
+    noKw(kw);
+    const result = sj.findUnitClauseIntRepr(toJs(args[0], true) as Iterable<Set<number>>, toJs(args[1], true) as Map<number, boolean>);
+    return new JsTuple(sj.isNoMatch(result) ? [null, null] : result);
   },
   FactRules: (args, kw) => {
     noKw(kw);
@@ -4349,8 +4381,9 @@ export const ADAPTERS: Record<string, Adapter> = {
     return f;
   },
   roots: (args, kw) => {
-    for (const k of Object.keys(kw)) if (!['multiple', 'cubics', 'quartics', 'quintics', 'strict', 'filter', 'trig'].includes(k)) throw new Unsupported(`kwargs ${k}`);
+    for (const k of Object.keys(kw)) if (!['multiple', 'cubics', 'quartics', 'quintics', 'strict', 'filter', 'trig', 'predicate'].includes(k)) throw new Unsupported(`kwargs ${k}`);
     const opts = {
+      ...(kw['predicate'] === undefined ? {} : { predicate: toJs(kw['predicate'], false) as (root: Expr) => boolean }),
       skipQuintic: true, cubics: kw['cubics'] !== false, quartics: kw['quartics'] !== false,
       quintics: kw['quintics'] === true, strict: kw['strict'] === true, trig: kw['trig'] === true,
       filter: kw['filter'] as 'Z' | 'Q' | 'R' | 'I' | 'C' | undefined,
@@ -6836,6 +6869,12 @@ export function equalsSerializedOperand(value: unknown, operand: Tree): boolean 
   const typed = (x: unknown): unknown => x instanceof JsFloat ? new sj.Float(x.v) : lambdaAsNode(x);
   const right = typed(deserialize(operand));
   const left = typed(value);
+  if (typeof right === 'boolean') {
+    if (left instanceof sj.Rational) return left.equals(sj.Rational.of(Number(right)));
+    if (left instanceof sj.Float) return false;
+    if (left === S.true || left === S.false) return left === (right ? S.true : S.false);
+  }
+  if (operand.t === 'BooleanAtom' && typeof left === 'boolean') return right === (left ? S.true : S.false);
   if (left instanceof UFnClass && right instanceof UFnClass) {
     const functionClass = (v: UFnClass) => sj.SymFunction(v.name, { nargs: v.nargs, assumptions: v.assumptions });
     return functionClass(left).equals(functionClass(right));
@@ -7166,16 +7205,37 @@ function toJs(v: unknown, numbers: boolean, inArray = false): unknown {
   if (v instanceof TypeRef) {
     const builtin = ({ str: String, int: Number, float: Number, bool: Boolean, list: Array, tuple: Array, dict: Map, generator: sj.GeneratorType } as Record<string, unknown>)[v.name];
     if (builtin !== undefined) return builtin;
+    if (['CNF', 'MutableSparseMatrix', 'DomainScalar'].includes(v.name)) return publicApi[v.name];
   }
   if (v instanceof JsFunc && v.name === 'builtins.len') return (x: unknown) => {
     if (typeof x === 'string' || Array.isArray(x)) return x.length;
     if (x instanceof Map || x instanceof Set) return x.size;
     throw new TypeError('len requires a sized value');
   };
+  if (v instanceof JsFunc && (v.name === 'builtins.min' || v.name === 'builtins.max')) return (...args: unknown[]) => {
+    const values = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+    if (!values.length || args.length === 1 && !Array.isArray(args[0])) throw new Unsupported('min/max requires comparable operands');
+    return values.reduce((best, item) => {
+      const lower = v.name === 'builtins.min' ? sj.Lt(asExpr(item), asExpr(best)) : sj.Lt(asExpr(best), asExpr(item));
+      if (lower === S.true) return item;
+      if (lower === S.false) return best;
+      throw new Unsupported('undecidable min/max ordering');
+    });
+  };
+  if (v instanceof JsFunc && v.name === 'builtins.abs') return sj.abs;
+  if (v instanceof JsFunc && v.name === 'builtins.pow') return (...args: Expr[]) => {
+    if (args.length !== 2) throw new Unsupported('modular builtin pow');
+    return sj.pow(asExpr(args[0]), asExpr(args[1]));
+  };
   if (v instanceof JsFunc) {
     const callback = publicApi[camel(v.name)];
     if (typeof callback === 'function') return callback;
   }
+  if (v instanceof JsFunc && v.name === '_operator.lt') return (a: unknown, b: unknown) => {
+    if (typeof a === 'string' && typeof b === 'string') return a < b;
+    const relation = sj.Lt(asExpr(a), asExpr(b));
+    return relation === S.true ? true : relation === S.false ? false : relation;
+  };
   if (v instanceof JsFunc && v.name === '_operator.ge') return (a: number | string, b: number | string) => a >= b;
   // Named series callbacks are callable public algorithms, not harness implementations.
   if (v instanceof TypeRef && (v.name === 'Basic' || v.name === 'Expr')) return v.name;
@@ -7184,7 +7244,10 @@ function toJs(v: unknown, numbers: boolean, inArray = false): unknown {
     const n = Number(v.p);
     return Number.isSafeInteger(n) ? n : v.p;
   }
-  if (v instanceof JsIterator) return (function* () { yield* v.items.map((x) => toJs(x, numbers, true)); })();
+  if (v instanceof JsIterator) return (function* () {
+    for (const item of v.items) yield toJs(item, numbers, true);
+    if (v.prefix) throw new Unsupported('read beyond the observed iterator prefix');
+  })();
   if (v instanceof JsList || v instanceof JsTuple) return v.items.map((x) => toJs(x, numbers, true));
   if (v instanceof JsSet) return new Set(v.items.map((x) => toJs(x, numbers, true)));
   if (v instanceof JsDict) return new Map(v.entries.map(([k, x]) => [toJs(k, numbers, true), toJs(x, numbers, true)]));
@@ -7342,6 +7405,73 @@ function rischAdapter(c: Case): Adapter | undefined {
 
 /** Python receiver protocols whose public TypeScript representation has a different shape. */
 function serializedReceiverAdapter(c: Case): Adapter | undefined {
+  if (c.self?.t === 'IntervalMembership') {
+    const methods = { '.__and__': 'and', '.__or__': 'or', '.__xor__': 'xor' } as const;
+    return (args, kw, self) => {
+      noKw(kw);
+      const member = self as plotting.intervalmath.intervalMembership;
+      const other = args[0] as plotting.intervalmath.intervalMembership;
+      if (c.fn === '.__getitem__') return fromJs(member.get(intArg(args[0])));
+      if (c.fn === '.__eq__') return member.equals(other);
+      if (c.fn === '.__ne__') return !member.equals(other);
+      if (c.fn === '.__invert__') return member.not();
+      const method = methods[c.fn as keyof typeof methods];
+      if (method) return member[method](other);
+      throw new Unsupported(`interval membership method ${c.fn}`);
+    };
+  }
+  if (c.self?.t === 'PublicObject' && c.self['cls'] === 'Term' && c.fn === '.__truediv__') {
+    return (args, kw, self) => { noKw(kw); return (self as sj.Term).quo(args[0] as sj.Term); };
+  }
+  if (c.self?.t === 'SingletonRegistry') {
+    if (c.fn === '.__call__') return ADAPTERS['sympify'];
+    const name = c.fn.slice(1);
+    return (_args, _kw, registry) => {
+      if (registry !== S) throw new Unsupported('expected the singleton registry');
+      if (Object.hasOwn(S, name)) return S[name as keyof typeof S];
+      const singleton = publicApi[name];
+      if (singleton instanceof sj.SetExpr || singleton === sj.EmptySequence) return singleton;
+      throw new Unsupported(`singleton registry member ${name}`);
+    };
+  }
+  if (c.self?.t === 'Type' && c.self['name'] === 'MutableSparseMatrix' && ['.eye', '.zeros'].includes(c.fn)) {
+    return (args, kw, cls) => {
+      noKw(kw);
+      const matrix = toJs(cls, false) as typeof sj.MutableSparseMatrix;
+      return c.fn === '.eye' ? matrix.eye(intArg(args[0])) : matrix.zeros(intArg(args[0]), args[1] === undefined ? undefined : intArg(args[1]));
+    };
+  }
+  if (['.__mul__', '.__add__', '.__sub__', '.__truediv__', '.__pow__', '.convert', '.to_sympy'].includes(c.fn)
+      && (c.self?.t === 'QuotientRingElement' || c.args?.some(t => t.t === 'QuotientRingElement'))) {
+    return (args, kw, self) => {
+      noKw(kw);
+      const residue = self instanceof sj.QuotientRingElement ? self : args.find(v => v instanceof sj.QuotientRingElement);
+      if (!(residue instanceof sj.QuotientRingElement)) throw new Unsupported('expected a residue class');
+      const ring = residue.ring;
+      const value = (v: unknown): Expr => {
+        if (!(v instanceof sj.QuotientRingElement)) return asExpr(v);
+        if (!ring.equals(v.ring)) throw new Unsupported('residues in different quotient rings');
+        return v.data;
+      };
+      if (self instanceof sj.QuotientRing) {
+        if (!self.equals(ring)) throw new Unsupported('conversion between quotient rings');
+        if (c.fn === '.to_sympy') return self.toSympy(residue.data);
+        if (c.fn === '.convert') {
+          const converted = self.convert(residue.data, args[1] as sj.Domain | undefined);
+          return new sj.QuotientRingElement(self, self.toSympy(converted));
+        }
+      }
+      const a = value(self), b = value(args[0]);
+      switch (c.fn) {
+        case '.__mul__': return new sj.QuotientRingElement(ring, ring.mul(a, b));
+        case '.__add__': return new sj.QuotientRingElement(ring, ring.add(a, b));
+        case '.__sub__': return new sj.QuotientRingElement(ring, ring.sub(a, b));
+        case '.__truediv__': return new sj.QuotientRingElement(ring, ring.quo(a, b));
+        case '.__pow__': return new sj.QuotientRingElement(ring, new sj.DomainScalar(a, ring).pow(b).element);
+        default: throw new Unsupported(`quotient ring operation ${c.fn}`);
+      }
+    };
+  }
   if (c.self?.t === 'PermutationGroup' && c.fn === '.generate' && (c.kwargs?.['af'] !== undefined || c.args?.length === 2)) {
     return function* (args, kw, group) {
       const method = args[0] ?? kw['method'] ?? 'coset';
@@ -7905,13 +8035,25 @@ function autoAdapter(c: Case): Adapter | undefined {
     const joins = args[1] as JsDict;
     const join = new Map<strategyTree.TreeContainer, strategyTree.TreeFunction>(joins.entries.map(([k, v]) => {
       if (!(k instanceof TypeRef) || !(v instanceof JsFunc)) throw new TypeError('expected container types and callable joins');
+      const container = k.name === 'list' ? Array : strategyTree.TreeTuple;
+      if (v.name === 'builtins.min' || v.name === 'builtins.max') return [container, toJs(v, false) as strategyTree.TreeFunction];
       const f = v.name === 'add' ? sj.add : v.name === 'mul' ? sj.mul : undefined;
       if (!f) throw new Unsupported(`tree join ${v.name}`);
-      return [k.name === 'list' ? Array : strategyTree.TreeTuple, (...xs: unknown[]) => f(...xs.map(asExpr))];
+      return [container, (...xs: unknown[]) => f(...xs.map(asExpr))];
     }));
     return strategyTree.treeapply(tree(args[0]), join, kw['leaf'] === undefined ? undefined : toJs(kw['leaf'], false) as strategyTree.TreeFunction);
   };
   if (c.fn === 'rubik') return (args) => fromJs(rubik(intArg(args[0])));
+  if (c.category === 'unify' && c.args?.[0]?.t === 'UnificationCompound') {
+    const f = { construct: sj.usympy.construct, is_associative: sj.usympy.isAssociative, is_commutative: sj.usympy.isCommutative }[c.fn];
+    if (f) return (args, kw) => { noKw(kw); return f(args[0]); };
+  }
+  if (c.fn === 'allcombinations' && c.category === 'unify') return (args, kw) => {
+    noKw(kw);
+    const order = args[2];
+    if (order !== 'commutative' && order !== 'associative') throw new Unsupported('unification grouping order');
+    return new JsList([...allcombinations((args[0] as JsTuple).items, (args[1] as JsTuple).items, order)].map(keyFromJs));
+  };
   if (c.fn === 'unify') return (args, kw) => {
     const expr = (v: unknown): Expr => typeof v === 'string' ? new sj.Str(v) : asExpr(v);
     const bindings = args[2] ?? kw['s'];
@@ -8822,6 +8964,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     const ownerRing = owner instanceof sj.ModuleElement ? owner.module.ring : owner instanceof sj.Module || owner instanceof sj.ModuleImplementedIdeal ? owner.ring : undefined;
     const coefficient = (v: unknown): unknown => {
       if (ownerRing === undefined) return v;
+      if (v instanceof sj.QuotientRingElement && ownerRing.equals(v.ring)) return v.data;
       if (v instanceof sj.DMF || v instanceof sj.FracElement && (c.self?.t === 'DMF' || c.args?.some(t => t.t === 'DMF'))) return denseFractionExpr(v, ownerRing.symbols);
       if (!c.module.startsWith('sympy.polys.agca.')) return v;
       if (v instanceof JsList) return new JsList(v.items.map(coefficient));

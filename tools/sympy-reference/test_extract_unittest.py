@@ -654,6 +654,38 @@ def test_print():
         self.assertEqual([x['p'] for x in count['kwargs']['m']['items']], ['0', '1', '2', '3'])
         self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'], {'builtin:next': 2})
 
+    def test_take_records_only_requested_items_and_keeps_the_live_cursor(self):
+        corpus = self.extract('''
+            from itertools import count
+            from sympy.utilities.iterables import take
+            def test_take():
+                stream = count(7)
+                assert take(stream, 2) == [7, 8]
+                assert take(stream, 0) == []
+                assert take(stream, 1) == [9]
+                assert take(iter([3]), 2) == [3]
+        ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+        trees = [c['args'][0] for c in corpus['cases']]
+        self.assertEqual([t['t'] for t in trees], ['Iterator'] * 4)
+        self.assertEqual([[v['p'] for v in t['items']] for t in trees], [['7', '8'], [], ['9'], ['3']])
+        self.assertEqual([t.get('prefix', False) for t in trees], [True, True, True, False])
+
+    def test_short_circuit_clause_lookup_preserves_the_unread_tail(self):
+        corpus = self.extract('''
+            from sympy.logic.algorithms.dpll import find_unit_clause_int_repr
+            def test_clauses():
+                clauses = map(set, [[2, 3], [-1], [4]])
+                assert find_unit_clause_int_repr(clauses, {}) == (1, False)
+                assert next(clauses) == {4}
+        ''')
+        case, = corpus['cases']
+        stream = case['args'][0]
+        self.assertTrue(stream['prefix'])
+        self.assertEqual(len(stream['items']), 2)
+        self.assertEqual(stream['items'][1], unit.extract.ser({-1}))
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+
     def test_public_call_projections_and_local_bindings(self):
         corpus = self.extract('''
             def test_projections():

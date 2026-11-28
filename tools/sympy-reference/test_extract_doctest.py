@@ -94,6 +94,79 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(extract.ser(operator.ge), {"t": "JsFunc", "name": "_operator.ge"})
         self.assertEqual(extract.ser(iter([1])), {"t": "Iterator", "items": [extract.ser(1)]})
 
+    def test_registry_exported_classes_and_complex_operands(self):
+        from sympy.assumptions.cnf import CNF
+        from sympy.polys.matrices.domainscalar import DomainScalar
+        self.assertEqual(extract.ser(sympy.S), {"t": "SingletonRegistry"})
+        for cls in (CNF, DomainScalar, sympy.MutableSparseMatrix):
+            self.assertEqual(extract.ser(cls), {"t": "Type", "name": cls.__name__})
+        with self.assertRaises(extract.Unsupported):
+            extract.ser(type("CNF", (), {}))
+        for value in (0j, 1j, 4.1j, 2 + 1j):
+            self.assertEqual(extract.ser(value), {"t": "NativeComplex", "expr": extract.ser(sympy.sympify(value))})
+
+    def test_callbacks_retain_their_public_function_or_symbolic_body(self):
+        from sympy.parsing.sympy_parser import split_symbols, split_symbols_custom
+        from operator import lt
+        fn = sympy.cos
+
+        def wrapped(x):
+            return fn(x)
+
+        def conditional(x):
+            return 1 if isinstance(x, sympy.Dummy) else x
+
+        self.assertEqual(extract.ser(split_symbols), {"t": "JsFunc", "name": "split_symbols"})
+        self.assertEqual(extract.ser(lt), {"t": "JsFunc", "name": "_operator.lt"})
+        self.assertEqual(extract.ser(abs), {"t": "JsFunc", "name": "builtins.abs"})
+        tree = extract.ser(wrapped)
+        self.assertEqual(tree["body"]["args"], tree["params"])
+        self.assertEqual(tree["body"]["name"], "cos")
+        for callback in (conditional, split_symbols_custom(lambda s: False)):
+            with self.assertRaisesRegex(extract.Unsupported, "function closure"):
+                extract.ser(callback)
+
+    def test_structured_operand_state(self):
+        from sympy.core.exprtools import Term
+        from sympy.plotting.intervalmath.interval_membership import intervalMembership
+        from sympy.plotting.series import List2DSeries, ContourSeries
+        from sympy.tensor.array.expressions.array_expressions import ArrayElementwiseApplyFunc, ArraySymbol
+        x = sympy.Symbol("x")
+        term = Term(2 / x)
+        self.assertEqual(extract.ser(term)["args"], [extract.ser(v) for v in (term.coeff, term.numer, term.denom)])
+        self.assertEqual(extract.ser(sympy.DeferredVector("v"))["args"], [extract.ser("v")])
+        ab = sympy.SymmetricDifference(sympy.FiniteSet(1), sympy.FiniteSet(2), evaluate=False)
+        self.assertEqual(extract.ser(ab), {"t": "SymmetricDifference", "args": list(map(extract.ser, ab.args))})
+        func = ArrayElementwiseApplyFunc(sympy.sin, ArraySymbol("A", (2, 2)))
+        self.assertEqual(extract.ser(func)["function"], extract.ser(func.function))
+        self.assertEqual(extract.ser(intervalMembership(None, False)), {"t": "IntervalMembership", "value": None, "valid": False})
+        series = List2DSeries([1, 2], [3, 4], label="points", is_point=True)
+        tree = extract.ser(series)
+        self.assertEqual(tree["label"], "points")
+        self.assertEqual(tree["options"]["is_point"], extract.ser(True))
+        self.assertEqual(len(tree["exprs"][0]["items"]), 2)
+        y = sympy.Symbol("y")
+        contour = ContourSeries(x*y, (x, -1, 1), (y, -2, 2), clabels=False)
+        surface = extract.ser(contour)
+        self.assertEqual(surface["ranges"][1], [extract.ser(v) for v in contour.ranges[1]])
+        self.assertEqual(surface["options"]["clabels"], extract.ser(False))
+
+    def test_unification_and_trace_operands(self):
+        from sympy.physics.quantum.trace import Tr
+        from sympy.unify.usympy import deconstruct, Compound
+        x, y = sympy.symbols("x y", commutative=False)
+        value = Tr(x*y, [1])
+        self.assertEqual(extract.ser(value), {"t": "QuantumTrace", "operand": extract.ser(x*y), "indices": [extract.ser(sympy.S.One)]})
+        self.assertEqual(extract.ser(deconstruct(x*y)), {"t": "UnificationCompound", "expr": extract.ser(x*y)})
+        with self.assertRaisesRegex(extract.Unsupported, "Compound"):
+            extract.ser(Compound(lambda a: a, (x,)))
+
+    def test_residue_retains_its_ideal_and_representative(self):
+        x = sympy.Symbol("x")
+        ring = sympy.QQ.old_poly_ring(x).quotient_ring([x**2 + 1])
+        self.assertEqual(extract.ser(ring.convert(x**2 + x)), {
+            "t": "QuotientRingElement", "ring": extract.ser(ring), "value": extract.ser(x - 1)})
+
     def test_complete_symbol_facts_and_python_integer_identity(self):
         for cls in (sympy.Symbol, sympy.Dummy, sympy.Wild):
             for facts in ({"odd": True}, {"even": True}, {"finite": False}, {"real": False},
