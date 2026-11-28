@@ -349,7 +349,7 @@ export function findUnitClause(clauses: readonly BoolLike[], model: ReadonlyMap<
  * findUnitClauseIntRepr([new Set([1, 2, 3]), new Set([2, -3]), new Set([1, -2])], new Map([[1, true]])); // => [2, False]
  * ```
  */
-export function findUnitClauseIntRepr(clauses: readonly ReadonlySet<number>[], model: ReadonlyMap<number, boolean>): [number, boolean] | NoMatchResult {
+export function findUnitClauseIntRepr(clauses: Iterable<ReadonlySet<number>>, model: ReadonlyMap<number, boolean>): [number, boolean] | NoMatchResult {
   for (const c of clauses) {
     const unbound = [...c].filter((l) => !model.has(Math.abs(l)));
     const p = unbound[0];

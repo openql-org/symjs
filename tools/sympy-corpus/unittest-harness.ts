@@ -68,6 +68,10 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
     if (outcome.status === 'unsupported' || outcome.status === 'error') return outcome;
     return { status: 'fail', got: 'did not raise' };
   }
+  if (c.op === '==' && c.expectedOperand && observation && 'value' in observation &&
+      (c.expectedOperand.t === 'BooleanAtom' || c.expectedOperand.t === 'Js' && typeof c.expectedOperand['v'] === 'boolean')) {
+    return equalsSerializedOperand(observation.value, c.expectedOperand) ? { status: 'pass' } : { status: 'fail', got: fmt(observation.value) };
+  }
   if (c.op === '==' && c.expectedOperand && observation && 'value' in observation && observation.value instanceof Matrix) {
     const operand = c.expectedOperand;
     const rhs = operand.t === 'SympifiableMatrix'

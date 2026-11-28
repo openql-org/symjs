@@ -278,7 +278,7 @@ export { FracField, FracElement, field, xfield, vfield, sfield } from './polys/f
 export type { FracInput, FracSubstitutions } from './polys/fields';
 export { PuiseuxRing, PuiseuxPoly, puiseuxRing } from './polys/puiseux';
 export { PolynomialRingBase } from './polys/domains/oldpolynomialring';
-export { QuotientRing } from './polys/domains/quotientring';
+export { QuotientRing, QuotientRingElement } from './polys/domains/quotientring';
 export { Module, FreeModule, SubModule, QuotientModule, ModuleElement, ModuleOrder } from './polys/agca/modules';
 export type { ModuleInput } from './polys/agca/modules';
 export { ModuleImplementedIdeal } from './polys/agca/ideals';

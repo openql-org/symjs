@@ -107,4 +107,33 @@ export class QuotientRing extends Domain {
   getField(): Domain { throw new NotImplementedError('a quotient ring need not have a fraction field'); }
 }
 
+/**
+ * A polynomial residue together with the quotient ring that defines its arithmetic.
+ *
+ * @see SymPy `sympy.polys.domains.quotientring.QuotientRingElement`
+ */
+export class QuotientRingElement {
+  /** The reduced polynomial representative in the base ring. */
+  readonly data: Expr;
+
+  /**
+   * Constructs a residue from a representative in the base ring.
+   *
+   * @param ring - The quotient ring containing this residue.
+   * @param value - A polynomial representative.
+   * @see SymPy `sympy.polys.domains.quotientring.QuotientRingElement`
+   */
+  constructor(readonly ring: QuotientRing, value: ExprLike) {
+    this.data = ring.fromSympy(value);
+  }
+
+  /**
+   * Formats the representative and the defining ideal.
+   *
+   * @returns The residue class in additive coset notation.
+   * @see SymPy `sympy.polys.domains.quotientring.QuotientRingElement.__str__`
+   */
+  toString(): string { return `${this.data.toString()} + ${this.ring.baseIdeal.toString()}`; }
+}
+
 domainHooks.quotientRing = (ring, ideal) => new QuotientRing(ring, ideal);
