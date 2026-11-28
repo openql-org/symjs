@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Dyadic, Expr, capture, Matrix, sympify, sympifyMethod, Vector } from '../../packages/symjs/src';
-import { deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
+import { ADAPTERS, JsList, JsTuple, deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
 import { capturedIterable, withQueryFixture } from './ports';
 import type { Case, CaseObservation, Outcome, Tree } from './harness';
 
@@ -15,6 +15,8 @@ export interface TestCase extends Case {
   raises?: string;
   capturedPrinter?: Pick<Case, 'self' | 'fn' | 'args' | 'kwargs'>;
   expectedOperand?: Tree;
+  dummyComparison?: Tree;
+  expectedMembers?: Tree;
   comparisonTree?: Tree;
   polyReplay?: {
     method?: string;
@@ -56,6 +58,31 @@ const ERROR_CLASSES: Readonly<Record<string, readonly string[]>> = {
 };
 
 export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: CaseObservation): TestOutcome {
+  const operand = c.dummyComparison ?? c.expectedMembers;
+  if (operand) {
+    if (!observation || !('value' in observation)) {
+      return outcome.status === 'error' || outcome.status === 'unsupported' ? outcome : { status: 'error', reason: 'missing comparison input' };
+    }
+    const compare = (left: unknown, right: unknown): boolean => {
+      if (left instanceof JsTuple || left instanceof JsList || Array.isArray(left)) {
+        const xs = Array.isArray(left) ? left : left.items;
+        if (!(right instanceof JsList || right instanceof JsTuple)) return false;
+        return xs.slice(0, right.items.length).every((x, i) => compare(x, right.items[i]));
+      }
+      return pyEquals(left, right) || ADAPTERS['.dummy_eq']!([right], {}, left) === true;
+    };
+    try {
+      const expected = deserialize(operand);
+      const value = observation.value;
+      const result = c.expectedMembers
+        ? (value instanceof JsTuple || value instanceof JsList) && (expected instanceof JsTuple || expected instanceof JsList)
+          && value.items.length === expected.items.length && value.items.every(x => expected.items.some(y => pyEquals(x, y)))
+        : compare(value, expected);
+      return result === (c.expected === 'True') ? { status: 'pass' } : { status: 'fail', got: result ? 'True' : 'False' };
+    } catch (error) {
+      return { status: 'error', reason: error instanceof Error ? error.message : String(error) };
+    }
+  }
   if (c.raises !== undefined) {
     // An unknown adapter or failed deserialization never proves that an API raises.
     if (observation !== undefined && 'error' in observation) {

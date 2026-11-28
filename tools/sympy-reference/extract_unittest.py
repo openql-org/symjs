@@ -21,6 +21,7 @@ import inspect
 import io
 import itertools
 import json
+import linecache
 import math
 import operator
 import os
@@ -200,6 +201,12 @@ def projection(node):
     if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in PROJECTIONS
             and len(node.args) == 1 and not node.keywords and not isinstance(node.args[0], ast.Starred)):
         return node.func.id, node.args[0]
+    # The dispersion set consists of integers, so Python's default sort has
+    # an exact numerical ordering in the replay, including the empty set.
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sorted"
+            and len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.Call)
+            and mark_name(node.args[0].func) == "dispersionset"):
+        return "sorted", node.args[0]
     inner = comprehension_projection(node)
     return ("str-items", inner) if inner is not None else None
 
@@ -296,7 +303,9 @@ class Instrument(ast.NodeTransformer):
         names = None if raises_call(node.value) else assignment_targets(node)
         node = self.generic_visit(node)
         value = node.value
-        if names is None or not any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name)):
+        # A nested FactKB helper reads its compiled rules through a closure.
+        rules_binding = isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "FactRules"
+        if names is None or not (rules_binding or any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name))):
             return node
         label = ast.Constant(names)
         if isinstance(names, str) and isinstance(value, ast.Name):
@@ -337,6 +346,13 @@ class Instrument(ast.NodeTransformer):
                 if observed is not None:
                     tested = call_hook("text_membership", site, ast.Constant(True), value, observed)
                     return call_hook("check", site, ast.Constant(op), tested, rhs)
+        if (op in ("truthy", "falsy") and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name)
+                and lhs.func.id in ("dumeq", "dummy_eq", "iterdicteq")
+                and len(lhs.args) == 2 and not lhs.keywords and not any(isinstance(a, ast.Starred) for a in lhs.args)):
+            producer = self.observed(lhs.args[0], site)
+            if producer is not None:
+                compared = call_hook("helper_comparison", site, lhs.func, producer, lhs.args[1])
+                return call_hook("check", site, ast.Constant(op), compared, rhs)
         projected = projection(lhs)
         builtin, inner = (None, lhs) if projected is None else projected
         builtin_node = ast.Constant(None) if builtin is None else ast.Name("str" if builtin == "str-items" else builtin, ast.Load())
@@ -713,11 +729,148 @@ def closure_vector(function):
     return vector, functools.wraps(function)(lambda *args, **kwargs: function(*args[:-1], **kwargs))
 
 
+@functools.lru_cache(maxsize=1024)
+def lambda_label(code):
+    """The local binding of a test lambda, or its definition line for anonymous callbacks."""
+    try:
+        source = linecache.getline(code.co_filename, code.co_firstlineno) or inspect.getsource(code)
+        definition, = ast.parse(textwrap.dedent(source)).body
+    except (OSError, TypeError, SyntaxError, ValueError, IndexError):
+        definition = None
+    if (isinstance(definition, ast.Assign) and len(definition.targets) == 1
+            and isinstance(definition.targets[0], ast.Name) and isinstance(definition.value, ast.Lambda)):
+        return definition.targets[0].id
+    return f"<lambda>@{code.co_firstlineno}"
+
+
+def callable_detail(function):
+    """A stable origin for aliases, nested helpers, callable instances and generated functions."""
+    owner = getattr(function, "__self__", None)
+    module = getattr(function, "__module__", None)
+    if not module and owner is not None:
+        module = type(owner).__module__
+    if not module and not inspect.isfunction(function):
+        module = type(function).__module__
+    name = getattr(function, "__qualname__", None) or getattr(function, "__name__", None) or type(function).__qualname__
+    if name.endswith("<lambda>") and module and ".tests." in module:
+        name = name.removesuffix("<lambda>") + lambda_label(function.__code__)
+    return f"{module or '<dynamic>'}.{name}"
+
+
+# Module-qualified because these aliases (notably F, NS and unify) have unrelated
+# meanings in other tests. Each helper is replayed with its original arguments.
+REPLAY_CALLS = {
+    "sympy.functions.elementary.tests.test_piecewise.test_piecewise_collapse.<locals>.canonical": "canonical_piecewise",
+    "sympy.functions.elementary.tests.test_piecewise.test_Piecewise_rewrite_as_ITE.<locals>._ITE": "piecewise_ite",
+    "sympy.functions.elementary.tests.test_piecewise.test_piecewise_solve.<locals>.nona": "without_nan",
+    "sympy.functions.elementary.tests.test_piecewise.test_piecewise_eval.<locals>.f": "first_piecewise_condition",
+    "sympy.functions.elementary.tests.test_piecewise.test_eval_rewrite_as_KroneckerDelta.<locals>.f": "expand_kronecker_piecewise",
+    "sympy.functions.special.tests.test_hyper.replace_dummy": "replace_single_dummy",
+    "sympy.functions.special.tests.test_zeta_functions.myexpand": "expanded_equals",
+    "sympy.integrals.tests.test_integrals.diff_test": "check_integral_derivatives",
+    "sympy.printing.tests.test_str.test_issue_21119_21460.<locals>.ss": "printed_unevaluated",
+    "sympy.utilities.tests.test_wester.test_P43.<locals>.__my_jacobian": "column_jacobian",
+    "sympy.utilities.tests.test_wester.test_P44.<locals>.__my_hessian": "scalar_hessian",
+    "sympy.polys.matrices.tests.test_rref._pivots": "rref_pivots",
+    "sympy.polys.matrices.tests.test_rref._to_DM": "dense_domain_matrix",
+    "sympy.polys.matrices.tests.test_nullspace._to_DM": "dense_domain_matrix",
+    "sympy.integrals.tests.test_heurisch.test_pmint_rat.<locals>.drop_const": "drop_const",
+    "sympy.integrals.tests.test_transforms.test_fourier_transform.<locals>.simp": "simplify_fourier_transform",
+    "sympy.matrices.expressions.tests.test_indexing.test_matrix_expression_to_indices.<locals>.replace_dummies": "replace_named_dummies",
+    "sympy.solvers.tests.test_solvers.test_float_handling.<locals>.test": "same_float_count",
+    "sympy.solvers.tests.test_solvers.test_minsolve_linear_system.<locals>.count": "count_zero_values",
+    "sympy.tensor.tests.test_tensor._is_equal": "tensor_is_equal",
+    "sympy.tensor.tests.test_tensor.test_hash.<locals>.check_all": "tensor_args_are_basic",
+    "sympy.core.tests.test_symbol.test_symbols.<locals>.sym": "printed_symbols",
+    "sympy.polys.matrices.domainmatrix.DomainMatrix.from_dict_sympy": ".from_dict_sympy",
+    "sympy.polys.dispersion.dispersionset": "dispersionset",
+    "sympy.combinatorics.permutations.Permutation.rmul": "Permutation.rmul",
+    "sympy.core.basic.Basic.is_same": "Basic.is_same",
+    "sympy.series.tests.test_gruntz.mmrv": "mmrv",
+    "sympy.solvers.tests.test_solvers.guess_solve_strategy": "guess_solve_strategy",
+    "sympy.solvers.diophantine.tests.test_diophantine.check_solutions": "check_solutions",
+    "sympy.solvers.diophantine.tests.test_diophantine.diop_simplify": "diop_simplify",
+    "sympy.core.tests.test_evalf.NS": "NS",
+    "sympy.integrals.tests.test_integrals.NS": "NS",
+    "sympy.core.tests.test_function.test_issue_17382.<locals>.NS": "NS",
+    "sympy.concrete.tests.test_sums_products.NS": "NS_str",
+    "sympy.core.tests.test_numbers.test_Integer_factors.<locals>.F": "integer_factors",
+    "sympy.core.tests.test_numbers.test_Rational_factors.<locals>.F": "rational_factors",
+    "sympy.core.tests.test_arit.same_and_same_prec": "same_and_same_prec",
+    "sympy.core.tests.test_numbers.same_and_same_prec": "same_and_same_prec",
+    "sympy.functions.special.tests.test_bessel.mjn": "expand_jn",
+    "sympy.functions.special.tests.test_bessel.myn": "expand_yn",
+}
+
+
+# The polynomial membership helpers close over a particular parent or generator
+# order. These objects are serialized alongside the two explicit arguments.
+MEMBERSHIP_HELPERS = {
+    "sympy.polys.agca.tests.test_ideals.test_nontriv_global.<locals>.contains": ("ideal_contains", "R"),
+    "sympy.polys.agca.tests.test_ideals.test_nontriv_local.<locals>.contains": ("ideal_contains", "R"),
+    "sympy.polys.agca.tests.test_modules.test_SubModulePolyRing_nontriv_global.<locals>.contains": ("submodule_contains", "F"),
+    "sympy.polys.agca.tests.test_modules.test_SubModulePolyRing_nontriv_local.<locals>.contains": ("submodule_contains", "F"),
+    "sympy.polys.tests.test_distributedmodules.test_nontrivial.<locals>.contains": ("sdm_contains_lex", "gens"),
+    "sympy.polys.tests.test_distributedmodules.test_local.<locals>.contains": ("sdm_contains_igrlex", "gens"),
+}
+
+FACT_HELPERS = {f"sympy.core.tests.test_facts.test_FactRules_{test}.<locals>.D"
+                for test in ("deduce", "deduce2", "deduce_multiple", "deduce_multiple2")}
+
+
+def captured_fact_rules(binding, function, facts):
+    """Recover the source rules only while they reproduce the helper's live rule table."""
+    from sympy.core.facts import FactRules
+    rules = inspect.getclosurevars(function).nonlocals["f"]
+    if (not binding or binding[2]() is not rules or type(rules) is not FactRules
+            or binding[0].get("fn") != "FactRules" or not isinstance(facts, dict)
+            or any(type(k) is not str or type(v) is not bool for k, v in facts.items())):
+        return None
+    rule_tree, = binding[0]["args"]
+    if rule_tree["t"] != "Tuple" or any(v["t"] != "Str" for v in rule_tree["items"]):
+        return None
+    statements = [v["v"] for v in rule_tree["items"]]
+    return "\n".join(statements) if vars(FactRules(statements)) == vars(rules) else None
+
+
+def replay_name(function, detail, args, kwargs):
+    name = REPLAY_CALLS.get(detail)
+    if name == "expanded_equals" and (len(args) != 2 or args[1] is None or kwargs):
+        return None
+    if name == "expand_kronecker_piecewise" and inspect.getclosurevars(function).nonlocals.get("K") is not sympy.KroneckerDelta:
+        return None
+    if name == "rational_factors" and (len(args) != 2 or kwargs):
+        return None
+    if name == "Basic.is_same" and (len(args) != 2 or kwargs or
+            any(not isinstance(v, sympy.Basic) or isinstance(v, sympy.Tuple)
+                for a in args for v in sympy.preorder_traversal(a))):
+        return None
+    if name == "dense_domain_matrix":
+        from sympy.polys.matrices import DomainMatrix
+        from sympy.polys.matrices.ddm import DDM
+        from sympy.polys.matrices.sdm import SDM
+        if len(args) != 2 or not isinstance(args[0], (DomainMatrix, DDM, SDM, sympy.MatrixBase)):
+            return None
+    if name in ("NS", "NS_str") and set(kwargs) - {"n", "subs", "chop", "strict", "maxn"}:
+        return None
+    # This closure only uses the default tokenizer and parser. A parser with
+    # custom translations or overridden methods requires its own state.
+    if detail == "sympy.parsing.tests.test_mathematica.test_parser_mathematica_tokenizer.<locals>.chain":
+        from sympy.parsing.mathematica import MathematicaParser
+        parser = inspect.getclosurevars(function).nonlocals.get("parser")
+        default = MathematicaParser()
+        if type(parser) is MathematicaParser and "_regex_tokenizer" in vars(parser):
+            default._get_tokenizer()
+        if type(parser) is MathematicaParser and vars(parser) == vars(default):
+            return "mathematica_tokenizer_chain"
+    return name
+
+
 def delegated_call(function, args, kwargs):
     """A helper of a test module whose body returns one call of another function, as that call.
 
     upretty(expr) of the pretty-printing tests is pretty(expr, use_unicode=True, wrap_line=False): the
-    case is the public call. Returns (function, args, kwargs), or None for any other function.
+    case is the public call. Returns (function, receiver, args, kwargs), or None for any other function.
     """
     if not inspect.isfunction(function) or ".tests." not in (function.__module__ or ""):
         return None
@@ -726,17 +879,17 @@ def delegated_call(function, args, kwargs):
     except (OSError, TypeError, SyntaxError):
         return None
     definition = tree.body[0] if tree.body else None
-    if not isinstance(definition, ast.FunctionDef) or definition.decorator_list:
+    if isinstance(definition, ast.Assign) and isinstance(definition.value, ast.Lambda) and function.__name__ == "<lambda>":
+        call = definition.value.body
+        if not (isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+                and function.__globals__.get(call.func.id) in (sympy.simplify, sympy.mathml, sympy.cse)):
+            return None
+    elif isinstance(definition, ast.FunctionDef) and not definition.decorator_list:
+        body = definition.body[int(ast.get_docstring(definition) is not None):]
+        call = body[0].value if len(body) == 1 and isinstance(body[0], ast.Return) else None
+    else:
         return None
-    body = [s for s in definition.body
-            if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant) and isinstance(s.value.value, str))]
-    if len(body) != 1 or not isinstance(body[0], ast.Return) or not isinstance(body[0].value, ast.Call):
-        return None
-    call = body[0].value
-    if not isinstance(call.func, ast.Name) or any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
-        return None
-    target = function.__globals__.get(call.func.id)
-    if not callable(target) or target is function:
+    if not isinstance(call, ast.Call) or any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
         return None
     signature = inspect.signature(function)
     if any(p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD) for p in signature.parameters.values()):
@@ -759,13 +912,28 @@ def delegated_call(function, args, kwargs):
         new_kwargs = {k.arg: value(k.value) for k in call.keywords}
     except LookupError:
         return None
+    receiver = None
+    if isinstance(call.func, ast.Name) and call.func.id not in bound.arguments and call.func.id not in function.__code__.co_freevars:
+        target = function.__globals__.get(call.func.id)
+    elif isinstance(call.func, ast.Attribute) and isinstance(call.func.value, ast.Name) and not call.func.attr.startswith("_"):
+        receiver = bound.arguments.get(call.func.value.id)
+        # Look up ordinary SymPy methods without invoking a property or a
+        # test-defined descriptor while observing the call.
+        if (not sympy_object(receiver) or extract.custom_class_reason(receiver)
+                or not inspect.isfunction(inspect.getattr_static(receiver, call.func.attr, None))):
+            return None
+        target = getattr(receiver, call.func.attr)
+    else:
+        return None
+    if not callable(target) or target is function:
+        return None
     # keyword arguments at the target's defaults are left out (order=None)
     try:
         defaults = {name: p.default for name, p in inspect.signature(target).parameters.items()}
     except (TypeError, ValueError):
         defaults = {}
     new_kwargs = {k: v for k, v in new_kwargs.items() if not (k in defaults and defaults[k] is v)}
-    return target, new_args, new_kwargs
+    return target, receiver, new_args, new_kwargs
 
 
 class Capture:
@@ -787,9 +955,12 @@ class Capture:
         self.events.append((site, {**self.metadata(site), "reason": reason, **({} if detail is None else {"detail": detail})}))
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
+        origin = None
         if not name.startswith(".") and (delegated := delegated_call(function, args, kwargs)) is not None:
-            function, args, kwargs = delegated
-            name = getattr(function, "__name__", name)
+            if delegated[1] is not None or name == "<lambda>":
+                origin = callable_detail(function)
+            function, receiver, args, kwargs = delegated
+            name = ("." if receiver is not None else "") + getattr(function, "__name__", name)
         try:
             if isinstance(function, type) and (reason := extract.custom_class_reason(function)):
                 return {"reason": reason}
@@ -816,15 +987,55 @@ class Capture:
                 return {"reason": "python-runtime-api", "detail": "type-introspection"}
             else:
                 module = getattr(function, "__module__", "") or ""
+                if module == "sympy.solvers.solveset" and name == "_invert" and len(args) == 3 and not kwargs:
+                    name = "invert_complex"
                 if (name.startswith("_") and module.startswith("sympy.") and ".tests." not in module
                         and not module.startswith("sympy.testing.")):
                     return {"reason": "private-api"}
                 if (not module.startswith("sympy.") or ".tests." in module
                         or module.startswith("sympy.testing.") or name not in public_names(module)):
-                    return {"reason": "not-exported-api"}
+                    origin = callable_detail(function)
+                    if origin == "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl":
+                        closure = inspect.getclosurevars(function).nonlocals
+                        if closure["condition"] is not None or not args or len(args) > 2 or kwargs:
+                            return {"reason": "not-exported-api", "detail": origin}
+                        name = "apply_rewriterule"
+                        args = (closure["source"], closure["target"], closure["variables"], closure["assume"], *args)
+                    elif origin in MEMBERSHIP_HELPERS and len(args) == 2 and not kwargs:
+                        name, variable = MEMBERSHIP_HELPERS[origin]
+                        context = inspect.getclosurevars(function)
+                        captured = {**context.globals, **context.nonlocals}[variable]
+                        args = (*args, captured)
+                    elif origin in FACT_HELPERS and len(args) == 1 and not kwargs:
+                        rules = captured_fact_rules(self.bindings.get("f"), function, args[0])
+                        if rules is None:
+                            return {"reason": "not-exported-api", "detail": origin}
+                        name, args = "deduce_facts", (rules, args[0])
+                    elif origin == "sympy.integrals.tests.test_meijerint.test_inversion.<locals>.inv":
+                        variables = inspect.getclosurevars(function).globals
+                        name, args = "fold_meijer_inverse", (*args, variables["s"], variables["t"])
+                    elif origin == "sympy.simplify.tests.test_hyperexpand.can_do":
+                        bound = inspect.signature(function).bind(*args, **kwargs).arguments
+                        if bound.get("numerical") is not False:
+                            return {"reason": "not-exported-api", "detail": origin}
+                        z = inspect.getclosurevars(function).globals["z"]
+                        name, args, kwargs = "hyperexpanded_without_hyper", (bound["ap"], bound["bq"], z), {}
+                    else:
+                        name = replay_name(function, origin, args, kwargs)
+                    if name == ".from_dict_sympy":
+                        from sympy.polys.matrices import DomainMatrix
+                        receiver = function.__self__
+                        if receiver is not DomainMatrix:
+                            name = None
+                    if name is None or contains_iterator((args, kwargs)):
+                        return {"reason": "not-exported-api", "detail": origin}
             extract.DUMMY_IDS.clear()
             record = {"fn": name, "args": [extract.ser(a) for a in args],
                       "kwargs": {k: extract.ser(v) for k, v in kwargs.items()}}
+            if name == "printed_symbols":
+                record.update(fn="symbols", post="str")
+            if name == "printed_unevaluated":
+                record.update(fn="sympify", kwargs={"evaluate": extract.ser(False)}, post="str")
             # LatexPrinter prints a renamed, unapplied FunctionClass by name.
             # Calling an instance of that class can still require Python methods.
             if name == "latex" and len(args) == 1 and record["args"][0].get("t") == "FnClass":
@@ -896,6 +1107,8 @@ class Capture:
             if state:
                 record["tensorData"] = state
             reason = custom_reason(record)
+            if reason and origin is not None:
+                return {"reason": "not-exported-api", "detail": origin}
             if reason:
                 record["exclusion"] = reason
             from sympy.assumptions import global_assumptions
@@ -906,8 +1119,12 @@ class Capture:
         except (extract.Timeout, TestDeadline):
             raise
         except extract.PythonRuntime:
+            if origin is not None:
+                return {"reason": "not-exported-api", "detail": origin}
             return {"reason": "python-runtime-api", "detail": "runtime-operand"}
         except extract.Unsupported as error:
+            if origin is not None:
+                return {"reason": "not-exported-api", "detail": origin}
             if str(error).startswith("Python test class "):
                 return {"reason": str(error)}
             return {"reason": "unserializable-input", "detail": str(error)[:120]}
@@ -1205,6 +1422,30 @@ class Capture:
             return value in container
         return self.synthetic(site, "__contains__", container, value)
 
+    def helper_comparison(self, site, function, value, expected):
+        """Retain the measured producer and the operand used by the upstream comparison helper."""
+        origin = callable_detail(function)
+        membership = origin == "sympy.unify.tests.test_sympy.iterdicteq"
+        if not membership and origin not in ("sympy.solvers.tests.test_solveset.dumeq",
+                                             "sympy.polys.tests.test_partfrac.test_apart_list.<locals>.dummy_eq"):
+            return self.function(site, function)(value, expected)
+        record = self.pending[site]
+        if ("reason" in record or record.get("exclusion") or contains_iterator(expected) or not isinstance(expected, (list, tuple, sympy.Basic))
+                or membership and (record["fn"] != "unify" or type(expected) not in (list, tuple))):
+            self.pending[site] = {"reason": "not-exported-api", "detail": origin}
+        else:
+            try:
+                operand = json_numbers(extract.ser(expected))
+                if custom_reason(operand):
+                    raise extract.Unsupported("custom comparison operand")
+                if membership:
+                    self.pending[site] = {**record, "post": record.get("post", "tuple"), "expectedMembers": operand}
+                else:
+                    self.pending[site] = {**record, "dummyComparison": operand}
+            except (extract.Unsupported, extract.PythonRuntime):
+                self.pending[site] = {"reason": "not-exported-api", "detail": origin}
+        return function(value, expected)
+
     def instance_result(self, site, builtin, value, cls):
         result = builtin(value, cls)
         record = self.pending[site]
@@ -1244,6 +1485,10 @@ class Capture:
         result = [builtin(item) for item in value] if projection == "str-items" else builtin(value)
         if builtin is not expected_builtin:
             record = {"reason": "non-call-expression", "detail": "shadowed-builtin"}
+        elif projection == "sorted" and "reason" not in record and (
+                record["fn"] not in ("dispersionset", ".dispersionset")
+                or not all(isinstance(item, (sympy.Integer, int)) for item in result)):
+            record = {"reason": "not-exported-api", "detail": "builtins.sorted"}
         elif (record.get("reason") == "non-call-expression" and projection == "str"
                 and isinstance(value, sympy.Basic) and type(value).__str__ is sympy.Basic.__str__):
             record = self.snapshot(site, "sstr", None, [value], {}, function=sympy.sstr)
@@ -1269,7 +1514,9 @@ class Capture:
         elif "reason" in record:
             self.omit(site, record["reason"], record.get("detail"))
         elif op in ("truthy", "falsy") and not (projected is None or isinstance(projected, (bool, sympy.logic.boolalg.BooleanAtom))):
-            if default_truth(projected):
+            if record.get("fn") == "diop_simplify" and op == "falsy" and projected is sympy.S.Zero:
+                self.finish(site, record, "==", sympy.S.Zero)
+            elif default_truth(projected):
                 self.omit(site, "python-runtime-api", "default-object-truth")
             else:
                 self.omit(site, "non-boolean-assertion")

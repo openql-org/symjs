@@ -50,6 +50,112 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual([(c["fn"], c["kwargs"]) for c in cases], [("pretty", {"use_unicode": {"t": "Js", "v": True}, "wrap_line": {"t": "Js", "v": False}})])
         self.assertEqual([e["reason"] for e in events if "reason" in e], ["not-exported-api"])
 
+    def test_not_exported_detail_follows_the_called_object(self):
+        corpus = self.extract("""
+            def test_aliases():
+                alias = hash
+                assert alias(3) == 3
+                def mmrv(x):
+                    return x
+                assert mmrv(2) == 2
+        """)
+        self.assertEqual([(o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            ("not-exported-api", "builtins.hash"),
+            ("not-exported-api", "sympy.core.tests.test_fixture.test_aliases.<locals>.mmrv"),
+        ])
+
+    def test_internal_calls_preserve_the_receiver_projection_and_precision(self):
+        corpus = self.extract("""
+            from sympy.polys.dispersion import dispersionset
+            from sympy.polys.domains.tests.test_domains import unify
+            from sympy.series.tests.test_gruntz import mmrv
+            def test_calls():
+                x = Symbol("x")
+                assert unify(ZZ, QQ) == QQ
+                assert sorted(dispersionset(Poly(x**2 - 9, x))) == [0, 6]
+                assert mmrv(x, x) == {x}
+                same = Basic.is_same
+                assert not same(Basic(1.0), Basic(Float(1)))
+        """)
+        domain, dispersion, mrv = corpus["cases"]
+        self.assertEqual((domain["fn"], domain["self"]["name"], domain["args"][0]["name"]), (".unify", "ZZ", "QQ"))
+        self.assertEqual((dispersion["fn"], dispersion["post"], dispersion["args"][0]["t"]), ("dispersionset", "sorted", "Poly"))
+        self.assertEqual(mrv["fn"], "mmrv")
+        self.assertEqual([o["detail"] for o in corpus["extraction"]["omitted"]], ["sympy.core.basic.Basic.is_same"])
+
+    def test_dummy_comparison_retains_the_solver_call(self):
+        corpus = self.extract("""
+            from sympy.solvers.tests.test_solveset import dumeq
+            def test_solver():
+                x = Symbol("x")
+                assert dumeq(solveset(x - 2, x), FiniteSet(2))
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["op"]), ("solveset", "truthy"))
+        self.assertEqual(case["dummyComparison"]["t"], "FiniteSet")
+
+    def test_fact_helper_preserves_the_original_compiled_rules(self):
+        source = textwrap.dedent('''
+            from sympy.core.facts import FactRules, FactKB
+            def test_FactRules_deduce():
+                f = FactRules(['p -> q'])
+                def D(facts):
+                    kb = FactKB(f)
+                    kb.deduce_all_facts(facts)
+                    return kb
+                assert D({'p': True}) == {'p': True, 'q': True}
+                f.full_implications['p', True] = set()
+                assert D({'p': True}) == {'p': True}
+        ''')
+        events, _, _ = unit.execute_source(source, "sympy.core.tests.test_facts", "core", "test_fixture.py", 2)
+        first, changed = events
+        self.assertEqual((first["fn"], first["args"][0]), ("deduce_facts", {"t": "Str", "v": "p -> q"}))
+        self.assertEqual((changed["reason"], changed["detail"]),
+                         ("not-exported-api", "sympy.core.tests.test_facts.test_FactRules_deduce.<locals>.D"))
+
+    def test_rewrite_closures_keep_patterns_variables_and_assumptions(self):
+        corpus = self.extract("""
+            from sympy.unify.rewrite import rewriterule
+            def test_rewrite():
+                x, y = symbols('x y')
+                rule = rewriterule(x**2, x**3, [x])
+                assert list(rule(y**2)) == [y**3]
+                conditional = rewriterule(x, x + 1, [x], lambda t: t > 2)
+                assert list(conditional(1)) == []
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["post"]), ("apply_rewriterule", "list"))
+        self.assertEqual([a["t"] for a in case["args"]], ["Pow", "Pow", "Tuple", "Js", "Pow"])
+        omitted, = corpus["extraction"]["omitted"]
+        self.assertEqual(omitted["detail"], "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl")
+
+    def test_unsupported_member_receiver_retains_its_origin(self):
+        corpus = self.extract("""
+            from sympy.combinatorics import Permutation
+            def test_custom():
+                class CustomPermutation(Permutation):
+                    pass
+                rmul = Permutation.rmul
+                p = CustomPermutation([1, 0])
+                assert rmul(p, p) == p**2
+        """)
+        self.assertEqual(corpus["cases"], [])
+        omitted, = corpus["extraction"]["omitted"]
+        self.assertEqual((omitted["reason"], omitted["detail"]), ("not-exported-api", "sympy.combinatorics.permutations.Permutation.rmul"))
+
+    def test_parser_helper_preserves_the_default_tokenizer_across_calls(self):
+        from sympy.parsing.mathematica import MathematicaParser
+        parser = MathematicaParser()
+        def make_chain(parser):
+            return lambda expr: parser._from_tokens_to_fullformlist(parser._from_mathematica_to_tokens(expr))
+        chain = make_chain(parser)
+        origin = "sympy.parsing.tests.test_mathematica.test_parser_mathematica_tokenizer.<locals>.chain"
+        self.assertEqual(unit.replay_name(chain, origin, ("x",), {}), "mathematica_tokenizer_chain")
+        chain("x")
+        self.assertEqual(unit.replay_name(chain, origin, ("x",), {}), "mathematica_tokenizer_chain")
+        parser.translations = {}
+        self.assertIsNone(unit.replay_name(chain, origin, ("x",), {}))
+
     def test_membership_and_singleton_identity_are_recorded(self):
         corpus = self.extract('''
             def test_f():
