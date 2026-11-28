@@ -3227,6 +3227,16 @@ export const ADAPTERS: Record<string, Adapter> = {
   ...Object.fromEntries(
     (['pi', 'E', 'I', 'oo', 'nan', 'zoo', 'Catalan', 'EulerGamma', 'GoldenRatio', 'TribonacciConstant'] as const).map((n) => [n, () => sj.parse(n)] as [string, Adapter]),
   ),
+  get_all_known_facts: (_args, kw) => {
+    noKw(kw);
+    return sj.getAllKnownFacts().map(clause => clause.map(lit => (lit.isNot ? '!' : '') + String(lit.arg)).sort().join(' ')).sort().join('\n');
+  },
+  get_known_facts_dict: (_args, kw) => {
+    noKw(kw);
+    const rows = [...sj.getKnownFactsDict()].map(([key, [implied, rejected]]) =>
+      [String(key), [...implied].map(String).sort(), [...rejected].map(String).sort()] as const);
+    return JSON.stringify(rows.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+  },
   // the values are Python tuples (implied, rejected) of predicate sets
   generate_known_facts_dict: (args, kw) => (
     noKw(kw),
@@ -4288,6 +4298,11 @@ export const ADAPTERS: Record<string, Adapter> = {
     return new JsTuple(limits(self).map((l) => new JsTuple([...l])));
   },
   // SymPy set_norm(None) removes the norm
+  quaternion_euler_round_trip: ([q, seq], kw) => {
+    noKw(kw);
+    if (!(q instanceof sj.Quaternion) || typeof seq !== 'string') throw new TypeError('expected a quaternion and an Euler sequence');
+    return sj.simplify(sj.Quaternion.fromEuler(q.toEuler(seq), seq));
+  },
   '.set_norm': (args, kw, self) => (noKw(kw), (self as sj.Quaternion).setNorm(args[0] === null ? undefined : asExpr(args[0])), null),
   preprocess_for_cse: ([e, opts]) => sj.preprocessForCse(asExpr(e), cseOptimizations(opts)),
   postprocess_for_cse: ([e, opts]) => sj.postprocessForCse(asExpr(e), cseOptimizations(opts)),
@@ -6675,6 +6690,11 @@ Object.assign(ADAPTERS, {
 // ---------------------------------------------------------------------------
 
 export interface Case {
+  /** Public methods applied in order to the producing call before comparing its result. */
+  resultOperations?: Pick<Case, 'fn' | 'args' | 'kwargs' | 'pick' | 'post' | 'brackets' | 'textOperands'>[];
+  /** In-place operations on an enumerated coset table before reading its rows or counting live cosets. */
+  cosetSteps?: ('compress' | 'standardize')[];
+  cosetResult?: 'table' | 'index';
   identityInput?: [number | 'self', number?];
   /** Bitmap of observed final integer arguments sharing the same predicate and expected answer. */
   integerInputs?: { start: number; bits: string };
@@ -9083,6 +9103,7 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     if (typeof value !== 'string' || textOperands === undefined) throw new TypeError('text membership requires strings');
     return post === 'one-of-text' ? textOperands.includes(value) : value.includes(definedOr(textOperands[0], 'substring'));
   }
+  if (post === 'isinstance:BlockMatrix') return value instanceof sj.BlockMatrix;
   if (post.startsWith('isinstance:')) {
     if (!(value instanceof Expr)) throw new Unsupported('symbolic type query requires an expression');
     return sj.isInstance(value, post.slice('isinstance:'.length));
@@ -9105,6 +9126,7 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return resultItems(value, post).length;
   }
   const items = resultItems(value, post);
+  if (post === 'sorted' && items.every(i => typeof i === 'string')) return new JsList([...items].sort());
   if (post === 'sorted') return new JsList([...items].sort((a, b) => {
     const x = integerBigArg(a), y = integerBigArg(b);
     return x < y ? -1 : x > y ? 1 : 0;
@@ -9183,7 +9205,19 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
         throw error;
       }
     } : undefined;
-  const adapter = serializedReceiverAdapter(c) ?? rischAdapter(c) ?? quaternionPow ?? randomPrecAdapter(c) ?? arrayFormPrinting ?? cycleRepr ?? inPlaceSimplify ?? solverInvert ?? tensorStateAdapter(c) ?? diophantineStateAdapter(c) ?? diffgeomAdapter(c) ?? ((c.module === 'sympy.integrals.intpoly' || c.module === 'sympy.integrals.tests.test_intpoly') ? intpolyAdapter(c) : undefined) ?? (c.category === 'stats' && STATS_RENAMES[c.fn] !== undefined ? undefined : ADAPTERS[c.fn]) ?? autoAdapter(c);
+  const enumerateCosets: Adapter | undefined = c.cosetResult ? ([group, subgroup], kw) => {
+    noKw(kw);
+    if (!(group instanceof sj.FpGroup) || !(subgroup instanceof JsList || subgroup instanceof JsTuple)) throw new Unsupported('coset enumeration operands');
+    const generators = subgroup.items.map(element => {
+      if (!(element instanceof sj.FreeGroupElement)) throw new Unsupported('coset subgroup generator');
+      return element;
+    });
+    const enumerate = c.fn === 'coset_enumeration_r' ? sj.cosetEnumerationR : sj.cosetEnumerationC;
+    const table = enumerate(group, generators);
+    for (const step of c.cosetSteps ?? []) table[step]();
+    return c.cosetResult === 'table' ? new JsList(table.table.map(row => new JsList([...row]))) : table.p.filter((parent, i) => parent === i).length;
+  } : undefined;
+  const adapter = enumerateCosets ?? serializedReceiverAdapter(c) ?? rischAdapter(c) ?? quaternionPow ?? randomPrecAdapter(c) ?? arrayFormPrinting ?? cycleRepr ?? inPlaceSimplify ?? solverInvert ?? tensorStateAdapter(c) ?? diophantineStateAdapter(c) ?? diffgeomAdapter(c) ?? ((c.module === 'sympy.integrals.intpoly' || c.module === 'sympy.integrals.tests.test_intpoly') ? intpolyAdapter(c) : undefined) ?? (c.category === 'stats' && STATS_RENAMES[c.fn] !== undefined ? undefined : ADAPTERS[c.fn]) ?? autoAdapter(c);
   if (!adapter) return { status: 'unsupported', reason: `no adapter for ${c.fn}` };
   try {
     let self = c.self ? (c.fn === '.rcall' ? deserializeCallable(c.self) : replayInput(c.self, c)) : undefined;
@@ -9257,8 +9291,8 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     }
     // The entire expression in this assertion is constructed inside SymPy's evaluate(False) context.
     if (c.module === 'sympy.printing.tests.test_str' && 'line' in c && c.line === 298 && c.fn === 'Mul') kwargs['evaluate'] = false;
-    const call = (a: Adapter): unknown => {
-      const invoke = () => c.globalEvaluate === false ? sj.evaluate(false, () => a(args, kwargs, self)) : a(args, kwargs, self);
+    const call = (a: Adapter, positional = args, options = kwargs, receiver = self): unknown => {
+      const invoke = () => c.globalEvaluate === false ? sj.evaluate(false, () => a(positional, options, receiver)) : a(positional, options, receiver);
       return c.assume ? sj.assuming(c.assume.map((t) => deserialize(t) as Expr), invoke) : invoke();
     };
     if (c.fn === 'comp' && c.args?.[1]?.t === 'Float' && c.args[1]['py'] === true && args[1] instanceof sj.Float) args[1] = args[1].value;
@@ -9310,6 +9344,20 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       const data = v.replaceWithArrays(replacements);
       if (!(data instanceof sj.NDimArray)) throw new TypeError('scalar tensor data is not iterable');
       v = new JsList([...data]);
+    }
+    for (const step of c.resultOperations ?? []) {
+      if (step.pick !== undefined) v = pickResult(v, step.pick);
+      if (step.post !== undefined) v = projectResult(v, step.post, step.brackets, step.textOperands);
+      const operation = ADAPTERS[step.fn] ?? autoAdapter({ ...c, ...step, self: undefined });
+      if (!operation) throw new Unsupported(`no adapter for result method ${step.fn}`);
+      const args = (step.args ?? []).map(deserialize);
+      const options = Object.fromEntries(Object.entries(step.kwargs ?? {}).map(([key, tree]) => [key, deserialize(tree)]));
+      try {
+        v = call(operation, args, options, v);
+      } catch (error) {
+        if (!(error instanceof Unsupported)) observe?.({ error });
+        throw error;
+      }
     }
     if (c.pick !== undefined) v = pickResult(v, c.pick);
     if (c.post !== undefined) {
@@ -9365,7 +9413,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       }
       Object.values(node).forEach(collectTree);
     };
-    collectTree([c.args, c.kwargs, c.self]);
+    collectTree([c.args, c.kwargs, c.self, c.resultOperations]);
     const fmtOrUndefined = (x: unknown): string | undefined => {
       try {
         return fmt(x);
@@ -9380,12 +9428,13 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       const [shorter, longer] = got.length <= c.expected.length ? [got, c.expected] : [c.expected, got];
       if (shorter.endsWith(')') && longer.startsWith(`${shorter.slice(0, -1)}, `)) return { status: 'equivalent', got };
     }
-    if (equivalent(got, c.expected, [...syms.values()], { fn: c.fn, input })) return { status: 'equivalent', got };
+    const lastMethod = c.resultOperations?.at(-1)?.fn;
+    if (equivalent(got, c.expected, [...syms.values()], { fn: lastMethod ?? c.fn, input: lastMethod ? undefined : input })) return { status: 'equivalent', got };
     if (c.fn === '.doit' && v instanceof Expr && got.includes('Trace(') && c.expected.includes('Trace(Matrix([')
         && matchesExplicitTrace(v, c.expected)) return { status: 'equivalent', got };
     // dsolve: a solution in another form that satisfies the equations with as many constants (SymPy checkodesol);
     // this also accepts a correct solution where SymPy's printed one is wrong
-    if (['dsolve', 'dsolve_system'].includes(c.fn) && solvesDsolveCase(args[0], v) && constantCount(got) === constantCount(c.expected)) return { status: 'equivalent', got };
+    if (!lastMethod && ['dsolve', 'dsolve_system'].includes(c.fn) && solvesDsolveCase(args[0], v) && constantCount(got) === constantCount(c.expected)) return { status: 'equivalent', got };
     // a doctest whose printed output is mathematically wrong: the correct value counts as compatible
     if (matchesSympyErratum(c, got)) return { status: 'equivalent', got };
     return { status: 'fail', got };

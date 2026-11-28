@@ -147,7 +147,7 @@ class UnitTestExtractorTests(unittest.TestCase):
                 assert Integer(4) == 4
         """)
         self.assertEqual([(e["reason"], e["detail"]) for e in corpus["extraction"]["omitted"]], [
-            ("marked-slow", "enclosing test test_slow"), ("not-executed", "body of if at line 11 (False)"),
+            ("not-executed", "body of if at line 11 (False)"),
             ("test-exception:TypeError", "inside the test"), ("requires-fixture", "missing a required argument: 'missing'")])
 
     def test_a_helper_returning_one_call_is_recorded_as_that_call(self):
@@ -826,9 +826,123 @@ def test_print():
             def test_after():
                 assert Integer(2) == 2
         ''', timeout=0.05)
-        self.assertEqual(len(corpus['cases']), 1)
-        self.assertEqual(corpus['extraction']['reasons'], {'marked-xfail': 1, 'marked-slow': 1, 'marked-skip': 1,
+        self.assertEqual([c["test"] for c in corpus["cases"]], ["test_slow", "test_after"])
+        self.assertEqual(corpus['extraction']['reasons'], {'reference-assertion-failed': 1, 'marked-skip': 1,
                                                          'optional-dependency': 1, 'test-timeout': 1})
+
+    def test_marked_cases_keep_oracle_and_composed_calls(self):
+        corpus = self.extract("""
+            from sympy.testing.pytest import tooslow
+            @XFAIL
+            def test_membership():
+                assert S.Reals not in PowerSet(FiniteSet(1)).rewrite(FiniteSet)
+            @slow
+            @tooslow
+            def test_both():
+                raise RuntimeError('must stay skipped')
+                assert Integer(0) == 0
+        """)
+        case, = corpus["cases"]
+        self.assertTrue(case["xfail"])
+        self.assertNotIn("referenceFailed", case)
+        self.assertEqual((case["fn"], case["op"], case["expected"]), ("PowerSet", "falsy", "False"))
+        self.assertEqual([s["fn"] for s in case["resultOperations"]], [".rewrite", ".__contains__"])
+        self.assertEqual(corpus["extraction"]["reasons"], {"marked-tooslow": 1})
+
+    def test_failed_expectations_require_qualification(self):
+        with patch.dict(unit.QUALIFIED, {"sympy.core.tests.test_fixture": {7}}):
+            corpus = self.extract("""
+                @XFAIL
+                def test_assumptions():
+                    assert (Symbol("x", integer=True)*Symbol("x", integer=True)**2).is_integer is True
+                    assert ask(Q.positive(acos(Symbol("x"))), Q.zero(Symbol("x"))) is True
+                    assert Integer(1) == 2
+            """)
+        self.assertEqual([(c["expected"], c.get("referenceFailed", False)) for c in corpus["cases"]],
+                         [("True", False), ("True", True)])
+        self.assertEqual(corpus["extraction"]["reasons"], {"reference-assertion-failed": 1})
+
+    def test_marked_parameter_rows_and_callback_state(self):
+        corpus = self.extract("""
+            import pytest
+            @pytest.mark.parametrize("value", [
+                pytest.param(1, marks=pytest.mark.xfail),
+                pytest.param(2, marks=pytest.mark.xfail(False)),
+                pytest.param(3, marks=pytest.mark.xfail(run=False)),
+                pytest.param(4, marks=[pytest.mark.xfail, pytest.mark.tooslow])
+            ])
+            def test_rows(value):
+                assert Integer(value) == value
+            @slow
+            def test_callback():
+                values = []
+                def visit(x):
+                    values.append(x)
+                    return x
+                assert Matrix([[1, 2]]).applyfunc(visit) == Matrix([[1, 2]])
+                assert len(values) == 2
+            @slow
+            def test_custom():
+                class Positive(Symbol):
+                    is_positive = True
+                assert simplify(Positive("x")) == Positive("x")
+        """)
+        audit = corpus["extraction"]
+        self.assertEqual(audit["xfailCases"], 1)
+        self.assertEqual(audit["referenceFailures"], 0)
+        self.assertEqual([c.get("xfail", False) for c in corpus["cases"] if c["test"] == "test_rows"], [True, False])
+        self.assertEqual(audit["testStatuses"]["marked-tooslow"], 1)
+        self.assertEqual(audit["testStatuses"]["marked-xfail-no-run"], 1)
+        self.assertTrue(any("Python callback" in o.get("detail", "") for o in audit["omitted"]))
+        self.assertFalse(any(c["test"] == "test_custom" for c in corpus["cases"]))
+
+    def test_marked_projection_uses_the_bound_solver_call(self):
+        corpus = self.extract("""
+            @slow
+            def test_system():
+                x = Symbol("x")
+                roots = solve(x**2 - 1, x)
+                assert roots[0] == -1
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["expected"]), ("solve", "-1"))
+        self.assertEqual([s["fn"] for s in case["resultOperations"]], [".__getitem__"])
+
+    def test_projection_of_unpacked_approximation_keeps_precision(self):
+        corpus = self.extract("""
+            @slow
+            def test_roots():
+                x = Symbol("x")
+                re, im = rootof(x**3 + x + 3, 1).evalf(n=20).as_real_imag()
+                assert re.epsilon_eq(Float("0.60670583138111481707"))
+        """)
+        case, = corpus["cases"]
+        self.assertEqual(case["fn"], "rootof")
+        self.assertTrue(case["slow"])
+        steps = case["resultOperations"]
+        self.assertEqual([s["fn"] for s in steps], [".evalf", ".as_real_imag", ".epsilon_eq"])
+        self.assertEqual(steps[0]["kwargs"]["n"]["p"], "20")
+        self.assertEqual(steps[-1]["pick"], 0)
+
+    def test_coset_mutations_apply_to_the_enumerated_group(self):
+        corpus = self.extract("""
+            from sympy.combinatorics.coset_table import coset_enumeration_c
+            from sympy.combinatorics.free_groups import free_group
+            from sympy.combinatorics.fp_groups import FpGroup
+            @slow
+            def test_coset_enumeration():
+                F, x, y = free_group("x,y")
+                G = FpGroup(F, [x**3, y**3, x**-1*y**-1*x*y])
+                C_c = coset_enumeration_c(G, [x])
+                C_c.compress()
+                C_c.standardize()
+                assert C_c.table == [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1]]
+        """)
+        case, = corpus["cases"]
+        self.assertEqual(case["fn"], "coset_enumeration_c")
+        self.assertEqual(case["cosetResult"], "table")
+        self.assertEqual(case["cosetSteps"], ["compress", "standardize"])
+        self.assertNotIn("self", case)
 
     def test_optional_imports_reached_indirectly_are_blocked(self):
         corpus = self.extract('''

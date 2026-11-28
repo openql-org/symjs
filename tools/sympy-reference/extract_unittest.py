@@ -46,13 +46,17 @@ from sympy.ntheory.primetest import is_euler_pseudoprime
 from sympy.tensor.array import SparseNDimArray
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
+from marked_assertions import EXCLUDED, INDEPENDENT_SIBLINGS, QUALIFIED
 
 
 OPTIONAL = {"numpy", "scipy", "gmpy", "gmpy2", "flint", "matplotlib", "hypothesis",
             "numexpr", "cupy", "jax", "tensorflow", "torch", "sage"}
 # Plotting computes its sample meshes with numpy; the reference values are plain numbers.
 ALLOWED_OPTIONAL = {"plotting": {"numpy"}}
-SKIP_MARKS = {"XFAIL", "xfail", "slow", "tooslow", "skip", "SKIP"}
+SKIP_MARKS = {"tooslow", "skip", "SKIP"}
+RUN_MARKS = {"slow", "xfail", "XFAIL"}
+RESULT_METHODS = {"has", "rewrite", "simplify", "expand", "doit", "is_convergent", "keys",
+                  "n", "evalf", "as_real_imag", "epsilon_eq", "dummy_eq", "subs", "combsimp"}
 OPS = {"__add__": operator.add, "__sub__": operator.sub, "__mul__": operator.mul,
        "__truediv__": operator.truediv, "__pow__": operator.pow,
        "__floordiv__": operator.floordiv, "__mod__": operator.mod,
@@ -248,6 +252,7 @@ class Instrument(ast.NodeTransformer):
         self.source = source
         self.sites = []
         self.owner = "<module>"
+        self.marked = False
         # Names that assertions of the current function read: only their assignments are bound.
         self.asserted = set()
 
@@ -258,10 +263,18 @@ class Instrument(ast.NodeTransformer):
         return ast.Constant(index)
 
     def visit_FunctionDef(self, node):
-        before, asserted = self.owner, self.asserted
+        before, asserted, marked = self.owner, self.asserted, self.marked
+        if node.name.startswith("test") and any(mark_name(d) in RUN_MARKS for d in node.decorator_list):
+            self.marked = True
+            # Standalone SymPy decorators wrap the body and turn its exception
+            # into XFail/XPass. Other decorators still bind and execute normally.
+            node.decorator_list = [d for d in node.decorator_list
+                                   if not (isinstance(d, ast.Name) and d.id in ("XFAIL", "slow"))]
         self.owner = node.name
         self.asserted = {name for child in ast.walk(node) if isinstance(child, ast.Assert)
                          for name in asserted_names(child.test)}
+        if self.marked and node.name == "test_to_euler":
+            self.asserted.add("euler_from_q")
         # Follow local aliases back to the assignment that produced their value.
         aliases = [(n.targets[0].id, n.value.id) for n in ast.walk(node)
                    if isinstance(n, ast.Assign) and len(n.targets) == 1
@@ -269,10 +282,38 @@ class Instrument(ast.NodeTransformer):
         while extra := {source for target, source in aliases if target in self.asserted} - self.asserted:
             self.asserted.update(extra)
         self.generic_visit(node)
-        self.owner, self.asserted = before, asserted
+        self.owner, self.asserted, self.marked = before, asserted, marked
         return node
 
     def measured(self, node, site):
+        if self.marked and isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            receiver = node.func.value
+            if isinstance(receiver, (ast.Call, ast.Name, ast.Subscript, ast.BinOp, ast.UnaryOp)) and node.func.attr in RESULT_METHODS:
+                producer = self.observed(receiver, site)
+                if producer is not None:
+                    follow = call_hook("result_method", site, producer, ast.Constant(node.func.attr))
+                    return ast.copy_location(ast.Call(follow, node.args, node.keywords), node)
+        if self.marked and isinstance(node, ast.Call) and isinstance(node.func, ast.Call):
+            producer = self.measured(node.func, site)
+            if producer is not None:
+                applied = call_hook("result_method", site, producer, ast.Constant("__call__"))
+                return ast.copy_location(ast.Call(applied, node.args, node.keywords), node)
+        if self.marked and isinstance(node, ast.Attribute) and isinstance(node.value, ast.Call) and not node.attr.startswith("_"):
+            producer = self.measured(node.value, site)
+            if producer is not None:
+                return ast.copy_location(call_hook("result_attribute", site, producer, ast.Constant(node.attr)), node)
+        if self.marked and isinstance(node, (ast.BinOp, ast.UnaryOp, ast.Compare)):
+            operation = self.synthetic(node)
+            if operation and operation[0] != "__contains__":
+                name, receiver, args = operation
+                if any(isinstance(part, ast.Name) for part in ast.walk(receiver)):
+                    producer = self.observed(receiver, site)
+                    if producer is not None:
+                        return ast.copy_location(call_hook("result_operator", site, producer, ast.Constant(name), *args), node)
+        if self.marked and isinstance(node, ast.Subscript) and not isinstance(node.slice, ast.Slice):
+            producer = self.observed(node.value, site)
+            if producer is not None:
+                return ast.copy_location(call_hook("item_result", site, producer, node.slice), node)
         if isinstance(node, ast.NamedExpr):
             value = self.measured(node.value, site)
             if value is not None:
@@ -322,6 +363,14 @@ class Instrument(ast.NodeTransformer):
         if names is None or not (rules_binding or any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name))):
             return node
         label = ast.Constant(names)
+        if (self.marked and isinstance(value, ast.Call) and isinstance(value.func, ast.Attribute)
+                and value.func.attr in RESULT_METHODS and isinstance(value.func.value, (ast.Call, ast.Subscript))):
+            # An assignment has no assertion site. Its pending call becomes the
+            # binding for a later assertion, including tuple unpacking indices.
+            measured = self.measured(value, ast.Constant(None))
+            if measured is not None:
+                node.value = call_hook("bind_measured", label, measured)
+                return node
         if isinstance(names, str) and isinstance(value, ast.Name):
             node.value = call_hook("bind_alias", label, ast.Constant(value.id), value)
             return node
@@ -346,6 +395,16 @@ class Instrument(ast.NodeTransformer):
             node.value = call_hook("unbind", label, value)
         return node
 
+    def visit_Expr(self, node):
+        call = node.value
+        if (self.marked and self.owner == "test_coset_enumeration" and isinstance(call, ast.Call)
+                and isinstance(call.func, ast.Attribute) and call.func.attr in ("compress", "standardize")
+                and isinstance(call.func.value, ast.Name) and not call.args and not call.keywords):
+            receiver = call.func.value
+            node.value = call_hook("coset_mutation", ast.Constant(receiver.id), receiver, ast.Constant(call.func.attr))
+            return node
+        return self.generic_visit(node)
+
     def observed(self, node, site):
         if isinstance(node, ast.Name):
             return call_hook("bound_result", site, ast.Constant(node.id), node)
@@ -362,6 +421,10 @@ class Instrument(ast.NodeTransformer):
                 return call_hook("check", site, ast.Constant(op), positive, rhs)
         if isinstance(lhs, ast.Compare) and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In):
             value, container = lhs.left, lhs.comparators[0]
+            if self.marked and isinstance(container, ast.Call):
+                if (producer := self.measured(container, site)) is not None:
+                    tested = call_hook("contains_result", site, value, producer)
+                    return call_hook("check", site, ast.Constant(op), tested, rhs)
             if getattr(lhs, "shared_member", False) and isinstance(container, (ast.List, ast.Tuple)):
                 tested = call_hook("member_result", site, self.observed(value, site), container)
                 return call_hook("check", site, ast.Constant(op), tested, rhs)
@@ -382,6 +445,10 @@ class Instrument(ast.NodeTransformer):
                 compared = call_hook("helper_comparison", site, lhs.func, producer, lhs.args[1])
                 return call_hook("check", site, ast.Constant(op), compared, rhs)
         projected = projection(lhs)
+        if (self.marked and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name)
+                and lhs.func.id == "sorted" and len(lhs.args) == 1 and not lhs.keywords
+                and isinstance(lhs.args[0], ast.Call) and mark_name(lhs.args[0].func) == "keys"):
+            projected = ("sorted", lhs.args[0])
         builtin, inner = (None, lhs) if projected is None else projected
         builtin_node = ast.Constant(None) if builtin is None else ast.Name("str" if builtin == "str-items" else builtin, ast.Load())
         if builtin == "len" and (collection := projection(inner)) and collection[0] in ("list", "tuple"):
@@ -728,6 +795,25 @@ def custom_reason(value):
         return next((reason for item in value.values() if (reason := custom_reason(item))), None)
     if isinstance(value, list):
         return next((reason for item in value if (reason := custom_reason(item))), None)
+    return None
+
+
+def marked_callback_issue(value):
+    if isinstance(value, (tuple, list, set, frozenset)):
+        return next((issue for item in value if (issue := marked_callback_issue(item))), None)
+    if isinstance(value, dict):
+        return marked_callback_issue(tuple(value.items()))
+    if not isinstance(value, types.FunctionType) or ".tests." not in (value.__module__ or ""):
+        return None
+    # Arithmetic on the formal parameters has a symbolic Lambda representation.
+    # Branches, loads from closures and mutations need the actual Python body.
+    pure = {"LOAD_FAST", "LOAD_CONST", "BINARY_OP", "UNARY_NEGATIVE", "RETURN_VALUE", "RETURN_CONST"}
+    if value.__name__ == "<lambda>" and all(i.opname in pure for i in extract.callback_instructions(value)):
+        return None
+    try:
+        extract.forwarded_callback(value)
+    except extract.Unsupported:
+        return "Python callback " + value.__qualname__
     return None
 
 
@@ -1099,6 +1185,9 @@ class Capture:
     def __init__(self, module, category, sites):
         self.module, self.category, self.sites = module, category, sites
         self.test = "<module>"
+        self.marked = False
+        self.xfail = False
+        self.slow = False
         self.events = []
         self.pending = {}
         self.exceptions = {}
@@ -1145,6 +1234,9 @@ class Capture:
 
     def omit(self, site, reason, detail=None):
         """An omitted site; `detail` names what was not supported (a Python type, an assertion form)."""
+        if site is None:
+            return
+        reason, detail = EXCLUDED.get((self.module, self.sites[site]["line"]), (reason, detail))
         if len(self.events) > self.transaction_start and self.events[-1][0] == site:
             last = self.events[-1][1]
             if last.get("reason") == reason and last.get("detail") == detail and last["test"] == self.test:
@@ -1154,6 +1246,8 @@ class Capture:
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         origin = None
+        if self.marked and (issue := marked_callback_issue((args, kwargs))):
+            return {"reason": "unserializable-input", "detail": issue}
         if (name == ".__contains__" and type(receiver) in (list, tuple, set)
                 and len(args) == 1 and type(args[0]) is int and all(type(i) is int for i in receiver)):
             return {"reason": "python-runtime-api", "detail": "receiver:" + type(receiver).__name__ + name}
@@ -1408,7 +1502,7 @@ class Capture:
         return record, actual, kw
 
     def invoke(self, site, name, receiver, function, args, kwargs, *, attribute_read=False):
-        if self.sites[site].get("identity"):
+        if site is not None and self.sites[site].get("identity"):
             # Keep a reference into the actual call, including a direct Basic operand.
             # Structural equality would lose the idempotence/aliasing requirement.
             inputs = {}
@@ -1418,7 +1512,9 @@ class Capture:
                     for index, arg in enumerate(obj.args if isinstance(obj, sympy.Basic) else ()):
                         inputs.setdefault(id(arg), (arg, [root, index]))
             self.identity_inputs[site] = inputs
-        args, tables = tabulated(args)
+        # A symbolic probe of a local Python callback can take a different
+        # branch or mutate its closure. Marked tests must retain its behavior.
+        args, tables = (args, {}) if self.marked else tabulated(args)
         record, args, kwargs = self.prepare(site, name, receiver, function, args, kwargs, tables)
         self.pending[site] = record
         try:
@@ -1478,9 +1574,24 @@ class Capture:
             return self.function(site, function)
         return lambda *args, **kw: self.invoke(site, "." + name, receiver, function, args, kw)
 
+    def coset_mutation(self, label, table, method):
+        record = self.binding_record(label, table)
+        result = getattr(table, method)()
+        if record.get("fn") in ("coset_enumeration_r", "coset_enumeration_c"):
+            self.bind(label, {**record, "cosetSteps": [*record.get("cosetSteps", []), method]}, table)
+        return result
+
     def synthetic(self, site, name, receiver, *args):
         function = (lambda *a: OPS[name](receiver, *a)) if name in OPS else (lambda: getattr(receiver, name))
-        names = self.sites[site].get("bound_names")
+        if self.test == "test_coset_enumeration" and name == "table":
+            for label in ("C_r", "C_c"):
+                record = self.binding_record(label, receiver)
+                if record.get("fn") in ("coset_enumeration_r", "coset_enumeration_c"):
+                    self.pending[site] = {**record, "cosetResult": "table"}
+                    return function()
+            self.pending[site] = {"reason": "unserializable-input", "detail": "missing coset enumeration state"}
+            return function()
+        names = self.sites[site].get("bound_names") if site is not None else None
         if names and len(args) == 1 and all(isinstance(x, (int, float, sympy.Number, PythonMPQ)) for x in (receiver, args[0])):
             if any(name in self.bindings and self.bindings[name][0].get("fn") == ".random_point"
                    for name in self.sites[site]["coordinate_owners"]):
@@ -1502,13 +1613,25 @@ class Capture:
         if "reason" in record:
             self.omit(site, record["reason"], record.get("detail"))
             return
-        if record.get("exclusion") and (self.sites[site].get("chain_link") or self.sites[site].get("direct_raises")):
+        if excluded := EXCLUDED.get((self.module, self.sites[site]["line"])):
+            self.omit(site, *excluded)
+            return
+        if record.get("exclusion") and (self.marked or self.sites[site].get("chain_link") or self.sites[site].get("direct_raises")):
             self.omit(site, "unserializable-input", record["exclusion"])
             return
         if (type(expected).__module__ or "").startswith(("_pytest.", "pytest")):
             # pytest.approx(...): an approximate comparison helper of the test runner
             self.omit(site, "test-utility")
             return
+        if self.test == "test_known_facts_consistent" and self.module == "sympy.assumptions.tests.test_query":
+            if record["fn"] == "get_all_known_facts":
+                clauses = [" ".join(sorted(("!" if lit.is_Not else "") + str(lit.arg) for lit in clause))
+                           for clause in expected]
+                expected = "\n".join(sorted(clauses))
+            elif record["fn"] == "get_known_facts_dict":
+                rows = [[str(k), sorted(map(str, implied)), sorted(map(str, rejected))]
+                        for k, (implied, rejected) in expected.items()]
+                expected = json.dumps(sorted(rows), separators=(",", ":"))
         if isinstance(expected, (int, sympy.Integer)) and not isinstance(expected, bool):
             text = extract.integer_string(expected)
         elif type(expected) is tuple and all(type(x) is int for x in expected):
@@ -1605,6 +1728,10 @@ class Capture:
                 operand["assume"] = {key: value for key, value in expected._kwargs.items() if isinstance(value, bool)}
             if operand is not None and operand.get("t") in ("Float", "Rational", "Symbol", "Dummy", "Subs", "Mul", "Add", "Pow", "Fn", "Lambda", "Str", "UFnClass"):
                 case["expectedOperand"] = json_numbers(operand)
+        if self.slow:
+            case["slow"] = True
+        if self.xfail:
+            case["xfail"] = True
         self.events.append((site, case))
 
     def check(self, site, op, lhs, rhs):
@@ -1634,6 +1761,8 @@ class Capture:
     def check_reversed(self, site, expected, actual):
         result = expected == actual
         record = self.pending.pop(site)
+        if not result and self.xfail:
+            return self.failed_xfail(site, record, "==", expected)
         if not result:
             self.omit(site, "reference-assertion-failed")
         else:
@@ -1735,6 +1864,9 @@ class Capture:
                 self.unbind(name, value)
         return value
 
+    def bind_measured(self, names, value):
+        return self.bind(names, self.pending.pop(None), value)
+
     def bind_result(self, site, name, value):
         return self.bind(name, self.pending[site], value)
 
@@ -1752,11 +1884,70 @@ class Capture:
 
     def bound_result(self, site, name, value):
         record = self.binding_record(name, value)
+        if self.test == "test_coset_enumeration" and name in ("index_r", "index_c"):
+            binding = self.bindings.get("C_" + name[-1])
+            if binding and binding[0].get("fn") in ("coset_enumeration_r", "coset_enumeration_c"):
+                record = {**binding[0], "cosetResult": "index"}
+        if (self.module == "sympy.algebras.tests.test_quaternion" and self.test == "test_to_euler"
+                and name == "q_back" and record.get("fn") == "simplify"):
+            angles = self.bindings["euler_from_q"][0]
+            if angles.get("fn") == ".to_euler" and len(angles["args"]) == 1:
+                record = {**angles, "fn": "quaternion_euler_round_trip", "args": [angles["self"], *angles["args"]]}
+                del record["self"]
+            else:
+                record = {"reason": "unserializable-input", "detail": "Euler angles require their producing rotation"}
         if isinstance(value, Iterator) and not (
                 inspect.isgenerator(value) and inspect.getgeneratorstate(value) == inspect.GEN_CREATED):
             record = {"reason": "stateful-iterator-input", "detail": "iterator-position"}
         self.pending[site] = record
         return value
+
+    def result_operation(self, site, name, function, args, kwargs):
+        producer = self.pending[site]
+        if "reason" not in producer:
+            try:
+                if issue := marked_callback_issue((args, kwargs)):
+                    raise extract.Unsupported(issue)
+                if contains_iterator((args, kwargs)):
+                    raise extract.Unsupported("one-pass result method argument")
+                extract.DUMMY_IDS.clear()
+                extract.DUMMY_IDS.update(producer.get("_dummyIds", {}))
+                step = {"fn": "." + name, "args": [extract.ser(a) for a in args],
+                        "kwargs": {key: extract.ser(v) for key, v in kwargs.items()}}
+                if reason := custom_reason(step):
+                    raise extract.Unsupported(reason)
+                record = producer.copy()
+                for key in ("pick", "post", "brackets", "textOperands"):
+                    if key in record:
+                        step[key] = record.pop(key)
+                record["resultOperations"] = [*record.get("resultOperations", []), json_numbers(step)]
+                record["_dummyIds"] = extract.DUMMY_IDS.copy()
+                self.pending[site] = record
+            except (extract.Unsupported, extract.PythonRuntime) as error:
+                self.pending[site] = {"reason": "unserializable-input", "detail": str(error)}
+        return function(*args, **kwargs)
+
+    def result_method(self, site, receiver, name):
+        method = getattr(receiver, name)
+        if self.pending[site].get("detail") == "unbound-name":
+            return lambda *a, **kw: self.invoke(site, "." + name, receiver, method, a, kw)
+        return lambda *a, **kw: self.result_operation(site, name, method, a, kw)
+
+    def result_attribute(self, site, receiver, name):
+        return self.result_operation(site, name, lambda: getattr(receiver, name), (), {})
+
+    def result_operator(self, site, receiver, name, *args):
+        if self.pending[site].get("detail") == "unbound-name":
+            return self.synthetic(site, name, receiver, *args)
+        return self.result_operation(site, name, functools.partial(OPS[name], receiver), args, {})
+
+    def item_result(self, site, receiver, key):
+        getitem = functools.partial(operator.getitem, receiver)
+        return self.result_operation(site, "__getitem__", getitem, (key,), {})
+
+    def contains_result(self, site, item, container):
+        contains = functools.partial(operator.contains, container)
+        return self.result_operation(site, "__contains__", contains, (item,), {})
 
     def member_result(self, site, value, choices):
         result = value in choices
@@ -1811,7 +2002,7 @@ class Capture:
         result = builtin(value, cls)
         record = self.pending[site]
         if (builtin is isinstance and isinstance(value, sympy.Basic) and isinstance(cls, type)
-                and cls in INSTANCE_CLASSES and "reason" not in record and "post" not in record):
+                and (cls in INSTANCE_CLASSES or self.marked and cls is sympy.BlockMatrix) and "reason" not in record and "post" not in record):
             self.pending[site] = {**record, "post": "isinstance:" + cls.__name__}
         else:
             self.pending[site] = {"reason": "python-runtime-api", "detail": "type-introspection"}
@@ -1857,7 +2048,8 @@ class Capture:
         result = [builtin(item) for item in value] if projection == "str-items" else builtin(value)
         if builtin is not expected_builtin:
             record = {"reason": "non-call-expression", "detail": "shadowed-builtin"}
-        elif projection == "sorted" and "reason" not in record and (
+        elif projection == "sorted" and "reason" not in record and not (
+                record.get("resultOperations", [{}])[-1].get("fn") == ".keys" and all(type(k) is str for k in result)) and (
                 record["fn"] not in ("dispersionset", ".dispersionset")
                 or not all(isinstance(item, (sympy.Integer, int)) for item in result)):
             record = {"reason": "not-exported-api", "detail": "builtins.sorted"}
@@ -1879,6 +2071,14 @@ class Capture:
         self.pending[site] = record
         return result
 
+    def failed_xfail(self, site, record, op, expected):
+        line = self.sites[site]["line"]
+        if line in QUALIFIED.get(self.module, ()):
+            self.finish(site, record, op, expected, referenceFailed=True)
+            return True
+        self.omit(site, "reference-assertion-failed", "XFAIL expectation needs mathematical qualification")
+        return (self.module, line) in INDEPENDENT_SIBLINGS
+
     def compare(self, site, op, record, projected, rhs):
         identity = self.identity_inputs.pop(site, {}).get(id(rhs))
         if (record.get("reason") == "non-call-expression" and op in ("==", "!=")
@@ -1888,6 +2088,8 @@ class Capture:
             projected, rhs = OPERATORS[op](projected, rhs), True
             op = "truthy"
         result = OPERATORS[op](projected, rhs)
+        if not result and self.xfail:
+            return self.failed_xfail(site, record, op, rhs)
         if not result:
             self.omit(site, "reference-assertion-failed")
         elif "reason" in record:
@@ -1984,7 +2186,7 @@ def skip_reason(node, aliases, functions, visited=None, optional=OPTIONAL):
             return "optional-dependency"
         if isinstance(child, ast.Call) and isinstance(child.func, ast.Name) and child.func.id in functions:
             reason = skip_reason(functions[child.func.id], aliases, functions, visited, optional)
-            if reason == "optional-dependency":
+            if reason in ("optional-dependency", "marked-tooslow"):
                 return reason
     return None
 
@@ -1994,6 +2196,19 @@ def disabled_test(node, tree):
     if not node.name.startswith("_test") or node.args.args or node.args.vararg or node.args.kwonlyargs or node.args.kwarg:
         return False
     return not any(isinstance(n, ast.Name) and n.id == node.name for n in ast.walk(tree))
+
+
+def xfail_mark(marks):
+    """Active, unconditional or boolean pytest marks; string conditions need pytest's namespace."""
+    for mark in marks:
+        if mark.name != "xfail":
+            continue
+        condition = mark.args[0] if mark.args else mark.kwargs.get("condition", True)
+        if isinstance(condition, str):
+            return False, "conditional-xfail"
+        if condition:
+            return True, None if mark.kwargs.get("run", True) else "marked-xfail-no-run"
+    return False, None
 
 
 def parameters(function):
@@ -2008,8 +2223,17 @@ def parameters(function):
         for value in values:
             marks = getattr(value, "marks", ())
             reason = next(("marked-" + m.name for m in marks if m.name in SKIP_MARKS), None)
+            xfail, xfail_skip = xfail_mark(marks)
+            reason = reason or xfail_skip
             value = value.values if hasattr(value, "values") else (value,) if len(names) == 1 else value
-            additions.append({**dict(zip(names, value)), **({"_compat_skip": reason} if reason else {})})
+            row = dict(zip(names, value))
+            if reason:
+                row["_compat_skip"] = reason
+            if xfail:
+                row["_compat_xfail"] = True
+            if any(m.name == "slow" for m in marks):
+                row["_compat_slow"] = True
+            additions.append(row)
         rows = [{**a, **b} for a, b in itertools.product(rows, additions)]
     return rows
 
@@ -2058,6 +2282,12 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
     skipped.update({name: "not-collected" for name, n in functions.items() if disabled_test(n, original)})
     transform = Instrument(source)
     tree = ast.fix_missing_locations(transform.visit(copy.deepcopy(original)))
+    by_owner = defaultdict(list)
+    for site in transform.sites:
+        by_owner[site["owner"]].append(site["line"])
+    for name, lines in by_owner.items():
+        if name in skipped and not skipped[name] and all((module, line) in EXCLUDED for line in lines):
+            skipped[name] = EXCLUDED[module, lines[0]][0]
     capture = Capture(module, category, transform.sites)
     test_audit = []
     failures = {}
@@ -2132,8 +2362,13 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
             test_start = len(test_audit)
             for index, kwargs in enumerate(parameters(function)):
                 capture.test = name
+                marks = {mark_name(d) for d in functions[name].decorator_list}
+                function_xfail, xfail_skip = xfail_mark(getattr(function, "pytestmark", ()))
+                capture.xfail = kwargs.pop("_compat_xfail", False) or function_xfail or "XFAIL" in marks
+                capture.slow = kwargs.pop("_compat_slow", False) or "slow" in marks
+                capture.marked = capture.xfail or capture.slow
                 capture.bindings.clear()
-                reason = kwargs.pop("_compat_skip", None)
+                reason = kwargs.pop("_compat_skip", None) or xfail_skip
                 start = capture.transaction_start = len(capture.events)
                 sympy.Dummy._count = int.from_bytes(hashlib.sha256(f"{module}:{name}:{index}".encode()).digest()[:6], "big")
                 random.seed(0)
@@ -2142,6 +2377,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 global_assumptions.clear()
                 global_assumptions.update(saved_assumptions)
                 detail = None
+                deadline = SLOW_DEADLINES.get((module, name), timeout) if timeout == TEST_SECONDS else timeout
                 try:
                     if reason:
                         continue
@@ -2150,7 +2386,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                     except TypeError as error:
                         reason, detail = "requires-fixture", str(error)
                         continue
-                    signal.setitimer(signal.ITIMER_REAL, timeout)
+                    signal.setitimer(signal.ITIMER_REAL, deadline)
                     with warnings.catch_warnings(), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                         warnings.simplefilter("ignore")
                         function(**kwargs)
@@ -2160,7 +2396,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                     frame = error.args[0] if isinstance(error, TestDeadline) and error.args else None
                     while frame and frame.f_code.co_filename != filename:
                         frame = frame.f_back
-                    detail = f"deadline {timeout:g}s" + (f" at line {frame.f_lineno}" if frame else "")
+                    detail = f"deadline {deadline:g}s" + (f" at line {frame.f_lineno}" if frame else "")
                     reason = "test-timeout"
                     del capture.events[start:]
                 except BaseException as error:
@@ -2237,7 +2473,9 @@ def corpus_from_events(events, tests, source_sites, categories=None, source_line
             if "detail" in c:
                 details[c["reason"]][c["detail"]] += c.get("count", 1)
             reasons[c["reason"]] += c.get("count", 1)
-        return {"examined": len(cs) + sum(reasons.values()), "cases": len(cs), "reasons": dict(sorted(reasons.items())),
+        return {"examined": len(cs) + sum(reasons.values()), "cases": len(cs),
+                "xfailCases": sum(bool(c.get("xfail")) for c in cs),
+                "referenceFailures": sum(bool(c.get("referenceFailed")) for c in cs), "reasons": dict(sorted(reasons.items())),
                 "details": {k: dict(sorted(v.items())) for k, v in sorted(details.items())}}
     return {"sympy": sympy.__version__, "cases": cases,
             "extraction": {**audit(), "sourceSites": source_sites,
@@ -2295,6 +2533,7 @@ def compact_audits(destination, only=()):
 
 # the deadline of one upstream test; instrumented tests run several times slower than plain ones
 TEST_SECONDS = 120
+SLOW_DEADLINES = {("sympy.calculus.tests.test_util", "test_function_range1"): 240}
 
 
 def extract_category(category, paths, timeout, baseline):
@@ -2304,6 +2543,7 @@ def extract_category(category, paths, timeout, baseline):
     start = time.monotonic()
     events, tests, source_sites, source_lines = [], [], 0, 0
     retained = set()
+    slow_modules = {}
     if baseline:
         directory = Path(baseline)
         if directory.is_dir():
@@ -2334,9 +2574,14 @@ def extract_category(category, paths, timeout, baseline):
         events.extend(es)
         tests.extend(ts)
         source_sites += count
-        print(f"{module}: {len(es)} observations, {len(ts)} tests, {time.monotonic() - before:.2f}s", file=sys.stderr, flush=True)
+        elapsed = time.monotonic() - before
+        if any(event.get("slow") for event in es):
+            slow_modules[module] = round(elapsed, 3)
+        print(f"{module}: {len(es)} observations, {len(ts)} tests, {elapsed:.2f}s", file=sys.stderr, flush=True)
     corpus = corpus_from_events(events, tests, source_sites, [category], source_lines)
     corpus["extraction"].update(seconds=round(time.monotonic() - start, 3), retainedModules=len(retained))
+    if slow_modules:
+        corpus["extraction"]["slowModuleSeconds"] = slow_modules
     return corpus
 
 

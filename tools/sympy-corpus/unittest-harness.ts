@@ -14,6 +14,9 @@ export interface TestCase extends Case {
   line: number;
   op: '==' | '!=' | 'is' | 'is not' | 'truthy' | 'falsy';
   raises?: string;
+  slow?: boolean;
+  xfail?: boolean;
+  referenceFailed?: boolean;
   memberChoices?: Tree[];
   identityCall?: Pick<Case, 'fn' | 'pick' | 'args' | 'kwargs' | 'self'>;
   orderRelation?: '__lt__' | '__gt__' | '__le__' | '__ge__';
@@ -116,8 +119,9 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
       const error = observation.error;
       const actual = error instanceof Error ? error.constructor.name : typeof error;
       const expected = ERROR_CLASSES[c.raises] ?? [c.raises];
-      return expected.includes(actual) ? { status: 'pass' }
-        : { status: 'pass', exceptionMismatch: { expected: c.raises, actual } };
+      if (expected.includes(actual)) return { status: 'pass' };
+      if (c.slow || c.xfail) return { status: 'fail', got: actual, exceptionMismatch: { expected: c.raises, actual } };
+      return { status: 'pass', exceptionMismatch: { expected: c.raises, actual } };
     }
     if (outcome.status === 'unsupported' || outcome.status === 'error') return outcome;
     return { status: 'fail', got: 'did not raise' };
