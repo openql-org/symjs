@@ -31,6 +31,7 @@ import random
 import sys
 import warnings
 from itertools import groupby
+from contextvars import ContextVar
 from pathlib import Path
 from corpus_shards import read_doctest_cases, write_shards
 from collections import Counter, defaultdict
@@ -769,8 +770,35 @@ def custom_class_reason(o):
     return None
 
 
+def integer_string(value):
+    """Exact decimal digits of reference integers, including large number-theory fixtures."""
+    try:
+        return str(value)
+    except ValueError:
+        # Split large reference integers into printable decimal chunks without
+        # changing the process-wide integer/string conversion limit.
+        n = int(value)
+        width = max(1, abs(n).bit_length() * 3 // 20)
+        upper, lower = divmod(abs(n), 10**width)
+        return ("-" if n < 0 else "") + integer_string(upper) + integer_string(lower).zfill(width)
+
+
+def large_sparse_array(value):
+    return isinstance(value, sympy.tensor.array.SparseNDimArray) and len(value) > MAX_RANGE_ITEMS
+
+
+# An optional, dynamically scoped encoder for the unit-test fixtures. Recursive
+# operands use the same encoder, including classes nested inside sums or tuples.
+FIXTURE_ENCODER = ContextVar("fixture_encoder", default=None)
+
+
 def ser(o):
     """Keep an explicit marker when legacy serialization erases custom behavior."""
+    if type(o) is sympy.NumberSymbol:
+        raise Unsupported("abstract NumberSymbol")
+    encoder = FIXTURE_ENCODER.get()
+    if encoder is not None and (tree := encoder(o, ser)) is not None:
+        return tree
     reason = custom_class_reason(o)
     try:
         tree = _ser(o)
@@ -838,6 +866,17 @@ def _ser(o):
     from sympy import Float, Integer, Rational, Symbol, Tuple
     from sympy.core.relational import Relational
 
+    if o is sympy.S:
+        return {"t": "SingletonRegistry"}
+    if type(o) is complex:
+        # These operands undergo SymPy's complex coercion, including its binary64 coefficients.
+        return {"t": "NativeComplex", "expr": ser(sympy.sympify(o))}
+    if isinstance(o, type):
+        from sympy.assumptions.cnf import CNF
+        from sympy.polys.matrices.domainscalar import DomainScalar
+        if any(o is cls for cls in (CNF, DomainScalar, sympy.MutableSparseMatrix)):
+            return {"t": "Type", "name": o.__name__}
+
     # Charts carry identity and relation data beyond their ordinary Expr args.
     from sympy.diffgeom import diffgeom, rn
     if type(o).__module__ == diffgeom.__name__:
@@ -867,6 +906,9 @@ def _ser(o):
         return {"t": "PublicObject", "cls": name, "args": [ser(a) for a in args]}
 
     from sympy.plotting.intervalmath import interval
+    from sympy.plotting.intervalmath.interval_membership import intervalMembership
+    if type(o) is intervalMembership:
+        return {"t": "IntervalMembership", "value": o[0], "valid": o[1]}
     if isinstance(o, interval):
         # The interval API uses double endpoints, including unbounded intervals.
         return {"t": "PlotInterval", "start": repr(float(o.start)), "end": repr(float(o.end)),
@@ -883,14 +925,30 @@ def _ser(o):
             raise Unsupported("non-symbolic plotting callable")
         return {"t": "PlotLambda", "params": [ser(p) for p in params], "body": ser(expr)}
 
-    from sympy.plotting.series import LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries
-    if type(o) in (LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries):
-        exprs = (o.expr,) if isinstance(o, LineOver1DRangeSeries) else o.expr
+    from sympy.plotting.series import (LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries,
+                                       List2DSeries, SurfaceOver2DRangeSeries, ParametricSurfaceSeries, ContourSeries)
+    surfaces = (SurfaceOver2DRangeSeries, ParametricSurfaceSeries, ContourSeries)
+    if type(o) in (LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries, List2DSeries, *surfaces):
+        if type(o) in (List2DSeries, *surfaces) and o.modules is not None:
+            raise Unsupported("custom plotting evaluation modules")
         keys = ("n", "xscale", "yscale", "zscale", "params", "rendering_kw", "adaptive", "depth",
                 "only_integers", "use_cm", "is_polar", "is_point", "is_filled", "show_in_legend",
                 "steps", "detect_poles", "eps", "exclude", "unwrap", "line_color", "color_func",
                 "tx", "ty", "tz", "tp", "_return", "_force_real_eval")
         options = {k.lstrip("_"): ser(getattr(o, k)) for k in keys if getattr(o, k, None) is not None}
+        if type(o) in surfaces:
+            exprs = o.expr if type(o) is ParametricSurfaceSeries else (o.expr,)
+            if o.surface_color is not None:
+                options["surface_color"] = ser(o.surface_color)
+            if type(o) is ContourSeries:
+                options["clabels"] = ser(o.show_clabels)
+            return {"t": "PlotSurfaceSeries", "cls": type(o).__name__, "exprs": [ser_plot_expression(e) for e in exprs],
+                    "ranges": [[ser(v) for v in r] for r in o.ranges], "label": o.get_label(False), "options": options}
+        if type(o) is List2DSeries:
+            coordinates = [list(a.tolist() if hasattr(a, "tolist") else a) for a in (o.list_x, o.list_y)]
+            return {"t": "PlotLineSeries", "cls": "List2DSeries", "exprs": [ser(a) for a in coordinates],
+                    "label": o.get_label(False), "options": options, "poles": [float(p) for p in o.poles_locations]}
+        exprs = (o.expr,) if isinstance(o, LineOver1DRangeSeries) else o.expr
         return {"t": "PlotLineSeries", "cls": type(o).__name__, "exprs": [ser_plot_expression(e) for e in exprs],
                 "range": [ser(v) for v in o.ranges[0]],
                 "label": None if o.get_label(False) == str(o.var if len(exprs) > 1 and o.use_cm else o.expr) else o.get_label(False),
@@ -965,7 +1023,7 @@ def _ser(o):
     from sympy.combinatorics.graycode import GrayCode
     from sympy.combinatorics.prufer import Prufer
     from sympy.combinatorics.perm_groups import Coset
-    from sympy.core.exprtools import Factors
+    from sympy.core.exprtools import Factors, Term
     from sympy.core.rules import Transform
     from sympy.core.parameters import _global_parameters
     from sympy.core.containers import TupleKind
@@ -982,6 +1040,12 @@ def _ser(o):
         return public_object("Prufer", o.args[0].tolist() if hasattr(o.args[0], "tolist") else list(o.args[0]))
     if isinstance(o, (Coset, sympy.UnevaluatedExpr, AssumptionsWrapper)):
         return public_object(type(o).__name__, *o.args)
+    if type(o) is Term:
+        return public_object("Term", o.coeff, o.numer, o.denom)
+    if type(o) is sympy.DeferredVector:
+        return public_object("DeferredVector", o.name)
+    if type(o) is sympy.SymmetricDifference:
+        return {"t": "SymmetricDifference", "args": [ser(arg) for arg in o.args]}
     if isinstance(o, Factors):
         return public_object("Factors", o.factors)
     if isinstance(o, (sympy.ProductSet, sympy.DisjointUnion)):
@@ -1040,7 +1104,7 @@ def _ser(o):
     from sympy.polys.agca.modules import FreeModule, SubModule, QuotientModule, FreeModuleElement, QuotientModuleElement
     from sympy.polys.agca.ideals import ModuleImplementedIdeal
     from sympy.polys.agca.homomorphisms import ModuleHomomorphism
-    from sympy.polys.domains.quotientring import QuotientRing
+    from sympy.polys.domains.quotientring import QuotientRing, QuotientRingElement
     from sympy.polys.domains.old_polynomialring import PolynomialRingBase
     from sympy.holonomic.holonomic import HolonomicFunction as _HF, DifferentialOperator as _DO, DifferentialOperatorAlgebra as _DOA
     from sympy.holonomic.recurrence import HolonomicSequence as _HS, RecurrenceOperator as _RO, RecurrenceOperatorAlgebra as _ROA
@@ -1056,6 +1120,8 @@ def _ser(o):
         return {"t": "HolonomicSequence", "op": ser(o.recurrence), "u0": ser(o.u0)}
     if isinstance(o, PolynomialRingBase):
         return {"t": "Domain", "name": str(o), "base": ser(o.dom), "symbols": [ser(s) for s in o.gens], "order": str(o.order), "oldPolyRing": True}
+    if isinstance(o, QuotientRingElement):
+        return {"t": "QuotientRingElement", "ring": ser(o.ring), "value": ser(o.ring.ring.to_sympy(o.data))}
     if isinstance(o, QuotientRing):
         return {"t": "AGCAQuotientRing", "ring": ser(o.ring), "ideal": ser(o.base_ideal)}
     if isinstance(o, ModuleImplementedIdeal):
@@ -1135,6 +1201,8 @@ def _ser(o):
     if isinstance(o, _CatObject):
         return {"t": "CategoryObject", "name": o.name}
     if isinstance(o, _Class):
+        if not o.args:
+            raise Unsupported("CategoryClass without an object set")
         return {"t": "CategoryClass", "objects": ser(o.args[0])}
     if isinstance(o, _Category):
         return {"t": "Category", "name": o.name, "objects": ser(o.objects.args[0]), "diagrams": [ser(d) for d in o.commutative_diagrams]}
@@ -1197,9 +1265,11 @@ def _ser(o):
     if isinstance(o, _PermGroup):
         return {"t": "PermutationGroup", "generators": [ser(g) for g in o.generators]}
     if isinstance(o, _Cycle):
-        return {"t": "Cycle", "cycles": [[int(i) for i in c] for c in _Perm(o).cyclic_form], "size": int(o.size)}
+        return {"t": "Cycle", "cycles": [[int(i) for i in c] for c in (_Perm(o).cyclic_form if o else [])], "size": int(o.size)}
     from sympy.tensor.array import NDimArray as _NDA
     from sympy.tensor.array.expressions import array_expressions as _AE
+    if type(o) is _AE.ArrayElementwiseApplyFunc:
+        return {"t": "ArrayElementwiseApplyFunc", "function": ser(o.function), "expr": ser(o.expr)}
     if isinstance(o, _AE.ArraySymbol):
         return {"t": "ArraySymbol", "name": str(o.name), "shape": [ser(d) for d in o.shape]}
     if isinstance(o, _AE.ArrayElement):
@@ -1219,6 +1289,8 @@ def _ser(o):
     if isinstance(o, _SymPermGroup):
         return {"t": "SymmetricPermutationGroup", "deg": int(o.degree)}
     if isinstance(o, _Polyhedron):
+        if any(not isinstance(i, sympy.Integer) for face in o.args[1] for i in face):
+            raise Unsupported("Polyhedron with symbolic face vertices")
         # rebuilt by the constructor from its corners, faces and the permutations of its group
         return {"t": "Polyhedron", "corners": [ser(c) for c in o.args[0]], "faces": [[int(i) for i in f] for f in o.args[1]],
                 "pgroup": [ser(g) for g in o.args[2]], "rotation": list(o.array_form)}
@@ -1273,6 +1345,9 @@ def _ser(o):
                 "limits": [ser(tuple(l)) for l in o.limits]}
     if isinstance(o, _ACo):
         return {"t": "ArrayComprehension", "function": ser(o.function), "limits": [ser(tuple(l)) for l in o.limits]}
+    if large_sparse_array(o):
+        return {"t": "NDimArray", "cls": type(o).__name__, "shape": list(map(int, o.shape)),
+                "entries": [[int(index), ser(value)] for index, value in sorted(o._sparse_array.items())]}
     if isinstance(o, _NDA):
         return {"t": "NDimArray", "cls": type(o).__name__, "shape": [int(k) for k in o.shape], "flat": [ser(i) for i in o._array] if hasattr(o, "_array") else [ser(o[i]) for i in __import__("itertools").product(*[range(k) for k in o.shape])]}
     if isinstance(o, sympy.Idx):
@@ -1299,7 +1374,7 @@ def _ser(o):
         # a test's own subclass of a Python number or string that sympify must reject
         raise Unsupported(f"CantSympify value of type {type(o).__name__}")
     if isinstance(o, int):
-        return {"t": "Rational", "p": str(o), "q": "1", "py": True}
+        return {"t": "Rational", "p": integer_string(o), "q": "1", "py": True}
     if isinstance(o, float):
         return {"t": "Float", "v": o, "py": True}
     if isinstance(o, str):
@@ -1315,14 +1390,19 @@ def _ser(o):
         mod = getattr(o, "__module__", "") or ""
         if mod == "sympy.vector.vector" and o.__qualname__ == "Vector.dot.<locals>.directional_derivative":
             return {"t": "DirectionalDerivative", "vector": ser(inspect.getclosurevars(o).nonlocals["self"])}
+        from sympy.parsing.sympy_parser import split_symbols
+        if o is split_symbols:
+            return {"t": "JsFunc", "name": "split_symbols"}
+        if o in (abs, pow, min, max):
+            return {"t": "JsFunc", "name": "builtins." + o.__name__}
         if o.__name__ == "<lambda>":
             return ser_lambda(o)
         # A closure is not a module-level function bearing its local name.
         if "<locals>" in getattr(o, "__qualname__", ""):
-            raise Unsupported("function closure")
+            return forwarded_callback(o)
         if mod.startswith("sympy") or mod == "math":
             return {"t": "JsFunc", "name": ("math." if mod == "math" else "") + o.__name__}
-        if (mod, o.__name__) in (("builtins", "len"), ("_operator", "ge")):
+        if (mod, o.__name__) in (("builtins", "len"), ("_operator", "ge"), ("_operator", "lt")):
             return {"t": "JsFunc", "name": mod + "." + o.__name__}
         raise Unsupported("function")
     from sympy.calculus.accumulationbounds import AccumulationBounds as _AB
@@ -1520,6 +1600,18 @@ def _ser(o):
     if isinstance(o, (_mpmath.mpf, _mpmath.ctx_mp_python._constant)):
         # an mpmath real (mpf, or a constant such as mpmath.pi): the Float of its value at the working precision
         return ser(sympy.Float(o))
+    from sympy.unify import usympy
+    if type(o) is usympy.Compound:
+        def symbolic_term(term):
+            if type(term) is usympy.Compound:
+                return (any(term.op is op for op in (Basic, sympy.Add, sympy.Mul, sympy.Pow))
+                        and type(term.args) in (tuple, sympy.Tuple) and all(map(symbolic_term, term.args)))
+            return isinstance(term, Basic) and term.is_Atom and not custom_class_reason(term)
+        if symbolic_term(o):
+            expr = usympy.construct(o)
+            if usympy.deconstruct(expr) == o:
+                return {"t": "UnificationCompound", "expr": ser(expr)}
+        raise Unsupported("Compound")
     if not isinstance(o, Basic):
         raise Unsupported(type(o).__name__)
     from sympy.algebras.quaternion import Quaternion as _Q
@@ -1533,17 +1625,18 @@ def _ser(o):
         return {"t": "OmegaPower", "exp": ser(o.exp), "mult": str(o.mult)}
     if isinstance(o, sympy.PowerSet):
         return {"t": "PowerSet", "set": ser(o.args[0])}
+    from sympy.physics.quantum.trace import Tr
+    if type(o) is Tr:
+        return {"t": "QuantumTrace", "operand": ser(o.args[0]), "indices": [ser(i) for i in o.args[1]]}
     if type(o) is Basic:
         # a bare Basic node (the strategies and unify doctests build trees of them)
         return {"t": "Basic", "args": [ser(a) for a in o.args]}
     from sympy.series.fourier import FourierSeries as _FS
     from sympy.series.formal import FormalPowerSeries as _FPS
     if type(o) is _FS:
-        # rebuilt by fourier_series(f, (x, a, b)), which a shifted or scaled series is not
         x, a, b = o.args[1]
-        if not _same_series(lambda: sympy.fourier_series(o.function, o.args[1]).truncate(8) - o.truncate(8)):
-            raise Unsupported("FourierSeries")
-        return {"t": "FourierSeries", "f": ser(o.function), "x": ser(x), "a": ser(a), "b": ser(b)}
+        return {"t": "FourierSeries", "f": ser(o.function), "x": ser(x), "a": ser(a), "b": ser(b),
+                "coefficients": [ser(o.a0), ser(o.an), ser(o.bn)]}
     if type(o) is _FPS:
         # rebuilt by fps(f, x, x0, dir)
         if not _same_series(lambda: sympy.fps(o.function, o.x, o.x0, o.dir).polynomial(8) - o.polynomial(8)):
@@ -1620,7 +1713,7 @@ def _ser(o):
         a = symbol_assumptions(o)
         return {"t": "Symbol", "name": o.name, "assume": a}
     if isinstance(o, (Integer, Rational)) and o.is_Rational:
-        return {"t": "Rational", "p": str(o.p), "q": str(o.q)}
+        return {"t": "Rational", "p": integer_string(o.p), "q": integer_string(o.q)}
     if isinstance(o, Float):
         sgn, man, exp, _bc = o._mpf_
         return {"t": "Float", "v": float(o), "man": str(-man if sgn else man), "exp": int(exp), "prec": int(o._prec)}
@@ -1640,7 +1733,7 @@ def _ser(o):
     if isinstance(o, sympy.Subs):
         return {"t": "Subs", "expr": ser(o.expr), "vars": [ser(v) for v in o.variables], "point": [ser(p) for p in o.point]}
     if isinstance(o, sympy.Derivative):
-        return {"t": "Derivative", "expr": ser(o.expr), "vc": [[ser(v), int(n)] for v, n in o.variable_count]}
+        return {"t": "Derivative", "expr": ser(o.expr), "vc": [[ser(v), int(n) if isinstance(n, sympy.Integer) else ser(n)] for v, n in o.variable_count]}
     if o is sympy.true or o is sympy.false:
         return {"t": "Js", "v": bool(o)}
     if isinstance(o, Relational):
@@ -1758,11 +1851,39 @@ def ser_plot_expression(expr):
     return {"t": "JsLambda", "params": [ser(p) for p in params], "body": ser(body)}
 
 
+def callback_instructions(function):
+    import dis
+    return [i for i in dis.get_instructions(function)
+            if i.opname not in {"RESUME", "CACHE", "COPY_FREE_VARS", "PRECALL", "PUSH_NULL", "NOP"}]
+
+
+def forwarded_callback(function):
+    """A unary wrapper that only calls a public symbolic function on its argument."""
+    ops = callback_instructions(function)
+    code = function.__code__
+    if (len(ops) == 4 and ops[0].opname in ("LOAD_GLOBAL", "LOAD_DEREF")
+            and ops[1].opname == "LOAD_FAST" and ops[1].arg == 0
+            and ops[2].opname == "CALL" and ops[2].arg == 1 and ops[3].opname == "RETURN_VALUE"
+            and code.co_argcount == 1 and not code.co_kwonlyargcount and not function.__defaults__
+            and not code.co_flags & (inspect.CO_VARARGS | inspect.CO_VARKEYWORDS)):
+        bindings = inspect.getclosurevars(function)
+        name = ops[0].argval
+        target = {**bindings.globals, **bindings.nonlocals}.get(name)
+        if isinstance(target, sympy.FunctionClass) and getattr(sympy, target.__name__, None) is target:
+            return ser_lambda(function)
+    raise Unsupported("function closure")
+
+
 def ser_lambda(function):
     """A Python lambda as {"t": "JsLambda", params, body}: its body applied to dummies must be an expression."""
     code = function.__code__
     if code.co_flags & (inspect.CO_VARARGS | inspect.CO_VARKEYWORDS) or code.co_kwonlyargcount or not code.co_argcount:
         raise Unsupported("function")
+    if code.co_argcount == 1:
+        ops = callback_instructions(function)
+        if (len(ops) == 3 and ops[0].opname == "LOAD_FAST" and ops[1].opname == "LOAD_ATTR"
+                and ops[1].argval == "is_positive" and ops[2].opname == "RETURN_VALUE"):
+            return {"t": "JsPred", "attr": ops[1].argval}
     # Probing must not advance the Dummy counter that the measured computation continues to use.
     count = sympy.Dummy._count
     try:

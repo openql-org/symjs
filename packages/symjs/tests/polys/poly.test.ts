@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import * as sj from '../../src';
 import { add, factorPoly, mul, pow, roots, solve, symbols, UPoly } from '../../src';
-import { polyHooks, preprocessRootCoefficients } from '../../src/polys/poly';
+import { polyHooks, preprocessRootCoefficients, roots as radicalRoots } from '../../src/polys/poly';
 
 const { parse } = sj;
 const [x] = symbols('x');
@@ -31,12 +31,14 @@ describe('roots', () => {
     expect(roots2('a*x + b')).toEqual(['-b/a']);
     expect(roots2('3*x**4 - x**2')).toEqual(['-sqrt(3)/3', '0', '0', 'sqrt(3)/3']);
     expect(() => sj.roots(E('sin(x)'), x)).toThrow(sj.PolynomialError);
+    expect(() => roots(E('x+y'))).toThrow(sj.PolynomialError);
   });
   it('quintics without radicals', () => {
     expect(sj.roots(E('x**5 - x - 1'), x, { multiple: true, skipQuintic: true })).toEqual([]);
     // SymPy roots leaves the factor out; strict raises UnsolvableFactorError
     expect(sj.roots(E('x**5 - x - 1'), x, { multiple: true })).toEqual([]);
     expect(() => sj.roots(E('x**5 - x - 1'), x, { strict: true })).toThrow(sj.UnsolvableFactorError);
+    expect(() => radicalRoots(E('x**5-x-1'), x)).toThrow(sj.NotImplementedError);
   });
 });
 
@@ -350,6 +352,7 @@ describe('explicit root selection', () => {
   });
 
   it('rejects nonaffine scaling exponents and powers of sums', () => {
+    expect(preprocessRootCoefficients(new Map())).toBeUndefined();
     expect(preprocessRootCoefficients(new Map([[2, E('a**2')], [1, E('b')], [0, E('1')]]))).toBeUndefined();
     expect(preprocessRootCoefficients(new Map([[2, E('(a+b)**2')], [0, E('1')]]))).toBeUndefined();
   });
@@ -413,4 +416,17 @@ describe('roots leaves out the factors without roots in radicals (SymPy roots)',
     expect(roots(sj.Poly.from(sj.ex`${x}**2 - 1`, [x]), { multiple: true }).map(String)).toEqual(['-1', '1']);
     expect(() => roots(sj.Poly.from(sj.ex`${x}*${y}`, [x, y]))).toThrow(sj.PolynomialError);
   });
+});
+
+it('filters distinct nonzero roots before expanding multiplicities', () => {
+  const seen: string[] = [];
+  const accepted = sj.roots(sj.ex`x*(x-1)**2*(x+1)`, {
+    multiple: true,
+    predicate(root) {
+      seen.push(String(root));
+      return root.toNumber() > 0;
+    },
+  });
+  expect(seen.sort()).toEqual(['-1', '1']);
+  expect(accepted.map(String)).toEqual(['0', '1', '1']);
 });

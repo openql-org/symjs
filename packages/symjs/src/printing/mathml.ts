@@ -987,6 +987,16 @@ export class MathMLContentPrinter {
     /** The formatting settings for this printer. */
     readonly settings: MathMLOptions = {}) {}
   /**
+   * Builds the content MathML element tree.
+   *
+   * @param expr - The value to print.
+   * @returns The root element with its children in document order.
+   * @see SymPy `sympy.printing.mathml.MathMLContentPrinter._print`
+   */
+  print(expr: MathMLPrintable): MathMLElement {
+    return element(expr, { ...this.settings, printer: 'content' });
+  }
+  /**
    * The content MathML of the expression.
    *
    * @param expr - The value to format.
@@ -1012,6 +1022,16 @@ export class MathMLPresentationPrinter {
   constructor(
     /** The formatting settings for this printer. */
     readonly settings: MathMLOptions = {}) {}
+  /**
+   * Builds the presentation MathML element tree.
+   *
+   * @param expr - The value to print.
+   * @returns The root element with its children in document order.
+   * @see SymPy `sympy.printing.mathml.MathMLPresentationPrinter._print`
+   */
+  print(expr: MathMLPrintable): MathMLElement {
+    return element(expr, { ...this.settings, printer: 'presentation' });
+  }
   /**
    * The presentation MathML of the expression.
    *

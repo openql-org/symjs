@@ -97,5 +97,8 @@ describe('dpll', () => {
     expect(findUnitClauseIntRepr([new Set([1, 2, 3]), new Set([2, -3]), new Set([1, -2])], new Map([[1, true]]))).toEqual([2, false]);
     expect(findUnitClauseIntRepr([new Set([1, 2])], new Map([[2, false]]))).toEqual([1, true]);
     expect(findUnitClauseIntRepr([new Set([1, 2])], new Map())).toBe(sj.NoMatch);
+    const clauses = [new Set([1, 2]), new Set([-3]), new Set([4])].values();
+    expect(findUnitClauseIntRepr(clauses, new Map())).toEqual([3, false]);
+    expect(clauses.next().value).toEqual(new Set([4]));
   });
 });

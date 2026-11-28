@@ -212,6 +212,10 @@ describe('the rest of the MathML printers', () => {
     expect(mathml(r, { printer: 'presentation' }).startsWith('<mrow><mi>range</mi>')).toBe(true);
   });
   it('the printer classes', () => {
+    const content = new MathMLContentPrinter().print(x);
+    expect([content.tag, content.children]).toEqual(['ci', ['x']]);
+    const product = new MathMLPresentationPrinter({ mulSymbol: 'dot' }).print(mul(2, x));
+    expect(product.children[1]).toMatchObject({ tag: 'mo', children: ['&#xB7;'] });
     expect(new MathMLContentPrinter().doprint(x)).toBe('<ci>x</ci>');
     expect(new MathMLPresentationPrinter({ mulSymbol: 'dot' }).doprint(mul(2, x))).toBe('<mrow><mn>2</mn><mo>&#xB7;</mo><mi>x</mi></mrow>');
   });

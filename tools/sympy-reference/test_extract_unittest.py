@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 """Execution and accounting contracts of the independent unit-test extractor."""
 
+import base64
 import os
 import json
 import textwrap
@@ -23,6 +24,160 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual(audit["examined"], len(result["cases"]) + sum(audit["reasons"].values()))
         self.assertEqual(audit["categories"]["core"]["examined"], audit["examined"])
         return result
+
+    def test_reviewed_series_call_preserves_order_logarithm_and_direction(self):
+        src = "from sympy import *\ndef test_series():\n x,z=symbols('x z')\n assert log(x)._eval_nseries(x, 3, z, cdir=-1) == z\n"
+        module = "sympy.core.tests.test_fixture"
+        with patch.object(unit, "reviewed_sites", return_value={module: {4: ("Series", "private-api", True)}}):
+            events, tests, _ = unit.execute_source(src, module, "core", "test_fixture.py")
+        self.assertEqual(tests[0]["status"], "completed")
+        case, = events
+        self.assertEqual(case["fn"], ".nseries")
+        self.assertEqual([v.get("p", v.get("name")) for v in case["args"]], ["x", "0", "3"])
+        self.assertEqual((case["kwargs"]["cdir"]["p"], case["kwargs"]["logx"]["name"]), ("-1", "z"))
+
+    def test_reviewed_omission_preserves_group_and_foreign_class(self):
+        src = "from sympy import Symbol\nclass Foreign(Symbol): pass\ndef test_foreign():\n assert Foreign('a').is_real is None\n"
+        module = "sympy.core.tests.test_fixture"
+        with patch.object(unit, "reviewed_sites", return_value={module: {4: ("Foreign dispatch", "test-class", False)}}):
+            events, _, _ = unit.execute_source(src, module, "core", "test_fixture.py")
+        self.assertEqual(events[0]["detail"], "Foreign dispatch")
+        self.assertIn("reason", events[0])
+
+    def test_plot_projection_captures_constructor_and_selected_series(self):
+        import ast
+        from unittest_witnesses import plot_observation
+        for expr, expected in [("p[1].get_label(False) == 'red'", "label"),
+                               ("p[1].ranges[0][1:] == (-10, 10)", "ranges[0][1:]"),
+                               ("all(callable(t) for t in p[1].expr)", "all-callable")]:
+            result = plot_observation(ast.parse(expr, mode="eval").body)
+            self.assertEqual(result[:3], ("p", 1, expected))
+        self.assertIsNone(plot_observation(ast.parse("p[0].ranges[0] == (x,0,1) or (y,0,1)", mode="eval").body))
+
+    def test_raises_observes_the_first_throwing_operand(self):
+        corpus = self.extract("""
+            from sympy.polys.matrices import DomainMatrix
+            from sympy.polys.matrices.exceptions import DMBadInputError
+            def test_errors():
+                x = Symbol('x')
+                visits = []
+                def value():
+                    visits.append(1)
+                    return x
+                raises(AttributeError, lambda: x.missing(value()))
+                raises(TypeError, lambda: sin(value(), x).args)
+                raises(DMBadInputError, DomainMatrix.from_list_flat, [1], (2, 2), ZZ)
+                raises(TypeError, lambda: FiniteSet(*Complement(Interval(1, 3), FiniteSet(2), evaluate=False)))
+                raises(TypeError, lambda: list(eval("Integer(2)")))
+                assert visits == [1]
+        """)
+        cases = corpus["cases"]
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+        self.assertEqual([(c["fn"], c["raises"]) for c in cases], [
+            (".missing", "AttributeError"), ("sin", "TypeError"),
+            (".from_list_flat", "DMBadInputError"), ("Complement", "TypeError")])
+        self.assertTrue(cases[0]["memberLookup"])
+        self.assertEqual(cases[3]["post"], "tuple")
+        self.assertEqual(cases[3]["kwargs"]["evaluate"]["v"], False)
+
+    def test_positive_length_checks_the_original_collection(self):
+        corpus = self.extract("""
+            def test_length():
+                assert len(FiniteSet(1, 2)) > 0
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["post"], case["expected"]), ("FiniteSet", "positive-length", "True"))
+
+    def test_frame_sensitive_calls_and_reference_printing(self):
+        corpus = self.extract("""
+            def test_eval():
+                from sympy import Add as local_add
+                a = eval("local_add(2, 3)")
+                assert eval("a") == 5
+                assert 5 == eval("a")
+                with evaluate(False):
+                    expr = Add(1, I)
+                    assert Add(1, I) == expr
+                    assert Add(1, 0).args == (1, 0)
+                assert Integer(7) == 7
+        """)
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+        self.assertEqual(corpus["cases"][-1]["expected"], "7")
+
+    def test_exhaustive_predicates_keep_exact_observed_inputs(self):
+        corpus = self.extract("""
+            from sympy.ntheory.primetest import is_euler_pseudoprime
+            def test_sweep():
+                primes = {3, 65537}
+                for n in [0, 3, 8, 65537, 3]:
+                    assert (n in primes) == isprime(n)
+                for p, a in [(5, 2), (13, 1)]:
+                    assert is_euler_pseudoprime(p, a)
+        """)
+        calls = set()
+        for c in corpus["cases"]:
+            sweep = c["integerInputs"]
+            prefix = tuple(int(arg["p"]) for arg in c["args"][:-1])
+            for byte, mask in enumerate(base64.b64decode(sweep["bits"])):
+                for bit in range(8):
+                    if mask & (1 << bit):
+                        calls.add((c["fn"], (*prefix, sweep["start"] + 8 * byte + bit), c["expected"]))
+        self.assertEqual(calls, {
+            ("isprime", (0,), "False"), ("isprime", (8,), "False"),
+            ("isprime", (3,), "True"), ("isprime", (65537,), "True"),
+            ("is_euler_pseudoprime", (5, 2), "True"), ("is_euler_pseudoprime", (13, 1), "True")})
+        self.assertEqual(corpus["extraction"]["reasons"], {"duplicate": 1})
+
+    def test_large_sparse_arrays_preserve_shape_entries_and_mutation(self):
+        corpus = self.extract("""
+            def test_sparse():
+                a = MutableSparseNDimArray({40001: 3}, (10000, 20000))
+                b = MutableSparseNDimArray({40001: 3}, (10000, 20000))
+                assert 2*a == MutableSparseNDimArray({40001: 6}, (10000, 20000))
+                a[2, 1] = 1
+                assert a != b
+                assert len(a._sparse_array) == 1
+        """)
+        product, changed, storage = corpus["cases"]
+        self.assertEqual(product["sparseExpected"]["shape"], [10000, 20000])
+        self.assertEqual(product["sparseExpected"]["entries"], [[40001, {"t": "Rational", "p": "6", "q": "1", "py": True}]])
+        self.assertEqual(changed["fn"], ".__ne__")
+        self.assertEqual(changed["self"]["entries"][0][1]["p"], "1")
+        self.assertEqual(storage["post"], "len")
+
+    def test_fourier_serialization_preserves_bound_formulas_without_truncation(self):
+        import sympy
+        from sympy.series.fourier import FourierSeries
+        x, k = sympy.symbols("x k")
+        series = sympy.fourier_series(x, (x, -sympy.pi, sympy.pi))
+        zero = sympy.SeqFormula(0, (k, 1, sympy.oo))
+        with patch.object(FourierSeries, "truncate", side_effect=AssertionError):
+            self.assertEqual(unit.extract.ser(series)["t"], "FourierSeries")
+            explicit = unit.extract.ser(FourierSeries(x, series.args[1], (0, zero, zero)))
+            self.assertEqual(explicit["coefficients"][1:], [unit.extract.ser(zero)] * 2)
+            self.assertNotEqual(explicit, unit.extract.ser(series))
+
+    def test_unreached_helpers_branches_and_fixture_binding(self):
+        corpus = self.extract("""
+            import pytest
+            @slow
+            def test_slow():
+                def helper():
+                    assert Integer(1) == 1
+                helper()
+            def test_branch():
+                if False:
+                    assert Integer(2) == 2
+            @pytest.mark.parametrize('value', [1])
+            def test_error(value):
+                raise TypeError('inside the test')
+                assert Integer(3) == 3
+            def test_fixture(missing):
+                assert Integer(4) == 4
+        """)
+        self.assertEqual([(e["reason"], e["detail"]) for e in corpus["extraction"]["omitted"]], [
+            ("not-executed", "body of if at line 11 (False)"),
+            ("test-exception:TypeError", "inside the test"), ("requires-fixture", "missing a required argument: 'missing'")])
 
     def test_a_helper_returning_one_call_is_recorded_as_that_call(self):
         import linecache
@@ -50,6 +205,112 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual([(c["fn"], c["kwargs"]) for c in cases], [("pretty", {"use_unicode": {"t": "Js", "v": True}, "wrap_line": {"t": "Js", "v": False}})])
         self.assertEqual([e["reason"] for e in events if "reason" in e], ["not-exported-api"])
 
+    def test_not_exported_detail_follows_the_called_object(self):
+        corpus = self.extract("""
+            def test_aliases():
+                alias = hash
+                assert alias(3) == 3
+                def mmrv(x):
+                    return x
+                assert mmrv(2) == 2
+        """)
+        self.assertEqual([(o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            ("not-exported-api", "builtins.hash"),
+            ("not-exported-api", "sympy.core.tests.test_fixture.test_aliases.<locals>.mmrv"),
+        ])
+
+    def test_internal_calls_preserve_the_receiver_projection_and_precision(self):
+        corpus = self.extract("""
+            from sympy.polys.dispersion import dispersionset
+            from sympy.polys.domains.tests.test_domains import unify
+            from sympy.series.tests.test_gruntz import mmrv
+            def test_calls():
+                x = Symbol("x")
+                assert unify(ZZ, QQ) == QQ
+                assert sorted(dispersionset(Poly(x**2 - 9, x))) == [0, 6]
+                assert mmrv(x, x) == {x}
+                same = Basic.is_same
+                assert not same(Basic(1.0), Basic(Float(1)))
+        """)
+        domain, dispersion, mrv = corpus["cases"]
+        self.assertEqual((domain["fn"], domain["self"]["name"], domain["args"][0]["name"]), (".unify", "ZZ", "QQ"))
+        self.assertEqual((dispersion["fn"], dispersion["post"], dispersion["args"][0]["t"]), ("dispersionset", "sorted", "Poly"))
+        self.assertEqual(mrv["fn"], "mmrv")
+        self.assertEqual([o["detail"] for o in corpus["extraction"]["omitted"]], ["sympy.core.basic.Basic.is_same"])
+
+    def test_dummy_comparison_retains_the_solver_call(self):
+        corpus = self.extract("""
+            from sympy.solvers.tests.test_solveset import dumeq
+            def test_solver():
+                x = Symbol("x")
+                assert dumeq(solveset(x - 2, x), FiniteSet(2))
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["op"]), ("solveset", "truthy"))
+        self.assertEqual(case["dummyComparison"]["t"], "FiniteSet")
+
+    def test_fact_helper_preserves_the_original_compiled_rules(self):
+        source = textwrap.dedent('''
+            from sympy.core.facts import FactRules, FactKB
+            def test_FactRules_deduce():
+                f = FactRules(['p -> q'])
+                def D(facts):
+                    kb = FactKB(f)
+                    kb.deduce_all_facts(facts)
+                    return kb
+                assert D({'p': True}) == {'p': True, 'q': True}
+                f.full_implications['p', True] = set()
+                assert D({'p': True}) == {'p': True}
+        ''')
+        events, _, _ = unit.execute_source(source, "sympy.core.tests.test_facts", "core", "test_fixture.py", 2)
+        first, changed = events
+        self.assertEqual((first["fn"], first["args"][0]), ("deduce_facts", {"t": "Str", "v": "p -> q"}))
+        self.assertEqual((changed["reason"], changed["detail"]),
+                         ("not-exported-api", "sympy.core.tests.test_facts.test_FactRules_deduce.<locals>.D"))
+
+    def test_rewrite_closures_keep_patterns_variables_and_assumptions(self):
+        corpus = self.extract("""
+            from sympy.unify.rewrite import rewriterule
+            def test_rewrite():
+                x, y = symbols('x y')
+                rule = rewriterule(x**2, x**3, [x])
+                assert list(rule(y**2)) == [y**3]
+                conditional = rewriterule(x, x + 1, [x], lambda t: t > 2)
+                assert list(conditional(1)) == []
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["post"]), ("apply_rewriterule", "list"))
+        self.assertEqual([a["t"] for a in case["args"]], ["Pow", "Pow", "Tuple", "Js", "Pow"])
+        omitted, = corpus["extraction"]["omitted"]
+        self.assertEqual(omitted["detail"], "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl")
+
+    def test_unsupported_member_receiver_retains_its_origin(self):
+        corpus = self.extract("""
+            from sympy.combinatorics import Permutation
+            def test_custom():
+                class CustomPermutation(Permutation):
+                    pass
+                rmul = Permutation.rmul
+                p = CustomPermutation([1, 0])
+                assert rmul(p, p) == p**2
+        """)
+        self.assertEqual(corpus["cases"], [])
+        omitted, = corpus["extraction"]["omitted"]
+        self.assertEqual((omitted["reason"], omitted["detail"]), ("not-exported-api", "sympy.combinatorics.permutations.Permutation.rmul"))
+
+    def test_parser_helper_preserves_the_default_tokenizer_across_calls(self):
+        from sympy.parsing.mathematica import MathematicaParser
+        parser = MathematicaParser()
+        def make_chain(parser):
+            return lambda expr: parser._from_tokens_to_fullformlist(parser._from_mathematica_to_tokens(expr))
+        chain = make_chain(parser)
+        origin = "sympy.parsing.tests.test_mathematica.test_parser_mathematica_tokenizer.<locals>.chain"
+        self.assertEqual(unit.replay_name(chain, origin, ("x",), {}), "mathematica_tokenizer_chain")
+        chain("x")
+        self.assertEqual(unit.replay_name(chain, origin, ("x",), {}), "mathematica_tokenizer_chain")
+        parser.translations = {}
+        self.assertIsNone(unit.replay_name(chain, origin, ("x",), {}))
+
     def test_membership_and_singleton_identity_are_recorded(self):
         corpus = self.extract('''
             def test_f():
@@ -60,6 +321,128 @@ class UnitTestExtractorTests(unittest.TestCase):
         ''')
         self.assertEqual([(c["src"], c["op"]) for c in corpus["cases"]],
                          [("assert x in S.Reals", "truthy"), ("assert (x - x) is S.Zero", "=="), ("assert oo - oo is S.NaN", "==")])
+
+    def test_chains_preserve_single_evaluation_short_circuit_and_call_provenance(self):
+        corpus = self.extract('''
+            calls = []
+            def middle():
+                calls.append(1)
+                return 2
+            def test_chain():
+                assert Integer(1) < Integer(middle()) < Integer(3)
+                assert Integer(2) == Integer(middle()) != Integer(3)
+                assert Integer(2) < Integer(1) < Integer(middle())
+        ''')
+        self.assertEqual([c["fn"] for c in corpus["cases"]], [".__lt__", ".__lt__", "Integer", "Integer"])
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"test-exception:AssertionError": 1})
+        # If a middle operand runs twice or the tail after a failure runs, the final check fails.
+        corpus = self.extract('''
+            def test_counts():
+                calls = []
+                def next_value():
+                    calls.append(1)
+                    return len(calls)
+                assert Integer(0) < Integer(next_value()) < Integer(2)
+                try:
+                    assert Integer(2) < Integer(1) < Integer(next_value())
+                except AssertionError:
+                    pass
+                assert Integer(len(calls)) == 1
+        ''')
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+
+    def test_bounds_replay_the_bound_producer_and_exclude_a_sampled_coordinate(self):
+        corpus = self.extract('''
+            def test_bounds():
+                n = Integer(2)
+                assert 1 < n <= 3
+                segment = Segment(Point(0, 0), Point(2, 2))
+                point = segment.random_point()
+                assert 0 <= point.x <= 2
+        ''')
+        self.assertEqual([(c["fn"], c["orderRelation"], c["orderBound"]["p"])
+                          for c in corpus["cases"]],
+                         [("Integer", "__gt__", "1"), ("Integer", "__le__", "3")])
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"],
+                         {"computed-coordinate-bounds": 2})
+
+    def test_chained_membership_replays_the_middle_call(self):
+        corpus = self.extract('''
+            def test_members():
+                assert Integer(1) == Integer(1) in (S.Zero, S.One)
+        ''')
+        equality, membership = corpus["cases"]
+        self.assertEqual((equality["fn"], membership["fn"]), ("Integer", "Integer"))
+        self.assertEqual([option["p"] for option in membership["memberChoices"]], ["0", "1"])
+
+    def test_kind_and_reference_identity_have_distinct_replay_contracts(self):
+        corpus = self.extract('''
+            from sympy.core.kind import NumberKind
+            def test_identity():
+                x = Symbol('x')
+                a = MatrixSymbol('A', 2, 2)
+                assert x.kind is NumberKind
+                assert Trace(a).arg is a
+                assert Float(0)**2 is not S.Zero
+                assert float('-inf') is not float('-inf')
+        ''')
+        kind, arg, zero = corpus["cases"]
+        self.assertEqual((kind["op"], kind["expected"]), ("==", "NumberKind"))
+        self.assertEqual((arg["op"], arg["identityInput"]), ("is", ["self", 0]))
+        self.assertEqual((zero["op"], zero["singleton"]), ("is not", "Zero"))
+
+    def test_group_cache_compares_both_calls_and_preserves_generator_order(self):
+        corpus = self.extract('''
+            from sympy.combinatorics.free_groups import free_group
+            def test_groups():
+                assert free_group("a,b")[0] is free_group("a,b")[0]
+                assert free_group("a,b")[0] is not free_group("b,a")[0]
+        ''')
+        same, different = corpus["cases"]
+        self.assertEqual((same["fn"], same["pick"]), ("free_group", 0))
+        self.assertEqual(same["args"], same["identityCall"]["args"])
+        self.assertNotEqual(different["args"], different["identityCall"]["args"])
+
+    def test_structural_reference_and_sized_truth(self):
+        corpus = self.extract('''
+            from sympy.combinatorics import Subset
+            from sympy.ntheory.ecm import Point
+            def test_values():
+                assert Subset([1], [1, 2]).next_binary() == Subset([1, 2], [1, 2])
+                p = Point(10, 17, 3, 101)
+                assert p.double() == p.double()
+                assert Tuple(3)
+                assert not Matrix([])
+                assert not Float(0)
+        ''')
+        subset, point, *truths = corpus["cases"]
+        self.assertEqual(subset["comparisonTree"]["cls"], "Subset")
+        self.assertEqual(point["comparisonTree"]["t"], "ECMPoint")
+        self.assertNotIn("0x", str(corpus["cases"]))
+        self.assertEqual([c["truthTest"] for c in truths], ["length", "length", "number"])
+
+    def test_direct_raises_and_unsupported_assignment_details(self):
+        corpus = self.extract('''
+            from sympy.polys.matrices import DomainMatrix
+            from sympy.polys.matrices.exceptions import DMBadInputError
+            def test_forms():
+                raises(DMBadInputError, DomainMatrix.from_list_flat, [ZZ(1)], (2, 3), ZZ)
+                with raises(TypeError):
+                    ImmutableMatrix([[1]])[0, 0] = 2
+        ''')
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["self"]["name"], case["raises"]),
+                         (".from_list_flat", "DomainMatrix", "DMBadInputError"))
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-raises"], {"assignment:Subscript": 1})
+
+    def test_symbolic_orders_empty_cycles_and_large_integers_are_lossless(self):
+        import sympy
+        from sympy.combinatorics import Cycle
+        x, n = sympy.symbols("x n")
+        tree = unit.extract.ser(sympy.Derivative(x, (x, n)))
+        self.assertEqual(tree["vc"][0][1], unit.extract.ser(n))
+        self.assertEqual(unit.extract.ser(Cycle()), {"t": "Cycle", "cycles": [], "size": 0})
+        self.assertEqual(unit.extract.ser(10**5000)["p"], "1" + "0" * 5000)
 
     def test_tensor_state_is_captured_before_mutation(self):
         corpus = self.extract('''
@@ -335,8 +718,8 @@ def test_print():
                     assert Integer(3) == 3
         ''')
         self.assertEqual(corpus['extraction']['reasons'], {
-            'non-call-expression': 1, 'unsupported-assertion': 1,
-            'python-runtime-api': 2, 'non-boolean-assertion': 1, 'not-executed': 1})
+            'non-call-expression': 1, 'python-runtime-api': 4, 'not-executed': 1})
+        self.assertEqual(corpus["cases"][0]["truthTest"], "length")
 
     def test_bound_names_projections_and_split_assertions(self):
         corpus = self.extract('''
@@ -370,15 +753,15 @@ def test_print():
                 assert Lambda(x, f(x))(1) == 2
         ''')
         cases = corpus['cases']
-        self.assertEqual(cases[0]['test'], '_test_disabled')
-        self.assertEqual([(c['fn'], c.get('pick'), c.get('post')) for c in cases[1:]], [
+        self.assertEqual(corpus["extraction"]["testStatuses"]["not-collected"], 1)
+        self.assertEqual([(c['fn'], c.get('pick'), c.get('post')) for c in cases], [
             ('div', 0, None), ('.all_coeffs', None, 'str-items'), ('Tuple', None, 'len'), ('Tuple', None, 'list'),
             ('Integer', None, 'str'), ('Integer', None, 'repr'), ('expand', None, None), ('Integer', None, None), ('Integer', None, None),
             ('Integer', None, None), ('Integer', None, None), ('.__getitem__', None, None), ('.__call__', None, None)])
-        self.assertEqual(cases[2]['expected'], "['1']")
-        self.assertTrue(cases[5]['text'])
+        self.assertEqual(cases[1]['expected'], "['1']")
+        self.assertTrue(cases[4]['text'])
         self.assertEqual(cases[-2]['args'][0]['t'], 'Slice')
-        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 2, 'python-runtime-api': 4})
+        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 2, 'not-collected': 1, 'python-runtime-api': 4})
 
     def test_str_and_repr_are_replayed_as_printed_text(self):
         corpus = self.extract('''
@@ -472,9 +855,123 @@ def test_print():
             def test_after():
                 assert Integer(2) == 2
         ''', timeout=0.05)
-        self.assertEqual(len(corpus['cases']), 1)
-        self.assertEqual(corpus['extraction']['reasons'], {'marked-xfail': 1, 'marked-slow': 1, 'marked-skip': 1,
+        self.assertEqual([c["test"] for c in corpus["cases"]], ["test_slow", "test_after"])
+        self.assertEqual(corpus['extraction']['reasons'], {'reference-assertion-failed': 1, 'marked-skip': 1,
                                                          'optional-dependency': 1, 'test-timeout': 1})
+
+    def test_marked_cases_keep_oracle_and_composed_calls(self):
+        corpus = self.extract("""
+            from sympy.testing.pytest import tooslow
+            @XFAIL
+            def test_membership():
+                assert S.Reals not in PowerSet(FiniteSet(1)).rewrite(FiniteSet)
+            @slow
+            @tooslow
+            def test_both():
+                raise RuntimeError('must stay skipped')
+                assert Integer(0) == 0
+        """)
+        case, = corpus["cases"]
+        self.assertTrue(case["xfail"])
+        self.assertNotIn("referenceFailed", case)
+        self.assertEqual((case["fn"], case["op"], case["expected"]), ("PowerSet", "falsy", "False"))
+        self.assertEqual([s["fn"] for s in case["resultOperations"]], [".rewrite", ".__contains__"])
+        self.assertEqual(corpus["extraction"]["reasons"], {"marked-tooslow": 1})
+
+    def test_failed_expectations_require_qualification(self):
+        with patch.dict(unit.QUALIFIED, {"sympy.core.tests.test_fixture": {7}}):
+            corpus = self.extract("""
+                @XFAIL
+                def test_assumptions():
+                    assert (Symbol("x", integer=True)*Symbol("x", integer=True)**2).is_integer is True
+                    assert ask(Q.positive(acos(Symbol("x"))), Q.zero(Symbol("x"))) is True
+                    assert Integer(1) == 2
+            """)
+        self.assertEqual([(c["expected"], c.get("referenceFailed", False)) for c in corpus["cases"]],
+                         [("True", False), ("True", True)])
+        self.assertEqual(corpus["extraction"]["reasons"], {"reference-assertion-failed": 1})
+
+    def test_marked_parameter_rows_and_callback_state(self):
+        corpus = self.extract("""
+            import pytest
+            @pytest.mark.parametrize("value", [
+                pytest.param(1, marks=pytest.mark.xfail),
+                pytest.param(2, marks=pytest.mark.xfail(False)),
+                pytest.param(3, marks=pytest.mark.xfail(run=False)),
+                pytest.param(4, marks=[pytest.mark.xfail, pytest.mark.tooslow])
+            ])
+            def test_rows(value):
+                assert Integer(value) == value
+            @slow
+            def test_callback():
+                values = []
+                def visit(x):
+                    values.append(x)
+                    return x
+                assert Matrix([[1, 2]]).applyfunc(visit) == Matrix([[1, 2]])
+                assert len(values) == 2
+            @slow
+            def test_custom():
+                class Positive(Symbol):
+                    is_positive = True
+                assert simplify(Positive("x")) == Positive("x")
+        """)
+        audit = corpus["extraction"]
+        self.assertEqual(audit["xfailCases"], 1)
+        self.assertEqual(audit["referenceFailures"], 0)
+        self.assertEqual([c.get("xfail", False) for c in corpus["cases"] if c["test"] == "test_rows"], [True, False])
+        self.assertEqual(audit["testStatuses"]["marked-tooslow"], 1)
+        self.assertEqual(audit["testStatuses"]["marked-xfail-no-run"], 1)
+        self.assertTrue(any("Python callback" in o.get("detail", "") for o in audit["omitted"]))
+        self.assertFalse(any(c["test"] == "test_custom" for c in corpus["cases"]))
+
+    def test_marked_projection_uses_the_bound_solver_call(self):
+        corpus = self.extract("""
+            @slow
+            def test_system():
+                x = Symbol("x")
+                roots = solve(x**2 - 1, x)
+                assert roots[0] == -1
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["expected"]), ("solve", "-1"))
+        self.assertEqual([s["fn"] for s in case["resultOperations"]], [".__getitem__"])
+
+    def test_projection_of_unpacked_approximation_keeps_precision(self):
+        corpus = self.extract("""
+            @slow
+            def test_roots():
+                x = Symbol("x")
+                re, im = rootof(x**3 + x + 3, 1).evalf(n=20).as_real_imag()
+                assert re.epsilon_eq(Float("0.60670583138111481707"))
+        """)
+        case, = corpus["cases"]
+        self.assertEqual(case["fn"], "rootof")
+        self.assertTrue(case["slow"])
+        steps = case["resultOperations"]
+        self.assertEqual([s["fn"] for s in steps], [".evalf", ".as_real_imag", ".epsilon_eq"])
+        self.assertEqual(steps[0]["kwargs"]["n"]["p"], "20")
+        self.assertEqual(steps[-1]["pick"], 0)
+
+    def test_coset_mutations_apply_to_the_enumerated_group(self):
+        corpus = self.extract("""
+            from sympy.combinatorics.coset_table import coset_enumeration_c
+            from sympy.combinatorics.free_groups import free_group
+            from sympy.combinatorics.fp_groups import FpGroup
+            @slow
+            def test_coset_enumeration():
+                F, x, y = free_group("x,y")
+                G = FpGroup(F, [x**3, y**3, x**-1*y**-1*x*y])
+                C_c = coset_enumeration_c(G, [x])
+                C_c.compress()
+                C_c.standardize()
+                assert C_c.table == [[0, 0, 1, 2], [1, 1, 2, 0], [2, 2, 0, 1]]
+        """)
+        case, = corpus["cases"]
+        self.assertEqual(case["fn"], "coset_enumeration_c")
+        self.assertEqual(case["cosetResult"], "table")
+        self.assertEqual(case["cosetSteps"], ["compress", "standardize"])
+        self.assertNotIn("self", case)
 
     def test_optional_imports_reached_indirectly_are_blocked(self):
         corpus = self.extract('''
@@ -531,6 +1028,38 @@ def test_print():
         self.assertEqual([x['p'] for x in observed['args'][0]['items']], ['1', '2', '3'])
         self.assertEqual([x['p'] for x in count['kwargs']['m']['items']], ['0', '1', '2', '3'])
         self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'], {'builtin:next': 2})
+
+    def test_take_records_only_requested_items_and_keeps_the_live_cursor(self):
+        corpus = self.extract('''
+            from itertools import count
+            from sympy.utilities.iterables import take
+            def test_take():
+                stream = count(7)
+                assert take(stream, 2) == [7, 8]
+                assert take(stream, 0) == []
+                assert take(stream, 1) == [9]
+                assert take(iter([3]), 2) == [3]
+        ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+        trees = [c['args'][0] for c in corpus['cases']]
+        self.assertEqual([t['t'] for t in trees], ['Iterator'] * 4)
+        self.assertEqual([[v['p'] for v in t['items']] for t in trees], [['7', '8'], [], ['9'], ['3']])
+        self.assertEqual([t.get('prefix', False) for t in trees], [True, True, True, False])
+
+    def test_short_circuit_clause_lookup_preserves_the_unread_tail(self):
+        corpus = self.extract('''
+            from sympy.logic.algorithms.dpll import find_unit_clause_int_repr
+            def test_clauses():
+                clauses = map(set, [[2, 3], [-1], [4]])
+                assert find_unit_clause_int_repr(clauses, {}) == (1, False)
+                assert next(clauses) == {4}
+        ''')
+        case, = corpus['cases']
+        stream = case['args'][0]
+        self.assertTrue(stream['prefix'])
+        self.assertEqual(len(stream['items']), 2)
+        self.assertEqual(stream['items'][1], unit.extract.ser({-1}))
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
 
     def test_public_call_projections_and_local_bindings(self):
         corpus = self.extract('''

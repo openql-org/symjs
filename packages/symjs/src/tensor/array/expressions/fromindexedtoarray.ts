@@ -116,12 +116,27 @@ function parseIndexed(expr: Expr, ranges: readonly IndexRange[] = []): IndexedRe
  * convertIndexedToArray(M.at(ex`i`, ex`i`)); // => ArrayDiagonal(M, (0, 1))
  * ```
  */
-export function convertIndexedToArray(expr: Expr, firstIndices: readonly Expr[] = []): Expr {
+export function convertIndexedToArray(expr: Expr, firstIndices?: readonly Expr[]): Expr;
+/**
+ * Converts indexed notation and exposes the coordinates of the resulting axes.
+ *
+ * @param expr - Indexed expression to convert.
+ * @param options - Requests the expression together with its inferred indices.
+ * @returns The array expression and its ordered index labels, including fixed coordinates.
+ * @see SymPy `sympy.tensor.array.expressions.from_indexed_to_array._convert_indexed_to_array`
+ */
+export function convertIndexedToArray(expr: Expr, options: { returnIndices: true }): IndexedResult;
+export function convertIndexedToArray(expr: Expr, options: readonly Expr[] | { returnIndices: true } = []): Expr | IndexedResult {
+  const firstIndices = 'returnIndices' in options ? [] : options;
   if (new Set(firstIndices.map((i) => i.key)).size !== firstIndices.length) throw new RangeError('free indices cannot be repeated');
-  if (hasShiftedIndices(expr)) return expr;
+  if (hasShiftedIndices(expr)) {
+    if ('returnIndices' in options) throw new NotImplementedError('cannot infer array axes for shifted indices');
+    return expr;
+  }
   const ranges = new Map<string, IndexRange>();
   inferRanges(expr, ranges);
   const result = repeatedIndices(parseIndexed(expr, [...ranges.values()]));
+  if ('returnIndices' in options) return result;
   if (result.indices.some((i) => i instanceof Rational)) return new ArrayElement(result.expression, result.indices);
   return align(result, firstIndices).expression;
 }

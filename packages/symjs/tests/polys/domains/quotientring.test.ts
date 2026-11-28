@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 import { expect, it } from 'vitest';
-import { QQ, PolynomialRingBase, QuotientRing } from '../../../src/polys';
+import { QQ, PolynomialRingBase, QuotientRing, QuotientRingElement } from '../../../src/polys';
 import { Sym, parse as p, str } from '../../../src/core';
 import { at } from '../../../src/core/guard';
 import { NotImplementedError } from '../../../src/core/errors';
@@ -35,4 +35,12 @@ it('preserves fractional cosets over local orders and reconstructs module coordi
   expect(F.submodule([x]).contains([p('x/(1+y)')])).toBe(true);
   expect(C.fromSympy(p('x*x/(1+y)')).key).toBe(p('0').key);
   expect(L.quotientRing([]).fromSympy(a).key).toBe(L.fromSympy(a).key);
+});
+
+it('retains the defining ideal when constructing a residue from a polynomial', () => {
+  const ring = QQ.oldPolyRing(x).quotientRing([p('x**2 + 1')]);
+  const residue = new QuotientRingElement(ring, p('x**2 + x'));
+  expect(residue.ring).toBe(ring);
+  expect(residue.data.equals(p('x - 1'))).toBe(true);
+  expect(String(residue)).toBe('x - 1 + <x**2 + 1>');
 });

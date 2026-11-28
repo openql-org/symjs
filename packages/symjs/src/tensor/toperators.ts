@@ -6,18 +6,36 @@ import { callableClass } from '../core/callable';
 import { NotImplementedError } from '../core/errors';
 import type { ExprMap } from '../core/exprmap';
 import { at, cast, first } from '../core/guard';
-import { S, Sym } from '../core/nodes';
+import { Float, Rational, S, Sym } from '../core/nodes';
 import type { Expr, ExprLike } from '../core/nodes';
 import { mul, pow, splitCoeff, sympify } from '../core/ops';
 import { diff } from '../calculus/diff';
 import { PREC, precedence } from '../printing/str';
 import { NDimArray, ImmutableDenseNDimArray, deriveByArray } from './ndimarray';
 import { permutedims, tensorcontraction } from './arrayop';
-import { TensExpr, Tensor, contractIndices } from './tensor';
-import type { TensorHeadNode, TensorIndexNode } from './tensor';
+import { TensAdd, TensExpr, TensMul, Tensor, TensorIndexNode, contractIndices, tensAdd, tensMul } from './tensor';
+import type { TensorHeadNode } from './tensor';
 
 function mirror(expr: Expr): Expr {
   return expr instanceof Tensor ? expr.replaceIndices(new Map(expr.getFreeIndices().map((i) => [i.key, i.neg()]))) : expr;
+}
+
+function tensorDerivative(expr: Expr, variable: Expr): Expr {
+  if (expr instanceof TensAdd) return tensAdd(...expr.args.map(term => tensorDerivative(term, variable)));
+  if (expr instanceof TensMul) {
+    return tensAdd(...expr.args.map((factor, i) =>
+      tensMul(...expr.args.slice(0, i), tensorDerivative(factor, variable), ...expr.args.slice(i + 1))));
+  }
+  if (!(variable instanceof Tensor)) return expr instanceof Tensor ? S.Zero : diff(expr, variable);
+  if (!(expr instanceof Tensor) || !expr.head.equals(variable.head)) return S.Zero;
+  const indices = expr.getFreeIndices(), variables = variable.getFreeIndices();
+  return tensMul(...indices.slice(0, variables.length).map((index, i) => {
+    const other = at(variables, i), type = index.tensorIndexType;
+    if (!type.equals(other.tensorIndexType)) throw new RangeError('incompatible index types');
+    if (index.isUp === other.isUp) return type.delta.at(index, other.neg());
+    const dummy = new TensorIndexNode(`d_${i}`, type, index.isUp);
+    return tensMul(type.metric.at(index, dummy), type.delta.at(dummy.neg(), other.neg()));
+  }));
 }
 
 /**
@@ -129,6 +147,35 @@ export class PartialDerivativeNode extends TensExpr {
    * @see SymPy `sympy.tensor.toperators.PartialDerivative.doit`
    */
   doit(): PartialDerivativeNode { return this.doitShallow(); }
+  /**
+   * Distributes the derivative over tensor sums and products, retaining unevaluated partials.
+   *
+   * @returns The expanded tensor expression.
+   * @see SymPy `sympy.tensor.toperators.PartialDerivative._expand_partial_derivative`
+   */
+  expandPartialDerivative(): Expr {
+    const expr = this.expr, variables = this.variables;
+    if (!expr.freeSymbols().size) return S.Zero;
+    if (expr instanceof TensAdd) {
+      return tensAdd(...expr.args.map(term => new PartialDerivativeNode(term, ...variables).expandPartialDerivative()));
+    }
+    if (!(expr instanceof TensMul)) return this;
+    if (variables.length !== 1) {
+      return variables.reduce<Expr>((term, v) => new PartialDerivativeNode(term, v).expandPartialDerivative(), expr);
+    }
+    const terms = expr.args.flatMap((factor, i) => factor instanceof Rational || factor instanceof Float ? [] :
+      [tensMul(...expr.args.slice(0, i), new PartialDerivativeNode(factor, ...variables).expandPartialDerivative(), ...expr.args.slice(i + 1))]);
+    return tensAdd(...terms);
+  }
+  /**
+   * Differentiates in variable order using the index metric and Kronecker delta for tensor components.
+   *
+   * @returns The evaluated derivative.
+   * @see SymPy `sympy.tensor.toperators.PartialDerivative._perform_derivative`
+   */
+  performDerivative(): Expr {
+    return this.variables.reduce(tensorDerivative, this.expr);
+  }
   /**
    * Canonicalizes tensor products under index symmetries using the Butler–Portugal algorithm.
    *
