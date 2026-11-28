@@ -46,6 +46,7 @@ from sympy.ntheory.primetest import is_euler_pseudoprime
 from sympy.tensor.array import SparseNDimArray
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
+import runtime_observations as runtime
 
 
 OPTIONAL = {"numpy", "scipy", "gmpy", "gmpy2", "flint", "matplotlib", "hypothesis",
@@ -241,25 +242,56 @@ def slice_call(node):
     return ast.Call(ast.Name("slice", ast.Load()), parts, [])
 
 
+OUT_OF_SCOPE = {
+    "minidom object properties", "CPython metadata, numeric ABCs and caches", "Parser transformation registry",
+    "Host scalar/container classes", "Lazy imports and tracing", "Worker-thread isolation", "Default object truth",
+    "Comparator self-tests", "Internal Meijer rewrite oracle",
+}
+TEST_UTILITY_GROUPS = {
+    "Comparator self-tests", "Internal Meijer rewrite oracle", "Numerical identities",
+    "Hypergeometric operators and plans", "Approximate geometry, integrals and solutions",
+    "Meijer antiderivative", "Associated Legendre reference values",
+}
+
+
 class Instrument(ast.NodeTransformer):
     """Wrap only the measured expression, leaving Python evaluation/control flow intact."""
 
-    def __init__(self, source):
-        self.source = source
+    def __init__(self, source, module=None):
+        self.module = module
+        self.source_lines = source.encode().splitlines(keepends=True)
         self.sites = []
         self.owner = "<module>"
         # Names that assertions of the current function read: only their assignments are bound.
         self.asserted = set()
+        self.numeric_names = set()
 
     def site(self, node):
         index = len(self.sites)
-        self.sites.append({"line": node.lineno, "src": ast.get_source_segment(self.source, node),
+        lines = self.source_lines[node.lineno - 1:node.end_lineno]
+        lines[-1] = lines[-1][:node.end_col_offset]
+        lines[0] = lines[0][node.col_offset:]
+        self.sites.append({"line": node.lineno, "src": b"".join(lines).decode(),
                            "owner": self.owner})
         return ast.Constant(index)
 
     def visit_FunctionDef(self, node):
-        before, asserted = self.owner, self.asserted
+        before, asserted, before_names = self.owner, self.asserted, self.numeric_names
         self.owner = node.name
+        groups = {runtime_groups().get((self.module, n.lineno)) for n in ast.walk(node) if isinstance(n, ast.Assert)}
+        self.numeric_names = set()
+        if groups.intersection(TEST_UTILITY_GROUPS - OUT_OF_SCOPE):
+            names = {"s", "ops", "h2", "integral", "pdf01", "cdf01", "sol_linsolve", "f_apart", "ret", "e1", "dp", "dr", "sympy_result_integer", "sympy_result_complex"}
+            if self.module == "sympy.geometry.tests.test_polygon":
+                names.add("r")
+            if self.module == "sympy.integrals.tests.test_integrals":
+                names.add("g")
+            if self.module == "sympy.simplify.tests.test_hyperexpand":
+                names.add("h")
+            assignments = {n.targets[0].id for n in ast.walk(node) if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
+            self.numeric_names = names & assignments
+            if self.module == "sympy.simplify.tests.test_hyperexpand" and node.name == "test_reduction_operators":
+                self.numeric_names.add("ops")
         self.asserted = {name for child in ast.walk(node) if isinstance(child, ast.Assert)
                          for name in asserted_names(child.test)}
         # Follow local aliases back to the assignment that produced their value.
@@ -269,10 +301,12 @@ class Instrument(ast.NodeTransformer):
         while extra := {source for target, source in aliases if target in self.asserted} - self.asserted:
             self.asserted.update(extra)
         self.generic_visit(node)
-        self.owner, self.asserted = before, asserted
+        self.owner, self.asserted, self.numeric_names = before, asserted, before_names
         return node
 
     def measured(self, node, site):
+        if self.ddm_indices(node):
+            return call_hook("ddm_read", site, node.value.value, node.value.slice, node.slice)
         if isinstance(node, ast.NamedExpr):
             value = self.measured(node.value, site)
             if value is not None:
@@ -314,6 +348,39 @@ class Instrument(ast.NodeTransformer):
         return ast.copy_location(ast.Call(prepared, value.args, value.keywords), value)
 
     def visit_Assign(self, node):
+        value = node.value
+        if ("ops" in self.numeric_names and isinstance(node.targets[0], ast.Tuple)
+                and isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "reduce_order"):
+            bind = call_hook("numeric_bind", ast.Constant("ops"), ast.Constant(ast.unparse(value) + "[1]"),
+                             ast.Call(ast.Name("locals", ast.Load()), [], []), ast.Call(ast.Name("globals", ast.Load()), [], []),
+                             ast.Constant(tuple(sorted(self.numeric_names))))
+            return [ast.copy_location(ast.Expr(bind), node), self.assigned(node)]
+        if (len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) and node.targets[0].id in self.numeric_names):
+            label = node.targets[0].id
+            bind = call_hook("numeric_bind", ast.Constant(label), ast.Constant(ast.unparse(value)),
+                             ast.Call(ast.Name("locals", ast.Load()), [], []),
+                             ast.Call(ast.Name("globals", ast.Load()), [], []),
+                             ast.Constant(tuple(sorted(self.numeric_names))))
+            return [ast.copy_location(ast.Expr(bind), node), self.assigned(node)]
+        return self.assigned(node)
+
+    def assigned(self, node):
+        value = node.value
+        if self.ddm_indices(target := node.targets[0]):
+            return ast.copy_location(ast.Expr(call_hook("ddm_write", value, target.value.value, target.value.slice, target.slice)), node)
+        if (self.module == "sympy.geometry.tests.test_util" and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and isinstance(value, ast.Attribute) and value.attr == "coordinates" and isinstance(value.value, ast.Subscript)
+                and isinstance(value.value.slice, ast.Constant) and value.value.slice.value == 0
+                and isinstance(inner := value.value.value, ast.Call) and isinstance(inner.func, ast.Name) and inner.func.id == "intersection"):
+            label = ast.Constant(node.targets[0].id)
+            node.value = call_hook("intersection_coordinates", label, inner.func, ast.Tuple(inner.args, ast.Load()),
+                                   ast.Dict([ast.Constant(k.arg) for k in inner.keywords], [k.value for k in inner.keywords]))
+            return node
+        if (self.module == "sympy.printing.tests.test_mathml" and isinstance(value, ast.Call)
+                and isinstance(value.func, ast.Attribute) and value.func.attr == "_print"
+                and len(value.args) == 1 and not value.keywords):
+            node.value = call_hook("mathml_root", value.func.value, value.args[0])
+            return node
         names = None if raises_call(node.value) else assignment_targets(node)
         node = self.generic_visit(node)
         value = node.value
@@ -347,6 +414,13 @@ class Instrument(ast.NodeTransformer):
         return node
 
     def observed(self, node, site):
+        group = runtime_groups().get((self.module, self.sites[site.value]["line"]))
+        if self.ddm_indices(node):
+            return self.measured(node, site)
+        if group and isinstance(node, ast.Subscript) and isinstance(node.slice, (ast.Name, ast.Constant)):
+            collection = self.observed(node.value, site)
+            if collection is not None:
+                return call_hook("project_item", site, collection, node.slice)
         if isinstance(node, ast.Name):
             return call_hook("bound_result", site, ast.Constant(node.id), node)
         return self.measured(node, site)
@@ -391,12 +465,16 @@ class Instrument(ast.NodeTransformer):
                 counted = call_hook("project_result", site, ast.Constant("len"), builtin_node, converted)
                 return call_hook("check", site, ast.Constant(op), counted, rhs)
         if (isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name) and lhs.func.id == "isinstance"
-                and len(lhs.args) == 2 and not lhs.keywords and isinstance(lhs.args[1], (ast.Name, ast.Attribute))):
+                and len(lhs.args) == 2 and not lhs.keywords and (isinstance(lhs.args[1], (ast.Name, ast.Attribute))
+                or runtime_groups().get((self.module, self.sites[site.value]["line"])) and isinstance(lhs.args[1], (ast.Call, ast.Tuple)))):
             value, cls = lhs.args
             observed = self.observed(value, site)
             if observed is not None:
                 tested = call_hook("instance_result", site, lhs.func, observed, cls)
                 return call_hook("check", site, ast.Constant(op), tested, rhs)
+        if (builtin is None and isinstance(inner, ast.Subscript) and runtime_groups().get((self.module, self.sites[site.value]["line"]))
+                and (measured := self.observed(inner, site)) is not None):
+            return call_hook("check", site, ast.Constant(op), measured, rhs)
         if builtin is None and not isinstance(inner, ast.Name):
             return None
         measured = self.observed(inner, site)
@@ -443,8 +521,85 @@ class Instrument(ast.NodeTransformer):
                 left = ast.Name(name, ast.Load())
         return self.split(node, tests)
 
+    @staticmethod
+    def mathml_comparison(test):
+        if not isinstance(test, ast.Compare) or len(test.ops) != 1:
+            return None
+        lhs, rhs = test.left, test.comparators[0]
+        if isinstance(lhs, ast.Attribute) and lhs.attr in ("nodeName", "nodeValue"):
+            obj, field = lhs.value, lhs.attr
+        elif isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name) and lhs.func.id == "len":
+            obj, field = lhs.args[0], "length"
+        elif isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Attribute) and lhs.func.attr in ("toxml", "hasChildNodes"):
+            obj, field = lhs.func.value, lhs.func.attr
+        else:
+            return None
+        if field == "toxml":
+            if not (isinstance(rhs, ast.Call) and isinstance(rhs.func, ast.Attribute) and rhs.func.attr == "toxml"
+                    and isinstance(inner := rhs.func.value, ast.Call) and isinstance(inner.func, ast.Attribute)
+                    and inner.func.attr == "_print" and len(inner.args) == 1):
+                return None
+            rhs = call_hook("mathml_root", inner.func.value, inner.args[0])
+        return [obj, ast.Constant(field), ast.Constant(type(test.ops[0]).__name__), rhs]
+
     def visit_Assert(self, node):
         test = node.test
+        group = runtime_groups().get((self.module, node.lineno))
+        if group in OUT_OF_SCOPE:
+            site = self.site(node)
+            reason = "test-utility" if group in TEST_UTILITY_GROUPS else "python-runtime-api"
+            return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant(reason), ast.Constant(group))), node), node]
+        if group in ("Computed scalar or symbolic relation", "Printer output") and isinstance(test, ast.Compare):
+            names = {mark_name(n.func) for n in ast.walk(test) if isinstance(n, ast.Call)}
+            if names & {"precedence", "rank", "count_ops", "float", "complex", "measure1", "measure2"} and isinstance(test.ops[0], (ast.Lt, ast.Gt, ast.LtE)):
+                node.test = call_hook("scalar_comparison", self.site(node), test, ast.Call(ast.Name("locals", ast.Load()), [], []),
+                                      ast.Call(ast.Name("globals", ast.Load()), [], []))
+                return node
+        if (group == "Computed scalar or symbolic relation" and self.module == "sympy.solvers.diophantine.tests.test_diophantine"
+                and self.owner in ("test_prime_as_sum_of_two_squares", "test_sum_of_three_squares") and isinstance(test, ast.Compare)):
+            squared = isinstance(test.left, ast.BinOp)
+            node.test = call_hook("square_components", self.site(node), test, ast.Call(ast.Name("locals", ast.Load()), [], []),
+                                  ast.Constant(squared))
+            return node
+        if group == "Plot series sampling" and self.module == "sympy.plotting.tests.test_series":
+            node.test = call_hook("plot_check", self.site(node), test, ast.Call(ast.Name("locals", ast.Load()), [], []))
+            return node
+        if group == "Plot series sampling" and isinstance(test, ast.Compare):
+            # The intervalmath tests measure the endpoints of a fractional power.
+            diff = test.left.args[0]
+            endpoint = diff.left
+            if isinstance(endpoint, ast.Attribute) and endpoint.attr in ("start", "end") and isinstance(endpoint.value, ast.Name):
+                node.test = call_hook("interval_bound", self.site(node), ast.Constant(endpoint.value.id), endpoint.value,
+                                      ast.Constant(endpoint.attr), diff.right, test.comparators[0])
+                return node
+        if (group == "Lambdified numerical functions" and isinstance(test, ast.Compare) and len(test.ops) == 1
+                and isinstance(test.ops[0], ast.Lt) and isinstance(test.left, ast.Call)
+                and isinstance(test.left.func, ast.Name) and test.left.func.id == "abs" and len(test.left.args) == 1):
+            diff = test.left.args[0]
+            value, ref = (diff.left, diff.right) if isinstance(diff, ast.BinOp) and isinstance(diff.op, ast.Sub) else (diff, ast.Constant(0))
+            if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and not value.keywords:
+                node.test = call_hook("lambdified_check", self.site(node), value.func, ast.Constant(value.func.id),
+                                      ast.Tuple(value.args, ast.Load()), ref, test.comparators[0])
+                return node
+        if (group == "Monomial and signature order" and isinstance(test, ast.Compare) and len(test.ops) == 1
+                and isinstance(test.ops[0], (ast.Lt, ast.Gt)) and isinstance(test.left, ast.Call)
+                and isinstance(right := test.comparators[0], ast.Call) and isinstance(test.left.func, ast.Name)
+                and ast.dump(test.left.func) == ast.dump(right.func) and not test.left.keywords and not right.keywords):
+            node.test = call_hook("key_comparison", self.site(node), test.left.func, ast.Tuple(test.left.args, ast.Load()),
+                                  ast.Tuple(right.args, ast.Load()), ast.Constant(isinstance(test.ops[0], ast.Gt)))
+            return node
+        if group in TEST_UTILITY_GROUPS - OUT_OF_SCOPE and isinstance(test, ast.Call) and isinstance(test.func, ast.Name):
+            site = self.site(node)
+            self.sites[site.value]["numeric_names"] = self.numeric_names
+            node.test = call_hook("numerical_check", site, test.func, ast.Call(ast.Name("locals", ast.Load()), [], []),
+                                  ast.Call(ast.Name("globals", ast.Load()), [], []), ast.Tuple(test.args, ast.Load()),
+                                  ast.Dict([ast.Constant(k.arg) for k in test.keywords], [k.value for k in test.keywords]))
+            return node
+        if group == "MathML content and presentation":
+            measured = self.mathml_comparison(test)
+            if measured:
+                node.test = call_hook("mathml_check", self.site(node), *measured)
+                return node
         if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
             return self.split(node, test.values)
         if isinstance(test, ast.Compare) and len(test.ops) > 1:
@@ -533,8 +688,15 @@ class Instrument(ast.NodeTransformer):
         node.test = ast.copy_location(call_hook("check", site, ast.Constant(op), measured, rhs), node.test)
         return node
 
+    def ddm_indices(self, node):
+        return (self.module == "sympy.polys.matrices.tests.test_ddm" and self.owner == "test_DDM_getsetitem"
+                and isinstance(node, ast.Subscript) and isinstance(node.value, ast.Subscript)
+                and isinstance(node.value.value, ast.Name) and node.value.value.id == "ddm")
+
     def raised_operand(self, node, site):
         """Observe eager operands that can raise before their enclosing call starts."""
+        if self.ddm_indices(node):
+            return self.measured(node, site)
         if isinstance(node, ast.Call):
             if needs_caller_frame(node):
                 return node
@@ -659,6 +821,30 @@ INSTANCE_CLASSES = frozenset(getattr(sympy, n) for n in (
     "Add", "Mul", "Pow", "Symbol", "Wild", "Dummy", "Number", "Integer", "Rational", "Float",
     "NumberSymbol", "Function", "Derivative", "Atom", "Expr", "Basic", "Equality", "Unequality",
     "LessThan", "GreaterThan", "StrictLessThan", "StrictGreaterThan"))
+
+
+# These names refer to exported classes (including callableClass proxies).
+# Heads implemented as evaluation factories have a separate expression-head query.
+RESULT_CLASSES = set("""
+    Adjoint ArrayAdd ArrayComprehension ArrayContraction ArrayDerivative ArrayDiagonal ArrayTensorProduct BaseDyadic
+    BaseScalar BaseVector BooleanAtom ComplexField CompoundDistribution CompoundPSpace CrossCovarianceMatrix
+    Determinant DiagMatrix DyadicAdd DyadicMul DyadicZero EPath ElementwiseApplyFunction Expectation ExpectationMatrix
+    FiniteSet FormalPowerSeries FourierSeries FracElement GroebnerBasis HadamardPower HadamardProduct Identity ImageSet
+    ImmutableDenseMatrix ImmutableDenseNDimArray ImmutableSparseMatrix ImmutableSparseNDimArray Indexed Integral Interval Inverse
+    JointDistributionHandmade KroneckerProduct Limit MatAdd MatMul MatPow MatrixBase MatrixElement MatrixExpr
+    MatrixGammaDistribution MatrixSymbol MultivariateLaplaceDistribution MultivariateNormalDistribution
+    MutableDenseMatrix MutableDenseNDimArray MutableSparseMatrix MutableSparseNDimArray NDimArray NamedMorphism
+    NonElementaryIntegral Permanent PermuteDims Piecewise Poly PolyMatrix PowerBasisElement
+    PuiseuxPoly PuiseuxRing RandomIndexedSymbol Range RealField Reshape RootOf RootSum SeqAdd SeqExpr SeqFormula
+    SeqMul SeqPer Subs TensAdd TensMul Tensor TensorHead TensorIndex TensorProduct Trace Transpose Tuple UnevaluatedExpr
+    VarianceMatrix Vector VectorAdd VectorMul VectorZero ZeroMatrix
+""".split())
+RESULT_HEADS = set("""
+    Abs And DiracDelta FallingFactorial ITE Implies Intersection Li Or Product Sum Xor airyai airyaiprime
+    airybi airybiprime assoc_laguerre assoc_legendre bernoulli binomial catalan chebyshevt chebyshevu
+    euler floor frac gamma gegenbauer jacobi laguerre legendre li mathieuc mathieucprime mathieus
+    mathieusprime meijerg mobius primepi sin sinc stieltjes
+""".split())
 
 
 def iterator_slot(function, args, kwargs):
@@ -1095,6 +1281,19 @@ def delegated_call(function, args, kwargs):
     return target, receiver, new_args, new_kwargs
 
 
+@functools.lru_cache(None)
+def runtime_groups():
+    """Pinned upstream sites where the Python observation has an explicit replay decision."""
+    groups = {}
+    for group, modules in json.loads(Path(__file__).with_name("runtime-assertions.json").read_text()).items():
+        for module, lines in modules.items():
+            for span in lines.split(","):
+                first, *last = map(int, span.split("-"))
+                for line in range(first, (last or [first])[0] + 1):
+                    groups[module, line] = group
+    return groups
+
+
 class Capture:
     def __init__(self, module, category, sites):
         self.module, self.category, self.sites = module, category, sites
@@ -1104,9 +1303,163 @@ class Capture:
         self.exceptions = {}
         self.bindings = {}
         self.printers = {}
+        self.numeric_bindings = {}
+        self.mathml_nodes = {}
+        self.ddm_writes = {}
+        self.runtime_test = False
         self.identity_inputs = {}
         self.transaction_start = 0
         self.integer_inputs = {}
+
+    def lambdified_check(self, site, function, label, args, reference, tolerance):
+        value = function(*args)
+        success = abs(value - reference) < tolerance
+        record = self.binding_record(label, function)
+        if not success:
+            self.omit(site, "reference-assertion-failed")
+        elif record.get("fn") != "lambdify" or record.get("exclusion"):
+            self.omit(site, "python-runtime-api", "unrecorded lambdify construction")
+        else:
+            modules = record["args"][2] if len(record["args"]) == 3 else record["kwargs"].get("modules")
+            supported = [extract.ser(v) for v in ("math", "cmath", ["cmath", "math"])]
+            if (len(record["args"]) not in (2, 3) or set(record["kwargs"]) - {"modules"}
+                    or modules is not None and modules not in supported):
+                self.omit(site, "python-runtime-api", "unported lambdify backend or options")
+            else:
+                values = [[x.real, x.imag] if isinstance(x, complex) else float(x) for x in args]
+                self.finish(site, {**record, "fn": "lambdify_at", "lambdified": {
+                    "values": values, "reference": [complex(reference).real, complex(reference).imag],
+                    "tolerance": tolerance}}, "==", True)
+        return success
+
+    def square_components(self, site, success, local, squared):
+        record = self.binding_record("a", local["a"])
+        size = {"prime_as_sum_of_two_squares": 2, "sum_of_three_squares": 3}.get(record.get("fn"))
+        if success and size and all(self.binding_record(label, local[label]) == {**record, "pick": index}
+                                   for index, label in enumerate("abc"[:size])):
+            if squared:
+                self.finish(site, {k: v for k, v in record.items() if k != "pick"} | {"post": "sum-squares"}, "==", local["i"])
+            else:
+                self.finish(site, {**record, "orderRelation": "__ge__", "orderBound": extract.ser(0)}, "truthy", True)
+        else:
+            self.omit(site, "python-runtime-api", "square component lost its producing call")
+        return success
+
+    def interval_bound(self, site, name, interval, endpoint, expected, tolerance):
+        result = abs(getattr(interval, endpoint) - expected) < tolerance
+        record = self.binding_record(name, interval)
+        if not result:
+            self.omit(site, "reference-assertion-failed")
+        elif record.get("fn") == ".__pow__" and record["self"].get("t") == "PlotInterval":
+            self.finish(site, {**record, "intervalBound": [endpoint, expected, tolerance]}, "==", True)
+        else:
+            self.omit(site, "python-runtime-api", "unrecorded interval power")
+        return result
+
+    def key_comparison(self, site, function, left, right, greater):
+        from sympy.polys import orderings
+        from sympy.polys import groebnertools
+        result = operator.gt(function(*left), function(*right)) if greater else operator.lt(function(*left), function(*right))
+        if not result:
+            self.omit(site, "reference-assertion-failed")
+            return result
+        name = next((s for s in ("lex", "grlex", "grevlex", "ilex", "igrlex")
+                     if type(function) is type(getattr(orderings, s)) and function == getattr(orderings, s)), None)
+        keys = (groebnertools.sig_key, groebnertools.lbp_key, groebnertools.cp_key)
+        if function in keys:
+            name = function.__name__
+        if type(function) is orderings.ProductOrder and len(function.args) == 2:
+            # These are coordinate projections, including the open upper endpoint.
+            selectors = (lambda m: m[:2], lambda m: m[2:])
+            if all(order is orderings.grlex and inspect.isfunction(fn) and not fn.__closure__
+                   and (fn.__code__.co_code, fn.__code__.co_consts) == (sel.__code__.co_code, sel.__code__.co_consts)
+                   for (order, fn), sel in zip(function.args, selectors)):
+                name = "grlex_product_slices"
+        if name is None:
+            self.omit(site, "python-runtime-api", "unported monomial order or projection callbacks")
+        else:
+            try:
+                args = [runtime.literal(v) for v in (name, left, right, greater)]
+                self.finish(site, {"fn": "compare_order_keys", "args": args, "kwargs": {}}, "==", True)
+            except (extract.Unsupported, extract.PythonRuntime) as error:
+                self.omit(site, "python-runtime-api", str(error))
+        return result
+
+    def numeric_bind(self, name, source, local, global_, required):
+        scope = runtime.ChainMap(local, global_, vars(builtins))
+        try:
+            self.numeric_bindings[name] = runtime.Formula(scope, self.numeric_bindings, required).build(ast.parse(source, mode="eval").body)
+        except (extract.Unsupported, extract.PythonRuntime, KeyError, TypeError, ValueError) as error:
+            self.numeric_bindings[name] = str(error)
+
+    numerical_check = runtime.numerical_check
+    plot_check = runtime.plot_check
+    scalar_comparison = runtime.scalar_comparison
+
+    def ddm_write(self, value, matrix, row, column):
+        original, edits = self.ddm_writes.setdefault(id(matrix), (extract.ser(matrix), []))
+        matrix[row][column] = value
+        edits.append([row, column, extract.ser(value)])
+
+    def ddm_read(self, site, matrix, row, column):
+        original, edits = self.ddm_writes.get(id(matrix), (extract.ser(matrix), []))
+        record = {"self": original, "fn": ".getitem", "args": [extract.ser(row), extract.ser(column)], "kwargs": {},
+                  "ddmEdits": list(edits)}
+        self.pending[site] = record
+        try:
+            return matrix[row][column]
+        except IndexError:
+            if self.exceptions.pop(site, None) is IndexError:
+                self.finish(site, record, "is", None, raises="IndexError")
+            raise
+
+    def intersection_coordinates(self, label, function, args, kwargs):
+        value = function(*args, **kwargs)[0].coordinates
+        record = self.snapshot(None, "intersection", None, args, kwargs, function=function)
+        return self.bind(label, {**record, "_coordinates": True}, value)
+
+    def mathml_root(self, printer, expr):
+        from sympy.printing.mathml import MathMLContentPrinter, MathMLPresentationPrinter
+        root = printer._print(expr)
+        if type(printer) in (MathMLContentPrinter, MathMLPresentationPrinter):
+            record = self.snapshot(None, ".doprint", printer, [expr], {})
+            def visit(node, path):
+                self.mathml_nodes[id(node)] = (node, record, path)
+                if node.nodeType == node.ELEMENT_NODE:
+                    self.mathml_nodes[id(node.childNodes)] = (node.childNodes, record, path)
+                    for index, child in enumerate(node.childNodes):
+                        visit(child, [*path, index])
+            visit(root, [])
+        return root
+
+    def mathml_check(self, site, node, field, op, rhs):
+        if field == "toxml":
+            value, expected = node.toxml(), rhs.toxml()
+        else:
+            value = len(node) if field == "length" else node.hasChildNodes() if field == "hasChildNodes" else getattr(node, field)
+            expected = rhs
+        result = value in expected if op == "In" else value is expected if op == "Is" else value == expected
+        entry = self.mathml_nodes.get(id(node))
+        other = self.mathml_nodes.get(id(rhs)) if field == "toxml" else None
+        if not result:
+            self.omit(site, "reference-assertion-failed")
+        elif not entry or field == "toxml" and not other:
+            self.omit(site, "python-runtime-api", "unbound MathML node")
+        elif "reason" in entry[1] or entry[1].get("exclusion"):
+            self.omit(site, "python-runtime-api", entry[1].get("exclusion") or entry[1].get("detail"))
+        else:
+            record = {**entry[1], "fn": ".print", "mathmlNode": {"path": entry[2], "field": field}}
+            if other:
+                if "reason" in other[1] or other[1].get("exclusion"):
+                    self.omit(site, "python-runtime-api", "unserializable comparison printer")
+                    return result
+                record["mathmlNode"]["compare"] = {"printer": other[1]["self"], "expr": other[1]["args"][0]}
+                expected = True
+            if op == "In":
+                record.update(post="one-of-text", textOperands=list(rhs))
+                expected = True
+            self.finish(site, record, "is" if op == "Is" else "==", expected)
+        return result
 
     def prime_check(self, site, op, expected, function, *args):
         actual = function(*args)
@@ -1145,6 +1498,10 @@ class Capture:
 
     def omit(self, site, reason, detail=None):
         """An omitted site; `detail` names what was not supported (a Python type, an assertion form)."""
+        group = runtime_groups().get((self.module, self.sites[site]["line"]))
+        if group and group not in OUT_OF_SCOPE and reason != "duplicate":
+            detail = group + (": " + (detail or reason) if detail != group else "")
+            reason = "test-utility" if group in TEST_UTILITY_GROUPS else "python-runtime-api"
         if len(self.events) > self.transaction_start and self.events[-1][0] == site:
             last = self.events[-1][1]
             if last.get("reason") == reason and last.get("detail") == detail and last["test"] == self.test:
@@ -1260,7 +1617,7 @@ class Capture:
             # a call made under `with evaluate(False)` builds its result unevaluated
             if not sympy.core.parameters.global_parameters.evaluate and name in ("Max", "Min", ".__add__", ".__sub__", "parse_latex_lark"):
                 record["globalEvaluate"] = False
-            if name in ("classof", "srepr") or (name == "MutableDenseMatrix" and site is not None and self.sites[site].get("identity")):
+            if self.runtime_test or name in ("classof", "srepr") or (name == "MutableDenseMatrix" and site is not None and self.sites[site].get("identity")):
                 for arg, tree in zip(args, record["args"]):
                     if tree["t"] == "Matrix":
                         tree["matrixClass"] = type(arg).__name__
@@ -1273,6 +1630,23 @@ class Capture:
                         tree["assume"] = {**tree["assume"], "commutative": True}
             if name.startswith("."):
                 record["self"] = extract.ser(receiver)
+                if self.runtime_test and record["self"]["t"] in ("PlotLineSeries", "PlotSurfaceSeries"):
+                    numpy = sys.modules.get("numpy")
+                    for axis in ("tx", "ty", "tz", "tp"):
+                        transform = getattr(receiver, "_" + axis, None)
+                        if transform is None:
+                            continue
+                        if numpy is not None and transform is numpy.rad2deg:
+                            record["self"]["options"][axis] = {"t": "RadiansToDegrees"}
+                        else:
+                            return {"reason": "python-runtime-api", "detail": "unported sampling transform " + axis}
+                if self.runtime_test and isinstance(receiver, sympy.core.function.AppliedUndef):
+                    if any(getattr(type(f), "_imp_", None) for f in receiver.atoms(sympy.core.function.AppliedUndef)):
+                        return {"reason": "python-runtime-api", "detail": "implemented function requires its Python callback"}
+                    if receiver.nargs != sympy.S.Naturals0:
+                        record["self"]["nargs"] = sorted(map(int, receiver.nargs))
+                if self.runtime_test and record["self"]["t"] == "Matrix":
+                    record["self"]["matrixClass"] = type(receiver).__name__
             if self.category == "core" and name == ".diff" and isinstance(receiver, sympy.core.function.AppliedUndef):
                 if callable(receiver.func._kwargs.get("fdiff")):
                     variables = [sympy.Dummy(f"arg{index}") for index in range(len(receiver.args))]
@@ -1502,10 +1876,15 @@ class Capture:
         if "reason" in record:
             self.omit(site, record["reason"], record.get("detail"))
             return
-        if record.get("exclusion") and (self.sites[site].get("chain_link") or self.sites[site].get("direct_raises")):
+        if record.get("exclusion") and (runtime_groups().get((self.module, self.sites[site]["line"])) or self.sites[site].get("chain_link") or self.sites[site].get("direct_raises")):
             self.omit(site, "unserializable-input", record["exclusion"])
             return
         if (type(expected).__module__ or "").startswith(("_pytest.", "pytest")):
+            if (record.get("_coordinates") and op == "==" and type(expected).__name__ == "ApproxSequenceLike"
+                    and expected.rel is None and expected.abs is None and not expected.nan_ok):
+                case = {k: v for k, v in record.items() if k != "_coordinates"}
+                self.finish(site, {**case, "coordinateReference": [float(x) for x in expected.expected]}, "==", True)
+                return
             # pytest.approx(...): an approximate comparison helper of the test runner
             self.omit(site, "test-utility")
             return
@@ -1758,6 +2137,19 @@ class Capture:
         self.pending[site] = record
         return value
 
+    def project_item(self, site, collection, index):
+        record = self.pending[site]
+        if isinstance(collection, (tuple, list, sympy.Tuple)) and type(index) is int:
+            if "reason" in record or record.get("post"):
+                if record.get("post"):
+                    self.pending[site] = {"reason": "unsupported-assertion", "detail": "index after " + record["post"]}
+                return collection[index]
+            existing = record.get("pick", [])
+            path = existing if isinstance(existing, list) else [existing]
+            self.pending[site] = {**record, "pick": [*path, index]}
+            return collection[index]
+        return self.synthetic(site, "__getitem__", collection, index)
+
     def member_result(self, site, value, choices):
         result = value in choices
         record = self.pending[site]
@@ -1810,6 +2202,26 @@ class Capture:
     def instance_result(self, site, builtin, value, cls):
         result = builtin(value, cls)
         record = self.pending[site]
+        group = runtime_groups().get((self.module, self.sites[site]["line"]))
+        module = getattr(cls, "__module__", "") or ""
+        name = getattr(cls, "__name__", "")
+        is_public_class = (isinstance(cls, type) and module.startswith("sympy.") and ".tests." not in module
+                           and getattr(sys.modules.get(module), name, None) is cls)
+        if group and "reason" in record:
+            return result
+        if group and builtin is isinstance and "reason" not in record and "post" not in record:
+            from sympy.core.relational import _Inequality
+            from sympy.logic.boolalg import Or, Xor
+            if cls in (_Inequality, (Or, Xor), sympy.PurePoly, sympy.exp):
+                query = {_Inequality: "inequality", (Or, Xor): "or-xor", sympy.PurePoly: "pure-poly", sympy.exp: "isinstance:exp"}[cls]
+                self.pending[site] = {**record, "post": query}
+                return result
+        if group and builtin is isinstance and is_public_class and not record.get("exclusion") and "post" not in record:
+            if name in RESULT_CLASSES or name in RESULT_HEADS or name == "Point" and module == "sympy.vector.point":
+                if name == "Point" and module == "sympy.vector.point":
+                    name = "VectorPoint"
+                self.pending[site] = {**record, "post": ("class:" if name in RESULT_CLASSES or name == "VectorPoint" else "head:") + name}
+                return result
         if (builtin is isinstance and isinstance(value, sympy.Basic) and isinstance(cls, type)
                 and cls in INSTANCE_CLASSES and "reason" not in record and "post" not in record):
             self.pending[site] = {**record, "post": "isinstance:" + cls.__name__}
@@ -1904,7 +2316,9 @@ class Capture:
             elif record.get("fn") == "diop_simplify" and op == "falsy" and projected is sympy.S.Zero:
                 self.finish(site, record, "==", sympy.S.Zero)
             elif default_truth(projected):
-                self.omit(site, "python-runtime-api", "default-object-truth")
+                detail = ("bound method " + projected.__name__ + " is never called" if inspect.ismethod(projected)
+                          and (self.module, self.sites[site]["line"]) in runtime_groups() else "default-object-truth")
+                self.omit(site, "python-runtime-api", detail)
             elif record.get("fn") == "ordered" and any(a.get("t") == "JsFunc" and a["name"].startswith("_")
                                                       for a in record["args"]):
                 self.omit(site, "non-boolean-assertion", "private-ordering-key")
@@ -2048,7 +2462,7 @@ def unreached_site(tree, site, skipped):
     return "not-executed", detail
 
 
-def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS):
+def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS, *, tests=None):
     original = ast.parse(source, filename)
     functions = {n.name: n for n in original.body if isinstance(n, ast.FunctionDef)}
     optional = OPTIONAL - ALLOWED_OPTIONAL.get(category, set())
@@ -2056,7 +2470,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
     skipped = {name: skip_reason(n, aliases, functions, optional=optional) for name, n in functions.items()
                if name.startswith("test")}
     skipped.update({name: "not-collected" for name, n in functions.items() if disabled_test(n, original)})
-    transform = Instrument(source)
+    transform = Instrument(source, module)
     tree = ast.fix_missing_locations(transform.visit(copy.deepcopy(original)))
     capture = Capture(module, category, transform.sites)
     test_audit = []
@@ -2123,6 +2537,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
         for name, reason in skipped.items():
+            if tests is not None and name not in tests:
+                continue
             if os.environ.get("EXTRACT_TESTS_PROGRESS"):
                 print(f"  {module}:{name}", file=sys.stderr, flush=True)
             function = namespace.get(name)
@@ -2132,7 +2548,11 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
             test_start = len(test_audit)
             for index, kwargs in enumerate(parameters(function)):
                 capture.test = name
+                capture.runtime_test = any(s["owner"] == name and (module, s["line"]) in runtime_groups() for s in transform.sites)
                 capture.bindings.clear()
+                capture.mathml_nodes.clear()
+                capture.numeric_bindings.clear()
+                capture.ddm_writes.clear()
                 reason = kwargs.pop("_compat_skip", None)
                 start = capture.transaction_start = len(capture.events)
                 sympy.Dummy._count = int.from_bytes(hashlib.sha256(f"{module}:{name}:{index}".encode()).digest()[:6], "big")
@@ -2188,6 +2608,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 failures.pop(name, None)
         seen = {site for site, _ in capture.events}
         for site, details in enumerate(transform.sites):
+            if tests is not None and details["owner"] not in tests and (module, details["line"]) not in runtime_groups():
+                continue
             if site not in seen:
                 capture.test = details["owner"]
                 reason = skipped.get(details["owner"])
