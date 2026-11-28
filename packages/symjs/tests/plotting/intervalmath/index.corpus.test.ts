@@ -66,6 +66,22 @@ describe("sympy/plotting/intervalmath/tests/test_interval_functions.py", () => {
   //   => (True, True)
   it.todo("test_interval_pow:45");
   // an error outside the library
+  //   assert abs(a.start - 4) < 1e-10
+  //   => True
+  it.todo("test_interval_pow:48");
+  // an error outside the library
+  //   assert abs(a.end - 16) < 1e-10
+  //   => True
+  it.todo("test_interval_pow:49");
+  // an error outside the library
+  //   assert abs(a.start - 4) < 1e-10
+  //   => True
+  it.todo("test_interval_pow:51");
+  // an error outside the library
+  //   assert abs(a.end - 16) < 1e-10
+  //   => True
+  it.todo("test_interval_pow:52");
+  // an error outside the library
   //   assert a.start == np.exp(-np.inf)
   //   => 0.0
   it.todo("test_exp:57");

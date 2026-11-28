@@ -33,3 +33,120 @@ describe("doctests of sympy.ntheory.ecm", () => {
     expect(sympyMatches(ecm(rational(9804659461513846513n)), '{2112166839943, 4641991}')).toBe(true);
   });
 });
+
+describe("sympy/ntheory/tests/test_ecm.py", () => {
+  it("test_ecm:7", () => {
+    expect(sympyMatches(ecm(rational(3146531246531241245132451321n)), '{10454157497791297, 3, 100327907731}')).toBe(true);
+  });
+  it("test_ecm:8", () => {
+    expect(sympyMatches(ecm(rational(46167045131415113n)), '{43, 407485517, 2634823}')).toBe(true);
+  });
+  it("test_ecm:9", () => {
+    expect(sympyMatches(ecm(rational(631211032315670776841n)), '{67777885039, 9312934919}')).toBe(true);
+  });
+  it("test_ecm:10", () => {
+    expect(sympyMatches(ecm(rational(398883434337287)), '{99476569, 4009823}')).toBe(true);
+  });
+  it("test_ecm:11", () => {
+    expect(sympyMatches(ecm(rational(64211816600515193n)), '{359641, 281719, 633767}')).toBe(true);
+  });
+  it("test_ecm:12", () => {
+    expect(sympyMatches(ecm(rational(4269021180054189416198169786894227n)), '{241603, 333331, 477973, 618619, 184039, 974123}')).toBe(true);
+  });
+  it("test_ecm:13", () => {
+    expect(sympyMatches(ecm(rational(4516511326451341281684513n)), '{3, 95542348571, 39869, 131743543}')).toBe(true);
+  });
+  it("test_ecm:14", () => {
+    expect(sympyMatches(ecm(rational(4132846513818654136451n)), '{2802377, 195692803, 47, 160343}')).toBe(true);
+  });
+  it("test_ecm:15", () => {
+    expect(sympyMatches(ecm(rational(168541512131094651323n)), '{113, 1714635721, 11011069, 79}')).toBe(true);
+  });
+  it("test_ecm:17", () => {
+    expect(sympyStr(ecm(rational(7060005655815754299976961394452809n), { B1: 100000, B2: 1000000 }))).toBe('{6988699669998001, 1010203040506070809}');
+  });
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p2 == Point(68, 56, a_24, mod)
+  //   => Point(68, 56, 912, 101)
+  it.todo("test_Point:27");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p4 == Point(22, 64, a_24, mod)
+  //   => Point(22, 64, 912, 101)
+  it.todo("test_Point:29");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p8 == Point(71, 95, a_24, mod)
+  //   => Point(71, 95, 912, 101)
+  it.todo("test_Point:31");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p16 == Point(5, 16, a_24, mod)
+  //   => Point(5, 16, 912, 101)
+  it.todo("test_Point:33");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p32 == Point(33, 96, a_24, mod)
+  //   => Point(33, 96, 912, 101)
+  it.todo("test_Point:35");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p3 == Point(1, 61, a_24, mod)
+  //   => Point(1, 61, 912, 101)
+  it.todo("test_Point:39");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p5 == Point(49, 90, a_24, mod)
+  //   => Point(49, 90, 912, 101)
+  it.todo("test_Point:42");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p5 == p4.add(p1, p3)
+  //   => Point(3, 22, 912, 101)
+  it.todo("test_Point:43");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p6 == Point(87, 43, a_24, mod)
+  //   => Point(87, 43, 912, 101)
+  it.todo("test_Point:46");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p6 == p4.add(p2, p2)
+  //   => Point(21, 87, 912, 101)
+  it.todo("test_Point:47");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p7 == Point(69, 23, a_24, mod)
+  //   => Point(69, 23, 912, 101)
+  it.todo("test_Point:50");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p7 == p4.add(p3, p1)
+  //   => Point(45, 15, 912, 101)
+  it.todo("test_Point:51");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p7 == p6.add(p1, p5)
+  //   => Point(94, 65, 912, 101)
+  it.todo("test_Point:52");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p9 == Point(56, 99, a_24, mod)
+  //   => Point(56, 99, 912, 101)
+  it.todo("test_Point:55");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p9 == p6.add(p3, p3)
+  //   => Point(32, 71, 912, 101)
+  it.todo("test_Point:56");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p9 == p7.add(p2, p5)
+  //   => Point(93, 58, 912, 101)
+  it.todo("test_Point:57");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p9 == p8.add(p1, p7)
+  //   => Point(58, 34, 912, 101)
+  it.todo("test_Point:58");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p5 == p1.mont_ladder(5)
+  //   => Point(49, 90, 912, 101)
+  it.todo("test_Point:60");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p9 == p1.mont_ladder(9)
+  //   => Point(56, 99, 912, 101)
+  it.todo("test_Point:61");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p16 == p1.mont_ladder(16)
+  //   => Point(5, 16, 912, 101)
+  it.todo("test_Point:62");
+  // the conversion failed: sympyStr: no SymPy form for [object Object]
+  //   assert p9 == p3.mont_ladder(3)
+  //   => Point(32, 71, 912, 101)
+  it.todo("test_Point:63");
+});

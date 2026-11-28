@@ -226,6 +226,18 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(() => new FracField([x, y, z], ZZ, 'lex').fromExpr(new Add([new Pow(rational(2), rational(1, 2)), new Mul([rational(7), x])]))).toThrow(RangeError);
   });
+  // printed with class:FracElement
+  //   assert isinstance(ZZ[2**x].get_field().convert(2**(-x)),
+  //           FracElement)
+  //   => True
+  it.todo("test_FracElement_from_expr:125");
+  it.fails("test_FracElement_from_expr:127", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ZZ.fracField(new Pow(x, rational(2))).convert(new Pow(x, rational(-6))))).toBe('True');
+  });
+  it.fails("test_FracElement_from_expr:129", () => {
+    expect(sympyStr(ZZ.fracField(new Pow(E, rational(1, 3))).convert(E))).toBe('True');
+  });
   it("test_FracField_nested:138", () => {
     const [x, a, b] = symbols('x a b');
     const v1 = new FracField([x], ZZ.fracField(a, b), 'lex');
@@ -282,6 +294,118 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v1 = new FracField([x], ZZ.polyRing(a, b), 'lex');
     expect(sympyStr(v1['new'](v1.ring.fromExpr(new Add([a, b])), v1.ring.fromExpr(rational(1))).denom)).toBe('1');
   });
+  // no adapter for the operator <
+  //   assert F(1) < 1/x < 1/x**2 < 1/x**3
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:163");
+  // no adapter for the operator <
+  //   assert F(1) < 1/x < 1/x**2 < 1/x**3
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:163 (2)");
+  // no adapter for the operator <
+  //   assert F(1) < 1/x < 1/x**2 < 1/x**3
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:163 (3)");
+  // no adapter for the operator <=
+  //   assert F(1) <= 1/x <= 1/x**2 <= 1/x**3
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:164");
+  // no adapter for the operator <=
+  //   assert F(1) <= 1/x <= 1/x**2 <= 1/x**3
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:164 (2)");
+  // no adapter for the operator <=
+  //   assert F(1) <= 1/x <= 1/x**2 <= 1/x**3
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:164 (3)");
+  // no adapter for the operator <
+  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:166");
+  // no adapter for the operator <
+  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:166 (2)");
+  // no adapter for the operator <
+  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:166 (3)");
+  // no adapter for the operator <
+  //   assert -7/x < 1/x < 3/x < y/x < 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:166 (4)");
+  // no adapter for the operator <=
+  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:167");
+  // no adapter for the operator <=
+  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:167 (2)");
+  // no adapter for the operator <=
+  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:167 (3)");
+  // no adapter for the operator <=
+  //   assert -7/x <= 1/x <= 3/x <= y/x <= 1/x**2
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:167 (4)");
+  // no adapter for the operator >
+  //   assert 1/x**3 > 1/x**2 > 1/x > F(1)
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:169");
+  // no adapter for the operator >
+  //   assert 1/x**3 > 1/x**2 > 1/x > F(1)
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:169 (2)");
+  // no adapter for the operator >
+  //   assert 1/x**3 > 1/x**2 > 1/x > F(1)
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:169 (3)");
+  // no adapter for the operator >=
+  //   assert 1/x**3 >= 1/x**2 >= 1/x >= F(1)
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:170");
+  // no adapter for the operator >=
+  //   assert 1/x**3 >= 1/x**2 >= 1/x >= F(1)
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:170 (2)");
+  // no adapter for the operator >=
+  //   assert 1/x**3 >= 1/x**2 >= 1/x >= F(1)
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:170 (3)");
+  // no adapter for the operator >
+  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:172");
+  // no adapter for the operator >
+  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:172 (2)");
+  // no adapter for the operator >
+  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:172 (3)");
+  // no adapter for the operator >
+  //   assert 1/x**2 > y/x > 3/x > 1/x > -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:172 (4)");
+  // no adapter for the operator >=
+  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:173");
+  // no adapter for the operator >=
+  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:173 (2)");
+  // no adapter for the operator >=
+  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:173 (3)");
+  // no adapter for the operator >=
+  //   assert 1/x**2 >= y/x >= 3/x >= 1/x >= -7/x
+  //   => True
+  it.todo("test_FracElement__lt_le_gt_ge__:173 (4)");
   it("test_FracElement___neg__:181", () => {
     const [x, y] = symbols('x y');
     const v1 = new FracField([x, y], QQ, 'lex');

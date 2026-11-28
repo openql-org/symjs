@@ -546,6 +546,18 @@ describe("doctests of sympy.core.basic", () => {
 });
 
 describe("sympy/core/tests/test_basic.py", () => {
+  it("test__aresame:35", () => {
+    expect(sympyStr(isSame(Basic(rational(2)), Basic(Float.fromPrec({ man: 1n, exp: 1n }, 53))))).toBe('False');
+  });
+  it("test__aresame:36", () => {
+    expect(sympyStr(isSame(rational(2), Float.fromPrec({ man: 1n, exp: 1n }, 53)))).toBe('False');
+  });
+  it("test__aresame:35 (2)", () => {
+    expect(sympyStr(isSame(Basic(Float.fromPrec({ man: 1n, exp: 1n }, 53)), Basic(rational(2))))).toBe('False');
+  });
+  it("test__aresame:36 (2)", () => {
+    expect(sympyStr(isSame(Float.fromPrec({ man: 1n, exp: 1n }, 53), rational(2)))).toBe('False');
+  });
   it("test_structure:41", () => {
     expect(sympyStr(Basic(Basic(Basic()), Basic()).args, 't')).toBe('(Basic(Basic()), Basic())');
   });
@@ -804,10 +816,10 @@ describe("sympy/core/tests/test_basic.py", () => {
     expect(sympyStr(Basic().equals(rational(0)))).toBe('False');
   });
   it("test_equality:74", () => {
-    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x109617410>');
+    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x10d1b1d00>');
   });
   it.fails("test_equality:96", () => {
-    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x109485910>');
+    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x10d1b3f20>');
   });
   it("test_matches_basic:108", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -1262,5 +1274,13 @@ describe("sympy/core/tests/test_basic.py", () => {
     const [x, y] = symbols('x y');
     // @ts-expect-error -- the public types reject the call as well
     expect(() => new Add([new Pow(x, rational(2)), new Mul([x, y])]).replace(null, rational(1))).toThrow(TypeError);
+  });
+  it("test_rewrite_abs:342", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(fn('sign', [x]), 'abs', { pattern: [], deep: true, hints: {} }))).toBe('Piecewise((0, Eq(x, 0)), (x/Abs(x), True))');
+  });
+  it("test_rewrite_abs:343", () => {
+    const x = new Sym('x');
+    expect(sympyStr(rewrite(fn('sign', [x]), 'abs', { pattern: [], deep: true, hints: {} }))).toBe('Piecewise((0, Eq(x, 0)), (x/Abs(x), True))');
   });
 });

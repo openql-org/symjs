@@ -6,9 +6,12 @@
 import { describe, expect, it } from 'vitest';
 import { pprintUseUnicode } from '../../../src';
 import { intervalmath } from '../../../src/plotting';
-import { pyRepr, pyStr } from '../../sympy-str';
+import { pyRepr, pyStr, sympyStr } from '../../sympy-str';
 
 describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => {
+  it.fails("test_creation:9", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true))).toBe('True');
+  });
   // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: intervalMembership(True))
   //   => None
@@ -17,6 +20,15 @@ describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => 
   //   raises(TypeError, lambda: intervalMembership(True, True, True))
   //   => None
   it.todo("test_creation:11");
+  it("test_getitem:16", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, false).get(0))).toBe('True');
+  });
+  it("test_getitem:17", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, false).get(1))).toBe('False');
+  });
+  it("test_getitem:18", () => {
+    expect(() => intervalmath.intervalMembership(true, false).get(2)).toThrow(RangeError);
+  });
   it("test_str:23", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -32,6 +44,18 @@ describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => 
     } finally {
       pprintUseUnicode(unicode);
     }
+  });
+  it("test_equivalence:30", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).equals(intervalmath.intervalMembership(true, false)))).toBe('False');
+  });
+  it("test_equivalence:31", () => {
+    expect(sympyStr(!intervalmath.intervalMembership(true, true).equals(intervalmath.intervalMembership(true, false)))).toBe('True');
+  });
+  it("test_equivalence:35", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, false).equals(intervalmath.intervalMembership(true, false)))).toBe('True');
+  });
+  it("test_equivalence:36", () => {
+    expect(sympyStr(!intervalmath.intervalMembership(true, false).equals(intervalmath.intervalMembership(true, false)))).toBe('False');
   });
   // an error outside the library
   //   assert f1(tt) == ~f2(tt)
@@ -69,4 +93,106 @@ describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => 
   //   assert f1(ff) == ~f2(ff)
   //   => intervalMembership(True, False)
   it.todo("test_not:72");
+  it("test_boolean:99", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).and(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:99 (2)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).and(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:99 (3)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).and(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:99 (4)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').and(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:99 (5)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').and(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:99 (6)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').and(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:99 (7)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).and(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:99 (8)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).and(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:99 (9)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).and(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(True, True)');
+  });
+  it("test_boolean:116", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).or(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:116 (2)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).or(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, False)');
+  });
+  it("test_boolean:116 (3)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).or(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(True, False)');
+  });
+  it("test_boolean:116 (4)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').or(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(None, False)');
+  });
+  it("test_boolean:116 (5)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').or(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:116 (6)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').or(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(True, None)');
+  });
+  it("test_boolean:116 (7)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).or(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(True, False)');
+  });
+  it("test_boolean:116 (8)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).or(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(True, None)');
+  });
+  it("test_boolean:116 (9)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).or(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(True, True)');
+  });
+  it("test_boolean:133", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).xor(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(False, False)');
+  });
+  it("test_boolean:133 (2)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).xor(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, False)');
+  });
+  it("test_boolean:133 (3)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).xor(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(True, False)');
+  });
+  it("test_boolean:133 (4)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').xor(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(None, False)');
+  });
+  it("test_boolean:133 (5)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').xor(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:133 (6)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').xor(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:133 (7)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).xor(intervalmath.intervalMembership(false, false)))).toBe('intervalMembership(True, False)');
+  });
+  it("test_boolean:133 (8)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).xor(intervalmath.intervalMembership('unknown', 'unknown')))).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:133 (9)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).xor(intervalmath.intervalMembership(true, true)))).toBe('intervalMembership(False, True)');
+  });
+  it("test_boolean:143", () => {
+    expect(sympyStr(intervalmath.intervalMembership(false, false).not())).toBe('intervalMembership(True, False)');
+  });
+  it("test_boolean:143 (2)", () => {
+    expect(sympyStr(intervalmath.intervalMembership('unknown', 'unknown').not())).toBe('intervalMembership(None, None)');
+  });
+  it("test_boolean:143 (3)", () => {
+    expect(sympyStr(intervalmath.intervalMembership(true, true).not())).toBe('intervalMembership(False, True)');
+  });
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: a & 1)
+  //   => None
+  it.todo("test_boolean_errors:148");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: a | 1)
+  //   => None
+  it.todo("test_boolean_errors:149");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: a ^ 1)
+  //   => None
+  it.todo("test_boolean_errors:150");
 });

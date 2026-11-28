@@ -1324,6 +1324,10 @@ describe("sympy/core/tests/test_assumptions.py", () => {
     const x = new Sym('x', { nonnegative: false });
     expect(sympyStr(isNonzero(x))).toBe('None');
   });
+  it("test_neg_symbol_falsenonnegative:539", () => {
+    const x = new Sym('x', { nonnegative: false });
+    expect(sympyStr(isPositive(new Mul([rational(-1), x])))).toBe('None');
+  });
   it("test_symbol_falsenonnegative_real:549", () => {
     const x = new Sym('x', { nonnegative: false, real: true });
     expect(sympyStr(isPositive(x))).toBe('False');
@@ -2705,4 +2709,139 @@ describe("sympy/core/tests/test_facts.py", () => {
   it("test_FactRules_parse2:175", () => {
     expect(() => new FactRules('a -> !a')).toThrow(RangeError);
   });
+  // a value without provenance ([object Object] )
+  //   assert D({'a': T}) == {'a': T, 'b': T, 'c': T, 'd': T, 'e': T}
+  //   => {'a': True, 'b': True, 'c': True, 'd': True, 'e': True}
+  it.todo("test_FactRules_deduce:186");
+  // a value without provenance ([object Object] )
+  //   assert D({'b': T}) == {        'b': T, 'c': T, 'd': T, 'e': T}
+  //   => {'b': True, 'c': True, 'd': True, 'e': True}
+  it.todo("test_FactRules_deduce:187");
+  // a value without provenance ([object Object] )
+  //   assert D({'c': T}) == {                'c': T,         'e': T}
+  //   => {'c': True, 'e': True}
+  it.todo("test_FactRules_deduce:188");
+  // a value without provenance ([object Object] )
+  //   assert D({'d': T}) == {                        'd': T        }
+  //   => {'d': True}
+  it.todo("test_FactRules_deduce:189");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': T}) == {'pos': T, 'neg': F, 'z': F}
+  //   => {'pos': True, 'neg': False, 'z': False}
+  it.todo("test_FactRules_deduce2:209");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': F}) == {'pos': F                  }
+  //   => {'pos': False}
+  it.todo("test_FactRules_deduce2:210");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': T}) == {'pos': T, 'neg': F, 'z': F}
+  //   => {'pos': True, 'neg': False, 'z': False}
+  it.todo("test_FactRules_deduce2:219");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': F}) == {'pos': F                  }
+  //   => {'pos': False}
+  it.todo("test_FactRules_deduce2:220");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T}) == {'real': T}
+  //   => {'real': True}
+  it.todo("test_FactRules_deduce_multiple:236");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': F}) == {'real': F, 'pos': F, 'npos': F}
+  //   => {'real': False, 'pos': False, 'npos': False}
+  it.todo("test_FactRules_deduce_multiple:237");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': T}) == {'real': T, 'pos': T}
+  //   => {'real': True, 'pos': True}
+  it.todo("test_FactRules_deduce_multiple:238");
+  // a value without provenance ([object Object] )
+  //   assert D({'npos': T}) == {'real': T, 'npos': T}
+  //   => {'real': True, 'npos': True}
+  it.todo("test_FactRules_deduce_multiple:239");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': F, 'npos': F}) == {'real': F, 'pos': F, 'npos': F}
+  //   => {'real': False, 'pos': False, 'npos': False}
+  it.todo("test_FactRules_deduce_multiple:242");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'pos': F}) == {'real': T, 'pos': F, 'npos': T}
+  //   => {'real': True, 'pos': False, 'npos': True}
+  it.todo("test_FactRules_deduce_multiple:243");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'npos': F}) == {'real': T, 'pos': T, 'npos': F}
+  //   => {'real': True, 'pos': True, 'npos': False}
+  it.todo("test_FactRules_deduce_multiple:244");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': T, 'npos': F}) == {'real': T, 'pos': T, 'npos': F}
+  //   => {'real': True, 'pos': True, 'npos': False}
+  it.todo("test_FactRules_deduce_multiple:246");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': F, 'npos': T}) == {'real': T, 'pos': F, 'npos': T}
+  //   => {'real': True, 'pos': False, 'npos': True}
+  it.todo("test_FactRules_deduce_multiple:247");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T}) == {'real': T}
+  //   => {'real': True}
+  it.todo("test_FactRules_deduce_multiple2:258");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': F}) == {'real': F, 'neg': F, 'zero': F, 'pos': F}
+  //   => {'real': False, 'neg': False, 'zero': False, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:259");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': T}) == {'real': T, 'neg': T}
+  //   => {'real': True, 'neg': True}
+  it.todo("test_FactRules_deduce_multiple2:260");
+  // a value without provenance ([object Object] )
+  //   assert D({'zero': T}) == {'real': T, 'zero': T}
+  //   => {'real': True, 'zero': True}
+  it.todo("test_FactRules_deduce_multiple2:261");
+  // a value without provenance ([object Object] )
+  //   assert D({'pos': T}) == {'real': T, 'pos': T}
+  //   => {'real': True, 'pos': True}
+  it.todo("test_FactRules_deduce_multiple2:262");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': F, 'zero': F, 'pos': F}) == {'real': F, 'neg': F,
+  //                'zero': F, 'pos': F}
+  //   => {'real': False, 'neg': False, 'zero': False, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:265");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'neg': F}) == {'real': T, 'neg': F}
+  //   => {'real': True, 'neg': False}
+  it.todo("test_FactRules_deduce_multiple2:267");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'zero': F}) == {'real': T, 'zero': F}
+  //   => {'real': True, 'zero': False}
+  it.todo("test_FactRules_deduce_multiple2:268");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'pos': F}) == {'real': T, 'pos': F}
+  //   => {'real': True, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:269");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T,           'zero': F, 'pos': F}) == {'real': T,
+  //                'neg': T, 'zero': F, 'pos': F}
+  //   => {'real': True, 'neg': True, 'zero': False, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:271");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'neg': F,            'pos': F}) == {'real': T,
+  //                'neg': F, 'zero': T, 'pos': F}
+  //   => {'real': True, 'neg': False, 'zero': True, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:273");
+  // a value without provenance ([object Object] )
+  //   assert D({'real': T, 'neg': F, 'zero': F          }) == {'real': T,
+  //                'neg': F, 'zero': F, 'pos': T}
+  //   => {'real': True, 'neg': False, 'zero': False, 'pos': True}
+  it.todo("test_FactRules_deduce_multiple2:275");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': T, 'zero': F, 'pos': F}) == {'real': T, 'neg': T,
+  //                'zero': F, 'pos': F}
+  //   => {'real': True, 'neg': True, 'zero': False, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:278");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': F, 'zero': T, 'pos': F}) == {'real': T, 'neg': F,
+  //                'zero': T, 'pos': F}
+  //   => {'real': True, 'neg': False, 'zero': True, 'pos': False}
+  it.todo("test_FactRules_deduce_multiple2:280");
+  // a value without provenance ([object Object] )
+  //   assert D({'neg': F, 'zero': F, 'pos': T}) == {'real': T, 'neg': F,
+  //                'zero': F, 'pos': T}
+  //   => {'real': True, 'neg': False, 'zero': False, 'pos': True}
+  it.todo("test_FactRules_deduce_multiple2:282");
 });

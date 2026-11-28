@@ -196,6 +196,10 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
   //           t + sin(x**2 + 1) + cos(x**2 + y**2 + E)
   //   => t + sin(x**2 + 1) + cos(x**2 + y**2 + E)
   it.todo("test_epath_apply:73");
+  // printed with class:EPath
+  //   assert isinstance(epath("/*/[0]"), EPath) is True
+  //   => True
+  it.todo("test_EPath:80");
   it("test_EPath:82", () => {
     const unicode = pprintUseUnicode(false);
     try {

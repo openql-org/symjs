@@ -600,6 +600,10 @@ describe("sympy/polys/numberfields/tests/test_minpoly.py", () => {
     const [x, y] = symbols('x y');
     expect(() => minimalPolynomial(new Pow(x, rational(1, 2)), y, { compose: false, polys: false })).toThrow(NotImplementedError);
   });
+  it.fails("test_minpoly_fraction_field_slow:407", () => {
+    const [x, z] = symbols('x z');
+    expect(sympyStr(minimalPolynomial(new Add([rational(-4), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(5)), new Mul([rational(-1), x]), new Mul([rational(5), new Pow(x, rational(1, 5))]), new Mul([rational(5), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(4))]), new Mul([rational(10), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(2))]), new Mul([rational(10), new Pow(new Add([rational(-1), new Pow(x, rational(1, 5))]), rational(3))])]), z, { compose: true, polys: false }))).toBe('z');
+  });
   it("test_minpoly_domain:411", () => {
     const x = new Sym('x');
     expect(sympyStr(minimalPolynomial(new Pow(rational(2), rational(1, 2)), x, { compose: true, polys: false, domain: QQ.algebraicField(new Pow(rational(2), rational(1, 2))) }))).toBe('x - sqrt(2)');
@@ -653,6 +657,26 @@ describe("sympy/polys/numberfields/tests/test_minpoly.py", () => {
   it("test_issue_22561:470", () => {
     const x = new Sym('x');
     expect(sympyStr(minimalPolynomial(new Pow(new AlgebraicNumber(add(new Pow(rational(2), rational(1, 2)), new Pow(rational(3), rational(1, 2))), [rational(1, 2), rational(0), rational(-9, 2), rational(0)], {}).asExpr(), rational(3)), x, { compose: true, polys: false }))).toBe('x**2 - 8');
+  });
+  it("test_minpoly_groebner:483", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimalPolynomial(rational(2, 3), x, { compose: false, polys: false }))).toBe('3*x - 2');
+  });
+  it("test_minpoly_groebner:484", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimalPolynomial(new Mul([new Add([rational(1), new Pow(rational(2), rational(1, 2))]), new Add([rational(3), new Pow(rational(2), rational(1, 2))])]), x, { compose: false, polys: false }))).toBe('x**2 - 10*x - 7');
+  });
+  it("test_minpoly_groebner:486", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimalPolynomial(new Mul([new Pow(new Add([rational(1), new Pow(rational(2), rational(1, 2))]), rational(1, 3)), new Pow(new Add([rational(3), new Pow(rational(2), rational(1, 2))]), rational(1, 3))]), x, { compose: false, polys: false }))).toBe('x**6 - 10*x**3 - 7');
+  });
+  it("test_minpoly_groebner:488", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimalPolynomial(new Mul([new Pow(new Add([rational(1), new Pow(rational(2), rational(1, 2))]), rational(1, 3)), new Pow(new Add([rational(3), new Pow(rational(2), rational(1, 2))]), rational(-1, 3))]), x, { compose: false, polys: false }))).toBe('7*x**6 - 2*x**3 - 1');
+  });
+  it("test_minpoly_groebner:490", () => {
+    const x = new Sym('x');
+    expect(() => minimalPolynomial(new Pow(pi, rational(2)), x, { compose: false, polys: false })).toThrow(NotAlgebraic);
   });
 });
 

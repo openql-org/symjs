@@ -10,75 +10,163 @@ import { sympyStr } from '../sympy-str';
 describe("doctests of sympy.polys.dispersion", () => {
   it("dispersion(fp)", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false }).asExpr();
+    const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('6');
   });
   it("dispersion(fp, gp)", () => {
     const x = new Sym('x');
-    expect(sympyStr(dispersion(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('4');
+    expect(sympyStr(dispersion(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('4');
   });
   it("dispersion(gp, fp)", () => {
     const x = new Sym('x');
-    expect(sympyStr(dispersion(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('-oo');
+    expect(sympyStr(dispersion(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('-oo');
   });
   it("dispersion(fp) (2)", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false }).asExpr();
+    const v1 = Poly.from(add(-9, pow(x, 2)), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('6');
   });
   it("dispersion(fp, gp) (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(dispersion(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('4');
+    expect(sympyStr(dispersion(Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('4');
   });
   it("dispersion(gp, fp) (2)", () => {
     const x = new Sym('x');
-    expect(sympyStr(dispersion(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('-oo');
+    expect(sympyStr(dispersion(Poly.from(add(55, pow(x, 4), mul(-90, x), mul(-12, pow(x, 3)), mul(51, pow(x, 2))), [x], { domain: 'ZZ', pure: false }), Poly.from(add(1, pow(x, 4), mul(-3, pow(x, 2))), [x], { domain: 'ZZ', pure: false })))).toBe('-oo');
   });
 });
 
 describe("sympy/polys/tests/test_dispersion.py", () => {
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0]
+  //   => [0]
+  it.todo("test_dispersion:12");
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0]
+  //   => [0]
+  it.todo("test_dispersion:15");
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0]
+  //   => [0]
+  it.todo("test_dispersion:18");
   it("test_dispersion:19", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([rational(1), x]), [x], { domain: 'ZZ', pure: false }).asExpr();
+    const v1 = Poly.from(new Add([rational(1), x]), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('0');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0, 1]
+  //   => [0, 1]
+  it.todo("test_dispersion:22");
   it("test_dispersion:23", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(3), x])]), [x], { domain: 'ZZ', pure: false }).asExpr();
+    const v1 = Poly.from(new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(3), x])]), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('1');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0, 3]
+  //   => [0, 3]
+  it.todo("test_dispersion:26");
   it("test_dispersion:27", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([new Pow(x, rational(2)), new Mul([rational(3), x])]), [x], { domain: 'ZZ', pure: false }).asExpr();
+    const v1 = Poly.from(new Add([new Pow(x, rational(2)), new Mul([rational(3), x])]), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('3');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0, 6]
+  //   => [0, 6]
+  it.todo("test_dispersion:30");
   it("test_dispersion:31", () => {
     const x = new Sym('x');
-    const v1 = Poly.from(new Add([rational(-9), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }).asExpr();
+    const v1 = Poly.from(new Add([rational(-9), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false });
     expect(sympyStr(dispersion(v1, v1))).toBe('6');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(fp, gp)) == [2, 3, 4]
+  //   => [2, 3, 4]
+  it.todo("test_dispersion:35");
   it("test_dispersion:36", () => {
     const x = new Sym('x');
-    expect(sympyStr(dispersion(Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('4');
+    expect(sympyStr(dispersion(Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false })))).toBe('4');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(gp, fp)) == []
+  //   => []
+  it.todo("test_dispersion:37");
   it("test_dispersion:38", () => {
     const x = new Sym('x');
-    expect(sympyStr(dispersion(Poly.from(new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('-oo');
+    expect(sympyStr(dispersion(Poly.from(new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }), Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false })))).toBe('-oo');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(fp, gp)) == [345, 2881]
+  //   => [345, 2881]
+  it.todo("test_dispersion:42");
+  // printed with sorted
+  //   assert sorted(dispersionset(gp, fp)) == [2191]
+  //   => [2191]
+  it.todo("test_dispersion:43");
+  // printed with sorted
+  //   assert sorted(dispersionset(gp)) == [0, 1, 2, 3]
+  //   => [0, 1, 2, 3]
+  it.todo("test_dispersion:46");
+  // printed with sorted
+  //   assert sorted(dispersionset(gp, (gp+4)**2)) == [1, 2]
+  //   => [1, 2]
+  it.todo("test_dispersion:47");
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0, 1, 2, 3]
+  //   => [0, 1, 2, 3]
+  it.todo("test_dispersion:50");
+  // printed with sorted
+  //   assert sorted(dispersionset(fp, gp)) == [2]
+  //   => [2]
+  it.todo("test_dispersion:54");
+  // printed with sorted
+  //   assert sorted(dispersionset(gp, fp)) == [1, 4]
+  //   => [1, 4]
+  it.todo("test_dispersion:55");
+  // printed with sorted
+  //   assert sorted(dispersionset(fp)) == [0, 1]
+  //   => [0, 1]
+  it.todo("test_dispersion:63");
+  // printed with sorted
+  //   assert sorted(dispersionset(fp, gp)) == []
+  //   => []
+  it.todo("test_dispersion:71");
+  // printed with sorted
+  //   assert sorted(dispersionset(fpa, gpa)) == [6]
+  //   => [6]
+  it.todo("test_dispersion:75");
+  // printed with sorted
+  //   assert sorted(dispersionset(f)) == [0, 1]
+  //   => [0, 1]
+  it.todo("test_dispersion:79");
   it("test_dispersion:80", () => {
     const x = new Sym('x');
     const v1 = new Mul([new Add([rational(1), x]), new Add([rational(2), x])]);
     expect(sympyStr(dispersion(v1, v1))).toBe('1');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(f, g)) == [2, 3, 4]
+  //   => [2, 3, 4]
+  it.todo("test_dispersion:84");
   it("test_dispersion:85", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])])))).toBe('4');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(f, None, x)) == [0, 1]
+  //   => [0, 1]
+  it.todo("test_dispersion:89");
   it("test_dispersion:90", () => {
     const x = new Sym('x');
     const v1 = new Mul([new Add([rational(1), x]), new Add([rational(2), x])]);
     expect(sympyStr(dispersion(v1, v1, x))).toBe('1');
   });
+  // printed with sorted
+  //   assert sorted(dispersionset(f, g, x)) == [2, 3, 4]
+  //   => [2, 3, 4]
+  it.todo("test_dispersion:94");
   it("test_dispersion:95", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), x))).toBe('4');

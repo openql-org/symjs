@@ -1,0 +1,22 @@
+[
+ "sympy.core.tests.test_evalf:test_evalf_powers:77",
+ "sympy.core.tests.test_evalf:test_evalf_powers:78",
+ "sympy.polys.tests.test_groebnertools:test_benchmark_czichowski_buchberger:284",
+ "sympy.tensor.array.tests.test_arrayop:test_array_permutedims:300",
+ "sympy.tensor.array.tests.test_arrayop:test_tensorproduct:60",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:164",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:168",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:169",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:170",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:171",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:174",
+ "sympy.tensor.array.tests.test_immutable_ndim_array:test_sparse:177",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:167",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:170",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:173",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:174",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:175",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:176",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:179",
+ "sympy.tensor.array.tests.test_mutable_ndim_array:test_sparse:182"
+]

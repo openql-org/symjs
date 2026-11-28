@@ -1095,6 +1095,15 @@ describe("sympy/assumptions/tests/test_matrices.py", () => {
   it("test_non_atoms:203", () => {
     expect(sympyStr(ask(Q.real(Trace(new MatrixSymbol('X', rational(2), rational(2)))), Q.positive(Trace(new MatrixSymbol('X', rational(2), rational(2))))))).toBe('True');
   });
+  it("test_non_trivial_implies:209", () => {
+    expect(sympyStr(ask(Q.lower_triangular(MatAdd(new MatrixSymbol('X', rational(3), rational(3)), new MatrixSymbol('Y', rational(3), rational(3)))), And(Q.lower_triangular(new MatrixSymbol('X', rational(3), rational(3))), Q.lower_triangular(new MatrixSymbol('Y', rational(3), rational(3))))))).toBe('True');
+  });
+  it("test_non_trivial_implies:211", () => {
+    expect(sympyStr(ask(Q.triangular(new MatrixSymbol('X', rational(3), rational(3))), Q.lower_triangular(new MatrixSymbol('X', rational(3), rational(3)))))).toBe('True');
+  });
+  it.fails("test_non_trivial_implies:212", () => {
+    expect(sympyStr(ask(Q.triangular(MatAdd(new MatrixSymbol('X', rational(3), rational(3)), new MatrixSymbol('Y', rational(3), rational(3)))), And(Q.lower_triangular(new MatrixSymbol('X', rational(3), rational(3))), Q.lower_triangular(new MatrixSymbol('Y', rational(3), rational(3))))))).toBe('True');
+  });
   it("test_MatrixSlice:219", () => {
     expect(sympyStr(ask(Q.symmetric(MatrixSlice(new MatrixSymbol('X', rational(4), rational(4)), [rational(1), rational(3), rational(1)], [rational(1), rational(3), rational(1)])), Q.symmetric(new MatrixSymbol('X', rational(4), rational(4)))))).toBe('True');
   });
@@ -4343,6 +4352,14 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ask(Q.even(new Mul([x, new Add([x, y])])), And(Q.even(y), Q.integer(x))))).toBe('None');
   });
+  it("test_evenness_in_ternary_integer_product_with_odd:1346", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ask(Q.even(new Mul([x, y, new Add([y, z])])), And(Q.integer(x), Q.integer(y), Q.odd(z))))).toBe('True');
+  });
+  it("test_evenness_in_ternary_integer_product_with_odd:1347", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ask(Q.even(new Mul([x, y, new Add([x, z])])), And(Q.integer(x), Q.integer(y), Q.odd(z))))).toBe('True');
+  });
   it("test_evenness_in_ternary_integer_product_with_even:1351", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(ask(Q.even(new Mul([x, y, new Add([y, z])])), And(Q.even(z), Q.integer(x), Q.integer(y))))).toBe('None');
@@ -5926,6 +5943,14 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ask(Q.odd(new Mul([x, new Add([x, y])])), And(Q.even(y), Q.integer(x))))).toBe('None');
   });
+  it("test_oddness_in_ternary_integer_product_with_odd:1855", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ask(Q.odd(new Mul([x, y, new Add([y, z])])), And(Q.integer(x), Q.integer(y), Q.odd(z))))).toBe('False');
+  });
+  it("test_oddness_in_ternary_integer_product_with_odd:1856", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(ask(Q.odd(new Mul([x, y, new Add([x, z])])), And(Q.integer(x), Q.integer(y), Q.odd(z))))).toBe('False');
+  });
   it("test_oddness_in_ternary_integer_product_with_even:1860", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(ask(Q.odd(new Mul([x, y, new Add([y, z])])), And(Q.even(z), Q.integer(x), Q.integer(y))))).toBe('None');
@@ -6936,6 +6961,10 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ask(Q.real(x), not(Implies(Q.real(x), Q.real(y)))))).toBe('True');
   });
+  // no library call
+  //   raises(AttributeError, lambda: ask(Q.my_key(x)))
+  //   => None
+  it.todo("test_key_extensibility:2204");
   it.fails("test_key_extensibility:2215", () => {
     const x = new Sym('x');
     expect(sympyStr(ask((Predicate('my_key'))(x), true))).toBe('True');
@@ -6944,6 +6973,10 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask((Predicate('my_key'))(new Add([rational(1), x])), true))).toBe('None');
   });
+  // no library call
+  //   raises(AttributeError, lambda: ask(Q.my_key(x)))
+  //   => None
+  it.todo("test_key_extensibility:2224");
   it.fails("test_key_extensibility:2234", () => {
     const x = new Sym('x');
     expect(sympyStr(ask((Predicate('MyPredicate'))(x), true))).toBe('True');
@@ -6952,6 +6985,14 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask((Predicate('MyPredicate'))(new Add([rational(1), x])), true))).toBe('None');
   });
+  // no library call
+  //   raises(AttributeError, lambda: ask(Q.my_key(x)))
+  //   => None
+  it.todo("test_key_extensibility:2238");
+  // an error outside the library
+  //   assert ask(Q.prime(MyType())) is True
+  //   => True
+  it.todo("test_type_extensibility:2253");
   // an error outside the library
   //   assert mapping[Q.rational] == {Q.real, Q.rational, Q.complex}
   //   => {Q.complex, Q.rational, Q.real}
@@ -6960,6 +7001,84 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(generateKnownFactsDict([Q.integer(x), Q.real(x), Q.complex(x), Q.rational(x)], And(Implies(Q.integer(x), Q.rational(x)), Implies(Q.rational(x), Q.real(x)), Implies(Q.real(x), Q.complex(x)))), '{Q.complex: ({Q.complex}, set()), Q.integer: ({Q.complex, Q.rational, Q.integer, Q.real}, set()), Q.rational: ({Q.complex, Q.rational, Q.real}, set()), Q.real: ({Q.complex, Q.real}, set())}', 'tttt')).toBe(true);
   });
+  // a primitive result that no library call returned
+  //   assert get_all_known_facts() == clauses
+  //   => !Q.algebraic !Q.transcendental
+  //   !Q.algebraic Q.finite
+  //   !Q.composite !Q.prime
+  //   !Q.composite Q.even Q.odd
+  //   !Q.composite Q.positive
+  //   !Q.diagonal Q.lower_triangular
+  //   !Q.diagonal Q.normal
+  //   !Q.diagonal Q.symmetric
+  //   !Q.diagonal Q.upper_triangular
+  //   !Q.even !Q.odd
+  //   !Q.even !Q.positive Q.composite Q.prime
+  //   !Q.even Q.rational
+  //   !Q.finite !Q.infinite
+  //   !Q.finite Q.commutative
+  //   !Q.fullrank !Q.square Q.invertible
+  //   !Q.imaginary !Q.negative
+  //   !Q.imaginary !Q.positive
+  //   !Q.imaginary !Q.zero
+  //   !Q.imaginary Q.algebraic Q.transcendental
+  //   !Q.imaginary Q.antihermitian
+  //   !Q.infinite Q.commutative
+  //   !Q.integer_elements Q.real_elements
+  //   !Q.invertible !Q.singular
+  //   !Q.invertible Q.fullrank
+  //   !Q.invertible Q.square
+  //   !Q.irrational !Q.rational
+  //   !Q.irrational Q.negative Q.positive Q.zero
+  //   !Q.lower_triangular !Q.upper_triangular Q.diagonal
+  //   !Q.lower_triangular Q.triangular
+  //   !Q.negative !Q.negative_infinite
+  //   !Q.negative !Q.positive
+  //   !Q.negative !Q.positive_infinite
+  //   !Q.negative !Q.zero
+  //   !Q.negative Q.algebraic Q.transcendental
+  //   !Q.negative Q.hermitian
+  //   !Q.negative Q.irrational Q.rational
+  //   !Q.negative_infinite !Q.positive
+  //   !Q.negative_infinite !Q.positive_infinite
+  //   !Q.negative_infinite !Q.zero
+  //   !Q.negative_infinite Q.infinite
+  //   !Q.normal Q.square
+  //   !Q.odd Q.rational
+  //   !Q.orthogonal Q.positive_definite
+  //   !Q.orthogonal Q.unitary
+  //   !Q.positive !Q.positive_infinite
+  //   !Q.positive !Q.zero
+  //   !Q.positive Q.algebraic Q.transcendental
+  //   !Q.positive Q.hermitian
+  //   !Q.positive Q.irrational Q.rational
+  //   !Q.positive_definite Q.invertible
+  //   !Q.positive_infinite !Q.zero
+  //   !Q.positive_infinite Q.infinite
+  //   !Q.prime Q.even Q.odd
+  //   !Q.prime Q.positive
+  //   !Q.rational Q.algebraic
+  //   !Q.rational Q.negative Q.positive Q.zero
+  //   !Q.real_elements !Q.unitary Q.orthogonal
+  //   !Q.real_elements Q.complex_elements
+  //   !Q.symmetric Q.square
+  //   !Q.transcendental Q.finite
+  //   !Q.triangular Q.lower_triangular Q.upper_triangular
+  //   !Q.unit_triangular Q.triangular
+  //   !Q.unitary Q.invertible
+  //   !Q.unitary Q.normal
+  //   !Q.upper_triangular Q.triangular
+  //   !Q.zero Q.algebraic Q.transcendental
+  //   !Q.zero Q.antihermitian Q.hermitian
+  //   !Q.zero Q.even
+  //   !Q.zero Q.hermitian
+  //   !Q.zero Q.irrational Q.rational
+  //   Q.invertible Q.singular
+  it.todo("test_known_facts_consistent:2290");
+  // a primitive result that no library call returned
+  //   assert get_known_facts_dict() == mapping
+  //   => [["Q.algebraic",["Q.algebraic","Q.commutative","Q.complex","Q.finite"],["Q.infinite","Q.negative_infinite","Q.positive_infinite","Q.transcendental"]],["Q.antihermitian",["Q.antihermitian"],[]],["Q.commutative",["Q.commutative"],[]],["Q.complex",["Q.commutative","Q.complex","Q.finite"],["Q.infinite","Q.negative_infinite","Q.positive_infinite"]],["Q.complex_elements",["Q.complex_elements"],[]],["Q.composite",["Q.algebraic","Q.commutative","Q.complex","Q.composite","Q.extended_nonnegative","Q.extended_nonzero","Q.extended_positive","Q.extended_real","Q.finite","Q.hermitian","Q.integer","Q.nonnegative","Q.nonzero","Q.positive","Q.rational","Q.real"],["Q.extended_negative","Q.extended_nonpositive","Q.imaginary","Q.infinite","Q.irrational","Q.negative","Q.negative_infinite","Q.nonpositive","Q.positive_infinite","Q.prime","Q.transcendental","Q.zero"]],["Q.diagonal",["Q.diagonal","Q.lower_triangular","Q.normal","Q.square","Q.symmetric","Q.triangular","Q.upper_triangular"],[]],["Q.even",["Q.algebraic","Q.commutative","Q.complex","Q.even","Q.extended_real","Q.finite","Q.hermitian","Q.integer","Q.rational","Q.real"],["Q.imaginary","Q.infinite","Q.irrational","Q.negative_infinite","Q.odd","Q.positive_infinite","Q.transcendental"]],["Q.extended_negative",["Q.commutative","Q.extended_negative","Q.extended_nonpositive","Q.extended_nonzero","Q.extended_real"],["Q.composite","Q.extended_nonnegative","Q.extended_positive","Q.imaginary","Q.nonnegative","Q.positive","Q.positive_infinite","Q.prime","Q.zero"]],["Q.extended_nonnegative",["Q.commutative","Q.extended_nonnegative","Q.extended_real"],["Q.extended_negative","Q.imaginary","Q.negative","Q.negative_infinite"]],["Q.extended_nonpositive",["Q.commutative","Q.extended_nonpositive","Q.extended_real"],["Q.composite","Q.extended_positive","Q.imaginary","Q.positive","Q.positive_infinite","Q.prime"]],["Q.extended_nonzero",["Q.commutative","Q.extended_nonzero","Q.extended_real"],["Q.imaginary","Q.zero"]],["Q.extended_positive",["Q.commutative","Q.extended_nonnegative","Q.extended_nonzero","Q.extended_positive","Q.extended_real"],["Q.extended_negative","Q.extended_nonpositive","Q.imaginary","Q.negative","Q.negative_infinite","Q.nonpositive","Q.zero"]],["Q.extended_real",["Q.commutative","Q.extended_real"],["Q.imaginary"]],["Q.finite",["Q.commutative","Q.finite"],["Q.infinite","Q.negative_infinite","Q.positive_infinite"]],["Q.fullrank",["Q.fullrank"],[]],["Q.hermitian",["Q.hermitian"],[]],["Q.imaginary",["Q.antihermitian","Q.commutative","Q.complex","Q.finite","Q.imaginary"],["Q.composite","Q.even","Q.extended_negative","Q.extended_nonnegative","Q.extended_nonpositive","Q.extended_nonzero","Q.extended_positive","Q.extended_real","Q.infinite","Q.integer","Q.irrational","Q.negative","Q.negative_infinite","Q.nonnegative","Q.nonpositive","Q.nonzero","Q.odd","Q.positive","Q.positive_infinite","Q.prime","Q.rational","Q.real","Q.zero"]],["Q.infinite",["Q.commutative","Q.infinite"],["Q.algebraic","Q.complex","Q.composite","Q.even","Q.finite","Q.imaginary","Q.integer","Q.irrational","Q.negative","Q.nonnegative","Q.nonpositive","Q.nonzero","Q.odd","Q.positive","Q.prime","Q.rational","Q.real","Q.transcendental","Q.zero"]],["Q.integer",["Q.algebraic","Q.commutative","Q.complex","Q.extended_real","Q.finite","Q.hermitian","Q.integer","Q.rational","Q.real"],["Q.imaginary","Q.infinite","Q.irrational","Q.negative_infinite","Q.positive_infinite","Q.transcendental"]],["Q.integer_elements",["Q.complex_elements","Q.integer_elements","Q.real_elements"],[]],["Q.invertible",["Q.fullrank","Q.invertible","Q.square"],["Q.singular"]],["Q.irrational",["Q.commutative","Q.complex","Q.extended_nonzero","Q.extended_real","Q.finite","Q.hermitian","Q.irrational","Q.nonzero","Q.real"],["Q.composite","Q.even","Q.imaginary","Q.infinite","Q.integer","Q.negative_infinite","Q.odd","Q.positive_infinite","Q.prime","Q.rational","Q.zero"]],["Q.is_true",["Q.is_true"],[]],["Q.lower_triangular",["Q.lower_triangular","Q.triangular"],[]],["Q.negative",["Q.commutative","Q.complex","Q.extended_negative","Q.extended_nonpositive","Q.extended_nonzero","Q.extended_real","Q.finite","Q.hermitian","Q.negative","Q.nonpositive","Q.nonzero","Q.real"],["Q.composite","Q.extended_nonnegative","Q.extended_positive","Q.imaginary","Q.infinite","Q.negative_infinite","Q.nonnegative","Q.positive","Q.positive_infinite","Q.prime","Q.zero"]],["Q.negative_infinite",["Q.commutative","Q.extended_negative","Q.extended_nonpositive","Q.extended_nonzero","Q.extended_real","Q.infinite","Q.negative_infinite"],["Q.algebraic","Q.complex","Q.composite","Q.even","Q.extended_nonnegative","Q.extended_positive","Q.finite","Q.imaginary","Q.integer","Q.irrational","Q.negative","Q.nonnegative","Q.nonpositive","Q.nonzero","Q.odd","Q.positive","Q.positive_infinite","Q.prime","Q.rational","Q.real","Q.transcendental","Q.zero"]],["Q.noninteger",["Q.noninteger"],[]],["Q.nonnegative",["Q.commutative","Q.complex","Q.extended_nonnegative","Q.extended_real","Q.finite","Q.hermitian","Q.nonnegative","Q.real"],["Q.extended_negative","Q.imaginary","Q.infinite","Q.negative","Q.negative_infinite","Q.positive_infinite"]],["Q.nonpositive",["Q.commutative","Q.complex","Q.extended_nonpositive","Q.extended_real","Q.finite","Q.hermitian","Q.nonpositive","Q.real"],["Q.composite","Q.extended_positive","Q.imaginary","Q.infinite","Q.negative_infinite","Q.positive","Q.positive_infinite","Q.prime"]],["Q.nonzero",["Q.commutative","Q.complex","Q.extended_nonzero","Q.extended_real","Q.finite","Q.hermitian","Q.nonzero","Q.real"],["Q.imaginary","Q.infinite","Q.negative_infinite","Q.positive_infinite","Q.zero"]],["Q.normal",["Q.normal","Q.square"],[]],["Q.odd",["Q.algebraic","Q.commutative","Q.complex","Q.extended_nonzero","Q.extended_real","Q.finite","Q.hermitian","Q.integer","Q.nonzero","Q.odd","Q.rational","Q.real"],["Q.even","Q.imaginary","Q.infinite","Q.irrational","Q.negative_infinite","Q.positive_infinite","Q.transcendental","Q.zero"]],["Q.orthogonal",["Q.fullrank","Q.invertible","Q.normal","Q.orthogonal","Q.positive_definite","Q.square","Q.unitary"],["Q.singular"]],["Q.positive",["Q.commutative","Q.complex","Q.extended_nonnegative","Q.extended_nonzero","Q.extended_positive","Q.extended_real","Q.finite","Q.hermitian","Q.nonnegative","Q.nonzero","Q.positive","Q.real"],["Q.extended_negative","Q.extended_nonpositive","Q.imaginary","Q.infinite","Q.negative","Q.negative_infinite","Q.nonpositive","Q.positive_infinite","Q.zero"]],["Q.positive_definite",["Q.fullrank","Q.invertible","Q.positive_definite","Q.square"],["Q.singular"]],["Q.positive_infinite",["Q.commutative","Q.extended_nonnegative","Q.extended_nonzero","Q.extended_positive","Q.extended_real","Q.infinite","Q.positive_infinite"],["Q.algebraic","Q.complex","Q.composite","Q.even","Q.extended_negative","Q.extended_nonpositive","Q.finite","Q.imaginary","Q.integer","Q.irrational","Q.negative","Q.negative_infinite","Q.nonnegative","Q.nonpositive","Q.nonzero","Q.odd","Q.positive","Q.prime","Q.rational","Q.real","Q.transcendental","Q.zero"]],["Q.prime",["Q.algebraic","Q.commutative","Q.complex","Q.extended_nonnegative","Q.extended_nonzero","Q.extended_positive","Q.extended_real","Q.finite","Q.hermitian","Q.integer","Q.nonnegative","Q.nonzero","Q.positive","Q.prime","Q.rational","Q.real"],["Q.composite","Q.extended_negative","Q.extended_nonpositive","Q.imaginary","Q.infinite","Q.irrational","Q.negative","Q.negative_infinite","Q.nonpositive","Q.positive_infinite","Q.transcendental","Q.zero"]],["Q.rational",["Q.algebraic","Q.commutative","Q.complex","Q.extended_real","Q.finite","Q.hermitian","Q.rational","Q.real"],["Q.imaginary","Q.infinite","Q.irrational","Q.negative_infinite","Q.positive_infinite","Q.transcendental"]],["Q.real",["Q.commutative","Q.complex","Q.extended_real","Q.finite","Q.hermitian","Q.real"],["Q.imaginary","Q.infinite","Q.negative_infinite","Q.positive_infinite"]],["Q.real_elements",["Q.complex_elements","Q.real_elements"],[]],["Q.singular",["Q.singular"],["Q.invertible","Q.orthogonal","Q.positive_definite","Q.unitary"]],["Q.square",["Q.square"],[]],["Q.symmetric",["Q.square","Q.symmetric"],[]],["Q.transcendental",["Q.commutative","Q.complex","Q.finite","Q.transcendental"],["Q.algebraic","Q.composite","Q.even","Q.infinite","Q.integer","Q.negative_infinite","Q.odd","Q.positive_infinite","Q.prime","Q.rational","Q.zero"]],["Q.triangular",["Q.triangular"],[]],["Q.unit_triangular",["Q.triangular","Q.unit_triangular"],[]],["Q.unitary",["Q.fullrank","Q.invertible","Q.normal","Q.square","Q.unitary"],["Q.singular"]],["Q.upper_triangular",["Q.triangular","Q.upper_triangular"],[]],["Q.zero",["Q.algebraic","Q.commutative","Q.complex","Q.even","Q.extended_nonnegative","Q.extended_nonpositive","Q.extended_real","Q.finite","Q.hermitian","Q.integer","Q.nonnegative","Q.nonpositive","Q.rational","Q.real","Q.zero"],["Q.composite","Q.extended_negative","Q.extended_nonzero","Q.extended_positive","Q.imaginary","Q.infinite","Q.irrational","Q.negative","Q.negative_infinite","Q.nonzero","Q.odd","Q.positive","Q.positive_infinite","Q.prime","Q.transcendental"]]]
+  it.todo("test_known_facts_consistent:2294");
   it("test_Add_queries:2298", () => {
     expect(sympyStr(ask(Q.prime(new Add([rational(12345678901234567890n), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))])), true))).toBe('True');
   });
@@ -7066,6 +7185,10 @@ describe("sympy/assumptions/tests/test_query.py", () => {
   it("test_issue_7246:2347", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.positive(fn('acot', [x], { evaluate: false })), true))).toBe('None');
+  });
+  it.fails("test_issue_7246_failing:2354", () => {
+    const x = new Sym('x');
+    expect(sympyStr(ask(Q.positive(fn('acos', [x], { evaluate: false })), Q.zero(x)))).toBe('True');
   });
   it("test_check_old_assumption:2359", () => {
     const x = new Sym('x', { real: true });
@@ -7497,6 +7620,41 @@ describe("sympy/assumptions/tests/test_rel_queries.py", () => {
     const b = new Sym('b', { real: true });
     expect(sympyStr(ask(Relational(new Add([a, new Mul([rational(-1), c])]), new Add([b, new Mul([rational(-1), c])]), '<=', { evaluate: false }), Relational(a, b, '<=', { evaluate: false })))).toBe('True');
   });
+  it.fails("test_failing_number_line_properties:135", () => {
+    const a = new Sym('a', { real: true });
+    const c = new Sym('c', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(ask(Relational(new Mul([a, c]), new Mul([b, c]), '<=', { evaluate: false }), And(Relational(a, b, '<=', { evaluate: false }), Relational(c, rational(0), '>', { evaluate: false }), not(Q.zero(c)))))).toBe('True');
+  });
+  it.fails("test_failing_number_line_properties:136", () => {
+    const a = new Sym('a', { real: true });
+    const c = new Sym('c', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(ask(Relational(new Mul([a, new Pow(c, rational(-1))]), new Mul([b, new Pow(c, rational(-1))]), '<=', { evaluate: false }), And(Relational(a, b, '<=', { evaluate: false }), Relational(c, rational(0), '>', { evaluate: false }), not(Q.zero(c)))))).toBe('True');
+  });
+  it.fails("test_failing_number_line_properties:138", () => {
+    const a = new Sym('a', { real: true });
+    const c = new Sym('c', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(ask(Relational(new Mul([a, c]), new Mul([b, c]), '>=', { evaluate: false }), And(Relational(a, b, '<=', { evaluate: false }), Relational(c, rational(0), '<', { evaluate: false }), not(Q.zero(c)))))).toBe('True');
+  });
+  it.fails("test_failing_number_line_properties:139", () => {
+    const a = new Sym('a', { real: true });
+    const c = new Sym('c', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(ask(Relational(new Mul([a, new Pow(c, rational(-1))]), new Mul([b, new Pow(c, rational(-1))]), '>=', { evaluate: false }), And(Relational(a, b, '<=', { evaluate: false }), Relational(c, rational(0), '<', { evaluate: false }), not(Q.zero(c)))))).toBe('True');
+  });
+  it("test_failing_number_line_properties:143", () => {
+    const a = new Sym('a', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(ask(Relational(new Mul([rational(-1), a]), new Mul([rational(-1), b]), '>=', { evaluate: false }), Relational(a, b, '<=', { evaluate: false })))).toBe('True');
+  });
+  it.fails("test_failing_number_line_properties:149", () => {
+    const a = new Sym('a', { real: true });
+    const b = new Sym('b', { real: true });
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(ask(Relational(new Pow(a, rational(-1)), new Pow(b, rational(-1)), '>=', { evaluate: false }), And(Q.negative(b), Q.negative(x), Relational(a, b, '<=', { evaluate: false }))))).toBe('True');
+  });
   it("test_equality:154", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(ask(Q.eq(x, x), true))).toBe('True');
@@ -7517,5 +7675,20 @@ describe("sympy/assumptions/tests/test_rel_queries.py", () => {
     const z = new Sym('z', { real: true });
     const y = new Sym('y', { real: true });
     expect(sympyStr(ask(Q.eq(x, z), And(Q.eq(x, y), Q.eq(y, z))))).toBe('True');
+  });
+  it.fails("test_equality_failing:170", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(ask(Q.prime(x), And(Q.prime(y), Q.eq(x, y))))).toBe('True');
+  });
+  it("test_equality_failing:171", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(ask(Q.real(x), And(Q.real(y), Q.eq(x, y))))).toBe('True');
+  });
+  it.fails("test_equality_failing:172", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(ask(Q.imaginary(x), And(Q.imaginary(y), Q.eq(x, y))))).toBe('True');
   });
 });

@@ -133,7 +133,7 @@ describe("doctests of sympy.logic.algorithms.dpll", () => {
     expect(sympyMatches(findUnitClause([Or(A, B, D), Or(B, not(D)), Or(A, not(B))], new Map([[A, true]])), '(B, False)')).toBe(true);
   });
   it("find_unit_clause_int_repr([{1, 2, 3},", () => {
-    expect(sympyMatches(findUnitClauseIntRepr([new Set([1, 2, 3]), new Set([2, -3]), new Set([1, -2])], new Map([[1, true]])), '(2, False)')).toBe(true);
+    expect(sympyStr(findUnitClauseIntRepr([new Set([1, 2, 3]), new Set([2, -3]), new Set([1, -2])], new Map([[1, true]])), 't')).toBe('(2, False)');
   });
   it("pl_true_int_repr({1, 2}, {1: False})", () => {
     expect(sympyStr(plTrueIntRepr(new Set([1, 2]), new Map([[1, false]])))).toBe('None');

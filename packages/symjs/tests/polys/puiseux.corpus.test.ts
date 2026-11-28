@@ -94,6 +94,14 @@ describe("doctests of sympy.polys.puiseux", () => {
 });
 
 describe("sympy/polys/tests/test_puiseux.py", () => {
+  // printed with class:PuiseuxRing
+  //   assert isinstance(R, PuiseuxRing)
+  //   => True
+  it.todo("test_puiseux_ring:16");
+  // printed with class:PuiseuxPoly
+  //   assert isinstance(px, PuiseuxPoly)
+  //   => True
+  it.todo("test_puiseux_ring:17");
   it("test_puiseux_ring:18", () => {
     expect(sympyStr(at(puiseuxRing('x', QQ), 0))).toBe('PuiseuxRing((x,), QQ)');
   });
@@ -212,6 +220,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).groundNew(rational(3)))).toBe('3');
   });
+  // printed with class:PuiseuxPoly
+  //   assert isinstance(R2.ground_new(3), PuiseuxPoly)
+  //   => True
+  it.todo("test_puiseux_ring_methods:58");
   it("test_puiseux_ring_methods:59", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new PuiseuxRing([x, y], QQ).index(new PuiseuxRing([x, y], QQ).fromDict([[[rational(1), rational(0)], rational(1)]])))).toBe('0');
@@ -314,10 +326,6 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   it("test_puiseux_poly_normalization:85", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[rational(-1, 3)], rational(1)]]).mul(new PuiseuxRing([x], QQ).fromDict([[[rational(1, 3)], rational(1)]])))).toBe('1');
-  });
-  it("test_puiseux_poly_normalization:85 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PuiseuxRing([x], QQ).ringNew(new Map([[[0], 1]])))).toBe('1');
   });
   it("test_puiseux_poly_monoms:90", () => {
     const x = new Sym('x');
@@ -746,10 +754,6 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
   it("test_puiseux_poly_pow:182", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[rational(1)], rational(1)]]).pow(0))).toBe('1');
-  });
-  it("test_puiseux_poly_pow:182 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PuiseuxRing([x], QQ).ringNew(new Map([[[0], 1]])))).toBe('1');
   });
   it("test_puiseux_poly_pow:183", () => {
     const x = new Sym('x');

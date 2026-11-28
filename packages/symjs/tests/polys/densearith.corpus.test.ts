@@ -1112,6 +1112,12 @@ describe("sympy/polys/tests/test_densearith.py", () => {
   it("test_dup_ff_div:868", () => {
     expect(sympyMatches(dupFfDiv([new PythonMPQ(3n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(5n, 1n)], [new PythonMPQ(5n, 1n), new PythonMPQ(-3n, 1n), new PythonMPQ(1n, 1n)], QQ), '([MPQ(3,5), MPQ(14,25)], [MPQ(52,25), MPQ(111,25)])')).toBe(true);
   });
+  it("test_dup_ff_div_gmpy2:880", () => {
+    expect(sympyMatches(dmpFfDiv([new PythonMPQ(1n, 3n), new PythonMPQ(3n, 2n)], [new PythonMPQ(2n, 1n)], 0, QQ), '([MPQ(1,6), MPQ(3,4)], [])')).toBe(true);
+  });
+  it("test_dup_ff_div_gmpy2:884", () => {
+    expect(sympyMatches(dmpFfDiv([new PythonMPQ(1n, 2n), new PythonMPQ(1n, 3n), new PythonMPQ(1n, 4n), new PythonMPQ(1n, 5n)], [new PythonMPQ(-1n, 1n), new PythonMPQ(1n, 1n), new PythonMPQ(-1n, 1n)], 0, QQ), '([MPQ(-1,2), MPQ(-5,6)], [MPQ(7,12), MPQ(-19,30)])')).toBe(true);
+  });
   it("test_dmp_ff_div:887", () => {
     expect(() => dmpFfDiv([[1, 2], [3]], [[]], 1, QQ)).toThrow(RangeError);
   });

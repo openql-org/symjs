@@ -14,6 +14,96 @@ describe("doctests of sympy.ntheory.partitions_", () => {
 });
 
 describe("sympy/ntheory/tests/test_partitions.py", () => {
+  it("test__partition_rec:8", () => {
+    expect(sympyStr(fn('partition', [rational(0)], { evaluate: true }))).toBe('1');
+  });
+  it("test__partition_rec:8 (2)", () => {
+    expect(sympyStr(fn('partition', [rational(1)], { evaluate: true }))).toBe('1');
+  });
+  it("test__partition_rec:8 (3)", () => {
+    expect(sympyStr(fn('partition', [rational(2)], { evaluate: true }))).toBe('2');
+  });
+  it("test__partition_rec:8 (4)", () => {
+    expect(sympyStr(fn('partition', [rational(3)], { evaluate: true }))).toBe('3');
+  });
+  it("test__partition_rec:8 (5)", () => {
+    expect(sympyStr(fn('partition', [rational(4)], { evaluate: true }))).toBe('5');
+  });
+  it("test__partition_rec:8 (6)", () => {
+    expect(sympyStr(fn('partition', [rational(5)], { evaluate: true }))).toBe('7');
+  });
+  it("test__partition_rec:8 (7)", () => {
+    expect(sympyStr(fn('partition', [rational(6)], { evaluate: true }))).toBe('11');
+  });
+  it("test__partition_rec:8 (8)", () => {
+    expect(sympyStr(fn('partition', [rational(7)], { evaluate: true }))).toBe('15');
+  });
+  it("test__partition_rec:8 (9)", () => {
+    expect(sympyStr(fn('partition', [rational(8)], { evaluate: true }))).toBe('22');
+  });
+  it("test__partition_rec:8 (10)", () => {
+    expect(sympyStr(fn('partition', [rational(9)], { evaluate: true }))).toBe('30');
+  });
+  it("test__partition_rec:8 (11)", () => {
+    expect(sympyStr(fn('partition', [rational(10)], { evaluate: true }))).toBe('42');
+  });
+  it("test__partition_rec:8 (12)", () => {
+    expect(sympyStr(fn('partition', [rational(11)], { evaluate: true }))).toBe('56');
+  });
+  it("test__partition_rec:8 (13)", () => {
+    expect(sympyStr(fn('partition', [rational(12)], { evaluate: true }))).toBe('77');
+  });
+  it("test__partition_rec:8 (14)", () => {
+    expect(sympyStr(fn('partition', [rational(13)], { evaluate: true }))).toBe('101');
+  });
+  it("test__partition_rec:8 (15)", () => {
+    expect(sympyStr(fn('partition', [rational(14)], { evaluate: true }))).toBe('135');
+  });
+  it("test__partition_rec:8 (16)", () => {
+    expect(sympyStr(fn('partition', [rational(15)], { evaluate: true }))).toBe('176');
+  });
+  it("test__partition_rec:8 (17)", () => {
+    expect(sympyStr(fn('partition', [rational(16)], { evaluate: true }))).toBe('231');
+  });
+  it("test__partition_rec:8 (18)", () => {
+    expect(sympyStr(fn('partition', [rational(17)], { evaluate: true }))).toBe('297');
+  });
+  it("test__partition_rec:8 (19)", () => {
+    expect(sympyStr(fn('partition', [rational(18)], { evaluate: true }))).toBe('385');
+  });
+  it("test__partition_rec:8 (20)", () => {
+    expect(sympyStr(fn('partition', [rational(19)], { evaluate: true }))).toBe('490');
+  });
+  it("test__partition_rec:8 (21)", () => {
+    expect(sympyStr(fn('partition', [rational(20)], { evaluate: true }))).toBe('627');
+  });
+  it("test__partition_rec:8 (22)", () => {
+    expect(sympyStr(fn('partition', [rational(21)], { evaluate: true }))).toBe('792');
+  });
+  it("test__partition_rec:8 (23)", () => {
+    expect(sympyStr(fn('partition', [rational(22)], { evaluate: true }))).toBe('1002');
+  });
+  it("test__partition_rec:8 (24)", () => {
+    expect(sympyStr(fn('partition', [rational(23)], { evaluate: true }))).toBe('1255');
+  });
+  it("test__partition_rec:8 (25)", () => {
+    expect(sympyStr(fn('partition', [rational(24)], { evaluate: true }))).toBe('1575');
+  });
+  it("test__partition:14", () => {
+    expect(sympyStr(fn('partition', [rational(100)], { evaluate: true }))).toBe('190569292');
+  });
+  it("test__partition:15", () => {
+    expect(sympyStr(fn('partition', [rational(200)], { evaluate: true }))).toBe('3972999029388');
+  });
+  it("test__partition:16", () => {
+    expect(sympyStr(fn('partition', [rational(1000)], { evaluate: true }))).toBe('24061467864032622473692149727991');
+  });
+  it("test__partition:17", () => {
+    expect(sympyStr(fn('partition', [rational(1001)], { evaluate: true }))).toBe('25032297938763929621013218349796');
+  });
+  it("test__partition:18", () => {
+    expect(sympyStr(fn('partition', [rational(2000)], { evaluate: true }))).toBe('4720819175619413888601432406799959512200344166');
+  });
   it("test_deprecated_ntheory_symbolic_functions:28", () => {
     expect(sympyStr(npartitions(rational(0)))).toBe('1');
   });

@@ -192,6 +192,14 @@ describe("sympy/logic/tests/test_inference.py", () => {
   it("test_literal:27", () => {
     expect(sympyStr(literalSymbol(false))).toBe('False');
   });
+  it("test_literal:28", () => {
+    const A = new Sym('A');
+    expect(sympyStr(literalSymbol(A))).toBe('A');
+  });
+  // the generated test does not reproduce the replay
+  //   assert literal_symbol(~A) is A
+  //   => A
+  it.todo("test_literal:29");
   it("test_find_pure_symbol:34", () => {
     const A = new Sym('A');
     expect(sympyStr(findPureSymbol([A], [A]), 't')).toBe('(A, True)');
@@ -266,12 +274,30 @@ describe("sympy/logic/tests/test_inference.py", () => {
     const [A, B, C] = symbols('A B C');
     expect(sympyMatches(findUnitClause([Or(A, B, C), Or(B, not(C)), A], new Map()), '(A, True)')).toBe(true);
   });
+  // a value without provenance ([object Generator] )
+  //   assert find_unit_clause_int_repr(map(set, [[1]]), {}) == (1, True)
+  //   => (1, True)
+  it.todo("test_unit_clause_int_repr:70");
+  // a value without provenance ([object Generator] )
+  //   assert find_unit_clause_int_repr(map(set, [[1], [-1]]), {}) == (1, True)
+  //   => (1, True)
+  it.todo("test_unit_clause_int_repr:71");
   it("test_unit_clause_int_repr:72", () => {
-    expect(sympyMatches(findUnitClauseIntRepr([new Set([1, 2])], new Map([[1, true]])), '(2, True)')).toBe(true);
+    expect(sympyStr(findUnitClauseIntRepr([new Set([1, 2])], new Map([[1, true]])), 't')).toBe('(2, True)');
   });
   it("test_unit_clause_int_repr:73", () => {
-    expect(sympyMatches(findUnitClauseIntRepr([new Set([1, 2])], new Map([[2, true]])), '(1, True)')).toBe(true);
+    expect(sympyStr(findUnitClauseIntRepr([new Set([1, 2])], new Map([[2, true]])), 't')).toBe('(1, True)');
   });
+  // a value without provenance ([object Generator] )
+  //   assert find_unit_clause_int_repr(map(set,
+  //           [[1, 2, 3], [2, -3], [1, -2]]), {1: True}) == (2, False)
+  //   => (2, False)
+  it.todo("test_unit_clause_int_repr:74");
+  // a value without provenance ([object Generator] )
+  //   assert find_unit_clause_int_repr(map(set,
+  //           [[1, 2, 3], [3, -3], [1, 2]]), {1: True}) == (2, True)
+  //   => (2, True)
+  it.todo("test_unit_clause_int_repr:76");
   it("test_unit_clause_int_repr:80", () => {
     const [A, B, C] = symbols('A B C');
     expect(sympyMatches(findUnitClause([Or(A, B, C), Or(B, not(C)), A], new Map()), '(A, True)')).toBe(true);

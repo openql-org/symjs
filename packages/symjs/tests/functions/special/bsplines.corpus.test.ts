@@ -132,6 +132,10 @@ describe("sympy/functions/special/tests/test_bsplines.py", () => {
     const x = new Sym('x');
     expect(sympyStr(interpolatingSpline(rational(2), x, [-3, 2, 4, 5, 10], [-1, 2, 5, 10, 14]))).toBe('Piecewise((4*x**2/329 + 1007*x/1645 + 1196/1645, (x >= -3) & (x <= 3)), (2701*x**2/1645 - 15079*x/1645 + 5065/329, (x >= 3) & (x <= 9/2)), (-1319*x**2/1645 + 21101*x/1645 - 11216/329, (x >= 9/2) & (x <= 10)))');
   });
+  it("test_6_points_degree_3:151", () => {
+    const x = new Sym('x');
+    expect(sympyStr(interpolatingSpline(rational(3), x, [-1, 0, 2, 3, 9, 12], [-4, 3, 3, 7, 9, 20]))).toBe('Piecewise((6058*x**3/5301 - 18427*x**2/5301 + 12622*x/5301 + 3, (x >= -1) & (x <= 2)), (-8327*x**3/5301 + 67883*x**2/5301 - 159998*x/5301 + 43661/1767, (x >= 2) & (x <= 3)), (5414*x**3/47709 - 1386*x**2/589 + 4267*x/279 - 12232/589, (x >= 3) & (x <= 12)))');
+  });
   it("test_issue_19262:162", () => {
     const x = new Sym('x');
     const Delta = new Sym('Delta', { positive: true });

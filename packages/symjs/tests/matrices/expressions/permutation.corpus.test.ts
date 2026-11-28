@@ -36,6 +36,10 @@ describe("sympy/matrices/expressions/tests/test_permutation.py", () => {
   it("test_PermutationMatrix_basic:18", () => {
     expect(sympyStr(PermutationMatrix(new Perm([1, 0])).asExplicit())).toBe('Matrix([[0, 1], [1, 0]])');
   });
+  // printed with class:MatMul
+  //   assert isinstance(PermutationMatrix(p)*MatrixSymbol('A', 2, 2), MatMul)
+  //   => True
+  it.todo("test_PermutationMatrix_basic:19");
   it("test_PermutationMatrix_matmul:26", () => {
     expect(sympyStr(asInstance(asInstance(MatMul(asInstance(PermutationMatrix(new Perm([1, 2, 0])), PermutationMatrix), asInstance(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]), Matrix)), MatMul).asExplicit(), Matrix))).toBe('Matrix([[3, 4, 5], [6, 7, 8], [0, 1, 2]])');
   });

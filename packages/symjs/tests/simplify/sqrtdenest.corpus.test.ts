@@ -234,6 +234,9 @@ describe("sympy/simplify/tests/test_sqrtdenest.py", () => {
   it("test_issue_18041:194", () => {
     expect(sympyStr(sqrtdenest(new Mul([rational(-1), new Pow(new Add([rational(-2), new Mul([rational(2), I, new Pow(rational(3), rational(1, 2))])]), rational(1, 2))])))).toBe('-1 - sqrt(3)*I');
   });
+  it("test_issue_19914:202", () => {
+    expect(sympyStr(sqrtdenest(new Pow(new Add([rational(-8), new Mul([rational(-3), new Pow(rational(7), rational(1, 2))])]), rational(1, 2))))).toBe('sqrt(14)*I/2 + 3*sqrt(2)*I/2');
+  });
   it("test_issue_19914:204", () => {
     expect(sympyStr(sqrtdenest(new Pow(new Add([rational(-8), new Mul([rational(-3), new Pow(rational(7), rational(1, 2))])]), rational(1, 2))))).toBe('sqrt(14)*I/2 + 3*sqrt(2)*I/2');
   });

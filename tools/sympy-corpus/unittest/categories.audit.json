@@ -1,6 +1,5 @@
 {"omitted":[
-{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_morphisms","line":62,"src":"assert isinstance(u2, NamedMorphism)","reason":"python-runtime-api","detail":"type-introspection","count":1},
-{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":123,"src":"assert hash(d1) == hash(d11)","reason":"not-exported-api","count":1},
+{"module":"sympy.categories.tests.test_baseclasses","category":"categories","test":"test_diagram","line":123,"src":"assert hash(d1) == hash(d11)","reason":"not-exported-api","detail":"builtins.hash","count":1},
 {"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_ArrowStringDescription","line":632,"src":"assert str(astr) == \"\\\\ar@(r,u)@{-->}[dr]_{f}\"","reason":"non-call-expression","detail":"changed-value","count":1},
 {"module":"sympy.categories.tests.test_drawing","category":"categories","test":"test_ArrowStringDescription","line":636,"src":"assert str(astr) == \"\\\\ar@/_12cm/@{-->}[dr]_{f}\"","reason":"non-call-expression","detail":"changed-value","count":1}
 ],"tests":[

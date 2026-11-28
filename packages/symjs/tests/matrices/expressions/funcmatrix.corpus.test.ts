@@ -54,6 +54,10 @@ describe("sympy/matrices/expressions/tests/test_fourier.py", () => {
   it("test_dft_creation:18", () => {
     expect(() => DFT(new Float(2))).toThrow(RangeError);
   });
+  // a function that did not come from the library
+  //   raises(ValueError, lambda: DFT(2 + 1j))
+  //   => None
+  it.todo("test_dft_creation:19");
   it("test_dft_creation:24", () => {
     const n = new Sym('n', { integer: false });
     expect(() => DFT(n)).toThrow(RangeError);
@@ -99,6 +103,10 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(new Float(2), rational(0), Lambda([i, j], rational(0)))).toThrow(RangeError);
   });
+  it.fails("test_funcmatrix_creation:16", () => {
+    const j = new Sym('j');
+    expect(() => j.name).toThrow(RangeError);
+  });
   it("test_funcmatrix_creation:17", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(rational(0), rational(-1), Lambda([i, j], rational(0)))).toThrow(RangeError);
@@ -106,6 +114,10 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
   it("test_funcmatrix_creation:18", () => {
     const [i, j] = symbols('i j');
     expect(() => FunctionMatrix(rational(0), new Float(2), Lambda([i, j], rational(0)))).toThrow(RangeError);
+  });
+  it.fails("test_funcmatrix_creation:19", () => {
+    const j = new Sym('j');
+    expect(() => j.name).toThrow(RangeError);
   });
   it("test_funcmatrix_creation:21", () => {
     const i = new Sym('i');
@@ -169,6 +181,10 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     const [i, j] = symbols('i j');
     expect(sympyStr(FunctionMatrix(rational(3), rational(3), Lambda([i, j], new Add([i, new Mul([rational(-1), j])]))).asExplicit())).toBe('Matrix([[0, -1, -2], [1, 0, -1], [2, 1, 0]])');
   });
+  // printed with class:MatrixExpr
+  //   assert isinstance(X*X + X, MatrixExpr)
+  //   => True
+  it.todo("test_funcmatrix:49");
   // a function that did not come from the library
   //   assert X.replace(lambda x: True, lambda x: x) == X
   //   => FunctionMatrix(3, 3, Lambda((_i, _j), KroneckerDelta(_i, _j)))

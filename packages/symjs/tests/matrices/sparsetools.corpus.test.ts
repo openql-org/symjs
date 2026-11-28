@@ -66,6 +66,10 @@ describe("sympy/matrices/tests/test_sparsetools.py", () => {
   it("test_banded:55", () => {
     expect(() => banded(rational(1), rational(2), new Map([[0, [1, 2]]]))).toThrow(RangeError);
   });
+  // printed with class:MutableSparseMatrix
+  //   assert isinstance(banded(2, 4, {}), SparseMatrix)
+  //   => True
+  it.todo("test_banded:57");
   it("test_banded:58", () => {
     expect(sympyStr(banded(rational(2), rational(4), new Map()))).toBe('Matrix([[0, 0, 0, 0], [0, 0, 0, 0]])');
   });

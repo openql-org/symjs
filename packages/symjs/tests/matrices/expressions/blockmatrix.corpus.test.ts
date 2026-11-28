@@ -281,6 +281,10 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(blockCollapse(Inverse(BlockMatrix(Matrix.of([[new MatrixSymbol('A', n, n)]])), rational(-1))))).toBe('A**(-1)');
   });
+  // printed with class:Inverse
+  //   assert isinstance(X.inverse(), Inverse)
+  //   => True
+  it.todo("test_squareBlockMatrix:162");
   it("test_squareBlockMatrix:164", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -303,6 +307,10 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyMatches(BlockMatrix(Matrix.of([[new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, new Add([k, new Mul([rational(-1), m])]))], [new MatrixSymbol('C', new Add([k, new Mul([rational(-1), n])]), m), new MatrixSymbol('D', new Add([k, new Mul([rational(-1), n])]), new Add([k, new Mul([rational(-1), m])]))]])).shape, '(k, k)')).toBe(true);
   });
+  // printed with class:Inverse
+  //   assert isinstance(block_collapse(X.I), Inverse)
+  //   => True
+  it.todo("test_BlockMatrix_2x2_inverse_symbolic:177");
   it("test_BlockMatrix_2x2_inverse_symbolic:185", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -353,11 +361,15 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
   it("test_BlockMatrix_2x2_inverse_numeric:245", () => {
     expect(sympyStr(BlockMatrix(Matrix.of([[sympifyMatrix(Matrix.of([[rational(2), rational(0)], [rational(1, 2), rational(-1, 2)]])), sympifyMatrix(Matrix.of([[rational(-5), rational(1)], [rational(5, 2), rational(-1, 2)]]))], [sympifyMatrix(Matrix.of([[rational(-8), rational(4)], [rational(2), rational(-1)]])), sympifyMatrix(Matrix.of([[rational(-12), rational(3)], [rational(4), rational(-1)]]))]])).asExplicit())).toBe('Matrix([[2, 0, -5, 1], [1/2, -1/2, 5/2, -1/2], [-8, 4, -12, 3], [2, -1, 4, -1]])');
   });
+  // printed with isinstance:BlockMatrix
+  //   assert isinstance(collapse, BlockMatrix)
+  //   => True
+  it.todo("test_BlockMatrix_3x3_symbolic:258");
   it("test_BlockDiagMatrix:270", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
     const l = new Sym('l', { integer: true });
-    expect(sympyStr(Matrix.of([[new MatrixSymbol('A', n, n), ZeroMatrix(n, m), ZeroMatrix(n, l)], [ZeroMatrix(m, n), new MatrixSymbol('B', m, m), ZeroMatrix(m, l)], [ZeroMatrix(l, n), ZeroMatrix(l, m), new MatrixSymbol('C', l, l)]]).get(1, 1))).toBe('B');
+    expect(sympyStr(ImmutableDenseMatrix(Matrix.of([[new MatrixSymbol('A', n, n), ZeroMatrix(n, m), ZeroMatrix(n, l)], [ZeroMatrix(m, n), new MatrixSymbol('B', m, m), ZeroMatrix(m, l)], [ZeroMatrix(l, n), ZeroMatrix(l, m), new MatrixSymbol('C', l, l)]])).at(1, 1))).toBe('B');
   });
   it("test_BlockDiagMatrix:271", () => {
     const n = new Sym('n', { integer: true });
@@ -371,6 +383,10 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
     const l = new Sym('l', { integer: true });
     expect(sympyMatches(BlockDiagMatrix(new MatrixSymbol('A', n, n), new MatrixSymbol('B', m, m), new MatrixSymbol('C', l, l)).getDiagBlocks(), '(A, B, C)')).toBe(true);
   });
+  // printed with class:Identity
+  //   assert isinstance(block_collapse(X.I * X), Identity)
+  //   => True
+  it.todo("test_BlockDiagMatrix:277");
   it("test_BlockDiagMatrix:279", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -497,6 +513,10 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyStr(trace(BlockDiagMatrix(new MatrixSymbol('A', n, n), new MatrixSymbol('B', m, m))))).toBe('Trace(A) + Trace(B)');
   });
+  // printed with class:Trace
+  //   assert isinstance(trace(BlockDiagMatrix(C, D)), Trace)
+  //   => True
+  it.todo("test_BlockDiagMatrix_trace:331");
   it("test_BlockDiagMatrix_transpose:336", () => {
     expect(sympyStr(transpose(BlockDiagMatrix()))).toBe('Matrix(0, 0, [])');
   });

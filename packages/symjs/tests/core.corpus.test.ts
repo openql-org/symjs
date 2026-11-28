@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseCovarDerivativeOp, BaseScalarField, BaseVectorField, Commutator, CoordSystem, CoordinateSymbol, Differential, LieDerivative, Manifold, Patch, TensorProduct, WedgeProduct } from '../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, ArcsinDistribution, Array, ArrayComprehension, ArrayDerivative, ArrayElement, ArraySymbol, ArrayTensorProduct, AssumptionsWrapper, AxisOrienter, BaseDyadic, Basic, BeniniDistribution, BernoulliDistribution, BernoulliProcessNode, BetaBinomialDistribution, BetaDistribution, BetaNoncentralDistribution, BetaPrimeDistribution, BinomialDistribution, BlockDiagMatrix, BlockMatrix, BodyOrienter, BoundedParetoDistribution, CRootOf, CartesianComplexRegion, Category, CauchyDistribution, Cbrt, CentralMomentNode, ChiDistribution, ChiNoncentralDistribution, ChiSquaredDistribution, Circle, CircularEnsembleModel, CircularOrthogonalEnsembleModel, CircularSymplecticEnsembleModel, CircularUnitaryEnsembleModel, CompanionMatrix, Complexes, CompositeMorphism, CompoundDistribution, CompoundPSpace, ConditionSet, ConditionalContinuousDomain, ConditionalDiscreteDomain, ConditionalFiniteDomain, Contains, ContinuousDistributionHandmade, ContinuousMarkovChainNode, ContinuousPSpace, ContinuousTimeStochasticProcess, CoordSys3D, Coset, CosineTransform, CovarianceNode, CrossCovarianceMatrixNode, Curl, Curve, DFT, DagumDistribution, DavisDistribution, Del, Density, Determinant, DiagMatrix, DiagonalMatrix, DiagonalOf, Diagram, Dict, DieDistribution, DiracDelta, DiscreteDistributionHandmade, DiscreteMarkovChainNode, DiscretePSpace, DiscreteTimeStochasticProcess, DiscreteUniformDistribution, DisjointUnion, Divergence, DotProduct, Dummy, Dyadic, DyadicAdd, DyadicMul, E, EigenValues, EigenVectors, ElementwiseApplyFunction, Ellipse, EmptySequence, EmptySet, Equivalent, ExGaussianDistribution, ExpectationMatrixNode, ExpectationNode, ExponentialDistribution, ExponentialPowerDistribution, Expr, FDistributionDistribution, FiniteDistributionHandmade, FinitePSpace, FisherZDistribution, Float, FlorySchulzDistribution, FourierTransform, FrechetDistribution, FunctionMatrix, GammaDistribution, GammaInverseDistribution, GammaProcessNode, GaussianEnsembleModel, GaussianInverseDistribution, GaussianOrthogonalEnsembleModel, GaussianSymplecticEnsembleModel, GaussianUnitaryEnsembleModel, GeneralizedMultivariateLogGammaDistribution, GeneratorMatrixOfNode, GenericIdentity, GenericZeroMatrix, GeometricDistribution, GompertzDistribution, Gradient, GumbelDistribution, HadamardPower, HadamardProduct, Heaviside, HermiteDistribution, HyperRep, HypergeometricDistribution, I, IDFT, ITE, IdealSolitonDistribution, Identity, IdentityMorphism, Idx, ImageSet, ImmutableDenseMatrix, ImmutableSparseNDimArray, ImplicitRegion, Implies, IndependentProductPSpace, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, JointDistributionHandmade, JointRandomSymbol, KroneckerDelta, KroneckerProduct, KumaraswamyDistribution, Lambda, LambertW, LaplaceDistribution, LaplaceTransform, Laplacian, LeviCivita, LevyDistribution, Limit, Line2D, Line3D, LofCholesky, LofLU, LogCauchyDistribution, LogLogisticDistribution, LogNormalDistribution, LogarithmicDistribution, LogisticDistribution, LogitNormalDistribution, LomaxDistribution, Lt, MarginalDistribution, MatAdd, MatMul, MatPow, Matrix, MatrixDomain, MatrixElement, MatrixGammaDistribution, MatrixNormalDistribution, MatrixPermute, MatrixSet, MatrixSlice, MatrixSolve, MatrixStudentTDistribution, MatrixSymbol, MaxwellDistribution, MellinTransform, Mod, MomentNode, MoyalDistribution, Mul, MultinomialDistribution, MultivariateBetaDistribution, MultivariateEwensDistribution, MultivariateLaplaceDistribution, MultivariateNormalDistribution, MultivariateTDistribution, MutableSparseMatrix, NakagamiDistribution, NamedMorphism, Naturals, Naturals0, NegativeBinomialDistribution, NegativeMultinomialDistribution, NonElementaryIntegral, NormalDistribution, NormalGammaDistribution, O, OneArray, OneMatrix, Or, PSpace, Parabola, ParametricRegion, ParetoDistribution, PartialDerivative, Partition, Perm, Permanent, PermutationGroup, PermutationMatrix, PermuteDims, Plane, Point2D, Point3D, PoissonDistribution, PoissonProcessNode, PolarComplexRegion, Poly, Pow, PowerFunctionDistribution, PowerSet, Predicate, ProbabilityNode, Product, ProductContinuousDomain, ProductDiscreteDomain, ProductDomain, ProductFiniteDomain, ProductFinitePSpace, ProductSet, Prufer, Q, QofQR, QuadraticUDistribution, Quaternion, QuaternionOrienter, RademacherDistribution, RaisedCosineDistribution, RandomIndexedSymbol, RandomMatrixEnsembleModel, RandomMatrixPSpace, RandomMatrixSymbol, RandomSymbol, Range, Rational, Rationals, Ray2D, Ray3D, RayleighDistribution, Reals, ReciprocalDistribution, RecursiveSeq, RegularPolygon, Relational, Rem, Reshape, RobustSolitonDistribution, RofQR, RootSumNode, S, SchurNumber, Segment2D, Segment3D, SeqAddNode, SeqExprOp, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, ShiftedGompertzDistribution, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleDiscreteDomain, SingleDiscretePSpace, SingleDomain, SingleFiniteDomain, SingleFinitePSpace, SingularityFunction, SkellamDistribution, SofSVD, SpaceOrienter, Sqrt, StochasticPSpace, StochasticProcess, StochasticStateSpaceOfNode, StudentTDistribution, Subs, Sum, Sym, SymObject, SymmetricPermutationGroup, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, TransitionMatrixOfNode, Transpose, TrapezoidalDistribution, TriangularDistribution, Tuple, TupleNode, UndefFn, UnevaluatedExpr, UniformDistribution, UniformSumDistribution, UniversalSet, UnspecifiedDistribution, UofCholesky, UofLU, UofSVD, VarianceMatrixNode, VarianceNode, Vector, VectorAdd, VectorMul, VectorPoint, VofSVD, VonMisesDistribution, WeibullDistribution, WienerProcessNode, WignerSemicircleDistribution, Wild, WildFunction, WildTensorHead, WildTensorIndex, WishartDistribution, Xor, YuleSimonDistribution, ZeroArray, ZeroMatrix, ZetaDistribution, add, adjoint, asCoeffAdd, asCoeffMul, asContentPrimitive, asRealImag, bell, cancel, combsimp, comp, compareKeys, conjugate, countOps, countOpsVisual, cse, derivative, diff, doit, dummyEq, epsilonEq, exp, exp2, expand, expandComplex, expandLog, expandMultinomial, expm1, factor, finiteSet, fma, fn, fourierSeries, fps, frac, gammasimp, hyper, hypot, integral, interval, isAntihermitian, isComplex, isEven, isExtendedPositive, isExtendedReal, isFinite, isFloat, isHermitian, isImaginary, isIntegerValued, isIrrational, isMul, isNegative, isNonnegative, isNonpositive, isOdd, isPolar, isPositive, isPow, isRational, isReal, isZero, isinf, isnan, jn, log, log10, log1p, log2, match, meijerg, mul, nan, not, nsimplify, oo, parse, pi, piecewise, pow, radsimp, rational, rebuild, rewrite, separate, simplify, sqrt, subs, subsFunction, symbol, symbols, transpose, trigsimp, unchanged, xreplace, yn, zoo } from '../src';
+import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, ArcsinDistribution, Array, ArrayComprehension, ArrayDerivative, ArrayElement, ArrayElementwiseApplyFunc, ArraySymbol, ArrayTensorProduct, AssumptionsWrapper, AxisOrienter, BaseDyadic, Basic, BeniniDistribution, BernoulliDistribution, BernoulliProcessNode, BetaBinomialDistribution, BetaDistribution, BetaNoncentralDistribution, BetaPrimeDistribution, BinomialDistribution, BlockDiagMatrix, BlockMatrix, BodyOrienter, BoundedParetoDistribution, CRootOf, CartesianComplexRegion, Category, CauchyDistribution, Cbrt, CentralMomentNode, ChiDistribution, ChiNoncentralDistribution, ChiSquaredDistribution, Circle, CircularEnsembleModel, CircularOrthogonalEnsembleModel, CircularSymplecticEnsembleModel, CircularUnitaryEnsembleModel, CompanionMatrix, Complexes, CompositeMorphism, CompoundDistribution, CompoundPSpace, ConditionSet, ConditionalContinuousDomain, ConditionalDiscreteDomain, ConditionalFiniteDomain, Contains, ContinuousDistributionHandmade, ContinuousMarkovChainNode, ContinuousPSpace, ContinuousTimeStochasticProcess, CoordSys3D, Coset, CosineTransform, CovarianceNode, CrossCovarianceMatrixNode, Curl, Curve, DFT, DagumDistribution, DavisDistribution, DeferredVector, Del, Density, Determinant, DiagMatrix, DiagonalMatrix, DiagonalOf, Diagram, Dict, DieDistribution, DiracDelta, DiscreteDistributionHandmade, DiscreteMarkovChainNode, DiscretePSpace, DiscreteTimeStochasticProcess, DiscreteUniformDistribution, DisjointUnion, Divergence, DotProduct, Dummy, Dyadic, DyadicAdd, DyadicMul, E, EigenValues, EigenVectors, ElementwiseApplyFunction, Ellipse, EmptySequence, EmptySet, Equivalent, ExGaussianDistribution, ExpectationMatrixNode, ExpectationNode, ExponentialDistribution, ExponentialPowerDistribution, Expr, FDistributionDistribution, FiniteDistributionHandmade, FinitePSpace, FisherZDistribution, Float, FlorySchulzDistribution, FourierSeries, FourierTransform, FrechetDistribution, FunctionMatrix, GammaDistribution, GammaInverseDistribution, GammaProcessNode, GaussianEnsembleModel, GaussianInverseDistribution, GaussianOrthogonalEnsembleModel, GaussianSymplecticEnsembleModel, GaussianUnitaryEnsembleModel, GeneralizedMultivariateLogGammaDistribution, GeneratorMatrixOfNode, GenericIdentity, GenericZeroMatrix, GeometricDistribution, GompertzDistribution, Gradient, GumbelDistribution, HadamardPower, HadamardProduct, Heaviside, HermiteDistribution, HyperRep, HypergeometricDistribution, I, IDFT, ITE, IdealSolitonDistribution, Identity, IdentityMorphism, Idx, ImageSet, ImmutableDenseMatrix, ImmutableSparseNDimArray, ImplicitRegion, Implies, IndependentProductPSpace, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, JointDistributionHandmade, JointRandomSymbol, KroneckerDelta, KroneckerProduct, KumaraswamyDistribution, Lambda, LambertW, LaplaceDistribution, LaplaceTransform, Laplacian, LeviCivita, LevyDistribution, Limit, Line2D, Line3D, LofCholesky, LofLU, LogCauchyDistribution, LogLogisticDistribution, LogNormalDistribution, LogarithmicDistribution, LogisticDistribution, LogitNormalDistribution, LomaxDistribution, Lt, MarginalDistribution, MatAdd, MatMul, MatPow, Matrix, MatrixDomain, MatrixElement, MatrixGammaDistribution, MatrixNormalDistribution, MatrixPermute, MatrixSet, MatrixSlice, MatrixSolve, MatrixStudentTDistribution, MatrixSymbol, MaxwellDistribution, MellinTransform, Mod, MomentNode, MoyalDistribution, Mul, MultinomialDistribution, MultivariateBetaDistribution, MultivariateEwensDistribution, MultivariateLaplaceDistribution, MultivariateNormalDistribution, MultivariateTDistribution, MutableSparseMatrix, NakagamiDistribution, NamedMorphism, Naturals, Naturals0, NegativeBinomialDistribution, NegativeMultinomialDistribution, NonElementaryIntegral, NormalDistribution, NormalGammaDistribution, O, OneArray, OneMatrix, Or, PSpace, Parabola, ParametricRegion, ParetoDistribution, PartialDerivative, Partition, Perm, Permanent, PermutationGroup, PermutationMatrix, PermuteDims, Plane, Point2D, Point3D, PoissonDistribution, PoissonProcessNode, PolarComplexRegion, Poly, Pow, PowerFunctionDistribution, PowerSet, Predicate, ProbabilityNode, Product, ProductContinuousDomain, ProductDiscreteDomain, ProductDomain, ProductFiniteDomain, ProductFinitePSpace, ProductSet, Prufer, Q, QofQR, QuadraticUDistribution, Quaternion, QuaternionOrienter, RademacherDistribution, RaisedCosineDistribution, RandomIndexedSymbol, RandomMatrixEnsembleModel, RandomMatrixPSpace, RandomMatrixSymbol, RandomSymbol, Range, Rational, Rationals, Ray2D, Ray3D, RayleighDistribution, Reals, ReciprocalDistribution, RecursiveSeq, RegularPolygon, Relational, Rem, Reshape, RobustSolitonDistribution, RofQR, RootSumNode, S, SchurNumber, Segment2D, Segment3D, SeqAddNode, SeqExprOp, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, ShiftedGompertzDistribution, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleDiscreteDomain, SingleDiscretePSpace, SingleDomain, SingleFiniteDomain, SingleFinitePSpace, SingularityFunction, SkellamDistribution, SofSVD, SpaceOrienter, Sqrt, StochasticPSpace, StochasticProcess, StochasticStateSpaceOfNode, StudentTDistribution, Subs, Sum, Sym, SymObject, SymmetricPermutationGroup, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, TransitionMatrixOfNode, Transpose, TrapezoidalDistribution, TriangularDistribution, Tuple, TupleNode, UndefFn, UnevaluatedExpr, UniformDistribution, UniformSumDistribution, UniversalSet, UnspecifiedDistribution, UofCholesky, UofLU, UofSVD, VarianceMatrixNode, VarianceNode, Vector, VectorAdd, VectorMul, VectorPoint, VofSVD, VonMisesDistribution, WeibullDistribution, WienerProcessNode, WignerSemicircleDistribution, Wild, WildFunction, WildTensorHead, WildTensorIndex, WishartDistribution, Xor, YuleSimonDistribution, ZeroArray, ZeroMatrix, ZetaDistribution, add, adjoint, asCoeffAdd, asCoeffMul, asContentPrimitive, asRealImag, bell, cancel, combsimp, comp, compareKeys, conjugate, countOps, countOpsVisual, cse, derivative, diff, doit, dummyEq, epsilonEq, evalf, exp, exp2, expand, expandComplex, expandLog, expandMultinomial, expm1, factor, finiteSet, fma, fn, fps, frac, gammasimp, hyper, hypot, integral, interval, isAntihermitian, isComplex, isEven, isExtendedNegative, isExtendedPositive, isExtendedReal, isFinite, isFloat, isHermitian, isImaginary, isIntegerValued, isIrrational, isMul, isNegative, isNonnegative, isNonpositive, isOdd, isPolar, isPositive, isPow, isRational, isReal, isSame, isZero, isinf, isnan, jn, log, log10, log1p, log2, match, meijerg, mul, nan, neg, not, nsimplify, oo, parse, pi, piecewise, pow, radsimp, rational, rebuild, rewrite, separate, simplify, sqrt, subs, subsFunction, symbol, symbols, transpose, trigsimp, unchanged, xreplace, yn, zoo } from '../src';
 import { at, sympyMatches, sympyStr } from './sympy-str';
 import { equivalent } from './sympy-equivalent';
 
@@ -564,6 +564,10 @@ describe("sympy/core/tests/test_args.py", () => {
     const v1 = ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false));
     expect(sympyStr(rebuild(v1, [at(v1.args, 0), at(v1.args, 1)]).equals(v1))).toBe('True');
   });
+  // printed with head:Intersection
+  //   assert isinstance(S, Intersection)
+  //   => True
+  it.todo("test_sympy__sets__sets__Intersection:952");
   it("test_sympy__sets__sets__Intersection:953", () => {
     const [x, y] = symbols('x y');
     const v1 = new SetOp('Intersection', [interval(rational(0), x, false, false), interval(y, rational(1), false, false)]);
@@ -585,6 +589,10 @@ describe("sympy/core/tests/test_args.py", () => {
     const v1 = DisjointUnion(finiteSet(rational(1), rational(2), rational(3)), finiteSet(rational(2), rational(3), rational(4)));
     expect(sympyStr(rebuild(v1, [at(v1.args, 0), at(v1.args, 1)]).equals(v1))).toBe('True');
   });
+  // the arguments do not type-check against the public API
+  //   assert _test_args(Tr(a + b))
+  //   => True
+  it.todo("test_sympy__physics__quantum__trace__Tr:980");
   it("test_sympy__sets__setexpr__SetExpr:986", () => {
     const v1 = SetExpression(interval(rational(0), rational(1), false, false));
     expect(sympyStr(rebuild(v1, [at(v1.args, 0)]).equals(v1))).toBe('True');
@@ -2347,6 +2355,10 @@ describe("sympy/core/tests/test_args.py", () => {
     const v1 = And(not(And(x, y)), not(And(x, z)), not(And(y, z)));
     expect(sympyStr(rebuild(v1, [at(v1.args, 0), at(v1.args, 1), at(v1.args, 2)]).equals(v1))).toBe('True');
   });
+  it("test_sympy__matrices__matrixbase__DeferredVector:3137", () => {
+    const v1 = rebuild(new DeferredVector('X'), []);
+    expect(sympyStr(v1.equals(v1))).toBe('True');
+  });
   // expected an expression, got Matrix([[1, 2], [3, 4]])
   //   assert _test_args(m)
   //   => True
@@ -2747,8 +2759,8 @@ describe("sympy/core/tests/test_args.py", () => {
   });
   it("test_sympy__series__fourier__FourierSeries:4572", () => {
     const x = new Sym('x');
-    const v1 = fourierSeries(x, x, [new Mul([rational(-1), pi]), pi]);
-    expect(sympyStr(rebuild(v1, [at(v1.args, 4), at(v1.args, 5), at(v1.args, 2), pi, at(v1.args, 4), at(v1.args, 5), at(v1.args, 6), at(v1.args, 7)]).equals(v1))).toBe('True');
+    const v1 = new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [new Dummy('k', {}, 1000000), rational(1), oo]), SeqFormula(new Mul([new Pow(pi, rational(-1)), piecewise([new Add([new Mul([rational(2), new Pow(new Dummy('n', {}, 1000001), rational(-2)), fn('sin', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })]), new Mul([rational(-2), pi, new Pow(new Dummy('n', {}, 1000001), rational(-1)), fn('cos', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })])]), And(Relational(new Dummy('n', {}, 1000001), S.NegativeInfinity, '>', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), oo, '<', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), rational(0), '!=', { evaluate: false }))], [rational(0), true], { evaluate: false }), fn('sin', [new Mul([x, new Dummy('n', {}, 1000001)])], { evaluate: false })]), [new Dummy('n', {}, 1000001), rational(1), oo])] });
+    expect(sympyStr(rebuild(v1, [at(v1.args, 4), at(v1.args, 5), at(v1.args, 2), pi, at(v1.args, 4), at(v1.args, 5), at(v1.args, 6), at(v1.args, 7), at(v1.args, 8), at(v1.args, 9), at(v1.args, 10)]).equals(v1))).toBe('True');
   });
   it("test_sympy__series__formal__FormalPowerSeries:4581", () => {
     const x = new Sym('x');
@@ -3112,6 +3124,10 @@ describe("sympy/core/tests/test_args.py", () => {
   it.todo("test_sympy__tensor__array__expressions__array_expressions__ArrayAdd:5126");
   it("test_sympy__tensor__array__expressions__array_expressions__PermuteDims:5132", () => {
     const v1 = new PermuteDims(new MatrixSymbol('A', rational(4), rational(4)), [1, 0]);
+    expect(sympyStr(rebuild(v1, [at(v1.args, 0), at(v1.args, 1)]).equals(v1))).toBe('True');
+  });
+  it("test_sympy__tensor__array__expressions__array_expressions__ArrayElementwiseApplyFunc:5138", () => {
+    const v1 = new ArrayElementwiseApplyFunc(Lambda([new Dummy('d', {}, 1000000)], new Pow(E, new Dummy('d', {}, 1000000))), new ArraySymbol('A', [rational(4)]));
     expect(sympyStr(rebuild(v1, [at(v1.args, 0), at(v1.args, 1)]).equals(v1))).toBe('True');
   });
   it("test_sympy__tensor__array__expressions__array_expressions__Reshape:5144", () => {
@@ -3703,6 +3719,9 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_pow_E:231", () => {
     expect(equivalent(sympyStr(new Add([rational(3), new Mul([rational(2), I])]).pow(new Mul([rational(2), new Pow(fn('log', [new Add([rational(3), new Mul([rational(2), I])])], { evaluate: false }), rational(-1)), fn('log', [rational(3)], { evaluate: false })]))), '9', [], { fn: '.__pow__', input: '3 + 2*I' })).toBe(true);
+  });
+  it("test_pow_E:239", () => {
+    expect(sympyStr(comp(evalf(subs(pow(add(Float.fromPrec({ man: 3102276244372925n, exp: -52n }, 53), mul(Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I)), rational(1).div(evalf(add(log(neg(add(Float.fromPrec({ man: 3102276244372925n, exp: -52n }, 53), mul(Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I)))), mul(I, pi))))), [])), evalf(E), 0.000001))).toBe('True');
   });
   it("test_pow_issue_3516:243", () => {
     expect(sympyStr(rational(4).pow(rational(1, 4)))).toBe('sqrt(2)');
@@ -4758,11 +4777,35 @@ describe("sympy/core/tests/test_arit.py", () => {
     const m = new Sym('m', { even: true });
     expect(sympyStr(isOdd(new Mul([rational(2), new Pow(m, rational(-1))])))).toBe('None');
   });
+  it("test_evenness_in_ternary_integer_product_with_odd:553", () => {
+    const x = new Sym('x', { integer: true });
+    const y = new Sym('y', { integer: true });
+    const k = new Sym('k', { odd: true });
+    expect(sympyStr(isEven(new Mul([x, y, new Add([y, k])])))).toBe('True');
+  });
+  it.fails("test_evenness_in_ternary_integer_product_with_odd:554", () => {
+    const x = new Sym('x', { integer: true });
+    const y = new Sym('y', { integer: true });
+    const k = new Sym('k', { odd: true });
+    expect(sympyStr(isEven(new Mul([x, y, new Add([x, k])])))).toBe('True');
+  });
   it("test_evenness_in_ternary_integer_product_with_even:561", () => {
     const x = new Sym('x', { integer: true });
     const y = new Sym('y', { integer: true });
     const m = new Sym('m', { even: true });
     expect(sympyStr(isEven(new Mul([x, y, new Add([y, m])])))).toBe('None');
+  });
+  it("test_oddness_in_ternary_integer_product_with_odd:572", () => {
+    const x = new Sym('x', { integer: true });
+    const y = new Sym('y', { integer: true });
+    const k = new Sym('k', { odd: true });
+    expect(sympyStr(isOdd(new Mul([x, y, new Add([y, k])])))).toBe('False');
+  });
+  it.fails("test_oddness_in_ternary_integer_product_with_odd:573", () => {
+    const x = new Sym('x', { integer: true });
+    const y = new Sym('y', { integer: true });
+    const k = new Sym('k', { odd: true });
+    expect(sympyStr(isOdd(new Mul([x, y, new Add([x, k])])))).toBe('False');
   });
   it("test_oddness_in_ternary_integer_product_with_even:580", () => {
     const x = new Sym('x', { integer: true });
@@ -4921,6 +4964,10 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_Mul_is_negative_positive:662", () => {
     const neg = new Sym('neg', { negative: true });
     expect(sympyStr(isNegative(new Mul([rational(2), neg])))).toBe('True');
+  });
+  it("test_Mul_is_negative_positive:664", () => {
+    const pos = new Sym('pos', { positive: true });
+    expect(sympyStr(isExtendedNegative(new Mul([rational(2), pos])))).toBe('False');
   });
   it("test_Mul_is_negative_positive:665", () => {
     const pos = new Sym('pos', { positive: true });
@@ -9763,6 +9810,62 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_Mod:1871 (2)", () => {
     expect(sympyStr(isRational(rational(3, 5)))).toBe('True');
   });
+  it("test_Mod:1878", () => {
+    const v1 = evalf(subs(Mod(evalf(mul(-1, pow(3, rational(1, 2)))), evalf(mul(-1, pow(3, rational(1, 2))))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (2)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(mul(-1, pow(3, rational(1, 2))), mul(-1, pow(2, rational(1, 2)))), [])), evalf(subs(Mod(evalf(mul(-1, pow(3, rational(1, 2)))), evalf(mul(-1, pow(2, rational(1, 2))))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (3)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(mul(-1, pow(3, rational(1, 2))), pow(2, rational(1, 2))), [])), evalf(subs(Mod(evalf(mul(-1, pow(3, rational(1, 2)))), evalf(pow(2, rational(1, 2)))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (4)", () => {
+    const v1 = evalf(subs(Mod(evalf(mul(-1, pow(3, rational(1, 2)))), evalf(pow(3, rational(1, 2)))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (5)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(mul(-1, pow(2, rational(1, 2))), mul(-1, pow(3, rational(1, 2)))), [])), evalf(subs(Mod(evalf(mul(-1, pow(2, rational(1, 2)))), evalf(mul(-1, pow(3, rational(1, 2))))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (6)", () => {
+    const v1 = evalf(subs(Mod(evalf(mul(-1, pow(2, rational(1, 2)))), evalf(mul(-1, pow(2, rational(1, 2))))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (7)", () => {
+    const v1 = evalf(subs(Mod(evalf(mul(-1, pow(2, rational(1, 2)))), evalf(pow(2, rational(1, 2)))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (8)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(mul(-1, pow(2, rational(1, 2))), pow(3, rational(1, 2))), [])), evalf(subs(Mod(evalf(mul(-1, pow(2, rational(1, 2)))), evalf(pow(3, rational(1, 2)))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (9)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(pow(2, rational(1, 2)), mul(-1, pow(3, rational(1, 2)))), [])), evalf(subs(Mod(evalf(pow(2, rational(1, 2))), evalf(mul(-1, pow(3, rational(1, 2))))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (10)", () => {
+    const v1 = evalf(subs(Mod(evalf(pow(2, rational(1, 2))), evalf(mul(-1, pow(2, rational(1, 2))))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (11)", () => {
+    const v1 = evalf(subs(Mod(evalf(pow(2, rational(1, 2))), evalf(pow(2, rational(1, 2)))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (12)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(pow(2, rational(1, 2)), pow(3, rational(1, 2))), [])), evalf(subs(Mod(evalf(pow(2, rational(1, 2))), evalf(pow(3, rational(1, 2)))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (13)", () => {
+    const v1 = evalf(subs(Mod(evalf(pow(3, rational(1, 2))), evalf(mul(-1, pow(3, rational(1, 2))))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (14)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(pow(3, rational(1, 2)), mul(-1, pow(2, rational(1, 2)))), [])), evalf(subs(Mod(evalf(pow(3, rational(1, 2))), evalf(mul(-1, pow(2, rational(1, 2))))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (15)", () => {
+    expect(sympyStr(comp(evalf(subs(Mod(pow(3, rational(1, 2)), pow(2, rational(1, 2))), [])), evalf(subs(Mod(evalf(pow(3, rational(1, 2))), evalf(pow(2, rational(1, 2)))), [])), 0.000001))).toBe('True');
+  });
+  it("test_Mod:1878 (16)", () => {
+    const v1 = evalf(subs(Mod(evalf(pow(3, rational(1, 2))), evalf(pow(3, rational(1, 2)))), []));
+    expect(sympyStr(comp(v1, v1, 0.000001))).toBe('True');
+  });
   it("test_Mod:1882", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(Mod(new Add([y, new Mul([rational(3), x])]), rational(9)).subs(x, rational(0)).subs(y, rational(0)))).toBe('0');
@@ -10388,6 +10491,11 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_Mod_Pow:2019", () => {
     expect(sympyStr(Mod(new Pow(rational(2), rational(10000000000)), rational(3)))).toBe('1');
   });
+  // the case is too large for a generated test
+  //   assert Mod(Pow(32131231232, 9**10**6, evaluate=False),10**12) == \
+  //           pow(32131231232,9**10**6,10**12)
+  //   => 269131231232
+  it.todo("test_Mod_Pow:2020");
   it("test_Mod_Pow:2022", () => {
     expect(sympyStr(Mod(new Pow(rational(33284959323), rational(653440920647673032339831833360231128809762590119869151981883991034268771817893563777774717555477241773043861790009199771567658669721637319114241415393311586981618244931016289976483034849279709789063377372737397333700854872705623251409842043378193061582328505786949620003739291138293481110540397325690117305798489235461804150302504629159526209109229876576624004367838539158485152207487978997367314695561504181490809013115856779502095579837386857117682285376190245366736865008250892297335192343212634788414315500935756681444451031257388702723752820808461555722085424166467041120950705435045246523777722343561810477324294952990971267945925402967849165659234479584671177416566401585204194171061185755326459370919287901404320989573248457982190455449157775288640251969212683223855122322049563947924695314153565793460209504882387479827821960107356715622052857827708552510494439768303590070656270810082818065482188371906216989127720237560617969766031026951838279569203960517326574286833576980480847385977181320919340164214949744772795355732126655285047798528601033369364958321131274415001762234697722321171694264290313336544013882484093260078717328386014141797921227134329335084082857939576875661483292634831364651755689294631939035203101063709358036460880983359979840571113901935722466503788541286482209594533123226728121334286071020378475121220480860185934288120898398982431436704435228590067547255819658150555704271672759660832871929037271088999682940292973045220910860362149779282441728645825152162498141457280115707945315892029056124974982859391331229622081497861977034820794788364821471949881382694189958979260684549362321025385973915523508402872962521384804929788944688969873374873414043429165008880650074641364898018105593939397739026518518690158139885551493260124002815663503656812735356098027053743231032378205367924199185307011190158464459143989660902723491607062064195348460713938233387097565279038233199037285204345807877791113614911730097411096266799767096541978120325552768711128410722092064777603131543994005820184246746175691678428088557037422229696554918722123370528851178719187n)), rational(34522712143931)))).toBe('0');
   });
@@ -10669,6 +10777,12 @@ describe("sympy/core/tests/test_arit.py", () => {
   });
   it("test_float_int_round:2215", () => {
     expect(equivalent(sympyStr(Rational.of(12345678901234568964337362356142080n)), '12345678901234567890123456789000000', [], { fn: 'Integer', input: '12345678901234567890123456789000000.' })).toBe(true);
+  });
+  it("test_float_int_round:2217", () => {
+    expect(sympyStr(Float.fromPrec({ man: 615n, exp: 1n }, 23).equals(Float.fromPrec({ man: 615n, exp: 1n }, 23)))).toBe('True');
+  });
+  it("test_float_int_round:2218", () => {
+    expect(sympyStr(Float.fromPrec({ man: 384375n, exp: 5n }, 30).equals(Float.fromPrec({ man: 384375n, exp: 5n }, 30)))).toBe('True');
   });
   // a primitive result that no library call returned
   //   assert Mul.flatten([3**Rational(1, 3),
@@ -10991,6 +11105,10 @@ describe("sympy/core/tests/test_arit.py", () => {
     const b = new Sym('b', { positive: true });
     expect(sympyStr(isZero(new Add([b, new Mul([rational(-1), b]), I, new Mul([rational(-1), I])])))).toBe('None');
   });
+  // the printed result differs (false)
+  //   assert e.round(2)
+  //   => True
+  it.todo("test_issue_21034:2439");
   it("test_issue_22021:2450", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]).neg())).toBe('-(A(i) + B(i))');
@@ -11336,6 +11454,18 @@ describe("sympy/core/tests/test_complex.py", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
     expect(sympyStr(expand(fn('tanh', [new Add([x, new Mul([I, y])])], { evaluate: false }), { complex: true }))).toBe('I*sin(y)*cos(y)/(cos(y)**2 + sinh(x)**2) + sinh(x)*cosh(x)/(cos(y)**2 + sinh(x)**2)');
+  });
+  it("test_pythoncomplex:103", () => {
+    const x = new Sym('x');
+    expect(new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), I]).mul(x).equals(new Mul([rational(4), I, x]))).toBe(false);
+  });
+  it("test_pythoncomplex:104", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([Float.fromPrec({ man: 1n, exp: 2n }, 53), I]).mul(x))).toBe('4.0*I*x');
+  });
+  it("test_pythoncomplex:105", () => {
+    const x = new Sym('x');
+    expect(new Mul([Float.fromPrec({ man: 2308094809027379n, exp: -49n }, 53), I]).mul(x).equals(new Mul([rational(4), I, x]))).toBe(false);
   });
   it("test_rootcomplex:110", () => {
     expect(sympyStr(expand(new Pow(new Add([rational(1), I]), rational(1, 2)), { complex: true }))).toBe('2**(1/4)*sqrt(sqrt(2)/4 + 1/2) + 2**(1/4)*I*sqrt(1/2 - sqrt(2)/4)');
@@ -11979,6 +12109,14 @@ describe("sympy/core/tests/test_diff.py", () => {
     const a = new Sym('a');
     expect(sympyStr(diff(new Mul([new Pow(rational(2), a), new Pow(fn('log', [rational(2)], { evaluate: false }), rational(-1))]), a, 1))).toBe('2**a');
   });
+  // the conversion failed: index 0 out of range (length 0)
+  //   assert My(x).diff(x).func is Derivative
+  //   => <class 'sympy.core.function.Derivative'>
+  it.todo("test_diff_no_eval_derivative:94");
+  // the conversion failed: index 0 out of range (length 0)
+  //   assert My(x).diff(x, 3).func is Derivative
+  //   => <class 'sympy.core.function.Derivative'>
+  it.todo("test_diff_no_eval_derivative:95");
   it("test_diff_no_eval_derivative:96", () => {
     const x = new Sym('x');
     expect(sympyStr(diff(fn('re', [x], { evaluate: false }), x, 2))).toBe('Derivative(re(x), (x, 2))');
@@ -11987,10 +12125,14 @@ describe("sympy/core/tests/test_diff.py", () => {
     const x = new Sym('x');
     expect(sympyStr(diff(Array([fn('re', [x], { evaluate: false }), fn('im', [x], { evaluate: false })], [2]), x, rational(2)))).toBe('[Derivative(re(x), (x, 2)), Derivative(im(x), (x, 2))]');
   });
-  // the case takes more than 4 seconds
-  //   assert x.diff(x, 10**8) == 0
+  // a value without provenance ([object Object] RecordedExtension)
+  //   assert My(x).diff(y) == 0
   //   => 0
-  it.todo("test_speed:105");
+  it.todo("test_diff_no_eval_derivative:100");
+  it("test_speed:105", () => {
+    const x = new Sym('x');
+    expect(sympyStr(diff(x, x, 100000000))).toBe('0');
+  });
   it("test_deriv_noncommutative:111", () => {
     const x = new Sym('x');
     const A = new Sym('A', { commutative: false });
@@ -12000,6 +12142,11 @@ describe("sympy/core/tests/test_diff.py", () => {
     const x = new Sym('x');
     const A = new Sym('A', { commutative: false });
     expect(sympyStr(new Mul([derivative(new AppliedUndef('f', [x]), [[x, 1]]), A]).mul(A))).toBe('Derivative(f(x), x)*A**2');
+  });
+  it("test_diff_nth_derivative:123", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(derivative(fn('sin', [x], { evaluate: false }), [[x, n]]).subs(fn('sin', [x], { evaluate: false }), fn('cos', [x], { evaluate: false })))).toBe('Derivative(cos(x), (x, n))');
   });
   it("test_diff_nth_derivative:124", () => {
     const x = new Sym('x');
@@ -12028,6 +12175,34 @@ describe("sympy/core/tests/test_diff.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(dummyEq(Sum(piecewise([new Mul([rational(2), x, new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), fn('factorial', [n])]), And(Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false }), rational(0), '==', { evaluate: false }))], [new Mul([rational(2), new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), fn('factorial', [n])]), And(Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false }), rational(1), '==', { evaluate: false }))], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), n]), Sum(piecewise([new Mul([rational(2), x, new Pow(fn('factorial', [y]), rational(-1)), new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), y])])]), rational(-1)), fn('factorial', [n])]), And(Relational(y, rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), y])])], { evaluate: false }), rational(0), '==', { evaluate: false }))], [new Mul([rational(2), new Pow(fn('factorial', [y]), rational(-1)), new Pow(fn('factorial', [new Add([n, new Mul([rational(-1), y])])]), rational(-1)), fn('factorial', [n])]), And(Relational(y, rational(0), '==', { evaluate: false }), Relational(fn('Max', [rational(0), new Add([n, new Mul([rational(-1), y])])], { evaluate: false }), rational(1), '==', { evaluate: false }))], [rational(0), true], { evaluate: false }), [y, rational(0), n])))).toBe('True');
   });
+  // printed with head:Sum
+  //   assert isinstance(mul_diff, Sum)
+  //   => True
+  it.todo("test_diff_nth_derivative:141");
+  it.fails("test_diff_nth_derivative:143", () => {
+    const x = new Sym('x');
+    expect(sympyStr(doit(Sum(piecewise([new Mul([x, new Pow(fn('factorial', [new Mul([rational(-1), new Dummy('k1', {}, 1000000)])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([new Pow(fn('factorial', [new Mul([rational(-1), new Dummy('k1', {}, 1000000)])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(0)])))).toBe('x*sin(x)');
+  });
+  it.fails("test_diff_nth_derivative:143 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(doit(Sum(piecewise([new Mul([x, new Pow(fn('factorial', [new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([new Pow(fn('factorial', [new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(1), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(1)])))).toBe('x*cos(x) + sin(x)');
+  });
+  it.fails("test_diff_nth_derivative:143 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(doit(Sum(piecewise([new Mul([rational(2), x, new Pow(fn('factorial', [new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(2), new Pow(fn('factorial', [new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(2), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(2)])))).toBe('-x*sin(x) + 2*cos(x)');
+  });
+  it.fails("test_diff_nth_derivative:143 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(doit(Sum(piecewise([new Mul([rational(6), x, new Pow(fn('factorial', [new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(6), new Pow(fn('factorial', [new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(3), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(3)])))).toBe('-x*cos(x) - 3*sin(x)');
+  });
+  it.fails("test_diff_nth_derivative:143 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(doit(Sum(piecewise([new Mul([rational(24), x, new Pow(fn('factorial', [new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(0), '==', { evaluate: false })], [new Mul([rational(24), new Pow(fn('factorial', [new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])]), rational(-1)), new Pow(fn('factorial', [new Dummy('k1', {}, 1000000)]), rational(-1)), derivative(fn('sin', [x], { evaluate: false }), [[x, fn('Max', [rational(0), new Add([rational(4), new Mul([rational(-1), new Dummy('k1', {}, 1000000)])])], { evaluate: false })]])]), Relational(new Dummy('k1', {}, 1000000), rational(1), '==', { evaluate: false })], [rational(0), true], { evaluate: false }), [new Dummy('k1', {}, 1000000), rational(0), rational(4)])))).toBe('x*sin(x) - 4*cos(x)');
+  });
+  // printed with head:Sum
+  //   assert isinstance(dex, Sum)
+  //   => True
+  it.todo("test_diff_nth_derivative:147");
   it("test_diff_nth_derivative:149", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(expand(new Mul([rational(2), x, y, fn('cos', [x], { evaluate: false }), new Pow(E, x), fn('log', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), {}))).toBe('2*x*y*exp(x)*log(x)*sin(x)*cos(x)');
@@ -12059,6 +12234,14 @@ describe("sympy/core/tests/test_diff.py", () => {
   it("test_diff_nth_derivative:152", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(ArrayDerivative(new Mul([fn('cos', [x], { evaluate: false }), fn('sin', [y], { evaluate: false })]), new Array([x, y, z]), { evaluate: true }))).toBe('[-sin(x)*sin(y), cos(x)*cos(y), 0]');
+  });
+  it.fails("test_issue_16160:157", () => {
+    const x = new Sym('x');
+    expect(sympyStr(derivative(new Pow(x, rational(3)), [[x, x]]).subs(x, rational(2)))).toBe('Subs(Derivative(x**3, (x, 2)), x, 2)');
+  });
+  it.fails("test_issue_16160:159", () => {
+    const x = new Sym('x');
+    expect(sympyStr(derivative(new Add([rational(1), new Pow(x, rational(3))]), [[x, x]]).subs(x, rational(0)))).toBe('1');
   });
 });
 
@@ -12125,7 +12308,7 @@ describe("sympy/core/tests/test_equal.py", () => {
   });
   it("test_cmp_bug1:55", () => {
     const x = new Sym('x');
-    expect(sympyStr(x)).not.toBe('<sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T object at 0x10956c920>');
+    expect(sympyStr(x)).not.toBe('<sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T object at 0x10cd12c90>');
   });
   // a primitive result that no library call returned
   //   assert not (Symbol == 1)
@@ -12238,6 +12421,9 @@ describe("sympy/core/tests/test_eval.py", () => {
   });
   it("test_pow_eval:57", () => {
     expect(sympyStr(new Mul([new Pow(fn('tan', [rational(2)], { evaluate: false }), rational(-1)), fn('cos', [rational(2)], { evaluate: false })]).pow(2))).toBe('cos(2)**2/tan(2)**2');
+  });
+  it("test_pow_eval_X1:62", () => {
+    expect(equivalent(sympyStr(rational(-1).pow(rational(1, 3))), '1/2 + sqrt(3)*I/2', [], { fn: '.__pow__', input: '-1' })).toBe(true);
   });
   it("test_mulpow_eval:67", () => {
     const x = new Sym('x');
@@ -13218,94 +13404,6 @@ describe("sympy/core/tests/test_noncommutative.py", () => {
 });
 
 describe("sympy/core/tests/test_priority.py", () => {
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h*l == h*x == 1
-  //   => 1
-  it.todo("test_mul:104");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h*l == h*x == 1
-  //   => 1
-  it.todo("test_mul:104 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l*h == x*h == 2
-  //   => 2
-  it.todo("test_mul:105");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l*h == x*h == 2
-  //   => 2
-  it.todo("test_mul:105 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x*l == l*x == -x
-  //   => -x
-  it.todo("test_mul:106");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x*l == l*x == -x
-  //   => -x
-  it.todo("test_mul:106 (2)");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h + l == h + x == 1
-  //   => 1
-  it.todo("test_add:110");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h + l == h + x == 1
-  //   => 1
-  it.todo("test_add:110 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l + h == x + h == 2
-  //   => 2
-  it.todo("test_add:111");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l + h == x + h == 2
-  //   => 2
-  it.todo("test_add:111 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x + l == l + x == x - 1
-  //   => x - 1
-  it.todo("test_add:112");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x + l == l + x == x - 1
-  //   => x - 1
-  it.todo("test_add:112 (2)");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h - l == h - x == 1
-  //   => 1
-  it.todo("test_sub:116");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h - l == h - x == 1
-  //   => 1
-  it.todo("test_sub:116 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l - h == x - h == 2
-  //   => 2
-  it.todo("test_sub:117");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l - h == x - h == 2
-  //   => 2
-  it.todo("test_sub:117 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x - l == -(l - x) == x + 1
-  //   => x + 1
-  it.todo("test_sub:118");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x - l == -(l - x) == x + 1
-  //   => x + 1
-  it.todo("test_sub:118 (2)");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h**l == h**x == 1
-  //   => 1
-  it.todo("test_pow:122");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h**l == h**x == 1
-  //   => 1
-  it.todo("test_pow:122 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l**h == x**h == 2
-  //   => 2
-  it.todo("test_pow:123");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l**h == x**h == 2
-  //   => 2
-  it.todo("test_pow:123 (2)");
   // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
   //   assert (x**l).args == (1/x).args and (x**l).is_Pow
   //   => (x, -1)
@@ -13322,46 +13420,10 @@ describe("sympy/core/tests/test_priority.py", () => {
   //   assert (l**x).args == ((-1)**x).args and (l**x).is_Pow
   //   => True
   it.todo("test_pow:125 (2)");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h/l == h/x == 1
-  //   => 1
-  it.todo("test_div:129");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h/l == h/x == 1
-  //   => 1
-  it.todo("test_div:129 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l/h == x/h == 2
-  //   => 2
-  it.todo("test_div:130");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l/h == x/h == 2
-  //   => 2
-  it.todo("test_div:130 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert x/l == 1/(l/x) == -x
-  //   => -x
-  it.todo("test_div:131");
-  it("test_div:131 (2)", () => {
+  it("test_div:131", () => {
     const x = new Sym('x');
     expect(sympyStr(rational(1).div(new Mul([rational(-1), new Pow(x, rational(-1))])))).toBe('-x');
   });
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h%l == h%x == 1
-  //   => 1
-  it.todo("test_mod:135");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h%l == h%x == 1
-  //   => 1
-  it.todo("test_mod:135 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l%h == x%h == 2
-  //   => 2
-  it.todo("test_mod:136");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l%h == x%h == 2
-  //   => 2
-  it.todo("test_mod:136 (2)");
   // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
   //   assert x%l == Mod(x, -1)
   //   => Mod(x, -1)
@@ -13370,22 +13432,6 @@ describe("sympy/core/tests/test_priority.py", () => {
   //   assert l%x == Mod(-1, x)
   //   => Mod(-1, x)
   it.todo("test_mod:138");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h//l == h//x == 1
-  //   => 1
-  it.todo("test_floordiv:142");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert h//l == h//x == 1
-  //   => 1
-  it.todo("test_floordiv:142 (2)");
-  // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
-  //   assert l//h == x//h == 2
-  //   => 2
-  it.todo("test_floordiv:143");
-  // Python test class sympy.core.tests.test_priority.Higher requires Python method execution
-  //   assert l//h == x//h == 2
-  //   => 2
-  it.todo("test_floordiv:143 (2)");
   // Python test class sympy.core.tests.test_priority.Lower requires Python method execution
   //   assert x//l == floor(-x)
   //   => floor(-x)
@@ -14922,6 +14968,27 @@ describe("sympy/core/tests/test_subs.py", () => {
   });
   it("test_issue_6075:620", () => {
     expect(sympyStr(Tuple(rational(1), S['true']).subs(rational(1), rational(2)))).toBe('(2, True)');
+  });
+  it("test_issue_6079:625", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isSame(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), x]), new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])))).toBe('True');
+  });
+  it("test_issue_6079:626", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isSame(new Add([rational(3), x]), new Add([rational(3), x])))).toBe('True');
+  });
+  it("test_issue_6079:627", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isSame(new Add([rational(2), x]), new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), x])))).toBe('False');
+  });
+  it("test_issue_6079:628", () => {
+    const x = new Sym('x');
+    expect(sympyStr(isSame(Basic(fn('cos', [x], { evaluate: false }), rational(1)), Basic(fn('cos', [x], { evaluate: false }), Float.fromPrec({ man: 1n, exp: 0n }, 53))))).toBe('False');
+  });
+  it("test_issue_6079:631", () => {
+    const x = new Sym('x');
+    const x_ = new Sym('x', { positive: true });
+    expect(sympyStr(isSame(x, x_))).toBe('False');
   });
   it("test_issue_4680:636", () => {
     const N = new Sym('N');

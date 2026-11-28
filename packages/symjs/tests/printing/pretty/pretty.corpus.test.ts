@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../../src/diffgeom';
-import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fourierSeries, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, symbols, sympifyMatrix, xreplace } from '../../../src';
+import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
 import { at, text } from '../../sympy-str';
 
 describe("sympy/printing/pretty/tests/test_pretty.py", () => {
@@ -810,6 +810,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new Cycle().call(1, 3).call(4, 5), { useUnicode: false, wrapLine: false }))).toBe('(1 3)(4 5)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Cycle:399", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Cycle(), { useUnicode: false, wrapLine: false }))).toBe('()');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1937,14 +1945,6 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_EulerGamma:1147 (2)", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(sstr(S.EulerGamma, {}))).toBe('EulerGamma');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
   it("test_EulerGamma:1148", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1957,14 +1957,6 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(S.GoldenRatio, { useUnicode: false, wrapLine: false }))).toBe('GoldenRatio');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_GoldenRatio:1152 (2)", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(sstr(S.GoldenRatio, {}))).toBe('GoldenRatio');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3464,6 +3456,24 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_pretty_derivatives:3247", () => {
+    const [x, n] = symbols('x n');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(derivative(new AppliedUndef('f', [x]), [[x, n]]), { useUnicode: false, wrapLine: false }))).toBe(' n       \nd        \n---(f(x))\n  n      \ndx       ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_derivatives:3248", () => {
+    const [x, n] = symbols('x n');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(derivative(new AppliedUndef('f', [x]), [[x, n]]), { useUnicode: true, wrapLine: false }))).toBe(' n       \nd        \n\u2500\u2500\u2500(f(x))\n  n      \ndx       ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_integrals:3267", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -3611,7 +3621,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3438", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.zeros(0, 0), { useUnicode: false, wrapLine: false }))).toBe('[]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.zeros(0, 0)), { useUnicode: false, wrapLine: false }))).toBe('[]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3619,7 +3629,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3439", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.zeros(0, 0), { useUnicode: true, wrapLine: false }))).toBe('[]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.zeros(0, 0)), { useUnicode: true, wrapLine: false }))).toBe('[]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3627,7 +3637,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3443", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.of([[], []]), { useUnicode: false, wrapLine: false }))).toBe('[]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.of([[], []])), { useUnicode: false, wrapLine: false }))).toBe('[]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3635,7 +3645,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3444", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.of([[], []]), { useUnicode: true, wrapLine: false }))).toBe('[]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.of([[], []])), { useUnicode: true, wrapLine: false }))).toBe('[]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3643,7 +3653,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3448", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.zeros(0, 2), { useUnicode: false, wrapLine: false }))).toBe('[]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.zeros(0, 2)), { useUnicode: false, wrapLine: false }))).toBe('[]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3651,7 +3661,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3449", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.zeros(0, 2), { useUnicode: true, wrapLine: false }))).toBe('[]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.zeros(0, 2)), { useUnicode: true, wrapLine: false }))).toBe('[]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3668,7 +3678,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y, theta, k, phi] = symbols('x y theta k phi');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.of([[new Mul([x, new Pow(y, rational(-1))]), y, theta], [rational(0), new Pow(E, new Mul([I, k, phi])), rational(1)]]), { useUnicode: false, wrapLine: false }))).toBe('[x                 ]\n[-     y      theta]\n[y                 ]\n[                  ]\n[    I*k*phi       ]\n[0  e           1  ]');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.of([[new Mul([x, new Pow(y, rational(-1))]), y, theta], [rational(0), new Pow(E, new Mul([I, k, phi])), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe('[x                 ]\n[-     y      theta]\n[y                 ]\n[                  ]\n[    I*k*phi       ]\n[0  e           1  ]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3677,7 +3687,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, y, theta, k, phi] = symbols('x y theta k phi');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.of([[new Mul([x, new Pow(y, rational(-1))]), y, theta], [rational(0), new Pow(E, new Mul([I, k, phi])), rational(1)]]), { useUnicode: true, wrapLine: false }))).toBe('\u23a1x           \u23a4\n\u23a2\u2500    y     \u03b8\u23a5\n\u23a2y           \u23a5\n\u23a2            \u23a5\n\u23a2    \u2148\u22c5k\u22c5\u03c6   \u23a5\n\u23a30  \u212f       1\u23a6');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.of([[new Mul([x, new Pow(y, rational(-1))]), y, theta], [rational(0), new Pow(E, new Mul([I, k, phi])), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe('\u23a1x           \u23a4\n\u23a2\u2500    y     \u03b8\u23a5\n\u23a2y           \u23a5\n\u23a2            \u23a5\n\u23a2    \u2148\u22c5k\u22c5\u03c6   \u23a5\n\u23a30  \u212f       1\u23a6');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3685,7 +3695,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   it("test_pretty_matrix:3514", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(Matrix.of([[MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(0)), rational(0), rational(0)], [rational(0), MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(1)), rational(0)], [rational(0), rational(0), MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(2))]]), { useUnicode: true, wrapLine: false }))).toBe('\u23a1v\u0307_msc_00     0         0    \u23a4\n\u23a2                            \u23a5\n\u23a2   0      v\u0307_msc_01     0    \u23a5\n\u23a2                            \u23a5\n\u23a3   0         0      v\u0307_msc_02\u23a6');
+      expect(text(pretty(MutableDenseMatrix.from(Matrix.of([[MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(0)), rational(0), rational(0)], [rational(0), MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(1)), rational(0)], [rational(0), rational(0), MatrixElement(new MatrixSymbol('vdot_msc', rational(1), rational(3)), rational(0), rational(2))]])), { useUnicode: true, wrapLine: false }))).toBe('\u23a1v\u0307_msc_00     0         0    \u23a4\n\u23a2                            \u23a5\n\u23a2   0      v\u0307_msc_01     0    \u23a5\n\u23a2                            \u23a5\n\u23a3   0         0      v\u0307_msc_02\u23a6');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6565,7 +6575,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(fourierSeries(x, x, [new Mul([rational(-1), pi]), pi]), { useUnicode: false, wrapLine: false }))).toBe('                      2*sin(3*x)      \n2*sin(x) - sin(2*x) + ---------- + ...\n                          3           ');
+      expect(text(pretty(new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [new Dummy('k', {}, 1000000), rational(1), oo]), SeqFormula(new Mul([new Pow(pi, rational(-1)), piecewise([new Add([new Mul([rational(2), new Pow(new Dummy('n', {}, 1000001), rational(-2)), fn('sin', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })]), new Mul([rational(-2), pi, new Pow(new Dummy('n', {}, 1000001), rational(-1)), fn('cos', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })])]), And(Relational(new Dummy('n', {}, 1000001), S.NegativeInfinity, '>', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), oo, '<', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), rational(0), '!=', { evaluate: false }))], [rational(0), true], { evaluate: false }), fn('sin', [new Mul([x, new Dummy('n', {}, 1000001)])], { evaluate: false })]), [new Dummy('n', {}, 1000001), rational(1), oo])] }), { useUnicode: false, wrapLine: false }))).toBe('                      2*sin(3*x)      \n2*sin(x) - sin(2*x) + ---------- + ...\n                          3           ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -6574,7 +6584,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(fourierSeries(x, x, [new Mul([rational(-1), pi]), pi]), { useUnicode: true, wrapLine: false }))).toBe('                      2\u22c5sin(3\u22c5x)    \n2\u22c5sin(x) - sin(2\u22c5x) + \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 + \u2026\n                          3         ');
+      expect(text(pretty(new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [new Dummy('k', {}, 1000000), rational(1), oo]), SeqFormula(new Mul([new Pow(pi, rational(-1)), piecewise([new Add([new Mul([rational(2), new Pow(new Dummy('n', {}, 1000001), rational(-2)), fn('sin', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })]), new Mul([rational(-2), pi, new Pow(new Dummy('n', {}, 1000001), rational(-1)), fn('cos', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })])]), And(Relational(new Dummy('n', {}, 1000001), S.NegativeInfinity, '>', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), oo, '<', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), rational(0), '!=', { evaluate: false }))], [rational(0), true], { evaluate: false }), fn('sin', [new Mul([x, new Dummy('n', {}, 1000001)])], { evaluate: false })]), [new Dummy('n', {}, 1000001), rational(1), oo])] }), { useUnicode: true, wrapLine: false }))).toBe('                      2\u22c5sin(3\u22c5x)    \n2\u22c5sin(x) - sin(2\u22c5x) + \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 + \u2026\n                          3         ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -8852,6 +8862,16 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // the arguments do not type-check against the public API
+  //   assert upretty(R.one) == ucode_str
+  //   =>     ╱ 2    ╲
+  //   1 + ╲x  + 1╱
+  it.todo("test_QuotientRing:6822");
+  // the arguments do not type-check against the public API
+  //   assert pretty(R.one) == ascii_str
+  //   =>       2     
+  //   1 + <x  + 1>
+  it.todo("test_QuotientRing:6823");
   it("test_Homomorphism:6845", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -8906,6 +8926,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // the arguments do not type-check against the public API
+  //   assert pretty(t) == r'Tr(A*B)'
+  //   => Tr(A*B)
+  it.todo("test_Tr:6892");
+  // the arguments do not type-check against the public API
+  //   assert upretty(t) == 'Tr(A⋅B)'
+  //   => Tr(A⋅B)
+  it.todo("test_Tr:6893");
   it("test_pretty_Add:6898", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -8973,6 +9001,17 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     } finally {
       pprintUseUnicode(unicode);
     }
+  });
+  it.fails("test_pretty_SymmetricDifference:6919", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new SymmetricDifferenceNode([interval(rational(2), rational(3), false, false), interval(rational(3), rational(5), false, false)]), { useUnicode: true, wrapLine: false }))).toBe('[2, 3] \u2206 [3, 5]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_SymmetricDifference:6921", () => {
+    expect(() => str(new SymmetricDifferenceNode([interval(rational(2), rational(3), false, false), interval(rational(3), rational(5), false, false)]))).toThrow(NotImplementedError);
   });
   it("test_pretty_Contains:6926", () => {
     const x = new Sym('x');
@@ -10536,6 +10575,24 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new CovarianceNode([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([mu, sigma])])), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new NormalDistribution([mu, sigma])]))]), { useUnicode: false, wrapLine: false }))).toBe('Cov(X, Y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_issue_21758:7932", () => {
+    const [x, k, n] = symbols('x k n');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(piecewise([new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [k, rational(1), oo]), SeqFormula(new Mul([new Pow(pi, rational(-1)), new Add([new Mul([rational(2), new Pow(n, rational(-2)), fn('sin', [new Mul([pi, n])], { evaluate: false })]), new Mul([rational(-2), pi, new Pow(n, rational(-1)), fn('cos', [new Mul([pi, n])], { evaluate: false })])]), fn('sin', [new Mul([n, x])], { evaluate: false })]), [n, rational(1), oo])] }), And(Relational(n, S.NegativeInfinity, '>', { evaluate: false }), Relational(n, oo, '<', { evaluate: false }), Relational(n, rational(0), '!=', { evaluate: false }))], [new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [k, rational(1), oo]), SeqFormula(rational(0), [n, rational(1), oo])] }), true], { evaluate: false }), { useUnicode: true, wrapLine: false }))).toBe('\u23a7                      2\u22c5sin(3\u22c5x)                                \n\u23aa2\u22c5sin(x) - sin(2\u22c5x) + \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 + \u2026  for n > -\u221e \u2227 n < \u221e \u2227 n \u2260 0\n\u23a8                          3                                     \n\u23aa                                                                \n\u23a9                 0                            otherwise         ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_issue_21758:7938", () => {
+    const [x, k, n] = symbols('x k n');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [k, rational(1), oo]), SeqFormula(rational(0), [n, rational(1), oo])] }), { useUnicode: false, wrapLine: false }))).toBe('0');
     } finally {
       pprintUseUnicode(unicode);
     }

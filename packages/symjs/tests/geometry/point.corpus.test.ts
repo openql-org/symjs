@@ -577,6 +577,16 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_point:123", () => {
     expect(sympyStr(Point2D(rational(1), rational(1), { evaluate: false }).rotate(pi, Point2D(rational(1, 2), rational(1, 2), { evaluate: false })))).toBe('Point2D(0, 0)');
   });
+  it("test_point:124", () => {
+    const y1 = new Sym('y1', { real: true });
+    const y2 = new Sym('y2', { real: true });
+    const x1 = new Sym('x1', { real: true });
+    const x2 = new Sym('x2', { real: true });
+    expect(sympyStr(Point2D(y1, y2, { evaluate: false }).add(Point2D(x1, x2, { evaluate: false })))).toBe('Point2D(x1 + y1, x2 + y2)');
+  });
+  it("test_point:125", () => {
+    expect(sympyStr(Point2D(rational(1), rational(1), { evaluate: false }).sub(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('Point2D(1, 1)');
+  });
   it("test_point:127", () => {
     expect(sympyStr(Point2D(rational(1), rational(1), { evaluate: false }).mul(5))).toBe('Point2D(5, 5)');
   });
@@ -969,6 +979,10 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_arguments:426", () => {
     expect(equivalent(sympyStr(Point(Float.fromPrec({ man: 3602879701896397n, exp: -55n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), rational(0), rational(0), { evaluate: false }).args, 't'), '(0.1, 0.2, 0, 0)', [], { fn: '.args', input: 'Point(0.1, 0.2, 0, 0)' })).toBe(true);
   });
+  // the printed result differs (false)
+  //   assert Point(dim=3, on_morph='error')
+  //   => True
+  it.todo("test_arguments:432");
   it("test_arguments:435", () => {
     expect(() => Point(1, 1, { dim: 3, onMorph: 'error' })).toThrow(RangeError);
   });

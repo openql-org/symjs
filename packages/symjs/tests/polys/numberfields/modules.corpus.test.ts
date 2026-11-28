@@ -512,6 +512,14 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   it("test_is_HNF:453", () => {
     expect(sympyStr(isSqMaxrankHNF(new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' })))).toBe('False');
   });
+  // printed with class:PowerBasisElement
+  //   assert isinstance(eA, PowerBasisElement)
+  //   => True
+  it.todo("test_make_mod_elt:463");
+  // printed with class:PowerBasisElement
+  //   assert not isinstance(eB, PowerBasisElement)
+  //   => False
+  it.todo("test_make_mod_elt:464");
   it("test_ModuleElement_repr:471", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);

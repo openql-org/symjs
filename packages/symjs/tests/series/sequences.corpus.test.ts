@@ -168,12 +168,22 @@ describe("doctests of sympy.series.sequences", () => {
 });
 
 describe("sympy/series/tests/test_sequences.py", () => {
+  it("test_EmptySequence:23", () => {
+    expect(sympyStr(EmptySequence)).toBe('EmptySequence');
+  });
   it("test_EmptySequence:25", () => {
     expect(sympyStr(EmptySet)).toBe('EmptySet');
   });
   it("test_EmptySequence:26", () => {
     expect(sympyStr(EmptySequence.length)).toBe('0');
   });
+  it("test_EmptySequence:28", () => {
+    expect(sympyStr(pyItems(EmptySequence))).toBe('[]');
+  });
+  // an error for a passing case
+  //   assert isinstance(s, SeqExpr)
+  //   => True
+  it.todo("test_SeqExpr:37");
   it("test_SeqExpr:38", () => {
     const [n, y] = symbols('n y');
     expect(sympyStr(Tuple(rational(1), n, y))).toBe('(1, n, y)');
@@ -199,6 +209,10 @@ describe("sympy/series/tests/test_sequences.py", () => {
   it("test_SeqExpr:45", () => {
     expect(sympyStr(oo)).toBe('oo');
   });
+  // printed with class:SeqPer
+  //   assert isinstance(s, SeqPer)
+  //   => True
+  it.todo("test_SeqPer:51");
   it("test_SeqPer:52", () => {
     const [n, x] = symbols('n x');
     expect(sympyMatches(asItems(asInstance(SeqPer([rational(1), n, rational(3)], [x, rational(0), rational(5)]), SeqPerNode).periodical), '(1, n, 3)')).toBe(true);
@@ -251,6 +265,10 @@ describe("sympy/series/tests/test_sequences.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(SeqPer([n, m], [n, rational(0), oo]).slice(undefined, 6))).toBe('[0, m, 2, m, 4, m]');
   });
+  // printed with class:SeqFormula
+  //   assert isinstance(s, SeqFormula)
+  //   => True
+  it.todo("test_SeqFormula:74");
   it("test_SeqFormula:75", () => {
     const n = new Sym('n');
     expect(sympyStr(new Pow(n, rational(2)))).toBe('n**2');
@@ -387,10 +405,22 @@ describe("sympy/series/tests/test_sequences.py", () => {
     const n = new Sym('n');
     expect(sympyStr(pyItems(new SeqAddNode([SeqPer([rational(1), rational(2)], [n, rational(1), rational(5)]), SeqFormula(new Pow(n, rational(2)), [n, rational(1), rational(5)])])))).toBe('[2, 6, 10, 18, 26]');
   });
+  // printed with class:SeqAdd
+  //   assert isinstance(SeqAdd(per, per_bou, evaluate=False), SeqAdd)
+  //   => True
+  it.todo("test_SeqAdd:145");
+  // printed with class:SeqPer
+  //   assert isinstance(s1, SeqPer)
+  //   => True
+  it.todo("test_SeqAdd:148");
   it("test_SeqAdd:149", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqAdd(SeqPer([rational(1), rational(2), rational(3)], [n, rational(0), oo]), SeqPer([rational(1), rational(2)], [n, rational(1), rational(5)])))).toBe('SeqPer((2, 4, 4, 3, 3, 5), (n, 1, 5))');
   });
+  // printed with class:SeqFormula
+  //   assert isinstance(s2, SeqFormula)
+  //   => True
+  it.todo("test_SeqAdd:151");
   it("test_SeqAdd:152", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqAdd(SeqFormula(new Pow(n, rational(2)), [n, rational(0), oo]), SeqFormula(new Pow(n, rational(2)), [n, rational(6), rational(10)])))).toBe('SeqFormula(2*n**2, (n, 6, 10))');
@@ -441,10 +471,22 @@ describe("sympy/series/tests/test_sequences.py", () => {
     const n = new Sym('n');
     expect(sympyStr(pyItems(new SeqMulNode([SeqPer([rational(1), rational(2)], [n, rational(1), rational(5)]), SeqFormula(new Pow(n, rational(2)), [n, rational(1), rational(5)])])))).toBe('[1, 8, 9, 32, 25]');
   });
+  // printed with class:SeqMul
+  //   assert isinstance(SeqMul(per, per_bou, evaluate=False), SeqMul)
+  //   => True
+  it.todo("test_SeqMul:184");
+  // printed with class:SeqPer
+  //   assert isinstance(s1, SeqPer)
+  //   => True
+  it.todo("test_SeqMul:187");
   it("test_SeqMul:188", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqMul(SeqPer([rational(1), rational(2), rational(3)], [n, rational(0), oo]), SeqPer([rational(1), rational(2)], [n, rational(1), rational(5)])))).toBe('SeqPer((1, 4, 3, 2, 2, 6), (n, 1, 5))');
   });
+  // printed with class:SeqFormula
+  //   assert isinstance(s2, SeqFormula)
+  //   => True
+  it.todo("test_SeqMul:190");
   it("test_SeqMul:191", () => {
     const n = new Sym('n');
     expect(sympyStr(SeqMul(SeqFormula(new Pow(n, rational(2)), [n, rational(0), oo]), SeqFormula(new Pow(n, rational(2)), [n, rational(6), rational(10)])))).toBe('SeqFormula(n**4, (n, 6, 10))');
@@ -608,6 +650,53 @@ describe("sympy/series/tests/test_sequences.py", () => {
   it("test_Idx_limits:281", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(asItems(asInstance(SeqPer([rational(1), rational(2)], [asInstance(Idx(i), Idx), rational(0), rational(5)]), SeqPerNode).slice()))).toBe('[1, 2, 1, 2, 1, 2]');
+  });
+  it("test_find_linear_recurrence:286", () => {
+    const n = new Sym('n');
+    expect(sympyStr(SeqPer([rational(0), rational(1), rational(1), rational(2), rational(3), rational(5), rational(8), rational(13), rational(21), rational(34), rational(55)], [n, rational(0), rational(10)]).findLinearRecurrence(11))).toBe('[1, 1]');
+  });
+  it("test_find_linear_recurrence:288", () => {
+    const n = new Sym('n');
+    expect(sympyStr(SeqPer([rational(1), rational(2), rational(4), rational(7), rational(28), rational(128), rational(582), rational(2745), rational(13021), rational(61699), rational(292521), rational(1387138)], [n, rational(0), rational(11)]).findLinearRecurrence(12))).toBe('[5, -2, 6, -11]');
+  });
+  it("test_find_linear_recurrence:290", () => {
+    const [n, y, x] = symbols('n y x');
+    expect(sympyStr(SeqFormula(new Add([new Mul([n, y]), new Mul([x, new Pow(n, rational(3))])]), [n, rational(0), oo]).findLinearRecurrence(10))).toBe('[4, -6, 4, -1]');
+  });
+  it("test_find_linear_recurrence:292", () => {
+    const [x, n] = symbols('x n');
+    expect(sympyStr(SeqFormula(new Pow(x, n), [n, rational(0), rational(20)]).findLinearRecurrence(21))).toBe('[x]');
+  });
+  it("test_find_linear_recurrence:293", () => {
+    expect(sympyStr(SeqPer([rational(1), rational(2), rational(3)], [new Dummy('k', {}, 1000000), rational(0), oo]).findLinearRecurrence(10, 5))).toBe('[0, 0, 1]');
+  });
+  it("test_find_linear_recurrence:294", () => {
+    const n = new Sym('n');
+    expect(sympyStr(SeqFormula(new Add([new Pow(new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), n), new Pow(new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), new Mul([rational(-1), n]))]), [n, rational(0), oo]).findLinearRecurrence(10))).toBe('[1, 1]');
+  });
+  it("test_find_linear_recurrence:296", () => {
+    const [x, n, y] = symbols('x n y');
+    expect(sympyStr(SeqFormula(new Add([new Mul([x, new Pow(new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), n)]), new Mul([y, new Pow(new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), new Mul([rational(-1), n]))])]), [n, rational(0), oo]).findLinearRecurrence(10))).toBe('[1, 1]');
+  });
+  it("test_find_linear_recurrence:298", () => {
+    expect(sympyStr([])).toBe('[]');
+  });
+  // the generated test does not reproduce the replay
+  //   assert sequence((2,3,4,5,6,79),(n, 0, 5)).find_linear_recurrence(6,gfvar=x) \
+  //       == ([], None)
+  //   => ([], None)
+  it.todo("test_find_linear_recurrence:299");
+  it("test_find_linear_recurrence:301", () => {
+    const [n, x] = symbols('n x');
+    expect(sympyStr(SeqPer([rational(2), rational(3), rational(4), rational(5), rational(8), rational(30)], [n, rational(0), rational(5)]).findLinearRecurrence(6, undefined, x), 't')).toBe('([19/2, -20, 27/2], (-31*x**2 + 32*x - 4)/(27*x**3 - 40*x**2 + 19*x - 2))');
+  });
+  it("test_find_linear_recurrence:303", () => {
+    const [n, x] = symbols('n x');
+    expect(sympyStr(SeqFormula(fn('fibonacci', [n]), [n, rational(0), oo]).findLinearRecurrence(30, undefined, x), 't')).toBe('([1, 1], -x/(x**2 + x - 1))');
+  });
+  it("test_find_linear_recurrence:305", () => {
+    const [n, x] = symbols('n x');
+    expect(sympyStr(SeqFormula(fn('tribonacci', [n]), [n, rational(0), oo]).findLinearRecurrence(30, undefined, x), 't')).toBe('([1, 1, 1], -x/(x**3 + x**2 + x - 1))');
   });
   it("test_RecursiveSeq:312", () => {
     const n = new Sym('n');

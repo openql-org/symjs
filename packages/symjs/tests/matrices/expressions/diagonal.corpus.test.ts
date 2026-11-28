@@ -194,6 +194,10 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
     const n = new Sym('n');
     expect(sympyStr(DiagMatrix(new MatrixSymbol('x', n, rational(1))).at(0, 0))).toBe('x[0, 0]');
   });
+  // printed with class:MatrixSymbol
+  //   assert isinstance(d, MatrixSymbol)
+  //   => True
+  it.todo("test_DiagMatrix:103");
   it("test_DiagMatrix:104", () => {
     expect(sympyStr(MatrixSymbol('a', rational(1), rational(1)))).toBe('a');
   });
@@ -203,6 +207,10 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   it("test_DiagMatrix:106", () => {
     expect(sympyStr(DiagMatrix(Identity(rational(3))).doit())).toBe('I');
   });
+  // printed with class:DiagMatrix
+  //   assert isinstance(DiagMatrix(Identity(3)), DiagMatrix)
+  //   => True
+  it.todo("test_DiagMatrix:107");
   it("test_DiagMatrix:110", () => {
     const n = new Sym('n');
     expect(sympyStr(DiagMatrix(new MatrixSymbol('x', n, rational(1))))).toBe('DiagMatrix(x)');
@@ -255,6 +263,10 @@ describe("sympy/matrices/expressions/tests/test_diagonal.py", () => {
   it("test_DiagMatrix:144", () => {
     expect(sympyStr(DiagMatrix(MatMul(rational(3), new MatrixSymbol('v', rational(1), rational(3)))).doit())).toBe('3*DiagMatrix(v)');
   });
+  // printed with class:MatMul
+  //   assert isinstance(dv.doit(), MatMul)
+  //   => True
+  it.todo("test_DiagMatrix:145");
   it("test_DiagMatrix:154", () => {
     expect(sympyStr(DiagMatrix(Matrix.of([[MatrixElement(new MatrixSymbol('a', rational(3), rational(1)), rational(0), rational(0))], [MatrixElement(new MatrixSymbol('a', rational(3), rational(1)), rational(1), rational(0))], [MatrixElement(new MatrixSymbol('a', rational(3), rational(1)), rational(2), rational(0))]])).doit())).toBe('Matrix([[a[0, 0], 0, 0], [0, a[1, 0], 0], [0, 0, a[2, 0]]])');
   });

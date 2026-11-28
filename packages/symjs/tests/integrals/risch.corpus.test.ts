@@ -860,10 +860,26 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rischIntegrate(new Mul([new Add([new Mul([rational(-60), new Pow(E, x)]), new Mul([Float.fromPrec({ man: -5404319552844595n, exp: -48n }, 53), new Pow(E, new Mul([rational(4), x]))])]), new Pow(E, new Mul([rational(4), x]))]), x))).toBe('-2.4*exp(8*x) - 12.0*exp(5*x)');
   });
+  // printed with class:NonElementaryIntegral
+  //   assert isinstance(risch_integrate(exp(x**2), x), NonElementaryIntegral)
+  //   => True
+  it.todo("test_NonElementaryIntegral:712");
+  // printed with class:NonElementaryIntegral
+  //   assert isinstance(risch_integrate(x**x*log(x), x), NonElementaryIntegral)
+  //   => True
+  it.todo("test_NonElementaryIntegral:713");
+  // printed with class:NonElementaryIntegral
+  //   assert isinstance(NonElementaryIntegral(x**x*t0, x).subs(t0, log(x)), NonElementaryIntegral)
+  //   => True
+  it.todo("test_NonElementaryIntegral:715");
   it("test_xtothex:720", () => {
     const x = new Sym('x');
     expect(sympyStr(rischIntegrate(new Pow(x, x), x))).toBe('Integral(x**x, x)');
   });
+  // printed with class:NonElementaryIntegral
+  //   assert isinstance(a, NonElementaryIntegral)
+  //   => True
+  it.todo("test_xtothex:721");
   // the printed result differs (DifferentialExtension({fa=Poly(t1 + t0**)
   //   assert repr(DE) == ("DifferentialExtension(dict([('f', exp(2*x**2) + log(exp(x**2) + 1)), "
   //           "('x', x), ('T', [x, t0, t1]), ('D', [Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), "

@@ -2,76 +2,99 @@
   "sympy": "1.14.0",
   "categories": {
     "algebras": {
-      "examined": 138,
-      "cases": 134,
+      "examined": 5904,
+      "cases": 152,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
-        "marked-slow": 1,
-        "not-executed": 1,
-        "private-api": 2
+        "duplicate": 5752
       },
       "details": {},
       "sourceSites": 123,
       "sourceLines": 123,
       "testStatuses": {
-        "completed": 18,
-        "marked-slow": 2
+        "completed": 20
       },
-      "seconds": 1.426,
+      "seconds": 21.085,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.algebras.tests.test_quaternion": 20.984
+      },
       "shards": [
         {
           "file": "algebras.json",
-          "cases": 134,
-          "bytes": 123484
+          "cases": 152,
+          "bytes": 133694
         }
       ],
       "auditFile": "algebras.audit.json",
-      "auditBytes": 3281,
+      "auditBytes": 2651,
       "modules": [
         "sympy.algebras.tests.test_quaternion"
       ]
     },
     "assumptions": {
       "examined": 2636,
-      "cases": 2251,
+      "cases": 2276,
+      "xfailCases": 18,
+      "referenceFailures": 11,
       "reasons": {
-        "Python test class sympy.assumptions.tests.test_query.test_type_extensibility.<locals>.MyType requires Python method execution": 1,
         "Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution": 1,
-        "Python test class sympy.assumptions.tests.test_refine.test_func_args.<locals>.MyClass requires Python method execution": 1,
         "duplicate": 316,
-        "marked-slow": 2,
-        "marked-xfail": 25,
-        "not-executed": 3,
+        "marked-xfail": 4,
         "not-exported-api": 32,
-        "unserializable-input": 3,
-        "unsupported-assertion": 1
+        "reference-assertion-failed": 1,
+        "reference-exception": 1,
+        "test-exception:AssertionError": 1,
+        "unserializable-input": 4
       },
       "details": {
-        "unserializable-input": {
-          "ClassFactRegistry": 3
+        "Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution": {
+          "Refine hook mock": 1
         },
-        "unsupported-assertion": {
-          "is:Dispatcher": 1
+        "marked-xfail": {
+          "Confirmed failing reference assertions": 1,
+          "Incorrect reciprocal inequality: a=-1, b=x=1 satisfies the hypotheses": 1,
+          "Unbounded at x=-pi/2: cos(x) is zero and its exponent is negative": 1,
+          "Unbounded at x=-pi: sin(x) is zero and its exponent is negative": 1
+        },
+        "not-exported-api": {
+          "builtins.hasattr": 31,
+          "sympy.testing.pytest.raises": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 1
+        },
+        "test-exception:AssertionError": {
+          "AssertionError": 1
+        },
+        "unserializable-input": {
+          "ClassFactRegistry": 3,
+          "Python test class sympy.assumptions.tests.test_query.test_Predicate_handler_is_unique.<locals>.MyPredicate requires Python method execution": 1
         }
       },
       "sourceSites": 2186,
       "sourceLines": 2186,
       "testStatuses": {
-        "completed": 146,
-        "marked-slow": 1,
-        "marked-xfail": 10
+        "completed": 153,
+        "marked-xfail": 2,
+        "test-exception:AssertionError": 1,
+        "test-exception:ValueError": 1
       },
-      "seconds": 30.427,
+      "seconds": 65.349,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.assumptions.tests.test_query": 54.657
+      },
       "shards": [
         {
           "file": "assumptions.json",
-          "cases": 2251,
-          "bytes": 1085395
+          "cases": 2276,
+          "bytes": 1114931
         }
       ],
       "auditFile": "assumptions.audit.json",
-      "auditBytes": 79106,
+      "auditBytes": 73916,
       "modules": [
         "sympy.assumptions.tests.test_assumptions_2",
         "sympy.assumptions.tests.test_context",
@@ -86,42 +109,58 @@
     },
     "calculus": {
       "examined": 619,
-      "cases": 559,
+      "cases": 563,
+      "xfailCases": 2,
+      "referenceFailures": 2,
       "reasons": {
         "duplicate": 45,
-        "marked-slow": 1,
-        "marked-xfail": 5,
-        "not-executed": 2,
         "not-exported-api": 4,
         "python-runtime-api": 1,
-        "stateful-iterator-input": 2
+        "reference-assertion-failed": 1,
+        "reference-exception": 1,
+        "stateful-iterator-input": 2,
+        "test-exception:NotImplementedError": 1,
+        "test-timeout": 1
       },
       "details": {
+        "not-exported-api": {
+          "builtins.abs": 4
+        },
         "python-runtime-api": {
-          "default-object-truth": 1
+          "Predicates and three-valued logic: default-object-truth": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 1
         },
         "stateful-iterator-input": {
           "builtin:all": 2
+        },
+        "test-exception:NotImplementedError": {
+          "": 1
+        },
+        "test-timeout": {
+          "deadline 240s at line 71": 1
         }
       },
       "sourceSites": 543,
       "sourceLines": 541,
       "testStatuses": {
-        "completed": 42,
-        "marked-slow": 1,
-        "marked-xfail": 4
+        "completed": 43,
+        "test-exception:AssertionError": 1,
+        "test-exception:NotImplementedError": 2,
+        "test-timeout": 1
       },
-      "seconds": 14.729,
+      "seconds": 251.543,
       "retainedModules": 0,
       "shards": [
         {
           "file": "calculus.json",
-          "cases": 559,
-          "bytes": 402501
+          "cases": 563,
+          "bytes": 404437
         }
       ],
       "auditFile": "calculus.audit.json",
-      "auditBytes": 17077,
+      "auditBytes": 16715,
       "modules": [
         "sympy.calculus.tests.test_accumulationbounds",
         "sympy.calculus.tests.test_euler",
@@ -132,18 +171,19 @@
     },
     "categories": {
       "examined": 372,
-      "cases": 368,
+      "cases": 369,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "non-call-expression": 2,
-        "not-exported-api": 1,
-        "python-runtime-api": 1
+        "not-exported-api": 1
       },
       "details": {
         "non-call-expression": {
           "changed-value": 2
         },
-        "python-runtime-api": {
-          "type-introspection": 1
+        "not-exported-api": {
+          "builtins.hash": 1
         }
       },
       "sourceSites": 372,
@@ -151,17 +191,17 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 4.71,
+      "seconds": 5.222,
       "retainedModules": 0,
       "shards": [
         {
           "file": "categories.json",
-          "cases": 368,
-          "bytes": 1156997
+          "cases": 369,
+          "bytes": 1157763
         }
       ],
       "auditFile": "categories.audit.json",
-      "auditBytes": 2363,
+      "auditBytes": 2161,
       "modules": [
         "sympy.categories.tests.test_baseclasses",
         "sympy.categories.tests.test_drawing"
@@ -170,6 +210,8 @@
     "codegen": {
       "examined": 71,
       "cases": 71,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {},
       "details": {},
       "sourceSites": 71,
@@ -177,7 +219,7 @@
       "testStatuses": {
         "completed": 10
       },
-      "seconds": 0.231,
+      "seconds": 0.365,
       "retainedModules": 0,
       "shards": [
         {
@@ -193,27 +235,29 @@
       ]
     },
     "combinatorics": {
-      "examined": 3540,
-      "cases": 2237,
+      "examined": 403797,
+      "cases": 2692,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
-        "Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 8,
-        "duplicate": 489,
-        "marked-slow": 21,
-        "marked-xfail": 6,
-        "non-boolean-assertion": 6,
+        "Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 7,
+        "duplicate": 548,
+        "non-boolean-assertion": 1,
         "non-call-expression": 137,
-        "not-executed": 1,
-        "not-exported-api": 37,
-        "private-api": 530,
-        "python-runtime-api": 19,
-        "serialization-error": 2,
+        "not-exported-api": 46,
+        "private-api": 70,
+        "python-runtime-api": 400269,
         "stateful-iterator-input": 7,
-        "test-timeout": 7,
         "unserializable-input": 14,
-        "unstable-result-representation": 14,
-        "unsupported-assertion": 5
+        "upstream-skip": 6
       },
       "details": {
+        "Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": {
+          "test_Permutation_subclassing.<locals>.CustomPermutation": 7
+        },
+        "non-boolean-assertion": {
+          "private-ordering-key": 1
+        },
         "non-call-expression": {
           "List": 1,
           "ListComp": 12,
@@ -226,13 +270,31 @@
           "reassigned-name": 9,
           "unbound-name": 76
         },
+        "not-exported-api": {
+          "builtins.hash": 2,
+          "builtins.sorted": 26,
+          "builtins.type": 3,
+          "copy.copy": 2,
+          "random.Random.randint": 5,
+          "sympy.combinatorics.permutations.Permutation.rmul": 2,
+          "sympy.combinatorics.tests.test_perm_groups.test_presentation.<locals>._strong_test": 3,
+          "sympy.combinatorics.tests.test_perm_groups.test_presentation.<locals>._test": 3
+        },
+        "private-api": {
+          "BSGS producer or generating predicate unavailable": 6,
+          "Group and sieve internals": 53,
+          "Host representations and storage": 1,
+          "Upstream group-test utilities": 10
+        },
         "python-runtime-api": {
-          "default-object-truth": 2,
-          "receiver:int.__add__": 2,
-          "receiver:int.__gt__": 3,
-          "receiver:int.__lt__": 2,
-          "receiver:int.__sub__": 5,
-          "receiver:list.__getitem__": 5
+          "Collections observing a mathematical result: Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 1,
+          "Collections observing a mathematical result: default-object-truth": 1,
+          "Collections observing a mathematical result: receiver:int.__gt__": 3,
+          "Collections observing a mathematical result: receiver:int.__sub__": 5,
+          "Collections observing a mathematical result: receiver:list.__getitem__": 2,
+          "Computed scalar or symbolic relation: Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 1,
+          "Computed scalar or symbolic relation: receiver:int.__add__": 2,
+          "receiver:list.__contains__": 400254
         },
         "stateful-iterator-input": {
           "builtin:all": 6,
@@ -243,31 +305,31 @@
           "RewritingSystem": 12,
           "function": 1
         },
-        "unsupported-assertion": {
-          "Compare:Eq,Is": 1,
-          "Compare:IsNot": 3,
-          "is:FreeGroup": 1
+        "upstream-skip": {
+          "takes too much time": 6
         }
       },
-      "sourceSites": 1274,
+      "sourceSites": 1275,
       "sourceLines": 1265,
       "testStatuses": {
-        "completed": 168,
-        "marked-slow": 3,
-        "marked-xfail": 3,
-        "test-timeout": 1
+        "completed": 172,
+        "upstream-skip": 3
       },
-      "seconds": 146.761,
+      "seconds": 84.413,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.combinatorics.tests.test_coset_table": 48.135,
+        "sympy.combinatorics.tests.test_fp_groups": 7.614
+      },
       "shards": [
         {
           "file": "combinatorics.json",
-          "cases": 2237,
-          "bytes": 1480378
+          "cases": 2692,
+          "bytes": 1728621
         }
       ],
       "auditFile": "combinatorics.audit.json",
-      "auditBytes": 76766,
+      "auditBytes": 62543,
       "modules": [
         "sympy.combinatorics.tests.test_coset_table",
         "sympy.combinatorics.tests.test_fp_groups",
@@ -295,30 +357,44 @@
     },
     "concrete": {
       "examined": 1124,
-      "cases": 974,
+      "cases": 1094,
+      "xfailCases": 1,
+      "referenceFailures": 1,
       "reasons": {
         "duplicate": 9,
-        "marked-slow": 55,
-        "marked-xfail": 4,
+        "marked-xfail": 1,
         "non-call-expression": 3,
-        "not-exported-api": 54,
         "private-api": 8,
-        "python-runtime-api": 11,
+        "python-runtime-api": 1,
+        "reference-assertion-failed": 1,
         "reference-exception": 2,
         "stateful-iterator-input": 1,
+        "test-exception:AssertionError": 1,
         "unserializable-input": 3
       },
       "details": {
+        "marked-xfail": {
+          "Confirmed failing reference assertions": 1
+        },
         "non-call-expression": {
           "private-attribute": 2,
           "unbound-name": 1
         },
+        "private-api": {
+          "Canonicalization machinery": 7,
+          "Core construction and predicate helpers": 1
+        },
         "python-runtime-api": {
-          "receiver:int.__le__": 1,
-          "type-introspection": 10
+          "default-object-truth": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 1
         },
         "stateful-iterator-input": {
           "builtin:sum": 1
+        },
+        "test-exception:AssertionError": {
+          "AssertionError": 1
         },
         "unserializable-input": {
           "NO": 3
@@ -327,21 +403,23 @@
       "sourceSites": 1026,
       "sourceLines": 1001,
       "testStatuses": {
-        "completed": 155,
-        "marked-slow": 3,
-        "marked-xfail": 2
+        "completed": 159,
+        "test-exception:AssertionError": 1
       },
-      "seconds": 38.341,
+      "seconds": 61.045,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.concrete.tests.test_sums_products": 53.02
+      },
       "shards": [
         {
           "file": "concrete.json",
-          "cases": 974,
-          "bytes": 807702
+          "cases": 1094,
+          "bytes": 925550
         }
       ],
       "auditFile": "concrete.audit.json",
-      "auditBytes": 53876,
+      "auditBytes": 24725,
       "modules": [
         "sympy.concrete.tests.test_delta",
         "sympy.concrete.tests.test_gosper",
@@ -351,8 +429,10 @@
       ]
     },
     "core": {
-      "examined": 26543,
-      "cases": 11168,
+      "examined": 26546,
+      "cases": 11743,
+      "xfailCases": 9,
+      "referenceFailures": 3,
       "reasons": {
         "Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution": 1,
         "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution": 3,
@@ -362,68 +442,159 @@
         "Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolRemovesOtherSymbols requires Python method execution": 2,
         "Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution": 7,
         "Python test class sympy.core.tests.test_constructor_postprocessor.SymbolRemovesOtherSymbols requires Python method execution": 2,
-        "Python test class sympy.core.tests.test_diff.test_diff_no_eval_derivative.<locals>.My requires Python method execution": 3,
         "Python test class sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T requires Python method execution": 1,
         "Python test class sympy.core.tests.test_equal.test_cmp_bug2.<locals>.T requires Python method execution": 1,
         "Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution": 275,
         "Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution": 624,
-        "Python test class sympy.core.tests.test_expr.test_SAGE1.<locals>.MyInt requires Python method execution": 2,
         "Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution": 3,
         "Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution": 1,
         "Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_expr.test_is_number.<locals>.A requires Python method execution": 1,
         "Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_function.test_Function.<locals>.myfunc requires Python method execution": 2,
         "Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_function.test_eval_sympified.<locals>.F2 requires Python method execution": 1,
         "Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_function.test_fdiff_argument_index_error.<locals>.myfunc requires Python method execution": 1,
         "Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.V requires Python method execution": 2,
         "Python test class sympy.core.tests.test_function.test_issue_14719_10150.<locals>.X requires Python method execution": 2,
-        "Python test class sympy.core.tests.test_function.test_unhandled.<locals>.MyExpr requires Python method execution": 2,
         "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution": 77,
         "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution": 77,
-        "Python test class sympy.core.tests.test_operations.join requires Python method execution": 13,
         "Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution": 6,
         "Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution": 1,
         "Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution": 1,
         "Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution": 3,
         "Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution": 3,
         "Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution": 4,
-        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution": 1,
+        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution": 2,
+        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution": 2,
         "Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution": 2,
         "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution": 1,
         "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5c requires Python method execution": 1,
         "Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify2.<locals>.A requires Python method execution": 2,
-        "Python test class sympy.core.tests.test_sympify.test_sympify4.<locals>.A requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.a requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.b requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_converter.<locals>.c requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.a requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.b requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_mro.<locals>.c requires Python method execution": 1,
-        "Python test class sympy.core.tests.test_sympify.test_sympify_raises.<locals>.A requires Python method execution": 1,
-        "duplicate": 324,
+        "duplicate": 326,
         "marked-skip": 11,
-        "marked-xfail": 48,
-        "non-boolean-assertion": 117,
-        "non-call-expression": 10714,
-        "not-executed": 30,
-        "not-exported-api": 1468,
-        "optional-dependency": 89,
-        "private-api": 233,
-        "python-runtime-api": 359,
-        "serialization-error": 21,
+        "marked-xfail": 4,
+        "non-call-expression": 10720,
+        "not-executed": 16,
+        "not-exported-api": 1237,
+        "optional-dependency": 91,
+        "private-api": 187,
+        "python-runtime-api": 301,
+        "reference-assertion-failed": 13,
+        "reference-exception": 4,
+        "serialization-error": 5,
         "stateful-iterator-input": 55,
-        "test-utility": 41,
-        "unserializable-input": 660,
-        "unsupported-assertion": 40,
+        "test-exception:AssertionError": 9,
+        "test-exception:AttributeError": 4,
+        "test-exception:TypeError": 6,
+        "test-utility": 23,
+        "unserializable-input": 654,
+        "unsupported-assertion": 3,
         "unsupported-raises": 6
       },
       "details": {
+        "Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution": {
+          "Python operator and construction dispatch": 1
+        },
+        "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution": {
+          "Unknown-object comparison mocks": 3
+        },
+        "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Foo requires Python method execution": {
+          "Unknown-object comparison mocks": 3
+        },
+        "Python test class sympy.core.tests.test_cache.test_cached_property.<locals>.A requires Python method execution": {
+          "Descriptors, decorators and metaclasses": 6
+        },
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolInMulOnce requires Python method execution": {
+          "Postprocessor/dispatcher registration": 6
+        },
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolRemovesOtherSymbols requires Python method execution": {
+          "Postprocessor/dispatcher registration": 2
+        },
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution": {
+          "Postprocessor/dispatcher registration": 6
+        },
+        "Python test class sympy.core.tests.test_constructor_postprocessor.SymbolRemovesOtherSymbols requires Python method execution": {
+          "Postprocessor/dispatcher registration": 2
+        },
+        "Python test class sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T requires Python method execution": {
+          "Unknown-object comparison mocks": 1
+        },
+        "Python test class sympy.core.tests.test_equal.test_cmp_bug2.<locals>.T requires Python method execution": {
+          "Unknown-object comparison mocks": 1
+        },
+        "Python test class sympy.core.tests.test_expr.NonArithmetic requires Python method execution": {
+          "Python operator and construction dispatch": 275
+        },
+        "Python test class sympy.core.tests.test_expr.SpecialOp requires Python method execution": {
+          "Python operator and construction dispatch": 624
+        },
+        "Python test class sympy.core.tests.test_expr.test_SAGE2.<locals>.MyInt requires Python method execution": {
+          "Python numeric/index protocols": 3
+        },
+        "Python test class sympy.core.tests.test_expr.test_SAGE3.<locals>.MySymbol requires Python method execution": {
+          "Python operator and construction dispatch": 1
+        },
+        "Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution": {
+          "Python operator and construction dispatch": 1
+        },
+        "Python test class sympy.core.tests.test_expr.test_non_string_equality.<locals>.BadRepr requires Python method execution": {
+          "Unknown-object comparison mocks": 2
+        },
+        "Python test class sympy.core.tests.test_function.test_Function.<locals>.myfunc requires Python method execution": {
+          "test_Function.<locals>.myfunc": 2
+        },
+        "Python test class sympy.core.tests.test_function.test_diff_wrt_intlike.<locals>.Two requires Python method execution": {
+          "Python numeric/index protocols": 1
+        },
+        "Python test class sympy.core.tests.test_function.test_extensibility_eval.<locals>.MyFunc requires Python method execution": {
+          "Arbitrary Python tuple return": 1
+        },
+        "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Bar requires Python method execution": {
+          "Unknown-object comparison mocks": 77
+        },
+        "Python test class sympy.core.tests.test_numbers.test_comparisons_with_unknown_type.<locals>.Foo requires Python method execution": {
+          "Unknown-object comparison mocks": 77
+        },
+        "Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution": {
+          "Python operator and construction dispatch": 6
+        },
+        "Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution": {
+          "Postprocessor/dispatcher registration": 1
+        },
+        "Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution": {
+          "Postprocessor/dispatcher registration": 1
+        },
+        "Python test class sympy.core.tests.test_relational.test_EvalEq.<locals>.PowTest requires Python method execution": {
+          "User-defined comparisons": 3
+        },
+        "Python test class sympy.core.tests.test_relational.test_is_eq.<locals>.PowTest requires Python method execution": {
+          "User-defined comparisons": 3
+        },
+        "Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution": {
+          "User-defined comparisons": 4
+        },
+        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton requires Python method execution": {
+          "Descriptors, decorators and metaclasses": 1,
+          "test_Singleton.<locals>.MySingleton": 1
+        },
+        "Python test class sympy.core.tests.test_singleton.test_Singleton.<locals>.MySingleton_sub requires Python method execution": {
+          "Descriptors, decorators and metaclasses": 1,
+          "test_Singleton.<locals>.MySingleton_sub": 1
+        },
+        "Python test class sympy.core.tests.test_singleton.test_singleton_redefinition.<locals>.TestSingleton requires Python method execution": {
+          "Descriptors, decorators and metaclasses": 2
+        },
+        "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution": {
+          "Python numeric/index protocols": 1
+        },
+        "Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution": {
+          "Python numeric/index protocols": 1
+        },
+        "Python test class sympy.core.tests.test_sympify.test_issue_16859.<locals>.no requires Python method execution": {
+          "Python numeric/index protocols": 1
+        },
+        "marked-xfail": {
+          "mpmath representation": 4
+        },
         "non-call-expression": {
           "BoolOp": 2,
           "Constant": 8,
@@ -433,34 +604,147 @@
           "SetComp": 2,
           "changed-value": 5,
           "private-attribute": 41,
-          "unbound-name": 10626
+          "unbound-name": 10632
+        },
+        "not-executed": {
+          "body of if at line 1756 (i.is_zero)": 1,
+          "body of if at line 1908 (eq != 0)": 1,
+          "body of if at line 2291 (z.is_zero and b.is_finite)": 2,
+          "body of if at line 2296 (z.is_zero)": 1,
+          "body of if at line 2319 (z.is_zero and (not b.is_finite))": 1,
+          "body of if at line 40 (S.NaN in (a, b))": 8,
+          "body of if at line 57 (i == 1)": 1,
+          "else of if at line 44 (not c == d)": 1
+        },
+        "not-exported-api": {
+          "Python operator and construction dispatch": 624,
+          "_operator.ge": 10,
+          "_operator.gt": 10,
+          "_operator.le": 10,
+          "_operator.lt": 10,
+          "builtins.abs": 9,
+          "builtins.bool": 18,
+          "builtins.divmod": 159,
+          "builtins.float": 8,
+          "builtins.hasattr": 8,
+          "builtins.hash": 8,
+          "builtins.int": 54,
+          "builtins.issubclass": 2,
+          "builtins.len": 4,
+          "builtins.pow": 20,
+          "builtins.round": 1,
+          "builtins.set": 19,
+          "builtins.sorted": 19,
+          "builtins.type": 25,
+          "math.gcd": 2,
+          "math.trunc": 11,
+          "mpmath.ctx_mp_python.PythonMPContext.convert": 14,
+          "random.Random.random": 3,
+          "sympy.core.basic.Basic.is_same": 14,
+          "sympy.core.containers.tuple_wrapper.<locals>.wrap_tuples": 3,
+          "sympy.core.function.f": 4,
+          "sympy.core.function.nu": 2,
+          "sympy.core.logic.Logic.fromstring": 22,
+          "sympy.core.tests.test_args._test_args_PIDController": 1,
+          "sympy.core.tests.test_cache.test_cacheit_unhashable.<locals>.testit": 4,
+          "sympy.core.tests.test_cache.test_cachit_exception.<locals>.testf": 2,
+          "sympy.core.tests.test_cache.test_cachit_exception.<locals>.testf2": 2,
+          "sympy.core.tests.test_expand.test_issues_5919_6830.<locals>.ok": 16,
+          "sympy.core.tests.test_expr.dotest": 2,
+          "sympy.core.tests.test_facts.test_FactRules_deduce.<locals>.D": 6,
+          "sympy.core.tests.test_facts.test_FactRules_deduce2.<locals>.D": 8,
+          "sympy.core.tests.test_facts.test_deduce_alpha_implications.<locals>.D": 17,
+          "sympy.core.tests.test_function.test_function_evalf.<locals>.eq": 7,
+          "sympy.core.tests.test_function.test_sort_variable.<locals>.vsort0": 22,
+          "sympy.core.tests.test_multidimensional.test_vectorize.<locals>.vdiff": 1,
+          "sympy.core.tests.test_multidimensional.test_vectorize.<locals>.vsin": 1,
+          "sympy.core.tests.test_numbers._strictly_equal": 10,
+          "sympy.core.tests.test_numbers.test_Float.<locals>.eq": 3,
+          "sympy.core.tests.test_power.test_negative_real.<locals>.feq": 1,
+          "sympy.core.tests.test_relational.rel_check": 11,
+          "sympy.core.tests.test_sympify.test_sympifyit.<locals>.add": 4,
+          "sympy.core.tests.test_sympify.test_sympifyit.<locals>.add_raises": 4,
+          "sympy.core.tests.test_truediv.dotest": 2,
+          "sympy.functions.elementary.complexes.adjoint": 13,
+          "sympy.multipledispatch.dispatcher.power": 7
+        },
+        "optional-dependency": {
+          "GMPY2 and python-flint object conversion": 8,
+          "NumPy coercion, arithmetic dispatch and dtype": 81,
+          "enclosing test test_numpy_to_float": 2
+        },
+        "private-api": {
+          "Canonicalization machinery": 57,
+          "Core construction and predicate helpers": 87,
+          "Endpoint helper errors": 4,
+          "Host representations and storage": 4,
+          "Python-only strict conversion": 5,
+          "is:NoneType": 1
         },
         "python-runtime-api": {
-          "default-object-truth": 14,
-          "receiver:dict.__contains__": 1,
-          "receiver:dict.__getitem__": 1,
+          "CPython metadata, numeric ABCs and caches": 13,
+          "Collections observing a mathematical result: receiver:dict.__getitem__": 1,
+          "Collections observing a mathematical result: receiver:list.__contains__": 1,
+          "Collections observing a mathematical result: receiver:set.__contains__": 4,
+          "Collections observing a mathematical result: receiver:str.__getitem__": 1,
+          "Collections observing a mathematical result: unbound-name": 19,
+          "Computed scalar or symbolic relation: implemented function requires its Python callback": 3,
+          "Computed scalar or symbolic relation: receiver:float.__lt__": 1,
+          "Computed scalar or symbolic relation: receiver:int.__lt__": 1,
+          "Computed scalar or symbolic relation: receiver:int.__mod__": 201,
+          "Computed scalar or symbolic relation: receiver:int.__truediv__": 1,
+          "Default object truth": 13,
+          "Host scalar/container classes": 7,
+          "Lazy imports and tracing": 3,
+          "Predicates and three-valued logic: bound method is_constant is never called": 1,
+          "Printer output: receiver:list.__contains__": 1,
+          "Printer output: receiver:str.__contains__": 1,
+          "Symbolic head and expression type: Python test class sympy.core.tests.test_constructor_postprocessor.SubclassSymbolInMulOnce requires Python method execution": 1,
+          "Symbolic head and expression type: Python test class sympy.core.tests.test_constructor_postprocessor.SymbolInMulOnce requires Python method execution": 1,
+          "Symbolic head and expression type: Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5 requires Python method execution": 1,
+          "Symbolic head and expression type: Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5b requires Python method execution": 1,
+          "Symbolic head and expression type: Python test class sympy.core.tests.test_sympify.test_int_float.<locals>.I5c requires Python method execution": 1,
+          "Symbolic head and expression type: _functools.reduce": 1,
+          "Symbolic head and expression type: private-api": 4,
+          "Symbolic head and expression type: sympy.core.function.f": 2,
+          "Symbolic head and expression type: test_issue_7688.<locals>.A": 1,
+          "Symbolic head and expression type: type": 3,
+          "Symbolic head and expression type: type-introspection": 4,
+          "Symbolic head and expression type: unbound-name": 1,
           "receiver:float.__eq__": 1,
-          "receiver:float.__lt__": 4,
           "receiver:float.__ne__": 1,
           "receiver:int.__eq__": 1,
           "receiver:int.__gt__": 1,
-          "receiver:int.__lt__": 2,
-          "receiver:int.__mod__": 201,
+          "receiver:int.__lt__": 1,
           "receiver:int.__ne__": 1,
-          "receiver:int.__truediv__": 1,
-          "receiver:list.__contains__": 2,
-          "receiver:list.__getitem__": 19,
-          "receiver:set.__contains__": 4,
-          "receiver:str.__contains__": 4,
-          "receiver:str.__getitem__": 1,
-          "receiver:tuple.__contains__": 1,
-          "receiver:tuple.__eq__": 2,
-          "type-introspection": 97
+          "type-introspection": 2
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 13
+        },
+        "serialization-error": {
+          "TypeError:.diff": 2,
+          "TypeError:Derivative": 1,
+          "TypeError:diff": 2
         },
         "stateful-iterator-input": {
           "builtin:all": 26,
           "builtin:any": 27,
           "iterable-argument:_torf": 2
+        },
+        "test-exception:AssertionError": {
+          "AssertionError": 9
+        },
+        "test-exception:AttributeError": {
+          "Can not collect noncommutative symbol": 4
+        },
+        "test-exception:TypeError": {
+          "'WildFunction' object is not callable": 1,
+          "cannot determine truth value of Relational: x >= floor(x)": 4,
+          "unsupported operand type(s) for *: 'int' and 'UndefinedFunction'": 1
+        },
+        "test-utility": {
+          "Comparator self-tests": 23
         },
         "unserializable-input": {
           "AddAugmentedAssignment": 1,
@@ -469,7 +753,6 @@
           "AntiSymmetricTensor": 1,
           "AppliedPermutation": 1,
           "ArrayConstructor": 2,
-          "ArrayElementwiseApplyFunc": 1,
           "Assignment": 1,
           "AssocOpDispatcher": 4,
           "Atom": 3,
@@ -489,6 +772,7 @@
           "CGate": 1,
           "CGateS": 1,
           "CNotGate": 1,
+          "CategoryClass without an object set": 1,
           "ChainMap": 1,
           "CodeBlock": 1,
           "CommaOperator": 1,
@@ -504,7 +788,6 @@
           "CreateFermion": 1,
           "Decimal": 4,
           "Declaration": 1,
-          "DeferredVector": 1,
           "Density": 1,
           "DifferentialOperator": 1,
           "Dimension": 1,
@@ -513,7 +796,7 @@
           "DivAugmentedAssignment": 1,
           "Do": 1,
           "Element": 1,
-          "Expr": 24,
+          "Expr": 2,
           "ExprBuilder": 1,
           "Extent": 5,
           "FactRules": 5,
@@ -614,6 +897,7 @@
           "PhaseGate": 1,
           "PhysicalConstant": 1,
           "Pointer": 3,
+          "Polyhedron with symbolic face vertices": 1,
           "PositionBra3D": 1,
           "PositionKet3D": 1,
           "PositionState3D": 1,
@@ -627,6 +911,10 @@
           "PxBra": 1,
           "PxKet": 1,
           "PxOp": 1,
+          "Python operator and construction dispatch": 297,
+          "Python test class sympy.core.tests.test_expr.test_extractions.<locals>.sign_invariant requires Python method execution": 1,
+          "Python test class sympy.core.tests.test_priority.Higher requires Python method execution": 21,
+          "Python test class sympy.core.tests.test_priority.Lower requires Python method execution": 14,
           "QExpr": 1,
           "QFT": 1,
           "Quantity": 10,
@@ -654,7 +942,6 @@
           "SigmaZBra": 1,
           "SigmaZKet": 1,
           "SignedIntType": 1,
-          "SingletonRegistry": 20,
           "SpinState": 1,
           "SqOperator": 1,
           "State": 1,
@@ -672,12 +959,10 @@
           "TensorProduct": 2,
           "TensorProductHilbertSpace": 1,
           "TensorSymbol": 1,
-          "Term": 19,
           "TimeDepBra": 1,
           "TimeDepKet": 1,
           "TimeDepState": 1,
           "Token": 1,
-          "Tr": 1,
           "TransferFunction": 1,
           "TransferFunctionMatrix": 1,
           "TwoQubitGate": 1,
@@ -706,18 +991,19 @@
           "ZGate": 2,
           "ZOp": 1,
           "_SizedIntType": 1,
+          "abstract NumberSymbol": 1,
           "amax": 1,
           "amin": 1,
           "bytes": 1,
-          "complex": 3,
+          "custom registry member MySingleton": 1,
           "dict_items": 3,
-          "function": 3,
+          "function": 1,
           "function closure": 1,
           "goto": 1,
-          "object": 275,
           "product_": 1,
           "struct": 1,
           "sum_": 1,
+          "sympify(None)": 1,
           "type": 10,
           "union": 1,
           "use": 1,
@@ -725,36 +1011,41 @@
           "using": 2
         },
         "unsupported-assertion": {
-          "Compare:Is,Is": 2,
-          "Compare:IsNot": 9,
-          "is:MatrixKind": 8,
-          "is:Poly": 1,
-          "is:Rational": 1,
-          "is:TupleKind": 2,
-          "is:_NumberKind": 13,
-          "is:_UndefinedKind": 4
+          "is not:One": 2,
+          "is not:Zero": 1
+        },
+        "unsupported-raises": {
+          "Attribute:_sorted_args": 1,
+          "ClassDef": 1,
+          "ImportFrom": 1,
+          "assignment:Attribute": 2,
+          "assignment:Subscript": 1
         }
       },
-      "sourceSites": 9529,
+      "sourceSites": 9531,
       "sourceLines": 9329,
       "testStatuses": {
-        "completed": 1960,
+        "completed": 1964,
         "marked-skip": 71,
-        "marked-xfail": 24,
+        "marked-xfail": 1,
         "optional-dependency": 10,
-        "test-exception:Failed": 1
+        "test-exception:AssertionError": 13,
+        "test-exception:AttributeError": 2,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:PolynomialError": 1,
+        "test-exception:TypeError": 3
       },
-      "seconds": 70.132,
+      "seconds": 56.914,
       "retainedModules": 0,
       "shards": [
         {
           "file": "core.json",
-          "cases": 11168,
-          "bytes": 4966697
+          "cases": 11743,
+          "bytes": 7071879
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 656787,
+      "auditBytes": 605395,
       "modules": [
         "sympy.core.tests.test_args",
         "sympy.core.tests.test_arit",
@@ -801,6 +1092,8 @@
     "crypto": {
       "examined": 5078,
       "cases": 5070,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "non-call-expression": 4,
         "python-runtime-api": 4
@@ -810,9 +1103,9 @@
           "Constant": 4
         },
         "python-runtime-api": {
-          "receiver:int.__ge__": 2,
-          "receiver:int.__sub__": 1,
-          "receiver:int.__truediv__": 1
+          "Collections observing a mathematical result: receiver:int.__ge__": 2,
+          "Computed scalar or symbolic relation: receiver:int.__sub__": 1,
+          "Computed scalar or symbolic relation: receiver:int.__truediv__": 1
         }
       },
       "sourceSites": 185,
@@ -820,7 +1113,7 @@
       "testStatuses": {
         "completed": 51
       },
-      "seconds": 3.597,
+      "seconds": 4.144,
       "retainedModules": 0,
       "shards": [
         {
@@ -830,16 +1123,17 @@
         }
       ],
       "auditFile": "crypto.audit.json",
-      "auditBytes": 7401,
+      "auditBytes": 7567,
       "modules": [
         "sympy.crypto.tests.test_crypto"
       ]
     },
     "diffgeom": {
       "examined": 213,
-      "cases": 210,
+      "cases": 211,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
-        "not-executed": 1,
         "stateful-iterator-input": 2
       },
       "details": {
@@ -852,17 +1146,17 @@
       "testStatuses": {
         "completed": 24
       },
-      "seconds": 2.661,
+      "seconds": 2.822,
       "retainedModules": 0,
       "shards": [
         {
           "file": "diffgeom.json",
-          "cases": 210,
-          "bytes": 238205
+          "cases": 211,
+          "bytes": 238594
         }
       ],
       "auditFile": "diffgeom.audit.json",
-      "auditBytes": 3611,
+      "auditBytes": 3392,
       "modules": [
         "sympy.diffgeom.tests.test_class_structure",
         "sympy.diffgeom.tests.test_diffgeom",
@@ -873,13 +1167,15 @@
     "discrete": {
       "examined": 202,
       "cases": 192,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "python-runtime-api": 2,
         "stateful-iterator-input": 8
       },
       "details": {
         "python-runtime-api": {
-          "default-object-truth": 2
+          "Collections observing a mathematical result: default-object-truth": 2
         },
         "stateful-iterator-input": {
           "builtin:all": 8
@@ -890,7 +1186,7 @@
       "testStatuses": {
         "completed": 14
       },
-      "seconds": 1.686,
+      "seconds": 1.981,
       "retainedModules": 0,
       "shards": [
         {
@@ -900,7 +1196,7 @@
         }
       ],
       "auditFile": "discrete.audit.json",
-      "auditBytes": 4620,
+      "auditBytes": 4710,
       "modules": [
         "sympy.discrete.tests.test_convolutions",
         "sympy.discrete.tests.test_recurrences",
@@ -908,73 +1204,134 @@
       ]
     },
     "functions": {
-      "examined": 23768,
-      "cases": 13408,
+      "examined": 24228,
+      "cases": 14179,
+      "xfailCases": 1,
+      "referenceFailures": 1,
       "reasons": {
-        "duplicate": 9472,
-        "marked-slow": 104,
-        "marked-xfail": 18,
-        "non-boolean-assertion": 2,
+        "Python test class sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.myrep requires Python method execution": 8,
+        "duplicate": 9530,
+        "marked-xfail": 1,
         "non-call-expression": 24,
-        "not-executed": 6,
-        "not-exported-api": 311,
+        "not-executed": 1,
+        "not-exported-api": 330,
         "optional-dependency": 1,
-        "private-api": 153,
-        "python-runtime-api": 59,
+        "private-api": 24,
+        "python-runtime-api": 7,
+        "reference-assertion-failed": 4,
+        "reference-exception": 2,
         "stateful-iterator-input": 89,
-        "test-utility": 87,
-        "unserializable-input": 16,
-        "unsupported-assertion": 18
+        "test-exception:AssertionError": 7,
+        "test-exception:TypeError": 3,
+        "test-utility": 4,
+        "unserializable-input": 13,
+        "unsupported-assertion": 1
       },
       "details": {
+        "Python test class sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.myrep requires Python method execution": {
+          "test_hyperrep.<locals>.myrep": 8
+        },
+        "marked-xfail": {
+          "Incorrect log expansion: at x=1, y=2, z=3 the two sides are 3*log(5) and 5*log(5)": 1
+        },
         "non-call-expression": {
           "BoolOp": 5,
           "Constant": 3,
-          "List": 1,
           "ListComp": 11,
           "str:Tuple": 1,
-          "unbound-name": 3
+          "unbound-name": 4
+        },
+        "not-executed": {
+          "body of if at line 238 ((1 / ip <= 1) is True)": 1
+        },
+        "not-exported-api": {
+          "<dynamic>._lambdifygenerated": 4,
+          "builtins.abs": 72,
+          "builtins.dict": 1,
+          "builtins.hash": 2,
+          "builtins.int": 2,
+          "builtins.len": 18,
+          "builtins.set": 49,
+          "builtins.type": 2,
+          "sympy.functions.elementary.complexes.adjoint": 27,
+          "sympy.functions.elementary.tests.test_complexes.N_equals": 7,
+          "sympy.functions.elementary.tests.test_trigonometric._check_even_rewrite": 5,
+          "sympy.functions.elementary.tests.test_trigonometric._check_no_rewrite": 7,
+          "sympy.functions.elementary.tests.test_trigonometric._check_odd_rewrite": 30,
+          "sympy.functions.special.tests.test_bessel.eq": 9,
+          "sympy.functions.special.tests.test_bessel.test_branching.<locals>.tn": 6,
+          "sympy.functions.special.tests.test_bessel.test_slow_expand.<locals>.check": 8,
+          "sympy.functions.special.tests.test_error_functions.mytd": 7,
+          "sympy.functions.special.tests.test_error_functions.mytn": 16,
+          "sympy.functions.special.tests.test_error_functions.tn_arg": 4,
+          "sympy.functions.special.tests.test_error_functions.tn_branch": 6,
+          "sympy.functions.special.tests.test_gamma_functions.test_digamma.<locals>.t": 10,
+          "sympy.functions.special.tests.test_gamma_functions.test_polygamma.<locals>.t": 10,
+          "sympy.functions.special.tests.test_gamma_functions.tn_branch": 8,
+          "sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.t": 11,
+          "sympy.functions.special.tests.test_zeta_functions.myexpand": 9
+        },
+        "optional-dependency": {
+          "NumPy coercion, arithmetic dispatch and dtype": 1
+        },
+        "private-api": {
+          "Canonicalization machinery": 5,
+          "Function implementation details": 1
         },
         "python-runtime-api": {
-          "default-object-truth": 3,
-          "receiver:int.__mod__": 1,
-          "type-introspection": 55
+          "Computed scalar or symbolic relation: receiver:int.__mod__": 1,
+          "Default object truth": 3,
+          "Symbolic head and expression type: private-api": 2,
+          "type-introspection": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 4
         },
         "stateful-iterator-input": {
           "builtin:all": 2,
           "builtin:sum": 87
         },
+        "test-exception:AssertionError": {
+          "AssertionError": 7
+        },
+        "test-exception:TypeError": {
+          "cannot determine truth value of Relational: -141212354451576481231043973288158763547596346158206257404834632411295288447445277530645065429750870509793288784398615676568263987879017317201151432766382852945411305269317749985012739462716111596": 3
+        },
         "unserializable-input": {
-          "AnnihilateFermion": 13,
-          "function": 3
+          "AnnihilateFermion": 13
         },
         "unsupported-assertion": {
-          "Compare:IsNot": 3,
-          "Compare:Lt,Lt": 3,
-          "Compare:Lt,LtE": 2,
-          "Compare:LtE,LtE": 9,
           "is:zeta": 1
         }
       },
-      "sourceSites": 7194,
+      "sourceSites": 7208,
       "sourceLines": 7116,
       "testStatuses": {
-        "completed": 542,
-        "marked-slow": 14,
-        "marked-xfail": 8,
-        "optional-dependency": 1
+        "completed": 557,
+        "marked-xfail": 1,
+        "optional-dependency": 1,
+        "test-exception:AssertionError": 4,
+        "test-exception:AttributeError": 1,
+        "test-exception:TypeError": 1
       },
-      "seconds": 141.692,
+      "seconds": 210.073,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.functions.combinatorial.tests.test_comb_factorials": 31.325,
+        "sympy.functions.elementary.tests.test_piecewise": 13.952,
+        "sympy.functions.elementary.tests.test_trigonometric": 73.266,
+        "sympy.functions.special.tests.test_bsplines": 1.147,
+        "sympy.functions.special.tests.test_hyper": 21.09
+      },
       "shards": [
         {
           "file": "functions.json",
-          "cases": 13408,
-          "bytes": 6815798
+          "cases": 14179,
+          "bytes": 7457091
         }
       ],
       "auditFile": "functions.audit.json",
-      "auditBytes": 265233,
+      "auditBytes": 187082,
       "modules": [
         "sympy.functions.combinatorial.tests.test_comb_factorials",
         "sympy.functions.combinatorial.tests.test_comb_numbers",
@@ -1003,56 +1360,69 @@
       ]
     },
     "geometry": {
-      "examined": 1534,
-      "cases": 1144,
+      "examined": 1538,
+      "cases": 1443,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 10,
-        "marked-slow": 310,
-        "non-boolean-assertion": 2,
-        "non-call-expression": 23,
-        "not-exported-api": 2,
-        "private-api": 14,
+        "non-call-expression": 25,
+        "not-exported-api": 21,
+        "private-api": 11,
         "python-runtime-api": 22,
         "stateful-iterator-input": 2,
-        "test-utility": 3,
-        "unsupported-assertion": 2
+        "unsupported-assertion": 4
       },
       "details": {
         "non-call-expression": {
-          "ListComp": 3,
+          "ListComp": 4,
           "private-attribute": 2,
           "str:ListComp": 1,
-          "unbound-name": 17
+          "unbound-name": 18
+        },
+        "not-exported-api": {
+          "builtins.hash": 6,
+          "sympy.geometry.tests.test_ellipse.test_ellipse_geom.<locals>.line_list_close": 3,
+          "sympy.geometry.tests.test_line.feq": 1,
+          "sympy.geometry.tests.test_polygon.feq": 11
+        },
+        "private-api": {
+          "Host representations and storage": 6,
+          "Matrix storage and construction": 2
         },
         "python-runtime-api": {
-          "receiver:list.__contains__": 1,
-          "receiver:str.__contains__": 9,
-          "receiver:str.replace": 12
+          "Collections observing a mathematical result: receiver:list.__contains__": 1,
+          "Printer output: receiver:str.__contains__": 9,
+          "Printer output: receiver:str.replace": 12
         },
         "stateful-iterator-input": {
           "builtin:all": 2
         },
         "unsupported-assertion": {
-          "Compare:LtE,LtE": 2
+          "computed-coordinate-bounds": 4
         }
       },
-      "sourceSites": 1430,
+      "sourceSites": 1432,
       "sourceLines": 1410,
       "testStatuses": {
-        "completed": 113,
-        "marked-slow": 4
+        "completed": 117
       },
-      "seconds": 25.712,
+      "seconds": 54.688,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.geometry.tests.test_curve": 6.163,
+        "sympy.geometry.tests.test_ellipse": 11.233,
+        "sympy.geometry.tests.test_polygon": 24.655
+      },
       "shards": [
         {
           "file": "geometry.json",
-          "cases": 1144,
-          "bytes": 859142
+          "cases": 1443,
+          "bytes": 1067760
         }
       ],
       "auditFile": "geometry.audit.json",
-      "auditBytes": 84051,
+      "auditBytes": 27254,
       "modules": [
         "sympy.geometry.tests.test_curve",
         "sympy.geometry.tests.test_ellipse",
@@ -1069,6 +1439,8 @@
     "holonomic": {
       "examined": 217,
       "cases": 190,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "non-call-expression": 27
       },
@@ -1082,7 +1454,7 @@
       "testStatuses": {
         "completed": 32
       },
-      "seconds": 13.981,
+      "seconds": 15.754,
       "retainedModules": 0,
       "shards": [
         {
@@ -1099,60 +1471,110 @@
       ]
     },
     "integrals": {
-      "examined": 2477,
-      "cases": 1651,
+      "examined": 2497,
+      "cases": 2258,
+      "xfailCases": 1,
+      "referenceFailures": 1,
       "reasons": {
         "Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution": 2,
         "duplicate": 63,
-        "marked-slow": 607,
-        "marked-tooslow": 1,
-        "marked-xfail": 38,
-        "non-boolean-assertion": 2,
-        "non-call-expression": 33,
-        "not-executed": 1,
-        "not-exported-api": 26,
-        "private-api": 11,
-        "python-runtime-api": 27,
-        "test-utility": 10,
-        "unserializable-input": 5
+        "marked-slow": 3,
+        "marked-tooslow": 3,
+        "marked-xfail": 1,
+        "non-call-expression": 34,
+        "not-exported-api": 75,
+        "private-api": 10,
+        "python-runtime-api": 4,
+        "reference-assertion-failed": 33,
+        "test-exception:AssertionError": 2,
+        "test-utility": 1,
+        "unserializable-input": 5,
+        "upstream-skip": 3
       },
       "details": {
+        "marked-slow": {
+          "Meijer integration lookup table": 3
+        },
+        "marked-xfail": {
+          "Confirmed failing reference assertions": 1
+        },
         "non-call-expression": {
           "BoolOp": 1,
-          "Tuple": 2,
-          "private-attribute": 25,
-          "unbound-name": 5
+          "Tuple": 3,
+          "private-attribute": 24,
+          "unbound-name": 6
+        },
+        "not-exported-api": {
+          "builtins.abs": 1,
+          "builtins.map": 1,
+          "math.isclose": 2,
+          "sympy.integrals.laplace.DEBUG_WRAP.<locals>.wrap": 1,
+          "sympy.integrals.tests.test_integrals.NS": 2,
+          "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILT": 42,
+          "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILTF": 4,
+          "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILTS": 9,
+          "sympy.integrals.tests.test_meijerint.test_inflate.<locals>.t": 3,
+          "sympy.integrals.tests.test_meijerint.test_probability.<locals>.E": 3,
+          "sympy.integrals.tests.test_meijerint.test_probability.<locals>.mysimp": 4,
+          "sympy.integrals.tests.test_transforms.test_inverse_mellin_transform.<locals>.simp_pows": 3
+        },
+        "private-api": {
+          "Rewrite and integration machinery": 10
         },
         "python-runtime-api": {
-          "receiver:list.__contains__": 1,
-          "type-introspection": 26
+          "Symbolic head and expression type: private-api": 3,
+          "type-introspection": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 33
+        },
+        "test-exception:AssertionError": {
+          "AssertionError": 2
+        },
+        "test-utility": {
+          "Internal Meijer rewrite oracle": 1
         },
         "unserializable-input": {
           "AlternativeRule": 1,
           "ConstantRule": 2,
           "ConstantTimesRule": 1,
           "Quantity": 1
+        },
+        "upstream-skip": {
+          "Risch takes forever.": 3
         }
       },
-      "sourceSites": 2261,
+      "sourceSites": 2262,
       "sourceLines": 2228,
       "testStatuses": {
-        "completed": 413,
-        "marked-slow": 36,
-        "marked-tooslow": 1,
-        "marked-xfail": 36
+        "completed": 447,
+        "marked-slow": 1,
+        "marked-tooslow": 3,
+        "marked-xfail": 1,
+        "test-exception:AssertionError": 33,
+        "upstream-skip": 1
       },
-      "seconds": 183.971,
+      "seconds": 390.198,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.integrals.tests.test_failing_integrals": 66.224,
+        "sympy.integrals.tests.test_heurisch": 18.027,
+        "sympy.integrals.tests.test_integrals": 109.317,
+        "sympy.integrals.tests.test_intpoly": 5.823,
+        "sympy.integrals.tests.test_laplace": 13.062,
+        "sympy.integrals.tests.test_manual": 75.786,
+        "sympy.integrals.tests.test_meijerint": 54.119,
+        "sympy.integrals.tests.test_transforms": 35.561
+      },
       "shards": [
         {
           "file": "integrals.json",
-          "cases": 1651,
-          "bytes": 1699222
+          "cases": 2258,
+          "bytes": 2499163
         }
       ],
       "auditFile": "integrals.audit.json",
-      "auditBytes": 255428,
+      "auditBytes": 116895,
       "modules": [
         "sympy.integrals.tests.test_deltafunctions",
         "sympy.integrals.tests.test_failing_integrals",
@@ -1176,6 +1598,8 @@
     "liealgebras": {
       "examined": 95,
       "cases": 93,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "non-call-expression": 2
       },
@@ -1189,7 +1613,7 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 0.226,
+      "seconds": 0.378,
       "retainedModules": 0,
       "shards": [
         {
@@ -1216,70 +1640,110 @@
       ]
     },
     "logic": {
-      "examined": 8612,
-      "cases": 7819,
+      "examined": 16076,
+      "cases": 15303,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 618,
-        "marked-xfail": 18,
-        "non-call-expression": 19,
-        "not-executed": 6,
-        "not-exported-api": 23,
+        "non-call-expression": 18,
+        "not-executed": 3,
+        "not-exported-api": 24,
         "private-api": 6,
-        "python-runtime-api": 18,
-        "stateful-iterator-input": 21,
-        "unserializable-input": 42,
-        "unsupported-assertion": 6,
-        "unsupported-raises": 2,
-        "upstream-skip": 14
+        "python-runtime-api": 14,
+        "reference-exception": 1,
+        "stateful-iterator-input": 17,
+        "test-exception:AssertionError": 14,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:UnhandledInput": 2,
+        "unserializable-input": 36,
+        "unsupported-raises": 4,
+        "upstream-skip": 15
       },
       "details": {
         "non-call-expression": {
           "Constant": 4,
           "SetComp": 2,
-          "len:Set": 2,
+          "len:Set": 1,
           "unbound-name": 11
         },
+        "not-executed": {
+          "body of if at line 896 (v.func is And)": 1,
+          "body of if at line 901 (v.func is Or)": 1,
+          "helper callers: test_random_problems (upstream-skip)": 1
+        },
+        "not-exported-api": {
+          "builtins.abs": 2,
+          "builtins.bool": 5,
+          "builtins.hash": 2,
+          "builtins.int": 2,
+          "builtins.len": 1,
+          "sympy.logic.tests.test_boolalg.test_to_int_repr.<locals>.sorted_recursive": 2,
+          "sympy.logic.tests.test_inference.test_minisat22_minimal_satisfiable.<locals>.minisat22_satisfiable": 5,
+          "sympy.logic.tests.test_inference.test_minisat22_satisfiable.<locals>.minisat22_satisfiable": 5
+        },
+        "private-api": {
+          "Solver and logic internals": 6
+        },
         "python-runtime-api": {
-          "receiver:list.__contains__": 1,
-          "receiver:tuple.__getitem__": 6,
-          "type-introspection": 11
+          "Collections observing a mathematical result: LRASolver": 6,
+          "Collections observing a mathematical result: receiver:list.__contains__": 1,
+          "Host scalar/container classes": 2,
+          "Symbolic head and expression type: type-introspection": 1,
+          "Symbolic head and expression type: unbound-name": 4
         },
         "stateful-iterator-input": {
           "builtin:all": 5,
-          "builtin:next": 12,
-          "iterable-argument:find_unit_clause_int_repr": 4
+          "builtin:next": 12
+        },
+        "test-exception:AssertionError": {
+          "AssertionError": 14
+        },
+        "test-exception:NotImplementedError": {
+          "Sorry, as_set has not yet been implemented for multivariate expressions": 1
+        },
+        "test-exception:UnhandledInput": {
+          "Q.ge(y, oo) contains infinity": 2
         },
         "unserializable-input": {
           "Boolean": 3,
           "LRASolver": 13,
           "LRAVariable": 11,
-          "type": 15
+          "type": 9
         },
-        "unsupported-assertion": {
-          "Compare:Eq,Is": 3,
-          "Compare:IsNot": 1,
-          "is:Symbol": 2
+        "unsupported-raises": {
+          "UnaryOp:UAdd": 2,
+          "UnaryOp:USub": 2
+        },
+        "upstream-skip": {
+          "enclosing test test_z3_vs_lra_dpll2": 1,
+          "z3 is not installed": 8,
+          "z3 not installed.": 6
         }
       },
-      "sourceSites": 960,
+      "sourceSites": 963,
       "sourceLines": 944,
       "testStatuses": {
-        "completed": 119,
-        "marked-slow": 1,
-        "marked-xfail": 4,
+        "completed": 120,
+        "test-exception:AssertionError": 2,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:UnhandledInput": 1,
         "upstream-skip": 3
       },
-      "seconds": 38.223,
+      "seconds": 96.894,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.logic.tests.test_boolalg": 95.45
+      },
       "shards": [
         {
           "file": "logic.json",
-          "cases": 7819,
-          "bytes": 9129558
+          "cases": 15303,
+          "bytes": 22735389
         }
       ],
       "auditFile": "logic.audit.json",
-      "auditBytes": 61273,
+      "auditBytes": 60227,
       "modules": [
         "sympy.logic.tests.test_boolalg",
         "sympy.logic.tests.test_dimacs",
@@ -1288,97 +1752,166 @@
       ]
     },
     "matrices": {
-      "examined": 7206,
-      "cases": 5167,
+      "examined": 7223,
+      "cases": 5676,
+      "xfailCases": 2,
+      "referenceFailures": 0,
       "reasons": {
-        "Python test class sympy.matrices.tests.test_commonmatrix.ArithmeticOnlyMatrix requires Python method execution": 36,
-        "Python test class sympy.matrices.tests.test_commonmatrix.CalculusOnlyMatrix requires Python method execution": 5,
-        "Python test class sympy.matrices.tests.test_commonmatrix.OperationsOnlyMatrix requires Python method execution": 47,
-        "Python test class sympy.matrices.tests.test_commonmatrix.PropertiesOnlyMatrix requires Python method execution": 61,
-        "Python test class sympy.matrices.tests.test_commonmatrix.ShapingOnlyMatrix requires Python method execution": 45,
-        "Python test class sympy.matrices.tests.test_commonmatrix.SpecialOnlyMatrix requires Python method execution": 19,
-        "Python test class sympy.matrices.tests.test_commonmatrix.test_non_matmul.<locals>.foo requires Python method execution": 2,
-        "Python test class sympy.matrices.tests.test_matrices.ReductionsOnlyMatrix requires Python method execution": 85,
-        "Python test class sympy.matrices.tests.test_matrices.SubspaceOnlyMatrix requires Python method execution": 11,
+        "Python test class sympy.matrices.tests.test_commonmatrix.PropertiesOnlyMatrix requires Python method execution": 2,
         "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index1 requires Python method execution": 2,
         "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index2 requires Python method execution": 2,
         "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index1 requires Python method execution": 2,
         "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution": 2,
-        "Python test class sympy.matrices.tests.test_matrixbase.test_non_matmul.<locals>.foo requires Python method execution": 2,
         "deprecated-api": 4,
         "duplicate": 827,
-        "marked-slow": 52,
-        "marked-xfail": 15,
-        "non-boolean-assertion": 10,
-        "non-call-expression": 191,
-        "not-executed": 32,
-        "not-exported-api": 140,
+        "non-call-expression": 207,
+        "not-executed": 31,
+        "not-exported-api": 149,
         "optional-dependency": 42,
-        "private-api": 69,
-        "python-runtime-api": 176,
-        "stateful-iterator-input": 81,
-        "unserializable-input": 67,
-        "unsupported-assertion": 8,
+        "private-api": 29,
+        "python-runtime-api": 100,
+        "reference-assertion-failed": 3,
+        "reference-did-not-raise": 2,
+        "reference-exception": 3,
+        "serialization-error": 3,
+        "stateful-iterator-input": 82,
+        "test-exception:Failed": 2,
+        "test-exception:NotImplementedError": 2,
+        "test-exception:TypeError": 1,
+        "test-timeout": 4,
+        "unserializable-input": 41,
+        "unsupported-assertion": 1,
         "unsupported-raises": 4
       },
       "details": {
+        "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index1 requires Python method execution": {
+          "Python numeric/index protocols": 2
+        },
+        "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index2 requires Python method execution": {
+          "Python numeric/index protocols": 2
+        },
+        "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index1 requires Python method execution": {
+          "Python numeric/index protocols": 2
+        },
+        "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution": {
+          "Python numeric/index protocols": 2
+        },
         "non-call-expression": {
           "BoolOp": 2,
           "ListComp": 2,
           "Tuple": 2,
-          "changed-value": 52,
+          "changed-value": 68,
           "private-attribute": 55,
           "unbound-name": 78
         },
+        "not-executed": {
+          "after an earlier return or exception": 2,
+          "else of try at line 208": 6,
+          "else of try at line 247": 5,
+          "else of try at line 824": 6,
+          "else of try at line 863": 5,
+          "else of try at line 98": 6,
+          "unconditional return at line 53": 1
+        },
+        "not-exported-api": {
+          "builtins.abs": 6,
+          "builtins.id": 12,
+          "builtins.len": 4,
+          "builtins.sorted": 2,
+          "builtins.sum": 1,
+          "builtins.type": 104,
+          "sympy.functions.elementary.complexes.adjoint": 10,
+          "sympy.matrices.tests.test_sparse.test_sparse_matrix.<locals>.sparse_eye": 1,
+          "sympy.matrices.tests.test_sparse.test_sparse_matrix.<locals>.sparse_zeros": 1,
+          "sympy.strategies.core.null_safe.<locals>.null_safe_rl": 1,
+          "sympy.testing.matrices.allclose": 7
+        },
+        "optional-dependency": {
+          "NumPy, SciPy sparse and mpmath matrix interchange": 42
+        },
+        "private-api": {
+          "Host representations and storage": 2,
+          "Matrix storage and construction": 25
+        },
         "python-runtime-api": {
-          "default-object-truth": 17,
-          "receiver:Future.result": 2,
-          "receiver:int.__add__": 1,
-          "receiver:int.__gt__": 2,
-          "type-introspection": 154
+          "Collections observing a mathematical result: receiver:int.__add__": 1,
+          "Collections observing a mathematical result: receiver:int.__gt__": 2,
+          "Default object truth": 16,
+          "Host scalar/container classes": 4,
+          "Matrix, tensor and vector result classes: private-api": 1,
+          "Matrix, tensor and vector result classes: type-introspection": 8,
+          "Matrix, tensor and vector result classes: unbound-name": 65,
+          "Predicates and three-valued logic: bound method is_symmetric is never called": 1,
+          "Worker-thread isolation": 2
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 3
+        },
+        "serialization-error": {
+          "TypeError:.replace": 2,
+          "TypeError:.simplify": 1
         },
         "stateful-iterator-input": {
           "builtin:all": 80,
-          "builtin:max": 1
+          "builtin:max": 2
+        },
+        "test-exception:Failed": {
+          "DID NOT RAISE": 2
+        },
+        "test-exception:NotImplementedError": {
+          "noncommutative scalars in MatMul are not supported.": 2
+        },
+        "test-exception:TypeError": {
+          "Mix of Matrix and Scalar symbols": 1
+        },
+        "test-timeout": {
+          "deadline 120s at line 2735": 2,
+          "deadline 120s at line 3415": 2
         },
         "unserializable-input": {
           "AssocOpDispatcher": 4,
-          "DeferredVector": 10,
           "DotProdSimpState": 2,
           "HermitianOperator": 4,
           "Operator": 4,
           "SeededRandom": 12,
           "_MinimalMatrix": 9,
-          "complex": 10,
-          "function": 6,
-          "type": 6
+          "function": 6
         },
         "unsupported-assertion": {
-          "Compare:Eq,In": 1,
-          "Compare:IsNot": 3,
-          "is:MatrixSymbol": 3,
-          "is:SetKind": 1
+          "is not:DomainMatrix": 1
+        },
+        "unsupported-raises": {
+          "assignment:Subscript": 4
         }
       },
-      "sourceSites": 4840,
+      "sourceSites": 4841,
       "sourceLines": 4686,
       "testStatuses": {
-        "completed": 973,
-        "marked-slow": 6,
-        "marked-xfail": 9,
-        "optional-dependency": 12
+        "completed": 977,
+        "optional-dependency": 12,
+        "test-exception:AssertionError": 3,
+        "test-exception:Failed": 2,
+        "test-exception:NotImplementedError": 2,
+        "test-exception:TypeError": 2,
+        "test-timeout": 2
       },
-      "seconds": 102.738,
+      "seconds": 414.255,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.matrices.expressions.tests.test_blockmatrix": 2.595,
+        "sympy.matrices.tests.test_decompositions": 24.59,
+        "sympy.matrices.tests.test_eigen": 42.548,
+        "sympy.matrices.tests.test_matrixbase": 177.73
+      },
       "shards": [
         {
           "file": "matrices.json",
-          "cases": 5167,
-          "bytes": 10545312
+          "cases": 5676,
+          "bytes": 12004024
         }
       ],
       "auditFile": "matrices.audit.json",
-      "auditBytes": 356214,
+      "auditBytes": 233805,
       "modules": [
         "sympy.matrices.expressions.tests.test_adjoint",
         "sympy.matrices.expressions.tests.test_applyfunc",
@@ -1425,84 +1958,98 @@
       ]
     },
     "ntheory": {
-      "examined": 601996,
-      "cases": 65307,
+      "examined": 662169,
+      "cases": 71207,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
-        "duplicate": 10,
-        "marked-slow": 98,
-        "non-call-expression": 1182,
-        "not-exported-api": 454042,
-        "optional-dependency": 4,
-        "private-api": 38929,
-        "python-runtime-api": 42291,
-        "serialization-error": 7,
-        "stateful-iterator-input": 30,
-        "test-timeout": 41,
-        "unserializable-input": 13,
-        "unstable-result-representation": 21,
-        "unsupported-assertion": 21
+        "duplicate": 11,
+        "non-call-expression": 1258,
+        "not-exported-api": 514116,
+        "private-api": 33237,
+        "python-runtime-api": 42290,
+        "stateful-iterator-input": 35,
+        "unserializable-input": 15
       },
       "details": {
         "non-call-expression": {
           "BoolOp": 16,
-          "ListComp": 21,
+          "ListComp": 27,
           "SetComp": 2,
           "len:Attribute": 1,
           "list:Attribute": 1120,
-          "unbound-name": 22
+          "unbound-name": 92
+        },
+        "not-exported-api": {
+          "builtins.len": 72,
+          "builtins.pow": 454036,
+          "builtins.sum": 1,
+          "builtins.type": 4,
+          "sympy.ntheory.tests.test_egyptian_fraction.test_egyptian_fraction.<locals>.test_equality": 1,
+          "sympy.ntheory.tests.test_factor_.multiproduct": 60002
+        },
+        "private-api": {
+          "Group and sieve internals": 11,
+          "Host representations and storage": 6
         },
         "python-runtime-api": {
-          "receiver:array.__getitem__": 1,
-          "receiver:bool.__xor__": 33717,
-          "receiver:defaultdict.__getitem__": 4851,
-          "receiver:int.__gt__": 1,
-          "receiver:int.__lt__": 1,
-          "receiver:int.__mod__": 6,
-          "receiver:int.__sub__": 2,
-          "receiver:list.__contains__": 1375,
-          "receiver:list.__getitem__": 25,
-          "receiver:set.union": 1,
-          "receiver:str.__contains__": 2,
-          "receiver:tuple.__getitem__": 5,
-          "type-introspection": 2304
+          "CPython metadata, numeric ABCs and caches": 2,
+          "Collections observing a mathematical result: private-api": 25,
+          "Collections observing a mathematical result: receiver:bool.__xor__": 33717,
+          "Collections observing a mathematical result: receiver:defaultdict.__getitem__": 4850,
+          "Collections observing a mathematical result: receiver:int.__gt__": 1,
+          "Collections observing a mathematical result: receiver:list.__contains__": 1375,
+          "Collections observing a mathematical result: receiver:list.__getitem__": 1,
+          "Computed scalar or symbolic relation: SievePolynomial": 2,
+          "Computed scalar or symbolic relation: receiver:int.__mod__": 6,
+          "Computed scalar or symbolic relation: receiver:int.__sub__": 2,
+          "Computed scalar or symbolic relation: receiver:set.union": 1,
+          "Host scalar/container classes": 2305,
+          "Printer output: receiver:str.__contains__": 2,
+          "receiver:str.count": 1
         },
         "stateful-iterator-input": {
           "builtin:all": 16,
+          "builtin:any": 1,
           "builtin:dict": 4,
           "builtin:next": 3,
           "builtin:sorted": 1,
+          "builtin:type": 4,
           "iterable-argument:prod": 1,
           "iterable-argument:take": 5
         },
         "unserializable-input": {
           "FactorCache": 7,
-          "SievePolynomial": 6
-        },
-        "unsupported-assertion": {
-          "Compare:Eq,Is": 1,
-          "Compare:IsNot": 4,
-          "Compare:LtE,Lt": 16
+          "Python callback test_factorint.<locals>.<lambda>": 4,
+          "SievePolynomial": 4
         }
       },
-      "sourceSites": 1050,
+      "sourceSites": 1051,
       "sourceLines": 1039,
       "testStatuses": {
-        "completed": 81,
-        "marked-slow": 4,
-        "optional-dependency": 3,
-        "test-timeout": 2
+        "completed": 99
       },
-      "seconds": 308.855,
+      "seconds": 117.908,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.ntheory.tests.test_ecm": 10.138,
+        "sympy.ntheory.tests.test_factor_": 26.632,
+        "sympy.ntheory.tests.test_qs": 3.662
+      },
       "shards": [
         {
-          "file": "ntheory.json",
-          "cases": 65307,
-          "bytes": 24992611
+          "file": "ntheory-001.json",
+          "cases": 67465,
+          "bytes": 24999717
+        },
+        {
+          "file": "ntheory-002.json",
+          "cases": 3742,
+          "bytes": 2882520
         }
       ],
       "auditFile": "ntheory.audit.json",
-      "auditBytes": 89864,
+      "auditBytes": 48781,
       "modules": [
         "sympy.ntheory.tests.test_bbp_pi",
         "sympy.ntheory.tests.test_continued_fraction",
@@ -1522,18 +2069,19 @@
       ]
     },
     "parsing": {
-      "examined": 2112,
-      "cases": 868,
+      "examined": 2163,
+      "cases": 1065,
+      "xfailCases": 9,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 10,
-        "marked-xfail": 3,
         "non-call-expression": 37,
         "not-executed": 1,
-        "not-exported-api": 132,
-        "private-api": 4,
+        "not-exported-api": 39,
         "python-runtime-api": 12,
-        "test-exception:RecursionError": 1,
-        "unserializable-input": 1042,
+        "reference-assertion-failed": 2,
+        "reference-did-not-raise": 1,
+        "unserializable-input": 994,
         "unsupported-raises": 2
       },
       "details": {
@@ -1541,33 +2089,47 @@
           "Constant": 3,
           "unbound-name": 34
         },
+        "not-executed": {
+          "body of try at line 88": 1
+        },
+        "not-exported-api": {
+          "builtins.str": 33,
+          "sympy.parsing.tests.test_mathematica.test_parser_mathematica_exp_alt.<locals>.convert_chain2": 3,
+          "sympy.parsing.tests.test_mathematica.test_parser_mathematica_exp_alt.<locals>.convert_chain3": 3
+        },
         "python-runtime-api": {
-          "receiver:dict.__getitem__": 12
+          "Parser transformation registry": 12
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 2
         },
         "unserializable-input": {
           "_T": 4,
-          "function closure": 74,
+          "function closure": 26,
           "type": 964
+        },
+        "unsupported-raises": {
+          "multiple-statements": 2
         }
       },
       "sourceSites": 294,
       "sourceLines": 286,
       "testStatuses": {
-        "completed": 60,
-        "marked-xfail": 3,
-        "test-exception:RecursionError": 2
+        "completed": 62,
+        "test-exception:AssertionError": 2,
+        "test-exception:Failed": 1
       },
-      "seconds": 19.601,
+      "seconds": 27.428,
       "retainedModules": 0,
       "shards": [
         {
           "file": "parsing.json",
-          "cases": 868,
-          "bytes": 279569
+          "cases": 1065,
+          "bytes": 371264
         }
       ],
       "auditFile": "parsing.audit.json",
-      "auditBytes": 51545,
+      "auditBytes": 18298,
       "modules": [
         "sympy.parsing.tests.test_custom_latex",
         "sympy.parsing.tests.test_implicit_multiplication_application",
@@ -1578,73 +2140,88 @@
       ]
     },
     "plotting": {
-      "examined": 1237,
-      "cases": 423,
+      "examined": 1226,
+      "cases": 837,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
-        "duplicate": 10,
-        "marked-xfail": 2,
-        "non-boolean-assertion": 1,
-        "non-call-expression": 17,
-        "not-executed": 1,
-        "not-exported-api": 218,
-        "optional-dependency": 330,
-        "private-api": 10,
-        "python-runtime-api": 113,
+        "Python test class sympy.plotting.tests.test_plot.DummyBackendNotOk requires Python method execution": 1,
+        "Python test class sympy.plotting.tests.test_plot.DummyBackendOk requires Python method execution": 1,
+        "duplicate": 12,
+        "non-call-expression": 19,
+        "not-exported-api": 222,
+        "optional-dependency": 51,
+        "private-api": 5,
+        "python-runtime-api": 39,
+        "reference-assertion-failed": 2,
         "stateful-iterator-input": 8,
-        "unserializable-input": 102,
-        "unsupported-assertion": 2
+        "unserializable-input": 17,
+        "unsupported-assertion": 12
       },
       "details": {
         "non-call-expression": {
           "BoolOp": 4,
+          "len:Attribute": 2,
           "unbound-name": 13
         },
+        "not-exported-api": {
+          "builtins.callable": 5,
+          "builtins.len": 3,
+          "numpy.all": 15,
+          "numpy.allclose": 159,
+          "numpy.any": 11,
+          "numpy.count_nonzero": 3,
+          "numpy.isclose": 26
+        },
+        "optional-dependency": {
+          "Matplotlib axes, figure or backend lifecycle": 47,
+          "Matplotlib-guarded deprecated setters": 4
+        },
+        "private-api": {
+          "Plot argument preprocessing and vector kind dispatch": 5
+        },
         "python-runtime-api": {
-          "receiver:dict.__getitem__": 8,
-          "receiver:float.__lt__": 4,
-          "receiver:float64.__gt__": 6,
-          "receiver:float64.__lt__": 6,
-          "receiver:int.__gt__": 2,
-          "receiver:ndarray.__getitem__": 10,
-          "receiver:ndarray.any": 13,
-          "receiver:ndarray.shape": 28,
-          "type-introspection": 36
+          "Host scalar/container classes": 19,
+          "Plot series sampling: non-integer sampling index": 4,
+          "Symbolic head and expression type: Vector": 1,
+          "Symbolic head and expression type: private-api": 11,
+          "receiver:int.__lt__": 4
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 2
         },
         "stateful-iterator-input": {
           "builtin:all": 8
         },
         "unserializable-input": {
-          "ContourSeries": 9,
           "ImplicitSeries": 6,
-          "List2DSeries": 22,
-          "ParametricSurfaceSeries": 9,
-          "SurfaceOver2DRangeSeries": 14,
-          "complex": 1,
-          "intervalMembership": 40,
-          "ndarray": 1
+          "MatplotlibBackend": 6,
+          "ndarray": 1,
+          "non-symbolic plot expression": 3,
+          "type": 1
         },
         "unsupported-assertion": {
-          "Compare:Lt,Lt": 2
+          "plot argument assertion has no discriminating comparison": 12
         }
       },
-      "sourceSites": 1128,
+      "sourceSites": 1089,
       "sourceLines": 1033,
       "testStatuses": {
-        "completed": 87,
-        "marked-xfail": 3,
-        "optional-dependency": 32
+        "completed": 115,
+        "optional-dependency": 15,
+        "test-exception:AssertionError": 2
       },
-      "seconds": 5.688,
+      "seconds": 19.108,
       "retainedModules": 0,
       "shards": [
         {
           "file": "plotting.json",
-          "cases": 423,
-          "bytes": 261226
+          "cases": 837,
+          "bytes": 704643
         }
       ],
       "auditFile": "plotting.audit.json",
-      "auditBytes": 151167,
+      "auditBytes": 78534,
       "modules": [
         "sympy.plotting.intervalmath.tests.test_interval_functions",
         "sympy.plotting.intervalmath.tests.test_interval_membership",
@@ -1657,71 +2234,142 @@
       ]
     },
     "polys": {
-      "examined": 37096,
-      "cases": 12960,
+      "examined": 37421,
+      "cases": 14513,
+      "xfailCases": 1,
+      "referenceFailures": 0,
       "reasons": {
-        "Python test class sympy.polys.agca.tests.test_homomorphisms.test_creation.<locals>.dummy requires Python method execution": 2,
-        "Python test class sympy.polys.tests.test_partfrac.test_noncommutative.<locals>.foo requires Python method execution": 1,
-        "Python test class sympy.polys.tests.test_polytools.test_noncommutative.<locals>.foo requires Python method execution": 3,
+        "Python test class sympy.polys.tests.test_partfrac.test_noncommutative_pseudomultivariate.<locals>.foo requires Python method execution": 1,
         "deprecated-api": 2,
-        "duplicate": 6934,
-        "marked-slow": 74,
+        "duplicate": 7127,
+        "marked-slow": 26,
         "marked-tooslow": 2,
-        "marked-xfail": 11,
-        "non-call-expression": 7303,
-        "not-executed": 17,
-        "not-exported-api": 1846,
-        "optional-dependency": 335,
-        "private-api": 223,
-        "python-runtime-api": 7092,
-        "stateful-iterator-input": 83,
-        "test-exception:AttributeError": 26,
+        "non-call-expression": 7313,
+        "not-collected": 13,
+        "not-executed": 14,
+        "not-exported-api": 817,
+        "optional-dependency": 170,
+        "private-api": 171,
+        "python-runtime-api": 7024,
+        "reference-assertion-failed": 1,
+        "reference-exception": 2,
+        "stateful-iterator-input": 76,
+        "test-exception:AttributeError": 3,
+        "test-exception:PolynomialError": 1,
         "test-exception:TypeError": 2,
-        "test-utility": 50,
-        "unserializable-input": 87,
-        "unsupported-assertion": 42,
-        "unsupported-raises": 1
+        "test-utility": 45,
+        "unserializable-input": 72,
+        "unsupported-assertion": 26
       },
       "details": {
+        "marked-slow": {
+          "Root isolation state": 26
+        },
         "non-call-expression": {
           "Compare": 3,
-          "Constant": 1,
-          "ListComp": 15,
+          "ListComp": 20,
           "UnaryOp": 4,
           "changed-value": 50,
           "len:Set": 1,
           "private-attribute": 5,
           "reassigned-name": 9,
           "str:ListComp": 1,
-          "unbound-name": 7214
+          "unbound-name": 7220
+        },
+        "not-executed": {
+          "body of if at line 211 (isinstance(A, DFM) and (not DFM._supports_domain(K)))": 1,
+          "body of if at line 42 (GROUND_TYPES == 'gmpy')": 1,
+          "else of for at line 126": 1,
+          "else of if at line 111 (isinstance(A, SDM))": 1,
+          "else of if at line 274 (typ == 'DFM')": 1,
+          "else of if at line 595 (isinstance(A, (SDM, dict)))": 1,
+          "no test calls helper _check_fflu": 8
+        },
+        "not-exported-api": {
+          "_functools.reduce": 2,
+          "_pickle.loads": 2,
+          "builtins.abs": 5,
+          "builtins.bool": 8,
+          "builtins.dict": 92,
+          "builtins.divmod": 24,
+          "builtins.float": 2,
+          "builtins.frozenset": 1,
+          "builtins.hash": 10,
+          "builtins.int": 6,
+          "builtins.set": 1,
+          "builtins.sorted": 15,
+          "builtins.sum": 1,
+          "builtins.tuple": 144,
+          "builtins.type": 432,
+          "sympy.polys.matrices.tests.test_domainmatrix.test_DomainMatrix_setitem.<locals>.setitem": 2,
+          "sympy.polys.matrices.tests.test_rref._to_DM": 36,
+          "sympy.polys.matrices.tests.test_xxm._DMQ": 2,
+          "sympy.polys.tests.test_partfrac.test_apart_list.<locals>.dummy_eq": 3,
+          "sympy.polys.tests.test_polyroots._check": 7,
+          "sympy.polys.tests.test_polytools._epsilon_eq": 1,
+          "sympy.polys.tests.test_polytools._strict_eq": 3,
+          "sympy.polys.tests.test_rootoftools.test__imag_count.<locals>.imag_count": 17,
+          "sympy.polys.tests.test_rootoftools.test_pure_key_dict.<locals>.dont": 1
+        },
+        "optional-dependency": {
+          "FLINT-dependent modular ordering": 104,
+          "FLINT-selected DomainMatrix storage": 28,
+          "FLINT/GMPY storage, conversion and repr": 34,
+          "GMPY/FLINT implementation repr": 4
+        },
+        "private-api": {
+          "Canonicalization machinery": 45,
+          "Coefficient-preserving construction": 14,
+          "Equation recognition and solver bookkeeping": 3,
+          "Generator ordering": 39,
+          "Polynomial algorithm intermediates": 54
         },
         "python-runtime-api": {
-          "default-object-truth": 48,
+          "Collections observing a mathematical result: AlgIntPowers": 8,
+          "Collections observing a mathematical result: builtin:all": 8,
+          "Collections observing a mathematical result: receiver:list.__mul__": 1,
+          "Computed scalar or symbolic relation: receiver:int.__add__": 1,
+          "Computed scalar or symbolic relation: receiver:int.__eq__": 4,
+          "Computed scalar or symbolic relation: receiver:int.__mod__": 1,
+          "Computed scalar or symbolic relation: receiver:int.__mul__": 2,
+          "Computed scalar or symbolic relation: receiver:int.__ne__": 3,
+          "Computed scalar or symbolic relation: receiver:int.__sub__": 1,
+          "Computed scalar or symbolic relation: receiver:tuple.__getitem__": 3,
+          "Domain, set and distribution classes: not-collected": 1,
+          "Domain, set and distribution classes: unbound-name": 4,
+          "Host scalar/container classes": 3,
+          "Predicates and three-valued logic: bound method is_diagonal is never called": 24,
+          "Predicates and three-valued logic: bound method is_upper is never called": 24,
+          "Predicates and three-valued logic: receiver:list.__eq__": 1,
+          "Predicates and three-valued logic: receiver:list.__ne__": 1,
+          "Printer output: receiver:set.__contains__": 1,
           "receiver:float.__lt__": 9,
-          "receiver:int.__add__": 1,
-          "receiver:int.__eq__": 4,
-          "receiver:int.__mod__": 1,
-          "receiver:int.__mul__": 2,
-          "receiver:int.__ne__": 3,
-          "receiver:int.__sub__": 1,
-          "receiver:list.__eq__": 1,
-          "receiver:list.__getitem__": 14,
-          "receiver:list.__mul__": 1,
-          "receiver:list.__ne__": 1,
-          "receiver:set.__contains__": 1,
-          "receiver:tuple.__getitem__": 17,
-          "receiver:tuple.__gt__": 19,
-          "receiver:tuple.__lt__": 20,
-          "type-introspection": 6949
+          "receiver:tuple.__getitem__": 7,
+          "type-introspection": 6917
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 1
         },
         "stateful-iterator-input": {
-          "builtin:all": 47,
+          "builtin:all": 40,
           "builtin:any": 4,
           "builtin:next": 3,
           "builtin:sorted": 4,
           "builtin:sum": 4,
           "iterable-argument:.dmp_zz_wang_lead_coeffs": 1,
           "iterable-argument:prod": 20
+        },
+        "test-exception:AttributeError": {
+          "'int' object has no attribute 'ring'": 3
+        },
+        "test-exception:PolynomialError": {
+          "CRootOf(x**3 + x + 3, 0) contains an element of the set of generators.": 1
+        },
+        "test-exception:TypeError": {
+          "can't multiply sequence by non-int of type 'list'": 2
+        },
+        "test-utility": {
+          "Approximate geometry, integrals and solutions: paired entries of five matrix inversions require their individual producers": 45
         },
         "unserializable-input": {
           "AlgIntPowers": 13,
@@ -1730,25 +2378,13 @@
           "Module": 6,
           "ModuleEndomorphism": 1,
           "ProductOrder": 7,
-          "QuotientRingElement": 13,
           "RealInterval": 7,
-          "function": 5,
+          "function": 4,
           "function closure": 30,
-          "method": 2,
-          "type": 1
+          "method": 2
         },
         "unsupported-assertion": {
-          "Compare:Gt,Gt,Gt": 2,
-          "Compare:Gt,Gt,Gt,Gt": 1,
-          "Compare:GtE,GtE,GtE": 2,
-          "Compare:GtE,GtE,GtE,GtE": 1,
-          "Compare:Is,Is": 2,
-          "Compare:IsNot": 1,
-          "Compare:Lt,Lt": 2,
-          "Compare:Lt,Lt,Lt": 2,
-          "Compare:Lt,Lt,Lt,Lt": 1,
-          "Compare:LtE,LtE,LtE": 2,
-          "Compare:LtE,LtE,LtE,LtE": 1,
+          "is not:DomainMatrix": 1,
           "is:FreeModulePolyRing": 1,
           "is:MonogenicFiniteExtension": 1,
           "is:PowerBasis": 1,
@@ -1758,29 +2394,37 @@
           "is:float": 16
         }
       },
-      "sourceSites": 10731,
+      "sourceSites": 10732,
       "sourceLines": 10205,
       "testStatuses": {
-        "completed": 2206,
-        "marked-slow": 6,
+        "completed": 2241,
         "marked-tooslow": 2,
-        "marked-xfail": 4,
-        "optional-dependency": 22,
-        "test-exception:AttributeError": 2,
+        "not-collected": 1,
+        "optional-dependency": 3,
+        "test-exception:AssertionError": 1,
+        "test-exception:AttributeError": 1,
+        "test-exception:PolynomialError": 1,
         "test-exception:TypeError": 1,
         "upstream-skip": 62
       },
-      "seconds": 147.768,
+      "seconds": 177.495,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.polys.tests.test_groebnertools": 5.259,
+        "sympy.polys.tests.test_polyroots": 15.13,
+        "sympy.polys.tests.test_ring_series": 9.105,
+        "sympy.polys.tests.test_rootoftools": 20.668,
+        "sympy.polys.numberfields.tests.test_minpoly": 24.328
+      },
       "shards": [
         {
           "file": "polys.json",
-          "cases": 12960,
-          "bytes": 12810564
+          "cases": 14513,
+          "bytes": 15652398
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 611232,
+      "auditBytes": 478003,
       "modules": [
         "sympy.polys.agca.tests.test_extensions",
         "sympy.polys.agca.tests.test_homomorphisms",
@@ -1853,56 +2497,91 @@
       ]
     },
     "printing": {
-      "examined": 4759,
-      "cases": 3754,
+      "examined": 4760,
+      "cases": 4088,
+      "xfailCases": 2,
+      "referenceFailures": 2,
       "reasons": {
         "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution": 1,
         "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution": 1,
         "Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution": 2,
         "Python test class sympy.printing.tests.test_latex.test_print_basic.<locals>.UnimplementedExpr requires Python method execution": 3,
         "Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution": 1,
-        "Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass1 requires Python method execution": 4,
-        "Python test class sympy.printing.tests.test_str.test_Mul.<locals>.CustomClass2 requires Python method execution": 2,
-        "duplicate": 371,
-        "marked-xfail": 8,
-        "non-call-expression": 10,
+        "duplicate": 382,
+        "marked-xfail": 2,
+        "non-call-expression": 96,
         "not-executed": 9,
-        "not-exported-api": 115,
+        "not-exported-api": 18,
         "optional-dependency": 5,
-        "private-api": 3,
-        "python-runtime-api": 273,
-        "reference-exception": 1,
-        "serialization-error": 8,
+        "python-runtime-api": 17,
+        "reference-assertion-failed": 1,
         "stateful-iterator-input": 9,
-        "test-timeout": 4,
-        "unserializable-input": 175
+        "test-exception:AttributeError": 1,
+        "test-exception:TypeError": 2,
+        "unserializable-input": 122
       },
       "details": {
+        "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution": {
+          "Host printer and repr fixtures": 1
+        },
+        "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution": {
+          "Host printer and repr fixtures": 1
+        },
+        "Python test class sympy.printing.tests.test_latex.test_emptyPrinter.<locals>.MyObject requires Python method execution": {
+          "Host printer and repr fixtures": 2
+        },
+        "Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution": {
+          "Host printer and repr fixtures": 1
+        },
+        "marked-xfail": {
+          "Python structural equality produces False before latex is called; the operand is not an equation": 2
+        },
         "non-call-expression": {
+          "Call": 85,
           "ListComp": 1,
           "str:Dict": 1,
           "str:List": 3,
           "str:Tuple": 3,
-          "unbound-name": 2
+          "unbound-name": 3
+        },
+        "not-executed": {
+          "body of if at line 698 (nodes[0].nodeName == 'mn')": 2,
+          "body of if at line 84 (nodes[1].nodeName == 'cn')": 2,
+          "early return if matchpy is None": 5
+        },
+        "not-exported-api": {
+          "_pickle.loads": 1,
+          "builtins.repr": 2,
+          "builtins.sorted": 2,
+          "builtins.str": 11,
+          "sympy.core.function.f": 1,
+          "sympy.printing.pretty.tests.test_pretty.pretty": 1
+        },
+        "optional-dependency": {
+          "GMPY/FLINT implementation repr": 5
         },
         "python-runtime-api": {
-          "default-object-truth": 1,
-          "receiver:Element.childNodes": 15,
-          "receiver:Element.hasChildNodes": 1,
-          "receiver:Element.nodeName": 227,
-          "receiver:Element.nodeValue": 1,
-          "receiver:Element.toxml": 3,
-          "receiver:Parameter.default": 3,
-          "receiver:int.__gt__": 8,
-          "receiver:list.__contains__": 3,
-          "receiver:set.__sub__": 1,
-          "receiver:str.__contains__": 6,
-          "receiver:str.find": 2,
-          "receiver:tuple.__contains__": 2
+          "CPython metadata, numeric ABCs and caches": 3,
+          "Printer output: default-object-truth": 1,
+          "Printer output: receiver:list.__contains__": 1,
+          "Printer output: receiver:set.__sub__": 1,
+          "Printer output: receiver:str.__contains__": 6,
+          "Printer output: receiver:str.find": 2,
+          "Printer output: receiver:tuple.__contains__": 2,
+          "minidom object properties": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 1
         },
         "stateful-iterator-input": {
           "builtin:all": 8,
           "iterator-receiver": 1
+        },
+        "test-exception:AttributeError": {
+          "'Cross' object has no attribute '_components'": 1
+        },
+        "test-exception:TypeError": {
+          "Cannot represent derivative of <class 'sympy.core.function.UndefinedFunction'>": 2
         },
         "unserializable-input": {
           "AddAugmentedAssignment": 2,
@@ -1915,23 +2594,19 @@
           "HBar": 3,
           "HilbertSpace": 1,
           "MIMOFeedback": 4,
-          "MIMOParallel": 8,
-          "MIMOSeries": 4,
+          "MIMOParallel": 6,
+          "MIMOSeries": 3,
           "ModAugmentedAssignment": 2,
           "MulAugmentedAssignment": 2,
           "Operator": 1,
           "Parallel": 6,
           "Prefix": 2,
           "Quantity": 17,
-          "QuotientRingElement": 3,
           "Series": 8,
-          "SingletonRegistry": 32,
           "StateSpace": 3,
           "SubAugmentedAssignment": 2,
-          "SymmetricDifference": 12,
           "TableForm": 7,
           "TensorProduct": 3,
-          "Tr": 3,
           "TransferFunction": 15,
           "TransferFunctionMatrix": 11,
           "Vector": 1,
@@ -1941,23 +2616,23 @@
       "sourceSites": 4121,
       "sourceLines": 4068,
       "testStatuses": {
-        "completed": 613,
-        "marked-xfail": 5,
+        "completed": 618,
         "optional-dependency": 2,
-        "test-exception:NameError": 1,
-        "test-timeout": 2
+        "test-exception:AssertionError": 1,
+        "test-exception:AttributeError": 1,
+        "test-exception:TypeError": 1
       },
-      "seconds": 261.397,
+      "seconds": 11.976,
       "retainedModules": 0,
       "shards": [
         {
           "file": "printing.json",
-          "cases": 3754,
-          "bytes": 2195414
+          "cases": 4088,
+          "bytes": 2383750
         }
       ],
       "auditFile": "printing.audit.json",
-      "auditBytes": 293024,
+      "auditBytes": 214456,
       "modules": [
         "sympy.printing.pretty.tests.test_pretty",
         "sympy.printing.tests.test_conventions",
@@ -1972,64 +2647,104 @@
       ]
     },
     "series": {
-      "examined": 2035,
-      "cases": 1766,
+      "examined": 2036,
+      "cases": 1894,
+      "xfailCases": 1,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 6,
-        "marked-slow": 71,
-        "marked-xfail": 22,
+        "marked-xfail": 1,
         "non-call-expression": 23,
         "not-executed": 2,
-        "not-exported-api": 36,
-        "private-api": 11,
-        "python-runtime-api": 24,
+        "not-exported-api": 10,
+        "python-runtime-api": 9,
+        "reference-assertion-failed": 7,
+        "reference-did-not-raise": 1,
+        "reference-exception": 1,
         "stateful-iterator-input": 25,
-        "unserializable-input": 44,
-        "unsupported-assertion": 1,
-        "upstream-skip": 4
+        "test-exception:AssertionError": 6,
+        "test-exception:Failed": 2,
+        "test-exception:TypeError": 2,
+        "unserializable-input": 42,
+        "upstream-skip": 5
       },
       "details": {
+        "marked-xfail": {
+          "Incorrect pole: at a=n=1 the integrand is analytic at I*pi": 1
+        },
         "non-call-expression": {
           "ListComp": 3,
           "unbound-name": 20
         },
+        "not-executed": {
+          "else of if at line 461 (0)": 1,
+          "else of if at line 497 (0)": 1
+        },
+        "not-exported-api": {
+          "builtins.round": 3,
+          "itertools.product": 2,
+          "sympy.series.tests.test_gruntz.mrewrite": 5
+        },
         "python-runtime-api": {
-          "type-introspection": 24
+          "Symbolic head and expression type: FormalPowerSeriesCompose": 2,
+          "Symbolic head and expression type: FormalPowerSeriesInverse": 1,
+          "Symbolic head and expression type: FormalPowerSeriesProduct": 2,
+          "Symbolic head and expression type: sympy.series.tests.test_fourier._get_examples": 1,
+          "Symbolic head and expression type: type-introspection": 3
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 7
         },
         "stateful-iterator-input": {
           "builtin:next": 25
         },
+        "test-exception:AssertionError": {
+          "AssertionError": 6
+        },
+        "test-exception:Failed": {
+          "DID NOT RAISE": 2
+        },
+        "test-exception:TypeError": {
+          "'ConditionSet' object is not iterable": 2
+        },
         "unserializable-input": {
           "FiniteFourierSeries": 8,
+          "FormalPowerSeries": 2,
           "FormalPowerSeriesCompose": 13,
           "FormalPowerSeriesInverse": 11,
-          "FormalPowerSeriesProduct": 8,
-          "FourierSeries": 2,
-          "SingletonRegistry": 2
+          "FormalPowerSeriesProduct": 8
         },
-        "unsupported-assertion": {
-          "Compare:Eq,Is": 1
+        "upstream-skip": {
+          "slow": 5
         }
       },
-      "sourceSites": 1968,
+      "sourceSites": 1969,
       "sourceLines": 1960,
       "testStatuses": {
-        "completed": 470,
-        "marked-slow": 5,
-        "marked-xfail": 12,
-        "upstream-skip": 2
+        "completed": 475,
+        "marked-xfail": 1,
+        "test-exception:AssertionError": 7,
+        "test-exception:Failed": 1,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:TypeError": 1,
+        "upstream-skip": 3
       },
-      "seconds": 110.625,
+      "seconds": 145.597,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.series.tests.test_formal": 32.422,
+        "sympy.series.tests.test_gruntz": 15.731,
+        "sympy.series.tests.test_sequences": 5.864
+      },
       "shards": [
         {
           "file": "series.json",
-          "cases": 1766,
-          "bytes": 1305061
+          "cases": 1894,
+          "bytes": 1521865
         }
       ],
       "auditFile": "series.audit.json",
-      "auditBytes": 110464,
+      "auditBytes": 84050,
       "modules": [
         "sympy.series.tests.test_approximants",
         "sympy.series.tests.test_aseries",
@@ -2050,19 +2765,20 @@
     },
     "sets": {
       "examined": 6469,
-      "cases": 2113,
+      "cases": 2190,
+      "xfailCases": 13,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 1457,
-        "marked-xfail": 21,
-        "non-boolean-assertion": 2,
         "non-call-expression": 7,
-        "not-executed": 2,
         "not-exported-api": 784,
-        "private-api": 14,
-        "python-runtime-api": 1976,
+        "private-api": 6,
+        "python-runtime-api": 1974,
+        "reference-assertion-failed": 6,
+        "reference-exception": 1,
         "stateful-iterator-input": 38,
-        "unserializable-input": 21,
-        "unsupported-assertion": 34
+        "test-exception:AssertionError": 1,
+        "unserializable-input": 5
       },
       "details": {
         "non-call-expression": {
@@ -2071,12 +2787,37 @@
           "private-attribute": 1,
           "unbound-name": 1
         },
+        "not-exported-api": {
+          "builtins.bool": 8,
+          "builtins.iter": 1,
+          "builtins.len": 5,
+          "builtins.list": 1,
+          "builtins.type": 1,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@358": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@359": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@360": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@361": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@362": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@363": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@364": 96,
+          "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@365": 96
+        },
+        "private-api": {
+          "Solver and logic internals": 2,
+          "is not:Integer": 2
+        },
         "python-runtime-api": {
+          "Computed scalar or symbolic relation: object": 7,
+          "Computed scalar or symbolic relation: receiver:set.__pow__": 1,
+          "Domain, set and distribution classes: unbound-name": 2,
+          "Host scalar/container classes": 1,
+          "Printer output: receiver:tuple.__contains__": 1,
           "collection-conversion": 1,
           "receiver:list.__eq__": 1960,
-          "receiver:set.__pow__": 2,
-          "receiver:tuple.__contains__": 1,
-          "type-introspection": 12
+          "receiver:set.__pow__": 1
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 6
         },
         "stateful-iterator-input": {
           "builtin:all": 14,
@@ -2085,36 +2826,32 @@
           "iterable-argument:Intersection": 1,
           "iterable-argument:Union": 1
         },
+        "test-exception:AssertionError": {
+          "AssertionError": 1
+        },
         "unserializable-input": {
           "Set": 3,
-          "SingletonRegistry": 6,
-          "SymmetricDifference": 3,
-          "function closure": 1,
-          "object": 7,
-          "range with more items than are written out": 1
-        },
-        "unsupported-assertion": {
-          "Compare:IsNot": 3,
-          "is:SetKind": 31
+          "native range coercion": 2
         }
       },
       "sourceSites": 1794,
       "sourceLines": 1768,
       "testStatuses": {
-        "completed": 216,
-        "marked-xfail": 8
+        "completed": 217,
+        "test-exception:AssertionError": 6,
+        "test-exception:TypeError": 1
       },
-      "seconds": 13.025,
+      "seconds": 9.333,
       "retainedModules": 0,
       "shards": [
         {
           "file": "sets.json",
-          "cases": 2113,
-          "bytes": 1104851
+          "cases": 2190,
+          "bytes": 1144243
         }
       ],
       "auditFile": "sets.audit.json",
-      "auditBytes": 62555,
+      "auditBytes": 50610,
       "modules": [
         "sympy.sets.tests.test_conditionset",
         "sympy.sets.tests.test_contains",
@@ -2126,39 +2863,67 @@
       ]
     },
     "simplify": {
-      "examined": 2292,
-      "cases": 1556,
+      "examined": 3840,
+      "cases": 1651,
+      "xfailCases": 1,
+      "referenceFailures": 0,
       "reasons": {
-        "Python test class sympy.simplify.tests.test_simplify.test_polymorphism.<locals>.A requires Python method execution": 1,
         "duplicate": 76,
-        "marked-slow": 103,
         "marked-tooslow": 1,
-        "marked-xfail": 101,
-        "non-boolean-assertion": 4,
+        "marked-xfail": 1,
+        "non-boolean-assertion": 1,
         "non-call-expression": 47,
-        "not-executed": 3,
-        "not-exported-api": 154,
-        "private-api": 58,
-        "python-runtime-api": 35,
-        "serialization-error": 1,
+        "not-executed": 2,
+        "not-exported-api": 1768,
+        "private-api": 48,
+        "python-runtime-api": 18,
+        "reference-assertion-failed": 17,
         "stateful-iterator-input": 83,
-        "test-utility": 64,
-        "unsupported-assertion": 5
+        "test-exception:AssertionError": 82,
+        "test-exception:TypeError": 2,
+        "test-timeout": 1,
+        "test-utility": 40,
+        "unserializable-input": 2
       },
       "details": {
+        "marked-xfail": {
+          "Confirmed failing reference assertions": 1
+        },
+        "non-boolean-assertion": {
+          "unported-callback:cse_release_variables": 1
+        },
         "non-call-expression": {
           "BoolOp": 32,
           "ListComp": 6,
           "private-attribute": 2,
           "unbound-name": 7
         },
+        "not-executed": {
+          "body of if at line 554 (ue == -xp1)": 1,
+          "else of if at line 554 (ue == -xp1)": 1
+        },
+        "not-exported-api": {
+          "builtins.list": 70,
+          "sympy.simplify.fu.hyper_as_trig.<locals>.<lambda>": 2,
+          "sympy.simplify.tests.test_hyperexpand.can_do": 1659,
+          "sympy.simplify.tests.test_hyperexpand.can_do_meijer": 22,
+          "sympy.simplify.tests.test_hyperexpand.test_meijerg_confluence.<locals>.t": 7,
+          "sympy.simplify.tests.test_hyperexpand.test_meijerg_confluence.<locals>.u": 4,
+          "sympy.simplify.tests.test_trigsimp.test_exptrigsimp.<locals>.valid": 4
+        },
+        "private-api": {
+          "Fu rule intermediates": 12,
+          "Rewrite and integration machinery": 36
+        },
         "python-runtime-api": {
-          "default-object-truth": 2,
-          "receiver:int.__ge__": 1,
-          "receiver:int.__gt__": 3,
-          "receiver:int.__le__": 7,
-          "receiver:int.__lt__": 1,
-          "type-introspection": 21
+          "Collections observing a mathematical result: receiver:int.__ge__": 1,
+          "Collections observing a mathematical result: receiver:int.__lt__": 1,
+          "Default object truth": 2,
+          "Host scalar/container classes": 9,
+          "type-introspection": 5
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 17
         },
         "stateful-iterator-input": {
           "builtin:all": 5,
@@ -2166,29 +2931,54 @@
           "iterable-argument:cse": 1,
           "iterable-argument:islice": 3
         },
-        "unsupported-assertion": {
-          "Compare:IsNot": 5
+        "test-exception:AssertionError": {
+          "AssertionError": 81,
+          "enclosing test test_issue_11577": 1
+        },
+        "test-exception:TypeError": {
+          "list indices must be integers or slices, not NoneType": 2
+        },
+        "test-timeout": {
+          "deadline 120s at line 934": 1
+        },
+        "test-utility": {
+          "Hypergeometric operators and plans: formula table, solver or geometry intermediate requires its producer": 20,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerShiftA": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerShiftB": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerShiftC": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerShiftD": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerUnShiftA": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerUnShiftB": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerUnShiftC": 1,
+          "Hypergeometric operators and plans: unported callable sympy.simplify.hyperexpand.MeijerUnShiftD": 1
+        },
+        "unserializable-input": {
+          "type": 2
         }
       },
       "sourceSites": 1878,
       "sourceLines": 1852,
       "testStatuses": {
-        "completed": 303,
-        "marked-slow": 14,
+        "completed": 315,
         "marked-tooslow": 1,
-        "marked-xfail": 17
+        "test-exception:AssertionError": 17,
+        "test-exception:TypeError": 1,
+        "test-timeout": 1
       },
-      "seconds": 44.374,
+      "seconds": 258.563,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.simplify.tests.test_hyperexpand": 108.988
+      },
       "shards": [
         {
           "file": "simplify.json",
-          "cases": 1556,
-          "bytes": 1249117
+          "cases": 1651,
+          "bytes": 1376930
         }
       ],
       "auditFile": "simplify.audit.json",
-      "auditBytes": 142353,
+      "auditBytes": 143809,
       "modules": [
         "sympy.simplify.tests.test_combsimp",
         "sympy.simplify.tests.test_cse",
@@ -2208,85 +2998,155 @@
       ]
     },
     "solvers": {
-      "examined": 8519,
-      "cases": 4716,
+      "examined": 8569,
+      "cases": 5489,
+      "xfailCases": 3,
+      "referenceFailures": 3,
       "reasons": {
-        "duplicate": 68,
-        "marked-skip": 5,
-        "marked-slow": 427,
+        "duplicate": 98,
+        "marked-skip": 2,
         "marked-tooslow": 5,
-        "marked-xfail": 79,
-        "non-boolean-assertion": 11,
-        "non-call-expression": 158,
-        "not-executed": 11,
-        "not-exported-api": 321,
-        "private-api": 391,
-        "python-runtime-api": 142,
-        "stateful-iterator-input": 2150,
-        "test-timeout": 11,
-        "test-utility": 14,
-        "unserializable-input": 8,
+        "marked-xfail": 2,
+        "non-call-expression": 160,
+        "not-collected": 3,
+        "not-executed": 4,
+        "not-exported-api": 141,
+        "private-api": 345,
+        "python-runtime-api": 88,
+        "reference-assertion-failed": 19,
+        "reference-exception": 4,
+        "stateful-iterator-input": 2153,
+        "test-exception:AssertionError": 41,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:ValueError": 3,
+        "test-utility": 2,
+        "unserializable-input": 7,
         "upstream-skip": 2
       },
       "details": {
+        "marked-xfail": {
+          "Confirmed failing reference assertions": 1,
+          "The LambertW argument is below -1/e, so the claimed real solution is nonreal": 1
+        },
         "non-call-expression": {
-          "BoolOp": 30,
+          "BoolOp": 31,
           "IfExp": 1,
           "List": 3,
-          "ListComp": 11,
+          "ListComp": 13,
           "SetComp": 6,
           "Tuple": 1,
-          "UnaryOp": 2,
           "changed-value": 3,
           "len:ListComp": 1,
+          "tuple:GeneratorExp": 1,
           "unbound-name": 100
         },
+        "not-executed": {
+          "else of for at line 1353": 1,
+          "helper callers: test_linear_3eq_order1_type4_long_dsolve_slow_xfail (marked-tooslow), test_linear_3eq_order1_type4_long_dsolve_dotprodsimp (marked-tooslow), test_linear_3eq_order1_type4_long_check (marked-tooslow)": 2,
+          "no test calls helper find_riccati_ode": 1
+        },
+        "not-exported-api": {
+          "builtins.bool": 45,
+          "builtins.len": 3,
+          "builtins.map": 1,
+          "builtins.max": 2,
+          "builtins.sorted": 3,
+          "builtins.type": 4,
+          "sympy.solvers.diophantine.tests.test_diophantine.is_normal_transformation_ok": 10,
+          "sympy.solvers.diophantine.tests.test_diophantine.is_pell_transformation_ok": 8,
+          "sympy.solvers.diophantine.tests.test_diophantine.test_fail_holzer.<locals>.eq": 2,
+          "sympy.solvers.ode.tests.test_single.test_nth_order_reducible.<locals>.F": 6,
+          "sympy.solvers.tests.test_solvers.test_unrad1.<locals>.check": 45,
+          "sympy.solvers.tests.test_solveset.dumeq": 12
+        },
+        "private-api": {
+          "Equation recognition and solver bookkeeping": 204,
+          "ODE algorithm selection and coefficient data": 92,
+          "Simplex tableaux and dispatch": 8,
+          "Solver and logic internals": 14
+        },
         "python-runtime-api": {
-          "receiver:int.__add__": 92,
-          "receiver:int.__ge__": 16,
-          "receiver:int.__le__": 2,
+          "Collections observing a mathematical result: receiver:int.__ge__": 1,
+          "Collections observing a mathematical result: receiver:int.__le__": 2,
+          "Collections observing a mathematical result: receiver:tuple.__contains__": 7,
+          "Computed scalar or symbolic relation: receiver:int.__add__": 58,
+          "Host scalar/container classes": 1,
+          "receiver:int.__add__": 9,
           "receiver:int.__pow__": 1,
-          "receiver:list.__getitem__": 16,
-          "receiver:tuple.__contains__": 7,
-          "type-introspection": 8
+          "receiver:str.__getitem__": 1,
+          "receiver:tuple.__contains__": 8
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 19
         },
         "stateful-iterator-input": {
-          "builtin:all": 1087,
+          "builtin:all": 1090,
           "builtin:any": 2,
           "builtin:next": 58,
           "builtin:sum": 1001,
           "iterable-argument:linsolve": 2
         },
+        "test-exception:AssertionError": {
+          "AssertionError": 41
+        },
+        "test-exception:NotImplementedError": {
+          "multiple generators [x, sin(x)]": 1
+        },
+        "test-exception:ValueError": {
+          "Could not find root within given tolerance. (10000.0 > 2.16840434497100886801e-19)": 2,
+          "Heuristic not recognized: sum_function": 1
+        },
+        "test-utility": {
+          "Approximate geometry, integrals and solutions: unported callable sympy.core.singleton.": 1,
+          "Approximate geometry, integrals and solutions: unported callable sympy.sets.sets.Interval": 1
+        },
         "unserializable-input": {
           "BinaryQuadratic": 2,
           "GeneralPythagorean": 1,
           "Prefix": 1,
-          "Quantity": 3,
-          "complex": 1
+          "Quantity": 3
+        },
+        "upstream-skip": {
+          "This test is too slow": 2
         }
       },
       "sourceSites": 3740,
       "sourceLines": 3696,
       "testStatuses": {
-        "completed": 542,
-        "marked-skip": 4,
-        "marked-slow": 53,
+        "completed": 595,
+        "marked-skip": 2,
         "marked-tooslow": 6,
-        "marked-xfail": 31,
+        "marked-xfail": 1,
+        "not-collected": 2,
+        "test-exception:AssertionError": 22,
+        "test-exception:KeyError": 2,
+        "test-exception:NotImplementedError": 3,
+        "test-exception:TypeError": 1,
+        "test-exception:ValueError": 2,
         "test-timeout": 1,
         "upstream-skip": 1
       },
-      "seconds": 415.272,
+      "seconds": 1265.612,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.solvers.diophantine.tests.test_diophantine": 15.292,
+        "sympy.solvers.ode.tests.test_ode": 33.2,
+        "sympy.solvers.ode.tests.test_single": 607.558,
+        "sympy.solvers.ode.tests.test_subscheck": 8.847,
+        "sympy.solvers.ode.tests.test_systems": 155.309,
+        "sympy.solvers.tests.test_recurr": 18.894,
+        "sympy.solvers.tests.test_solvers": 197.364,
+        "sympy.solvers.tests.test_solveset": 155.411
+      },
       "shards": [
         {
           "file": "solvers.json",
-          "cases": 4716,
-          "bytes": 3945264
+          "cases": 5489,
+          "bytes": 5391071
         }
       ],
       "auditFile": "solvers.audit.json",
-      "auditBytes": 377090,
+      "auditBytes": 245199,
       "modules": [
         "sympy.solvers.diophantine.tests.test_diophantine",
         "sympy.solvers.ode.tests.test_lie_group",
@@ -2308,55 +3168,84 @@
       ]
     },
     "stats": {
-      "examined": 2401,
-      "cases": 2056,
+      "examined": 2515,
+      "cases": 2211,
+      "xfailCases": 1,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 29,
-        "marked-slow": 46,
-        "marked-xfail": 7,
-        "non-call-expression": 25,
-        "not-executed": 4,
-        "not-exported-api": 53,
-        "optional-dependency": 48,
-        "python-runtime-api": 55,
+        "non-call-expression": 26,
+        "not-executed": 2,
+        "not-exported-api": 135,
+        "optional-dependency": 75,
+        "python-runtime-api": 12,
+        "reference-exception": 2,
         "stateful-iterator-input": 18,
-        "test-utility": 56,
+        "test-exception:RecursionError": 1,
         "upstream-skip": 4
       },
       "details": {
         "non-call-expression": {
           "BoolOp": 5,
-          "unbound-name": 20
+          "unbound-name": 21
+        },
+        "not-executed": {
+          "body of for at line 433": 1,
+          "body of if at line 428 (imported_lib)": 1
+        },
+        "not-exported-api": {
+          "builtins.abs": 82,
+          "builtins.dict": 3,
+          "builtins.sum": 40,
+          "builtins.type": 3,
+          "sympy.stats.rv.sample_stochastic_process": 1,
+          "sympy.stats.tests.test_compound_rv.streq": 6
+        },
+        "optional-dependency": {
+          "NumPy scalar precision in Poisson": 2,
+          "NumPy/SciPy and optional PyMC sampling adapters": 17,
+          "Public sample iterator and its distribution are not ported": 55
         },
         "python-runtime-api": {
-          "default-object-truth": 10,
-          "type-introspection": 45
+          "Default object truth": 10,
+          "type-introspection": 2
         },
         "stateful-iterator-input": {
           "builtin:list": 12,
           "builtin:next": 6
+        },
+        "test-exception:RecursionError": {
+          "maximum recursion depth exceeded": 1
+        },
+        "upstream-skip": {
+          "PyMC is not installed. Abort tests for _sample_pymc.": 4
         }
       },
       "sourceSites": 1612,
       "sourceLines": 1582,
       "testStatuses": {
-        "completed": 203,
-        "marked-slow": 6,
-        "marked-xfail": 4,
-        "optional-dependency": 10,
+        "completed": 214,
+        "optional-dependency": 7,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:RecursionError": 1,
         "upstream-skip": 2
       },
-      "seconds": 73.941,
+      "seconds": 133.459,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.stats.tests.test_continuous_rv": 42.11,
+        "sympy.stats.tests.test_discrete_rv": 19.988,
+        "sympy.stats.tests.test_joint_rv": 13.974
+      },
       "shards": [
         {
           "file": "stats.json",
-          "cases": 2056,
-          "bytes": 1995766
+          "cases": 2211,
+          "bytes": 2158699
         }
       ],
       "auditFile": "stats.audit.json",
-      "auditBytes": 67819,
+      "auditBytes": 50930,
       "modules": [
         "sympy.stats.tests.test_compound_rv",
         "sympy.stats.tests.test_continuous_rv",
@@ -2375,12 +3264,13 @@
     },
     "strategies": {
       "examined": 105,
-      "cases": 8,
+      "cases": 10,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "non-call-expression": 3,
         "not-exported-api": 85,
         "python-runtime-api": 6,
-        "unserializable-input": 2,
         "unstable-result-representation": 1
       },
       "details": {
@@ -2388,11 +3278,40 @@
           "Constant": 1,
           "unbound-name": 2
         },
-        "python-runtime-api": {
-          "receiver:str.__contains__": 6
+        "not-exported-api": {
+          "sympy.strategies.branch.core.chain.<locals>.chain_brl": 9,
+          "sympy.strategies.branch.core.condition.<locals>.conditioned_brl": 2,
+          "sympy.strategies.branch.core.do_one.<locals>.do_one_brl": 3,
+          "sympy.strategies.branch.core.exhaust.<locals>.exhaust_brl": 5,
+          "sympy.strategies.branch.core.multiplex.<locals>.multiplex_brl": 5,
+          "sympy.strategies.branch.core.notempty.<locals>.notempty_brl": 2,
+          "sympy.strategies.branch.core.sfilter.<locals>.filtered_brl": 1,
+          "sympy.strategies.branch.core.yieldify.<locals>.brl": 2,
+          "sympy.strategies.branch.traverse.sall.<locals>.all_rl": 2,
+          "sympy.strategies.core.chain.<locals>.chain_rl": 8,
+          "sympy.strategies.core.condition.<locals>.conditioned_rl": 2,
+          "sympy.strategies.core.do_one.<locals>.do_one_rl": 5,
+          "sympy.strategies.core.exhaust.<locals>.exhaustive_rl": 2,
+          "sympy.strategies.core.memoize.<locals>.memoized_rl": 3,
+          "sympy.strategies.core.minimize.<locals>.minrule": 11,
+          "sympy.strategies.core.null_safe.<locals>.null_safe_rl": 1,
+          "sympy.strategies.core.switch.<locals>.switch_rl": 5,
+          "sympy.strategies.core.tryit.<locals>.try_rl": 1,
+          "sympy.strategies.rl.distribute.<locals>.distribute_rl": 3,
+          "sympy.strategies.rl.rm_id.<locals>.ident_remove": 3,
+          "sympy.strategies.rl.sort.<locals>.sort_rl": 1,
+          "sympy.strategies.rl.subs.<locals>.subs_rl": 2,
+          "sympy.strategies.tests.test_core.test_null_safe.<locals>.rl": 2,
+          "sympy.strategies.tools.subs.<locals>.<lambda>": 1,
+          "sympy.strategies.traverse.sall.<locals>.all_rl": 1,
+          "sympy.strategies.tree.brute.<locals>.<lambda>": 3
         },
-        "unserializable-input": {
-          "function": 2
+        "python-runtime-api": {
+          "CPython metadata, numeric ABCs and caches": 2,
+          "Lazy imports and tracing": 4
+        },
+        "unstable-result-representation": {
+          "function": 1
         }
       },
       "sourceSites": 103,
@@ -2400,17 +3319,17 @@
       "testStatuses": {
         "completed": 50
       },
-      "seconds": 0.176,
+      "seconds": 0.333,
       "retainedModules": 0,
       "shards": [
         {
           "file": "strategies.json",
-          "cases": 8,
-          "bytes": 3702
+          "cases": 10,
+          "bytes": 5383
         }
       ],
       "auditFile": "strategies.audit.json",
-      "auditBytes": 24300,
+      "auditBytes": 29143,
       "modules": [
         "sympy.strategies.branch.tests.test_core",
         "sympy.strategies.branch.tests.test_tools",
@@ -2423,40 +3342,55 @@
       ]
     },
     "tensor": {
-      "examined": 2813,
-      "cases": 2117,
+      "examined": 2854,
+      "cases": 2527,
+      "xfailCases": 1,
+      "referenceFailures": 0,
       "reasons": {
-        "duplicate": 18,
-        "marked-xfail": 4,
-        "non-boolean-assertion": 1,
-        "non-call-expression": 136,
-        "not-executed": 1,
-        "not-exported-api": 81,
-        "private-api": 257,
-        "python-runtime-api": 65,
+        "duplicate": 29,
+        "non-call-expression": 122,
+        "not-exported-api": 46,
+        "private-api": 99,
+        "python-runtime-api": 5,
         "stateful-iterator-input": 1,
-        "test-timeout": 97,
-        "unserializable-input": 35
+        "test-exception:AssertionError": 1,
+        "unserializable-input": 24
       },
       "details": {
         "non-call-expression": {
           "BoolOp": 15,
           "ListComp": 3,
-          "len:Attribute": 2,
           "list:Attribute": 18,
           "private-attribute": 2,
-          "unbound-name": 96
+          "unbound-name": 84
+        },
+        "not-exported-api": {
+          "builtins.abs": 1,
+          "builtins.hash": 13,
+          "builtins.sorted": 2,
+          "builtins.type": 21,
+          "sympy.tensor.array.tests.test_immutable_ndim_array.test_equality.<locals>.assignment_attempt": 1,
+          "sympy.tensor.array.tests.test_immutable_ndim_array.test_sparse.<locals>.sparse_assignment": 1,
+          "sympy.tensor.tests.test_tensor._get_valued_base_test_variables": 3,
+          "sympy.tensor.tests.test_tensor.test_valued_components_with_wrong_symmetry.<locals>.assign": 4
+        },
+        "private-api": {
+          "Array converter intermediates": 91
         },
         "python-runtime-api": {
-          "default-object-truth": 1,
-          "receiver:dict.__getitem__": 1,
-          "type-introspection": 63
+          "Collections observing a mathematical result: receiver:dict.__getitem__": 1,
+          "Computed scalar or symbolic relation: default-object-truth": 1,
+          "Host scalar/container classes": 1,
+          "Matrix, tensor and vector result classes: private-api": 1,
+          "Matrix, tensor and vector result classes: type-introspection": 1
         },
         "stateful-iterator-input": {
           "builtin:all": 1
         },
+        "test-exception:AssertionError": {
+          "AssertionError": 1
+        },
         "unserializable-input": {
-          "ArrayElementwiseApplyFunc": 11,
           "TensorProduct": 10,
           "_EditArrayContraction": 8,
           "_TensorManager": 6
@@ -2465,21 +3399,20 @@
       "sourceSites": 2070,
       "sourceLines": 2032,
       "testStatuses": {
-        "completed": 233,
-        "marked-xfail": 1,
-        "test-timeout": 5
+        "completed": 238,
+        "test-exception:AssertionError": 1
       },
-      "seconds": 618.999,
+      "seconds": 45.895,
       "retainedModules": 0,
       "shards": [
         {
           "file": "tensor.json",
-          "cases": 2117,
-          "bytes": 3379664
+          "cases": 2527,
+          "bytes": 7393332
         }
       ],
       "auditFile": "tensor.audit.json",
-      "auditBytes": 182240,
+      "auditBytes": 89133,
       "modules": [
         "sympy.tensor.array.expressions.tests.test_array_expressions",
         "sympy.tensor.array.expressions.tests.test_arrayexpr_derivatives",
@@ -2507,25 +3440,29 @@
     },
     "unify": {
       "examined": 64,
-      "cases": 18,
+      "cases": 38,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
-        "non-boolean-assertion": 1,
         "non-call-expression": 1,
-        "not-exported-api": 30,
-        "reference-assertion-failed": 2,
-        "stateful-iterator-input": 4,
-        "unserializable-input": 8
+        "not-collected": 2,
+        "not-exported-api": 20,
+        "stateful-iterator-input": 2,
+        "unserializable-input": 1
       },
       "details": {
         "non-call-expression": {
           "BoolOp": 1
         },
+        "not-exported-api": {
+          "sympy.unify.rewrite.rewriterule.<locals>.rewrite_rl": 3,
+          "sympy.unify.tests.test_unify.is_commutative": 2,
+          "sympy.unify.tests.test_unify.unify": 15
+        },
         "stateful-iterator-input": {
-          "builtin:next": 2,
-          "iterable-argument:iterdicteq": 2
+          "builtin:next": 2
         },
         "unserializable-input": {
-          "Compound": 7,
           "Variable": 1
         }
       },
@@ -2533,19 +3470,19 @@
       "sourceLines": 63,
       "testStatuses": {
         "completed": 33,
-        "test-exception:AssertionError": 2
+        "not-collected": 2
       },
-      "seconds": 0.251,
+      "seconds": 0.425,
       "retainedModules": 0,
       "shards": [
         {
           "file": "unify.json",
-          "cases": 18,
-          "bytes": 12168
+          "cases": 38,
+          "bytes": 30608
         }
       ],
       "auditFile": "unify.audit.json",
-      "auditBytes": 13396,
+      "auditBytes": 10044,
       "modules": [
         "sympy.unify.tests.test_rewrite",
         "sympy.unify.tests.test_sympy",
@@ -2553,12 +3490,13 @@
       ]
     },
     "utilities": {
-      "examined": 25656,
-      "cases": 588,
+      "examined": 25677,
+      "cases": 695,
+      "xfailCases": 15,
+      "referenceFailures": 9,
       "reasons": {
         "Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution": 4,
         "Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution": 1,
-        "Python test class sympy.utilities.tests.test_iterables.test_flatten.<locals>.MyOp requires Python method execution": 2,
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test1 requires Python method execution": 1,
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test2 requires Python method execution": 1,
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test3 requires Python method execution": 1,
@@ -2566,46 +3504,126 @@
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution": 1,
         "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution": 1,
         "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 1,
-        "duplicate": 6,
+        "duplicate": 17,
         "marked-skip": 3,
-        "marked-slow": 5,
-        "marked-xfail": 104,
+        "marked-tooslow": 2,
+        "marked-xfail": 5,
         "non-call-expression": 188,
-        "not-executed": 6,
-        "not-exported-api": 21256,
-        "optional-dependency": 134,
+        "not-executed": 2,
+        "not-exported-api": 21262,
+        "optional-dependency": 126,
         "private-api": 3,
-        "python-runtime-api": 3117,
-        "stateful-iterator-input": 187,
-        "test-utility": 2,
+        "python-runtime-api": 3047,
+        "reference-assertion-failed": 74,
+        "reference-exception": 6,
+        "serialization-error": 5,
+        "stateful-iterator-input": 181,
+        "test-exception:AssertionError": 1,
+        "test-exception:NotImplementedError": 1,
+        "test-exception:TypeError": 1,
+        "test-exception:ValueError": 1,
         "unserializable-input": 33,
         "unsupported-assertion": 8,
-        "unsupported-raises": 2
+        "unsupported-raises": 4
       },
       "details": {
+        "Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution": {
+          "Descriptors, decorators and metaclasses": 4
+        },
+        "Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution": {
+          "Descriptors, decorators and metaclasses": 1
+        },
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test1 requires Python method execution": {
+          "Iterable marker and exclusion protocols": 1
+        },
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test2 requires Python method execution": {
+          "Iterable marker and exclusion protocols": 1
+        },
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test3 requires Python method execution": {
+          "Iterable marker and exclusion protocols": 1
+        },
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution": {
+          "Iterable marker and exclusion protocols": 1
+        },
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution": {
+          "Iterable marker and exclusion protocols": 1
+        },
+        "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution": {
+          "Iterable marker and exclusion protocols": 1
+        },
+        "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": {
+          "Host printer and repr fixtures": 1
+        },
+        "marked-xfail": {
+          "Confirmed failing reference assertions": 1,
+          "Improper integrals at an interior pole": 2,
+          "Incorrect conjugate transpose: the lower left entry is 2-3*I": 1,
+          "Missing k=0 term: at n=1 the sum from k=1 is -4+1=-3, while the asserted value is -2": 1
+        },
         "non-call-expression": {
           "BoolOp": 26,
           "Constant": 1,
-          "List": 3,
+          "List": 1,
           "ListComp": 15,
           "Tuple": 1,
           "changed-value": 1,
           "len:ListComp": 1,
           "len:SetComp": 6,
           "private-attribute": 17,
-          "unbound-name": 117
+          "unbound-name": 119
+        },
+        "not-executed": {
+          "else of try at line 107": 1,
+          "else of try at line 98": 1
+        },
+        "not-exported-api": {
+          "<dynamic>._lambdifygenerated": 128,
+          "builtins.abs": 1,
+          "builtins.hasattr": 3,
+          "builtins.int": 3,
+          "builtins.sorted": 1,
+          "builtins.type": 1,
+          "inspect.getsource": 1,
+          "itertools.product": 5,
+          "math._lambdifygenerated": 1,
+          "sympy.core.function.f": 9,
+          "sympy.utilities.tests.test_decorator.test_deprecated.<locals>.deprecated_function": 1,
+          "sympy.utilities.tests.test_decorator.test_threaded.<locals>.function": 7,
+          "sympy.utilities.tests.test_decorator.test_xthreaded.<locals>.function": 1,
+          "sympy.utilities.tests.test_enumerative.compare_multiset_states": 21094,
+          "sympy.utilities.tests.test_enumerative.multiset_partitions_baseline": 2,
+          "sympy.utilities.tests.test_lambdify.<lambda>@1": 4
+        },
+        "optional-dependency": {
+          "cupy lambdify backend": 8,
+          "enclosing test test_lambdify_cse": 3,
+          "jax lambdify backend": 8,
+          "numba lambdify backend": 1,
+          "numexpr lambdify backend": 6,
+          "numpy lambdify backend": 56,
+          "scipy lambdify backend": 29,
+          "tensorflow lambdify backend": 15
+        },
+        "private-api": {
+          "Group and sieve internals": 3
         },
         "python-runtime-api": {
-          "receiver:dict.__contains__": 5,
-          "receiver:dict.__getitem__": 1,
-          "receiver:float.__lt__": 92,
-          "receiver:function.is_my_func": 1,
-          "receiver:int.__lt__": 4,
-          "receiver:list.__getitem__": 2,
-          "receiver:str.__contains__": 3,
-          "receiver:str.replace": 1,
-          "receiver:str.startswith": 1,
-          "type-introspection": 3007
+          "CPython metadata, numeric ABCs and caches": 9,
+          "Collections observing a mathematical result: receiver:str.__contains__": 2,
+          "Lambdified numerical functions: <dynamic>._lambdifygenerated": 5,
+          "Lambdified numerical functions: implemented function requires its Python callback": 1,
+          "Lambdified numerical functions: receiver:float.__lt__": 25,
+          "Lambdified numerical functions: receiver:str.replace": 1,
+          "Lambdified numerical functions: receiver:str.startswith": 1,
+          "Lazy imports and tracing": 2,
+          "Symbolic head and expression type: builtin:next": 1,
+          "Symbolic head and expression type: unbound-name": 3000
+        },
+        "reference-assertion-failed": {
+          "XFAIL expectation needs mathematical qualification": 74
+        },
+        "serialization-error": {
+          "non-finite float": 5
         },
         "stateful-iterator-input": {
           "builtin:all": 3,
@@ -2616,38 +3634,63 @@
           "iterable-argument:.join": 1,
           "iterable-argument:islice": 1,
           "iterable-argument:iterable": 2,
-          "iterable-argument:take": 3,
-          "iterable-argument:uniq": 3,
           "iterator-receiver": 128
         },
+        "test-exception:AssertionError": {
+          "AssertionError": 1
+        },
+        "test-exception:NotImplementedError": {
+          "NotImplementedError": 1
+        },
+        "test-exception:TypeError": {
+          "unsupported operand type(s) for /: 'Equality' and 'int'": 1
+        },
+        "test-exception:ValueError": {
+          "Polynomial or rational function expected, got '(-c + c**(n - 1))/(c**(n - 1) - 1)'": 1
+        },
         "unserializable-input": {
+          "Python test class sympy.utilities.tests.test_iterables.test_flatten.<locals>.MyOp requires Python method execution": 1,
           "SourceFileLoader": 29,
-          "function": 4
+          "function": 3
         },
         "unsupported-assertion": {
-          "Compare:Lt,Lt": 8
+          "computed-tolerance-bounds": 8
+        },
+        "unsupported-raises": {
+          "Call": 1,
+          "ListComp": 2,
+          "multiple-statements": 1
         }
       },
-      "sourceSites": 1176,
+      "sourceSites": 1178,
       "sourceLines": 1163,
       "testStatuses": {
-        "completed": 395,
+        "completed": 410,
         "marked-skip": 3,
-        "marked-slow": 5,
-        "marked-xfail": 147,
-        "optional-dependency": 69
+        "marked-tooslow": 2,
+        "marked-xfail": 5,
+        "optional-dependency": 67,
+        "test-exception:AssertionError": 74,
+        "test-exception:NonInvertibleMatrixError": 1,
+        "test-exception:NotImplementedError": 49,
+        "test-exception:PoleError": 1,
+        "test-exception:TypeError": 2,
+        "test-exception:ValueError": 5
       },
-      "seconds": 46.624,
+      "seconds": 169.752,
       "retainedModules": 0,
+      "slowModuleSeconds": {
+        "sympy.utilities.tests.test_wester": 154.681
+      },
       "shards": [
         {
           "file": "utilities.json",
-          "cases": 588,
-          "bytes": 1481630
+          "cases": 695,
+          "bytes": 2039308
         }
       ],
       "auditFile": "utilities.audit.json",
-      "auditBytes": 195686,
+      "auditBytes": 202087,
       "modules": [
         "sympy.utilities.tests.test_decorator",
         "sympy.utilities.tests.test_enumerative",
@@ -2658,48 +3701,62 @@
       ]
     },
     "vector": {
-      "examined": 805,
-      "cases": 719,
+      "examined": 806,
+      "cases": 764,
+      "xfailCases": 0,
+      "referenceFailures": 0,
       "reasons": {
         "duplicate": 8,
-        "marked-xfail": 12,
-        "non-call-expression": 9,
+        "non-call-expression": 10,
         "not-exported-api": 5,
-        "private-api": 14,
-        "python-runtime-api": 20,
-        "unsupported-assertion": 18
+        "private-api": 6,
+        "python-runtime-api": 1,
+        "reference-exception": 1,
+        "test-exception:AttributeError": 1,
+        "test-exception:NotImplementedError": 10
       },
       "details": {
         "non-call-expression": {
           "private-attribute": 5,
-          "unbound-name": 4
+          "unbound-name": 5
+        },
+        "not-exported-api": {
+          "sympy.vector.coordsysrect.CoordSys3D._calculate_inv_trans_equations.<locals>.<lambda>": 2,
+          "sympy.vector.coordsysrect.CoordSys3D._set_inv_trans_equations.<locals>.<lambda>": 3
+        },
+        "private-api": {
+          "Host representations and storage": 2,
+          "Orthogonality validation": 3,
+          "Plot argument preprocessing and vector kind dispatch": 1
         },
         "python-runtime-api": {
-          "type-introspection": 20
+          "Matrix, tensor and vector result classes: unbound-name": 1
         },
-        "unsupported-assertion": {
-          "Compare:Is,Eq": 1,
-          "is:VectorKind": 14,
-          "is:_NumberKind": 3
+        "test-exception:AttributeError": {
+          "'Cross' object has no attribute '_components'": 1
+        },
+        "test-exception:NotImplementedError": {
+          "ASCII pretty printing of BasisDependent is not implemented": 10
         }
       },
-      "sourceSites": 797,
+      "sourceSites": 798,
       "sourceLines": 768,
       "testStatuses": {
         "completed": 65,
-        "marked-xfail": 2
+        "test-exception:AttributeError": 1,
+        "test-exception:NotImplementedError": 1
       },
-      "seconds": 20.659,
+      "seconds": 22.218,
       "retainedModules": 0,
       "shards": [
         {
           "file": "vector.json",
-          "cases": 719,
-          "bytes": 2151067
+          "cases": 764,
+          "bytes": 2279580
         }
       ],
       "auditFile": "vector.audit.json",
-      "auditBytes": 24569,
+      "auditBytes": 17051,
       "modules": [
         "sympy.vector.tests.test_coordsysrect",
         "sympy.vector.tests.test_dyadic",
@@ -3457,6 +4514,6 @@
     }
   ],
   "timeoutSeconds": 120,
-  "jobs": 3,
-  "lastRunSeconds": 1089.021
+  "jobs": 4,
+  "lastRunSeconds": 1444.532
 }

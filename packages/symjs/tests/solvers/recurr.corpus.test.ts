@@ -9,10 +9,10 @@ import { asInstance, asItems, at, pyStr, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.solvers.recurr", () => {
-  // the arguments do not type-check against the public API
-  //   rsolve_poly([-1, 1], 4*n**3, n)
-  //   => C0 + n**4 - 2*n**3 + n**2
-  it.todo("rsolve_poly([-1, 1], 4*n**3, n)");
+  it("rsolve_poly([-1, 1], 4*n**3, n)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(asInstance(at(asItems(rsolvePoly([rational(-1), rational(1)], asInstance(mul(4, asInstance(pow(n, 3), Pow)), Mul), n)), 0), Add))).toBe('C0 + n**4 - 2*n**3 + n**2');
+  });
   it("bernoulli(4, n)", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(fn('bernoulli', [rational(4), n], { evaluate: true }))).toBe('n**4 - 2*n**3 + n**2 - 1/30');
@@ -33,10 +33,10 @@ describe("doctests of sympy.solvers.recurr", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(at(asItems(rsolveHyper([rational(-1), rational(1)], asInstance(add(1, x), Add), x)), 0), Add))).toBe('C0 + x*(x + 1)/2');
   });
-  // the arguments do not type-check against the public API
-  //   rsolve_poly([-1, 1], 4*n**3, n)
-  //   => C0 + n**4 - 2*n**3 + n**2
-  it.todo("rsolve_poly([-1, 1], 4*n**3, n) (2)");
+  it("rsolve_poly([-1, 1], 4*n**3, n) (2)", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(asInstance(at(asItems(rsolvePoly([rational(-1), rational(1)], asInstance(mul(4, asInstance(pow(n, 3), Pow)), Mul), n)), 0), Add))).toBe('C0 + n**4 - 2*n**3 + n**2');
+  });
   it("rsolve_ratio([-2*x**3 + x**2 + 2*x - 1, 2*x**3 + x**2 - 6*x,", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(at(asItems(rsolveRatio([asInstance(add(-1, asInstance(pow(x, 2), Pow), asInstance(mul(-2, asInstance(pow(x, 3), Pow)), Mul), asInstance(mul(2, x), Mul)), Add), asInstance(add(asInstance(pow(x, 2), Pow), asInstance(mul(-6, x), Mul), asInstance(mul(2, asInstance(pow(x, 3), Pow)), Mul)), Add), asInstance(add(-9, asInstance(mul(-18, x), Mul), asInstance(mul(-11, asInstance(pow(x, 2), Pow)), Mul), asInstance(mul(-2, asInstance(pow(x, 3), Pow)), Mul)), Add), asInstance(add(8, asInstance(mul(2, asInstance(pow(x, 3), Pow)), Mul), asInstance(mul(13, asInstance(pow(x, 2), Pow)), Mul), asInstance(mul(22, x), Mul)), Add)], rational(0), x)), 0), Mul))).toBe('C0*(2*x - 3)/(2*(x**2 - 1))');
@@ -536,6 +536,10 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
   it("test_constant_naming:238", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(rsolve(new Add([new Mul([rational(-3), new AppliedUndef('y', [new Add([rational(1), n])])]), new Mul([rational(2), new AppliedUndef('y', [n])]), new AppliedUndef('y', [new Add([rational(3), n])])]), new AppliedUndef('y', [n]), [[new AppliedUndef('y', [rational(1)]), rational(0)], [new AppliedUndef('y', [rational(2)]), rational(8)], [new AppliedUndef('y', [rational(3)]), rational(-2)]]))).toBe('(-2)**n + 2*n');
+  });
+  it("test_issue_15751:244", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(rsolve(new Add([new Mul([rational(-1092), new AppliedUndef('y', [new Add([rational(3), n])])]), new Mul([rational(-273), new AppliedUndef('y', [new Add([rational(2), n])])]), new Mul([rational(-273), new AppliedUndef('y', [new Add([rational(6), n])])]), new Mul([rational(-21), new AppliedUndef('y', [new Add([rational(7), n])])]), new Mul([rational(21), new AppliedUndef('y', [new Add([rational(1), n])])]), new Mul([rational(1092), new AppliedUndef('y', [new Add([rational(5), n])])]), new Mul([rational(1820), new AppliedUndef('y', [new Add([rational(4), n])])]), new AppliedUndef('y', [n]), new AppliedUndef('y', [new Add([rational(8), n])])]), new AppliedUndef('y', [n])))).not.toBe('None');
   });
   it("test_issue_17990:258", () => {
     const n = new Sym('n', { integer: true });

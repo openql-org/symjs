@@ -44,15 +44,29 @@ describe("doctests of sympy.ntheory.modular", () => {
 });
 
 describe("sympy/ntheory/tests/test_modular.py", () => {
+  it("test_crt:7", () => {
+    expect(sympyStr(rational(0).p)).toBe('0');
+  });
   it("test_crt:9", () => {
     expect(sympyMatches(crt2([2, 3, 5], [0, 0, 0], rational(30), [15, 10, 6], [1, 1, 1], false), '(0, 30)')).toBe(true);
+  });
+  it("test_crt:7 (2)", () => {
+    expect(sympyStr(rational(1).p)).toBe('1');
   });
   it("test_crt:9 (2)", () => {
     expect(sympyMatches(crt2([2, 3, 5], [1, 1, 1], rational(30), [15, 10, 6], [1, 1, 1], false), '(1, 30)')).toBe(true);
   });
+  // a primitive result that no library call returned
+  //   assert crt(m, v, symmetric)[0] == r
+  //   => -1
+  it.todo("test_crt:7 (3)");
   it("test_crt:9 (3)", () => {
     expect(sympyMatches(crt2([2, 3, 5], [-1, -1, -1], rational(30), [15, 10, 6], [1, 1, 1], true), '(-1, 30)')).toBe(true);
   });
+  // a primitive result that no library call returned
+  //   assert crt(m, v, symmetric)[0] == r
+  //   => 29
+  it.todo("test_crt:7 (4)");
   it("test_crt:9 (4)", () => {
     expect(sympyMatches(crt2([2, 3, 5], [-1, -1, -1], rational(30), [15, 10, 6], [1, 1, 1], false), '(29, 30)')).toBe(true);
   });

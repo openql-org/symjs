@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { qs, qsFactor, rational } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.ntheory.qs", () => {
   it("qs(25645121643901801, 2000, 10000)", () => {
@@ -20,6 +20,18 @@ describe("doctests of sympy.ntheory.qs", () => {
 });
 
 describe("sympy/ntheory/tests/test_qs.py", () => {
+  it("test_qs_1:14", () => {
+    expect(sympyMatches(qs(rational(10009202107), rational(100), rational(10000)), '{100049, 100043}')).toBe(true);
+  });
+  it("test_qs_1:15", () => {
+    expect(sympyStr(qs(rational(211107295182713951054568361n), rational(1000), rational(10000)))).toBe('{13791315212531, 15307263442931}');
+  });
+  it("test_qs_1:17", () => {
+    expect(sympyStr(qs(rational(971397999598716118780545124727n), rational(2000), rational(10000)))).toBe('{980835832582657, 990377764891511}');
+  });
+  it("test_qs_1:19", () => {
+    expect(sympyStr(qs(rational(391293314218302702039689179n), rational(1000), rational(50000)))).toBe('{18640889198609, 20991129234731}');
+  });
   it("test_qs_factor:100", () => {
     expect(sympyStr(qsFactor(rational(100903027), rational(2000), rational(10000)))).toBe('{1009: 1, 100003: 1}');
   });

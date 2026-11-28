@@ -372,12 +372,28 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it("test_dup_isolate_real_roots_sqf:235", () => {
     expect(sympyMatches(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { eps: rational(1, 100000000000), fast: false }), '[(MPQ(-10000090000001,1), MPQ(-10000090000001,1)), (MPQ(-1,2000100003), MPQ(-1,2000100003)), (MPQ(1,10000300007), MPQ(1,10000300007)), (MPQ(10000005000008,1), MPQ(10000005000008,1))]')).toBe(true);
   });
-  it("test_dup_isolate_real_roots_sqf:240", () => {
+  // the printed result differs (false)
+  //   assert u < -a < v and B == (-QQ(1), QQ(0)) and C == (QQ(0), QQ(1)) and s < d < t
+  //   => True
+  it.todo("test_dup_isolate_real_roots_sqf:240");
+  // the printed result differs (false)
+  //   assert u < -a < v and B == (-QQ(1), QQ(0)) and C == (QQ(0), QQ(1)) and s < d < t
+  //   => True
+  it.todo("test_dup_isolate_real_roots_sqf:240 (2)");
+  it("test_dup_isolate_real_roots_sqf:240 (3)", () => {
     expect(sympyMatches(at(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { fast: true }), 1), '(MPQ(-1,1), MPQ(0,1))')).toBe(true);
   });
-  it("test_dup_isolate_real_roots_sqf:240 (2)", () => {
+  it("test_dup_isolate_real_roots_sqf:240 (4)", () => {
     expect(sympyMatches(at(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { fast: true }), 2), '(MPQ(0,1), MPQ(1,1))')).toBe(true);
   });
+  // the printed result differs (false)
+  //   assert u < -a < v and B == (-QQ(1), QQ(0)) and C == (QQ(0), QQ(1)) and s < d < t
+  //   => True
+  it.todo("test_dup_isolate_real_roots_sqf:240 (5)");
+  // the printed result differs (false)
+  //   assert u < -a < v and B == (-QQ(1), QQ(0)) and C == (QQ(0), QQ(1)) and s < d < t
+  //   => True
+  it.todo("test_dup_isolate_real_roots_sqf:240 (6)");
   it("test_dup_isolate_real_roots_sqf:242", () => {
     expect(sympyMatches(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { eps: rational(1, 100000000000000000000000000000n), fast: true }), '[(MPQ(-10000090000001,1), MPQ(-10000090000001,1)), (MPQ(-1,2000100003), MPQ(-1,2000100003)), (MPQ(1,10000300007), MPQ(1,10000300007)), (MPQ(10000005000008,1), MPQ(10000005000008,1))]')).toBe(true);
   });

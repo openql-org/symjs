@@ -101,6 +101,14 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
     const [i, j] = symbols('i j');
     expect(pyLen(ArrayComprehension(new Mul([i, j]), [i, 1, 3], [j, 2, 4]))).toBe(9);
   });
+  // printed with class:ArrayComprehension
+  //   assert isinstance(b.doit(), ArrayComprehension)
+  //   => True
+  it.todo("test_array_comprehension:23");
+  // printed with class:ImmutableDenseNDimArray
+  //   assert isinstance(a.doit(), ImmutableDenseNDimArray)
+  //   => True
+  it.todo("test_array_comprehension:24");
   it("test_array_comprehension:25", () => {
     const [i, j] = symbols('i j');
     expect(sympyStr(ArrayComprehension(i, [i, rational(1), new Add([rational(1), j])]).subs(j, rational(3)))).toBe('ArrayComprehension(i, (i, 1, 4))');
@@ -167,6 +175,10 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
     const [i, j] = symbols('i j');
     expect(() => ArrayComprehension(new Mul([i, j]), [i, 1, 3], [j, 2, new Add([rational(1), j])])).toThrow(RangeError);
   });
+  it("test_array_comprehension:47", () => {
+    const [i, j] = symbols('i j');
+    expect(() => ArrayComprehension(new Mul([i, j]), [i, 1, 3], [j, 2, new Add([rational(4), j])])).toThrow(RangeError);
+  });
   it("test_array_comprehension:48", () => {
     const [i, j] = symbols('i j');
     expect(() => ArrayComprehension(new Mul([i, j]), [i, 0, new Add([Float.fromPrec({ man: 3n, exp: -1n }, 53), i])], [j, 0, 2])).toThrow(TypeError);
@@ -202,6 +214,10 @@ describe("sympy/tensor/array/tests/test_array_comprehension.py", () => {
   //   assert len(a) == 5
   //   => 5
   it.todo("test_arraycomprehensionmap:59");
+  // printed with class:ImmutableDenseNDimArray
+  //   assert isinstance(a.doit(), ImmutableDenseNDimArray)
+  //   => True
+  it.todo("test_arraycomprehensionmap:60");
   // the arguments do not type-check against the public API
   //   assert expr.doit() == expr
   //   => ArrayComprehensionMap((i, 1, k))

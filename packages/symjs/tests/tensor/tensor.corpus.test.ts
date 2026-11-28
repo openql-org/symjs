@@ -507,6 +507,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with class:TensorIndex
+  //   assert isinstance(i, TensorIndex)
+  //   => True
+  it.todo("test_bug_correction_tensor_indices:325");
   it("test_riemann_invariants:337", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
@@ -924,6 +928,12 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(doit(new TensAdd([S.Zero, new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)])])))).toBe('p(a)');
   });
+  it("test_special_eq_ne:634", () => {
+    expect(sympyStr(rational(0).equals(rational(0)))).toBe('True');
+  });
+  it("test_special_eq_ne:635", () => {
+    expect(sympyStr(rational(0).equals(rational(0)))).toBe('True');
+  });
   it("test_special_eq_ne:637", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero).at(TensorIndex('i', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)))).not.toBe('A(a, b)');
@@ -958,6 +968,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   it("test_special_eq_ne:648", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]).sub(new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)])))).toBe('0');
+  });
+  it.fails("test_special_eq_ne:650", () => {
+    const dim_L = new Sym('dim_L');
+    expect(sympyStr(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('b', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]).equals(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('b', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('a', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)])))).toBe('True');
   });
   it("test_add2:660", () => {
     const dim_L = new Sym('dim_L');
@@ -1145,6 +1159,15 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(riemannCyclic(mul(new Tensor(TensorHead('R', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry([0, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4]), new Perm([2, 3, 0, 1, 4, 5])]), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_2', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_3', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('R', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry([0, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4]), new Perm([2, 3, 0, 1, 4, 5])]), S.Zero), [TensorIndex('L_2', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_3', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_4', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_5', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new TensAdd([mul(2, new Tensor(TensorHead('R', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry([0, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4]), new Perm([2, 3, 0, 1, 4, 5])]), S.Zero), [TensorIndex('L_4', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_5', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)])), new Tensor(TensorHead('R', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry([0, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4]), new Perm([2, 3, 0, 1, 4, 5])]), S.Zero), [TensorIndex('L_4', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_5', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)])]))))).toBe('0');
   });
+  it("test_div:799", () => {
+    const dim_L = new Sym('dim_L');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(new Tensor(TensorHead('R', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry([0, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4]), new Perm([2, 3, 0, 1, 4, 5])]), S.Zero), [TensorIndex('m0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('m3', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]).div(4))).toBe('(1/4)*R(m0, L_0, -L_0, m3)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_contract_metric1:815", () => {
     const D = new Sym('D');
     expect(sympyStr(asInstance(asInstance(mul(new Tensor(asInstance(TensorHead('metric', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('a', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('L_0', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Tensor(asInstance(TensorHead('p', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('L_0', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), false), TensorIndex)])), TensMul).contractMetric(asInstance(TensorHead('metric', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead)), Tensor))).toBe('p(a)');
@@ -1160,6 +1183,26 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   it("test_contract_metric1:831", () => {
     const D = new Sym('D');
     expect(sympyStr(asInstance(asInstance(mul(new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('a', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('L_0', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Tensor(asInstance(TensorHead('B', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('L_0', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), false), TensorIndex), asInstance(TensorIndex('L_1', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), false), TensorIndex)]), new Tensor(asInstance(TensorHead('metric', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('L_1', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('d', asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), true), TensorIndex)])), TensMul).contractMetric(asInstance(TensorHead('metric', [asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType), asInstance(TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead)), TensMul))).toBe('A(a, L_0)*B(-L_0, d)');
+  });
+  it("test_contract_metric1:836", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false)])).equals(mul(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false)]))))).toBe('True');
+  });
+  it("test_contract_metric1:840", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false)])).equals(mul(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false)]))))).toBe('True');
+  });
+  it("test_contract_metric1:844", () => {
+    const D = new Sym('D');
+    expect(sympyStr(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false)]).equals(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), false)])))).toBe('True');
+  });
+  // the printed result differs (false)
+  //   assert not t2.free
+  //   => False
+  it.todo("test_contract_metric1:845");
+  it("test_contract_metric1:849", () => {
+    const dim_L = new Sym('dim_L');
+    expect(sympyStr(dim_L.equals(dim_L))).toBe('True');
   });
   it("test_contract_metric2:862", () => {
     const D = new Sym('D');
@@ -1221,6 +1264,70 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const D = new Sym('D');
     expect(sympyStr(exprEquals(D, D))).toBe('True');
   });
+  it("test_metric_contract3:953", () => {
+    const D = new Sym('D');
+    expect(sympyStr(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]).equals(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])))).toBe('True');
+  });
+  it("test_metric_contract3:957", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:961", () => {
+    const D = new Sym('D');
+    expect(sympyStr(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]).equals(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]))))).toBe('True');
+  });
+  it("test_metric_contract3:965", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]))))).toBe('True');
+  });
+  it("test_metric_contract3:969", () => {
+    const D = new Sym('D');
+    expect(sympyStr(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]).equals(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])))).toBe('True');
+  });
+  it.fails("test_metric_contract3:973", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)])).equals(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])))).toBe('True');
+  });
+  it("test_metric_contract3:977", () => {
+    const D = new Sym('D');
+    expect(sympyStr(new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('a0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]).equals(new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('a0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)])))).toBe('True');
+  });
+  it("test_metric_contract3:981", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('a0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)])).equals(mul(-1, new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('a0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]))))).toBe('True');
+  });
+  it("test_metric_contract3:985", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:989", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)])).equals(mul(new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:993", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:997", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:1001", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:1005", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(-1, new Tensor(TensorHead('chi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:1009", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true), TensorIndex('a2', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)])).equals(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false), TensorIndex('a2', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]))))).toBe('True');
+  });
+  it.fails("test_metric_contract3:1013", () => {
+    const D = new Sym('D');
+    expect(sympyStr(mul(-1, new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('a2', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)])).equals(mul(new Tensor(TensorHead('B', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('a2', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false), TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), true)]), new Tensor(TensorHead('psi', [TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 })], new TensorSymmetry(1, 0), rational(1)), [TensorIndex('S_0', TensorIndexType('Spinor', { dim: D, dummyName: 'S', metricSymmetry: -1 }), false)]))))).toBe('True');
+  });
   it("test_contract_metric4:1025", () => {
     expect(sympyStr(asInstance(asInstance(mul(new Tensor(asInstance(TensorHead('Eps', [asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType)], new TensorSymmetry([0, 1], [new Perm([1, 0, 2, 4, 3]), new Perm([0, 2, 1, 4, 3])]), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('R_0', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('R_1', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), true), TensorIndex), asInstance(TensorIndex('r', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), true), TensorIndex)]), new TensAdd([asInstance(mul(new Tensor(asInstance(TensorHead('K', [asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('R_0', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), false), TensorIndex)]), new Tensor(asInstance(TensorHead('K', [asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('R_1', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), false), TensorIndex)])), TensMul), new Tensor(asInstance(TensorHead('KD', [asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('R_0', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), false), TensorIndex), asInstance(TensorIndex('R_1', asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), false), TensorIndex)])])), TensMul).contractMetric(asInstance(TensorHead('KD', [asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType), asInstance(TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), TensorIndexType)], new TensorSymmetry(2, 1), asInstance(S.Zero, Rational)), TensorHead)), Rational))).toBe('0');
   });
@@ -1252,6 +1359,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   it("test_epsilon:1078", () => {
     expect(sympyStr(new TensAdd([mul(new Tensor(TensorHead('Eps', [TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry([0, 1, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 2, 1, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4])]), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('c', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('d', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), false)]), new Tensor(TensorHead('q', [TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('Eps', [TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry([0, 1, 2], [new Perm([1, 0, 2, 3, 5, 4]), new Perm([0, 2, 1, 3, 5, 4]), new Perm([0, 1, 3, 2, 5, 4])]), S.Zero), [TensorIndex('c', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('d', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true), TensorIndex('L_1', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), false)]), new Tensor(TensorHead('q', [TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: rational(4), dummyName: 'L' }), false)]))]).canonBp())).toBe('-2*Eps(c, d, L_0, L_1)*p(-L_0)*q(-L_1)');
   });
+  // printed with class:TensorHead
+  //   assert isinstance(epsilon, TensorHead)
+  //   => True
+  it.todo("test_epsilon:1083");
   it("test_contract_delta1:1093", () => {
     const n = new Sym('n');
     expect(sympyStr(TensorIndex('a', TensorIndexType('Color', { dim: n, dummyName: 'C' }), true).isUp)).toBe('True');
@@ -1343,6 +1454,14 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   //   assert canon_bp(t1 - ps*ps - 2*ps*psh - psh*psh) == 0
   //   => 0
   it.todo("test_TensorManager:1181");
+  it.fails("test_TensorManager:1184", () => {
+    const [dim_L, Gsymbol, dim_LH, GHsymbol] = symbols('dim_L Gsymbol dim_LH GHsymbol');
+    expect(sympyStr(mul(new Tensor(TensorHead('G', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), Gsymbol), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('GH', [TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' })], new TensorSymmetry(1, 0), GHsymbol), [TensorIndex('LH_0', TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' }), true)]), new Tensor(TensorHead('qh', [TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('LH_0', TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' }), false)])).equals(mul(new Tensor(TensorHead('GH', [TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' })], new TensorSymmetry(1, 0), GHsymbol), [TensorIndex('LH_0', TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' }), true)]), new Tensor(TensorHead('qh', [TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('LH_0', TensorIndexType('LorentzH', { dim: dim_LH, dummyName: 'LH' }), false)]), new Tensor(TensorHead('G', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), Gsymbol), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]))))).toBe('True');
+  });
+  it("test_TensorManager:1185", () => {
+    const [dim_L, Gsymbol] = symbols('dim_L Gsymbol');
+    expect(sympyStr(mul(new Tensor(TensorHead('G', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), Gsymbol), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('G', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), Gsymbol), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('q', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)])).equals(mul(new Tensor(TensorHead('G', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), Gsymbol), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('q', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('G', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), Gsymbol), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), false)]))))).toBe('False');
+  });
   it("test_TensorManager:1189", () => {
     const GHsymbol = new Sym('GHsymbol');
     expect(sympyStr(GHsymbol.equals(GHsymbol))).toBe('True');
@@ -1395,9 +1514,53 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const D = new Sym('D');
     expect(sympyStr(new TensAdd([mul(-1, new Tensor(TensorHead('metric', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('b', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)])), mul(new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('b', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]))]).func(mul(-1, new Tensor(TensorHead('metric', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(2, 1), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true), TensorIndex('b', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)])), mul(new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]), new Tensor(TensorHead('p', [TensorIndexType('Lorentz', { dim: D, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('b', TensorIndexType('Lorentz', { dim: D, dummyName: 'L' }), true)]))))).toBe('-metric(a, b) + p(a)*p(b)');
   });
+  // a primitive result that no library call returned
+  //   assert check_all(a)
+  //   => True
+  it.todo("test_hash:1241");
+  // a primitive result that no library call returned
+  //   assert check_all(Lorentz)
+  //   => True
+  it.todo("test_hash:1242");
+  // a primitive result that no library call returned
+  //   assert check_all(g)
+  //   => True
+  it.todo("test_hash:1243");
+  // a primitive result that no library call returned
+  //   assert check_all(p)
+  //   => True
+  it.todo("test_hash:1244");
+  // a primitive result that no library call returned
+  //   assert check_all(p_type)
+  //   => True
+  it.todo("test_hash:1245");
+  // a primitive result that no library call returned
+  //   assert check_all(p(a))
+  //   => True
+  it.todo("test_hash:1246");
+  // a primitive result that no library call returned
+  //   assert check_all(t1)
+  //   => True
+  it.todo("test_hash:1247");
+  // a primitive result that no library call returned
+  //   assert check_all(t2)
+  //   => True
+  it.todo("test_hash:1248");
+  // a primitive result that no library call returned
+  //   assert check_all(t3)
+  //   => True
+  it.todo("test_hash:1249");
+  // a primitive result that no library call returned
+  //   assert check_all(t4)
+  //   => True
+  it.todo("test_hash:1250");
   it("test_hash:1254", () => {
     expect(sympyStr(new TensorSymmetry([0, 3, 4], [new Perm([1, 0, 2, 3, 4, 5, 7, 6]), new Perm([0, 1, 2, 4, 3, 5, 6, 7]), new Perm([0, 1, 2, 3, 5, 4, 6, 7])]).withArgs([Tuple(rational(0), rational(3), rational(4)), Tuple(new Perm([1, 0, 2, 3, 4, 5, 7, 6]), new Perm([0, 1, 2, 4, 3, 5, 6, 7]), new Perm([0, 1, 2, 3, 5, 4, 6, 7]))]))).toBe('TensorSymmetry((0, 3, 4), ((0 1)(6 7), (7)(3 4), (7)(4 5)))');
   });
+  // a primitive result that no library call returned
+  //   assert check_all(tsymmetry)
+  //   => True
+  it.todo("test_hash:1256");
   // the conversion failed: pyItems: [object Object] is not iterable
   //   assert list(A(i1)) == [E, px, py, pz]
   //   => [E, px, py, pz]
@@ -3016,6 +3179,14 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   it("test_index_iteration:1804", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  // printed with class:TensAdd
+  //   assert isinstance(Add(A(i), B(i)), TensAdd)
+  //   => True
+  it.todo("test_tensor_expand:1818");
+  // printed with class:TensAdd
+  //   assert isinstance(expand(A(i)+B(i)), TensAdd)
+  //   => True
+  it.todo("test_tensor_expand:1819");
   it("test_tensor_expand:1822", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])])).args, 't')).toBe('(A(L_0), A(-L_0) + B(-L_0))');
@@ -3097,6 +3268,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // an error for a passing case
+  //   assert isinstance(TensMul(3), TensMul)
+  //   => True
+  it.todo("test_tensor_expand:1846");
   it("test_tensor_expand:1848", () => {
     expect(sympyStr(doit(mul(3)))).toBe('3');
   });
@@ -3116,10 +3291,18 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(mul(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new TensAdd([mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))])).expand())).toBe('C(-i)*B(L_0)*B(-L_0) + C(-i)*B(L_0)*C(-L_0)');
   });
+  // printed with class:TensAdd
+  //   assert isinstance(expr_expand, TensAdd)
+  //   => True
+  it.todo("test_tensor_expand:1869");
   it("test_tensor_expand:1870", () => {
     const [dim_L, x] = symbols('dim_L x');
     expect(sympyStr(new TensAdd([mul(2, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), mul(new AppliedUndef('F', [x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))]).args, 't')).toBe('(2*A(i), F(x)*A(i))');
   });
+  // printed with class:TensAdd
+  //   assert isinstance(expr_expand, TensAdd)
+  //   => True
+  it.todo("test_tensor_expand:1874");
   it("test_tensor_expand:1875", () => {
     const [dim_L, x] = symbols('dim_L x');
     expect(sympyStr(new TensAdd([mul(2, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), mul(new AppliedUndef('F', [x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]).args, 't')).toBe('(2*A(i), F(x)*A(i), B(i))');
@@ -3140,6 +3323,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const [dim_L, x] = symbols('dim_L x');
     expect(() => TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero).at(new Mul([rational(2), x]))).toThrow(RangeError);
   });
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([i, j], Array([[1, -2], [3, -4]]))
+  //   => ([i, j], [[1, -2], [3, -4]])
+  it.todo("test_tensor_replacement:1900");
   it("test_tensor_replacement:1902", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]).replaceWithArrays(new Map<ExtensionExpr, number[][] | Matrix>([[new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), [[1, 2], [3, 4]]], [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0)], [rational(0), rational(-1)]])]])))).toBe('[[1, -2], [3, -4]]');
@@ -3184,6 +3371,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]).replaceWithArrays(new Map<ExtensionExpr, number[][] | Matrix>([[new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), [[1, 2], [3, 4]]], [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0)], [rational(0), rational(-1)]])]])))).toBe('[[1, -2], [3, -4]]');
   });
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([i, j], Array([[1, 2], [3, 4]]))
+  //   => ([i, j], [[1, 2], [3, 4]])
+  it.todo("test_tensor_replacement:1917");
   it("test_tensor_replacement:1919", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]).replaceWithArrays(new Map<ExtensionExpr, number[][] | Matrix>([[new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [[1, 2], [3, 4]]], [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0)], [rational(0), rational(-1)]])]])))).toBe('[[1, 2], [3, 4]]');
@@ -3220,10 +3411,38 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]).replaceWithArrays(new Map<ExtensionExpr, number[][] | Matrix>([[new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [[1, 2], [3, 4]]], [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0)], [rational(0), rational(-1)]])]]), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))).toBe('[[1, -3], [-2, 4]]');
   });
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([i, k], Array([[1, 2], [3, 4]]))
+  //   => ([i, k], [[1, 2], [3, 4]])
+  it.todo("test_tensor_replacement:1932");
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([], -3)
+  //   => ([], -3)
+  it.todo("test_tensor_replacement:1936");
   it("test_tensor_replacement:1937", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(asInstance(asInstance(mul(new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('L_0', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('L_0', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), false), TensorIndex)])), TensMul).replaceWithArrays(new Map<ExtensionExpr, number[] | Matrix>([[new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), [1, 2]], [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), asInstance(Matrix.of([[rational(1), rational(0)], [rational(0), rational(-1)]]), Matrix)]]), []), Rational))).toBe('-3');
   });
+  // the printed result differs (false)
+  //   assert expr._extract_data(repl)
+  //   => True
+  it.todo("test_tensor_replacement:1941");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: expr._extract_data(repl))
+  //   => None
+  it.todo("test_tensor_replacement:1945");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: expr._extract_data(repl))
+  //   => None
+  it.todo("test_tensor_replacement:1949");
+  // the arguments do not type-check against the public API
+  //   raises(ValueError, lambda: expr._extract_data(repl))
+  //   => None
+  it.todo("test_tensor_replacement:1953");
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([k, i, j], Array([[[2, 4], [6, 8]]]))
+  //   => ([k, i, j], [[[2, 4], [6, 8]]])
+  it.todo("test_tensor_replacement:1958");
   it("test_tensor_replacement:1959", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new TensAdd([mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))]).replaceWithArrays(new Map<ExtensionExpr, (number | number[])[] | Matrix>([[new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [1]], [new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [1]], [new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [[1, 2], [3, 4]]], [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]])]]), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))).toBe('[[[2, 4], [6, 8]]]');
@@ -3236,6 +3455,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new TensAdd([rational(100), mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]).replaceWithArrays(new Map<ExtensionExpr, number[] | Matrix>([[new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [2, 3]], [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]])]]), []))).toBe('113');
   });
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([i, j], Array([[2, 5], [5, 8]]))
+  //   => ([i, j], [[2, 5], [5, 8]])
+  it.todo("test_tensor_replacement:1969");
   it("test_tensor_replacement:1970", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new TensAdd([new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]).replaceWithArrays(new Map([[new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [[1, 2], [3, 4]]]]), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))).toBe('[[2, 5], [5, 8]]');
@@ -3252,6 +3475,18 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(new TensAdd([mul(-1, new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]).replaceWithArrays(new Map([[new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), [[1, 2], [3, 4]]]]), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))).toBe('[[0, 1], [-1, 0]]');
   });
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([i, j], Array([[1, 2], [3, 4]]))
+  //   => ([i, j], [[1, 2], [3, 4]])
+  it.todo("test_tensor_replacement:1982");
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([], 42)
+  //   => ([], 42)
+  it.todo("test_tensor_replacement:1986");
+  // the arguments do not type-check against the public API
+  //   assert expr._extract_data(repl) == ([], 4)
+  //   => ([], 4)
+  it.todo("test_tensor_replacement:1993");
   it("test_tensor_replacement:1998", () => {
     const dim_L = new Sym('dim_L');
     expect(() => asInstance(mul(new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('j', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)])), TensMul).replaceWithArrays(new Map([[new Tensor(asInstance(TensorHead('A', [asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType)], new TensorSymmetry(1, 0), asInstance(S.Zero, Rational)), TensorHead), [asInstance(TensorIndex('i', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)]), [1, 2]]]), [asInstance(TensorIndex('j', asInstance(TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType), true), TensorIndex)])).toThrow(RangeError);
@@ -3411,6 +3646,30 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   //   assert ( K(p)*V(-p) ).replace( K(a), V(a)*V(q)*V(-q) ) == V(p)*V(q)*V(-q)*V(-p)
   //   => V(R_0)*V(R_1)*V(-R_1)*V(-R_0)
   it.todo("test_TensMul_subs:2166");
+  // printed with class:TensMul
+  //   assert isinstance((x*2).xreplace({x: K(i)}), TensMul)
+  //   => True
+  it.todo("test_postprocessor:2198");
+  // printed with class:TensAdd
+  //   assert isinstance((x+2).xreplace({x: K(i)*K(-i)}), TensAdd)
+  //   => True
+  it.todo("test_postprocessor:2199");
+  // printed with class:TensMul
+  //   assert isinstance((x*2).subs({x: K(i)}), TensMul)
+  //   => True
+  it.todo("test_postprocessor:2201");
+  // printed with class:TensAdd
+  //   assert isinstance((x+2).subs({x: K(i)*K(-i)}), TensAdd)
+  //   => True
+  it.todo("test_postprocessor:2202");
+  // printed with class:TensMul
+  //   assert isinstance((x*2).replace(x, K(i)), TensMul)
+  //   => True
+  it.todo("test_postprocessor:2204");
+  // printed with class:TensAdd
+  //   assert isinstance((x+2).replace(x, K(i)*K(-i)), TensAdd)
+  //   => True
+  it.todo("test_postprocessor:2205");
   it("test_TensMul_nocoeff:2218", () => {
     expect(sympyStr(rational(1).mul(mul(2, new Tensor(TensorHead('K', [TensorIndexType('R3', { dim: rational(3), dummyName: 'R' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), true)]), new Tensor(TensorHead('P', [TensorIndexType('R3', { dim: rational(3), dummyName: 'R' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('R3', { dim: rational(3), dummyName: 'R' }), true)]))))).toBe('2*K(i)*P(j)');
   });

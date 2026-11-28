@@ -144,6 +144,16 @@ describe("sympy/geometry/tests/test_util.py", () => {
   it("test_intersection:54", () => {
     expect(sympyStr(intersection(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(1), { evaluate: false })), Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(2), rational(0), { evaluate: false })), Segment2D(Point2D(rational(-1), rational(0), { evaluate: false }), Point2D(rational(1), rational(0), { evaluate: false })), Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })), { pairwise: true }))).toBe('[Point2D(0, 0), Segment2D(Point2D(0, 0), Point2D(1, 0))]');
   });
+  // a primitive result that no library call returned
+  //   assert c == pytest.approx(
+  //               Point2D(0.000714285723396502, -1.99999996811224, evaluate=False).coordinates)
+  //   => True
+  it.todo("test_intersection:65");
+  // a primitive result that no library call returned
+  //   assert c2 == pytest.approx(
+  //               Point2D(0.000714285723396502, -1.99999996811224, evaluate=False).coordinates)
+  //   => True
+  it.todo("test_intersection:73");
   it("test_convex_hull:80", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => convexHull(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), 3)).toThrow(TypeError);

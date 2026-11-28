@@ -335,6 +335,10 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   it("test_flatten:68", () => {
     expect(() => flatten([[[-2, -1], [1, 2]], [[0, 0]]], { levels: -1 })).toThrow(RangeError);
   });
+  // a value that depends on itself
+  //   assert flatten([MyOp(x, y), z]) == [MyOp(x, y), z]
+  //   => [MyOp(x, y), z]
+  it.todo("test_flatten:73");
   it("test_flatten:76", () => {
     expect(sympyStr(flatten(new Set([1, 2, 11])))).toBe('[1, 2, 11]');
   });
@@ -514,6 +518,10 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   //       ]
   //   => [(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
   it.todo("test_variations:180");
+  // a value without provenance ([object Generator] )
+  //   assert take(filtered, 3) == list(symbols("x1 x4 x5"))
+  //   => [x1, x4, x5]
+  it.todo("test_filter_symbols:198");
   // the generated test does not reproduce the replay
   //   assert sift(list(range(5)), lambda _: _ % 2) == {1: [1, 3], 0: [0, 2, 4]}
   //   => {1: [1, 3], 0: [0, 2, 4]}
@@ -540,6 +548,14 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   //           sift([0, 1, 2, 3], lambda x: x % 3, binary=True))
   //   => None
   it.todo("test_sift:216");
+  // a value without provenance ([object Generator] )
+  //   assert take(X, 5) == list(symbols('x0:5'))
+  //   => [x0, x1, x2, x3, x4]
+  it.todo("test_take:223");
+  // a value without provenance ([object Generator] )
+  //   assert take(X, 5) == list(symbols('x5:10'))
+  //   => [x5, x6, x7, x8, x9]
+  it.todo("test_take:224");
   it("test_take:226", () => {
     expect(sympyStr(take([1, 2, 3, 4, 5], 5))).toBe('[1, 2, 3, 4, 5]');
   });
@@ -1103,6 +1119,10 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   it("test_runs:683", () => {
     expect(sympyStr(runs([2, 1, 1]))).toBe('[[2], [1], [1]]');
   });
+  // a callback whose invocations return different values
+  //   assert runs([2, 1, 1], lt) == [[2, 1], [1]]
+  //   => [[2, 1], [1]]
+  it.todo("test_runs:685");
   it("test_reshape:690", () => {
     expect(sympyStr(reshape([1, 2, 3, 4, 5, 6, 7, 8], [4]))).toBe('[[1, 2, 3, 4], [5, 6, 7, 8]]');
   });
@@ -1136,6 +1156,15 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   it("test_reshape:709", () => {
     expect(() => reshape([0, 1], [3])).toThrow(RangeError);
   });
+  // a primitive result that no library call returned
+  //   assert list(uniq(p for p in partitions(4))) == \
+  //           [{4: 1}, {1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}]
+  //   => [{4: 1}, {1: 1, 3: 1}, {2: 2}, {1: 2, 2: 1}, {1: 4}]
+  it.todo("test_uniq:713");
+  // a value without provenance ([object Generator] )
+  //   assert list(uniq(x % 2 for x in range(5))) == [0, 1]
+  //   => [0, 1]
+  it.todo("test_uniq:715");
   it("test_uniq:716", () => {
     expect(sympyStr(pyItems([uniq('a').next().value]))).toBe('[\'a\']');
   });
@@ -1147,6 +1176,11 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
     const v1 = uniq([[1], [2, 1], [1]]);
     expect(sympyStr(pyItems([v1.next().value, v1.next().value]))).toBe('[[1], [2, 1]]');
   });
+  // a value without provenance ([object Generator] )
+  //   assert list(uniq(permutations(i for i in [[1], 2, 2]))) == \
+  //           [([1], 2, 2), (2, [1], 2), (2, 2, [1])]
+  //   => [([1], 2, 2), (2, [1], 2), (2, 2, [1])]
+  it.todo("test_uniq:719");
   // the generated test does not reproduce the replay
   //   assert list(uniq([2, 3, 2, 4, [2], [1], [2], [3], [1]])) == \
   //           [2, 3, 4, [2], [1], [3]]

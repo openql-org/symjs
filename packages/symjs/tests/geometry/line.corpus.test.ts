@@ -428,14 +428,12 @@ describe("doctests of sympy.geometry.line", () => {
   it("Segment((1, 0), (1, 1)) # tuples are interpreted as pts", () => {
     expect(sympyStr(Segment([1, 0], [1, 1]))).toBe('Segment2D(Point2D(1, 0), Point2D(1, 1))');
   });
-  // the arguments do not type-check against the public API
-  //   s.points
-  //   => (Point2D(4, 3), Point2D(1, 1))
-  it.todo("s.points");
-  // the arguments do not type-check against the public API
-  //   s.slope
-  //   => 2/3
-  it.todo("s.slope");
+  it("s.points", () => {
+    expect(sympyMatches(asItems(asInstance(Segment2D(asInstance(Point2D(rational(4), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D).points), '(Point2D(4, 3), Point2D(1, 1))')).toBe(true);
+  });
+  it("s.slope", () => {
+    expect(sympyStr(asInstance(asInstance(Segment2D(asInstance(Point2D(rational(4), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D).slope, Rational))).toBe('2/3');
+  });
   it("s.length", () => {
     expect(sympyStr(Segment2D(Point2D(rational(4), rational(3), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).length)).toBe('sqrt(13)');
   });
@@ -445,10 +443,9 @@ describe("doctests of sympy.geometry.line", () => {
   it("Segment((1, 0, 0), (1, 1, 1)) # tuples are interpreted as pts", () => {
     expect(sympyStr(Segment([1, 0, 0], [1, 1, 1]))).toBe('Segment3D(Point3D(1, 0, 0), Point3D(1, 1, 1))');
   });
-  // the arguments do not type-check against the public API
-  //   s.points
-  //   => (Point3D(4, 3, 9), Point3D(1, 1, 7))
-  it.todo("s.points (2)");
+  it("s.points (2)", () => {
+    expect(sympyMatches(asItems(asInstance(Segment3D(asInstance(Point3D(rational(4), rational(3), rational(9), { evaluate: false }), Point3D), asInstance(Point3D(rational(1), rational(1), rational(7), { evaluate: false }), Point3D)), Segment3D).points), '(Point3D(4, 3, 9), Point3D(1, 1, 7))')).toBe(true);
+  });
   it("s.length (2)", () => {
     expect(sympyStr(Segment3D(Point3D(rational(4), rational(3), rational(9), { evaluate: false }), Point3D(rational(1), rational(1), rational(7), { evaluate: false })).length)).toBe('sqrt(17)');
   });
@@ -500,14 +497,12 @@ describe("doctests of sympy.geometry.line", () => {
   it("Segment((1, 0), (1, 1)) # tuples are interpreted as pts (2)", () => {
     expect(sympyStr(Segment([1, 0], [1, 1]))).toBe('Segment2D(Point2D(1, 0), Point2D(1, 1))');
   });
-  // the arguments do not type-check against the public API
-  //   s.points
-  //   => (Point2D(4, 3), Point2D(1, 1))
-  it.todo("s.points (3)");
-  // the arguments do not type-check against the public API
-  //   s.slope
-  //   => 2/3
-  it.todo("s.slope (2)");
+  it("s.points (3)", () => {
+    expect(sympyMatches(asItems(asInstance(Segment2D(asInstance(Point2D(rational(4), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D).points), '(Point2D(4, 3), Point2D(1, 1))')).toBe(true);
+  });
+  it("s.slope (2)", () => {
+    expect(sympyStr(asInstance(asInstance(Segment2D(asInstance(Point2D(rational(4), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D).slope, Rational))).toBe('2/3');
+  });
   it("s.length (3)", () => {
     expect(sympyStr(Segment2D(Point2D(rational(4), rational(3), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).length)).toBe('sqrt(13)');
   });
@@ -517,10 +512,9 @@ describe("doctests of sympy.geometry.line", () => {
   it("Segment3D((1, 0, 0), (1, 1, 1)) # tuples are interpreted as pts", () => {
     expect(sympyStr(Segment3D([1, 0, 0], [1, 1, 1]))).toBe('Segment3D(Point3D(1, 0, 0), Point3D(1, 1, 1))');
   });
-  // the arguments do not type-check against the public API
-  //   s.points
-  //   => (Point3D(4, 3, 9), Point3D(1, 1, 7))
-  it.todo("s.points (4)");
+  it("s.points (4)", () => {
+    expect(sympyMatches(asItems(asInstance(Segment3D(asInstance(Point3D(rational(4), rational(3), rational(9), { evaluate: false }), Point3D), asInstance(Point3D(rational(1), rational(1), rational(7), { evaluate: false }), Point3D)), Segment3D).points), '(Point3D(4, 3, 9), Point3D(1, 1, 7))')).toBe(true);
+  });
   it("s.length (4)", () => {
     expect(sympyStr(Segment3D(Point3D(rational(4), rational(3), rational(9), { evaluate: false }), Point3D(rational(1), rational(1), rational(7), { evaluate: false })).length)).toBe('sqrt(17)');
   });
@@ -1838,4 +1832,8 @@ describe("sympy/geometry/tests/test_line.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // the printed result differs (false)
+  //   assert not l1.intersection(l2)
+  //   => False
+  it.todo("test_issue_12598:861");
 });

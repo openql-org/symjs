@@ -133,6 +133,30 @@ describe("doctests of sympy.combinatorics.subsets", () => {
 });
 
 describe("sympy/combinatorics/tests/test_subsets.py", () => {
+  // the printed result differs (false)
+  //   assert a.next_binary() == Subset(['b'], ['a', 'b', 'c', 'd'])
+  //   => Subset(['b'], ['a', 'b', 'c', 'd'])
+  it.todo("test_subset:7");
+  // the printed result differs (false)
+  //   assert a.prev_binary() == Subset(['c'], ['a', 'b', 'c', 'd'])
+  //   => Subset(['c'], ['a', 'b', 'c', 'd'])
+  it.todo("test_subset:8");
+  // the printed result differs (false)
+  //   assert a.next_lexicographic() == Subset(['d'], ['a', 'b', 'c', 'd'])
+  //   => Subset(['d'], ['a', 'b', 'c', 'd'])
+  it.todo("test_subset:9");
+  // the printed result differs (false)
+  //   assert a.prev_lexicographic() == Subset(['c'], ['a', 'b', 'c', 'd'])
+  //   => Subset(['c'], ['a', 'b', 'c', 'd'])
+  it.todo("test_subset:10");
+  // the printed result differs (false)
+  //   assert a.next_gray() == Subset(['c'], ['a', 'b', 'c', 'd'])
+  //   => Subset(['c'], ['a', 'b', 'c', 'd'])
+  it.todo("test_subset:11");
+  // the printed result differs (false)
+  //   assert a.prev_gray() == Subset(['d'], ['a', 'b', 'c', 'd'])
+  //   => Subset(['d'], ['a', 'b', 'c', 'd'])
+  it.todo("test_subset:12");
   it("test_subset:13", () => {
     expect(sympyStr(new Subset(['c', 'd'], ['a', 'b', 'c', 'd']).rankBinary)).toBe('3');
   });
@@ -155,6 +179,24 @@ describe("sympy/combinatorics/tests/test_subsets.py", () => {
     } finally {
       pprintUseUnicode(unicode);
     }
+  });
+  it("test_subset:21", () => {
+    expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).nextBinary())).toBe('Subset([2, 5, 6], [1, 2, 3, 4, 5, 6, 7])');
+  });
+  it("test_subset:22", () => {
+    expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).prevBinary())).toBe('Subset([2, 5], [1, 2, 3, 4, 5, 6, 7])');
+  });
+  it("test_subset:23", () => {
+    expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).nextLexicographic())).toBe('Subset([2, 6], [1, 2, 3, 4, 5, 6, 7])');
+  });
+  it("test_subset:24", () => {
+    expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).prevLexicographic())).toBe('Subset([2, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7])');
+  });
+  it("test_subset:25", () => {
+    expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).nextGray())).toBe('Subset([2, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7])');
+  });
+  it("test_subset:26", () => {
+    expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).prevGray())).toBe('Subset([2, 5], [1, 2, 3, 4, 5, 6, 7])');
   });
   it("test_subset:27", () => {
     expect(sympyStr(new Subset([2, 5, 7], [1, 2, 3, 4, 5, 6, 7]).rankBinary)).toBe('37');
@@ -188,6 +230,12 @@ describe("sympy/combinatorics/tests/test_subsets.py", () => {
   });
   it("test_subset:55", () => {
     expect(() => Subset.subsetFromBitlist(['a', 'b'], '010')).toThrow(RangeError);
+  });
+  it("test_subset:57", () => {
+    expect(sympyStr(new Subset(['a'], ['a', 'b']))).not.toBe('Subset([\'b\'], [\'a\', \'b\'])');
+  });
+  it("test_subset:58", () => {
+    expect(sympyStr(new Subset(['a'], ['a', 'b']))).not.toBe('Subset([\'a\'], [\'a\', \'c\'])');
   });
   // the printed result differs ([[1, 2], [1, 3], [2, 3]])
   //   assert list(ksubsets([1, 2, 3], 2)) == [(1, 2), (1, 3), (2, 3)]

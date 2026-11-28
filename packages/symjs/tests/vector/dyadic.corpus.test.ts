@@ -8,30 +8,24 @@ import { Add, BaseDyadic, BaseVector, CoordSys3D, Dyadic, DyadicAdd, DyadicMul, 
 import { asInstance, asItems, at, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.vector.dyadic", () => {
-  // the arguments do not type-check against the public API
-  //   D1.dot(D2)
-  //   => (N.i|N.j)
-  it.todo("D1.dot(D2)");
-  // the arguments do not type-check against the public API
-  //   D1.dot(N.j)
-  //   => N.i
-  it.todo("D1.dot(N.j)");
-  // the arguments do not type-check against the public API
-  //   d.cross(N.j)
-  //   => (N.i|N.k)
-  it.todo("d.cross(N.j)");
-  // the arguments do not type-check against the public API
-  //   d.cross(N.j)
-  //   => (N.i|N.k)
-  it.todo("d.cross(N.j) (2)");
-  // the arguments do not type-check against the public API
-  //   D1.dot(D2)
-  //   => (N.i|N.j)
-  it.todo("D1.dot(D2) (2)");
-  // the arguments do not type-check against the public API
-  //   D1.dot(N.j)
-  //   => N.i
-  it.todo("D1.dot(N.j) (2)");
+  it("D1.dot(D2)", () => {
+    expect(sympyStr(asInstance(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic).dot(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic)), BaseDyadic))).toBe('(N.i|N.j)');
+  });
+  it("D1.dot(N.j)", () => {
+    expect(sympyStr(asInstance(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic).dot(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseVector))).toBe('N.i');
+  });
+  it("d.cross(N.j)", () => {
+    expect(sympyStr(asInstance(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector)), BaseDyadic).cross(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic))).toBe('(N.i|N.k)');
+  });
+  it("d.cross(N.j) (2)", () => {
+    expect(sympyStr(asInstance(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector)), BaseDyadic).cross(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic))).toBe('(N.i|N.k)');
+  });
+  it("D1.dot(D2) (2)", () => {
+    expect(sympyStr(asInstance(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic).dot(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic)), BaseDyadic))).toBe('(N.i|N.j)');
+  });
+  it("D1.dot(N.j) (2)", () => {
+    expect(sympyStr(asInstance(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic).dot(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseVector))).toBe('N.i');
+  });
   it("d.to_matrix(N)", () => {
     expect(sympyStr(asInstance(asInstance(DyadicAdd(asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector)), BaseDyadic), asInstance(DyadicMul(rational(2), asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 0), BaseVector)), BaseDyadic)), DyadicMul)), DyadicAdd).toMatrix(asInstance(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D)), Matrix))).toBe('Matrix([[1, 0, 0], [2, 0, 0], [0, 0, 0]])');
   });
@@ -45,6 +39,10 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   it.fails("test_dyadic:16", () => {
     expect(sympyStr(Dyadic.zero)).not.toBe('0');
   });
+  // printed with class:DyadicZero
+  //   assert isinstance(Dyadic.zero, DyadicZero)
+  //   => True
+  it.todo("test_dyadic:17");
   it("test_dyadic:18", () => {
     expect(sympyStr(BaseDyadic(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))).not.toBe('(A.j|A.i)');
   });
@@ -54,6 +52,14 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
   it("test_dyadic:19 (2)", () => {
     expect(sympyStr(BaseDyadic(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), Vector.zero))).toBe('0');
   });
+  // a result object that did not come from the library
+  //   assert isinstance(d1, BaseDyadic)
+  //   => True
+  it.todo("test_dyadic:26");
+  // printed with class:DyadicMul
+  //   assert isinstance(d_mul, DyadicMul)
+  //   => True
+  it.todo("test_dyadic:28");
   it("test_dyadic:29", () => {
     expect(sympyStr(BaseDyadic(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)))).toBe('(A.i|A.i)');
   });
@@ -61,6 +67,10 @@ describe("sympy/vector/tests/test_dyadic.py", () => {
     const a = new Sym('a');
     expect(sympyStr(a)).toBe('a');
   });
+  // printed with class:DyadicAdd
+  //   assert isinstance(a*d1 + b*d3, DyadicAdd)
+  //   => True
+  it.todo("test_dyadic:31");
   // a result object that did not come from the library
   //   assert d1 == A.i.outer(A.i)
   //   => (A.i|A.i)

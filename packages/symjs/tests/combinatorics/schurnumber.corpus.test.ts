@@ -29,6 +29,22 @@ describe("doctests of sympy.combinatorics.schur_number", () => {
 });
 
 describe("sympy/combinatorics/tests/test_schur_number.py", () => {
+  it("test_schur_partition:19", () => {
+    expect(() => schurPartition(oo)).toThrow(RangeError);
+  });
+  it("test_schur_partition:20", () => {
+    expect(() => schurPartition(-1)).toThrow(RangeError);
+  });
+  it("test_schur_partition:21", () => {
+    expect(() => schurPartition(0)).toThrow(RangeError);
+  });
+  it("test_schur_partition:22", () => {
+    expect(sympyStr(schurPartition(2))).toBe('[[1, 2]]');
+  });
+  it("test_schur_partition:42", () => {
+    const x = new Sym('x');
+    expect(() => schurPartition(x)).toThrow(RangeError);
+  });
   it("test_schur_number:47", () => {
     expect(sympyStr(SchurNumber(1))).toBe('1');
   });

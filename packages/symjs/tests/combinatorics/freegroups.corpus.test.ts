@@ -365,17 +365,29 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]))).toBe('<free group on the generators (x, y, z)>');
   });
+  it("test_FreeGroup__eq__:52", () => {
+    expect(sympyStr(at(freeGroup('x, y, z'), 0))).toBe('<free group on the generators (x, y, z)>');
+  });
   it("test_FreeGroup__eq__:54", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]))).not.toBe('<free group on the generators (a, x, y)>');
+  });
+  it("test_FreeGroup__eq__:55", () => {
+    expect(sympyStr(at(freeGroup('x, y, z'), 0))).not.toBe('<free group on the generators (a, x, y)>');
   });
   it("test_FreeGroup__eq__:57", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new FreeGroup([x, y]))).not.toBe('<free group on the generators (x, y, z)>');
   });
+  it("test_FreeGroup__eq__:58", () => {
+    expect(sympyStr(at(freeGroup('x, y'), 0))).not.toBe('<free group on the generators (x, y, z)>');
+  });
   it("test_FreeGroup__eq__:60", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]))).not.toBe('<free group on the generators (x, y)>');
+  });
+  it("test_FreeGroup__eq__:61", () => {
+    expect(sympyStr(at(freeGroup('x, y, z'), 0))).not.toBe('<free group on the generators (x, y)>');
   });
   it("test_FreeGroup__getitem__:65", () => {
     const [x, y, z] = symbols('x y z');

@@ -1007,6 +1007,10 @@ describe("sympy/core/tests/test_match.py", () => {
   it("test_issue_4559:637", () => {
     expect(sympyStr(match(new Mul([rational(-1), pi]), new Pow(new Wild('a', { exclude: [] }), rational(2)), { old: false }))).toBe('{a_: I*sqrt(pi)}');
   });
+  it("test_issue_4883:651", () => {
+    const x = new Sym('x');
+    expect(sympyStr(match(new Pow(new Add([rational(-2), x]), rational(2)), new Pow(new Add([x, new Mul([rational(-1), new Wild('a', { exclude: [] })])]), rational(2)), { old: false }))).toBe('{a_: 2}');
+  });
   // printed with set
   //   assert set(p.match(pat).values()) == ans
   //   => {0, y - 1/8}

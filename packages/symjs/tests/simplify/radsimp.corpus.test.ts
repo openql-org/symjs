@@ -855,6 +855,10 @@ describe("sympy/simplify/tests/test_radsimp.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(unchanged(mul, fn('abs', [x], { evaluate: false }), fn('abs', [y], { evaluate: false })))).toBe('True');
   });
+  // printed with head:Abs
+  //   assert isinstance(ans, Abs)
+  //   => True
+  it.todo("test_collect_abs:475");
   it("test_collect_abs:476", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(collectAbs(new Mul([fn('abs', [x], { evaluate: false }), fn('abs', [y], { evaluate: false })])))).toBe('Abs(x*y)');

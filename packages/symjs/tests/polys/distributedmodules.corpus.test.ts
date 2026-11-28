@@ -206,6 +206,106 @@ describe("sympy/polys/tests/test_distributedmodules.py", () => {
   it("test_conversion:139", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  // a primitive result that no library call returned
+  //   assert contains([x, y], x)
+  //   => True
+  it.todo("test_nontrivial:151");
+  // a primitive result that no library call returned
+  //   assert contains([x, y], x + y)
+  //   => True
+  it.todo("test_nontrivial:152");
+  // a primitive result that no library call returned
+  //   assert not contains([x, y], 1)
+  //   => False
+  it.todo("test_nontrivial:153");
+  // a primitive result that no library call returned
+  //   assert not contains([x, y], z)
+  //   => False
+  it.todo("test_nontrivial:154");
+  // a primitive result that no library call returned
+  //   assert contains([x**2 + y, x**2 + x], x - y)
+  //   => True
+  it.todo("test_nontrivial:155");
+  // a primitive result that no library call returned
+  //   assert not contains([x + y + z, x*y + x*z + y*z, x*y*z], x**2)
+  //   => False
+  it.todo("test_nontrivial:156");
+  // a primitive result that no library call returned
+  //   assert contains([x + y + z, x*y + x*z + y*z, x*y*z], x**3)
+  //   => True
+  it.todo("test_nontrivial:157");
+  // a primitive result that no library call returned
+  //   assert contains([x + y + z, x*y + x*z + y*z, x*y*z], x**4)
+  //   => True
+  it.todo("test_nontrivial:158");
+  // a primitive result that no library call returned
+  //   assert not contains([x + y + z, x*y + x*z + y*z, x*y*z], x*y**2)
+  //   => False
+  it.todo("test_nontrivial:159");
+  // a primitive result that no library call returned
+  //   assert contains([x + y + z, x*y + x*z + y*z, x*y*z], x**4 + y**3 + 2*z*y*x)
+  //   => True
+  it.todo("test_nontrivial:160");
+  // a primitive result that no library call returned
+  //   assert contains([x + y + z, x*y + x*z + y*z, x*y*z], x*y*z)
+  //   => True
+  it.todo("test_nontrivial:161");
+  // a primitive result that no library call returned
+  //   assert contains([x, 1 + x + y, 5 - 7*y], 1)
+  //   => True
+  it.todo("test_nontrivial:162");
+  // a primitive result that no library call returned
+  //   assert contains(
+  //           [x**3 + y**3, y**3 + z**3, z**3 + x**3, x**2*y + x**2*z + y**2*z],
+  //           x**3)
+  //   => True
+  it.todo("test_nontrivial:163");
+  // a primitive result that no library call returned
+  //   assert not contains(
+  //           [x**3 + y**3, y**3 + z**3, z**3 + x**3, x**2*y + x**2*z + y**2*z],
+  //           x**2 + y**2)
+  //   => False
+  it.todo("test_nontrivial:166");
+  // a primitive result that no library call returned
+  //   assert not contains([x*(1 + x + y), y*(1 + z)], x)
+  //   => False
+  it.todo("test_nontrivial:171");
+  // a primitive result that no library call returned
+  //   assert not contains([x*(1 + x + y), y*(1 + z)], x + y)
+  //   => False
+  it.todo("test_nontrivial:172");
+  // a primitive result that no library call returned
+  //   assert contains([x, y], x)
+  //   => True
+  it.todo("test_local:184");
+  // a primitive result that no library call returned
+  //   assert contains([x, y], x + y)
+  //   => True
+  it.todo("test_local:185");
+  // a primitive result that no library call returned
+  //   assert not contains([x, y], 1)
+  //   => False
+  it.todo("test_local:186");
+  // a primitive result that no library call returned
+  //   assert not contains([x, y], z)
+  //   => False
+  it.todo("test_local:187");
+  // a primitive result that no library call returned
+  //   assert contains([x**2 + y, x**2 + x], x - y)
+  //   => True
+  it.todo("test_local:188");
+  // a primitive result that no library call returned
+  //   assert not contains([x + y + z, x*y + x*z + y*z, x*y*z], x**2)
+  //   => False
+  it.todo("test_local:189");
+  // a primitive result that no library call returned
+  //   assert contains([x*(1 + x + y), y*(1 + z)], x)
+  //   => True
+  it.todo("test_local:190");
+  // a primitive result that no library call returned
+  //   assert contains([x*(1 + x + y), y*(1 + z)], x + y)
+  //   => True
+  it.todo("test_local:191");
   it("test_uncovered_line:200", () => {
     expect(sympyStr([])).toBe('[]');
   });

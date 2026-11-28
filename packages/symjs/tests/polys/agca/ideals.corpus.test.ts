@@ -195,6 +195,102 @@ describe("sympy/polys/agca/tests/test_ideals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(x))).not.toBe('<1>');
   });
+  it("test_nontriv_global:67", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(x, y).contains(x))).toBe('True');
+  });
+  it("test_nontriv_global:68", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(x, y).contains(new Add([x, y])))).toBe('True');
+  });
+  it("test_nontriv_global:69", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(x, y).contains(rational(1)))).toBe('False');
+  });
+  it("test_nontriv_global:70", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(x, y).contains(z))).toBe('False');
+  });
+  it("test_nontriv_global:71", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([y, new Pow(x, rational(2))]), new Add([x, new Pow(x, rational(2))])).contains(new Add([x, new Mul([rational(-1), y])])))).toBe('True');
+  });
+  it("test_nontriv_global:72", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Pow(x, rational(2))))).toBe('False');
+  });
+  it("test_nontriv_global:73", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Pow(x, rational(3))))).toBe('True');
+  });
+  it("test_nontriv_global:74", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Pow(x, rational(4))))).toBe('True');
+  });
+  it("test_nontriv_global:75", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Mul([x, new Pow(y, rational(2))])))).toBe('False');
+  });
+  it("test_nontriv_global:76", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Add([new Pow(x, rational(4)), new Pow(y, rational(3)), new Mul([rational(2), x, y, z])])))).toBe('True');
+  });
+  it("test_nontriv_global:77", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Mul([x, y, z])))).toBe('True');
+  });
+  it("test_nontriv_global:78", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(x, new Add([rational(1), x, y]), new Add([rational(5), new Mul([rational(-7), y])])).contains(rational(1)))).toBe('True');
+  });
+  it("test_nontriv_global:79", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([new Pow(x, rational(3)), new Pow(y, rational(3))]), new Add([new Pow(y, rational(3)), new Pow(z, rational(3))]), new Add([new Pow(x, rational(3)), new Pow(z, rational(3))]), new Add([new Mul([y, new Pow(x, rational(2))]), new Mul([z, new Pow(x, rational(2))]), new Mul([z, new Pow(y, rational(2))])])).contains(new Pow(x, rational(3))))).toBe('True');
+  });
+  it("test_nontriv_global:82", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Add([new Pow(x, rational(3)), new Pow(y, rational(3))]), new Add([new Pow(y, rational(3)), new Pow(z, rational(3))]), new Add([new Pow(x, rational(3)), new Pow(z, rational(3))]), new Add([new Mul([y, new Pow(x, rational(2))]), new Mul([z, new Pow(x, rational(2))]), new Mul([z, new Pow(y, rational(2))])])).contains(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))])))).toBe('False');
+  });
+  it("test_nontriv_global:87", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Mul([x, new Add([rational(1), x, y])]), new Mul([y, new Add([rational(1), z])])).contains(x))).toBe('False');
+  });
+  it("test_nontriv_global:88", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'grevlex').ideal(new Mul([x, new Add([rational(1), x, y])]), new Mul([y, new Add([rational(1), z])])).contains(new Add([x, y])))).toBe('False');
+  });
+  it("test_nontriv_local:97", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(x, y).contains(x))).toBe('True');
+  });
+  it("test_nontriv_local:98", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(x, y).contains(new Add([x, y])))).toBe('True');
+  });
+  it("test_nontriv_local:99", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(x, y).contains(rational(1)))).toBe('False');
+  });
+  it("test_nontriv_local:100", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(x, y).contains(z))).toBe('False');
+  });
+  it("test_nontriv_local:101", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(new Add([y, new Pow(x, rational(2))]), new Add([x, new Pow(x, rational(2))])).contains(new Add([x, new Mul([rational(-1), y])])))).toBe('True');
+  });
+  it("test_nontriv_local:102", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(new Add([x, y, z]), new Add([new Mul([x, y]), new Mul([x, z]), new Mul([y, z])]), new Mul([x, y, z])).contains(new Pow(x, rational(2))))).toBe('False');
+  });
+  it("test_nontriv_local:103", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(new Mul([x, new Add([rational(1), x, y])]), new Mul([y, new Add([rational(1), z])])).contains(x))).toBe('True');
+  });
+  it("test_nontriv_local:104", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y, z], 'ilex').ideal(new Mul([x, new Add([rational(1), x, y])]), new Mul([y, new Add([rational(1), z])])).contains(new Add([x, y])))).toBe('True');
+  });
   // the printed result differs (false)
   //   assert R.ideal(x, y).intersect(R.ideal(y**2, z)) == R.ideal(y**2, y*z, x*z)
   //   => <y**2,y*z,x*z>

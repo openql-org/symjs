@@ -126,10 +126,10 @@ describe("sympy/core/tests/test_parameters.py", () => {
     expect(equivalent(sympyStr(rational(4).mul(rational(2))), '2*4', [], { fn: '.__mul__', input: '4' })).toBe(true);
   });
   it("test_add:46", () => {
-    expect(equivalent(sympyStr(rational(6).div(rational(3))), '6/3**1', [], { fn: '.__truediv__', input: '6' })).toBe(true);
+    expect(equivalent(sympyStr(rational(6).div(rational(3))), '6/3', [], { fn: '.__truediv__', input: '6' })).toBe(true);
   });
   it("test_add:47", () => {
-    expect(equivalent(sympyStr(new Pow(rational(3), rational(-1)).mul(rational(6))), '6/3**1', [], { fn: '.__mul__', input: '1/3' })).toBe(true);
+    expect(equivalent(sympyStr(new Pow(rational(3), rational(-1)).mul(rational(6))), '6/3', [], { fn: '.__mul__', input: '1/3' })).toBe(true);
   });
   it("test_add:49", () => {
     expect(equivalent(sympyStr(rational(9).pow(2)), '9**2', [], { fn: '.__pow__', input: '9' })).toBe(true);
@@ -138,38 +138,38 @@ describe("sympy/core/tests/test_parameters.py", () => {
     expect(equivalent(sympyStr(rational(2).pow(9)), '2**9', [], { fn: '.__pow__', input: '2' })).toBe(true);
   });
   it("test_add:52", () => {
-    expect(equivalent(sympyStr(rational(2).div(rational(2))), '2/2**1', [], { fn: '.__truediv__', input: '2' })).toBe(true);
+    expect(equivalent(sympyStr(rational(2).div(rational(2))), '2/2', [], { fn: '.__truediv__', input: '2' })).toBe(true);
   });
   it("test_add:53", () => {
-    expect(equivalent(sympyStr(new Pow(rational(2), rational(-1)).mul(rational(2))), '2/2**1', [], { fn: '.__mul__', input: '1/2' })).toBe(true);
+    expect(equivalent(sympyStr(new Pow(rational(2), rational(-1)).mul(rational(2))), '2/2', [], { fn: '.__mul__', input: '1/2' })).toBe(true);
   });
   // a value that depends on itself
   //   assert S(2) / 3 + 1 == Add(S(2) / 3, 1)
-  //   => 2/3**1 + 1
+  //   => 2/3 + 1
   it.todo("test_add:55");
   // a value that depends on itself
   //   assert 1 + S(2) / 3 == Add(1, S(2) / 3)
-  //   => 2/3**1 + 1
+  //   => 2/3 + 1
   it.todo("test_add:56");
   // a value that depends on itself
   //   assert S(4) / 7 - 3 == Add(S(4) / 7, -3)
-  //   => -3 + 4/7**1
+  //   => -3 + 4/7
   it.todo("test_add:58");
   // a value that depends on itself
   //   assert -3 + S(4) / 7 == Add(-3, S(4) / 7)
-  //   => -3 + 4/7**1
+  //   => -3 + 4/7
   it.todo("test_add:59");
   it("test_add:61", () => {
-    expect(equivalent(sympyStr(new Mul([rational(2), new Pow(rational(4), rational(-1))]).mul(rational(4))), '(2/4**1)*4', [], { fn: '.__mul__', input: '2/4' })).toBe(true);
+    expect(equivalent(sympyStr(new Mul([rational(2), new Pow(rational(4), rational(-1))]).mul(rational(4))), '(2/4)*4', [], { fn: '.__mul__', input: '2/4' })).toBe(true);
   });
   it("test_add:62", () => {
-    expect(equivalent(sympyStr(rational(4).mul(new Mul([rational(2), new Pow(rational(4), rational(-1))]))), '4*(2/4**1)', [], { fn: '.__mul__', input: '4' })).toBe(true);
+    expect(equivalent(sympyStr(rational(4).mul(new Mul([rational(2), new Pow(rational(4), rational(-1))]))), '4*(2/4)', [], { fn: '.__mul__', input: '4' })).toBe(true);
   });
   it("test_add:64", () => {
-    expect(equivalent(sympyStr(rational(6).div(rational(3))), '6/3**1', [], { fn: '.__truediv__', input: '6' })).toBe(true);
+    expect(equivalent(sympyStr(rational(6).div(rational(3))), '6/3', [], { fn: '.__truediv__', input: '6' })).toBe(true);
   });
   it("test_add:65", () => {
-    expect(equivalent(sympyStr(new Pow(rational(3), rational(-1)).mul(rational(6))), '6/3**1', [], { fn: '.__mul__', input: '1/3' })).toBe(true);
+    expect(equivalent(sympyStr(new Pow(rational(3), rational(-1)).mul(rational(6))), '6/3', [], { fn: '.__mul__', input: '1/3' })).toBe(true);
   });
   // a value that depends on itself
   //   assert S.One / 3 + sqrt(3) == Add(S.One / 3, sqrt(3))
@@ -180,10 +180,10 @@ describe("sympy/core/tests/test_parameters.py", () => {
   //   => 1/3 + sqrt(3)
   it.todo("test_add:68");
   it("test_add:70", () => {
-    expect(equivalent(sympyStr(new Pow(rational(2), rational(-1)).mul(new Float(10.333))), '10.333/2**1', [], { fn: '.__mul__', input: '1/2' })).toBe(true);
+    expect(equivalent(sympyStr(new Pow(rational(2), rational(-1)).mul(new Float(10.333))), '10.333/2', [], { fn: '.__mul__', input: '1/2' })).toBe(true);
   });
   it("test_add:71", () => {
-    expect(equivalent(sympyStr(new Float(10.333).mul(new Pow(rational(2), rational(-1)))), '10.333/2**1', [], { fn: '.__mul__', input: '10.3330000000000' })).toBe(true);
+    expect(equivalent(sympyStr(new Float(10.333).mul(new Pow(rational(2), rational(-1)))), '10.333/2', [], { fn: '.__mul__', input: '10.3330000000000' })).toBe(true);
   });
   it("test_add:73", () => {
     expect(equivalent(sympyStr(new Pow(rational(2), rational(1, 2)).mul(new Pow(rational(2), rational(1, 2)))), 'sqrt(2)*sqrt(2)', [], { fn: '.__mul__', input: 'sqrt(2)' })).toBe(true);

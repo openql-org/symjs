@@ -1438,6 +1438,10 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_li:554", () => {
     expect(sympyStr(fn('li', [oo], { evaluate: true }))).toBe('oo');
   });
+  // printed with head:li
+  //   assert isinstance(li(z), li)
+  //   => True
+  it.todo("test_li:556");
   it("test_li:557", () => {
     const z = new Sym('z', { positive: true });
     expect(sympyStr(unchanged(li, new Mul([rational(-1), z])))).toBe('True');
@@ -1520,6 +1524,10 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it.fails("test_Li:592", () => {
     expect(sympyStr(fn('Li', [oo], { evaluate: true }))).toBe('oo');
   });
+  // printed with head:Li
+  //   assert isinstance(Li(z), Li)
+  //   => True
+  it.todo("test_Li:594");
   it("test_Li:596", () => {
     const z = new Sym('z');
     expect(sympyStr(diff(fn('Li', [z]), z, 1))).toBe('1/log(z)');
@@ -1591,6 +1599,30 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   });
   it("test_si:620", () => {
     expect(sympyStr(fn('Shi', [S.NegativeInfinity], { evaluate: true }))).toBe('-oo');
+  });
+  it("test_si:639", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(fn('Si', [x]), x, { cdir: rational(1) }))).toBe('x');
+  });
+  it("test_si:640", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(fn('Si', [new Mul([rational(2), x])]), x, { cdir: rational(1) }))).toBe('2*x');
+  });
+  it("test_si:641", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(fn('Si', [fn('sin', [x], { evaluate: false })]), x, { cdir: rational(1) }))).toBe('x');
+  });
+  it("test_si:642", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(fn('Si', [new Add([rational(1), x])]), x, { cdir: rational(1) }))).toBe('Si(1)');
+  });
+  it.fails("test_si:643", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(fn('Si', [new Pow(x, rational(-1))]), x, { cdir: rational(1) }))).toBe('Si(1/x)');
+  });
+  it.fails("test_si:643 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(fn('Si', [new Pow(x, rational(-1))]), x, { cdir: rational(-1) }))).toBe('Si(1/x)');
   });
   it("test_si:646", () => {
     const x = new Sym('x');

@@ -77,6 +77,10 @@ describe("doctests of sympy.matrices.expressions.kronecker", () => {
 });
 
 describe("sympy/matrices/expressions/tests/test_kronecker.py", () => {
+  // printed with class:KroneckerProduct
+  //   assert isinstance(KroneckerProduct(A, B), KroneckerProduct)
+  //   => True
+  it.todo("test_KroneckerProduct:26");
   it("test_KroneckerProduct:27", () => {
     const [n, m, k] = symbols('n m k');
     expect(sympyStr(KroneckerProduct(new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, m)).subs(new MatrixSymbol('A', n, m), new MatrixSymbol('C', m, k)))).toBe('KroneckerProduct(C, B)');
@@ -194,5 +198,9 @@ describe("sympy/matrices/expressions/tests/test_kronecker.py", () => {
   it("test_KroneckerProduct_expand:142", () => {
     const n = new Sym('n');
     expect(sympyStr(asInstance(asInstance(KroneckerProduct(asInstance(MatAdd(new MatrixSymbol('X', n, n), new MatrixSymbol('Y', n, n)), MatAdd), asInstance(MatAdd(new MatrixSymbol('Y', n, n), new MatrixSymbol('Z', n, n)), MatAdd)), KroneckerProduct).expandKroneckerProduct(), MatAdd))).toBe('KroneckerProduct(X, Y) + KroneckerProduct(X, Z) + KroneckerProduct(Y, Y) + KroneckerProduct(Y, Z)');
+  });
+  it("test_KroneckerProduct_entry:150", () => {
+    const [n, m, o, p, i, j] = symbols('n m o p i j');
+    expect(sympyStr(asInstance(asInstance(KroneckerProduct(new MatrixSymbol('A', n, m), new MatrixSymbol('B', o, p)), KroneckerProduct).at(i, j), Mul))).toBe('A[Mod(floor(i/o), n), Mod(floor(j/p), m)]*B[Mod(i, o), Mod(j, p)]');
   });
 });

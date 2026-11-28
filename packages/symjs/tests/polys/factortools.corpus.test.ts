@@ -358,7 +358,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   });
   // printed with set
   //   assert set(factors) == {(x, 2), (x - 1, 1), (x + 1, 1), (x**2 + 1, 1)}
-  //   => {(x, 2), (x**2 + 1, 1), (x + 1, 1), (x - 1, 1)}
+  //   => {(x + 1, 1), (x, 2), (x - 1, 1), (x**2 + 1, 1)}
   it.todo("test_dup_zz_factor:203");
   it("test_dup_zz_factor:207", () => {
     const x = new Sym('x');
@@ -376,7 +376,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   //           (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2),
   //           (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2),
   //       }
-  //   => {(10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2), (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (5*x - 1, 1), (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1), (100*x**2 + 10*x - 1, 2)}
+  //   => {(10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1), (5*x - 1, 1), (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2), (100*x**2 + 10*x - 1, 2)}
   it.todo("test_dup_zz_factor:220");
   it("test_dup_zz_factor:236", () => {
     const x = new Sym('x');
@@ -389,7 +389,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   //           (x**4 - x**3 + x**2 - x + 1, 1),
   //           (x**4 + x**3 + x**2 + x + 1, 1),
   //       }
-  //   => {(x**4 + x**3 + x**2 + x + 1, 1), (x**4 - x**3 + x**2 - x + 1, 1), (x + 1, 1), (x - 1, 1)}
+  //   => {(x + 1, 1), (x**4 - x**3 + x**2 - x + 1, 1), (x**4 + x**3 + x**2 + x + 1, 1), (x - 1, 1)}
   it.todo("test_dup_zz_factor:237");
   it("test_dup_zz_factor:254", () => {
     const x = new Sym('x');
@@ -428,6 +428,9 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   it("test_dmp_zz_wang:302", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').dmpExpand([new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([rational(1), new Mul([rational(-4), y, new Pow(x, rational(2))]), new Mul([rational(-4), z, new Pow(x, rational(2))]), new Mul([rational(-1), x, y, z])]), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([rational(-2), y]), new Mul([rational(-3), x, z]), new Mul([rational(-1), y, new Pow(x, rational(2)), new Pow(z, rational(2))])]), [])), new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([y, new Mul([rational(-1), new Pow(z, rational(2))]), new Mul([new Pow(x, rational(2)), new Pow(y, rational(2))]), new Mul([rational(-1), new Pow(x, rational(2)), new Pow(z, rational(2))])]), []))]))).toBe('4*x**6*y**4*z**2 + 4*x**6*y**3*z**3 - 4*x**6*y**2*z**4 - 4*x**6*y*z**5 + x**5*y**4*z**3 + 12*x**5*y**3*z - x**5*y**2*z**5 + 12*x**5*y**2*z**2 - 12*x**5*y*z**3 - 12*x**5*z**4 + 8*x**4*y**4 + 6*x**4*y**3*z**2 + 8*x**4*y**3*z - 4*x**4*y**2*z**4 + 4*x**4*y**2*z**3 - 8*x**4*y**2*z**2 - 4*x**4*y*z**5 - 2*x**4*y*z**4 - 8*x**4*y*z**3 + 2*x**3*y**4*z + x**3*y**3*z**3 - x**3*y**2*z**5 - 2*x**3*y**2*z**3 + 9*x**3*y**2*z - 12*x**3*y*z**3 + 12*x**3*y*z**2 - 12*x**3*z**4 + 3*x**3*z**3 + 6*x**2*y**3 - 6*x**2*y**2*z**2 + 8*x**2*y**2*z - 2*x**2*y*z**4 - 8*x**2*y*z**3 + 2*x**2*y*z**2 + 2*x*y**3*z - 2*x*y**2*z**3 - 3*x*y*z + 3*x*z**3 - 2*y**2 + 2*y*z**2');
+  });
+  it("test_dmp_zz_wang_fail:311", () => {
+    expect(sympyStr(ZZ['new'](rational(6291469)))).toBe('6291469');
   });
   it("test_issue_6355:334", () => {
     const [x, y, z] = symbols('x y z');

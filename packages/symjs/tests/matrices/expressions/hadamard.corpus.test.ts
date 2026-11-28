@@ -81,6 +81,14 @@ describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
   it("test_mixed_indexing:42", () => {
     expect(sympyStr(asInstance(asInstance(MatMul(new MatrixSymbol('X', rational(2), rational(2)), asInstance(HadamardProduct(new MatrixSymbol('Y', rational(2), rational(2)), new MatrixSymbol('Z', rational(2), rational(2))), HadamardProduct)), MatMul).at(0, 0), Add))).toBe('X[0, 0]*Y[0, 0]*Z[0, 0] + X[0, 1]*Y[1, 0]*Z[1, 0]');
   });
+  // the arguments do not type-check against the public API
+  //   assert isinstance(expr, HadamardProduct)
+  //   => True
+  it.todo("test_canonicalize:51");
+  // printed with class:MatrixSymbol
+  //   assert isinstance(expr2, MatrixSymbol)
+  //   => True
+  it.todo("test_canonicalize:53");
   it("test_canonicalize:56", () => {
     expect(sympyStr(HadamardProduct(ZeroMatrix(rational(2), rational(2)), new MatrixSymbol('X', rational(2), rational(2))).doit())).toBe('0');
   });
@@ -101,6 +109,10 @@ describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(hadamardProduct(new MatrixSymbol('A', m, n)))).toBe('A');
   });
+  // printed with class:HadamardProduct
+  //   assert isinstance(hadamard_product(A, B), HadamardProduct)
+  //   => True
+  it.todo("test_hadamard:71");
   it("test_hadamard:72", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });
@@ -110,6 +122,10 @@ describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyStr(hadamardProduct(new MatrixSymbol('X', m, m), Identity(m)))).toBe('HadamardProduct(I, X)');
   });
+  // printed with class:HadamardProduct
+  //   assert isinstance(hadamard_product(X, I), HadamardProduct)
+  //   => True
+  it.todo("test_hadamard:74");
   it("test_hadamard:79", () => {
     const k = new Sym('k');
     expect(sympyStr(HadamardProduct(MatAdd(ZeroMatrix(k, rational(1)), OneMatrix(k, rational(1))), new MatrixSymbol('a', k, rational(1))).doit())).toBe('a');
@@ -134,6 +150,10 @@ describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(hadamardPower(new MatrixSymbol('A', m, n), rational(1)))).toBe('A');
   });
+  // printed with class:HadamardPower
+  //   assert isinstance(hadamard_power(A, 2), HadamardPower)
+  //   => True
+  it.todo("test_hadamard_power:104");
   it("test_hadamard_power:105", () => {
     const m = new Sym('m', { integer: true });
     const n = new Sym('n', { integer: true });

@@ -51,10 +51,18 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   it("test_construct_domain:29", () => {
     expect(sympyStr(constructDomain([rational(1, 2), rational(2)], {}), 't')).toBe('(QQ, [MPQ(1,2), MPQ(2,1)])');
   });
+  // printed with class:RealField
+  //   assert isinstance(result[0], RealField)
+  //   => True
+  it.todo("test_construct_domain:31");
   // the printed result differs (false)
   //   assert result[1] == [RR(3.14), RR(1.0), RR(0.5)]
   //   => [mpf('3.1400000000000001'), mpf('1.0'), mpf('0.5')]
   it.todo("test_construct_domain:32");
+  // printed with class:ComplexField
+  //   assert isinstance(result[0], ComplexField)
+  //   => True
+  it.todo("test_construct_domain:35");
   // the printed result differs (false)
   //   assert result[1] == [CC(3.14), CC(1.0j), CC(0.5)]
   //   => [mpc(real='3.1400000000000001', imag='0.0'), mpc(real='0.0', imag='1.0'), mpc(real='0.5', imag='0.0')]

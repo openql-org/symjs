@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
+import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
 import { asInstance, at, pyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.latex", () => {
@@ -1479,6 +1479,14 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_latex_cycle:314", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Cycle(), {}))).toBe('\\left( \\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_latex_permutation:318", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1957,6 +1965,15 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(new Pow(omega, beta), {}))).toBe('\\omega^{\\beta}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_latex_symbols_failing:437", () => {
+    const [mass, volume] = symbols('mass volume');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new Mul([new Pow(mass, rational(3)), new Pow(volume, rational(3))]), {}))).toBe('{\\mathrm{mass}}^{3} \\cdot {\\mathrm{volume}}^{3}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -4673,11 +4690,39 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_latex_derivatives:930", () => {
+    const x = new Sym('x');
+    const n = new Sym('n', { integer: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(derivative(new AppliedUndef('f', [x]), [[x, n]]), {}))).toBe('\\frac{d^{n}}{d x^{n}} f{\\left(x \\right)}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_latex_derivatives:935", () => {
     const [x1, x2] = symbols('x1 x2');
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(derivative(new AppliedUndef('f', [x1, x2]), [[x1, 1]]), {}))).toBe('\\frac{\\partial}{\\partial x_{1}} f{\\left(x_{1},x_{2} \\right)}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_derivatives:938", () => {
+    const [x, n1] = symbols('x n1');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(derivative(new AppliedUndef('f', [x]), [[x, n1]]), {}))).toBe('\\frac{d^{n_{1}}}{d x^{n_{1}}} f{\\left(x \\right)}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_latex_derivatives:941", () => {
+    const [x, n1, n2] = symbols('x n1 n2');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(derivative(new AppliedUndef('f', [x]), [[x, fn('Max', [n1, n2], { evaluate: false })]]), {}))).toBe('\\frac{d^{\\max\\left(n_{1}, n_{2}\\right)}}{d x^{\\max\\left(n_{1}, n_{2}\\right)}} f{\\left(x \\right)}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -5217,7 +5262,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(fourierSeries(x, x, [new Mul([rational(-1), pi]), pi]), {}))).toBe('2 \\sin{\\left(x \\right)} - \\sin{\\left(2 x \\right)} + \\frac{2 \\sin{\\left(3 x \\right)}}{3} + \\ldots');
+      expect(text(latex(new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [new Dummy('k', {}, 1000000), rational(1), oo]), SeqFormula(new Mul([new Pow(pi, rational(-1)), piecewise([new Add([new Mul([rational(2), new Pow(new Dummy('n', {}, 1000001), rational(-2)), fn('sin', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })]), new Mul([rational(-2), pi, new Pow(new Dummy('n', {}, 1000001), rational(-1)), fn('cos', [new Mul([pi, new Dummy('n', {}, 1000001)])], { evaluate: false })])]), And(Relational(new Dummy('n', {}, 1000001), S.NegativeInfinity, '>', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), oo, '<', { evaluate: false }), Relational(new Dummy('n', {}, 1000001), rational(0), '!=', { evaluate: false }))], [rational(0), true], { evaluate: false }), fn('sin', [new Mul([x, new Dummy('n', {}, 1000001)])], { evaluate: false })]), [new Dummy('n', {}, 1000001), rational(1), oo])] }), {}))).toBe('2 \\sin{\\left(x \\right)} - \\sin{\\left(2 x \\right)} + \\frac{2 \\sin{\\left(3 x \\right)}}{3} + \\ldots');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -5351,6 +5396,14 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_latex_symmetric_difference:1157", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SymmetricDifferenceNode([interval(rational(2), rational(5), false, false), interval(rational(4), rational(7), false, false)]), {}))).toBe('\\left[2, 5\\right] \\triangle \\left[4, 7\\right]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_latex_Complement:1163", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -5450,6 +5503,15 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_set_operators_parenthesis:1220", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SetOp('Intersection', [new SymmetricDifferenceNode([finiteSet(a), finiteSet(b)]), new SymmetricDifferenceNode([finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\triangle \\left\\{b\\right\\}\\right) \\cap \\left(\\left\\{c\\right\\} \\triangle \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_set_operators_parenthesis:1224", () => {
     const [a, b, c, d] = symbols('a b c d');
     const unicode = pprintUseUnicode(false);
@@ -5482,6 +5544,15 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(new SetOp('Union', [new SetOp('Complement', [finiteSet(a), finiteSet(b)]), new SetOp('Complement', [finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\setminus \\left\\{b\\right\\}\\right) \\cup \\left(\\left\\{c\\right\\} \\setminus \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1239", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SetOp('Union', [new SymmetricDifferenceNode([finiteSet(a), finiteSet(b)]), new SymmetricDifferenceNode([finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\triangle \\left\\{b\\right\\}\\right) \\cup \\left(\\left\\{c\\right\\} \\triangle \\left\\{d\\right\\}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -5522,11 +5593,65 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_set_operators_parenthesis:1259", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SetOp('Complement', [new SymmetricDifferenceNode([finiteSet(a), finiteSet(b)]), new SymmetricDifferenceNode([finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\triangle \\left\\{b\\right\\}\\right) \\setminus \\left(\\left\\{c\\right\\} \\triangle \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_set_operators_parenthesis:1263", () => {
     const [a, b, c, d] = symbols('a b c d');
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(new SetOp('Complement', [ProductSet(finiteSet(a), finiteSet(b)), ProductSet(finiteSet(c), finiteSet(d))]), {}))).toBe('\\left(\\left\\{a\\right\\} \\times \\left\\{b\\right\\}\\right) \\setminus \\left(\\left\\{c\\right\\} \\times \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1268", () => {
+    const [a, c, d] = symbols('a c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SymmetricDifferenceNode([finiteSet(a), new SymmetricDifferenceNode([finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left\\{a\\right\\} \\triangle \\left(\\left\\{c\\right\\} \\triangle \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1271", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SymmetricDifferenceNode([new SetOp('Union', [finiteSet(a), finiteSet(b)]), new SetOp('Union', [finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\cup \\left\\{b\\right\\}\\right) \\triangle \\left(\\left\\{c\\right\\} \\cup \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1275", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SymmetricDifferenceNode([new SetOp('Intersection', [finiteSet(a), finiteSet(b)]), new SetOp('Intersection', [finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\cap \\left\\{b\\right\\}\\right) \\triangle \\left(\\left\\{c\\right\\} \\cap \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1279", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SymmetricDifferenceNode([new SetOp('Complement', [finiteSet(a), finiteSet(b)]), new SetOp('Complement', [finiteSet(c), finiteSet(d)])]), {}))).toBe('\\left(\\left\\{a\\right\\} \\setminus \\left\\{b\\right\\}\\right) \\triangle \\left(\\left\\{c\\right\\} \\setminus \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1283", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new SymmetricDifferenceNode([ProductSet(finiteSet(a), finiteSet(b)), ProductSet(finiteSet(c), finiteSet(d))]), {}))).toBe('\\left(\\left\\{a\\right\\} \\times \\left\\{b\\right\\}\\right) \\triangle \\left(\\left\\{c\\right\\} \\times \\left\\{d\\right\\}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -5563,6 +5688,15 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(ProductSet(new SetOp('Complement', [finiteSet(a), finiteSet(b)]), new SetOp('Complement', [finiteSet(c), finiteSet(d)])), {}))).toBe('\\left(\\left\\{a\\right\\} \\setminus \\left\\{b\\right\\}\\right) \\times \\left(\\left\\{c\\right\\} \\setminus \\left\\{d\\right\\}\\right)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_set_operators_parenthesis:1304", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(ProductSet(new SymmetricDifferenceNode([finiteSet(a), finiteSet(b)]), new SymmetricDifferenceNode([finiteSet(c), finiteSet(d)])), {}))).toBe('\\left(\\left\\{a\\right\\} \\triangle \\left\\{b\\right\\}\\right) \\times \\left(\\left\\{c\\right\\} \\triangle \\left\\{d\\right\\}\\right)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -8313,6 +8447,14 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // the arguments do not type-check against the public API
+  //   assert latex(R.one) == r"{1} + {\left\langle {x^{2} + 1} \right\rangle}"
+  //   => {1} + {\left\langle {x^{2} + 1} \right\rangle}
+  it.todo("test_QuotientRing:2075");
+  // the arguments do not type-check against the public API
+  //   assert latex(t) == r'\operatorname{tr}\left(A B\right)'
+  //   => \operatorname{tr}\left(A B\right)
+  it.todo("test_Tr:2082");
   it("test_Determinant:2088", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -10051,6 +10193,10 @@ describe("sympy/printing/tests/test_latex.py", () => {
     }
   });
   // a value without provenance ([object Object] FnClass)
+  //   assert latex(CosineTransform) == r'\mathcal{COS}'
+  //   => \mathcal{COS}
+  it.todo("test_builtin_without_args_mismatched_names:2435");
+  // a value without provenance ([object Object] FnClass)
   //   assert latex(Chi) == r'\operatorname{Chi}'
   //   => \operatorname{Chi}
   it.todo("test_builtin_no_args:2439");
@@ -10948,6 +11094,24 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(PermutationMatrix(new Perm([3, 2, 1, 0]))))).toBe('P_{\\left( 0\\; 3\\right)\\left( 1\\; 2\\right)}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21758:2979", () => {
+    const [x, k, n] = symbols('x k n');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(piecewise([new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [k, rational(1), oo]), SeqFormula(new Mul([new Pow(pi, rational(-1)), new Add([new Mul([rational(2), new Pow(n, rational(-2)), fn('sin', [new Mul([pi, n])], { evaluate: false })]), new Mul([rational(-2), pi, new Pow(n, rational(-1)), fn('cos', [new Mul([pi, n])], { evaluate: false })])]), fn('sin', [new Mul([n, x])], { evaluate: false })]), [n, rational(1), oo])] }), And(Relational(n, S.NegativeInfinity, '>', { evaluate: false }), Relational(n, oo, '<', { evaluate: false }), Relational(n, rational(0), '!=', { evaluate: false }))], [new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [k, rational(1), oo]), SeqFormula(rational(0), [n, rational(1), oo])] }), true], { evaluate: false }), {}))).toBe('\\begin{cases} 2 \\sin{\\left(x \\right)} - \\sin{\\left(2 x \\right)} + \\frac{2 \\sin{\\left(3 x \\right)}}{3} + \\ldots & \\text{for}\\: n > -\\infty \\wedge n < \\infty \\wedge n \\neq 0 \\\\0 & \\text{otherwise} \\end{cases}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_issue_21758:2983", () => {
+    const [x, k, n] = symbols('x k n');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex(new FourierSeries(x, x, new Mul([rational(-1), pi]), pi, { coefficients: [rational(0), SeqFormula(rational(0), [k, rational(1), oo]), SeqFormula(rational(0), [n, rational(1), oo])] }), {}))).toBe('0');
     } finally {
       pprintUseUnicode(unicode);
     }

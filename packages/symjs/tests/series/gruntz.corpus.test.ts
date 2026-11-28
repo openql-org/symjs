@@ -9,6 +9,126 @@ import { sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("sympy/series/tests/test_gruntz.py", () => {
+  it("test_gruntz_evaluation:44", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), new Pow(E, new Pow(x, rational(-1)))]), new Pow(E, new Add([new Pow(x, rational(-1)), new Mul([rational(-1), new Pow(E, new Mul([rational(-1), x]))])]))]), new Pow(E, x)]), x, oo))).toBe('-1');
+  });
+  it("test_gruntz_evaluation:46", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), new Pow(E, new Add([new Pow(x, rational(-1)), new Mul([rational(-1), new Pow(E, new Mul([rational(-1), new Pow(E, x)]))])]))]), new Pow(E, new Add([new Pow(x, rational(-1)), new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))]))]), new Pow(E, x)]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_evaluation:49", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Add([new Mul([rational(-1), new Pow(E, new Pow(E, x))]), new Pow(E, new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(-1))])]), rational(-1)), new Pow(E, new Add([x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), x]))])]))]))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_evaluation:51", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), new Pow(E, new Pow(E, x))])), new Pow(E, new Pow(E, new Pow(E, new Add([x, new Pow(E, new Mul([rational(-1), x]))]))))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_evaluation:53", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), new Pow(E, new Pow(E, new Add([x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), new Pow(E, x)]))])])))])), new Pow(E, new Pow(E, new Pow(E, x)))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_evaluation:56", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), new Pow(E, new Pow(E, new Add([x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), new Pow(E, new Pow(E, x))]))])])))])), new Pow(E, new Pow(E, new Pow(E, x)))]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_evaluation:59", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), new Pow(E, new Add([x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), new Pow(E, new Pow(E, x))]))])]))])), new Pow(E, new Pow(E, x))]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_evaluation:61", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(x, rational(-1, 2)), new Pow(fn('log', [x], { evaluate: false }), rational(2)), new Pow(E, new Mul([new Pow(fn('log', [x], { evaluate: false }), rational(1, 2)), new Pow(fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false }), rational(2)), new Pow(E, new Mul([new Pow(fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false }), rational(1, 2)), new Pow(fn('log', [fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })], { evaluate: false }), rational(3))]))]))]), x, oo))).toBe('0');
+  });
+  it("test_gruntz_evaluation:65", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([x, new Pow(fn('log', [new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([x, new Pow(E, x)])])], { evaluate: false }), rational(2)), new Pow(fn('log', [fn('log', [new Add([new Pow(x, rational(2)), new Mul([rational(2), new Pow(E, new Pow(E, new Mul([rational(3), new Pow(x, rational(3)), fn('log', [x], { evaluate: false })])))])])], { evaluate: false })], { evaluate: false }), rational(-1)), fn('log', [x], { evaluate: false })]), x, oo))).toBe('1/3');
+  });
+  it("test_gruntz_evaluation:68", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(x, rational(-1)), new Add([new Mul([rational(-1), new Pow(E, x)]), new Pow(E, new Mul([x, new Pow(new Add([new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Mul([rational(-2), new Pow(x, rational(2)), new Pow(new Add([rational(1), x]), rational(-1))]))]), rational(-1)), new Pow(E, new Mul([rational(-1), x]))]))])]), x, oo))).toBe('-exp(2)');
+  });
+  it("test_gruntz_evaluation:71", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Pow(new Add([new Pow(rational(3), x), new Pow(rational(5), x)]), new Pow(x, rational(-1))), x, oo))).toBe('5');
+  });
+  it("test_gruntz_evaluation:73", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([x, new Pow(fn('log', [new Pow(x, fn('log', [rational(2)], { evaluate: false }))], { evaluate: false }), rational(-1))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_evaluation:75", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), new Pow(E, new Mul([rational(10), fn('log', [x], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })]))])), new Pow(E, new Pow(E, new Mul([rational(2), fn('log', [new Add([x, new Pow(x, rational(5))])], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })])))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_evaluation:78", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(fn('log', [fn('log', [new Mul([rational(-1), fn('log', [new Mul([rational(4, 3), new Pow(x, rational(-5, 14))])], { evaluate: false })])], { evaluate: false })], { evaluate: false }), rational(-7, 6)), new Pow(E, new Mul([rational(8), new Pow(E, new Add([new Mul([rational(2), new Pow(x, rational(-8))]), new Mul([rational(5, 2), new Pow(x, rational(-5, 7))]), new Mul([rational(21, 8), new Pow(x, rational(6, 11))]), new Mul([rational(54, 17), new Pow(x, rational(49, 45))])]))]))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_evaluation:82", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), new Pow(E, x)]), new Pow(E, new Mul([rational(4), x, new Pow(new Add([new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Mul([rational(-2), new Pow(x, rational(2)), new Pow(new Add([rational(1), x]), rational(-1))]))]), rational(-1)), new Pow(E, new Mul([rational(-1), x]))]))]), new Pow(E, new Mul([rational(-4), x]))]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_evaluation:85", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Mul([x, new Pow(new Add([new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Mul([rational(-2), new Pow(x, rational(2)), new Pow(new Add([rational(1), x]), rational(-1))]))]), rational(-1)), new Pow(E, new Mul([rational(-1), x]))]))]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_evaluation:88", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })], { evaluate: false })])], { evaluate: false }), rational(-1)), new Add([new Mul([rational(-1), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })]), fn('log', [new Add([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })])], { evaluate: false })]), fn('log', [x], { evaluate: false })]), x, oo))).toBe('1');
+  });
+  it.fails("test_gruntz_evaluation:91", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Pow(E, new Mul([new Pow(fn('log', [fn('log', [fn('log', [new Add([x, new Pow(E, x), fn('log', [x], { evaluate: false })])], { evaluate: false })], { evaluate: false })], { evaluate: false }), rational(-1)), fn('log', [fn('log', [new Add([x, new Pow(E, new Mul([fn('log', [x], { evaluate: false }), fn('log', [fn('log', [x], { evaluate: false })], { evaluate: false })]))])], { evaluate: false })], { evaluate: false })])), x, oo))).toBe('E');
+  });
+  it("test_gruntz_evaluation:94", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), new Pow(E, x)])), new Pow(E, new Pow(E, new Pow(E, new Add([x, new Pow(E, new Mul([rational(-1), x]))]))))]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_eval_special:111", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), fn('sin', [new Add([new Pow(x, rational(-1)), new Pow(E, new Mul([rational(-1), new Pow(x, rational(2))]))])], { evaluate: false })]), fn('sin', [new Add([new Pow(x, rational(-1)), new Pow(E, new Mul([rational(-1), x]))])], { evaluate: false })]), new Pow(E, x)]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_eval_special:112", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), fn('erf', [x])]), fn('erf', [new Add([x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), new Pow(E, x)]))])])])]), new Pow(E, new Pow(x, rational(2))), new Pow(E, new Pow(E, x))]), x, oo))).toBe('-2/sqrt(pi)');
+  });
+  it("test_gruntz_eval_special:114", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), new Pow(E, fn('sin', [new Pow(x, rational(-1))], { evaluate: false }))]), new Pow(E, fn('sin', [new Add([new Pow(x, rational(-1)), new Pow(E, new Mul([rational(-1), new Pow(E, x)]))])], { evaluate: false }))]), new Pow(E, new Pow(E, x))]), x, oo))).toBe('1');
+  });
+  it("test_gruntz_eval_special:116", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Add([new Mul([rational(-1), fn('gamma', [x])]), fn('gamma', [new Add([x, new Pow(E, new Mul([rational(-1), x]))])])]), new Pow(E, x)]), x, oo))).toBe('oo');
+  });
+  it.fails("test_gruntz_eval_special:117", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(x, rational(-1)), new Pow(E, new Pow(E, fn('polygamma', [rational(0), fn('polygamma', [rational(0), x])])))]), x, oo))).toBe('exp(-1/2)');
+  });
+  it.fails("test_gruntz_eval_special:118", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(x, rational(-1)), new Pow(E, new Pow(E, fn('polygamma', [rational(0), fn('log', [x], { evaluate: false })])))]), x, oo))).toBe('exp(-1/2)');
+  });
+  it("test_gruntz_eval_special:119", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(fn('polygamma', [rational(0), fn('polygamma', [rational(0), fn('polygamma', [rational(0), x])])]), x, oo))).toBe('oo');
+  });
+  it.fails("test_gruntz_eval_special:120", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(fn('loggamma', [fn('loggamma', [x])]), x, oo))).toBe('oo');
+  });
+  it("test_gruntz_eval_special:121", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([x, new Add([new Mul([rational(-1), fn('cos', [new Pow(x, rational(-1))], { evaluate: false })]), new Mul([new Pow(fn('log', [x], { evaluate: false }), rational(-1)), new Add([new Mul([rational(-1), fn('gamma', [x])]), fn('gamma', [new Add([x, new Pow(fn('gamma', [x]), rational(-1))])])])])]), fn('log', [x], { evaluate: false })]), x, oo))).toBe('-1/2');
+  });
+  it("test_gruntz_eval_special:123", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([x, new Add([new Mul([rational(-1), fn('gamma', [x])]), fn('gamma', [new Add([x, new Mul([rational(-1), new Pow(fn('gamma', [x]), rational(-1))])])]), fn('log', [x], { evaluate: false })])]), x, oo))).toBe('1/2');
+  });
+  it("test_gruntz_eval_special:125", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(fn('log', [x], { evaluate: false }), rational(-1)), new Add([new Mul([rational(-1), fn('gamma', [x])]), fn('gamma', [new Add([x, new Pow(fn('gamma', [x]), rational(-1))])])])]), x, oo))).toBe('1');
+  });
   it("test_gruntz_Ei:143", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(gruntz(new Mul([x, new Add([new Mul([rational(-1), fn('Ei', [x])]), fn('Ei', [new Add([x, new Mul([rational(-1), new Pow(E, new Mul([rational(-1), new Pow(E, x)]))])])])]), new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Pow(E, x))]), x, oo))).toBe('-1');
@@ -458,6 +578,112 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const y = new Sym('y', { positive: true });
     expect(sympyStr(new Gruntz().sign(new Mul([rational(-1), x, y]), x))).toBe('-1');
   });
+  it("test_mrv1:250", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  it("test_mrv1:251", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  it("test_mrv1:252", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  it("test_mrv1:253", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x), x) == {exp(x)}
+  //   => {exp(x)}
+  it.todo("test_mrv1:254");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(-x), x) == {exp(-x)}
+  //   => {exp(-x)}
+  it.todo("test_mrv1:255");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x**2), x) == {exp(x**2)}
+  //   => {exp(x**2)}
+  it.todo("test_mrv1:256");
+  it("test_mrv1:257", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x + 1/x), x) == {exp(x + 1/x)}
+  //   => {exp(x + 1/x)}
+  it.todo("test_mrv1:258");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x + exp(-exp(x))), x) == {exp(-exp(x))}
+  //   => {exp(-exp(x))}
+  it.todo("test_mrv2a:262");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x + exp(-x)), x) == {exp(x + exp(-x)), exp(-x)}
+  //   => {exp(x + exp(-x)), exp(-x)}
+  it.todo("test_mrv2a:263");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(1/x + exp(-x)), x) == {exp(-x)}
+  //   => {exp(-x)}
+  it.todo("test_mrv2a:264");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x + exp(-x**2)), x) == {exp(-x**2)}
+  //   => {exp(-x**2)}
+  it.todo("test_mrv2b:270");
+  // a result object that did not come from the library
+  //   assert mmrv(
+  //           exp(-x + 1/x**2) - exp(x + 1/x), x) == {exp(x + 1/x), exp(1/x**2 - x)}
+  //   => {exp(x + 1/x), exp(-x + x**(-2))}
+  it.todo("test_mrv2c:276");
+  // a result object that did not come from the library
+  //   assert mmrv(exp(x**2) + x*exp(x) + log(x)**x/x, x) == {exp(x**2)}
+  //   => {exp(x**2)}
+  it.todo("test_mrv3:283");
+  // a result object that did not come from the library
+  //   assert mmrv(
+  //           exp(x)*(exp(1/x + exp(-x)) - exp(1/x)), x) == {exp(x), exp(-x)}
+  //   => {exp(-x), exp(x)}
+  it.todo("test_mrv3:284");
+  // a result object that did not come from the library
+  //   assert mmrv(log(
+  //           x**2 + 2*exp(exp(3*x**3*log(x)))), x) == {exp(exp(3*x**3*log(x)))}
+  //   => {exp(exp(3*x**3*log(x)))}
+  it.todo("test_mrv3:286");
+  it("test_mrv3:288", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  // a result object that did not come from the library
+  //   assert mmrv(
+  //           (exp(1/x - exp(-x)) - exp(1/x))*exp(x), x) == {exp(x), exp(-x)}
+  //   => {exp(-x), exp(x)}
+  it.todo("test_mrv3:289");
+  // a result object that did not come from the library
+  //   assert mmrv(
+  //           1/exp(-x + exp(-x)) - exp(x), x) == {exp(x), exp(-x), exp(x - exp(-x))}
+  //   => {exp(-x), exp(x), exp(x - exp(-x))}
+  it.todo("test_mrv3:291");
+  // a result object that did not come from the library
+  //   assert mmrv(log(log(x*exp(x*exp(x)) + 1)), x) == {exp(x*exp(x))}
+  //   => {exp(x*exp(x))}
+  it.todo("test_mrv3:293");
+  it("test_mrv3:294", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  it("test_mrv4:299", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Set([x]))).toBe('{x}');
+  });
+  // a result object that did not come from the library
+  //   assert mmrv(log(log(x*exp(x*exp(x)) + 1)) - exp(exp(log(log(x) + 1/x))), x) == \
+  //           {exp(x*exp(x))}
+  //   => {exp(x*exp(x))}
+  it.todo("test_mrv4:301");
+  // a result object that did not come from the library
+  //   assert mmrv(e, x) == {exp(x)}
+  //   => {exp(x)}
+  it.todo("test_rewrite2:322");
   it("test_rewrite3:331", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(new Add([new Pow(x, rational(-2)), new Mul([rational(-1), x])]).equals(new Add([new Pow(x, rational(-2)), new Mul([rational(-1), x])])))).toBe('True');
@@ -478,6 +704,10 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(new Gruntz().mrvLeadterm(new Mul([new Pow(fn('log', [new Add([new Pow(E, x), fn('log', [x], { evaluate: false })])], { evaluate: false }), rational(-1)), new Add([new Mul([rational(-1), x]), fn('log', [new Add([x, new Pow(E, x)])], { evaluate: false })]), new Pow(E, x)]), x), 't')).toBe('(1, 0)');
   });
+  // a result object that did not come from the library
+  //   assert mmrv(exp(-x + exp(-x)*exp(-x*log(x))), x) == {exp(-x - x*log(x))}
+  //   => {exp(-x*log(x) - x)}
+  it.todo("test_mrv_leadterm3:350");
   it("test_mrv_leadterm3:351", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(new Gruntz().mrvLeadterm(new Pow(E, new Add([new Mul([rational(-1), x]), new Mul([new Pow(E, new Mul([rational(-1), x])), new Pow(E, new Mul([rational(-1), x, fn('log', [x], { evaluate: false })]))])])), x), 't')).toBe('(exp(-x), 0)');
@@ -635,10 +865,10 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const x = new Sym('x', { real: true });
     expect(equivalent(sympyStr(gruntz(fn('gamma', [new Add([rational(1, 7), new Pow(x, rational(-1))])]), x, oo)), 'gamma(1/7)', [x], { fn: 'gruntz', input: 'gamma(1/7 + 1/x)' })).toBe(true);
   });
-  // the case takes more than 4 seconds
-  //   assert gruntz(log(x**x)/log(gamma(x)), x, oo) == 1
-  //   => 1
-  it.todo("test_intractable:421");
+  it("test_intractable:421", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(fn('log', [fn('gamma', [x])], { evaluate: false }), rational(-1)), fn('log', [new Pow(x, x)], { evaluate: false })]), x, oo))).toBe('1');
+  });
   it("test_intractable:422", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(gruntz(new Mul([new Pow(E, new Mul([rational(-1), x])), fn('log', [fn('gamma', [fn('gamma', [x])])], { evaluate: false })]), x, oo))).toBe('oo');
@@ -665,6 +895,12 @@ describe("sympy/series/tests/test_gruntz.py", () => {
   it("test_issue_4190:446", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(gruntz(new Add([x, new Mul([rational(-1), fn('gamma', [new Pow(x, rational(-1))])])]), x, oo))).toBe('EulerGamma');
+  });
+  it.fails("test_issue_5172:459", () => {
+    const n = new Sym('n');
+    const m = new Sym('m', { negative: true });
+    const r = new Sym('r', { positive: true });
+    expect(sympyStr(gruntz(new Mul([new Pow(new Add([new Pow(n, new Add([rational(1), m])), new Mul([rational(-1), n])]), rational(-1)), new Add([new Pow(new Mul([rational(2), n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(1), n, new Mul([rational(-1), r])])]), new Add([rational(1), m])), new Mul([rational(-1), n]), new Mul([new Pow(new Mul([n, new Pow(new Add([n, new Mul([r, new Add([rational(1), n, new Mul([rational(-1), r])])])]), rational(-1)), new Add([rational(2), n, new Mul([rational(-1), r])])]), new Add([rational(1), m])), new Add([rational(-1), r])])])]), n, oo))).toBe('1');
   });
   it("test_issue_4109:466", () => {
     const x = new Sym('x', { real: true });

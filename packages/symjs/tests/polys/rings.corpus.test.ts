@@ -531,6 +531,54 @@ describe("sympy/polys/tests/test_rings.py", () => {
     const [x, y, t] = symbols('x y t');
     expect(sympyStr(new PolyRing([x, y], ZZ.polyRing(t), 'lex').fromExpr(xreplace(new Pow(t, rational(3)), [])).equals(new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(new Pow(t, rational(4)), []))))).toBe('False');
   });
+  // no adapter for the operator <
+  //   assert R(1) < x < x**2 < x**3
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:229");
+  // no adapter for the operator <
+  //   assert R(1) < x < x**2 < x**3
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:229 (2)");
+  // no adapter for the operator <
+  //   assert R(1) < x < x**2 < x**3
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:229 (3)");
+  // no adapter for the operator <=
+  //   assert R(1) <= x <= x**2 <= x**3
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:230");
+  // no adapter for the operator <=
+  //   assert R(1) <= x <= x**2 <= x**3
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:230 (2)");
+  // no adapter for the operator <=
+  //   assert R(1) <= x <= x**2 <= x**3
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:230 (3)");
+  // no adapter for the operator >
+  //   assert x**3 > x**2 > x > R(1)
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:232");
+  // no adapter for the operator >
+  //   assert x**3 > x**2 > x > R(1)
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:232 (2)");
+  // no adapter for the operator >
+  //   assert x**3 > x**2 > x > R(1)
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:232 (3)");
+  // no adapter for the operator >=
+  //   assert x**3 >= x**2 >= x >= R(1)
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:233");
+  // no adapter for the operator >=
+  //   assert x**3 >= x**2 >= x >= R(1)
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:233 (2)");
+  // no adapter for the operator >=
+  //   assert x**3 >= x**2 >= x >= R(1)
+  //   => True
+  it.todo("test_PolyElement__lt_le_gt_ge__:233 (3)");
   it("test_PolyElement__str__:240", () => {
     const t = new Sym('t');
     const unicode = pprintUseUnicode(false);
@@ -1156,6 +1204,22 @@ describe("sympy/polys/tests/test_rings.py", () => {
   it("test_PolyElement___sub__:551", () => {
     const [u, v, t] = symbols('u v t');
     expect(() => new PolyRing([u, v], ZZ, 'lex').fromExpr(xreplace(u, [])).sub(new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(t, [])))).toThrow(TypeError);
+  });
+  it("test_PolyElement___mul__:586", () => {
+    const [t, x, y, z, u, v] = symbols('t x y z u v');
+    expect(() => new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(t, [])).mul(new PolyRing([x, y, z], ZZ.polyRing(u, v), 'lex').fromExpr(xreplace(x, [])))).toThrow(TypeError);
+  });
+  it("test_PolyElement___mul__:587", () => {
+    const [x, y, z, u, v, t] = symbols('x y z u v t');
+    expect(() => new PolyRing([x, y, z], ZZ.polyRing(u, v), 'lex').fromExpr(xreplace(x, [])).mul(new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(t, [])))).toThrow(TypeError);
+  });
+  it("test_PolyElement___mul__:588", () => {
+    const [t, u, v] = symbols('t u v');
+    expect(() => new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(t, [])).mul(new PolyRing([u, v], ZZ, 'lex').fromExpr(xreplace(u, [])))).toThrow(TypeError);
+  });
+  it("test_PolyElement___mul__:589", () => {
+    const [u, v, t] = symbols('u v t');
+    expect(() => new PolyRing([u, v], ZZ, 'lex').fromExpr(xreplace(u, [])).mul(new PolyRing([t], ZZ, 'lex').fromExpr(xreplace(t, [])))).toThrow(TypeError);
   });
   it("test_PolyElement___truediv__:603", () => {
     const [x, y, z] = symbols('x y z');
@@ -2644,6 +2708,10 @@ describe("sympy/polys/tests/test_rings.py", () => {
   it("test_PolyElement_factor_list:1573", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(1), new Pow(x, rational(5)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(x, rational(3))])]), [])).factorList(), '(1, [(x + 1, 1), (x - 1, 2), (x**2 + x + 1, 1)])')).toBe(true);
+  });
+  it("test_issue_21410:1579", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], GF(2, true), 'lex').fromExpr(xreplace(new Add([rational(1), new Pow(x, rational(3)), new Pow(x, rational(4)), new Pow(x, rational(5)), new Pow(x, rational(6))]), [])).pow(4))).toBe('x**24 + x**20 + x**16 + x**12 + 1 mod 2');
   });
   it("test_zero_polynomial_primitive:1589", () => {
     const x = new Sym('x');

@@ -23,6 +23,10 @@ describe("sympy/calculus/tests/test_euler.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => eulerEquations()).toThrow(TypeError);
   });
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: euler(D(x(t), t)*y(t), [x(t), y]))
+  //   => None
+  it.todo("test_euler_interface:14");
   it("test_euler_interface:15", () => {
     const [t, y] = symbols('t y');
     expect(() => eulerEquations(new Mul([derivative(new AppliedUndef('x', [t]), [[t, 1]]), new AppliedUndef('x', [y])]), [new AppliedUndef('x', [t]), new AppliedUndef('x', [y])], [])).toThrow(RangeError);
@@ -31,6 +35,10 @@ describe("sympy/calculus/tests/test_euler.py", () => {
     const t = new Sym('t');
     expect(() => eulerEquations(new Pow(derivative(new AppliedUndef('x', [t]), [[t, 1]]), rational(2)), new AppliedUndef('x', [rational(0)]))).toThrow(TypeError);
   });
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: euler(D(x(t), t)*y(t), [t]))
+  //   => None
+  it.todo("test_euler_interface:17");
   it("test_euler_interface:18", () => {
     const t = new Sym('t');
     expect(sympyStr(eulerEquations(new Mul([rational(1, 2), new Pow(derivative(new AppliedUndef('x', [t]), [[t, 1]]), rational(2))]), [new AppliedUndef('x', [t])], []))).toBe('[Eq(-Derivative(x(t), (t, 2)), 0)]');

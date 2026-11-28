@@ -20,6 +20,9 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   //   assert B == DomainScalar(ZZ(4), ZZ)
   //   => 4
   it.todo("test_DomainScalar_new:17");
+  it("test_DomainScalar_from_sympy:28", () => {
+    expect(sympyStr(DomainScalar.fromSympy(rational(1)))).toBe('1');
+  });
   it("test_DomainScalar_to_sympy:34", () => {
     expect(sympyStr(rational(1).isInteger)).toBe('True');
   });

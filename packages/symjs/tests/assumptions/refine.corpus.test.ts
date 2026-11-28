@@ -514,6 +514,10 @@ describe("sympy/assumptions/tests/test_refine.py", () => {
     const x = new Sym('x', { complex: true });
     expect(sympyStr(refine(fn('arg', [x], { evaluate: false }), Q.negative(x)))).toBe('pi');
   });
+  // a primitive result that no library call returned
+  //   assert x.my_member == refine(x).my_member
+  //   => True
+  it.todo("test_func_args:193");
   it("test_issue_refine_9384:196", () => {
     const x = new Sym('x');
     expect(sympyStr(refine(piecewise([rational(1), Relational(x, rational(0), '<', { evaluate: false })], [rational(0), true], { evaluate: false }), Q.positive(x)))).toBe('0');

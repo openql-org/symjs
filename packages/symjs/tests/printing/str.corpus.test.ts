@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace, zoo } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace, zoo } from '../../src';
 import { asInstance, pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -111,6 +111,38 @@ describe("sympy/printing/tests/test_precedence.py", () => {
     const x = new Sym('x');
     expect(sympyStr(precedence(x))).toBe('1000');
   });
+  // a primitive result that no library call returned
+  //   assert precedence(x & y) > precedence(x | y)
+  //   => True
+  it.todo("test_And_Or:77");
+  // a primitive result that no library call returned
+  //   assert precedence(~y) > precedence(x & y)
+  //   => True
+  it.todo("test_And_Or:78");
+  // a primitive result that no library call returned
+  //   assert precedence(x + y) > precedence(x | y)
+  //   => True
+  it.todo("test_And_Or:80");
+  // a primitive result that no library call returned
+  //   assert precedence(x + y) > precedence(x & y)
+  //   => True
+  it.todo("test_And_Or:81");
+  // a primitive result that no library call returned
+  //   assert precedence(x*y) > precedence(x | y)
+  //   => True
+  it.todo("test_And_Or:82");
+  // a primitive result that no library call returned
+  //   assert precedence(x*y) > precedence(x & y)
+  //   => True
+  it.todo("test_And_Or:83");
+  // a primitive result that no library call returned
+  //   assert precedence(~y) > precedence(x*y)
+  //   => True
+  it.todo("test_And_Or:84");
+  // a primitive result that no library call returned
+  //   assert precedence(~y) > precedence(x - y)
+  //   => True
+  it.todo("test_And_Or:85");
   it("test_And_Or:87", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(precedence(And(x, y)))).toBe('30');
@@ -663,15 +695,6 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_Heaviside:185 (2)", () => {
-    const x = new Sym('x');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(Heaviside(x, rational(1, 2)))).toBe('Heaviside(x)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
   it("test_Heaviside:186", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -771,6 +794,58 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.open(-oo, 1)
+  it.todo("test_Interval:222");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval(-oo, 1)
+  it.todo("test_Interval:222 (2)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.open(-oo, 2)
+  it.todo("test_Interval:222 (3)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval(-oo, 2)
+  it.todo("test_Interval:222 (4)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval(-oo, oo)
+  it.todo("test_Interval:222 (5)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.open(1, 2)
+  it.todo("test_Interval:222 (6)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.Lopen(1, 2)
+  it.todo("test_Interval:222 (7)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.Ropen(1, 2)
+  it.todo("test_Interval:222 (8)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval(1, 2)
+  it.todo("test_Interval:222 (9)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.open(1, oo)
+  it.todo("test_Interval:222 (10)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval(1, oo)
+  it.todo("test_Interval:222 (11)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval.open(2, oo)
+  it.todo("test_Interval:222 (12)");
+  // a function that did not come from the library
+  //   assert S(str(ival)) == ival
+  //   => Interval(2, oo)
+  it.todo("test_Interval:222 (13)");
   it("test_AccumBounds:227", () => {
     const a = new Sym('a', { real: true });
     const unicode = pprintUseUnicode(false);
@@ -1168,6 +1243,30 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // a value without provenance ([object Object] RecordedExtension)
+  //   assert str(Rational(2)*cc1) == '2*CustomClass1()'
+  //   => 2*CustomClass1()
+  it.todo("test_Mul:307");
+  // a result object that did not come from the library
+  //   assert str(cc1*Rational(2)) == '2*CustomClass1()'
+  //   => 2*CustomClass1()
+  it.todo("test_Mul:308");
+  // a result object that did not come from the library
+  //   assert str(cc1*Float("1.5")) == '1.5*CustomClass1()'
+  //   => 1.5*CustomClass1()
+  it.todo("test_Mul:309");
+  // a result object that did not come from the library
+  //   assert str(cc2*Rational(2)) == '2*CustomClass2()'
+  //   => 2*CustomClass2()
+  it.todo("test_Mul:310");
+  // a value without provenance ([object Object] RecordedExtension)
+  //   assert str(cc2*Rational(2)*cc1) == '2*CustomClass1()*CustomClass2()'
+  //   => 2*CustomClass1()*CustomClass2()
+  it.todo("test_Mul:311");
+  // a value without provenance ([object Object] RecordedExtension)
+  //   assert str(cc1*Rational(2)*cc2) == '2*CustomClass1()*CustomClass2()'
+  //   => 2*CustomClass1()*CustomClass2()
+  it.todo("test_Mul:312");
   it("test_NaN:316", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1268,7 +1367,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Permutation_Cycle:352", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Cycle().call(2).toString())).toBe('(2)');
+      expect(text(new Cycle().toString())).toBe('()');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1276,7 +1375,7 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Permutation_Cycle:352 (2)", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Cycle().call(1, 2).toString())).toBe('(1 2)');
+      expect(text(new Cycle().call(2).toString())).toBe('(2)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1284,12 +1383,20 @@ describe("sympy/printing/tests/test_str.py", () => {
   it("test_Permutation_Cycle:352 (3)", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new Cycle().call(1, 2).call(6, 7).call(10).toString())).toBe('(1 2)(6 7)(10)');
+      expect(text(new Cycle().call(1, 2).toString())).toBe('(1 2)');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
   it("test_Permutation_Cycle:352 (4)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new Cycle().call(1, 2).call(6, 7).call(10).toString())).toBe('(1 2)(6 7)(10)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Permutation_Cycle:352 (5)", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(new Cycle().call(1, 2).call(4).toString())).toBe('(1 2)(4)');
@@ -2444,6 +2551,34 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // a function that did not come from the library
+  //   assert str(S("25/7")) == "25/7"
+  //   => 25/7
+  it.todo("test_Rational:581");
+  // a function that did not come from the library
+  //   assert str(S("-123/569")) == "-123/569"
+  //   => -123/569
+  it.todo("test_Rational:582");
+  // a function that did not come from the library
+  //   assert str(S("0.1[23]", rational=1)) == "61/495"
+  //   => 61/495
+  it.todo("test_Rational:583");
+  // a function that did not come from the library
+  //   assert str(S("5.1[666]", rational=1)) == "31/6"
+  //   => 31/6
+  it.todo("test_Rational:584");
+  // a function that did not come from the library
+  //   assert str(S("-5.1[666]", rational=1)) == "-31/6"
+  //   => -31/6
+  it.todo("test_Rational:585");
+  // a function that did not come from the library
+  //   assert str(S("0.[9]", rational=1)) == "1"
+  //   => 1
+  it.todo("test_Rational:586");
+  // a function that did not come from the library
+  //   assert str(S("-0.[9]", rational=1)) == "-1"
+  //   => -1
+  it.todo("test_Rational:587");
   it("test_Rational:589", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -3286,6 +3421,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_UniversalSet:958", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(pyStr(UniversalSet)).toBe('UniversalSet');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_PrettyPoly:964", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -3834,6 +3977,46 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // a function that did not come from the library
+  //   assert ss('4/2') == '4/2'
+  //   => 4/2
+  it.todo("test_issue_21119_21460:1134");
+  // a function that did not come from the library
+  //   assert ss('4/-2') == '4/(-2)'
+  //   => 4/(-2)
+  it.todo("test_issue_21119_21460:1135");
+  // a function that did not come from the library
+  //   assert ss('-4/2') == '-4/2'
+  //   => -4/2
+  it.todo("test_issue_21119_21460:1136");
+  // a function that did not come from the library
+  //   assert ss('-4/-2') == '-4/(-2)'
+  //   => -4/(-2)
+  it.todo("test_issue_21119_21460:1137");
+  // a function that did not come from the library
+  //   assert ss('-2*3/-1') == '-2*3/(-1)'
+  //   => -2*3/(-1)
+  it.todo("test_issue_21119_21460:1138");
+  // a function that did not come from the library
+  //   assert ss('-2*3/-1/2') == '-2*3/(-1*2)'
+  //   => -2*3/(-1*2)
+  it.todo("test_issue_21119_21460:1139");
+  // a function that did not come from the library
+  //   assert ss('4/2/1') == '4/(2*1)'
+  //   => 4/(2*1)
+  it.todo("test_issue_21119_21460:1140");
+  // a function that did not come from the library
+  //   assert ss('-2/-1/2') == '-2/(-1*2)'
+  //   => -2/(-1*2)
+  it.todo("test_issue_21119_21460:1141");
+  // a function that did not come from the library
+  //   assert ss('2*3*4**(-2*3)') == '2*3/4**(2*3)'
+  //   => 2*3/4**(2*3)
+  it.todo("test_issue_21119_21460:1142");
+  // a function that did not come from the library
+  //   assert ss('2*3*1*4**(-2*3)') == '2*3*1/4**(2*3)'
+  //   => 2*3*1/4**(2*3)
+  it.todo("test_issue_21119_21460:1143");
   it("test_Str:1148", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -4042,6 +4225,18 @@ describe("sympy/printing/tests/test_str.py", () => {
     expect(sympyStr(MatMul(new VarianceNode([new RandomSymbol(x, new PSpace([]))]), Identity(rational(2))).isCommutative)).toBe('False');
   });
   it("test_printing_stats:1203", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(MatMul(new CovarianceNode([new RandomSymbol(x, new PSpace([])), new RandomSymbol(y, new PSpace([]))]), Identity(rational(2))).isCommutative)).toBe('False');
+  });
+  it("test_printing_stats:1204", () => {
+    const x = new Sym('x');
+    expect(sympyStr(MatMul(new ExpectationNode([new RandomSymbol(x, new PSpace([]))]), Identity(rational(2))).isCommutative)).toBe('False');
+  });
+  it("test_printing_stats:1205", () => {
+    const x = new Sym('x');
+    expect(sympyStr(MatMul(new VarianceNode([new RandomSymbol(x, new PSpace([]))]), Identity(rational(2))).isCommutative)).toBe('False');
+  });
+  it("test_printing_stats:1206", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(MatMul(new CovarianceNode([new RandomSymbol(x, new PSpace([])), new RandomSymbol(y, new PSpace([]))]), Identity(rational(2))).isCommutative)).toBe('False');
   });

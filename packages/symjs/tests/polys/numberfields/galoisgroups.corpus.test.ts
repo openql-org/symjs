@@ -266,6 +266,46 @@ describe("sympy/polys/numberfields/tests/test_galoisgroups.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(galoisGroup(new Add([rational(1, 2), new Mul([rational(1, 2), x]), new Mul([rational(1, 2), new Pow(x, rational(2))]), new Mul([rational(1, 2), new Pow(x, rational(3))]), new Mul([rational(1, 2), new Pow(x, rational(4))]), new Mul([rational(1, 2), new Pow(x, rational(5))]), new Mul([rational(1, 2), new Pow(x, rational(6))])]), undefined, { byName: true }), '(<S6TransitiveSubgroups.C6: \'C6\'>, False)')).toBe(true);
   });
+  it("test__galois_group_degree_4_root_approx:128", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S4TransitiveSubgroups.C4: \'C4\'>, False)');
+  });
+  it("test__galois_group_degree_4_root_approx:128 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(1), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S4TransitiveSubgroups.V: \'V\'>, True)');
+  });
+  it("test__galois_group_degree_4_root_approx:128 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(-2), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S4TransitiveSubgroups.D4: \'D4\'>, False)');
+  });
+  it("test__galois_group_degree_4_root_approx:128 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(12), new Pow(x, rational(4)), new Mul([rational(8), x])]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S4TransitiveSubgroups.A4: \'A4\'>, True)');
+  });
+  it("test__galois_group_degree_4_root_approx:128 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(1), x, new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S4TransitiveSubgroups.S4: \'S4\'>, False)');
+  });
+  it("test__galois_group_degree_5_hybrid:133", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Pow(x, rational(5)), new Mul([rational(-4), new Pow(x, rational(3))]), new Mul([rational(-3), new Pow(x, rational(2))]), new Mul([rational(3), x])]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S5TransitiveSubgroups.C5: \'C5\'>, True)');
+  });
+  it("test__galois_group_degree_5_hybrid:133 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(12), new Pow(x, rational(5)), new Mul([rational(-5), x])]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S5TransitiveSubgroups.D5: \'D5\'>, True)');
+  });
+  it("test__galois_group_degree_5_hybrid:133 (3)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(2), new Pow(x, rational(5))]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S5TransitiveSubgroups.M20: \'M20\'>, False)');
+  });
+  it("test__galois_group_degree_5_hybrid:133 (4)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(16), new Pow(x, rational(5)), new Mul([rational(20), x])]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S5TransitiveSubgroups.A5: \'A5\'>, True)');
+  });
+  it("test__galois_group_degree_5_hybrid:133 (5)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(galoisGroup(Poly.from(new Add([rational(1), new Pow(x, rational(5)), new Mul([rational(-1), x])]), [x], { domain: 'ZZ', pure: false }), { byName: true }), 't')).toBe('(<S5TransitiveSubgroups.S5: \'S5\'>, False)');
+  });
   it("test_AlgebraicField_galois_group:139", () => {
     const x = new Sym('x');
     expect(sympyStr(at(QQ.algebraicField(new AlgebraicNumber(new CRootOf(new Add([rational(1), new Pow(x, rational(4))]), 3), [rational(1), rational(0)], {})).galoisGroup({ byName: true }), 0))).toBe('S4TransitiveSubgroups.V');

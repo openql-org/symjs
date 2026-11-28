@@ -308,6 +308,14 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
     const x = new Sym('x');
     expect(sympyStr(quotientHom(new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(1), rational(0), rational(0)])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).ambient, false)))).toBe('Matrix([                                                                               \n[1, 0, 0],                                                                               \n[0, 1, 0], : <[1, 0, 0], [1, 1, 1]> -> <[1, 0, 0] + <[1, 1, 1]>, [1, 1, 1] + <[1, 1, 1]>>\n[0, 0, 1]])                                                                               ');
   });
+  // a function that did not come from the library
+  //   raises(TypeError, lambda: homomorphism(dummy(), G, matrix))
+  //   => None
+  it.todo("test_creation:90");
+  // a function that did not come from the library
+  //   raises(TypeError, lambda: homomorphism(F, dummy(), matrix))
+  //   => None
+  it.todo("test_creation:91");
   it("test_creation:92", () => {
     const [x, y] = symbols('x y');
     expect(() => homomorphism(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [0, 1], [-1, -1]])).toThrow(RangeError);

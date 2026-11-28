@@ -333,10 +333,12 @@ describe("sympy/series/tests/test_limits.py", () => {
     const b = new Sym('b', { positive: true });
     expect(equivalent(sympyStr(limit(new Add([new Mul([rational(-1), fn('log', [a], { evaluate: false })]), fn('log', [b], { evaluate: false }), fn('log', [new Mul([a, new Pow(b, rational(-1))])], { evaluate: false })]), a, oo, '+')), '0', [a, b], { fn: '.limit', input: '-log(a) + log(b) + log(a/b)' })).toBe(true);
   });
-  // the case takes more than 4 seconds
-  //   assert (A * c).limit(a, oo) == 0
-  //   => 0
-  it.todo("test_log:141");
+  it("test_log:141", () => {
+    const c = new Sym('c', { positive: true });
+    const a = new Sym('a', { positive: true });
+    const b = new Sym('b', { positive: true });
+    expect(equivalent(sympyStr(limit(new Mul([c, new Add([new Mul([rational(-1), fn('log', [a], { evaluate: false })]), fn('log', [b], { evaluate: false }), fn('log', [new Mul([a, new Pow(b, rational(-1))])], { evaluate: false })])]), a, oo, '+')), '0', [c, a, b], { fn: '.limit', input: 'c*(-log(a) + log(b) + log(a/b))' })).toBe(true);
+  });
   it("test_log:148", () => {
     const tau = new Sym('tau', { positive: true });
     const x = new Sym('x', { positive: true });
@@ -890,6 +892,13 @@ describe("sympy/series/tests/test_limits.py", () => {
   it("test_issue_4547:422", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(fn('cot', [x], { evaluate: false }), x, new Mul([rational(1, 2), pi]), '+'))).toBe('0');
+  });
+  it("test_issue_5164:426", () => {
+    const x = new Sym('x');
+    expect(sympyStr(limit(new Pow(x, Float.fromPrec({ man: 1n, exp: -1n }, 53)), x, oo, '+'))).toBe('oo');
+  });
+  it("test_issue_5164:426 (2)", () => {
+    expect(sympyStr(oo.pow(new Float(0.5)))).toBe('oo');
   });
   it("test_issue_5164:427", () => {
     const x = new Sym('x');
@@ -1735,6 +1744,18 @@ describe("sympy/series/tests/test_limits.py", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(fn('erf', [new Add([new Pow(x, rational(1, 2)), new Mul([rational(-1), x])])]), x, oo, '+'))).toBe('-1');
   });
+  // printed with class:Limit
+  //   assert isinstance(limit(sin(x)**log(x), x, oo), Limit)
+  //   => True
+  it.todo("test_issue_14276:879");
+  // printed with class:Limit
+  //   assert isinstance(limit(sin(x)**cos(x), x, oo), Limit)
+  //   => True
+  it.todo("test_issue_14276:880");
+  // printed with class:Limit
+  //   assert isinstance(limit(sin(log(cos(x))), x, oo), Limit)
+  //   => True
+  it.todo("test_issue_14276:881");
   it("test_issue_14276:882", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(new Pow(new Add([rational(1), new Pow(new Add([new Pow(x, rational(2)), fn('cos', [x], { evaluate: false })]), rational(-1))]), new Add([x, new Pow(x, rational(2))])), x, oo, '+'))).toBe('E');
@@ -1875,10 +1896,10 @@ describe("sympy/series/tests/test_limits.py", () => {
     const [x, a, y, b] = symbols('x a y b');
     expect(sympyStr(limit(new Mul([new Pow(new Add([new Pow(x, a), new Mul([rational(-1), new Pow(y, a)])]), rational(-1)), new Add([new Pow(x, b), new Mul([rational(-1), new Pow(y, b)])])]), x, y, '+'))).toBe('b*y**(-a + b)/a');
   });
-  // the case takes more than 4 seconds
-  //   assert limit(factorial(n + 1)**(1/(n + 1)) - factorial(n)**(1/n), n, oo) == exp(-1)
-  //   => exp(-1)
-  it.todo("test_issue_14556:980");
+  it("test_issue_14556:980", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(limit(new Add([new Pow(fn('factorial', [new Add([rational(1), n])]), new Pow(new Add([rational(1), n]), rational(-1))), new Mul([rational(-1), new Pow(fn('factorial', [n]), new Pow(n, rational(-1)))])]), n, oo, '+'))).toBe('exp(-1)');
+  });
   it("test_issue_14811:984", () => {
     const x = new Sym('x');
     expect(sympyStr(limit(new Mul([new Pow(rational(2), new Mul([rational(-1), new Pow(rational(4, 3), new Add([rational(-1), x]))])), new Pow(new Add([rational(1), new Pow(rational(2, 3), new Add([rational(1), x]))]), new Pow(rational(2), x))]), x, oo, '+'))).toBe('oo');

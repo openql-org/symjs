@@ -804,6 +804,9 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
   it("test_correct_arguments:287", () => {
     expect(() => Commutator(Differential(new BaseScalarField(R2R, 0)), new BaseVectorField(R2R, 0))).toThrow(RangeError);
   });
+  it("test_correct_arguments:289", () => {
+    expect(() => Differential(new BaseVectorField(R2R, 0))).toThrow(RangeError);
+  });
   it("test_correct_arguments:291", () => {
     expect(() => rcall(R2.dx, new BaseScalarField(R2R, 0))).toThrow(RangeError);
   });

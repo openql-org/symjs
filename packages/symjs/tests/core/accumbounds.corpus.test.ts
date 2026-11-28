@@ -401,6 +401,14 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds_func:148", () => {
     expect(sympyStr(log(AccumBounds(rational(3), rational(6))))).toBe('AccumBounds(log(3), log(6))');
   });
+  it.fails("test_AccumBounds_powf:154", () => {
+    const nn = new Sym('nn', { nonnegative: true });
+    expect(sympyStr(AccumBounds(new Add([rational(1), nn]), new Add([rational(2), nn])).pow(AccumBounds(rational(1), rational(2))))).toBe('AccumBounds(nn + 1, (nn + 2)**2)');
+  });
+  it("test_AccumBounds_powf:156", () => {
+    const i = new Sym('i', { integer: true, negative: true });
+    expect(sympyStr(AccumBounds(rational(1), rational(2)).pow(i))).toBe('AccumBounds(2**i, 1)');
+  });
   it("test_AccumBounds_pow:160", () => {
     expect(sympyStr(AccumBounds(rational(0), rational(2)).pow(2))).toBe('AccumBounds(0, 4)');
   });
