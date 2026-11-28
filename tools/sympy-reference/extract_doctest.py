@@ -1851,9 +1851,14 @@ def ser_plot_expression(expr):
     return {"t": "JsLambda", "params": [ser(p) for p in params], "body": ser(body)}
 
 
+# Python 3.14 names some instructions differently; they are read as the earlier ones
+INSTRUCTION_ALIASES = {"LOAD_FAST_BORROW": "LOAD_FAST", "LOAD_SMALL_INT": "LOAD_CONST",
+                       "LOAD_FAST_BORROW_LOAD_FAST_BORROW": "LOAD_FAST_LOAD_FAST"}
+
+
 def callback_instructions(function):
     import dis
-    return [i for i in dis.get_instructions(function)
+    return [i._replace(opname=INSTRUCTION_ALIASES.get(i.opname, i.opname)) for i in dis.get_instructions(function)
             if i.opname not in {"RESUME", "CACHE", "COPY_FREE_VARS", "PRECALL", "PUSH_NULL", "NOP"}]
 
 

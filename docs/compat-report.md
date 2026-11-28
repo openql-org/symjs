@@ -54,7 +54,7 @@ Fails: translated, the result differs. Todo: not translated yet.
 | calculus | 96.27% | 96.09% | 541 | 1 | 5 | 16 | 0 |
 | categories | 92.14% | 92.14% | 340 | 0 | 0 | 29 | 0 |
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
-| combinatorics | 92.61% | 92.61% | 2493 | 0 | 1 | 198 | 0 |
+| combinatorics | 92.60% | 92.60% | 2490 | 0 | 1 | 198 | 0 |
 | concrete | 93.51% | 88.21% | 965 | 58 | 43 | 28 | 0 |
 | core | 88.79% | 87.49% | 10274 | 153 | 294 | 1022 | 0 |
 | crypto | 99.84% | 99.84% | 5062 | 0 | 0 | 8 | 0 |
@@ -82,7 +82,7 @@ Fails: translated, the result differs. Todo: not translated yet.
 | unify | 78.95% | 78.95% | 30 | 0 | 1 | 7 | 0 |
 | utilities | 75.40% | 74.68% | 519 | 5 | 11 | 160 | 0 |
 | vector | 87.96% | 87.96% | 672 | 0 | 4 | 88 | 0 |
-| **all** | **93.89%** | **92.50%** | 159795 | 2412 | 1852 | 8695 | 0 |
+| **all** | **93.89%** | **92.50%** | 159792 | 2412 | 1852 | 8695 | 0 |
 
 ## Unit-test extraction by source site
 
@@ -91,8 +91,8 @@ A site is a line of SymPy's test source with assertions (65211 assertions on 637
 | Sites | Count |
 | --- | ---: |
 | in the test source | 63763 |
-| with extracted cases | 57890 |
-| omitted | 5873 |
+| with extracted cases | 57887 |
+| omitted | 5876 |
 | partly omitted | 1441 |
 | unrecorded | 0 |
 
@@ -100,7 +100,7 @@ A site is a line of SymPy's test source with assertions (65211 assertions on 637
 | --- | --- | ---: | ---: |
 | not-exported-api | extract | 1662 | 57 |
 | unserializable-input | extract | 759 | 3 |
-| private-api | to decide | 746 | 8 |
+| private-api | to decide | 749 | 8 |
 | non-call-expression | extract | 717 | 35 |
 | optional-dependency | to decide | 388 | 0 |
 | python-runtime-api | to decide | 382 | 29 |

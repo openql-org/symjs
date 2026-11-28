@@ -236,7 +236,7 @@
     },
     "combinatorics": {
       "examined": 403797,
-      "cases": 2692,
+      "cases": 2689,
       "xfailCases": 0,
       "referenceFailures": 0,
       "reasons": {
@@ -245,7 +245,7 @@
         "non-boolean-assertion": 1,
         "non-call-expression": 137,
         "not-exported-api": 46,
-        "private-api": 70,
+        "private-api": 73,
         "python-runtime-api": 400269,
         "stateful-iterator-input": 7,
         "unserializable-input": 14,
@@ -284,7 +284,8 @@
           "BSGS producer or generating predicate unavailable": 6,
           "Group and sieve internals": 53,
           "Host representations and storage": 1,
-          "Upstream group-test utilities": 10
+          "Upstream group-test utilities": 10,
+          "is:bool": 3
         },
         "python-runtime-api": {
           "Collections observing a mathematical result: Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 1,
@@ -315,21 +316,21 @@
         "completed": 172,
         "upstream-skip": 3
       },
-      "seconds": 84.413,
+      "seconds": 29.958,
       "retainedModules": 0,
       "slowModuleSeconds": {
-        "sympy.combinatorics.tests.test_coset_table": 48.135,
-        "sympy.combinatorics.tests.test_fp_groups": 7.614
+        "sympy.combinatorics.tests.test_coset_table": 16.686,
+        "sympy.combinatorics.tests.test_fp_groups": 2.767
       },
       "shards": [
         {
           "file": "combinatorics.json",
-          "cases": 2692,
-          "bytes": 1728621
+          "cases": 2689,
+          "bytes": 1727461
         }
       ],
       "auditFile": "combinatorics.audit.json",
-      "auditBytes": 62543,
+      "auditBytes": 63210,
       "modules": [
         "sympy.combinatorics.tests.test_coset_table",
         "sympy.combinatorics.tests.test_fp_groups",
@@ -4515,5 +4516,5 @@
   ],
   "timeoutSeconds": 120,
   "jobs": 4,
-  "lastRunSeconds": 1444.532
+  "lastRunSeconds": 30.178
 }

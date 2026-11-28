@@ -24260,7 +24260,7 @@
      "testModule": "sympy.combinatorics.tests.test_perm_groups",
      "testFile": "sympy/combinatorics/tests/test_perm_groups.py",
      "inCorpus": true,
-     "caseCount": 774,
+     "caseCount": 771,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {

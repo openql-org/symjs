@@ -69,9 +69,9 @@ def public_call(name, receiver, args, kw, function):
         return ".det", args[0], [], {"method": method}
     if name == "._matrix_pow_by_jordan_blocks":
         return ".pow", receiver, args, {"method": "jordan"}
-    if name == "._eval_is_alt_sym_naive":
-        return (".is_alternating" if kw.get("only_alt") else ".is_symmetric" if kw.get("only_sym")
-                else ".is_alt_sym"), receiver, args, {}
+    # the naive check is deterministic; is_alt_sym is a Monte Carlo test, so only the flagged forms have a counterpart
+    if name == "._eval_is_alt_sym_naive" and (kw.get("only_alt") or kw.get("only_sym")):
+        return ".is_alternating" if kw.get("only_alt") else ".is_symmetric", receiver, args, {}
     if name == "_ddm_lll":
         method = "ddm_lll_transform" if kw.get("return_transform") else "ddm_lll"
         return method, None, args, {k: v for k, v in kw.items() if k != "return_transform"}
