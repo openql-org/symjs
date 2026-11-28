@@ -780,6 +780,15 @@ it('checks analyticity at each eigenvalue with its multiplicity', () => {
   expect(L.gaussJordanSolve(Matrix.row(1, 0), Matrix.col(sj.symbol('tau9')))[1].data.map(String)).toEqual(['_tau0']);
 });
 
+it('rejects a missing Jordan eigenvalue and non-polynomial companion inputs', () => {
+  for (const args of [[2], [2, null]]) {
+    expect(() => Reflect.apply(L.jordanBlock, undefined, args)).toThrow(RangeError);
+  }
+  for (const value of [1, null, S.One, { allCoeffs: 1 }]) {
+    expect(() => Reflect.apply(L.companion, undefined, [value])).toThrow(RangeError);
+  }
+});
+
 it('accepts a monic coefficient sequence and eliminates a trigonometric zero', () => {
   expect(String(L.companion([S.One, S.Zero, S.One]))).toBe('Matrix([[0, -1], [1, 0]])');
   const zero = parse('sin(x)**2 + cos(x)**2 - 1');
