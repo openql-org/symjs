@@ -25,6 +25,35 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual(audit["categories"]["core"]["examined"], audit["examined"])
         return result
 
+    def test_reviewed_series_call_preserves_order_logarithm_and_direction(self):
+        src = "from sympy import *\ndef test_series():\n x,z=symbols('x z')\n assert log(x)._eval_nseries(x, 3, z, cdir=-1) == z\n"
+        module = "sympy.core.tests.test_fixture"
+        with patch.object(unit, "reviewed_sites", return_value={module: {4: ("Series", "private-api", True)}}):
+            events, tests, _ = unit.execute_source(src, module, "core", "test_fixture.py")
+        self.assertEqual(tests[0]["status"], "completed")
+        case, = events
+        self.assertEqual(case["fn"], ".nseries")
+        self.assertEqual([v.get("p", v.get("name")) for v in case["args"]], ["x", "0", "3"])
+        self.assertEqual((case["kwargs"]["cdir"]["p"], case["kwargs"]["logx"]["name"]), ("-1", "z"))
+
+    def test_reviewed_omission_preserves_group_and_foreign_class(self):
+        src = "from sympy import Symbol\nclass Foreign(Symbol): pass\ndef test_foreign():\n assert Foreign('a').is_real is None\n"
+        module = "sympy.core.tests.test_fixture"
+        with patch.object(unit, "reviewed_sites", return_value={module: {4: ("Foreign dispatch", "test-class", False)}}):
+            events, _, _ = unit.execute_source(src, module, "core", "test_fixture.py")
+        self.assertEqual(events[0]["detail"], "Foreign dispatch")
+        self.assertIn("reason", events[0])
+
+    def test_plot_projection_captures_constructor_and_selected_series(self):
+        import ast
+        from unittest_witnesses import plot_observation
+        for expr, expected in [("p[1].get_label(False) == 'red'", "label"),
+                               ("p[1].ranges[0][1:] == (-10, 10)", "ranges[0][1:]"),
+                               ("all(callable(t) for t in p[1].expr)", "all-callable")]:
+            result = plot_observation(ast.parse(expr, mode="eval").body)
+            self.assertEqual(result[:3], ("p", 1, expected))
+        self.assertIsNone(plot_observation(ast.parse("p[0].ranges[0] == (x,0,1) or (y,0,1)", mode="eval").body))
+
     def test_raises_observes_the_first_throwing_operand(self):
         corpus = self.extract("""
             from sympy.polys.matrices import DomainMatrix

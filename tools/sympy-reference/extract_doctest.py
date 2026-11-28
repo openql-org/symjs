@@ -31,6 +31,7 @@ import random
 import sys
 import warnings
 from itertools import groupby
+from contextvars import ContextVar
 from pathlib import Path
 from corpus_shards import read_doctest_cases, write_shards
 from collections import Counter, defaultdict
@@ -786,10 +787,18 @@ def large_sparse_array(value):
     return isinstance(value, sympy.tensor.array.SparseNDimArray) and len(value) > MAX_RANGE_ITEMS
 
 
+# An optional, dynamically scoped encoder for the unit-test fixtures. Recursive
+# operands use the same encoder, including classes nested inside sums or tuples.
+FIXTURE_ENCODER = ContextVar("fixture_encoder", default=None)
+
+
 def ser(o):
     """Keep an explicit marker when legacy serialization erases custom behavior."""
     if type(o) is sympy.NumberSymbol:
         raise Unsupported("abstract NumberSymbol")
+    encoder = FIXTURE_ENCODER.get()
+    if encoder is not None and (tree := encoder(o, ser)) is not None:
+        return tree
     reason = custom_class_reason(o)
     try:
         tree = _ser(o)

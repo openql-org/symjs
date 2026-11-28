@@ -60,3 +60,28 @@ it('prints partial derivatives in LaTeX (SymPy 1.14 test_latex_printer_tensor)',
   expect(latex(PartialDerivative(add(A.at(i), B.at(i)), A.at(j), A.at(n)))).toBe('\\frac{\\partial^{2}}{\\partial {A{}^{j}} \\partial {A{}^{n}}}{\\left(A{}^{i} + B{}^{i}\\right)}');
   expect(latex(PartialDerivative(mul(3, A.at(i)), A.at(j)))).toBe('\\frac{\\partial}{\\partial {A{}^{j}}}{\\left(3A{}^{i}\\right)}');
 });
+
+it('expands tensor sums, products and repeated partial derivatives', async () => {
+  const { add, mul } = await import('../../src');
+  const a = A.at(i), b = B.at(i);
+  const da = PartialDerivative(a, x), db = PartialDerivative(b, x);
+  expect(PartialDerivative(2, x).expandPartialDerivative()).toBe(S.Zero);
+  expect(da.expandPartialDerivative()).toBe(da);
+  expect(PartialDerivative(add(a, b), x).expandPartialDerivative().equals(add(da, db))).toBe(true);
+  expect(PartialDerivative(mul(2, a), x).expandPartialDerivative().equals(mul(2, da))).toBe(true);
+  expect(PartialDerivative(mul(2, a), x, y).expandPartialDerivative().equals(mul(2, PartialDerivative(a, x, y)))).toBe(true);
+});
+
+it('executes tensor derivatives with scalar, matching and unrelated tensor variables', async () => {
+  const { add, mul } = await import('../../src');
+  expect(PartialDerivative(x.pow(2), x, x).performDerivative().equals(S.One.mul(2))).toBe(true);
+  expect(PartialDerivative(A.at(i), x).performDerivative()).toBe(S.Zero);
+  expect(PartialDerivative(x, A.at(i)).performDerivative()).toBe(S.Zero);
+  expect(PartialDerivative(A.at(i), B.at(j)).performDerivative()).toBe(S.Zero);
+  expect(PartialDerivative(A.at(i), A.at(j)).performDerivative().equals(L.delta.at(i, j.neg()))).toBe(true);
+  expect(String(PartialDerivative(A.at(i), A.at(j.neg())).performDerivative())).toContain('metric');
+  expect(PartialDerivative(add(mul(x, A.at(i)), B.at(i)), x).performDerivative().equals(A.at(i))).toBe(true);
+  const M = TensorIndexType('M'), H = TensorHead('H', [L, L, M, M]);
+  const a = TensorIndex('a', M), b = TensorIndex('b', M);
+  expect(() => PartialDerivative(H.at(i, i.neg(), a, b), H.at(j, k, a, a.neg())).performDerivative()).toThrow(RangeError);
+});
