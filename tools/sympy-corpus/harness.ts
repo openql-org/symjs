@@ -7142,7 +7142,7 @@ function fromPolyAdapter(args: unknown[], kw: Record<string, unknown>, self?: un
   });
 }
 
-function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Sym[]): Expr {
+function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Expr[]): Expr {
   if (fraction instanceof sj.DMF) return sj.subs(fraction.toSympy(), [[fraction.field.ring.gen, symbols[0]!]]);
   return sj.mul(fraction.numer.asExpr(...symbols), sj.pow(fraction.denom.asExpr(...symbols), -1));
 }
