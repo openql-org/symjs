@@ -10,6 +10,7 @@
  * compared with the expected string.
  */
 
+import { ok } from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pyIsClose } from '../../packages/symjs/tests/sympy-str';
 import * as sj from '../../packages/symjs/src';
@@ -2686,7 +2687,7 @@ function evaluatePythonSource(source: string, leaf: (text: string) => unknown): 
     const name = definedOr(call[1], 'function name');
     // S(...) is sympify: its value is that of its argument
     if (name === 'S' && splitPythonArguments(inner).length === 1 && !/^['"]/.test(inner.trim())) return evaluate(inner);
-    if (splitPythonArguments(inner).some((part) => /^['"]|^[A-Za-z_]\w*\s*=(?!=)/.test(part))) {
+    if (name === 'expand_log' || splitPythonArguments(inner).some((part) => /^['"]|^[A-Za-z_]\w*\s*=(?!=)/.test(part))) {
       const [args, kw] = callArguments(inner);
       if (name === 'S' && typeof args[0] === 'string') return evaluate(args[0]);
       if (name === 'factorint') return fromJs(sj.factorint(asExpr(args[0]), { visual: kw['visual'] === true }));
@@ -2695,6 +2696,32 @@ function evaluatePythonSource(source: string, leaf: (text: string) => unknown): 
     }
   }
   return leaf(text);
+}
+
+// The Diophantine test helper applies one multinomial expansion and one
+// product expansion on each side of powsimp (SymPy _mexpand's default).
+function diopSimplify(expr: Expr): Expr {
+  const expand = (e: Expr) => sj.expandMul(sj.expandMultinomial(e));
+  return expand(sj.powsimp(expand(expr)));
+}
+
+function sparseModuleContains([generators, element, variables]: unknown[], kw: Record<string, unknown>, order: sj.SdmOrder): boolean {
+  noKw(kw);
+  const opts = { gens: asExprList(variables) };
+  const vectors = asExprList(generators).map(g => sj.sdmFromVector([g], order, sj.QQ, opts));
+  const basis = sj.sdmGroebner(vectors, sj.sdmNfMora, order, sj.QQ);
+  const candidate = sj.sdmFromVector([asExpr(element)], sj.lex, sj.QQ, opts);
+  return sj.sdmNfMora(candidate, basis, sj.lex, sj.QQ).length === 0;
+}
+
+function numericString(args: unknown[], kw: Record<string, unknown>, fullPrec: boolean): string {
+  const parse = (v: unknown): unknown => typeof v === 'string'
+    ? evaluatePythonSource(v, source => ADAPTERS['sympify']!([source], {}))
+    : v;
+  const subs = kw['subs'];
+  const options = subs instanceof JsDict ? { ...kw, subs: new JsDict(subs.entries.map(([key, v]) => [key, parse(v)])) } : kw;
+  const value = evalfAdapter(parse(args[0]), args.slice(1), options);
+  return sj.sstr(asExpr(value), { fullPrec: fullPrec ? true : 'auto' });
 }
 
 export const ADAPTERS: Record<string, Adapter> = {
@@ -2709,6 +2736,178 @@ export const ADAPTERS: Record<string, Adapter> = {
     const result = sj.findUnitClauseIntRepr(toJs(args[0], true) as Iterable<Set<number>>, toJs(args[1], true) as Map<number, boolean>);
     return new JsTuple(sj.isNoMatch(result) ? [null, null] : result);
   },
+  'Basic.is_same': ([a, b], kw) => (noKw(kw), sj.isSame(a, b)),
+  'Permutation.rmul': ([first, ...rest], kw) => {
+    noKw(kw);
+    if (!(first instanceof sj.Permutation) || !rest.every(p => p instanceof sj.Permutation)) throw new Unsupported('rmul operands');
+    return sj.Permutation.rmul(first, ...rest);
+  },
+  apply_rewriterule: ([source, target, variables, assume, expr, assumptions], kw) => {
+    noKw(kw);
+    const rule = sj.rewriterule(asExpr(source), asExpr(target), asExprList(variables), null, assume === null ? null : asExpr(assume));
+    return rule(asExpr(expr), assumptions === undefined ? true : asExpr(assumptions));
+  },
+  canonical_piecewise: ([value], kw) => (noKw(kw), value instanceof sj.Piecewise ? sj.Piecewise(...value.pairs) : value),
+  piecewise_ite: (args, kw) => sj.rewrite(asExpr(ADAPTERS['Piecewise']!(args, kw)), 'ITE'),
+  first_piecewise_condition: ([value], kw) => {
+    noKw(kw);
+    if (!(value instanceof sj.Piecewise)) throw new TypeError('expected a Piecewise expression');
+    return at(value.pairs, 0)[1];
+  },
+  expand_kronecker_piecewise: ([value], kw) => (noKw(kw), sj.expand(sj.rewrite(asExpr(value), 'KroneckerDelta'))),
+  expanded_equals: ([value, expected], kw) => (noKw(kw), sj.expandFunc(asExpr(value)).equals(asExpr(expected))),
+  hyperexpanded_without_hyper: ([ap, bq, z], kw) => {
+    noKw(kw);
+    const expanded = sj.hyperexpand(sj.hyper(asExprList(ap), asExprList(bq), asExpr(z)));
+    return sj.atoms(expanded, node => node instanceof sj.Hyper).length === 0;
+  },
+  check_integral_derivatives: ([value], kw) => {
+    noKw(kw);
+    const integral = asExpr(value);
+    const variables = integral.freeSymbols();
+    for (const variable of variables) {
+      const first = sj.doit(sj.diff(integral, variable));
+      const second = sj.diff(sj.doit(integral), variable);
+      ok(sj.expand(first.sub(second)).equals(S.Zero), 'integral derivatives differ');
+    }
+    return new JsSet([...variables]);
+  },
+  column_jacobian: ([column, variables], kw) => {
+    noKw(kw);
+    if (!(column instanceof Matrix) || column.cols !== 1) throw new Unsupported('expected a column matrix');
+    return Matrix.of(column.data.map(entry => asExprList(variables).map(v => sj.diff(entry, v))));
+  },
+  scalar_hessian: ([value, variables], kw) => {
+    noKw(kw);
+    const vars = asExprList(variables);
+    const gradient = vars.map(v => sj.diff(asExpr(value), v));
+    return Matrix.of(vars.map(v => gradient.map(entry => sj.diff(entry, v))));
+  },
+  fold_meijer_inverse: ([value, source, target], kw) => {
+    noKw(kw);
+    const inverse = sj.meijerintInversion(asExpr(value), asSym(source), asSym(target));
+    return sj.isNoMatch(inverse) ? null : sj.piecewiseFold(inverse);
+  },
+  deduce_facts: ([rules, facts], kw) => {
+    noKw(kw);
+    if (typeof rules !== 'string' || !(facts instanceof JsDict)) throw new Unsupported('fact rules and premises');
+    const premises: Record<string, boolean> = Object.create(null);
+    for (const [k, v] of facts.entries) {
+      if (typeof k !== 'string' || typeof v !== 'boolean') throw new Unsupported('expected named boolean facts');
+      premises[k] = v;
+    }
+    return new JsDict([...new sj.FactRules(rules).deduce(premises)]);
+  },
+  replace_single_dummy: ([value, symbol], kw) => {
+    noKw(kw);
+    const expr = asExpr(value);
+    const dummies = sj.atoms(expr, sj.Dummy);
+    if (dummies.length > 1) throw new Unsupported('expected at most one dummy');
+    return dummies.length ? sj.xreplace(expr, [[at(dummies, 0), asExpr(symbol)]]) : expr;
+  },
+  without_nan: ([values], kw) => (noKw(kw), new JsList(asExprList(values).filter(value => value !== S.NaN))),
+  tensor_is_equal: ([a, b], kw) => {
+    noKw(kw);
+    if (a instanceof sj.TensExpr) return a.equals(asExpr(b));
+    if (b instanceof sj.TensExpr) return b.equals(asExpr(a));
+    return pyEquals(a, b);
+  },
+  drop_const: ([value, variable], kw) => {
+    noKw(kw);
+    const x = asExpr(variable);
+    return value instanceof sj.Add ? sj.add(...value.args.filter(arg => arg.has(x))) : value;
+  },
+  simplify_fourier_transform: ([value], kw) => (noKw(kw), sj.simplify(sj.expandTrig(sj.expandComplex(sj.expand(asExpr(value)))))),
+  replace_named_dummies: ([value], kw) => {
+    noKw(kw);
+    const expr = asExpr(value);
+    const replacements = sj.atoms(expr, sj.Dummy).flatMap(d => d instanceof sj.Dummy ? [[d, new Sym(d.name)] as const] : []);
+    return sj.xreplace(expr, replacements);
+  },
+  same_float_count: ([a, b], kw) => {
+    noKw(kw);
+    const count = (x: unknown) => sj.atoms(asExpr(x), e => e instanceof sj.Float).length;
+    return count(a) === count(b);
+  },
+  count_zero_values: ([dict], kw) => {
+    noKw(kw);
+    if (!(dict instanceof JsDict)) throw new Unsupported('expected a solution dictionary');
+    return dict.entries.filter(([,v]) => pyEquals(v, S.Zero)).length;
+  },
+  rref_pivots: ([matrix], kw) => {
+    noKw(kw);
+    if (!(matrix instanceof sj.DomainMatrix)) throw new Unsupported('expected a domain matrix');
+    return new JsTuple([...matrix.toSdm().toDod().values()].map(row => Math.min(...row.keys())).sort((a, b) => a - b));
+  },
+  dense_domain_matrix: ([matrix, answer], kw) => {
+    noKw(kw);
+    if (matrix instanceof sj.DomainMatrix) return matrix.toDense();
+    if (matrix instanceof sj.DDM || matrix instanceof sj.SDM) return sj.DomainMatrix.fromRep(matrix).toDense();
+    if (matrix instanceof Matrix && answer instanceof sj.DomainMatrix) return sj.toDM(matrix, { domain: answer.domain }).toDense();
+    throw new Unsupported('domain matrix conversion');
+  },
+  tensor_args_are_basic: ([obj], kw) => (noKw(kw), expressionContainer(obj).args.every(arg => arg instanceof Expr)),
+  guess_solve_strategy: ([equation, variable], kw) => {
+    noKw(kw);
+    const eq = asExpr(equation);
+    const x = asExpr(variable);
+    try {
+      sj.solve(eq, x);
+      return true;
+    } catch (error) {
+      if (error instanceof TypeError || error instanceof sj.NotImplementedError) return false;
+      throw error;
+    }
+  },
+  mmrv: ([expression, variable], kw) => {
+    noKw(kw);
+    const [set] = new sj.Gruntz().mrv(asExpr(expression), asSym(variable));
+    return new JsSet([...set.items.values()].map(([e]) => e));
+  },
+  mathematica_tokenizer_chain: ([source], kw) => {
+    noKw(kw);
+    if (typeof source !== 'string') throw new Unsupported('Mathematica source');
+    const parser = new sj.MathematicaParser();
+    return fromJs(parser.fromTokensToFullformlist(parser.fromMathematicaToTokens(source)));
+  },
+  ideal_contains: ([generators, element, ring], kw) => {
+    noKw(kw);
+    const parent = toJs(ring, false);
+    if (!(parent instanceof sj.Domain)) throw new Unsupported('ideal parent');
+    return parent.ideal(...asExprList(generators)).contains(asExpr(element));
+  },
+  submodule_contains: ([generators, element, parent], kw) => {
+    noKw(kw);
+    if (!(parent instanceof sj.FreeModule)) throw new Unsupported('submodule parent');
+    return parent.submodule(...asExprList(generators).map(g => [g])).contains([asExpr(element)]);
+  },
+  sdm_contains_lex: (args, kw) => sparseModuleContains(args, kw, sj.lex),
+  sdm_contains_igrlex: (args, kw) => sparseModuleContains(args, kw, sj.igrlex),
+  diop_simplify: ([eq], kw) => (noKw(kw), diopSimplify(asExpr(eq))),
+  check_solutions: ([eq], kw) => {
+    noKw(kw);
+    const equation = asExpr(eq);
+    const variables = [...equation.freeSymbols()].sort((a, b) => sj.compareKeys(sj.sortKey(a), sj.sortKey(b)));
+    const factors = sj.Mul.makeArgs(equation);
+    return sj.diophantine(equation).every(solution => {
+      const replacements = variables.slice(0, solution.length).map((v, i) => [v, at(solution, i)] as const);
+      return factors.some(f => diopSimplify(sj.subs(f, replacements)).equals(S.Zero));
+    });
+  },
+  NS: (args, kw) => numericString(args, kw, true),
+  NS_str: (args, kw) => numericString(args, kw, false),
+  integer_factors: ([n], kw) => (noKw(kw), fromJs(sj.factorrat(sj.Rational.of(integerBigArg(n)), { useTrial: true, useRho: false, usePm1: false }))),
+  rational_factors: ([p, q], kw) => {
+    noKw(kw);
+    return fromJs(sj.factorrat(sj.Rational.of(integerBigArg(p), integerBigArg(q)), { useTrial: true, useRho: false, usePm1: false }));
+  },
+  same_and_same_prec: ([a, b], kw) => {
+    noKw(kw);
+    if (!(a instanceof sj.Float && b instanceof sj.Float)) throw new Unsupported('Float precision comparison');
+    return a.equals(b) && a.prec === b.prec;
+  },
+  expand_jn: ([n, z], kw) => (noKw(kw), sj.expandFunc(sj.jn(asExpr(n), asExpr(z)))),
+  expand_yn: ([n, z], kw) => (noKw(kw), sj.expandFunc(sj.yn(asExpr(n), asExpr(z)))),
   FactRules: (args, kw) => {
     noKw(kw);
     const rules = args[0];
@@ -3980,8 +4179,9 @@ export const ADAPTERS: Record<string, Adapter> = {
     return value instanceof Matrix ? value.asRealImag()[1] : sj.fn('im', [asExpr(value)], { evaluate: kw['evaluate'] !== false });
   },
   log: (args, kw) => {
-    noKw(kw);
+    for (const key of Object.keys(kw)) if (key !== 'evaluate') throw new Unsupported(`kwargs ${key}`);
     if (args.length < 1 || args.length > 2) throw new Unsupported('arity');
+    if (kw['evaluate'] === false) return sj.fn('log', args.map(asExpr), { evaluate: false });
     return sj.log(asExpr(args[0]), args[1] === undefined ? undefined : asExpr(args[1]));
   },
   Eq: (args, kw) => {
@@ -6488,7 +6688,7 @@ export interface Case {
   /** Index or nested index path selected by unpacking a call result into named targets. */
   pick?: number | number[];
   /** Collection, printing, membership or symbolic type projection applied to the public call result. */
-  post?: 'contains-text' | 'one-of-text' | 'set' | 'iterated-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
+  post?: 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
   /** Strings supplied by the assertion for a substring or alternative-output check. */
   textOperands?: readonly string[];
   /** For str()/repr(): the Python lists ('l') and tuples ('t') of the result in preorder (JS arrays are either). */
@@ -7712,10 +7912,11 @@ function autoAdapter(c: Case): Adapter | undefined {
     if (!(self instanceof sj.Rational)) throw new Unsupported('rational attribute');
     return sj.Rational.of(c.fn === '.numerator' ? self.p : self.q);
   };
-  if (c.self?.t === 'Dict' && ['.get', '.has'].includes(c.fn)) return (args, kw, self) => {
+  if (c.self?.t === 'Dict' && (['.get', '.has'].includes(c.fn) || (c.fn === '.items' && c.post === 'set'))) return (args, kw, self) => {
     noKw(kw);
     if (!(self instanceof JsDict)) throw new Unsupported('dictionary');
     const dict = expressionContainer(self) as sj.Dict;
+    if (c.fn === '.items') return new JsList(dict.items().map(([k, v]) => sj.Tuple(k, v)));
     if (c.fn === '.has') return args.some((arg) => dict.has(asExpr(arg)));
     const key = typeof args[0] === 'string' ? sj.parse(args[0]) : asExpr(args[0]);
     return dict.containsKey(key) ? dict.get(key) : args[1] ?? null;
@@ -8142,8 +8343,8 @@ function autoAdapter(c: Case): Adapter | undefined {
   };
   if (c.fn === 'dispersion' || c.fn === 'dispersionset') return (args, kw) => {
     noKw(kw);
-    const f = asExprOrPoly(args[0]);
-    const g = args[1] === null || args[1] === undefined ? f : asExprOrPoly(args[1]);
+    const f = args[0] instanceof sj.Poly ? args[0] : asExpr(args[0]);
+    const g = args[1] == null ? f : args[1] instanceof sj.Poly ? args[1] : asExpr(args[1]);
     const x = args[2] === null || args[2] === undefined ? undefined : asExpr(args[2]);
     return fromJs(c.fn === 'dispersion' ? sj.dispersion(f, g, x) : sj.dispersionset(f, g, x));
   };
@@ -8780,6 +8981,7 @@ function pickResult(value: unknown, index: number | number[]): unknown {
 /** The items of a result that Python iterates (a list, tuple, matrix or other iterable). */
 function resultItems(value: unknown, post: string): readonly unknown[] {
   if (value === sj.EmptySet) return [];
+  if (value instanceof sj.Dict) return value.keys();
   if (value instanceof sj.GroebnerBasis) return [...value];
   if (value instanceof Matrix) return value.data;
   if (value instanceof sj.DDM) return value.toList();
@@ -8860,6 +9062,10 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return resultItems(value, post).length;
   }
   const items = resultItems(value, post);
+  if (post === 'sorted') return new JsList([...items].sort((a, b) => {
+    const x = integerBigArg(a), y = integerBigArg(b);
+    return x < y ? -1 : x > y ? 1 : 0;
+  }));
   if (post === 'set') {
     const unique: unknown[] = [];
     for (const item of items) if (!unique.some(other => pyEquals(item, other))) unique.push(item);

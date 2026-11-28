@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Dict, Dyadic, ECMPoint, EmptySet, Expr, FiniteSet, Float, Ge, Gt, Id, ImmutableMatrix, Le, Lt, Matrix, Point, PythonMPQ as JsMPQ, Rational, S, SetExpr, Subset, TupleNode, capture, sympify, sympifyMethod, Vector } from '../../packages/symjs/src';
-import { JsDict, JsFloat, JsFrozenSet, JsList, JsSet, JsTuple, deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
+import { ADAPTERS, JsDict, JsFloat, JsFrozenSet, JsList, JsSet, JsTuple, deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
 import { intervalmath } from '../../packages/symjs/src/plotting';
 import { capturedIterable, withQueryFixture } from './ports';
 import type { Case, CaseObservation, Outcome, Tree } from './harness';
@@ -22,6 +22,8 @@ export interface TestCase extends Case {
   singleton?: string;
   capturedPrinter?: Pick<Case, 'self' | 'fn' | 'args' | 'kwargs'>;
   expectedOperand?: Tree;
+  dummyComparison?: Tree;
+  expectedMembers?: Tree;
   comparisonTree?: Tree;
   polyReplay?: {
     method?: string;
@@ -83,6 +85,31 @@ function assertionTruth(value: unknown, test: NonNullable<TestCase['truthTest']>
 }
 
 export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: CaseObservation): TestOutcome {
+  const operand = c.dummyComparison ?? c.expectedMembers;
+  if (operand) {
+    if (!observation || !('value' in observation)) {
+      return outcome.status === 'error' || outcome.status === 'unsupported' ? outcome : { status: 'error', reason: 'missing comparison input' };
+    }
+    const compare = (left: unknown, right: unknown): boolean => {
+      if (left instanceof JsTuple || left instanceof JsList || Array.isArray(left)) {
+        const xs = Array.isArray(left) ? left : left.items;
+        if (!(right instanceof JsList || right instanceof JsTuple)) return false;
+        return xs.slice(0, right.items.length).every((x, i) => compare(x, right.items[i]));
+      }
+      return pyEquals(left, right) || ADAPTERS['.dummy_eq']!([right], {}, left) === true;
+    };
+    try {
+      const expected = deserialize(operand);
+      const value = observation.value;
+      const result = c.expectedMembers
+        ? (value instanceof JsTuple || value instanceof JsList) && (expected instanceof JsTuple || expected instanceof JsList)
+          && value.items.length === expected.items.length && value.items.every(x => expected.items.some(y => pyEquals(x, y)))
+        : compare(value, expected);
+      return result === (c.expected === 'True') ? { status: 'pass' } : { status: 'fail', got: result ? 'True' : 'False' };
+    } catch (error) {
+      return { status: 'error', reason: error instanceof Error ? error.message : String(error) };
+    }
+  }
   if (c.raises !== undefined) {
     // An unknown adapter or failed deserialization never proves that an API raises.
     if (observation !== undefined && 'error' in observation) {
