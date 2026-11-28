@@ -69,6 +69,9 @@ describe("sympy/core/tests/test_containers.py", () => {
     const [p, q, r, s] = symbols('p q r s');
     expect(sympyStr([p, q, r, s], 't')).toBe('(p, q, r, s)');
   });
+  it("test_Tuple_contains:50", () => {
+    expect(sympyStr(rational(1).equals(1))).toBe('True');
+  });
   it("test_Tuple_contains:51", () => {
     expect(sympyStr(rational(1).equals(2))).toBe('False');
   });
@@ -121,10 +124,38 @@ describe("sympy/core/tests/test_containers.py", () => {
   it("test_Tuple_equality:78", () => {
     expect(sympyStr(rational(1).equals(1))).toBe('True');
   });
+  // expected an expression, got ()
+  //   assert Eq(Tuple(), Tuple()) is S.true
+  //   => True
+  it.todo("test_Tuple_Eq:82");
+  // expected an expression, got (1,)
+  //   assert Eq(Tuple(1), 1) is S.false
+  //   => False
+  it.todo("test_Tuple_Eq:83");
+  // expected an expression, got (1, 2)
+  //   assert Eq(Tuple(1, 2), Tuple(1)) is S.false
+  //   => False
+  it.todo("test_Tuple_Eq:84");
+  // expected an expression, got (1,)
+  //   assert Eq(Tuple(1), Tuple(1)) is S.true
+  //   => True
+  it.todo("test_Tuple_Eq:85");
+  // expected an expression, got (1, 2)
+  //   assert Eq(Tuple(1, 2), Tuple(1, 3)) is S.false
+  //   => False
+  it.todo("test_Tuple_Eq:86");
+  // expected an expression, got (1, 2)
+  //   assert Eq(Tuple(1, 2), Tuple(1, 2)) is S.true
+  //   => True
+  it.todo("test_Tuple_Eq:87");
   it("test_Tuple_Eq:88", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(Eq, Tuple(rational(1), x), Tuple(rational(1), rational(2))))).toBe('True');
   });
+  // expected an expression, got (1, x)
+  //   assert Eq(Tuple(1, x), Tuple(1, 2)).subs(x, 2) is S.true
+  //   => True
+  it.todo("test_Tuple_Eq:89");
   it("test_Tuple_Eq:90", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(Eq, Tuple(rational(1), rational(2)), x))).toBe('True');
@@ -133,6 +164,26 @@ describe("sympy/core/tests/test_containers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(Eq, Tuple(rational(1)), new AppliedUndef('f', [x])))).toBe('True');
   });
+  // expected an expression, got (1,)
+  //   assert Eq(Tuple(1), f(x)).subs(x, 1).subs(f, Lambda(y, (y,))) is S.true
+  //   => True
+  it.todo("test_Tuple_Eq:93");
+  // no adapter for the operator >=
+  //   assert (Tuple(1, 3) >= Tuple(-10, 30)) is S.true
+  //   => True
+  it.todo("test_Tuple_comparision:97");
+  // no adapter for the operator <=
+  //   assert (Tuple(1, 3) <= Tuple(-10, 30)) is S.false
+  //   => False
+  it.todo("test_Tuple_comparision:98");
+  // no adapter for the operator >=
+  //   assert (Tuple(1, 3) >= Tuple(1, 3)) is S.true
+  //   => True
+  it.todo("test_Tuple_comparision:99");
+  // no adapter for the operator <=
+  //   assert (Tuple(1, 3) <= Tuple(1, 3)) is S.true
+  //   => True
+  it.todo("test_Tuple_comparision:100");
   it("test_Tuple_tuple_count:104", () => {
     expect(sympyStr(Tuple(rational(0), rational(1), rational(2), rational(3)).count(rational(4)))).toBe('0');
   });
@@ -219,13 +270,21 @@ describe("sympy/core/tests/test_containers.py", () => {
   //   => default
   it.todo("test_Dict:173");
   it("test_Dict:174", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x.equals(x))).toBe('True');
+  });
+  it("test_Dict:174 (2)", () => {
+    const z = new Sym('z');
+    expect(sympyStr(z.equals(z))).toBe('True');
+  });
+  it("test_Dict:174 (3)", () => {
     const z = new Sym('z');
     expect(sympyStr(z.equals(rational(5)))).toBe('False');
   });
   // a primitive result that no library call returned
   //   assert x in d and z in d and 5 not in d and '5' not in d
   //   => False
-  it.todo("test_Dict:174 (2)");
+  it.todo("test_Dict:174 (4)");
   it("test_Dict:175", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(Dict([[x, rational(1)], [y, rational(2)], [z, rational(3)]]).has(x))).toBe('True');

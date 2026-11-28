@@ -16,7 +16,7 @@
         "completed": 18,
         "marked-slow": 2
       },
-      "seconds": 1.702,
+      "seconds": 2.271,
       "retainedModules": 0,
       "shards": [
         {
@@ -53,7 +53,7 @@
         "marked-slow": 1,
         "marked-xfail": 10
       },
-      "seconds": 54.585,
+      "seconds": 31.353,
       "retainedModules": 0,
       "shards": [
         {
@@ -95,7 +95,7 @@
         "marked-slow": 1,
         "marked-xfail": 4
       },
-      "seconds": 15.731,
+      "seconds": 11.071,
       "retainedModules": 0,
       "shards": [
         {
@@ -116,29 +116,28 @@
     },
     "categories": {
       "examined": 372,
-      "cases": 336,
+      "cases": 368,
       "reasons": {
         "non-call-expression": 2,
         "not-exported-api": 1,
-        "python-runtime-api": 1,
-        "unserializable-input": 32
+        "python-runtime-api": 1
       },
       "sourceSites": 372,
       "sourceLines": 372,
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 5.275,
+      "seconds": 7.395,
       "retainedModules": 0,
       "shards": [
         {
           "file": "categories.json",
-          "cases": 336,
-          "bytes": 1142613
+          "cases": 368,
+          "bytes": 1156997
         }
       ],
       "auditFile": "categories.audit.json",
-      "auditBytes": 9042,
+      "auditBytes": 2283,
       "modules": [
         "sympy.categories.tests.test_baseclasses",
         "sympy.categories.tests.test_drawing"
@@ -153,7 +152,7 @@
       "testStatuses": {
         "completed": 10
       },
-      "seconds": 0.26,
+      "seconds": 0.303,
       "retainedModules": 0,
       "shards": [
         {
@@ -197,7 +196,7 @@
         "marked-xfail": 3,
         "test-timeout": 1
       },
-      "seconds": 164.265,
+      "seconds": 164.927,
       "retainedModules": 0,
       "shards": [
         {
@@ -255,13 +254,13 @@
         "marked-slow": 3,
         "marked-xfail": 2
       },
-      "seconds": 54.359,
+      "seconds": 35.093,
       "retainedModules": 0,
       "shards": [
         {
           "file": "concrete.json",
           "cases": 973,
-          "bytes": 805996
+          "bytes": 806024
         }
       ],
       "auditFile": "concrete.audit.json",
@@ -276,7 +275,7 @@
     },
     "core": {
       "examined": 26543,
-      "cases": 11049,
+      "cases": 11080,
       "reasons": {
         "Python test class sympy.core.tests.test_arit.test_issue_3531b.<locals>.Foo requires Python method execution": 1,
         "Python test class sympy.core.tests.test_basic.test_equality.<locals>.Bar requires Python method execution": 3,
@@ -343,7 +342,7 @@
         "serialization-error": 21,
         "stateful-iterator-input": 61,
         "test-utility": 41,
-        "unserializable-input": 690,
+        "unserializable-input": 659,
         "unsupported-assertion": 40,
         "unsupported-raises": 6
       },
@@ -356,17 +355,17 @@
         "optional-dependency": 10,
         "test-exception:Failed": 1
       },
-      "seconds": 96.473,
+      "seconds": 67.155,
       "retainedModules": 0,
       "shards": [
         {
           "file": "core.json",
-          "cases": 11049,
-          "bytes": 4910363
+          "cases": 11080,
+          "bytes": 4926717
         }
       ],
       "auditFile": "core.audit.json",
-      "auditBytes": 671881,
+      "auditBytes": 664545,
       "modules": [
         "sympy.core.tests.test_args",
         "sympy.core.tests.test_arit",
@@ -423,7 +422,7 @@
       "testStatuses": {
         "completed": 51
       },
-      "seconds": 4.027,
+      "seconds": 5.545,
       "retainedModules": 0,
       "shards": [
         {
@@ -450,7 +449,7 @@
       "testStatuses": {
         "completed": 24
       },
-      "seconds": 3.085,
+      "seconds": 3.628,
       "retainedModules": 0,
       "shards": [
         {
@@ -480,7 +479,7 @@
       "testStatuses": {
         "completed": 14
       },
-      "seconds": 1.99,
+      "seconds": 3.131,
       "retainedModules": 0,
       "shards": [
         {
@@ -524,13 +523,13 @@
         "marked-xfail": 8,
         "optional-dependency": 1
       },
-      "seconds": 189.028,
+      "seconds": 132.641,
       "retainedModules": 0,
       "shards": [
         {
           "file": "functions.json",
           "cases": 11043,
-          "bytes": 5947131
+          "bytes": 5953218
         }
       ],
       "auditFile": "functions.audit.json",
@@ -583,7 +582,7 @@
         "completed": 113,
         "marked-slow": 4
       },
-      "seconds": 30.034,
+      "seconds": 39.518,
       "retainedModules": 0,
       "shards": [
         {
@@ -618,7 +617,7 @@
       "testStatuses": {
         "completed": 32
       },
-      "seconds": 23.699,
+      "seconds": 24.016,
       "retainedModules": 0,
       "shards": [
         {
@@ -636,7 +635,7 @@
     },
     "integrals": {
       "examined": 2477,
-      "cases": 1453,
+      "cases": 1651,
       "reasons": {
         "Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution": 2,
         "duplicate": 63,
@@ -650,7 +649,7 @@
         "private-api": 11,
         "python-runtime-api": 27,
         "test-utility": 10,
-        "unserializable-input": 203
+        "unserializable-input": 5
       },
       "sourceSites": 2261,
       "sourceLines": 2228,
@@ -660,17 +659,17 @@
         "marked-tooslow": 1,
         "marked-xfail": 36
       },
-      "seconds": 343.283,
+      "seconds": 181.898,
       "retainedModules": 0,
       "shards": [
         {
           "file": "integrals.json",
-          "cases": 1453,
-          "bytes": 1313184
+          "cases": 1651,
+          "bytes": 1699222
         }
       ],
       "auditFile": "integrals.audit.json",
-      "auditBytes": 317496,
+      "auditBytes": 254132,
       "modules": [
         "sympy.integrals.tests.test_deltafunctions",
         "sympy.integrals.tests.test_failing_integrals",
@@ -702,7 +701,7 @@
       "testStatuses": {
         "completed": 12
       },
-      "seconds": 0.261,
+      "seconds": 0.35,
       "retainedModules": 0,
       "shards": [
         {
@@ -753,7 +752,7 @@
         "marked-xfail": 4,
         "upstream-skip": 3
       },
-      "seconds": 61.146,
+      "seconds": 37.235,
       "retainedModules": 0,
       "shards": [
         {
@@ -813,7 +812,7 @@
         "marked-xfail": 9,
         "optional-dependency": 12
       },
-      "seconds": 127.66,
+      "seconds": 122.667,
       "retainedModules": 0,
       "shards": [
         {
@@ -895,7 +894,7 @@
         "optional-dependency": 3,
         "test-timeout": 2
       },
-      "seconds": 301.202,
+      "seconds": 308.336,
       "retainedModules": 0,
       "shards": [
         {
@@ -946,7 +945,7 @@
         "marked-xfail": 3,
         "test-exception:RecursionError": 2
       },
-      "seconds": 26.68,
+      "seconds": 27.228,
       "retainedModules": 0,
       "shards": [
         {
@@ -968,8 +967,9 @@
     },
     "plotting": {
       "examined": 1237,
-      "cases": 49,
+      "cases": 417,
       "reasons": {
+        "duplicate": 10,
         "marked-xfail": 2,
         "non-boolean-assertion": 1,
         "non-call-expression": 17,
@@ -979,7 +979,7 @@
         "private-api": 10,
         "python-runtime-api": 119,
         "stateful-iterator-input": 8,
-        "unserializable-input": 480,
+        "unserializable-input": 102,
         "unsupported-assertion": 2
       },
       "sourceSites": 1128,
@@ -989,17 +989,17 @@
         "marked-xfail": 3,
         "optional-dependency": 32
       },
-      "seconds": 6.172,
+      "seconds": 7.683,
       "retainedModules": 0,
       "shards": [
         {
           "file": "plotting.json",
-          "cases": 49,
-          "bytes": 41322
+          "cases": 417,
+          "bytes": 257780
         }
       ],
       "auditFile": "plotting.audit.json",
-      "auditBytes": 228507,
+      "auditBytes": 148197,
       "modules": [
         "sympy.plotting.intervalmath.tests.test_interval_functions",
         "sympy.plotting.intervalmath.tests.test_interval_membership",
@@ -1013,13 +1013,13 @@
     },
     "polys": {
       "examined": 37096,
-      "cases": 12211,
+      "cases": 12853,
       "reasons": {
         "Python test class sympy.polys.agca.tests.test_homomorphisms.test_creation.<locals>.dummy requires Python method execution": 2,
         "Python test class sympy.polys.tests.test_partfrac.test_noncommutative.<locals>.foo requires Python method execution": 1,
         "Python test class sympy.polys.tests.test_polytools.test_noncommutative.<locals>.foo requires Python method execution": 3,
         "deprecated-api": 2,
-        "duplicate": 6910,
+        "duplicate": 6933,
         "marked-slow": 74,
         "marked-tooslow": 2,
         "marked-xfail": 11,
@@ -1029,12 +1029,11 @@
         "optional-dependency": 335,
         "private-api": 223,
         "python-runtime-api": 7099,
-        "serialization-error": 319,
         "stateful-iterator-input": 172,
         "test-exception:AttributeError": 26,
         "test-exception:TypeError": 2,
         "test-utility": 50,
-        "unserializable-input": 433,
+        "unserializable-input": 87,
         "unsupported-assertion": 42,
         "unsupported-raises": 1
       },
@@ -1050,17 +1049,17 @@
         "test-exception:TypeError": 1,
         "upstream-skip": 62
       },
-      "seconds": 217.939,
+      "seconds": 140.517,
       "retainedModules": 0,
       "shards": [
         {
           "file": "polys.json",
-          "cases": 12211,
-          "bytes": 12406675
+          "cases": 12853,
+          "bytes": 12748921
         }
       ],
       "auditFile": "polys.audit.json",
-      "auditBytes": 699850,
+      "auditBytes": 626844,
       "modules": [
         "sympy.polys.agca.tests.test_extensions",
         "sympy.polys.agca.tests.test_homomorphisms",
@@ -1134,7 +1133,7 @@
     },
     "printing": {
       "examined": 4759,
-      "cases": 3283,
+      "cases": 3675,
       "reasons": {
         "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.C requires Python method execution": 1,
         "Python test class sympy.printing.pretty.tests.test_pretty.test_pretty_class.<locals>.D requires Python method execution": 1,
@@ -1155,7 +1154,7 @@
         "serialization-error": 8,
         "stateful-iterator-input": 9,
         "test-timeout": 4,
-        "unserializable-input": 562
+        "unserializable-input": 170
       },
       "sourceSites": 4121,
       "sourceLines": 4068,
@@ -1166,17 +1165,17 @@
         "test-exception:NameError": 1,
         "test-timeout": 2
       },
-      "seconds": 266.619,
+      "seconds": 267.979,
       "retainedModules": 0,
       "shards": [
         {
           "file": "printing.json",
-          "cases": 3283,
-          "bytes": 1984958
+          "cases": 3675,
+          "bytes": 2149566
         }
       ],
       "auditFile": "printing.audit.json",
-      "auditBytes": 406759,
+      "auditBytes": 297555,
       "modules": [
         "sympy.printing.pretty.tests.test_pretty",
         "sympy.printing.tests.test_conventions",
@@ -1215,7 +1214,7 @@
         "marked-xfail": 12,
         "upstream-skip": 2
       },
-      "seconds": 227.686,
+      "seconds": 112.021,
       "retainedModules": 0,
       "shards": [
         {
@@ -1266,7 +1265,7 @@
         "completed": 216,
         "marked-xfail": 8
       },
-      "seconds": 20.991,
+      "seconds": 10.946,
       "retainedModules": 0,
       "shards": [
         {
@@ -1315,7 +1314,7 @@
         "marked-tooslow": 1,
         "marked-xfail": 17
       },
-      "seconds": 73.704,
+      "seconds": 43.726,
       "retainedModules": 0,
       "shards": [
         {
@@ -1376,13 +1375,13 @@
         "test-timeout": 1,
         "upstream-skip": 1
       },
-      "seconds": 644.956,
+      "seconds": 431.764,
       "retainedModules": 0,
       "shards": [
         {
           "file": "solvers.json",
           "cases": 4671,
-          "bytes": 3895051
+          "bytes": 3895078
         }
       ],
       "auditFile": "solvers.audit.json",
@@ -1432,7 +1431,7 @@
         "optional-dependency": 10,
         "upstream-skip": 2
       },
-      "seconds": 104.576,
+      "seconds": 129.073,
       "retainedModules": 0,
       "shards": [
         {
@@ -1475,7 +1474,7 @@
       "testStatuses": {
         "completed": 50
       },
-      "seconds": 0.203,
+      "seconds": 0.323,
       "retainedModules": 0,
       "shards": [
         {
@@ -1499,7 +1498,7 @@
     },
     "tensor": {
       "examined": 2813,
-      "cases": 1967,
+      "cases": 2098,
       "reasons": {
         "duplicate": 18,
         "marked-xfail": 4,
@@ -1511,7 +1510,7 @@
         "python-runtime-api": 84,
         "stateful-iterator-input": 1,
         "test-timeout": 97,
-        "unserializable-input": 166
+        "unserializable-input": 35
       },
       "sourceSites": 2070,
       "sourceLines": 2032,
@@ -1520,17 +1519,17 @@
         "marked-xfail": 1,
         "test-timeout": 5
       },
-      "seconds": 627.082,
+      "seconds": 628.553,
       "retainedModules": 0,
       "shards": [
         {
           "file": "tensor.json",
-          "cases": 1967,
-          "bytes": 2801353
+          "cases": 2098,
+          "bytes": 3370251
         }
       ],
       "auditFile": "tensor.audit.json",
-      "auditBytes": 196730,
+      "auditBytes": 183186,
       "modules": [
         "sympy.tensor.array.expressions.tests.test_array_expressions",
         "sympy.tensor.array.expressions.tests.test_arrayexpr_derivatives",
@@ -1573,7 +1572,7 @@
         "completed": 33,
         "test-exception:AssertionError": 2
       },
-      "seconds": 0.29,
+      "seconds": 0.441,
       "retainedModules": 0,
       "shards": [
         {
@@ -1592,7 +1591,7 @@
     },
     "utilities": {
       "examined": 25656,
-      "cases": 559,
+      "cases": 560,
       "reasons": {
         "Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution": 4,
         "Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution": 1,
@@ -1616,7 +1615,7 @@
         "python-runtime-api": 3118,
         "stateful-iterator-input": 213,
         "test-utility": 2,
-        "unserializable-input": 33,
+        "unserializable-input": 32,
         "unsupported-assertion": 8,
         "unsupported-raises": 2
       },
@@ -1629,17 +1628,17 @@
         "marked-xfail": 147,
         "optional-dependency": 69
       },
-      "seconds": 63.311,
+      "seconds": 76.147,
       "retainedModules": 0,
       "shards": [
         {
           "file": "utilities.json",
-          "cases": 559,
-          "bytes": 1467514
+          "cases": 560,
+          "bytes": 1468071
         }
       ],
       "auditFile": "utilities.audit.json",
-      "auditBytes": 196648,
+      "auditBytes": 196397,
       "modules": [
         "sympy.utilities.tests.test_decorator",
         "sympy.utilities.tests.test_enumerative",
@@ -1667,7 +1666,7 @@
         "completed": 65,
         "marked-xfail": 2
       },
-      "seconds": 30.094,
+      "seconds": 36.052,
       "retainedModules": 0,
       "shards": [
         {
@@ -2435,6 +2434,6 @@
     }
   ],
   "timeoutSeconds": 120,
-  "jobs": 2,
-  "lastRunSeconds": 2016.158
+  "jobs": 3,
+  "lastRunSeconds": 1178.238
 }

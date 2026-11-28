@@ -1902,6 +1902,14 @@ describe("sympy/stats/tests/test_continuous_rv.py", () => {
     const [T, mu] = symbols('T mu');
     expect(sympyStr(given(new RandomSymbol(T, new CompoundPSpace([T, new CompoundDistribution([new NormalDistribution([new RandomSymbol(mu, new SingleContinuousPSpace([mu, new NormalDistribution([rational(2), rational(3)])])), rational(1)])])])), Relational(new RandomSymbol(mu, new SingleContinuousPSpace([mu, new NormalDistribution([rational(2), rational(3)])])), rational(5), '==', { evaluate: false }), {}))).toBe('T');
   });
+  it("test_issue_10003:1430", () => {
+    const x = new Sym('x');
+    expect(sympyStr(P(Relational(new RandomSymbol(x, new SingleContinuousPSpace([x, new ExponentialDistribution([rational(3)])])), rational(-1), '<', { evaluate: false })))).toBe('0');
+  });
+  it("test_issue_10003:1431", () => {
+    const g = new Sym('g');
+    expect(sympyStr(P(Relational(new RandomSymbol(g, new SingleContinuousPSpace([g, new GammaDistribution([rational(1), rational(2)])])), rational(-1), '<', { evaluate: false })))).toBe('0');
+  });
   it("test_precomputed_cdf:1449", () => {
     const sigma = new Sym('sigma', { positive: true });
     const mu = new Sym('mu', { real: true });
@@ -1930,6 +1938,18 @@ describe("sympy/stats/tests/test_continuous_rv.py", () => {
   it("test_issue_20756:1522", () => {
     const [X, Y] = symbols('X Y');
     expect(sympyStr(expectation(new Mul([new Add([new Mul([rational(-1), new Pow(new RandomSymbol(X, new SingleContinuousPSpace([X, new UniformDistribution([rational(-1), rational(1)])])), rational(2))]), new Mul([new Add([rational(1), new RandomSymbol(X, new SingleContinuousPSpace([X, new UniformDistribution([rational(-1), rational(1)])]))]), new RandomSymbol(X, new SingleContinuousPSpace([X, new UniformDistribution([rational(-1), rational(1)])]))])]), new RandomSymbol(Y, new SingleContinuousPSpace([Y, new UniformDistribution([rational(-1), rational(1)])]))])))).toBe('0');
+  });
+  it("test_FiniteSet_prob:1527", () => {
+    const E = new Sym('E');
+    expect(sympyStr(P(Relational(new RandomSymbol(E, new SingleContinuousPSpace([E, new ExponentialDistribution([rational(3)])])), rational(1), '==', { evaluate: false })))).toBe('0');
+  });
+  it("test_FiniteSet_prob:1528", () => {
+    const N = new Sym('N');
+    expect(sympyStr(P(Relational(new RandomSymbol(N, new SingleContinuousPSpace([N, new NormalDistribution([rational(5), rational(7)])])), rational(2), '==', { evaluate: false })))).toBe('0');
+  });
+  it("test_FiniteSet_prob:1529", () => {
+    const [N, x] = symbols('N x');
+    expect(sympyStr(P(Relational(new RandomSymbol(N, new SingleContinuousPSpace([N, new NormalDistribution([rational(5), rational(7)])])), x, '==', { evaluate: false })))).toBe('0');
   });
   it("test_prob_neq:1534", () => {
     const E = new Sym('E');
@@ -2195,6 +2215,12 @@ describe("sympy/stats/tests/test_discrete_rv.py", () => {
   });
   it("test_discrete_probability:193", () => {
     expect(sympyStr(exprEquals(new Add([rational(1), new Mul([rational(-32, 3), new Pow(E, rational(-4))])]), new Add([new Mul([rational(13), new Pow(E, rational(-4))]), new Mul([rational(1, 3), new Add([rational(-71), new Mul([rational(3), new Pow(E, rational(4))])]), new Pow(E, rational(-4))])])))).toBe('True');
+  });
+  it("test_discrete_probability:195", () => {
+    expect(sympyStr(P(true))).toBe('1');
+  });
+  it("test_discrete_probability:196", () => {
+    expect(sympyStr(P(false))).toBe('0');
   });
   it("test_discrete_probability:197", () => {
     const [e, x] = symbols('e x');
@@ -2626,6 +2652,10 @@ describe("sympy/stats/tests/test_finite_rv.py", () => {
     const X = new Sym('X');
     expect(sympyStr(cmoment(new Mul([rational(4), new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])]))]), rational(3)))).toBe('0');
   });
+  it("test_dice:81", () => {
+    const [X, Y] = symbols('X Y');
+    expect(sympyStr(covariance(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), new RandomSymbol(Y, new SingleFinitePSpace([Y, new DieDistribution([rational(6)])]))))).toBe('0');
+  });
   it("test_dice:82", () => {
     const [X, Y] = symbols('X Y');
     expect(sympyStr(covariance(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), new Add([new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), new RandomSymbol(Y, new SingleFinitePSpace([Y, new DieDistribution([rational(6)])]))])))).toBe('35/12');
@@ -2696,6 +2726,14 @@ describe("sympy/stats/tests/test_finite_rv.py", () => {
   it("test_dice:99", () => {
     const p = new Sym('p');
     expect(sympyStr(Lambda([new Dummy('p', { real: true }, 1000000)], piecewise([nan, Or(Relational(new Dummy('p', { real: true }, 1000000), rational(1), '>', { evaluate: false }), Relational(new Dummy('p', { real: true }, 1000000), rational(0), '<', { evaluate: false }))], [rational(1), Relational(new Dummy('p', { real: true }, 1000000), rational(1, 6), '<=', { evaluate: false })], [rational(2), Relational(new Dummy('p', { real: true }, 1000000), rational(1, 3), '<=', { evaluate: false })], [rational(3), Relational(new Dummy('p', { real: true }, 1000000), rational(1, 2), '<=', { evaluate: false })], [rational(4), Relational(new Dummy('p', { real: true }, 1000000), rational(2, 3), '<=', { evaluate: false })], [rational(5), Relational(new Dummy('p', { real: true }, 1000000), rational(5, 6), '<=', { evaluate: false })], [rational(6), Relational(new Dummy('p', { real: true }, 1000000), rational(1), '<=', { evaluate: false })], { evaluate: false })).call(p))).toBe('Piecewise((nan, (p > 1) | (p < 0)), (1, p <= 1/6), (2, p <= 1/3), (3, p <= 1/2), (4, p <= 2/3), (5, p <= 5/6), (6, p <= 1))');
+  });
+  it("test_dice:103", () => {
+    const X = new Sym('X');
+    expect(sympyStr(P(Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), rational(3), '>', { evaluate: false }), Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), rational(3), '>', { evaluate: false })))).toBe('1');
+  });
+  it("test_dice:104", () => {
+    const [X, Y] = symbols('X Y');
+    expect(sympyStr(P(Relational(new RandomSymbol(X, new SingleFinitePSpace([X, new DieDistribution([rational(6)])])), new RandomSymbol(Y, new SingleFinitePSpace([Y, new DieDistribution([rational(6)])])), '>', { evaluate: false }), Relational(new RandomSymbol(Y, new SingleFinitePSpace([Y, new DieDistribution([rational(6)])])), rational(6), '==', { evaluate: false })))).toBe('0');
   });
   it("test_dice:105", () => {
     const [X, Y] = symbols('X Y');
@@ -5499,6 +5537,10 @@ describe("sympy/stats/tests/test_finite_rv.py", () => {
     const p = new Sym('p');
     expect(sympyStr(new BernoulliDistribution([p, rational(1), rational(0)]).call(rational(5)))).toBe('0');
   });
+  it("test_density_call:477", () => {
+    const p = new Sym('p');
+    expect(sympyStr(new BernoulliDistribution([p, rational(1), rational(0)]).has(rational(0)))).toBe('True');
+  });
   it("test_density_call:478", () => {
     const p = new Sym('p');
     expect(sympyStr(new BernoulliDistribution([p, rational(1), rational(0)]).has(rational(5)))).toBe('False');
@@ -5506,6 +5548,9 @@ describe("sympy/stats/tests/test_finite_rv.py", () => {
   it("test_density_call:479", () => {
     const p = new Sym('p');
     expect(sympyStr(new BernoulliDistribution([p, rational(1), rational(0)]).call(rational(0)))).toBe('1 - p');
+  });
+  it("test_DieDistribution:485", () => {
+    expect(sympyStr(new DieDistribution([rational(6)]).pmf(rational(1, 2)))).toBe('0');
   });
   it("test_DieDistribution:486", () => {
     expect(sympyStr(doit(rational(1, 6)))).toBe('1/6');

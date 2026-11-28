@@ -225,6 +225,11 @@ describe("doctests of sympy.geometry.point", () => {
 });
 
 describe("sympy/geometry/tests/test_point.py", () => {
+  it("test_point:31", () => {
+    const x1 = new Sym('x1', { real: true });
+    const x2 = new Sym('x2', { real: true });
+    expect(sympyStr(Point2D(x1, x2, { evaluate: false }).contains(Point2D(x1, x2, { evaluate: false })))).toBe('True');
+  });
   it("test_point:32", () => {
     const y1 = new Sym('y1', { real: true });
     const y2 = new Sym('y2', { real: true });
@@ -634,11 +639,20 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_point:159", () => {
     expect(() => Point2D(rational(1), rational(1), { evaluate: false }).transform(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]))).toThrow(RangeError);
   });
+  it.fails("test_point:162", () => {
+    expect(sympyStr(Point(rational(0), rational(0), rational(0), rational(0), { evaluate: false }).contains(0))).toBe('True');
+  });
   it("test_point:163", () => {
     expect(sympyStr(Point(rational(0), rational(0), rational(0), rational(0), { evaluate: false }).contains(1))).toBe('False');
   });
   it("test_point:166", () => {
     expect(sympyStr(Point.affineRank())).toBe('-1');
+  });
+  it("test_point3D:185", () => {
+    const x1 = new Sym('x1', { real: true });
+    const x2 = new Sym('x2', { real: true });
+    const x3 = new Sym('x3', { real: true });
+    expect(sympyStr(Point3D(x1, x2, x3, { evaluate: false }).contains(Point3D(x1, x2, x3, { evaluate: false })))).toBe('True');
   });
   it("test_point3D:186", () => {
     const y1 = new Sym('y1', { real: true });

@@ -6,7 +6,6 @@
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, Ge, Gt, I, Le, Lt, Mul, NotImplementedError, O, Order, Pow, Rational, S, Str, Sym, Wild, WildFunction, add, asExprVariables, asNumerDenom, diff, disambiguate, expand, expandSymbolNames, extractLeadingOrder, fn, getO, getn, integral, isAdd, isIntegerValued, isMul, isNegative, isPositive, isPow, isReal, limit, match, mul, nan, oo, pi, pow, pprintUseUnicode, rational, series, symbols, transpose, uniquelyNamedSymbol, xreplace } from '../../src';
 import { asInstance, asItems, at, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
-import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.symbol", () => {
   it("Dummy(\"x\") == Dummy(\"x\")", () => {
@@ -328,6 +327,12 @@ describe("sympy/core/tests/test_operations.py", () => {
   //   assert join.make_args(0) == {0}
   //   => {0}
   it.todo("test_lattice_make_args:43");
+  it("test_lattice_make_args:44", () => {
+    expect(sympyStr(rational(0))).toBe('0');
+  });
+  it("test_lattice_make_args:45", () => {
+    expect(sympyStr(rational(0))).toBe('0');
+  });
   it("test_issue_14025:50", () => {
     const a = new Sym('a', { commutative: false });
     const b = new Sym('b', { commutative: false });
@@ -522,10 +527,30 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Gt(0, new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(4), x])])))).toBe('0 > x**2 + 4*x + 1');
   });
+  it("test_Wild_properties:207", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x.equals(x))).toBe('True');
+  });
+  it("test_Wild_properties:207 (2)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
+  });
+  it("test_Wild_properties:207 (3)", () => {
+    const p = new Sym('p', { positive: true });
+    expect(sympyStr(p.equals(p))).toBe('True');
+  });
+  it("test_Wild_properties:207 (4)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(k.equals(k))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209");
+  it("test_Wild_properties:207 (5)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(n.equals(n))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -558,6 +583,38 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (9)");
+  it("test_Wild_properties:207 (6)", () => {
+    const p = new Sym('p', { positive: true });
+    expect(sympyStr(p.equals(p))).toBe('True');
+  });
+  it("test_Wild_properties:207 (7)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(k.equals(k))).toBe('True');
+  });
+  it("test_Wild_properties:207 (8)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(new Mul([rational(-1), k]).equals(new Mul([rational(-1), k])))).toBe('True');
+  });
+  it("test_Wild_properties:207 (9)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(n.equals(n))).toBe('True');
+  });
+  it("test_Wild_properties:207 (10)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(new Mul([rational(-1), n]).equals(new Mul([rational(-1), n])))).toBe('True');
+  });
+  it("test_Wild_properties:207 (11)", () => {
+    expect(sympyStr(rational(-3).equals(rational(-3)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (12)", () => {
+    expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (13)", () => {
+    expect(sympyStr(pi.equals(pi))).toBe('True');
+  });
+  it("test_Wild_properties:207 (14)", () => {
+    expect(sympyStr(rational(3, 2).equals(rational(3, 2)))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -568,6 +625,10 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const k = new Sym('k', { integer: true });
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(match(x, new Wild('Y', { exclude: [x, p, k, n] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:207 (15)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
   });
   it("test_Wild_properties:209 (12)", () => {
     const x = new Sym('x');
@@ -604,6 +665,21 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyStr(match(new Mul([rational(-1), n]), new Wild('Y', { exclude: [x, p, k, n] }), { old: false }))).toBe('None');
   });
+  it("test_Wild_properties:207 (16)", () => {
+    expect(sympyStr(rational(-3).equals(rational(-3)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (17)", () => {
+    expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (18)", () => {
+    expect(sympyStr(pi.equals(pi))).toBe('True');
+  });
+  it("test_Wild_properties:207 (19)", () => {
+    expect(sympyStr(rational(3, 2).equals(rational(3, 2)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (20)", () => {
+    expect(sympyStr(I.equals(I))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -612,6 +688,10 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (18)");
+  it("test_Wild_properties:207 (21)", () => {
+    const p = new Sym('p', { positive: true });
+    expect(sympyStr(p.equals(p))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -620,6 +700,10 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (20)");
+  it("test_Wild_properties:207 (22)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(n.equals(n))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -628,6 +712,15 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (22)");
+  it("test_Wild_properties:207 (23)", () => {
+    expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (24)", () => {
+    expect(sympyStr(pi.equals(pi))).toBe('True');
+  });
+  it("test_Wild_properties:207 (25)", () => {
+    expect(sympyStr(rational(3, 2).equals(rational(3, 2)))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -644,6 +737,28 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (26)");
+  it("test_Wild_properties:207 (26)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(k.equals(k))).toBe('True');
+  });
+  it("test_Wild_properties:207 (27)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(new Mul([rational(-1), k]).equals(new Mul([rational(-1), k])))).toBe('True');
+  });
+  it("test_Wild_properties:207 (28)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(n.equals(n))).toBe('True');
+  });
+  it("test_Wild_properties:207 (29)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(new Mul([rational(-1), n]).equals(new Mul([rational(-1), n])))).toBe('True');
+  });
+  it("test_Wild_properties:207 (30)", () => {
+    expect(sympyStr(rational(-3).equals(rational(-3)))).toBe('True');
+  });
+  it("test_Wild_properties:207 (31)", () => {
+    expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -676,6 +791,10 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (34)");
+  it("test_Wild_properties:207 (32)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(n.equals(n))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -684,6 +803,9 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (36)");
+  it("test_Wild_properties:207 (33)", () => {
+    expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
+  });
   // a function that did not come from the library
   //   assert d is None
   //   => None
@@ -1348,6 +1470,10 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(O(rational(1)), Order).contains(O(rational(1), x, rational(0))))).toBe('False');
   });
+  it("test_contains:153", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(O(rational(1), x, rational(0)), Order).contains(O(rational(1))))).toBe('True');
+  });
   // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: Order(x*y**2) in Order(x**2*y))
   //   => None
@@ -1460,9 +1586,17 @@ describe("sympy/series/tests/test_order.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(O(new Add([x, y]), [x, y], rational(0)).mul(x))).toBe('O(x**2 + x*y, x, y)');
   });
+  it("test_multivar_3:210", () => {
+    const y = new Sym('y');
+    expect(sympyStr(O(y, y, rational(0)).equals(O(y, y, rational(0))))).toBe('True');
+  });
   it("test_multivar_3:213", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new Add([O(x, x, rational(0)), O(y, y, rational(0))]).add(O(new Add([x, y]), [x, y], rational(0))))).toBe('O(x + y, x, y)');
+  });
+  it("test_multivar_3:214", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(O(new Mul([y, new Pow(x, rational(2))]), [x, y], rational(0)).equals(O(new Mul([y, new Pow(x, rational(2))]), [x, y], rational(0))))).toBe('True');
   });
   it("test_multivar_3:217", () => {
     const [y, x] = symbols('y x');
@@ -1511,6 +1645,9 @@ describe("sympy/series/tests/test_order.py", () => {
   it("test_order_symbols:257", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(O(new Mul([x, y, integral(x, [x, rational(1), rational(2)]), fn('sin', [x], { evaluate: false })]), x))).toBe('O(x**2)');
+  });
+  it("test_nan:261", () => {
+    expect(sympyStr(O(nan))).toBe('nan');
   });
   it("test_nan:262", () => {
     const x = new Sym('x');
@@ -1565,7 +1702,7 @@ describe("sympy/series/tests/test_order.py", () => {
   });
   it("test_getO:288", () => {
     const [z, x, y] = symbols('z x y');
-    expect(equivalent(sympyStr(getO(new Add([z, O(x, x, rational(0)), O(y, y, rational(0))]))), 'O(y) + O(x)', [z, x, y], { fn: '.getO', input: 'z + O(x) + O(y)' })).toBe(true);
+    expect(sympyStr(getO(new Add([z, O(x, x, rational(0)), O(y, y, rational(0))])))).toBe('O(y) + O(x)');
   });
   it("test_getO:289", () => {
     const [z, x, y] = symbols('z x y');
@@ -1858,7 +1995,7 @@ describe("sympy/series/tests/test_order.py", () => {
   });
   it("test_mixing_order_at_zero_and_infinity:398", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(O(x, x, rational(0)).add(O(x, x, oo))), 'O(x, (x, oo)) + O(x)', [x], { fn: '.__add__', input: 'O(x)' })).toBe(true);
+    expect(sympyStr(O(x, x, rational(0)).add(O(x, x, oo)))).toBe('O(x, (x, oo)) + O(x)');
   });
   it("test_mixing_order_at_zero_and_infinity:399", () => {
     const x = new Sym('x');

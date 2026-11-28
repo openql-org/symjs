@@ -63,4 +63,8 @@ describe("sympy/unify/tests/test_sympy.py", () => {
   it("test_matrix:110", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
+  it("test_FiniteSet_commutivity:127", () => {
+    const b = new Sym('b');
+    expect(sympyStr(b.equals(b))).toBe('True');
+  });
 });

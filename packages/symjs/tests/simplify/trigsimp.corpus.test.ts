@@ -383,6 +383,14 @@ describe("sympy/simplify/tests/test_trigsimp.py", () => {
   it("test_trigsimp_issues:204", () => {
     expect(sympyStr(simplify(nan))).not.toBe('sin(1)');
   });
+  it("test_trigsimp_issues:206", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigsimp(new Add([new Mul([rational(-1), x, new Add([rational(1), new Mul([new Pow(new Add([rational(-1), new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), rational(-1)), new Add([new Pow(fn('tan', [x], { evaluate: false }), rational(2)), new Mul([rational(-1), new Pow(fn('cot', [x], { evaluate: false }), rational(-2))])])])])]), new Mul([x, new Pow(new Add([rational(-1), new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), rational(-1)), new Add([new Pow(fn('tan', [x], { evaluate: false }), rational(2)), new Mul([rational(-1), new Pow(fn('cot', [x], { evaluate: false }), rational(-2))])])])]), { old: false, deep: false, inverse: false }))).toBe('nan');
+  });
+  it("test_trigsimp_issues:207", () => {
+    const x = new Sym('x');
+    expect(sympyStr(trigsimp(new Add([new Mul([rational(-1), x, new Add([rational(1), new Mul([new Pow(new Add([rational(-1), new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), rational(-1)), new Add([new Pow(fn('tan', [x], { evaluate: false }), rational(2)), new Mul([rational(-1), new Pow(fn('cot', [x], { evaluate: false }), rational(-2))])])])])]), new Mul([x, new Pow(new Add([rational(-1), new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), rational(-1)), new Add([new Pow(fn('tan', [x], { evaluate: false }), rational(2)), new Mul([rational(-1), new Pow(fn('cot', [x], { evaluate: false }), rational(-2))])])])]), { recursive: true }))).toBe('nan');
+  });
   it("test_trigsimp_issues:208", () => {
     expect(sympyStr(rational(1).isInteger)).toBe('True');
   });
@@ -691,6 +699,10 @@ describe("sympy/simplify/tests/test_trigsimp.py", () => {
     const x = new Sym('x');
     expect(sympyStr(trigsimp(new Add([new Mul([rational(-2), new Pow(fn('coth', [x], { evaluate: false }), rational(-7))]), new Mul([rational(3), new Pow(fn('tanh', [x], { evaluate: false }), rational(7))])]), { old: false, deep: false, inverse: false }))).toBe('tanh(x)**7');
   });
+  it("test_trigsimp_groebner:337", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([new Pow(new Add([new Mul([rational(-6), fn('cos', [x], { evaluate: false })]), new Mul([rational(8), fn('sin', [x], { evaluate: false })])]), rational(-1)), new Add([rational(1), new Mul([rational(-5), fn('cos', [x], { evaluate: false })]), new Mul([rational(5), fn('sin', [x], { evaluate: false })])])]).equals(new Mul([new Pow(new Add([new Mul([rational(-6), fn('cos', [x], { evaluate: false })]), new Mul([rational(8), fn('sin', [x], { evaluate: false })])]), rational(-1)), new Add([rational(1), new Mul([rational(-5), fn('cos', [x], { evaluate: false })]), new Mul([rational(5), fn('sin', [x], { evaluate: false })])])])))).toBe('True');
+  });
   it("test_trigsimp_groebner:338", () => {
     const x = new Sym('x');
     expect(sympyStr(trigsimpGroebner(new Mul([new Pow(fn('cos', [x], { evaluate: false }), rational(-1)), fn('sin', [x], { evaluate: false })]), { hints: ['tan'] }))).toBe('tan(x)');
@@ -706,6 +718,14 @@ describe("sympy/simplify/tests/test_trigsimp.py", () => {
   it("test_trigsimp_groebner:342", () => {
     const x = new Sym('x');
     expect(sympyStr(trigsimp(new Add([new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), fn('sin', [x], { evaluate: false })])]), rational(-1)), fn('cos', [x], { evaluate: false })]), new Mul([new Pow(fn('cos', [x], { evaluate: false }), rational(-1)), new Add([rational(1), new Mul([rational(-1), fn('sin', [x], { evaluate: false })])])])]), { method: 'groebner', polynomial: true }))).toBe('2/cos(x)');
+  });
+  it("test_trigsimp_groebner:346", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([new Pow(new Add([new Mul([rational(-6), fn('cos', [x], { evaluate: false })]), new Mul([rational(8), fn('sin', [x], { evaluate: false })])]), rational(-1)), new Add([rational(1), new Mul([rational(-5), fn('cos', [x], { evaluate: false })]), new Mul([rational(5), fn('sin', [x], { evaluate: false })])])]).equals(new Mul([new Pow(new Add([new Mul([rational(-6), fn('cos', [x], { evaluate: false })]), new Mul([rational(8), fn('sin', [x], { evaluate: false })])]), rational(-1)), new Add([rational(1), new Mul([rational(-5), fn('cos', [x], { evaluate: false })]), new Mul([rational(5), fn('sin', [x], { evaluate: false })])])])))).toBe('True');
+  });
+  it("test_trigsimp_groebner:347", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([new Pow(new Add([new Mul([rational(-6), fn('cos', [x], { evaluate: false })]), new Mul([rational(8), fn('sin', [x], { evaluate: false })])]), rational(-1)), new Add([rational(1), new Mul([rational(-5), fn('cos', [x], { evaluate: false })]), new Mul([rational(5), fn('sin', [x], { evaluate: false })])])]).equals(new Mul([new Pow(new Add([new Mul([rational(-6), fn('cos', [x], { evaluate: false })]), new Mul([rational(8), fn('sin', [x], { evaluate: false })])]), rational(-1)), new Add([rational(1), new Mul([rational(-5), fn('cos', [x], { evaluate: false })]), new Mul([rational(5), fn('sin', [x], { evaluate: false })])])])))).toBe('True');
   });
   it("test_trigsimp_groebner:350", () => {
     const x = new Sym('x');

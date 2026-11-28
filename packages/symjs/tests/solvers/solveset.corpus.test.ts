@@ -598,6 +598,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Mul([new Add([rational(8), new Mul([rational(2), x])]), new Add([rational(8), new Pow(E, x)])]), x))).toBe('{-4}');
   });
+  it("test_solve_mul:418", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Mul([x, new Pow(fn('log', [x], { evaluate: false }), rational(-1))]), x))).toBe('EmptySet');
+  });
   it("test_solve_invert:422", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([rational(-3), new Pow(E, x)]), x))).toBe('{log(3)}');
@@ -835,6 +839,46 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([new Mul([new Pow(x, rational(2)), new Pow(new Add([rational(7), new Mul([rational(-1), x])]), rational(-2))]), new Mul([rational(2), x, new Pow(new Add([rational(7), new Mul([rational(-1), x])]), rational(-1))])]), x))).toBe('{0, 14}');
   });
+  it("test_solveset_real_gen_is_pow:670", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(rational(2), x))).toBe('EmptySet');
+  });
+  it.fails("test_no_sol:674", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(1), new Mul([S.NegativeInfinity, x])]), undefined, Complexes))).toBe('EmptySet');
+  });
+  it.fails("test_no_sol:675", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Mul([oo, x]), x, Complexes))).toBe('EmptySet');
+  });
+  it.fails("test_no_sol:676", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([S.NegativeInfinity, new Mul([oo, x])]), x, Complexes))).toBe('EmptySet');
+  });
+  it("test_no_sol:677", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(rational(4), x))).toBe('EmptySet');
+  });
+  it("test_no_sol:678", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Pow(E, x), x))).toBe('EmptySet');
+  });
+  it("test_no_sol:679", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Add([rational(1), new Pow(x, rational(2))]), x))).toBe('EmptySet');
+  });
+  it("test_no_sol:680", () => {
+    const [a, x] = symbols('a x');
+    expect(sympyStr(solvesetReal(new Mul([rational(-3), a, new Pow(x, rational(-1, 2))]), x))).toBe('EmptySet');
+  });
+  it("test_no_sol:681", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Pow(x, rational(-1)), x))).toBe('EmptySet');
+  });
+  it("test_no_sol:682", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Add([new Pow(new Add([rational(2), x]), rational(-1)), new Mul([new Pow(new Add([rational(2), x]), rational(-2)), new Add([rational(-1), new Mul([rational(-1), x])])])]), x))).toBe('EmptySet');
+  });
   it("test_sol_zero_real:687", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(rational(0), x))).toBe('Reals');
@@ -846,6 +890,14 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_sol_zero_real:689", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([rational(-1), new Pow(new Add([rational(1), x]), rational(2)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-2), x])]), x))).toBe('Reals');
+  });
+  it.fails("test_no_sol_rational_extragenous:693", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Pow(new Add([rational(3), new Mul([x, new Pow(new Add([rational(1), x]), rational(-1))])]), rational(-2)), x))).toBe('EmptySet');
+  });
+  it.fails("test_no_sol_rational_extragenous:694", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Mul([new Pow(new Add([rational(1), new Pow(new Add([rational(-1), x]), rational(-1))]), rational(-1)), new Add([rational(-1), x])]), x))).toBe('EmptySet');
   });
   it("test_solve_polynomial_cv_1a:702", () => {
     const x = new Sym('x');
@@ -895,6 +947,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_solve_abs:735", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([rational(-2), fn('abs', [x], { evaluate: false })]), x))).toBe('{-2, 2}');
+  });
+  it("test_solve_abs:736", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Add([rational(2), fn('abs', [x], { evaluate: false })]), x))).toBe('EmptySet');
   });
   it("test_solve_abs:737", () => {
     const x = new Sym('x');
@@ -988,6 +1044,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_solveset_complex_polynomial:848", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetComplex(new Add([rational(-1), x, new Pow(x, rational(-1))]), x))).toBe('{1/2 - sqrt(3)*I/2, 1/2 + sqrt(3)*I/2}');
+  });
+  it("test_sol_zero_complex:853", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetComplex(rational(0), x))).toBe('Complexes');
   });
   it("test_solveset_complex_rational:857", () => {
     const x = new Sym('x');
@@ -1393,6 +1453,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(Relational(new Add([rational(-1), new Pow(E, x)]), rational(0), '>=', { evaluate: false }), x, Reals))).toBe('Interval(0, oo)');
   });
+  it("test_conditionset:1509", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(Relational(new Add([new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), rational(1), '==', { evaluate: false }), x, Reals))).toBe('Reals');
+  });
   it("test_conditionset:1512", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([rational(-1), new Pow(x, rational(2)), new Mul([x, fn('sin', [x], { evaluate: false })])]), rational(0), '==', { evaluate: false }), Reals).asDummy(), new ConditionSet(x, Relational(new Add([rational(-1), new Pow(x, rational(2)), new Mul([x, fn('sin', [x], { evaluate: false })])]), rational(0), '==', { evaluate: false }), Reals).asDummy()))).toBe('True');
@@ -1424,6 +1488,14 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_improve_coverage:1543", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([new Pow(E, x), fn('sin', [x], { evaluate: false })]), rational(0), '==', { evaluate: false }), Reals).asDummy(), new ConditionSet(x, Relational(new Add([new Pow(E, x), fn('sin', [x], { evaluate: false })]), rational(0), '==', { evaluate: false }), Reals).asDummy()))).toBe('True');
+  });
+  it.fails("test_issue_9522:1550", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(Relational(new Add([x, new Pow(new Add([rational(-4), new Pow(x, rational(2))]), rational(-1))]), new Add([rational(2), new Pow(new Add([rational(-4), new Pow(x, rational(2))]), rational(-1))]), '==', { evaluate: false }), x, Reals))).toBe('EmptySet');
+  });
+  it.fails("test_issue_9522:1551", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(Relational(new Add([x, new Pow(x, rational(-1))]), new Pow(x, rational(-1)), '==', { evaluate: false }), x, Reals))).toBe('EmptySet');
   });
   it("test_solvify:1555", () => {
     expect(sympyStr([])).toBe('[]');
@@ -1532,10 +1604,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   //   raises(ValueError, lambda: linear_eq_to_matrix(Eq(x, x + 1), x))
   //   => None
   it.todo("test_linear_eq_to_matrix:1619");
-  // the arguments do not type-check against the public API
-  //   assert linear_eq_to_matrix([x], [1/x]) == (Matrix([[0]]), Matrix([[-x]]))
-  //   => (Matrix([[0]]), Matrix([[-x]]))
-  it.todo("test_linear_eq_to_matrix:1623");
+  it("test_linear_eq_to_matrix:1623", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(linearEqToMatrix([x], [new Pow(x, rational(-1))]), '(Matrix([[0]]), Matrix([[-x]]))')).toBe(true);
+  });
   it("test_linear_eq_to_matrix:1626", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(linearEqToMatrix([new Add([x, new Mul([y, new Add([rational(3), new Mul([z, new Add([rational(2), new Mul([rational(3), x])])])])])])], [x]), 't')).toBe('(Matrix([[3*y*z + 1]]), Matrix([[-y*(2*z + 3)]]))');
@@ -1549,9 +1621,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(linearEqToMatrix([Relational(new Add([rational(2), x]), rational(1), '==', { evaluate: false })], [x]), 't')).toBe('(Matrix([[1]]), Matrix([[-1]]))');
   });
-  it.fails("test_linear_eq_to_matrix:1637", () => {
-    const x = new Sym('x');
-    expect(() => freeSymbols(x)).toThrow(TypeError);
+  it("test_linear_eq_to_matrix:1637", () => {
+    const [y, x] = symbols('y x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => linearEqToMatrix([], new Set([y, x]))).toThrow(TypeError);
   });
   it("test_linear_eq_to_matrix:1638", () => {
     const [x, y] = symbols('x y');
@@ -1645,6 +1718,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const v1 = asItems(linsolveAugmented(asInstance(asInstance(Matrix.of([[a, b], [c, d]]), Matrix).hstack(asInstance(Matrix.of([[e], [g]]), Matrix)), Matrix), [x, y]));
     expect(sympyStr(new Set([[asInstance(at(v1, 0), Mul), asInstance(at(v1, 1), Mul)]]), 't')).toBe('{((-b*g + d*e)/(a*d - b*c), (a*g - c*e)/(a*d - b*c))}');
   });
+  // a primitive result that no library call returned
+  //   assert linsolve((A, B), (x, y, z)) is S.EmptySet
+  //   => EmptySet
+  it.todo("test_linsolve:1695");
   it("test_linsolve:1706", () => {
     const [J1, J2, A, B] = symbols('J1 J2 A B');
     const v1 = asItems(linsolveAugmented(asInstance(Matrix.of([[new Mul([rational(2), I, J1]), new Mul([rational(2), I, J2]), new Mul([rational(-2), new Pow(J1, rational(-1))])], [new Mul([rational(-2), I, J2]), new Mul([rational(-2), I, J1]), new Mul([rational(2), new Pow(J2, rational(-1))])], [rational(0), rational(2), new Mul([rational(2), I, new Pow(J1, rational(-1)), new Pow(J2, rational(-1))])], [rational(2), rational(0), rational(0)]]), Matrix), [A, B]));
@@ -1713,6 +1790,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(() => linsolve([Relational(new Pow(x, rational(2)), new Add([y, new Pow(x, rational(2))]), '==', { evaluate: false })], [x, y])).toThrow(NonlinearError);
   });
+  // a primitive result that no library call returned
+  //   assert linsolve([], [x]) is S.EmptySet
+  //   => EmptySet
+  it.todo("test_linsolve:1756");
   it("test_linsolve:1757", () => {
     const x = new Sym('x');
     expect(sympyStr(new Set([[x]]), 't')).toBe('{(x,)}');
@@ -1965,6 +2046,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(solveset(new Mul([rational(-2), y, fn('abs', [x], { evaluate: false }), new Pow(E, new Add([new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-1), new Pow(y, rational(2))])]))]), y, Reals))).toBe('{0}');
   });
+  it.fails("test_issue_13396:2147", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(solveset(new Add([new Mul([rational(-1, 2), pi]), fn('atan', [new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(y, rational(2))])])], { evaluate: false })]), y, Reals))).toBe('EmptySet');
+  });
   it("test_issue_12032:2175", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(solveset(new Add([rational(-1), x, new Pow(x, rational(4))]), x, Complexes)), '{-sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))/2 + sqrt(Abs(-2*(1/16 + sqrt(849)/144)**(1/3) + 2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2/sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))))/2, sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))/2 - I*sqrt(Abs(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3) + 2/sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))))/2, sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))/2 + I*sqrt(Abs(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3) + 2/sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))))/2, -sqrt(Abs(-2*(1/16 + sqrt(849)/144)**(1/3) + 2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2/sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))))/2 - sqrt(-2/(3*(1/16 + sqrt(849)/144)**(1/3)) + 2*(1/16 + sqrt(849)/144)**(1/3))/2}', [x], { fn: 'solveset', input: 'x**4 + x - 1' })).toBe(true);
@@ -2128,6 +2213,19 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_issue_17933_bis:2507", () => {
     const [x, y, zz, z] = symbols('x y zz z');
     expect(sympyStr(nonlinsolve([new Add([new Mul([x, fn('sin', [rational(45)], { evaluate: false })]), new Mul([rational(-1), y, fn('cos', [zz], { evaluate: false })])]), new Add([new Mul([x, fn('cos', [rational(45)], { evaluate: false })]), new Mul([rational(-1), y, fn('sin', [zz], { evaluate: false })])]), new Add([new Mul([y, fn('cos', [zz], { evaluate: false })]), new Mul([rational(9, 10), x, fn('sin', [rational(45)], { evaluate: false })])]), new Add([new Mul([rational(-1), z]), new Mul([y, fn('sin', [z], { evaluate: false })]), new Mul([rational(9, 10), x, fn('cos', [rational(45)], { evaluate: false })])])], [x, y, z, zz], { asSet: true }))).toBe('{(0, 0, 0, zz)}');
+  });
+  it("test_issue_9556:2522", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(1), fn('abs', [x], { evaluate: false })]), x, Reals))).toBe('EmptySet');
+  });
+  it("test_issue_9556:2523", () => {
+    const x = new Sym('x');
+    const b = new Sym('b', { positive: true });
+    expect(sympyStr(solveset(new Add([b, fn('abs', [x], { evaluate: false })]), x, Reals))).toBe('EmptySet');
+  });
+  it("test_issue_9556:2524", () => {
+    const b = new Sym('b', { positive: true });
+    expect(sympyStr(solveset(S['false'], b, Reals))).toBe('EmptySet');
   });
   it("test_issue_9611:2528", () => {
     const x = new Sym('x');
@@ -2344,6 +2442,14 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(Relational(new Add([x, new Pow(new Add([rational(-5), new Pow(x, rational(2))]), rational(1, 2))]), new Pow(rational(5), rational(1, 2)), '>', { evaluate: false }), x, Reals))).toBe('Interval.open(sqrt(5), oo)');
   });
+  it("test_issue_12478:2712", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solvesetReal(new Add([rational(2), new Pow(new Add([rational(-2), x]), rational(1, 2))]), x))).toBe('EmptySet');
+  });
+  it("test_issue_12478:2713", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(Relational(new Add([rational(2), new Pow(new Add([rational(-2), x]), rational(1, 2))]), rational(0), '<', { evaluate: false }), x, Reals))).toBe('EmptySet');
+  });
   it("test_issue_12478:2714", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(Relational(new Add([rational(2), new Pow(new Add([rational(-2), x]), rational(1, 2))]), rational(0), '>', { evaluate: false }), x, Reals))).toBe('Interval(2, oo)');
@@ -2368,6 +2474,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(-15), new Pow(x, rational(2)), new Mul([rational(-2), x])]), x, interval(S.NegativeInfinity, rational(0), true, false)))).toBe('{-3}');
   });
+  it("test_issue_13849:2748", () => {
+    const t = new Sym('t');
+    expect(sympyStr(nonlinsolve([new Add([new Mul([rational(-1), new Pow(rational(2), rational(1, 2))]), new Mul([t, new Add([new Pow(rational(2), rational(1, 2)), new Pow(rational(5), rational(1, 2))])])]), t], [t], { asSet: true }))).toBe('EmptySet');
+  });
   it("test_issue_14223:2752", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(-2), fn('abs', [new Add([x, piecewise([rational(2), Relational(x, rational(2), '>=', { evaluate: false })], [x, true], { evaluate: false })])], { evaluate: false })]), x, Reals))).toBe('{-1, 1}');
@@ -2375,6 +2485,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_issue_14223:2754", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(-2), fn('abs', [new Add([x, piecewise([rational(2), Relational(x, rational(2), '>=', { evaluate: false })], [x, true], { evaluate: false })])], { evaluate: false })]), x, interval(rational(0), rational(2), false, false)))).toBe('{1}');
+  });
+  it("test_issue_14223:2756", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(x, x, finiteSet(rational(1), rational(2))))).toBe('EmptySet');
   });
   it("test_issue_10158:2761", () => {
     const x = new Sym('x');
@@ -2612,15 +2726,14 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(linearCoeffs(new Add([rational(3), x, new Mul([rational(2), y])]), y, x))).toBe('[2, 1, 3]');
   });
-  // the arguments do not type-check against the public API
-  //   assert linear_coeffs(x + 2*x**2 + 3, x, x**2) == [1, 2, 3]
-  //   => [1, 2, 3]
-  it.todo("test_linear_coeffs:3066");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda:
-  //           linear_coeffs(x + 2*x**2 + x**3, x, x**2))
-  //   => None
-  it.todo("test_linear_coeffs:3067");
+  it("test_linear_coeffs:3066", () => {
+    const x = new Sym('x');
+    expect(sympyStr(linearCoeffs(new Add([rational(3), x, new Mul([rational(2), new Pow(x, rational(2))])]), x, new Pow(x, rational(2))))).toBe('[1, 2, 3]');
+  });
+  it("test_linear_coeffs:3067", () => {
+    const x = new Sym('x');
+    expect(() => linearCoeffs(new Add([x, new Pow(x, rational(3)), new Mul([rational(2), new Pow(x, rational(2))])]), x, new Pow(x, rational(2)))).toThrow(RangeError);
+  });
   it("test_linear_coeffs:3069", () => {
     const x = new Sym('x');
     expect(() => linearCoeffs(new Add([new Pow(x, rational(-1)), new Mul([new Pow(x, rational(-1)), new Add([rational(-1), x])])]), x)).toThrow(RangeError);
@@ -2661,6 +2774,26 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([rational(-3), Mod(new Pow(E, x), rational(7))]), rational(0), '==', { evaluate: false }), Integers).asDummy(), new ConditionSet(x, Relational(new Add([rational(-3), Mod(new Pow(E, x), rational(7))]), rational(0), '==', { evaluate: false }), Integers).asDummy()))).toBe('True');
   });
+  it("test_solve_modular:3144", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(7), new Mul([rational(-1), Mod(x, rational(5))])]), x, Integers))).toBe('EmptySet');
+  });
+  it("test_solve_modular:3145", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(5), new Mul([rational(-1), Mod(x, rational(5))])]), x, Integers))).toBe('EmptySet');
+  });
+  it("test_solve_modular:3149", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(4), Mod(x, rational(-3))]), x, Integers))).toBe('EmptySet');
+  });
+  it.fails("test_solve_modular:3167", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(3), new Mul([rational(-1), Mod(new Pow(x, rational(4)), rational(7))])]), x, Integers))).toBe('EmptySet');
+  });
+  it.fails("test_solve_modular:3186", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Add([rational(-2), Mod(new Pow(x, rational(3)), rational(7))]), x, Integers))).toBe('EmptySet');
+  });
   it("test_solve_modular:3196", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([new Mul([rational(-1), I]), Mod(x, rational(3))]), x, Integers))).toBe('EmptySet');
@@ -2672,6 +2805,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_solve_modular:3201", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([rational(-2), Mod(new Add([I, x]), rational(3))]), rational(0), '==', { evaluate: false }), Integers).asDummy(), new ConditionSet(x, Relational(new Add([rational(-2), Mod(new Add([I, x]), rational(3))]), rational(0), '==', { evaluate: false }), Integers).asDummy()))).toBe('True');
+  });
+  it.fails("test_solve_modular:3226", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(solveset(new Add([rational(20170816), new Mul([rational(-1), Mod(new Mul([rational(1898888478), new Pow(rational(742938285), new Add([rational(7), new Mul([rational(2), n])]))]), rational(2147483647))])]), n, Integers))).toBe('EmptySet');
   });
   it("test_issue_17276:3234", () => {
     const [x, y] = symbols('x y');
@@ -2744,6 +2881,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const [p01, l2, l3, p00, p11] = symbols('p01 l2 l3 p00 p11');
     expect(sympyStr(finiteSet(Tuple(rational(0), new SetOp('Complement', [finiteSet(p01), finiteSet(rational(0))]), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), l2, l3), Tuple(p00, new SetOp('Complement', [finiteSet(p01), finiteSet(rational(0))]), rational(0), p11, rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(1), rational(1), new Mul([rational(-1), p01, new Pow(p11, rational(-1))]), new Mul([rational(-1), p01, new Pow(p11, rational(-1))])), Tuple(rational(0), new SetOp('Complement', [finiteSet(p01), finiteSet(rational(0))]), rational(0), p11, rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(1), new Mul([rational(-1), l3, p11, new Pow(p01, rational(-1))]), new Mul([rational(-1), p01, new Pow(p11, rational(-1))]), l3), Tuple(rational(0), new SetOp('Complement', [finiteSet(p01), finiteSet(rational(0))]), rational(0), p11, rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), rational(0), new Mul([rational(-1), l2, p11, new Pow(p01, rational(-1))]), new Mul([rational(-1), l3, p11, new Pow(p01, rational(-1))]), l2, l3)))).not.toBe('EmptySet');
   });
+  it("test_issue_20097:3377", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Pow(x, rational(-1, 2)), undefined, Complexes))).toBe('EmptySet');
+  });
   it("test_issue_15350:3381", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Mul([new Pow(new Add([x, new Pow(x, rational(-1))]), rational(-1, 2)), new Add([rational(1, 2), new Mul([rational(-1, 2), new Pow(x, rational(-2))])])]), undefined, Complexes))).toBe('{-1, 1}');
@@ -2755,6 +2896,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_issue_18359:3391", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(-1, 2), piecewise([piecewise([rational(0), Relational(x, rational(0), '<', { evaluate: false })], [new Add([new Mul([rational(1, 2), fn('Min', [rational(1), x], { evaluate: false })]), new Mul([rational(1, 2), fn('Min', [rational(3), x], { evaluate: false })]), new Mul([rational(-1, 2), fn('Min', [rational(2), x], { evaluate: false })])]), true], { evaluate: false }), Relational(x, rational(0), '>=', { evaluate: false })], [rational(0), true], { evaluate: false })]), x, interval(rational(0), rational(3), false, false)))).toBe('Interval(1, 2)');
+  });
+  it("test_issue_17580:3401", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveset(new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(3))])]), rational(-2)), x, Reals))).toBe('EmptySet');
   });
   it("test_issue_17566_actual:3407", () => {
     const [x, y] = symbols('x y');
@@ -2820,6 +2965,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
   it("test_issue_22058:3505", () => {
     const t = new Sym('t');
     expect(sympyMatches(xreplace(new SetOp('Intersection', [Reals, finiteSet(new Add([new Pow(t, rational(-1, 2)), new Mul([new Pow(t, rational(-1, 2)), new Pow(new Add([rational(1), t]), rational(1, 2))])]), new Add([new Pow(t, rational(-1, 2)), new Mul([rational(-1), new Pow(t, rational(-1, 2)), new Pow(new Add([rational(1), t]), rational(1, 2))])]))]), [[t, rational(1)]]), '{1 + sqrt(2), 1 - sqrt(2)}')).toBe(true);
+  });
+  it("test_issue_11184:3509", () => {
+    const y = new Sym('y');
+    expect(sympyStr(solveset(new Add([rational(-60), new Mul([rational(20), new Pow(new Add([new Pow(y, rational(2)), new Pow(new Add([rational(10), new Pow(new Mul([new Add([rational(10), y]), new Add([rational(10), new Mul([rational(-1), y])])]), rational(1, 2))]), rational(2))]), rational(1, 2))])]), y, Reals))).toBe('EmptySet');
   });
   it("test_issue_21890:3514", () => {
     const [y, x] = symbols('y x');

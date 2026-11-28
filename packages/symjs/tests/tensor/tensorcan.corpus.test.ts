@@ -59,10 +59,9 @@ describe("doctests of sympy.combinatorics.tensor_can", () => {
 });
 
 describe("sympy/combinatorics/tests/test_tensor_can.py", () => {
-  // the arguments do not type-check against the public API
-  //   assert perm_af_direct_product(gens1, gens2, 0) == [[1, 0, 2, 3, 4, 5], [0, 1, 3, 2, 4, 5], [0, 1, 2, 3, 5, 4]]
-  //   => [[1, 0, 2, 3, 4, 5], [0, 1, 3, 2, 4, 5], [0, 1, 2, 3, 5, 4]]
-  it.todo("test_perm_af_direct_product:10");
+  it("test_perm_af_direct_product:10", () => {
+    expect(sympyStr(permAfDirectProduct([[1, 0, 2, 3], [0, 1, 3, 2]], [[1, 0]], 0))).toBe('[[1, 0, 2, 3, 4, 5], [0, 1, 3, 2, 4, 5], [0, 1, 2, 3, 5, 4]]');
+  });
   it("test_dummy_sgs:17", () => {
     expect(sympyStr(dummySgs([1, 2], 0, 4))).toBe('[[0, 2, 1, 3, 4, 5]]');
   });
@@ -75,24 +74,21 @@ describe("sympy/combinatorics/tests/test_tensor_can.py", () => {
   it("test_get_symmetric_group_sgs:27", () => {
     expect(sympyMatches(getSymmetricGroupSgs(2), '([0], [Permutation(3)(0, 1)])')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert get_symmetric_group_sgs(2, 1) == ([0], [Permutation(0,1)(2,3)])
-  //   => ([0], [Permutation(0, 1)(2, 3)])
-  it.todo("test_get_symmetric_group_sgs:28");
+  it("test_get_symmetric_group_sgs:28", () => {
+    expect(sympyMatches(getSymmetricGroupSgs(2, 1), '([0], [Permutation(0, 1)(2, 3)])')).toBe(true);
+  });
   it("test_get_symmetric_group_sgs:29", () => {
     expect(sympyMatches(getSymmetricGroupSgs(3), '([0, 1], [Permutation(4)(0, 1), Permutation(4)(1, 2)])')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert get_symmetric_group_sgs(3, 1) == ([0,1], [Permutation(0,1)(3,4), Permutation(1,2)(3,4)])
-  //   => ([0, 1], [Permutation(0, 1)(3, 4), Permutation(1, 2)(3, 4)])
-  it.todo("test_get_symmetric_group_sgs:30");
+  it("test_get_symmetric_group_sgs:30", () => {
+    expect(sympyMatches(getSymmetricGroupSgs(3, 1), '([0, 1], [Permutation(0, 1)(3, 4), Permutation(1, 2)(3, 4)])')).toBe(true);
+  });
   it("test_get_symmetric_group_sgs:31", () => {
     expect(sympyMatches(getSymmetricGroupSgs(4), '([0, 1, 2], [Permutation(5)(0, 1), Permutation(5)(1, 2), Permutation(5)(2, 3)])')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert get_symmetric_group_sgs(4, 1) == ([0,1,2], [Permutation(0,1)(4,5), Permutation(1,2)(4,5), Permutation(2,3)(4,5)])
-  //   => ([0, 1, 2], [Permutation(0, 1)(4, 5), Permutation(1, 2)(4, 5), Permutation(2, 3)(4, 5)])
-  it.todo("test_get_symmetric_group_sgs:32");
+  it("test_get_symmetric_group_sgs:32", () => {
+    expect(sympyMatches(getSymmetricGroupSgs(4, 1), '([0, 1, 2], [Permutation(0, 1)(4, 5), Permutation(1, 2)(4, 5), Permutation(2, 3)(4, 5)])')).toBe(true);
+  });
   it("test_canonicalize_no_slot_sym:46", () => {
     expect(sympyStr(canonicalize(new Perm([1, 0, 2, 3]), [0, 1], 0, [[], [new Perm([0, 1, 2])], 1, 0], [[], [new Perm([0, 1, 2])], 1, 0]))).toBe('[0, 1, 2, 3]');
   });

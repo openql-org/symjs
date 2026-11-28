@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, ArgumentIndexError, DiracDelta, Expr, Float, Heaviside, I, Mul, Pow, S, SingularityFunction, Sym, add, adjoint, asLeadingTerm, derivative, diff, expand, fdiff, fn, isSimple, mul, nan, nseries, pi, pow, rational, rewrite, series, signsimp, subs, symbols, sympify, transpose, unchanged } from '../../../src';
-import { sympyStr } from '../../sympy-str';
+import { asInstance, asItems, sympyStr } from '../../sympy-str';
 import { equivalent } from '../../sympy-equivalent';
 
 describe("doctests of sympy.functions.special.delta_functions", () => {
@@ -360,6 +360,9 @@ describe("sympy/functions/special/tests/test_delta_functions.py", () => {
     const k = new Sym('k', { negative: true });
     expect(sympyStr(DiracDelta(k))).toBe('0');
   });
+  it("test_DiracDelta:34", () => {
+    expect(sympyStr(DiracDelta(nan))).toBe('nan');
+  });
   // an error outside the library
   //   assert DiracDelta(0).func is DiracDelta
   //   => DiracDelta
@@ -526,26 +529,26 @@ describe("sympy/functions/special/tests/test_delta_functions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Heaviside(x, rational(0)).args, 't')).toBe('(x, 0)');
   });
-  // the arguments do not type-check against the public API
-  //   assert h0.args == h0.pargs == (x, 0)
-  //   => (x, 0)
-  it.todo("test_heaviside:99 (2)");
+  it("test_heaviside:99 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asItems(asInstance(Heaviside(x, rational(0)), Heaviside).pargs), 't')).toBe('(x, 0)');
+  });
   it("test_heaviside:100", () => {
     const x = new Sym('x');
     expect(sympyStr(Heaviside(x, rational(1)).args, 't')).toBe('(x, 1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert h1.args == h1.pargs == (x, 1)
-  //   => (x, 1)
-  it.todo("test_heaviside:100 (2)");
+  it("test_heaviside:100 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asItems(asInstance(Heaviside(x, rational(1)), Heaviside).pargs), 't')).toBe('(x, 1)');
+  });
   it("test_heaviside:101", () => {
     const x = new Sym('x');
     expect(sympyStr(Heaviside(x, rational(1, 2)).args, 't')).toBe('(x, 1/2)');
   });
-  // the arguments do not type-check against the public API
-  //   assert h12.pargs == (x,)
-  //   => (x,)
-  it.todo("test_heaviside:102");
+  it("test_heaviside:102", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asItems(asInstance(Heaviside(x, rational(1, 2)), Heaviside).pargs), 't')).toBe('(x,)');
+  });
   it("test_heaviside:104", () => {
     const x = new Sym('x');
     expect(sympyStr(adjoint(Heaviside(x, rational(1, 2))))).toBe('Heaviside(x)');
@@ -763,6 +766,9 @@ describe("sympy/functions/special/tests/test_singularity_functions.py", () => {
     const z = new Sym('z', { zero: true });
     expect(sympyStr(SingularityFunction(z, rational(0), rational(1)))).toBe('0');
   });
+  it("test_eval:52", () => {
+    expect(sympyStr(SingularityFunction(rational(4), rational(4), rational(-1)))).toBe('oo');
+  });
   it("test_eval:53", () => {
     expect(sympyStr(SingularityFunction(rational(4), rational(2), rational(-1)))).toBe('0');
   });
@@ -775,17 +781,38 @@ describe("sympy/functions/special/tests/test_singularity_functions.py", () => {
   it("test_eval:56", () => {
     expect(sympyStr(SingularityFunction(rational(4), rational(2), rational(-2)))).toBe('0');
   });
+  it("test_eval:57", () => {
+    expect(sympyStr(SingularityFunction(rational(4), rational(4), rational(-2)))).toBe('oo');
+  });
   it("test_eval:58", () => {
     expect(sympyStr(SingularityFunction(rational(4), rational(2), rational(-3)))).toBe('0');
   });
+  it("test_eval:59", () => {
+    expect(sympyStr(SingularityFunction(rational(8), rational(8), rational(-3)))).toBe('oo');
+  });
   it("test_eval:60", () => {
     expect(sympyStr(SingularityFunction(rational(4), rational(2), rational(-4)))).toBe('0');
+  });
+  it("test_eval:61", () => {
+    expect(sympyStr(SingularityFunction(rational(8), rational(8), rational(-4)))).toBe('oo');
   });
   it("test_eval:62", () => {
     expect(sympyStr(Float.fromPrec({ man: 2873930584647415n, exp: -46n }, 53).evalf(5, {}))).toBe('40.841');
   });
   it("test_eval:63", () => {
     expect(sympyStr(SingularityFunction(new Float(6.1), pi, rational(2)))).toBe('(6.1 - pi)**2');
+  });
+  it("test_eval:64", () => {
+    const [x, a] = symbols('x a');
+    expect(sympyStr(SingularityFunction(x, a, nan))).toBe('nan');
+  });
+  it("test_eval:65", () => {
+    const x = new Sym('x');
+    expect(sympyStr(SingularityFunction(x, nan, rational(1)))).toBe('nan');
+  });
+  it("test_eval:66", () => {
+    const [a, n] = symbols('a n');
+    expect(sympyStr(SingularityFunction(nan, a, n))).toBe('nan');
   });
   it("test_eval:68", () => {
     const [x, a] = symbols('x a');

@@ -390,9 +390,17 @@ describe("sympy/assumptions/tests/test_refine.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(refine(fn('atan2', [y, x]), And(Q.negative(y), Q.zero(x))))).toBe('-pi/2');
   });
+  it("test_atan2:119", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(refine(fn('atan2', [y, x]), And(Q.zero(x), Q.zero(y))))).toBe('nan');
+  });
   it("test_re:123", () => {
     const x = new Sym('x');
     expect(sympyStr(refine(fn('re', [x], { evaluate: false }), Q.real(x)))).toBe('x');
+  });
+  it("test_re:124", () => {
+    const x = new Sym('x');
+    expect(sympyStr(refine(fn('re', [x], { evaluate: false }), Q.imaginary(x)))).toBe('0');
   });
   it("test_re:125", () => {
     const [x, y] = symbols('x y');
@@ -417,6 +425,10 @@ describe("sympy/assumptions/tests/test_refine.py", () => {
   it("test_im:133", () => {
     const x = new Sym('x');
     expect(sympyStr(refine(fn('im', [x], { evaluate: false }), Q.imaginary(x)))).toBe('-I*x');
+  });
+  it("test_im:134", () => {
+    const x = new Sym('x');
+    expect(sympyStr(refine(fn('im', [x], { evaluate: false }), Q.real(x)))).toBe('0');
   });
   it("test_im:135", () => {
     const [x, y] = symbols('x y');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, BaseVectorField, CoordSystem, Differential, Manifold, Patch, Point, R2, R2P, R2R, R3R, TensorProduct, WedgeProduct, metricToRicciComponents } from '../src/diffgeom';
-import { Add, AppliedUndef, Array, Dummy, Matrix, Mul, Pow, Subs, Sym, derivative, doit, fn, rational, rcall, symbols } from '../src';
+import { Add, AppliedUndef, Array, Dummy, Expr, Matrix, Mul, Pow, Subs, Sym, derivative, doit, fn, rational, rcall, symbols } from '../src';
 import { sympyStr } from './sympy-str';
 
 describe("sympy/diffgeom/tests/test_class_structure.py", () => {
@@ -108,10 +108,15 @@ describe("sympy/diffgeom/tests/test_function_diffgeom_book.py", () => {
     const x0 = new Sym('x0', { real: true });
     expect(sympyStr(doit(new Add([new Mul([Subs(derivative(new AppliedUndef('f', [new Dummy('xi', {}, 1000000), y0]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [x0]), new AppliedUndef('b1', [x0])]), new Mul([Subs(derivative(new AppliedUndef('f', [x0, new Dummy('xi', {}, 1000001)]), [[new Dummy('xi', {}, 1000001), 1]]), [new Dummy('xi', {}, 1000001)], [y0]), new AppliedUndef('b2', [y0])])])))).toBe('b1(x0)*Derivative(f(x0, y0), x0) + b2(y0)*Derivative(f(x0, y0), y0)');
   });
-  // the arguments do not type-check against the public API
-  //   assert R2.e_x(R2.r**2).rcall(p_r) == 2*x0
-  //   => 2*x0
-  it.todo("test_functional_diffgeom_ch3:63");
+  it("test_functional_diffgeom_ch3:63", () => {
+    const rho = new Sym('rho', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const x0 = new Sym('x0', { real: true });
+    const y0 = new Sym('y0', { real: true });
+    expect(sympyStr(rcall(new Mul([rational(2), new Pow(new Add([new Pow(new BaseScalarField(R2R, 0), rational(2)), new Pow(new BaseScalarField(R2R, 1), rational(2))]), rational(-1, 2)), new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [new Mul([rho, fn('cos', [theta], { evaluate: false })]), new Mul([rho, fn('sin', [theta], { evaluate: false })])]]], [['rectangular', 'polar'], [[x, y], [new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), new BaseScalarField(new CoordSystem('rectangular', new Patch('origin', new Manifold('R^2', 2)), [x, y], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [new Mul([rho, fn('cos', [theta], { evaluate: false })]), new Mul([rho, fn('sin', [theta], { evaluate: false })])]]], [['rectangular', 'polar'], [[x, y], [new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), fn('atan2', [y, x])]]]])), 0)]), new Point(R2R, Matrix.of([[x0], [y0]]))))).toBe('2*x0');
+  });
   it("test_functional_diffgeom_ch3:66", () => {
     const x0 = new Sym('x0', { real: true });
     const y0 = new Sym('y0', { real: true });
@@ -183,10 +188,15 @@ describe("sympy/diffgeom/tests/test_function_diffgeom_book.py", () => {
   //   assert simplify(R2.dtheta(circ).rcall(p_r)) == 1
   //   => 1
   it.todo("test_functional_diffgeom_ch4:114");
-  // the arguments do not type-check against the public API
-  //   assert (circ - R2.e_theta).rcall(s_field_r).rcall(p_r) == 0
-  //   => 0
-  it.todo("test_functional_diffgeom_ch4:116");
+  it("test_functional_diffgeom_ch4:116", () => {
+    const rho = new Sym('rho', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const x0 = new Sym('x0', { real: true });
+    const y0 = new Sym('y0', { real: true });
+    expect(sympyStr(rcall(new Add([new Mul([new BaseScalarField(R2R, 0), Subs(derivative(new AppliedUndef('f', [new BaseScalarField(R2R, 0), new Dummy('xi', {}, 1000000)]), [[new Dummy('xi', {}, 1000000), 1]]), [new Dummy('xi', {}, 1000000)], [new BaseScalarField(R2R, 1)])]), new Mul([rational(-1), new BaseScalarField(R2R, 1), Subs(derivative(new AppliedUndef('f', [new Dummy('xi', {}, 1000001), new BaseScalarField(R2R, 1)]), [[new Dummy('xi', {}, 1000001), 1]]), [new Dummy('xi', {}, 1000001)], [new BaseScalarField(R2R, 0)])]), new Mul([new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [new Mul([rho, fn('cos', [theta], { evaluate: false })]), new Mul([rho, fn('sin', [theta], { evaluate: false })])]]], [['rectangular', 'polar'], [[x, y], [new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), Subs(derivative(new AppliedUndef('f', [new Dummy('xi', {}, 1000002), new BaseScalarField(R2R, 1)]), [[new Dummy('xi', {}, 1000002), 1]]), [new Dummy('xi', {}, 1000002)], [new BaseScalarField(R2R, 0)]), fn('sin', [new BaseScalarField(R2P, 1)], { evaluate: false })]), new Mul([rational(-1), new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [new Mul([rho, fn('cos', [theta], { evaluate: false })]), new Mul([rho, fn('sin', [theta], { evaluate: false })])]]], [['rectangular', 'polar'], [[x, y], [new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), Subs(derivative(new AppliedUndef('f', [new BaseScalarField(R2R, 0), new Dummy('xi', {}, 1000003)]), [[new Dummy('xi', {}, 1000003), 1]]), [new Dummy('xi', {}, 1000003)], [new BaseScalarField(R2R, 1)]), fn('cos', [new BaseScalarField(R2P, 1)], { evaluate: false })])]), new Point(R2R, Matrix.of([[x0], [y0]]))))).toBe('0');
+  });
   it("test_functional_diffgeom_ch6:125", () => {
     const u0 = new Sym('u0', { real: true });
     const u1 = new Sym('u1', { real: true });

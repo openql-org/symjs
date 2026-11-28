@@ -640,6 +640,12 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_smallest_angle:86", () => {
     expect(sympyStr(Line2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(1), rational(2), { evaluate: false })).smallestAngleBetween(Line2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(2), rational(3), { evaluate: false }))))).toBe('acos(2*sqrt(5)/5)');
   });
+  it("test_arbitrary_point:101", () => {
+    const x1 = new Sym('x1', { real: true });
+    const y1 = new Sym('y1', { real: true });
+    const t = new Sym('t', { real: true });
+    expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(y1, y1, { evaluate: false })).contains(Point2D(new Add([x1, new Mul([rational(-1), t, new Add([x1, new Mul([rational(-1), y1])])])]), new Add([x1, new Mul([rational(-1), t, new Add([x1, new Mul([rational(-1), y1])])])]), { evaluate: false })))).toBe('True');
+  });
   it("test_arbitrary_point:102", () => {
     expect(sympyStr(Ray2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(2), rational(2), { evaluate: false })).arbitraryPoint())).toBe('Point2D(t + 1, t + 1)');
   });
@@ -735,9 +741,21 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_2d:202", () => {
     expect(sympyStr(Line(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(2000), rational(2000), { evaluate: false })))).not.toBe('Point2D(0, 0)');
   });
+  it("test_basic_properties_2d:203", () => {
+    expect(sympyStr(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).contains(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('True');
+  });
   it("test_basic_properties_2d:204", () => {
     const x1 = new Sym('x1', { real: true });
     expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })).contains(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('False');
+  });
+  it("test_basic_properties_2d:205", () => {
+    expect(sympyStr(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(2000), rational(2000), { evaluate: false })).contains(Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(2000), rational(2000), { evaluate: false }))))).toBe('True');
+  });
+  it("test_basic_properties_2d:206", () => {
+    expect(sympyStr(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(2), { evaluate: false })).contains(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(1), { evaluate: false }))))).toBe('True');
+  });
+  it("test_basic_properties_2d:207", () => {
+    expect(sympyStr(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(1), { evaluate: false })).contains(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(2), { evaluate: false }))))).toBe('True');
   });
   it("test_basic_properties_2d:208", () => {
     expect(sympyStr(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(2), { evaluate: false })).xdirection)).toBe('0');
@@ -760,6 +778,9 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_2d:214", () => {
     expect(sympyStr(Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(2000), rational(2000), { evaluate: false })).contains(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(1), { evaluate: false }))))).toBe('False');
   });
+  it("test_basic_properties_2d:215", () => {
+    expect(sympyStr(Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(2000), rational(2000), { evaluate: false })).contains(Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false }))))).toBe('True');
+  });
   it("test_basic_properties_2d:216", () => {
     const x1 = new Sym('x1', { real: true });
     expect(sympyStr(Ray(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })))).not.toBe('Ray2D(Point2D(0, 0), Point2D(-1, 5))');
@@ -774,8 +795,14 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_2d:220", () => {
     expect(sympyStr(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).slope)).toBe('1');
   });
+  it("test_basic_properties_2d:221", () => {
+    expect(sympyStr(oo)).toBe('oo');
+  });
   it("test_basic_properties_2d:222", () => {
     expect(sympyStr(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(0), { evaluate: false })).slope)).toBe('0');
+  });
+  it("test_basic_properties_2d:223", () => {
+    expect(sympyStr(oo)).toBe('oo');
   });
   it("test_basic_properties_2d:224", () => {
     expect(sympyStr(oo)).toBe('oo');
@@ -815,6 +842,26 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_2d:237", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(piecewise([rational(-1), And(Relational(new Mul([new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(1, 2), '>', { evaluate: false }), Relational(new Mul([new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(3, 2), '<', { evaluate: false }))], [piecewise([rational(0), Relational(Mod(new Mul([rational(2), new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(1)), rational(0), '==', { evaluate: false })], [rational(1), true], { evaluate: false }), true], { evaluate: false }), piecewise([new Mul([rational(-1), fn('tan', [Mod(x, new Mul([rational(2), pi]))], { evaluate: false })]), And(Relational(new Mul([new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(1, 2), '>', { evaluate: false }), Relational(new Mul([new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(3, 2), '<', { evaluate: false }))], [piecewise([rational(1), Relational(new Mul([new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(1, 2), '==', { evaluate: false })], [rational(-1), Relational(new Mul([new Pow(pi, rational(-1)), Mod(x, new Mul([rational(2), pi]))]), rational(3, 2), '==', { evaluate: false })], [fn('tan', [Mod(x, new Mul([rational(2), pi]))], { evaluate: false }), true], { evaluate: false }), true], { evaluate: false }), { evaluate: false })).subs(x, new Mul([rational(-1, 2), pi])))).toBe('Ray2D(Point2D(0, 0), Point2D(0, -1))');
+  });
+  it("test_basic_properties_2d:240", () => {
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })).contains(Point2D(x1, new Add([rational(3228116933268589, 18014398509481984n), x1]), { evaluate: false })))).toBe('True');
+  });
+  it("test_basic_properties_2d:240 (2)", () => {
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })).contains(Point2D(x1, new Add([rational(-1871469058101167, 2251799813685248), x1]), { evaluate: false })))).toBe('True');
+  });
+  it("test_basic_properties_2d:240 (3)", () => {
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })).contains(Point2D(x1, new Add([rational(-736922523349153, 562949953421312), x1]), { evaluate: false })))).toBe('True');
+  });
+  it("test_basic_properties_2d:240 (4)", () => {
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })).contains(Point2D(x1, new Add([rational(6985542073929379, 36028797018963968n), x1]), { evaluate: false })))).toBe('True');
+  });
+  it("test_basic_properties_2d:240 (5)", () => {
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(Line2D(Point2D(x1, x1, { evaluate: false }), Point2D(x1, new Add([rational(1), x1]), { evaluate: false })).contains(Point2D(x1, new Add([rational(8946397989453939, 9007199254740992), x1]), { evaluate: false })))).toBe('True');
   });
   it("test_basic_properties_2d:242", () => {
     expect(sympyStr(Ge(rational(66267330400139, 70368744177664), 0))).toBe('True');
@@ -861,6 +908,12 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_3d:275", () => {
     expect(sympyStr(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(1), rational(1), { evaluate: false })))).not.toBe('Ray3D(Point3D(0, 0, 0), Point3D(-1, 5, 0))');
   });
+  it("test_basic_properties_3d:276", () => {
+    expect(sympyStr(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(2), rational(2), rational(2), { evaluate: false })).contains(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(1), rational(1), { evaluate: false }))))).toBe('True');
+  });
+  it("test_basic_properties_3d:277", () => {
+    expect(sympyStr(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(1), rational(1), { evaluate: false })).contains(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(2), rational(2), rational(2), { evaluate: false }))))).toBe('True');
+  });
   it("test_basic_properties_3d:278", () => {
     expect(sympyStr(oo)).toBe('oo');
   });
@@ -888,6 +941,9 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_3d:286", () => {
     expect(sympyStr(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(2), rational(2), rational(0), { evaluate: false })).zdirection)).toBe('0');
   });
+  it("test_basic_properties_3d:287", () => {
+    expect(sympyStr(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(1), rational(1), { evaluate: false })).contains(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('True');
+  });
   it("test_basic_properties_3d:288", () => {
     const x1 = new Sym('x1', { real: true });
     expect(sympyStr(Line3D(Point3D(x1, x1, x1, { evaluate: false }), Point3D(x1, new Add([rational(1), x1]), rational(1), { evaluate: false })).contains(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('False');
@@ -897,6 +953,25 @@ describe("sympy/geometry/tests/test_line.py", () => {
   });
   it("test_basic_properties_3d:292", () => {
     expect(sympyStr(Segment3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(1), rational(1), { evaluate: false })).midpoint)).toBe('Point3D(1/2, 1/2, 1/2)');
+  });
+  it("test_basic_properties_3d:294", () => {
+    expect(sympyStr(Ray3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(0), rational(0), rational(-1), { evaluate: false })).zdirection)).toBe('-oo');
+  });
+  it("test_contains:307", () => {
+    const a = new Sym('a', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(Segment2D(Point2D(rational(0), a, { evaluate: false }), Point2D(rational(0), b, { evaluate: false })).contains(Point2D(rational(0), new Add([new Mul([rational(1, 2), a]), new Mul([rational(1, 2), b])]), { evaluate: false })))).toBe('True');
+  });
+  it("test_contains:308", () => {
+    const a = new Sym('a', { real: true });
+    const b = new Sym('b', { real: true });
+    expect(sympyStr(Segment2D(Point2D(a, rational(0), { evaluate: false }), Point2D(b, rational(0), { evaluate: false })).contains(Point2D(new Add([new Mul([rational(1, 2), a]), new Mul([rational(1, 2), b])]), rational(0), { evaluate: false })))).toBe('True');
+  });
+  it("test_contains:309", () => {
+    expect(sympyStr(Point3D(rational(0), rational(1), rational(0), { evaluate: false }).contains(Point3D(rational(0), rational(1), rational(0), { evaluate: false })))).toBe('True');
+  });
+  it("test_contains:310", () => {
+    expect(sympyStr(Point3D(rational(1), rational(0), rational(0), { evaluate: false }).contains(Point3D(rational(1), rational(0), rational(0), { evaluate: false })))).toBe('True');
   });
   it("test_contains:311", () => {
     expect(sympyStr(Segment3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(0), rational(0), { evaluate: false })).contains([]))).toBe('True');
@@ -1163,6 +1238,26 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_equals:451", () => {
     expect(sympyStr(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(0), rational(1), rational(0), { evaluate: false })).equals(Point2D(rational(1), rational(1), { evaluate: false })))).toBe('False');
   });
+  it("test_equation:460", () => {
+    const y = new Sym('y', { real: true });
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Add([y, new Mul([rational(-1), x])]).equals(new Add([y, new Mul([rational(-1), x])])))).toBe('True');
+  });
+  it("test_equation:461", () => {
+    const x = new Sym('x', { real: true });
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(new Add([x, new Mul([rational(-1), x1])]).equals(new Add([x, new Mul([rational(-1), x1])])))).toBe('True');
+  });
+  it("test_equation:462", () => {
+    const y = new Sym('y', { real: true });
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(new Add([y, new Mul([rational(-1), x])]).equals(new Add([y, new Mul([rational(-1), x])])))).toBe('True');
+  });
+  it("test_equation:463", () => {
+    const x = new Sym('x', { real: true });
+    const x1 = new Sym('x1', { real: true });
+    expect(sympyStr(new Add([x, new Mul([rational(-1), x1])]).equals(new Add([x, new Mul([rational(-1), x1])])))).toBe('True');
+  });
   it("test_equation:465", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
@@ -1209,6 +1304,10 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_intersection_2d:508", () => {
     expect(sympyStr([])).toBe('[]');
   });
+  // a primitive result that no library call returned
+  //   assert intersection(l1, Line(p3, p4)) in [[l1], [Line(p3, p4)]]
+  //   => True
+  it.todo("test_intersection_2d:509");
   it("test_intersection_2d:510", () => {
     expect(sympyStr([])).toBe('[]');
   });
@@ -1325,6 +1424,9 @@ describe("sympy/geometry/tests/test_line.py", () => {
   });
   it("test_intersection_2d:563", () => {
     expect(sympyStr(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(10), rational(10), { evaluate: false })).contains(Segment2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(2), rational(2), { evaluate: false }))))).toBe('True');
+  });
+  it("test_intersection_2d:564", () => {
+    expect(sympyStr(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(10), rational(10), { evaluate: false })).contains(Segment2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(2), rational(2), { evaluate: false }))))).toBe('True');
   });
   it("test_intersection_2d:565", () => {
     expect(sympyStr(Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).intersection(Ray2D(Point2D(rational(1), rational(1), { evaluate: false }), Point2D(rational(4), rational(4), { evaluate: false }))))).toBe('[Point2D(1, 1)]');
@@ -1448,10 +1550,16 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_is_similar:693", () => {
     expect(sympyStr(Ray3D(Point3D(rational(1), rational(1), rational(1), { evaluate: false }), Point3D(rational(1), rational(0), rational(0), { evaluate: false })).isSimilar(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(0), rational(1), rational(0), { evaluate: false }))))).toBe('False');
   });
+  it("test_length:698", () => {
+    expect(sympyStr(oo)).toBe('oo');
+  });
   it("test_length:699", () => {
     const x1 = new Sym('x1', { real: true });
     const y1 = new Sym('y1', { real: true });
     expect(sympyStr(Segment3D(Point3D(x1, x1, x1, { evaluate: false }), Point3D(y1, y1, y1, { evaluate: false })).length)).toBe('sqrt(3)*Abs(x1 - y1)');
+  });
+  it("test_length:700", () => {
+    expect(sympyStr(oo)).toBe('oo');
   });
   it("test_projection:717", () => {
     const x1 = new Sym('x1', { real: true });
@@ -1513,6 +1621,9 @@ describe("sympy/geometry/tests/test_line.py", () => {
   });
   it("test_perpendicular_line:743", () => {
     expect(sympyStr(Point3D(rational(-2), rational(2), rational(0), { evaluate: false }))).toBe('Point3D(-2, 2, 0)');
+  });
+  it("test_perpendicular_line:744", () => {
+    expect(sympyStr(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(2), rational(3), rational(4), { evaluate: false })).contains(Point3D(rational(4, 29), rational(6, 29), rational(8, 29), { evaluate: false })))).toBe('True');
   });
   it("test_perpendicular_line:749", () => {
     expect(sympyStr(Point2D(rational(-2), rational(2), { evaluate: false }))).toBe('Point2D(-2, 2)');

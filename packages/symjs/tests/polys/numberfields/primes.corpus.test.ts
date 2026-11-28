@@ -194,10 +194,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   it("test_decomp_2:96 (12)", () => {
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Pow(new Dummy('x', {}, 1000000), rational(5)), new Pow(new Dummy('x', {}, 1000000), rational(6)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [6, 6], ZZ, { fmt: 'sparse' }), 1n), 5n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(1), new Pow(new Dummy('x', {}, 1000000), rational(2)), new Pow(new Dummy('x', {}, 1000000), rational(3)), new Pow(new Dummy('x', {}, 1000000), rational(4)), new Pow(new Dummy('x', {}, 1000000), rational(5)), new Pow(new Dummy('x', {}, 1000000), rational(6)), new Dummy('x', {}, 1000000)]), [new Dummy('x', {}, 1000000)], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 0n, 0n, 0n, 0n, 0n]), DomainMatrix), 1n), PowerBasisElement), 6, 1).f)).toBe('6');
   });
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_3:107");
+  it("test_decomp_3:107", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(2, { T: Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), dK: rational(140), radical: null }))).toBe(1);
+  });
   it("test_decomp_3:108", () => {
     const x = new Sym('x');
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), 2n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([1n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).e)).toBe('2');
@@ -206,10 +206,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), 2n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([1n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).pow(2), Submodule))).toBe('Submodule[[2, 0], [0, 2]]');
   });
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_3:107 (2)");
+  it("test_decomp_3:107 (2)", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(5, { T: Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), dK: rational(140), radical: null }))).toBe(1);
+  });
   it("test_decomp_3:108 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), 5n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).e)).toBe('2');
@@ -218,10 +218,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), 5n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).pow(2), Submodule))).toBe('Submodule[[5, 0], [0, 5]]');
   });
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_3:107 (3)");
+  it("test_decomp_3:107 (3)", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(7, { T: Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), dK: rational(140), radical: null }))).toBe(1);
+  });
   it("test_decomp_3:108 (3)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), 7n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).e)).toBe('2');
@@ -230,10 +230,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(1)), Rational), asInstance(ZZ.fromSympy(rational(0)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'sparse' }), 1n), 7n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-35), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).pow(2), Submodule))).toBe('Submodule[[7, 0], [0, 7]]');
   });
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_4:120");
+  it("test_decomp_4:120", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(3, { T: Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'dense' }), 2n), dK: rational(21), radical: null }))).toBe(1);
+  });
   it("test_decomp_4:121", () => {
     const x = new Sym('x');
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'dense' }), 2n), 3n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).e)).toBe('2');
@@ -242,10 +242,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P[0]**2 == p*ZK
   //   => Submodule[[6, 0], [3, 3]]/2
   it.todo("test_decomp_4:122");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_4:120 (2)");
+  it("test_decomp_4:120 (2)", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(7, { T: Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'dense' }), 2n), dK: rational(21), radical: null }))).toBe(1);
+  });
   it("test_decomp_4:121 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'dense' }), 2n), 7n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(-21), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 1n]), DomainMatrix), 1n), PowerBasisElement), 1, 2).e)).toBe('2');
@@ -254,14 +254,14 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P[0]**2 == p*ZK
   //   => Submodule[[14, 0], [7, 7]]/2
   it.todo("test_decomp_4:122 (2)");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 2
-  //   => 2
-  it.todo("test_decomp_5:139");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 1
-  //   => 1
-  it.todo("test_decomp_5:144");
+  it("test_decomp_5:139", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(2, { T: Poly.from(new Add([rational(7), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(7), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'dense' }), 2n), dK: rational(-7), radical: null }))).toBe(2);
+  });
+  it("test_decomp_5:144", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(2, { T: Poly.from(new Add([rational(3), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(3), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ, { fmt: 'dense' }), 2n), dK: rational(-3), radical: null }))).toBe(1);
+  });
   it("test_decomp_5:145", () => {
     const x = new Sym('x');
     expect(sympyStr(new PrimeIdeal(new Submodule(new PowerBasis(asInstance(Poly.from(new Add([rational(3), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), new DomainMatrix([[asInstance(ZZ.fromSympy(rational(2)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)], [asInstance(ZZ.fromSympy(rational(0)), Rational), asInstance(ZZ.fromSympy(rational(1)), Rational)]], [2, 2], ZZ, { fmt: 'dense' }), 2n), 2n, asInstance(makeModElt(new PowerBasis(asInstance(Poly.from(new Add([rational(3), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly)), asInstance(toCol([0n, 0n]), DomainMatrix), 1n), PowerBasisElement), 2, 1).e)).toBe('1');
@@ -274,10 +274,10 @@ describe("sympy/polys/numberfields/tests/test_primes.py", () => {
   //   assert P[0].as_submodule() == p * ZK
   //   => Submodule[[2, 0], [1, 1]]
   it.todo("test_decomp_5:147");
-  // the arguments do not type-check against the public API
-  //   assert len(P) == 3
-  //   => 3
-  it.todo("test_decomp_6:158");
+  it("test_decomp_6:158", () => {
+    const x = new Sym('x');
+    expect(pyLen(primeDecomp(2, { T: Poly.from(new Add([rational(8), new Pow(x, rational(2)), new Pow(x, rational(3)), new Mul([rational(-2), x])]), [x], { domain: 'ZZ', pure: false }), ZK: new Submodule(new PowerBasis(Poly.from(new Add([rational(8), new Pow(x, rational(2)), new Pow(x, rational(3)), new Mul([rational(-2), x])]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' }), 2n), dK: rational(-503), radical: null }))).toBe(3);
+  });
   it("test_decomp_7:170", () => {
     const x = new Sym('x');
     expect(pyLen(QQ.algebraicField(new AlgebraicNumber(new CRootOf(new Add([rational(8), new Pow(x, rational(2)), new Pow(x, rational(3)), new Mul([rational(-2), x])]), 2), [rational(1), rational(0)], {})).primesAbove(rational(2)))).toBe(3);

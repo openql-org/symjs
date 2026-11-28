@@ -1251,10 +1251,11 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Mul([new Pow(x, rational(2)), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), new Mul([new Add([rational(-1, 4), new Pow(x, rational(2))]), new AppliedUndef('f', [x])])]), undefined, { hint: '2nd_power_series_regular' }))).toBe('Eq(f(x), C2*sqrt(x)*(x**4/120 - x**2/6 + 1) + C1*(x**4/24 - x**2/2 + 1)/sqrt(x) + O(x**6))');
   });
-  // the case takes more than 4 seconds
-  //   assert checkodesol(eq, sol) == (True, 0)
-  //   => (True, 0)
-  it.todo("test_2nd_power_series_regular:990");
+  it("test_2nd_power_series_regular:990", () => {
+    const [C1, C2] = symbols('C1 C2');
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(checkodesol(new Add([new Mul([x, derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Mul([new Pow(x, rational(2)), derivative(new AppliedUndef('f', [x]), [[x, 2]])]), new Mul([new Add([rational(-1, 4), new Pow(x, rational(2))]), new AppliedUndef('f', [x])])]), Relational(new AppliedUndef('f', [x]), new Add([new Mul([C1, new Pow(x, rational(-1, 2)), new Add([rational(1), new Mul([rational(-1, 2), new Pow(x, rational(2))]), new Mul([rational(1, 24), new Pow(x, rational(4))])])]), new Mul([C2, new Pow(x, rational(1, 2)), new Add([rational(1), new Mul([rational(-1, 6), new Pow(x, rational(2))]), new Mul([rational(1, 120), new Pow(x, rational(4))])])]), O(new Pow(x, rational(6)), x, rational(0))]), '==', { evaluate: false })), 't')).toBe('(True, 0)');
+  });
   it("test_2nd_power_series_regular:994", () => {
     const a = new Sym('a');
     const x = new Sym('x', { real: true });

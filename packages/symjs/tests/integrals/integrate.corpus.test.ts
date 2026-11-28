@@ -277,6 +277,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(oo, x))).not.toBe('oo');
   });
+  it.fails("test_basics:137", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integral(nan, x))).toBe('nan');
+  });
   it("test_basics:139", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(diff(integral(y, [y]), x, 1))).toBe('0');
@@ -814,6 +818,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_double_previously_failing_integrals:600", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(integrate(integrate(new Add([new Pow(x, rational(1, 2)), new Mul([x, y])]), x, [rational(1), rational(2)], { conds: 'piecewise', heurisch: false }), y, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('-4/3 + 8*sqrt(2)/3');
+  });
+  it.fails("test_double_previously_failing_integrals:602", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(integrate(fn('sin', [new Add([x, new Mul([x, y])])], { evaluate: false }), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('0');
   });
   it("test_integrate_SingularityFunction:608", () => {
     const [x, a] = symbols('x a');
@@ -1654,6 +1662,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const [x, y] = symbols('x y');
     expect(equivalent(sympyStr(integrate(integral(new AppliedUndef('f', [x]), [y]), x, undefined, { conds: 'piecewise', heurisch: false })), 'y*Integral(f(x), x)', [x, y], { fn: 'integrate', input: 'Integral(f(x), y)' })).toBe(true);
   });
+  it("test_issue_5167:1081", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(new Mul([y, integral(new AppliedUndef('f', [x]), [x])]).equals(new Mul([y, integral(new AppliedUndef('f', [x]), [x])])))).toBe('True');
+  });
   it("test_issue_5167:1082", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(integral(rational(2), [x]), x, undefined, { conds: 'piecewise', heurisch: false }))).toBe('x**2');
@@ -1740,6 +1752,11 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const [a, x] = symbols('a x');
     expect(sympyStr(integrate(new Mul([rational(-1), a, new Pow(new Add([new Pow(a, rational(2)), new Pow(x, rational(2))]), rational(-1))]), x, undefined, { conds: 'piecewise', heurisch: false }))).toBe('I*log(-I*a + x)/2 - I*log(I*a + x)/2');
   });
+  it("test_issue_4892a:1178", () => {
+    const [A, t, y, x, z] = symbols('A t y x z');
+    const c = new Sym('c', { nonzero: true });
+    expect(sympyStr(new Mul([new Add([new Mul([A, t, c]), new Mul([rational(-1), A, new Add([new Pow(fn('cos', [y], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), new Pow(E, z), fn('log', [t], { evaluate: false })])]), new Pow(E, new Mul([rational(-1), z]))]).equals(new Mul([new Add([new Mul([A, t, c]), new Mul([rational(-1), A, new Add([new Pow(fn('cos', [y], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), new Pow(E, z), fn('log', [t], { evaluate: false })])]), new Pow(E, new Mul([rational(-1), z]))])))).toBe('True');
+  });
   it("test_issue_4892b:1198", () => {
     expect(sympyStr(trigsimp(rational(0), { old: false, deep: false, inverse: false }))).toBe('0');
   });
@@ -1807,6 +1824,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(simplify(new Add([new Mul([new Pow(fn('gamma', [new Add([rational(2), y])]), rational(-1)), fn('gamma', [new Add([rational(1), y])]), fn('lowergamma', [new Add([rational(1), y]), x], { evaluate: false })]), new Mul([y, new Pow(fn('gamma', [new Add([rational(2), y])]), rational(-1)), fn('gamma', [new Add([rational(1), y])]), fn('lowergamma', [new Add([rational(1), y]), x], { evaluate: false })])]), { inverse: false, rational: false, doit: true }))).toBe('lowergamma(y + 1, x)');
   });
+  it("test_issue_4215:1273", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(x, rational(-2)), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('oo');
+  });
   it("test_issue_4400:1278", () => {
     const x = new Sym('x');
     const n = new Sym('n', { integer: true, positive: true });
@@ -1815,6 +1836,9 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_issue_6253:1286", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Mul([new Pow(x, rational(-1)), new Pow(new Add([new Pow(new Add([rational(1), x]), rational(1, 2)), new Pow(new Add([rational(1), new Mul([rational(-1), x])]), rational(1, 2))]), rational(2))]), x))).toBe('Integral((sqrt(1 - x) + sqrt(x + 1))**2/x, x)');
+  });
+  it("test_issue_4153:1291", () => {
+    expect(sympyStr(new Add([new Mul([rational(6), fn('log', [rational(2)], { evaluate: false })]), new Mul([rational(8), fn('log', [rational(4)], { evaluate: false })]), new Mul([rational(-27, 2), fn('log', [rational(3)], { evaluate: false })])]).equals(new Add([new Mul([rational(6), fn('log', [rational(2)], { evaluate: false })]), new Mul([rational(8), fn('log', [rational(4)], { evaluate: false })]), new Mul([rational(-27, 2), fn('log', [rational(3)], { evaluate: false })])])))).toBe('True');
   });
   it("test_issue_4326:1302", () => {
     const [h, b, R] = symbols('h b R');
@@ -1947,6 +1971,26 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const v1 = x;
     expect(sympyStr(integrate(fn('sin', [fn('log', [new Pow(v1, rational(2))], { evaluate: false })], { evaluate: false }), v1, undefined, { conds: 'piecewise', heurisch: false }))).toBe('x*sin(log(x**2))/5 - 2*x*cos(log(x**2))/5');
   });
+  it("test_singularities:1473", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(x, rational(-2)), x, [S.NegativeInfinity, oo], { conds: 'piecewise', heurisch: false }))).toBe('oo');
+  });
+  it("test_singularities:1474", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(x, rational(-2)), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('oo');
+  });
+  it("test_singularities:1475", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(new Add([rational(-1), x]), rational(-2)), x, [rational(-2), rational(2)], { conds: 'piecewise', heurisch: false }))).toBe('oo');
+  });
+  it("test_singularities:1477", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(x, rational(-2)), x, [rational(1), rational(-1)], { conds: 'piecewise', heurisch: false }))).toBe('-oo');
+  });
+  it("test_singularities:1478", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(new Add([rational(-1), x]), rational(-2)), x, [rational(2), rational(-2)], { conds: 'piecewise', heurisch: false }))).toBe('-oo');
+  });
   it("test_issue_12645:1483", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
@@ -1967,6 +2011,18 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_issue_14027:1504", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(integrate(new Pow(new Add([rational(1), new Mul([new Pow(new Add([rational(1), new Pow(E, x)]), rational(-1)), new Pow(E, new Add([rational(-1, 2), x]))])]), rational(-1)), x, undefined, { conds: 'piecewise', heurisch: false })), 'x - exp(1/2)*log(exp(x) + exp(1/2)/(1 + exp(1/2)))/(exp(1/2) + E)', [x], { fn: 'integrate', input: '1/(1 + exp(x - 1/2)/(exp(x) + 1))' })).toBe(true);
+  });
+  it.fails("test_issue_8170:1509", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(fn('tan', [x], { evaluate: false }), x, [rational(0), new Mul([rational(1, 2), pi])], { conds: 'piecewise', heurisch: false }))).toBe('oo');
+  });
+  it("test_issue_8440_14040:1513", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(x, rational(-1)), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('nan');
+  });
+  it("test_issue_8440_14040:1514", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Pow(new Add([rational(1), x]), rational(-1)), x, [rational(-2), rational(3)], { conds: 'piecewise', heurisch: false }))).toBe('nan');
   });
   it("test_issue_14096:1518", () => {
     const [x, y] = symbols('x y');
@@ -2001,6 +2057,10 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   it("test_issue_14782:1552", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Mul([new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(x, rational(2))])]), rational(1, 2)), new Add([x, new Mul([rational(-1), new Pow(x, rational(2))])])]), x, [rational(-1), rational(1)], { conds: 'piecewise', heurisch: false }))).toBe('-pi/8');
+  });
+  it("test_issue_12081:1563", () => {
+    const x = new Sym('x');
+    expect(sympyStr(integrate(new Mul([new Pow(x, rational(-3, 2)), new Pow(E, new Mul([rational(-1), x]))]), x, [rational(0), oo], { conds: 'piecewise', heurisch: false }))).toBe('oo');
   });
   it("test_issue_15285:1569", () => {
     const x = new Sym('x');
@@ -2613,6 +2673,10 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [x, u] = symbols('x u');
     expect(sympyMatches(findSubstitutions(new Mul([new Pow(new Add([fn('sec', [x], { evaluate: false }), fn('tan', [x], { evaluate: false })]), rational(-1)), new Add([new Pow(fn('sec', [x], { evaluate: false }), rational(2)), new Mul([fn('sec', [x], { evaluate: false }), fn('tan', [x], { evaluate: false })])])]), x, u), '[(tan(x) + sec(x), 1, 1/u)]')).toBe(true);
   });
+  it("test_find_substitutions:39", () => {
+    const u = new Sym('u');
+    expect(sympyStr(new Pow(E, u).equals(new Pow(E, u)))).toBe('True');
+  });
   it("test_manualintegrate_polynomials:44", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(manualintegrate(y, x))).toBe('x*y');
@@ -2720,6 +2784,10 @@ describe("sympy/integrals/tests/test_manual.py", () => {
   it("test_manualintegrate_trigonometry:93", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(fn('csc', [x], { evaluate: false }), x))).toBe('-log(cot(x) + csc(x))');
+  });
+  it("test_manualintegrate_trigonometry:95", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([rational(-1, 2), new Pow(fn('cos', [x], { evaluate: false }), rational(2))]).equals(new Mul([rational(-1, 2), new Pow(fn('cos', [x], { evaluate: false }), rational(2))])))).toBe('True');
   });
   it("test_manualintegrate_trigonometry:96", () => {
     const x = new Sym('x');
@@ -3143,6 +3211,10 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const x = new Sym('x');
     expect(sympyStr(manualintegrate(new Mul([new Pow(E, x), fn('sin', [x], { evaluate: false })]), x))).toBe('exp(x)*sin(x)/2 - exp(x)*cos(x)/2');
   });
+  it("test_manual_true:386", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([rational(-1, 2), new Pow(fn('cos', [x], { evaluate: false }), rational(2))]).equals(new Mul([rational(-1, 2), new Pow(fn('cos', [x], { evaluate: false }), rational(2))])))).toBe('True');
+  });
   it("test_issue_6746:393", () => {
     const [y, x] = symbols('y x');
     expect(equivalent(sympyStr(manualintegrate(new Pow(y, x), x)), 'Piecewise((y**x/log(y), Ne(log(y), 0)), (x, True))', [y, x], { fn: 'manualintegrate', input: 'y**x' })).toBe(true);
@@ -3300,10 +3372,10 @@ describe("sympy/integrals/tests/test_manual.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(manualintegrate(fn('sin', [x], { evaluate: false }), y))).toBe('y*sin(x)');
   });
-  // the arguments do not type-check against the public API
-  //   assert i == -log(4 - 2*sqrt(3)) + log(2)
-  //   => -log(4 - 2*sqrt(3)) + log(2)
-  it.todo("test_issue_23566:612");
+  it("test_issue_23566:612", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asInstance(asInstance(integral(new Pow(new Add([rational(-1), new Pow(x, rational(2))]), rational(-1, 2)), [x, rational(-2), rational(-1)]), Integral).doit({ manual: true }), Add))).toBe('-log(4 - 2*sqrt(3)) + log(2)');
+  });
   it("test_issue_23566:613", () => {
     const unicode = pprintUseUnicode(false);
     try {

@@ -161,6 +161,9 @@ describe("sympy/stats/tests/test_rv.py", () => {
     const X = new Sym('X');
     expect(pyLen(new ConditionalFiniteDomain([new SingleFiniteDomain([X, finiteSet(rational(1), rational(2), rational(3), rational(4), rational(5), rational(6))]), Relational(X, rational(3), '<', { evaluate: false })]).set)).toBe(2);
   });
+  it("test_where:43", () => {
+    expect(sympyStr(finiteSet(rational(1), rational(2)).hasElement(rational(1)))).toBe('True');
+  });
   it("test_where:46", () => {
     expect(sympyStr(interval(rational(0), rational(1), false, false))).toBe('Interval(0, 1)');
   });

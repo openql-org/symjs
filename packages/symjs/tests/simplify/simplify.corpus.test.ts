@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, And, AppliedUndef, Dummy, E, Float, I, Identity, Inverse, KroneckerDelta, Lt, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSymbol, Mul, Poly, Pow, Relational, S, Sum, Sym, abs, add, asContentPrimitive, asin, besselsimp, cancel, clearCoefficients, cosineTransform, countOps, evalf, expand, expandMultinomial, factorSum, fn, hyper, hypersimp, integral, inversecombine, isMul, isPow, kroneckersimp, logcombine, mul, ncSimplify, nsimplify, nthroot, oo, parse, pi, piecewise, posify, pow, pprintUseUnicode, rational, separatevars, signsimp, simplify, solve, subs, symbols, trigsimp, unchanged, zoo } from '../../src';
-import { pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.simplify.simplify", () => {
@@ -450,10 +450,9 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   it("test_nthroot:254", () => {
     expect(sympyStr(expandMultinomial(new Add([rational(1), new Pow(rational(2), rational(1, 2)), new Pow(rational(3), rational(1, 2)), new Pow(rational(5), rational(1, 2))])))).toBe('1 + sqrt(2) + sqrt(3) + sqrt(5)');
   });
-  // the arguments do not type-check against the public API
-  //   assert nthroot(expand_multinomial(q**5), 5, 8) == q
-  //   => 1 + sqrt(2) + 2*sqrt(10) + 7*sqrt(6)
-  it.todo("test_nthroot:256");
+  it("test_nthroot:256", () => {
+    expect(equivalent(sympyStr(asInstance(nthroot(new Add([rational(816401), new Mul([rational(74000), new Pow(rational(5), rational(1, 2))]), new Mul([rational(116760), new Pow(rational(3), rational(1, 2))]), new Mul([rational(189840), new Pow(rational(30), rational(1, 2))]), new Mul([rational(190960), new Pow(rational(15), rational(1, 2))]), new Mul([rational(809709), new Pow(rational(2), rational(1, 2))]), new Mul([rational(1158250), new Pow(rational(10), rational(1, 2))]), new Mul([rational(1571787), new Pow(rational(6), rational(1, 2))])]), 5, 8), Mul)), '1 + sqrt(2) + 2*sqrt(10) + 7*sqrt(6)', [], { fn: 'nthroot', input: '74000*sqrt(5) + 116760*sqrt(3) + 190960*sqrt(15) + 816401 + 189840*sqrt(30) + 809709*sqrt(2) + 1158250*sqrt(10) + 1571787*sqrt(6)' })).toBe(true);
+  });
   it("test_nthroot:258", () => {
     expect(equivalent(sympyStr(nthroot(new Add([rational(24598069), new Mul([rational(-49350666), new Pow(rational(3), rational(1, 2))]), new Mul([rational(24640223), new Pow(rational(2), rational(1, 2))]), new Mul([rational(9634391949), new Pow(rational(6), rational(1, 2))])]), rational(3))), '-2*sqrt(3) + 1 + sqrt(2) + 1171*sqrt(6)', [], { fn: 'nthroot', input: '-49350666*sqrt(3) + 24598069 + 24640223*sqrt(2) + 9634391949*sqrt(6)' })).toBe(true);
   });
@@ -842,6 +841,9 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(new Mul([zoo, x]), { inverse: false, rational: false, doit: true }))).toBe('zoo*x');
   });
+  it("test_extract_minus_sign:455", () => {
+    expect(sympyStr(simplify(zoo, { inverse: false, rational: false, doit: true }))).toBe('zoo');
+  });
   it("test_extract_minus_sign:456", () => {
     const [a, x, b, y] = symbols('a x b y');
     expect(sympyStr(simplify(new Mul([rational(-1), a, x, new Pow(new Add([new Mul([rational(-1), b]), new Mul([rational(-1), y])]), rational(-1))]), { inverse: false, rational: false, doit: true }))).toBe('a*x/(b + y)');
@@ -893,6 +895,12 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     const x = new Sym('x');
     const w = new Sym('w', { positive: true });
     expect(sympyStr(logcombine(new Mul([fn('log', [x], { evaluate: false }), fn('log', [w], { evaluate: false })]), { force: false }))).toBe('log(w)*log(x)');
+  });
+  it("test_logcombine_1:482", () => {
+    const w = new Sym('w', { positive: true });
+    const b = new Sym('b', { real: true });
+    const z = new Sym('z', { positive: true });
+    expect(sympyStr(fn('cos', [fn('log', [new Mul([new Pow(w, b), new Pow(z, rational(-2))])], { evaluate: false })], { evaluate: false }).equals(fn('cos', [fn('log', [new Mul([new Pow(w, b), new Pow(z, rational(-2))])], { evaluate: false })], { evaluate: false })))).toBe('True');
   });
   it("test_logcombine_1:484", () => {
     const [y, x] = symbols('y x');
@@ -1115,6 +1123,10 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
   });
   it("test_as_content_primitive:620", () => {
     expect(equivalent(sympyStr(asContentPrimitive(new Add([new Pow(rational(2), rational(3, 4)), new Mul([new Pow(rational(2), rational(1, 4)), new Pow(rational(3), rational(1, 2))])]), { radical: true }), 't'), '(1, 2**(1/4)*(sqrt(2) + sqrt(3)))', [], { fn: '.as_content_primitive', input: '2**(3/4) + 2**(1/4)*sqrt(3)' })).toBe(true);
+  });
+  it("test_signsimp:626", () => {
+    const x = new Sym('x');
+    expect(sympyStr(signsimp(Relational(new Add([new Mul([x, new Add([rational(1), new Mul([rational(-1), x])])]), new Mul([x, new Add([rational(-1), x])])]), rational(0), '==', { evaluate: false }), true))).toBe('True');
   });
   it("test_signsimp:627", () => {
     const x = new Sym('x');
@@ -1644,6 +1656,13 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(x, [x, rational(1), rational(1)]))).not.toBe('0');
   });
+  it.fails("test_issue_7971_21740:925", () => {
+    const x = new Sym('x');
+    expect(sympyStr(simplify(integral(x, [x, rational(1), rational(1)]), { inverse: false, rational: false, doit: true }))).toBe('0');
+  });
+  it("test_issue_7971_21740:926", () => {
+    expect(sympyStr(simplify(rational(0), { inverse: false, rational: false, doit: true }))).toBe('0');
+  });
   it("test_issue_7971_21740:928", () => {
     expect(sympyStr(simplify(Float.fromPrec({ man: 0n, exp: 0n }, 53), { inverse: false, rational: false, doit: true }))).toBe('0.0');
   });
@@ -1696,6 +1715,11 @@ describe("sympy/simplify/tests/test_simplify.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(Matrix.of([[new Mul([KroneckerDelta(rational(0), n), KroneckerDelta(rational(1), n)])]]).map((p0) => simplify(p0, { inverse: false, rational: false, doit: true })))).toBe('Matrix([[0]])');
   });
+  // a function that did not come from the library
+  //   assert simplify(S.Infinity * KroneckerDelta(0, n) *
+  //                       KroneckerDelta(1, n)) is S.NaN
+  //   => nan
+  it.todo("test_simplify_kroneckerdelta:973");
   it("test_issue_17292:978", () => {
     const x = new Sym('x');
     expect(sympyStr(simplify(new Mul([new Pow(fn('abs', [new Pow(x, rational(2))], { evaluate: false }), rational(-1)), fn('abs', [x], { evaluate: false })]), { inverse: false, rational: false, doit: true }))).toBe('1/Abs(x)');

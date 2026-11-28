@@ -145,10 +145,9 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
   it("test_power:926", () => {
     expect(() => Matrix.of([[rational(1)], [rational(2)]]).pow(2)).toThrow(NonSquareMatrixError);
   });
-  // the arguments do not type-check against the public API
-  //   assert A.pow(20, method='cayley') == A.pow(20, method='multiply')
-  //   => Matrix([[3428578511656497, 4683525345792216], [9367050691584432, 12795629203240929]])
-  it.todo("test_power:937");
+  it("test_power:937", () => {
+    expect(sympyStr(Matrix.of([[rational(1), rational(2)], [rational(4), rational(5)]]).pow(rational(20), { method: 'cayley' }))).toBe('Matrix([[3428578511656497, 4683525345792216], [9367050691584432, 12795629203240929]])');
+  });
   it("test_diag_make:982", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(blockDiagSized([Matrix.of([[rational(1), rational(2)], [rational(2), rational(3)]]), Matrix.of([[rational(3), x], [y, rational(3)]]), Matrix.of([[rational(3), x], [y, rational(3)]])], {}))).toBe('Matrix([[1, 2, 0, 0, 0, 0], [2, 3, 0, 0, 0, 0], [0, 0, 3, x, 0, 0], [0, 0, y, 3, 0, 0], [0, 0, 0, 0, 3, x], [0, 0, 0, 0, y, 3]])');
@@ -318,9 +317,10 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     const [c0, x, c1, c2] = symbols('c0 x c1 c2');
     expect(sympyStr(companion(Poly.from(new Add([c0, new Pow(x, rational(3)), new Mul([c1, x]), new Mul([c2, new Pow(x, rational(2))])]), [x], { domain: 'ZZ[c0,c1,c2]', pure: false })))).toBe('Matrix([[0, 0, -c0], [1, 0, -c1], [0, 1, -c2]])');
   });
-  it("test_rmul_pr19860:1243", () => {
-    expect(sympyStr(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]).mul(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])))).toBe('Matrix([[7, 10], [15, 22]])');
-  });
+  // Python test class sympy.matrices.tests.test_commonmatrix.test_rmul_pr19860.<locals>.Foo requires Python method execution
+  //   assert c == Matrix([[7, 10], [15, 22]])
+  //   => Matrix([[7, 10], [15, 22]])
+  it.todo("test_rmul_pr19860:1243");
   it("test_issue_18956:1249", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
@@ -330,7 +330,7 @@ describe("sympy/matrices/tests/test_commonmatrix.py", () => {
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
   });
   it("test__eq__:1262", () => {
-    expect(sympyStr(Matrix.row(rational(1), rational(2)).reshape(2, 1))).not.toBe('<sympy.matrices.tests.test_commonmatrix.test__eq__.<locals>.My object at 0x10ad77500>');
+    expect(sympyStr(Matrix.row(rational(1), rational(2)).reshape(2, 1))).not.toBe('<sympy.matrices.tests.test_commonmatrix.test__eq__.<locals>.My object at 0x108067bf0>');
   });
   it("test__eq__:1266", () => {
     const rhs = sympify({ [sympifyMethod]: () => Matrix.of([[rational(1)], [rational(2)]]) });

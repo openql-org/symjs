@@ -1200,7 +1200,6 @@
       "Gt.strict",
       "Gt.to_nnf",
       "Gt.weak",
-      "Heaviside.pargs",
       "HeuristicGCDFailed.new",
       "HomomorphismFailed.new",
       "ITE.as_set",
@@ -5052,7 +5051,6 @@
       "Heaviside.__floordiv__",
       "Heaviside.__rfloordiv__",
       "Heaviside.__rmod__",
-      "Heaviside.fromiter",
       "Heaviside.is_AlgebraicNumber",
       "Heaviside.is_Boolean",
       "Heaviside.is_Derivative",
@@ -6101,7 +6099,6 @@
       "Mod.is_Relational",
       "Mod.is_Vector",
       "Mod.is_Wild",
-      "Monomial.__truediv__",
       "Mul.__floordiv__",
       "Mul.__rfloordiv__",
       "Mul.__rmod__",
@@ -19599,12 +19596,12 @@
      "testModule": "sympy.assumptions.tests.test_refine",
      "testFile": "sympy/assumptions/tests/test_refine.py",
      "inCorpus": true,
-     "caseCount": 101,
+     "caseCount": 104,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "unserializable-input": 2,
-      "unsupported-assertion": 3
+      "Python test class sympy.assumptions.tests.test_refine.test_eval_refine.<locals>.MockExpr requires Python method execution": 1,
+      "Python test class sympy.assumptions.tests.test_refine.test_func_args.<locals>.MyClass requires Python method execution": 1
      },
      "incompleteTests": {}
     },
@@ -21206,12 +21203,11 @@
      "testModule": "sympy.calculus.tests.test_accumulationbounds",
      "testFile": "sympy/calculus/tests/test_accumulationbounds.py",
      "inCorpus": true,
-     "caseCount": 201,
+     "caseCount": 218,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 4,
-      "unsupported-assertion": 17
+      "not-exported-api": 4
      },
      "incompleteTests": {}
     },
@@ -21442,13 +21438,12 @@
      "testModule": "sympy.calculus.tests.test_util",
      "testFile": "sympy/calculus/tests/test_util.py",
      "inCorpus": true,
-     "caseCount": 209,
+     "caseCount": 226,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 1,
-      "stateful-iterator-input": 2,
-      "unsupported-assertion": 19
+      "stateful-iterator-input": 2
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -21998,12 +21993,11 @@
      "testModule": "sympy.categories.tests.test_baseclasses",
      "testFile": "sympy/categories/tests/test_baseclasses.py",
      "inCorpus": true,
-     "caseCount": 71,
+     "caseCount": 74,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 1,
-      "unsupported-assertion": 3
+      "not-exported-api": 1
      },
      "incompleteTests": {}
     },
@@ -23132,15 +23126,14 @@
      "testModule": "sympy.combinatorics.tests.test_fp_groups",
      "testFile": "sympy/combinatorics/tests/test_fp_groups.py",
      "inCorpus": true,
-     "caseCount": 53,
+     "caseCount": 58,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 5,
       "non-boolean-assertion": 2,
       "non-call-expression": 1,
-      "stateful-iterator-input": 3,
-      "unsupported-assertion": 5
+      "stateful-iterator-input": 3
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -23248,13 +23241,13 @@
      "testModule": "sympy.combinatorics.tests.test_free_groups",
      "testFile": "sympy/combinatorics/tests/test_free_groups.py",
      "inCorpus": true,
-     "caseCount": 109,
+     "caseCount": 115,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 11,
       "not-exported-api": 2,
-      "unsupported-assertion": 10
+      "unsupported-assertion": 4
      },
      "incompleteTests": {}
     },
@@ -24276,7 +24269,7 @@
      "testModule": "sympy.combinatorics.tests.test_perm_groups",
      "testFile": "sympy/combinatorics/tests/test_perm_groups.py",
      "inCorpus": true,
-     "caseCount": 361,
+     "caseCount": 379,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -24284,8 +24277,7 @@
       "non-boolean-assertion": 2,
       "non-call-expression": 58,
       "not-exported-api": 2,
-      "stateful-iterator-input": 6,
-      "unsupported-assertion": 18
+      "stateful-iterator-input": 6
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -24467,16 +24459,17 @@
      "testModule": "sympy.combinatorics.tests.test_permutations",
      "testFile": "sympy/combinatorics/tests/test_permutations.py",
      "inCorpus": true,
-     "caseCount": 363,
+     "caseCount": 367,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution": 8,
       "non-boolean-assertion": 1,
       "non-call-expression": 20,
-      "not-exported-api": 16,
+      "not-exported-api": 8,
       "serialization-error": 2,
       "unserializable-input": 2,
-      "unsupported-assertion": 5
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -24904,13 +24897,16 @@
      "testModule": "sympy.combinatorics.tests.test_schur_number",
      "testFile": "sympy/combinatorics/tests/test_schur_number.py",
      "inCorpus": true,
-     "caseCount": 15,
+     "caseCount": 10,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 5
+      "not-executed": 1,
+      "test-timeout": 7
      },
-     "incompleteTests": {}
+     "incompleteTests": {
+      "test-timeout": 1
+     }
     },
     "limitations": {
      "pass": true,
@@ -25875,12 +25871,11 @@
      "testModule": "sympy.concrete.tests.test_products",
      "testFile": "sympy/concrete/tests/test_products.py",
      "inCorpus": true,
-     "caseCount": 90,
+     "caseCount": 97,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 9,
-      "unsupported-assertion": 7
+      "not-exported-api": 9
      },
      "incompleteTests": {}
     },
@@ -27495,13 +27490,12 @@
      "testModule": "sympy.core.tests.test_assumptions",
      "testFile": "sympy/core/tests/test_assumptions.py",
      "inCorpus": true,
-     "caseCount": 706,
+     "caseCount": 711,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 1,
       "not-exported-api": 5,
-      "unsupported-assertion": 6,
       "unsupported-raises": 1
      },
      "incompleteTests": {}
@@ -27726,7 +27720,7 @@
      "testModule": "sympy.core.tests.test_basic",
      "testFile": "sympy/core/tests/test_basic.py",
      "inCorpus": true,
-     "caseCount": 207,
+     "caseCount": 208,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -27735,7 +27729,6 @@
       "non-call-expression": 3,
       "not-exported-api": 11,
       "unserializable-input": 5,
-      "unsupported-assertion": 1,
       "unsupported-raises": 2
      },
      "incompleteTests": {}
@@ -27910,7 +27903,7 @@
      "testModule": "sympy.core.tests.test_containers",
      "testFile": "sympy/core/tests/test_containers.py",
      "inCorpus": true,
-     "caseCount": 68,
+     "caseCount": 83,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -27918,7 +27911,7 @@
       "non-call-expression": 1,
       "not-exported-api": 17,
       "stateful-iterator-input": 7,
-      "unsupported-assertion": 17,
+      "unsupported-assertion": 2,
       "unsupported-raises": 1
      },
      "incompleteTests": {}
@@ -28121,15 +28114,14 @@
      "testModule": "sympy.core.tests.test_evalf",
      "testFile": "sympy/core/tests/test_evalf.py",
      "inCorpus": true,
-     "caseCount": 158,
+     "caseCount": 167,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-boolean-assertion": 110,
       "non-call-expression": 3,
       "not-exported-api": 99,
-      "unserializable-input": 1,
-      "unsupported-assertion": 10
+      "unserializable-input": 1
      },
      "incompleteTests": {}
     },
@@ -28301,7 +28293,7 @@
      "testModule": "sympy.core.tests.test_expr",
      "testFile": "sympy/core/tests/test_expr.py",
      "inCorpus": true,
-     "caseCount": 877,
+     "caseCount": 911,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -28317,8 +28309,7 @@
       "not-executed": 6,
       "not-exported-api": 734,
       "stateful-iterator-input": 8,
-      "unserializable-input": 308,
-      "unsupported-assertion": 34
+      "unserializable-input": 308
      },
      "incompleteTests": {}
     },
@@ -28479,13 +28470,12 @@
      "testModule": "sympy.core.tests.test_exprtools",
      "testFile": "sympy/core/tests/test_exprtools.py",
      "inCorpus": true,
-     "caseCount": 231,
+     "caseCount": 232,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "not-exported-api": 1,
-      "unserializable-input": 19,
-      "unsupported-assertion": 1
+      "unserializable-input": 19
      },
      "incompleteTests": {}
     },
@@ -28584,14 +28574,13 @@
      "testModule": "sympy.core.tests.test_facts",
      "testFile": "sympy/core/tests/test_facts.py",
      "inCorpus": true,
-     "caseCount": 1,
+     "caseCount": 14,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 2,
       "not-exported-api": 63,
-      "unserializable-input": 18,
-      "unsupported-assertion": 4
+      "unserializable-input": 5
      },
      "incompleteTests": {}
     },
@@ -28991,7 +28980,7 @@
      "testModule": "sympy.core.tests.test_function",
      "testFile": "sympy/core/tests/test_function.py",
      "inCorpus": true,
-     "caseCount": 428,
+     "caseCount": 438,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -29010,7 +28999,7 @@
       "serialization-error": 6,
       "stateful-iterator-input": 3,
       "unserializable-input": 1,
-      "unsupported-assertion": 13,
+      "unsupported-assertion": 3,
       "unsupported-raises": 1
      },
      "incompleteTests": {}
@@ -29289,14 +29278,13 @@
      "testModule": "sympy.core.tests.test_logic",
      "testFile": "sympy/core/tests/test_logic.py",
      "inCorpus": true,
-     "caseCount": 61,
+     "caseCount": 76,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 2,
       "not-exported-api": 23,
-      "stateful-iterator-input": 2,
-      "unserializable-input": 15
+      "stateful-iterator-input": 2
      },
      "incompleteTests": {}
     },
@@ -31220,7 +31208,7 @@
      "testModule": "sympy.core.tests.test_numbers",
      "testFile": "sympy/core/tests/test_numbers.py",
      "inCorpus": true,
-     "caseCount": 1992,
+     "caseCount": 2373,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -31231,8 +31219,8 @@
       "not-exported-api": 238,
       "serialization-error": 3,
       "stateful-iterator-input": 1,
-      "unserializable-input": 14,
-      "unsupported-assertion": 384,
+      "unserializable-input": 13,
+      "unsupported-assertion": 3,
       "unsupported-raises": 1
      },
      "incompleteTests": {}
@@ -31616,7 +31604,7 @@
      "testModule": "sympy.core.tests.test_operations",
      "testFile": "sympy/core/tests/test_operations.py",
      "inCorpus": true,
-     "caseCount": 4,
+     "caseCount": 6,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -31624,8 +31612,7 @@
       "Python test class sympy.core.tests.test_operations.test_AssocOp_flatten.<locals>.MyAssoc requires Python method execution": 6,
       "Python test class sympy.core.tests.test_operations.test_add_dispatcher.<locals>.NewBase requires Python method execution": 1,
       "Python test class sympy.core.tests.test_operations.test_mul_dispatcher.<locals>.NewBase requires Python method execution": 1,
-      "unserializable-input": 4,
-      "unsupported-assertion": 2
+      "unserializable-input": 4
      },
      "incompleteTests": {}
     },
@@ -31763,7 +31750,7 @@
      "testModule": "sympy.core.tests.test_power",
      "testFile": "sympy/core/tests/test_power.py",
      "inCorpus": true,
-     "caseCount": 256,
+     "caseCount": 280,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -31771,7 +31758,7 @@
       "not-exported-api": 10,
       "stateful-iterator-input": 2,
       "unserializable-input": 1,
-      "unsupported-assertion": 25
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -32375,7 +32362,7 @@
      "testModule": "sympy.core.tests.test_relational",
      "testFile": "sympy/core/tests/test_relational.py",
      "inCorpus": true,
-     "caseCount": 1063,
+     "caseCount": 1338,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -32385,8 +32372,7 @@
       "non-call-expression": 8,
       "not-executed": 14,
       "not-exported-api": 75,
-      "stateful-iterator-input": 8,
-      "unsupported-assertion": 275
+      "stateful-iterator-input": 8
      },
      "incompleteTests": {}
     },
@@ -32761,13 +32747,12 @@
      "testModule": "sympy.core.tests.test_symbol",
      "testFile": "sympy/core/tests/test_symbol.py",
      "inCorpus": true,
-     "caseCount": 167,
+     "caseCount": 200,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 10586,
-      "not-exported-api": 21,
-      "unsupported-assertion": 33
+      "not-exported-api": 21
      },
      "incompleteTests": {}
     },
@@ -32842,7 +32827,7 @@
      "testModule": "sympy.core.tests.test_sympify",
      "testFile": "sympy/core/tests/test_sympify.py",
      "inCorpus": true,
-     "caseCount": 152,
+     "caseCount": 161,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -32861,8 +32846,8 @@
       "Python test class sympy.core.tests.test_sympify.test_sympify_raises.<locals>.A requires Python method execution": 1,
       "not-exported-api": 18,
       "stateful-iterator-input": 1,
-      "unserializable-input": 13,
-      "unsupported-assertion": 9
+      "unserializable-input": 12,
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -34459,7 +34444,6 @@
      "missingNames": [
       "Abs.unbranched",
       "DiracDelta.is_simple",
-      "Heaviside.pargs",
       "KroneckerDelta.delta_range",
       "KroneckerDelta.indices",
       "KroneckerDelta.indices_contain_equal_information",
@@ -34742,7 +34726,6 @@
       "Heaviside.__floordiv__",
       "Heaviside.__rfloordiv__",
       "Heaviside.__rmod__",
-      "Heaviside.fromiter",
       "Heaviside.is_AlgebraicNumber",
       "Heaviside.is_Boolean",
       "Heaviside.is_Derivative",
@@ -40077,14 +40060,14 @@
      "testModule": "sympy.functions.elementary.tests.test_complexes",
      "testFile": "sympy/functions/elementary/tests/test_complexes.py",
      "inCorpus": true,
-     "caseCount": 459,
+     "caseCount": 478,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-boolean-assertion": 1,
       "non-call-expression": 4,
       "not-exported-api": 13,
-      "unsupported-assertion": 21
+      "unsupported-assertion": 2
      },
      "incompleteTests": {}
     },
@@ -40351,13 +40334,13 @@
      "testModule": "sympy.functions.elementary.tests.test_exponential",
      "testFile": "sympy/functions/elementary/tests/test_exponential.py",
      "inCorpus": true,
-     "caseCount": 491,
+     "caseCount": 518,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 2,
       "not-exported-api": 10,
-      "unsupported-assertion": 36
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -40968,12 +40951,11 @@
      "testModule": "sympy.functions.elementary.tests.test_hyperbolic",
      "testFile": "sympy/functions/elementary/tests/test_hyperbolic.py",
      "inCorpus": true,
-     "caseCount": 765,
+     "caseCount": 819,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-executed": 1,
-      "unsupported-assertion": 54
+      "not-executed": 1
      },
      "incompleteTests": {}
     },
@@ -41237,12 +41219,11 @@
      "testModule": "sympy.functions.elementary.tests.test_integers",
      "testFile": "sympy/functions/elementary/tests/test_integers.py",
      "inCorpus": true,
-     "caseCount": 451,
+     "caseCount": 463,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 2,
-      "unsupported-assertion": 12
+      "not-exported-api": 2
      },
      "incompleteTests": {}
     },
@@ -41554,12 +41535,11 @@
      "testModule": "sympy.functions.elementary.tests.test_miscellaneous",
      "testFile": "sympy/functions/elementary/tests/test_miscellaneous.py",
      "inCorpus": true,
-     "caseCount": 980,
+     "caseCount": 996,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 1,
-      "unsupported-assertion": 16
+      "not-exported-api": 1
      },
      "incompleteTests": {}
     },
@@ -41761,13 +41741,12 @@
      "testModule": "sympy.functions.elementary.tests.test_piecewise",
      "testFile": "sympy/functions/elementary/tests/test_piecewise.py",
      "inCorpus": true,
-     "caseCount": 493,
+     "caseCount": 496,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 29,
-      "not-exported-api": 122,
-      "unsupported-assertion": 3
+      "not-exported-api": 122
      },
      "incompleteTests": {
       "marked-slow": 4
@@ -42419,7 +42398,7 @@
      "testModule": "sympy.functions.elementary.tests.test_trigonometric",
      "testFile": "sympy/functions/elementary/tests/test_trigonometric.py",
      "inCorpus": true,
-     "caseCount": 3035,
+     "caseCount": 3105,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -42428,7 +42407,7 @@
       "not-executed": 4,
       "not-exported-api": 42,
       "unserializable-input": 3,
-      "unsupported-assertion": 84
+      "unsupported-assertion": 14
      },
      "incompleteTests": {
       "marked-slow": 5
@@ -43274,13 +43253,12 @@
      "testModule": "sympy.functions.special.tests.test_bessel",
      "testFile": "sympy/functions/special/tests/test_bessel.py",
      "inCorpus": true,
-     "caseCount": 370,
+     "caseCount": 403,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 9,
-      "not-exported-api": 26,
-      "unsupported-assertion": 33
+      "not-exported-api": 26
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -43544,8 +43522,7 @@
     "publicApi": {
      "pass": false,
      "missingNames": [
-      "DiracDelta.is_simple",
-      "Heaviside.pargs"
+      "DiracDelta.is_simple"
      ],
      "pythonSpecificNames": [
       "DiracDelta.__floordiv__",
@@ -43572,7 +43549,6 @@
       "Heaviside.__floordiv__",
       "Heaviside.__rfloordiv__",
       "Heaviside.__rmod__",
-      "Heaviside.fromiter",
       "Heaviside.is_AlgebraicNumber",
       "Heaviside.is_Boolean",
       "Heaviside.is_Derivative",
@@ -43610,17 +43586,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.functions.special.tests.test_delta_functions",
      "testFile": "sympy/functions/special/tests/test_delta_functions.py",
      "inCorpus": true,
-     "caseCount": 89,
+     "caseCount": 90,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 1
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -43646,7 +43620,7 @@
   {
    "module": "sympy.functions.special.elliptic_integrals",
    "sha256": "629094fb1c93beb981c5d3bb463da93580db4b6f9b19f0af09a387a27f674aad",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "functions/special/ellipticintegrals.ts"
    ],
@@ -43763,17 +43737,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.functions.special.tests.test_elliptic_integrals",
      "testFile": "sympy/functions/special/tests/test_elliptic_integrals.py",
      "inCorpus": true,
-     "caseCount": 78,
+     "caseCount": 86,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 8
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -44399,12 +44371,11 @@
      "testModule": "sympy.functions.special.tests.test_error_functions",
      "testFile": "sympy/functions/special/tests/test_error_functions.py",
      "inCorpus": true,
-     "caseCount": 336,
+     "caseCount": 381,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 33,
-      "unsupported-assertion": 45
+      "not-exported-api": 33
      },
      "incompleteTests": {}
     },
@@ -44697,12 +44668,11 @@
      "testModule": "sympy.functions.special.tests.test_gamma_functions",
      "testFile": "sympy/functions/special/tests/test_gamma_functions.py",
      "inCorpus": true,
-     "caseCount": 306,
+     "caseCount": 335,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 28,
-      "unsupported-assertion": 29
+      "not-exported-api": 28
      },
      "incompleteTests": {}
     },
@@ -45953,13 +45923,12 @@
      "testModule": "sympy.functions.special.tests.test_hyper",
      "testFile": "sympy/functions/special/tests/test_hyper.py",
      "inCorpus": true,
-     "caseCount": 94,
+     "caseCount": 102,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 24,
-      "not-exported-api": 1,
-      "unsupported-assertion": 8
+      "not-exported-api": 1
      },
      "incompleteTests": {
       "marked-slow": 2
@@ -46711,7 +46680,7 @@
   {
    "module": "sympy.functions.special.singularity_functions",
    "sha256": "a2e9f332015088e5be7b545be72fdd092a292467a05cc7648fe1298eb3fcb735",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "integrals/transforms/delta.ts"
    ],
@@ -46759,17 +46728,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.functions.special.tests.test_singularity_functions",
      "testFile": "sympy/functions/special/tests/test_singularity_functions.py",
      "inCorpus": true,
-     "caseCount": 62,
+     "caseCount": 69,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 7
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -47188,12 +47155,11 @@
      "testModule": "sympy.functions.special.tests.test_zeta_functions",
      "testFile": "sympy/functions/special/tests/test_zeta_functions.py",
      "inCorpus": true,
-     "caseCount": 101,
+     "caseCount": 117,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 18,
-      "unsupported-assertion": 16
+      "not-exported-api": 18
      },
      "incompleteTests": {}
     },
@@ -48696,12 +48662,11 @@
      "testModule": "sympy.geometry.tests.test_entity",
      "testFile": "sympy/geometry/tests/test_entity.py",
      "inCorpus": true,
-     "caseCount": 21,
+     "caseCount": 22,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "unsupported-assertion": 10
+      "non-call-expression": 1
      },
      "incompleteTests": {}
     },
@@ -49714,13 +49679,13 @@
      "testModule": "sympy.geometry.tests.test_line",
      "testFile": "sympy/geometry/tests/test_line.py",
      "inCorpus": true,
-     "caseCount": 361,
+     "caseCount": 391,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-boolean-assertion": 1,
       "not-exported-api": 2,
-      "unsupported-assertion": 32
+      "unsupported-assertion": 2
      },
      "incompleteTests": {}
     },
@@ -49969,12 +49934,11 @@
      "testModule": "sympy.geometry.tests.test_plane",
      "testFile": "sympy/geometry/tests/test_plane.py",
      "inCorpus": true,
-     "caseCount": 127,
+     "caseCount": 135,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "unsupported-assertion": 8
+      "non-call-expression": 1
      },
      "incompleteTests": {}
     },
@@ -50098,13 +50062,12 @@
      "testModule": "sympy.geometry.tests.test_point",
      "testFile": "sympy/geometry/tests/test_point.py",
      "inCorpus": true,
-     "caseCount": 213,
+     "caseCount": 216,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-boolean-assertion": 1,
-      "stateful-iterator-input": 2,
-      "unsupported-assertion": 3
+      "stateful-iterator-input": 2
      },
      "incompleteTests": {}
     },
@@ -50498,8 +50461,7 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 18,
-      "unsupported-assertion": 1
+      "non-call-expression": 18
      },
      "incompleteTests": {}
     },
@@ -51264,13 +51226,12 @@
      "testModule": "sympy.integrals.tests.test_heurisch",
      "testFile": "sympy/integrals/tests/test_heurisch.py",
      "inCorpus": true,
-     "caseCount": 97,
+     "caseCount": 101,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 5,
-      "not-exported-api": 1,
-      "unsupported-assertion": 4
+      "not-exported-api": 1
      },
      "incompleteTests": {
       "marked-slow": 2
@@ -51354,15 +51315,14 @@
      "testModule": "sympy.integrals.tests.test_integrals",
      "testFile": "sympy/integrals/tests/test_integrals.py",
      "inCorpus": true,
-     "caseCount": 569,
+     "caseCount": 584,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "Python test class sympy.integrals.tests.test_integrals.test_diff_wrt.<locals>.Test requires Python method execution": 2,
       "marked-slow": 51,
       "not-exported-api": 15,
-      "unserializable-input": 1,
-      "unsupported-assertion": 16
+      "unserializable-input": 1
      },
      "incompleteTests": {
       "marked-slow": 11
@@ -52365,17 +52325,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.integrals.tests.test_prde",
      "testFile": "sympy/integrals/tests/test_prde.py",
      "inCorpus": true,
-     "caseCount": 16,
+     "caseCount": 53,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unserializable-input": 37
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -52559,18 +52517,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.integrals.tests.test_rde",
      "testFile": "sympy/integrals/tests/test_rde.py",
      "inCorpus": true,
-     "caseCount": 12,
+     "caseCount": 47,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unserializable-input": 33,
-      "unsupported-assertion": 2
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -52680,13 +52635,11 @@
      "testModule": "sympy.integrals.tests.test_risch",
      "testFile": "sympy/integrals/tests/test_risch.py",
      "inCorpus": true,
-     "caseCount": 36,
+     "caseCount": 169,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 31,
-      "unserializable-input": 128,
-      "unsupported-assertion": 5
+      "non-call-expression": 31
      },
      "incompleteTests": {}
     },
@@ -56453,7 +56406,7 @@
      "testModule": "sympy.logic.tests.test_boolalg",
      "testFile": "sympy/logic/tests/test_boolalg.py",
      "inCorpus": true,
-     "caseCount": 7484,
+     "caseCount": 7676,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -56462,7 +56415,7 @@
       "not-exported-api": 9,
       "stateful-iterator-input": 4,
       "unserializable-input": 9,
-      "unsupported-assertion": 352,
+      "unsupported-assertion": 4,
       "unsupported-raises": 2
      },
      "incompleteTests": {
@@ -56615,7 +56568,7 @@
      "testModule": "sympy.logic.tests.test_inference",
      "testFile": "sympy/logic/tests/test_inference.py",
      "inCorpus": true,
-     "caseCount": 103,
+     "caseCount": 120,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -56623,7 +56576,7 @@
       "not-executed": 1,
       "not-exported-api": 10,
       "stateful-iterator-input": 17,
-      "unsupported-assertion": 19,
+      "unsupported-assertion": 2,
       "upstream-skip": 6
      },
      "incompleteTests": {
@@ -61549,14 +61502,14 @@
      "testModule": "sympy.matrices.expressions.tests.test_matexpr",
      "testFile": "sympy/matrices/expressions/tests/test_matexpr.py",
      "inCorpus": true,
-     "caseCount": 192,
+     "caseCount": 195,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 12,
       "not-exported-api": 2,
       "unserializable-input": 2,
-      "unsupported-assertion": 4
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -61983,11 +61936,11 @@
      "testModule": "sympy.matrices.expressions.tests.test_sets",
      "testFile": "sympy/matrices/expressions/tests/test_sets.py",
      "inCorpus": true,
-     "caseCount": 11,
+     "caseCount": 14,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "unsupported-assertion": 4
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -62882,14 +62835,13 @@
      "testModule": "sympy.matrices.tests.test_immutable",
      "testFile": "sympy/matrices/tests/test_immutable.py",
      "inCorpus": true,
-     "caseCount": 27,
+     "caseCount": 39,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 2,
       "not-exported-api": 8,
       "stateful-iterator-input": 1,
-      "unsupported-assertion": 12,
       "unsupported-raises": 2
      },
      "incompleteTests": {}
@@ -63691,18 +63643,22 @@
      "testModule": "sympy.matrices.tests.test_matrices",
      "testFile": "sympy/matrices/tests/test_matrices.py",
      "inCorpus": true,
-     "caseCount": 878,
+     "caseCount": 893,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.matrices.tests.test_matrices.ReductionsOnlyMatrix requires Python method execution": 85,
+      "Python test class sympy.matrices.tests.test_matrices.SubspaceOnlyMatrix requires Python method execution": 11,
+      "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index1 requires Python method execution": 2,
+      "Python test class sympy.matrices.tests.test_matrices.test_issue_3981.<locals>.Index2 requires Python method execution": 2,
       "marked-slow": 2,
       "non-boolean-assertion": 3,
       "non-call-expression": 50,
       "not-executed": 11,
       "not-exported-api": 42,
       "stateful-iterator-input": 35,
-      "unserializable-input": 124,
-      "unsupported-assertion": 111,
+      "unserializable-input": 24,
+      "unsupported-assertion": 1,
       "unsupported-raises": 1
      },
      "incompleteTests": {
@@ -63863,17 +63819,20 @@
      "testModule": "sympy.matrices.tests.test_matrixbase",
      "testFile": "sympy/matrices/tests/test_matrixbase.py",
      "inCorpus": true,
-     "caseCount": 1056,
+     "caseCount": 1071,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index1 requires Python method execution": 2,
+      "Python test class sympy.matrices.tests.test_matrixbase.test_issue_3981.<locals>.Index2 requires Python method execution": 2,
+      "Python test class sympy.matrices.tests.test_matrixbase.test_non_matmul.<locals>.foo requires Python method execution": 2,
       "marked-slow": 4,
       "non-boolean-assertion": 3,
       "non-call-expression": 50,
       "not-exported-api": 56,
       "stateful-iterator-input": 13,
-      "unserializable-input": 22,
-      "unsupported-assertion": 111,
+      "unserializable-input": 16,
+      "unsupported-assertion": 1,
       "unsupported-raises": 1
      },
      "incompleteTests": {
@@ -65576,7 +65535,7 @@
      "testModule": "sympy.ntheory.tests.test_factor_",
      "testFile": "sympy/ntheory/tests/test_factor_.py",
      "inCorpus": true,
-     "caseCount": 10676,
+     "caseCount": 10678,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -65585,8 +65544,8 @@
       "not-exported-api": 1,
       "serialization-error": 7,
       "stateful-iterator-input": 1,
-      "unserializable-input": 5,
-      "unsupported-assertion": 8
+      "unserializable-input": 7,
+      "unsupported-assertion": 4
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -65680,13 +65639,13 @@
      "testModule": "sympy.ntheory.tests.test_generate",
      "testFile": "sympy/ntheory/tests/test_generate.py",
      "inCorpus": true,
-     "caseCount": 3570,
+     "caseCount": 3572,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 1122,
       "stateful-iterator-input": 53261,
-      "unsupported-assertion": 20
+      "unsupported-assertion": 16
      },
      "incompleteTests": {}
     },
@@ -72230,12 +72189,12 @@
      "testModule": "sympy.plotting.intervalmath.tests.test_interval_membership",
      "testFile": "sympy/plotting/intervalmath/tests/test_interval_membership.py",
      "inCorpus": true,
-     "caseCount": 4,
+     "caseCount": 13,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-boolean-assertion": 1,
-      "unserializable-input": 49
+      "unserializable-input": 40
      },
      "incompleteTests": {}
     },
@@ -73042,7 +73001,7 @@
      "testModule": "sympy.plotting.tests.test_series",
      "testFile": "sympy/plotting/tests/test_series.py",
      "inCorpus": true,
-     "caseCount": 32,
+     "caseCount": 116,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -73050,7 +73009,7 @@
       "not-executed": 1,
       "not-exported-api": 218,
       "stateful-iterator-input": 8,
-      "unserializable-input": 154,
+      "unserializable-input": 60,
       "unsupported-assertion": 2
      },
      "incompleteTests": {}
@@ -75607,7 +75566,6 @@
       "IntegerRing.is_SymbolicRawDomain",
       "IntegerRing.is_ZZ",
       "IntegerRing.is_ZZ_I",
-      "Monomial.__truediv__",
       "Poly.__floordiv__",
       "Poly.__mod__",
       "Poly.__rfloordiv__",
@@ -76915,7 +76873,7 @@
      "testModule": "sympy.polys.agca.tests.test_modules",
      "testFile": "sympy/polys/agca/tests/test_modules.py",
      "inCorpus": true,
-     "caseCount": 146,
+     "caseCount": 154,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -76923,8 +76881,8 @@
       "not-exported-api": 24,
       "stateful-iterator-input": 4,
       "test-exception:AttributeError": 26,
-      "unserializable-input": 6,
-      "unsupported-assertion": 8
+      "unserializable-input": 4,
+      "unsupported-assertion": 2
      },
      "incompleteTests": {
       "test-exception:AttributeError": 2
@@ -77593,12 +77551,11 @@
      "testModule": "sympy.polys.tests.test_constructor",
      "testFile": "sympy/polys/tests/test_constructor.py",
      "inCorpus": true,
-     "caseCount": 59,
+     "caseCount": 63,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "marked-tooslow": 1,
-      "unserializable-input": 4
+      "marked-tooslow": 1
      },
      "incompleteTests": {
       "marked-tooslow": 1
@@ -77975,12 +77932,11 @@
      "testModule": "sympy.polys.tests.test_dispersion",
      "testFile": "sympy/polys/tests/test_dispersion.py",
      "inCorpus": true,
-     "caseCount": 9,
+     "caseCount": 10,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 22,
-      "unsupported-assertion": 1
+      "not-exported-api": 22
      },
      "incompleteTests": {}
     },
@@ -81836,7 +81792,6 @@
       "PolynomialRingBase.pow",
       "PolynomialRingBase.real",
       "PolynomialRingBase.rep",
-      "PolynomialRingBase.revert",
       "PolynomialRingBase.sqrt",
       "PolynomialRingBase.sum",
       "PolynomialRingBase.tp",
@@ -82130,18 +82085,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.polys.domains.tests.test_polynomialring",
      "testFile": "sympy/polys/domains/tests/test_polynomialring.py",
      "inCorpus": true,
-     "caseCount": 22,
+     "caseCount": 43,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unserializable-input": 16,
-      "unsupported-assertion": 5
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -82389,11 +82341,11 @@
      "testModule": "sympy.polys.domains.tests.test_quotientring",
      "testFile": "sympy/polys/domains/tests/test_quotientring.py",
      "inCorpus": true,
-     "caseCount": 9,
+     "caseCount": 10,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "unserializable-input": 13
+      "unserializable-input": 12
      },
      "incompleteTests": {}
     },
@@ -84191,14 +84143,14 @@
      "testModule": "sympy.polys.matrices.tests.test_domainmatrix",
      "testFile": "sympy/polys/matrices/tests/test_domainmatrix.py",
      "inCorpus": true,
-     "caseCount": 409,
+     "caseCount": 428,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 1,
       "not-exported-api": 6,
       "test-exception:TypeError": 2,
-      "unsupported-assertion": 21,
+      "unsupported-assertion": 2,
       "unsupported-raises": 1
      },
      "incompleteTests": {
@@ -84360,8 +84312,7 @@
      "disallowedOmissions": {
       "non-call-expression": 1,
       "not-exported-api": 3,
-      "unserializable-input": 1,
-      "unsupported-assertion": 1
+      "unserializable-input": 1
      },
      "incompleteTests": {}
     },
@@ -84939,9 +84890,7 @@
       "MonomialOps.pow",
       "term_div"
      ],
-     "pythonSpecificNames": [
-      "Monomial.__truediv__"
-     ],
+     "pythonSpecificNames": [],
      "internalNames": [],
      "unresolvedBases": []
     },
@@ -84964,13 +84913,12 @@
      "testModule": "sympy.polys.tests.test_monomials",
      "testFile": "sympy/polys/tests/test_monomials.py",
      "inCorpus": true,
-     "caseCount": 18,
+     "caseCount": 60,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 9,
-      "stateful-iterator-input": 91,
-      "unserializable-input": 42
+      "stateful-iterator-input": 91
      },
      "incompleteTests": {}
     },
@@ -86595,14 +86543,14 @@
      "testModule": "sympy.polys.tests.test_polyclasses",
      "testFile": "sympy/polys/tests/test_polyclasses.py",
      "inCorpus": true,
-     "caseCount": 171,
+     "caseCount": 244,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 3,
       "not-exported-api": 9,
       "stateful-iterator-input": 1,
-      "unserializable-input": 77
+      "unserializable-input": 4
      },
      "incompleteTests": {}
     },
@@ -87135,17 +87083,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.polys.tests.test_polyfuncs",
      "testFile": "sympy/polys/tests/test_polyfuncs.py",
      "inCorpus": true,
-     "caseCount": 46,
+     "caseCount": 49,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 3
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -87557,12 +87503,11 @@
      "testModule": "sympy.polys.tests.test_polyoptions",
      "testFile": "sympy/polys/tests/test_polyoptions.py",
      "inCorpus": true,
-     "caseCount": 9,
+     "caseCount": 159,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 23,
-      "unserializable-input": 150
+      "non-call-expression": 23
      },
      "incompleteTests": {}
     },
@@ -87748,7 +87693,7 @@
      "testModule": "sympy.polys.tests.test_polyroots",
      "testFile": "sympy/polys/tests/test_polyroots.py",
      "inCorpus": true,
-     "caseCount": 189,
+     "caseCount": 196,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -87756,8 +87701,7 @@
       "non-call-expression": 1,
       "not-exported-api": 19,
       "stateful-iterator-input": 20,
-      "unserializable-input": 1,
-      "unsupported-assertion": 11
+      "unserializable-input": 1
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -88217,7 +88161,7 @@
      "testModule": "sympy.polys.tests.test_polytools",
      "testFile": "sympy/polys/tests/test_polytools.py",
      "inCorpus": true,
-     "caseCount": 1705,
+     "caseCount": 1732,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -88226,8 +88170,7 @@
       "non-call-expression": 7,
       "not-exported-api": 12,
       "stateful-iterator-input": 10,
-      "unserializable-input": 31,
-      "unsupported-assertion": 27
+      "unserializable-input": 31
      },
      "incompleteTests": {
       "marked-tooslow": 1
@@ -89422,15 +89365,14 @@
      "testModule": "sympy.polys.tests.test_rootoftools",
      "testFile": "sympy/polys/tests/test_rootoftools.py",
      "inCorpus": true,
-     "caseCount": 148,
+     "caseCount": 159,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 56,
       "non-call-expression": 1,
       "not-exported-api": 20,
-      "unserializable-input": 2,
-      "unsupported-assertion": 16
+      "unserializable-input": 7
      },
      "incompleteTests": {
       "marked-slow": 2
@@ -90247,8 +90189,7 @@
      "timeoutCount": 0,
      "disallowedOmissions": {
       "not-exported-api": 2,
-      "stateful-iterator-input": 8,
-      "unsupported-assertion": 6
+      "stateful-iterator-input": 8
      },
      "incompleteTests": {}
     },
@@ -90416,8 +90357,7 @@
       "not-exported-api": 1,
       "serialization-error": 4,
       "test-timeout": 2,
-      "unserializable-input": 42,
-      "unsupported-assertion": 9
+      "unserializable-input": 42
      },
      "incompleteTests": {
       "test-timeout": 1
@@ -90542,15 +90482,14 @@
      "testModule": "sympy.printing.tests.test_mathml",
      "testFile": "sympy/printing/tests/test_mathml.py",
      "inCorpus": true,
-     "caseCount": 175,
+     "caseCount": 567,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "Python test class sympy.printing.tests.test_mathml.test_print_AssocOp.<locals>.TestAssocOp requires Python method execution": 1,
       "not-executed": 4,
       "not-exported-api": 9,
-      "unserializable-input": 398,
-      "unsupported-assertion": 2
+      "unserializable-input": 6
      },
      "incompleteTests": {}
     },
@@ -90776,8 +90715,7 @@
       "serialization-error": 3,
       "stateful-iterator-input": 1,
       "test-timeout": 2,
-      "unserializable-input": 67,
-      "unsupported-assertion": 59
+      "unserializable-input": 67
      },
      "incompleteTests": {
       "test-timeout": 1
@@ -91193,8 +91131,7 @@
      "timeoutCount": 0,
      "disallowedOmissions": {
       "not-exported-api": 83,
-      "reference-exception": 1,
-      "unsupported-assertion": 4
+      "reference-exception": 1
      },
      "incompleteTests": {
       "test-exception:NameError": 1
@@ -91308,8 +91245,7 @@
       "not-executed": 5,
       "not-exported-api": 12,
       "serialization-error": 1,
-      "unserializable-input": 48,
-      "unsupported-assertion": 5
+      "unserializable-input": 48
      },
      "incompleteTests": {}
     },
@@ -92473,14 +92409,13 @@
      "testModule": "sympy.series.tests.test_formal",
      "testFile": "sympy/series/tests/test_formal.py",
      "inCorpus": true,
-     "caseCount": 133,
+     "caseCount": 134,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 29,
       "non-call-expression": 7,
-      "unserializable-input": 32,
-      "unsupported-assertion": 1
+      "unserializable-input": 32
      },
      "incompleteTests": {
       "marked-slow": 2
@@ -92814,13 +92749,12 @@
      "testModule": "sympy.series.tests.test_gruntz",
      "testFile": "sympy/series/tests/test_gruntz.py",
      "inCorpus": true,
-     "caseCount": 102,
+     "caseCount": 126,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 30,
       "not-exported-api": 31,
-      "unsupported-assertion": 24,
       "upstream-skip": 4
      },
      "incompleteTests": {
@@ -92964,13 +92898,13 @@
      "testModule": "sympy.series.tests.test_limits",
      "testFile": "sympy/series/tests/test_limits.py",
      "inCorpus": true,
-     "caseCount": 571,
+     "caseCount": 624,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "not-executed": 2,
       "stateful-iterator-input": 2,
-      "unsupported-assertion": 54
+      "unsupported-assertion": 1
      },
      "incompleteTests": {}
     },
@@ -93020,17 +92954,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.series.tests.test_limitseq",
      "testFile": "sympy/series/tests/test_limitseq.py",
      "inCorpus": true,
-     "caseCount": 52,
+     "caseCount": 53,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 1
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -93105,12 +93037,11 @@
      "testModule": "sympy.series.tests.test_order",
      "testFile": "sympy/series/tests/test_order.py",
      "inCorpus": true,
-     "caseCount": 257,
+     "caseCount": 261,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 2,
-      "unsupported-assertion": 4
+      "not-exported-api": 2
      },
      "incompleteTests": {}
     },
@@ -93510,13 +93441,12 @@
      "testModule": "sympy.series.tests.test_sequences",
      "testFile": "sympy/series/tests/test_sequences.py",
      "inCorpus": true,
-     "caseCount": 111,
+     "caseCount": 114,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 12,
-      "unserializable-input": 2,
-      "unsupported-assertion": 3
+      "unserializable-input": 2
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -94610,11 +94540,11 @@
      "testModule": "sympy.sets.tests.test_conditionset",
      "testFile": "sympy/sets/tests/test_conditionset.py",
      "inCorpus": true,
-     "caseCount": 77,
+     "caseCount": 91,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "unsupported-assertion": 16
+      "unsupported-assertion": 2
      },
      "incompleteTests": {}
     },
@@ -94684,17 +94614,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.sets.tests.test_contains",
      "testFile": "sympy/sets/tests/test_contains.py",
      "inCorpus": true,
-     "caseCount": 14,
+     "caseCount": 16,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 2
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -95532,7 +95460,7 @@
      "testModule": "sympy.sets.tests.test_fancysets",
      "testFile": "sympy/sets/tests/test_fancysets.py",
      "inCorpus": true,
-     "caseCount": 769,
+     "caseCount": 856,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -95540,7 +95468,7 @@
       "not-exported-api": 11,
       "stateful-iterator-input": 9,
       "unserializable-input": 7,
-      "unsupported-assertion": 95
+      "unsupported-assertion": 8
      },
      "incompleteTests": {}
     },
@@ -96457,12 +96385,11 @@
      "testModule": "sympy.sets.tests.test_powerset",
      "testFile": "sympy/sets/tests/test_powerset.py",
      "inCorpus": true,
-     "caseCount": 52,
+     "caseCount": 88,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "stateful-iterator-input": 12,
-      "unsupported-assertion": 36
+      "stateful-iterator-input": 12
      },
      "incompleteTests": {}
     },
@@ -97237,7 +97164,7 @@
      "testModule": "sympy.sets.tests.test_sets",
      "testFile": "sympy/sets/tests/test_sets.py",
      "inCorpus": true,
-     "caseCount": 758,
+     "caseCount": 871,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -97247,7 +97174,7 @@
       "not-exported-api": 776,
       "stateful-iterator-input": 17,
       "unserializable-input": 14,
-      "unsupported-assertion": 138
+      "unsupported-assertion": 24
      },
      "incompleteTests": {}
     },
@@ -97787,13 +97714,12 @@
      "testModule": "sympy.simplify.tests.test_fu",
      "testFile": "sympy/simplify/tests/test_fu.py",
      "inCorpus": true,
-     "caseCount": 191,
+     "caseCount": 192,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 32,
-      "not-exported-api": 2,
-      "unsupported-assertion": 1
+      "not-exported-api": 2
      },
      "incompleteTests": {}
     },
@@ -98123,14 +98049,13 @@
      "testModule": "sympy.simplify.tests.test_hyperexpand",
      "testFile": "sympy/simplify/tests/test_hyperexpand.py",
      "inCorpus": true,
-     "caseCount": 66,
+     "caseCount": 68,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 102,
       "marked-tooslow": 1,
-      "not-exported-api": 71,
-      "unsupported-assertion": 2
+      "not-exported-api": 71
      },
      "incompleteTests": {
       "marked-slow": 13,
@@ -98302,17 +98227,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.simplify.tests.test_radsimp",
      "testFile": "sympy/simplify/tests/test_radsimp.py",
      "inCorpus": true,
-     "caseCount": 162,
+     "caseCount": 164,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 2
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {
@@ -98372,12 +98295,11 @@
      "testModule": "sympy.simplify.tests.test_ratsimp",
      "testFile": "sympy/simplify/tests/test_ratsimp.py",
      "inCorpus": true,
-     "caseCount": 13,
+     "caseCount": 14,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 4,
-      "unsupported-assertion": 1
+      "non-call-expression": 4
      },
      "incompleteTests": {}
     },
@@ -98438,17 +98360,17 @@
      "testModule": "sympy.simplify.tests.test_simplify",
      "testFile": "sympy/simplify/tests/test_simplify.py",
      "inCorpus": true,
-     "caseCount": 379,
+     "caseCount": 385,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.simplify.tests.test_simplify.test_polymorphism.<locals>.A requires Python method execution": 1,
       "marked-slow": 1,
       "non-boolean-assertion": 1,
       "non-call-expression": 2,
       "serialization-error": 1,
       "stateful-iterator-input": 1,
-      "unserializable-input": 1,
-      "unsupported-assertion": 11
+      "unsupported-assertion": 5
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -98629,14 +98551,13 @@
      "testModule": "sympy.simplify.tests.test_trigsimp",
      "testFile": "sympy/simplify/tests/test_trigsimp.py",
      "inCorpus": true,
-     "caseCount": 224,
+     "caseCount": 229,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 2,
       "not-exported-api": 4,
-      "stateful-iterator-input": 3,
-      "unsupported-assertion": 5
+      "stateful-iterator-input": 3
      },
      "incompleteTests": {}
     },
@@ -99162,12 +99083,11 @@
      "testModule": "sympy.solvers.tests.test_inequalities",
      "testFile": "sympy/solvers/tests/test_inequalities.py",
      "inCorpus": true,
-     "caseCount": 154,
+     "caseCount": 158,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "non-call-expression": 1,
-      "unsupported-assertion": 4
+      "non-call-expression": 1
      },
      "incompleteTests": {}
     },
@@ -99494,8 +99414,7 @@
       "marked-skip": 1,
       "marked-slow": 58,
       "non-call-expression": 1,
-      "not-exported-api": 7,
-      "unsupported-assertion": 3
+      "not-exported-api": 7
      },
      "incompleteTests": {
       "marked-skip": 1,
@@ -99897,8 +99816,7 @@
      "disallowedOmissions": {
       "marked-slow": 17,
       "non-boolean-assertion": 1,
-      "not-exported-api": 6,
-      "unsupported-assertion": 4
+      "not-exported-api": 6
      },
      "incompleteTests": {
       "marked-slow": 25
@@ -100245,12 +100163,11 @@
      "testModule": "sympy.solvers.tests.test_recurr",
      "testFile": "sympy/solvers/tests/test_recurr.py",
      "inCorpus": true,
-     "caseCount": 127,
+     "caseCount": 131,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "marked-slow": 1,
-      "unsupported-assertion": 4
+      "marked-slow": 1
      },
      "incompleteTests": {
       "marked-slow": 1
@@ -100373,7 +100290,7 @@
      "testModule": "sympy.solvers.tests.test_solvers",
      "testFile": "sympy/solvers/tests/test_solvers.py",
      "inCorpus": true,
-     "caseCount": 474,
+     "caseCount": 491,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -100384,8 +100301,7 @@
       "not-executed": 1,
       "not-exported-api": 69,
       "stateful-iterator-input": 10,
-      "unserializable-input": 2,
-      "unsupported-assertion": 17
+      "unserializable-input": 2
      },
      "incompleteTests": {
       "marked-skip": 1,
@@ -100454,7 +100370,7 @@
      "testModule": "sympy.solvers.tests.test_solveset",
      "testFile": "sympy/solvers/tests/test_solveset.py",
      "inCorpus": true,
-     "caseCount": 601,
+     "caseCount": 638,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -100466,7 +100382,6 @@
       "stateful-iterator-input": 15,
       "test-timeout": 11,
       "unserializable-input": 2,
-      "unsupported-assertion": 37,
       "upstream-skip": 2
      },
      "incompleteTests": {
@@ -104206,12 +104121,11 @@
      "testModule": "sympy.stats.tests.test_joint_rv",
      "testFile": "sympy/stats/tests/test_joint_rv.py",
      "inCorpus": true,
-     "caseCount": 68,
+     "caseCount": 69,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-slow": 3,
-      "unsupported-assertion": 1,
       "upstream-skip": 2
      },
      "incompleteTests": {
@@ -105446,12 +105360,11 @@
      "testModule": "sympy.stats.tests.test_rv",
      "testFile": "sympy/stats/tests/test_rv.py",
      "inCorpus": true,
-     "caseCount": 109,
+     "caseCount": 110,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 4,
-      "unsupported-assertion": 1
+      "not-exported-api": 4
      },
      "incompleteTests": {}
     },
@@ -105749,15 +105662,14 @@
      "testModule": "sympy.stats.tests.test_stochastic_process",
      "testFile": "sympy/stats/tests/test_stochastic_process.py",
      "inCorpus": true,
-     "caseCount": 299,
+     "caseCount": 304,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 5,
       "not-executed": 1,
       "not-exported-api": 1,
-      "stateful-iterator-input": 18,
-      "unsupported-assertion": 5
+      "stateful-iterator-input": 18
      },
      "incompleteTests": {}
     },
@@ -106704,8 +106616,7 @@
      "disallowedOmissions": {
       "non-call-expression": 2,
       "not-exported-api": 8,
-      "stateful-iterator-input": 12,
-      "unsupported-assertion": 3
+      "stateful-iterator-input": 12
      },
      "incompleteTests": {}
     },
@@ -106879,8 +106790,7 @@
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 1,
-      "not-exported-api": 21,
-      "unsupported-assertion": 3
+      "not-exported-api": 21
      },
      "incompleteTests": {}
     },
@@ -108527,12 +108437,12 @@
      "testModule": "sympy.tensor.array.expressions.tests.test_array_expressions",
      "testFile": "sympy/tensor/array/expressions/tests/test_array_expressions.py",
      "inCorpus": true,
-     "caseCount": 110,
+     "caseCount": 119,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 3,
-      "unserializable-input": 19
+      "unserializable-input": 10
      },
      "incompleteTests": {}
     },
@@ -109705,13 +109615,12 @@
      "testModule": "sympy.tensor.tests.test_indexed",
      "testFile": "sympy/tensor/tests/test_indexed.py",
      "inCorpus": true,
-     "caseCount": 213,
+     "caseCount": 222,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "not-exported-api": 3,
-      "stateful-iterator-input": 1,
-      "unsupported-assertion": 9
+      "stateful-iterator-input": 1
      },
      "incompleteTests": {}
     },
@@ -110175,15 +110084,14 @@
      "testModule": "sympy.tensor.tests.test_tensor",
      "testFile": "sympy/tensor/tests/test_tensor.py",
      "inCorpus": true,
-     "caseCount": 680,
+     "caseCount": 795,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-boolean-assertion": 1,
       "non-call-expression": 33,
       "not-exported-api": 59,
-      "unserializable-input": 116,
-      "unsupported-assertion": 5
+      "unserializable-input": 6
      },
      "incompleteTests": {}
     },
@@ -111199,9 +111107,10 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution": 4,
+      "Python test class sympy.utilities.tests.test_decorator.test_memoize_property.<locals>.TestMemoize requires Python method execution": 1,
       "non-call-expression": 2,
-      "not-exported-api": 12,
-      "unserializable-input": 3
+      "not-exported-api": 10
      },
      "incompleteTests": {}
     },
@@ -111366,15 +111275,21 @@
      "testModule": "sympy.utilities.tests.test_iterables",
      "testFile": "sympy/utilities/tests/test_iterables.py",
      "inCorpus": true,
-     "caseCount": 252,
+     "caseCount": 253,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.utilities.tests.test_iterables.test_flatten.<locals>.MyOp requires Python method execution": 2,
+      "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test1 requires Python method execution": 1,
+      "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test2 requires Python method execution": 1,
+      "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test3 requires Python method execution": 1,
+      "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test4 requires Python method execution": 1,
+      "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test5 requires Python method execution": 1,
+      "Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution": 1,
       "non-call-expression": 137,
       "not-exported-api": 6,
-      "stateful-iterator-input": 80,
-      "unserializable-input": 11,
-      "unsupported-assertion": 129,
+      "stateful-iterator-input": 208,
+      "unserializable-input": 3,
       "unsupported-raises": 2
      },
      "incompleteTests": {}
@@ -111494,11 +111409,12 @@
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
+      "Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution": 1,
       "non-call-expression": 42,
       "not-executed": 4,
       "not-exported-api": 137,
-      "unserializable-input": 1,
-      "unsupported-assertion": 42
+      "unserializable-input": 29,
+      "unsupported-assertion": 8
      },
      "incompleteTests": {}
     },
@@ -111675,8 +111591,7 @@
      "disallowedOmissions": {
       "non-call-expression": 1,
       "not-executed": 2,
-      "stateful-iterator-input": 2,
-      "unsupported-assertion": 1
+      "stateful-iterator-input": 2
      },
      "incompleteTests": {}
     },
@@ -113138,7 +113053,7 @@
   {
    "module": "sympy.vector.functions",
    "sha256": "ae6101695d17a592e408f7091688c74bd08d1e2ad5e79bf9b03c0da933f0a863",
-   "status": "partial",
+   "status": "complete",
    "sources": [
     "vector/functions.ts"
    ],
@@ -113161,17 +113076,15 @@
      "notSelected": false
     },
     "unitTests": {
-     "pass": false,
+     "pass": true,
      "applicable": true,
      "testModule": "sympy.vector.tests.test_functions",
      "testFile": "sympy/vector/tests/test_functions.py",
      "inCorpus": true,
-     "caseCount": 97,
+     "caseCount": 98,
      "gapCount": 0,
      "timeoutCount": 0,
-     "disallowedOmissions": {
-      "unsupported-assertion": 1
-     },
+     "disallowedOmissions": {},
      "incompleteTests": {}
     },
     "limitations": {

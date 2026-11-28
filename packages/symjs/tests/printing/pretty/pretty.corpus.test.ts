@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../../src/diffgeom';
-import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, Gradient, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Morphism, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpr, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fourierSeries, fps, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, symbols, sympifyMatrix } from '../../../src';
+import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fourierSeries, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, symbols, sympifyMatrix, xreplace } from '../../../src';
 import { at, text } from '../../sympy-str';
 
 describe("sympy/printing/pretty/tests/test_pretty.py", () => {
@@ -790,18 +790,30 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(Cycle(1, 2)) == '(1 2)'
-  //   => (1 2)
-  it.todo("test_pretty_Cycle:396");
-  // the arguments do not type-check against the public API
-  //   assert pretty(Cycle(2)) == '(2)'
-  //   => (2)
-  it.todo("test_pretty_Cycle:397");
-  // the arguments do not type-check against the public API
-  //   assert pretty(Cycle(1, 3)(4, 5)) == '(1 3)(4 5)'
-  //   => (1 3)(4 5)
-  it.todo("test_pretty_Cycle:398");
+  it("test_pretty_Cycle:396", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Cycle().call(1, 2), { useUnicode: false, wrapLine: false }))).toBe('(1 2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Cycle:397", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Cycle().call(2), { useUnicode: false, wrapLine: false }))).toBe('(2)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Cycle:398", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Cycle().call(1, 3).call(4, 5), { useUnicode: false, wrapLine: false }))).toBe('(1 3)(4 5)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_Permutation:405", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1734,40 +1746,60 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(x**2 + x + 1, order='lex') == \
-  //   """\
-  //    2        \n\
-  //   x  + x + 1\
-  //   """
-  //   =>  2        
-  //   x  + x + 1
-  it.todo("test_pretty_ordering:1088");
-  // the arguments do not type-check against the public API
-  //   assert pretty(x**2 + x + 1, order='rev-lex') == \
-  //   """\
-  //            2\n\
-  //   1 + x + x \
-  //   """
-  //   =>          2
-  //   1 + x + x 
-  it.todo("test_pretty_ordering:1093");
-  // the arguments do not type-check against the public API
-  //   assert pretty(1 - x, order='lex') == '-x + 1'
-  //   => -x + 1
-  it.todo("test_pretty_ordering:1098");
-  // the arguments do not type-check against the public API
-  //   assert pretty(1 - x, order='rev-lex') == '1 - x'
-  //   => 1 - x
-  it.todo("test_pretty_ordering:1099");
-  // the arguments do not type-check against the public API
-  //   assert pretty(1 - 2*x, order='lex') == '-2*x + 1'
-  //   => -2*x + 1
-  it.todo("test_pretty_ordering:1101");
-  // the arguments do not type-check against the public API
-  //   assert pretty(1 - 2*x, order='rev-lex') == '1 - 2*x'
-  //   => 1 - 2*x
-  it.todo("test_pretty_ordering:1102");
+  it("test_pretty_ordering:1088", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([rational(1), x, new Pow(x, rational(2))]), { order: 'lex', useUnicode: false, wrapLine: false }))).toBe(' 2        \nx  + x + 1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1093", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([rational(1), x, new Pow(x, rational(2))]), { order: 'rev-lex', useUnicode: false, wrapLine: false }))).toBe('         2\n1 + x + x ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1098", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([rational(1), new Mul([rational(-1), x])]), { order: 'lex', useUnicode: false, wrapLine: false }))).toBe('-x + 1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1099", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([rational(1), new Mul([rational(-1), x])]), { order: 'rev-lex', useUnicode: false, wrapLine: false }))).toBe('1 - x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1101", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([rational(1), new Mul([rational(-2), x])]), { order: 'lex', useUnicode: false, wrapLine: false }))).toBe('-2*x + 1');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1102", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([rational(1), new Mul([rational(-2), x])]), { order: 'rev-lex', useUnicode: false, wrapLine: false }))).toBe('1 - 2*x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_ordering:1105", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -1777,24 +1809,24 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(f, order='lex') == \
-  //   """\
-  //      4    2    3    2\n\
-  //   2*x  - x  + y  + y \
-  //   """
-  //   =>    4    2    3    2
-  //   2*x  - x  + y  + y 
-  it.todo("test_pretty_ordering:1110");
-  // the arguments do not type-check against the public API
-  //   assert pretty(f, order='rev-lex') == \
-  //   """\
-  //    2    3    2      4\n\
-  //   y  + y  - x  + 2*x \
-  //   """
-  //   =>  2    3    2      4
-  //   y  + y  - x  + 2*x 
-  it.todo("test_pretty_ordering:1115");
+  it("test_pretty_ordering:1110", () => {
+    const [y, x] = symbols('y x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([new Pow(y, rational(2)), new Pow(y, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])]), { order: 'lex', useUnicode: false, wrapLine: false }))).toBe('   4    2    3    2\n2*x  - x  + y  + y ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1115", () => {
+    const [y, x] = symbols('y x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([new Pow(y, rational(2)), new Pow(y, rational(3)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(2), new Pow(x, rational(4))])]), { order: 'rev-lex', useUnicode: false, wrapLine: false }))).toBe(' 2    3    2      4\ny  + y  - x  + 2*x ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_ordering:1136", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -1813,34 +1845,42 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr, order='lex') == ascii_str
-  //   =>      3    5         
-  //       x    x      / 6\
-  //   x - -- + --- + O\x /
-  //       6    120        
-  it.todo("test_pretty_ordering:1139");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr, order='lex') == ucode_str
-  //   =>      3    5         
-  //       x    x      ⎛ 6⎞
-  //   x - ── + ─── + O⎝x ⎠
-  //       6    120        
-  it.todo("test_pretty_ordering:1140");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr, order='rev-lex') == ascii_str
-  //   =>      3    5         
-  //       x    x      / 6\
-  //   x - -- + --- + O\x /
-  //       6    120        
-  it.todo("test_pretty_ordering:1142");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr, order='rev-lex') == ucode_str
-  //   =>      3    5         
-  //       x    x      ⎛ 6⎞
-  //   x - ── + ─── + O⎝x ⎠
-  //       6    120        
-  it.todo("test_pretty_ordering:1143");
+  it("test_pretty_ordering:1139", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([x, new Mul([rational(-1, 6), new Pow(x, rational(3))]), new Mul([rational(1, 120), new Pow(x, rational(5))]), O(new Pow(x, rational(6)), x, rational(0))]), { order: 'lex', useUnicode: false, wrapLine: false }))).toBe('     3    5         \n    x    x      / 6\\\nx - -- + --- + O\\x /\n    6    120        ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1140", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([x, new Mul([rational(-1, 6), new Pow(x, rational(3))]), new Mul([rational(1, 120), new Pow(x, rational(5))]), O(new Pow(x, rational(6)), x, rational(0))]), { order: 'lex', useUnicode: true, wrapLine: false }))).toBe('     3    5         \n    x    x      \u239b 6\u239e\nx - \u2500\u2500 + \u2500\u2500\u2500 + O\u239dx \u23a0\n    6    120        ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1142", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([x, new Mul([rational(-1, 6), new Pow(x, rational(3))]), new Mul([rational(1, 120), new Pow(x, rational(5))]), O(new Pow(x, rational(6)), x, rational(0))]), { order: 'rev-lex', useUnicode: false, wrapLine: false }))).toBe('     3    5         \n    x    x      / 6\\\nx - -- + --- + O\\x /\n    6    120        ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_ordering:1143", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Add([x, new Mul([rational(-1, 6), new Pow(x, rational(3))]), new Mul([rational(1, 120), new Pow(x, rational(5))]), O(new Pow(x, rational(6)), x, rational(0))]), { order: 'rev-lex', useUnicode: true, wrapLine: false }))).toBe('     3    5         \n    x    x      \u239b 6\u239e\nx - \u2500\u2500 + \u2500\u2500\u2500 + O\u239dx \u23a0\n    6    120        ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_EulerGamma:1147", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -5454,14 +5494,22 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "{Basic(), Basic(Basic())}"
-  //   => {Basic(), Basic(Basic())}
-  it.todo("test_any_object_in_sequence:4435");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "{Basic(), Basic(Basic())}"
-  //   => {Basic(), Basic(Basic())}
-  it.todo("test_any_object_in_sequence:4436");
+  it("test_any_object_in_sequence:4435", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([Basic(Basic()), Basic()]), { useUnicode: false, wrapLine: false }))).toBe('{Basic(), Basic(Basic())}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_any_object_in_sequence:4436", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([Basic(Basic()), Basic()]), { useUnicode: true, wrapLine: false }))).toBe('{Basic(), Basic(Basic())}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_any_object_in_sequence:4440", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -5526,50 +5574,42 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(s1) == \
-  //   """\
-  //    1    \n\
-  //   {-, x}
-  //    x    \
-  //   """
-  //   =>  1    
-  //   {-, x}
-  //    x    
-  it.todo("test_print_builtin_set:4459");
-  // the arguments do not type-check against the public API
-  //   assert upretty(s1) == \
-  //   """\
-  //   ⎧1   ⎫
-  //   ⎨─, x⎬
-  //   ⎩x   ⎭\
-  //   """
-  //   => ⎧1   ⎫
-  //   ⎨─, x⎬
-  //   ⎩x   ⎭
-  it.todo("test_print_builtin_set:4465");
-  // the arguments do not type-check against the public API
-  //   assert pretty(s2) == \
-  //   """\
-  //              1     \n\
-  //   frozenset({-, x})
-  //              x     \
-  //   """
-  //   =>            1     
-  //   frozenset({-, x})
-  //              x     
-  it.todo("test_print_builtin_set:4472");
-  // the arguments do not type-check against the public API
-  //   assert upretty(s2) == \
-  //   """\
-  //            ⎛⎧1   ⎫⎞
-  //   frozenset⎜⎨─, x⎬⎟
-  //            ⎝⎩x   ⎭⎠\
-  //   """
-  //   =>          ⎛⎧1   ⎫⎞
-  //   frozenset⎜⎨─, x⎬⎟
-  //            ⎝⎩x   ⎭⎠
-  it.todo("test_print_builtin_set:4478");
+  it("test_print_builtin_set:4459", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([x, new Pow(x, rational(-1))]), { useUnicode: false, wrapLine: false }))).toBe(' 1    \n{-, x}\n x    ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_print_builtin_set:4465", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([x, new Pow(x, rational(-1))]), { useUnicode: true, wrapLine: false }))).toBe('\u23a71   \u23ab\n\u23a8\u2500, x\u23ac\n\u23a9x   \u23ad');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_print_builtin_set:4472", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([x, new Pow(x, rational(-1))]), { useUnicode: false, wrapLine: false }))).toBe('           1     \nfrozenset({-, x})\n           x     ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_print_builtin_set:4478", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([x, new Pow(x, rational(-1))]), { useUnicode: true, wrapLine: false }))).toBe('         \u239b\u23a71   \u23ab\u239e\nfrozenset\u239c\u23a8\u2500, x\u23ac\u239f\n         \u239d\u23a9x   \u23ad\u23a0');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_sets:4488", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -5595,42 +5635,56 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty({x*y, x**2}) == \
-  //   """\
-  //     2      \n\
-  //   {x , x*y}\
-  //   """
-  //   =>   2      
-  //   {x , x*y}
-  it.todo("test_pretty_sets:4496");
-  // the arguments do not type-check against the public API
-  //   assert pretty(set(range(1, 6))) == "{1, 2, 3, 4, 5}"
-  //   => {1, 2, 3, 4, 5}
-  it.todo("test_pretty_sets:4501");
-  // the arguments do not type-check against the public API
-  //   assert pretty(set(range(1, 13))) == \
-  //           "{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}"
-  //   => {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}
-  it.todo("test_pretty_sets:4502");
-  // the arguments do not type-check against the public API
-  //   assert pretty(frozenset([x*y, x**2])) == \
-  //   """\
-  //               2       \n\
-  //   frozenset({x , x*y})\
-  //   """
-  //   =>             2       
-  //   frozenset({x , x*y})
-  it.todo("test_pretty_sets:4505");
-  // the arguments do not type-check against the public API
-  //   assert pretty(frozenset(range(1, 6))) == "frozenset({1, 2, 3, 4, 5})"
-  //   => frozenset({1, 2, 3, 4, 5})
-  it.todo("test_pretty_sets:4510");
-  // the arguments do not type-check against the public API
-  //   assert pretty(frozenset(range(1, 13))) == \
-  //           "frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})"
-  //   => frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})
-  it.todo("test_pretty_sets:4511");
+  it("test_pretty_sets:4496", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([new Pow(x, rational(2)), new Mul([x, y])]), { useUnicode: false, wrapLine: false }))).toBe('  2      \n{x , x*y}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_sets:4501", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([rational(1), rational(2), rational(3), rational(4), rational(5)]), { useUnicode: false, wrapLine: false }))).toBe('{1, 2, 3, 4, 5}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_sets:4502", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12)]), { useUnicode: false, wrapLine: false }))).toBe('{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_sets:4505", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([new Pow(x, rational(2)), new Mul([x, y])]), { useUnicode: false, wrapLine: false }))).toBe('            2       \nfrozenset({x , x*y})');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_sets:4510", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([rational(1), rational(2), rational(3), rational(4), rational(5)]), { useUnicode: false, wrapLine: false }))).toBe('frozenset({1, 2, 3, 4, 5})');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_sets:4511", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new Set([rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12)]), { useUnicode: false, wrapLine: false }))).toBe('frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_sets:4514", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -6615,34 +6669,60 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   => GroebnerBasis([], x, y, domain=ZZ, order=lex)
-  it.todo("test_GroebnerBasis:5117");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   => GroebnerBasis([], x, y, domain=ℤ, order=lex)
-  it.todo("test_GroebnerBasis:5118");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   =>              /[ 2                 2              ]                              \
-  //   GroebnerBasis\[x  - x - 3*y + 1, y  - 2*x + y - 1], x, y, domain=ZZ, order=grlex/
-  it.todo("test_GroebnerBasis:5134");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   =>              ⎛⎡ 2                 2              ⎤                             ⎞
-  //   GroebnerBasis⎝⎣x  - x - 3⋅y + 1, y  - 2⋅x + y - 1⎦, x, y, domain=ℤ, order=grlex⎠
-  it.todo("test_GroebnerBasis:5135");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   =>              /[       2           4      3      2           ]                            \
-  //   GroebnerBasis\[2*x - y  - y + 1, y  + 2*y  - 3*y  - 16*y + 7], x, y, domain=ZZ, order=lex/
-  it.todo("test_GroebnerBasis:5150");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   =>              ⎛⎡       2           4      3      2           ⎤                           ⎞
-  //   GroebnerBasis⎝⎣2⋅x - y  - y + 1, y  + 2⋅y  - 3⋅y  - 16⋅y + 7⎦, x, y, domain=ℤ, order=lex⎠
-  it.todo("test_GroebnerBasis:5151");
+  it("test_GroebnerBasis:5117", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new GroebnerBasis([], [x, y], 'ZZ', 'lex'), { useUnicode: false, wrapLine: false }))).toBe('GroebnerBasis([], x, y, domain=ZZ, order=lex)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GroebnerBasis:5118", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new GroebnerBasis([], [x, y], 'ZZ', 'lex'), { useUnicode: true, wrapLine: false }))).toBe('GroebnerBasis([], x, y, domain=\u2124, order=lex)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GroebnerBasis:5134", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'ZZ', 'grlex'), { useUnicode: false, wrapLine: false }))).toBe('             /[ 2                 2              ]                              \\\nGroebnerBasis\\[x  - x - 3*y + 1, y  - 2*x + y - 1], x, y, domain=ZZ, order=grlex/');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GroebnerBasis:5135", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Pow(x, rational(2)), new Mul([rational(-1), x]), new Mul([rational(-3), y])]), new Add([rational(-1), y, new Pow(y, rational(2)), new Mul([rational(-2), x])])], [x, y], 'ZZ', 'grlex'), { useUnicode: true, wrapLine: false }))).toBe('             \u239b\u23a1 2                 2              \u23a4                             \u239e\nGroebnerBasis\u239d\u23a3x  - x - 3\u22c5y + 1, y  - 2\u22c5x + y - 1\u23a6, x, y, domain=\u2124, order=grlex\u23a0');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GroebnerBasis:5150", () => {
+    const [y, x] = symbols('y x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex'), { useUnicode: false, wrapLine: false }))).toBe('             /[       2           4      3      2           ]                            \\\nGroebnerBasis\\[2*x - y  - y + 1, y  + 2*y  - 3*y  - 16*y + 7], x, y, domain=ZZ, order=lex/');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GroebnerBasis:5151", () => {
+    const [y, x] = symbols('y x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new GroebnerBasis([new Add([rational(1), new Mul([rational(-1), y]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(2), x])]), new Add([rational(7), new Pow(y, rational(4)), new Mul([rational(-16), y]), new Mul([rational(-3), new Pow(y, rational(2))]), new Mul([rational(2), new Pow(y, rational(3))])])], [x, y], 'ZZ', 'lex'), { useUnicode: true, wrapLine: false }))).toBe('             \u239b\u23a1       2           4      3      2           \u23a4                           \u239e\nGroebnerBasis\u239d\u23a32\u22c5x - y  - y + 1, y  + 2\u22c5y  - 3\u22c5y  - 16\u22c5y + 7\u23a6, x, y, domain=\u2124, order=lex\u23a0');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_UniversalSet:5155", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -6875,86 +6955,178 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "GF(23)"
-  //   => GF(23)
-  it.todo("test_pretty_Domain:5226");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℤ₂₃"
-  //   => ℤ₂₃
-  it.todo("test_pretty_Domain:5227");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "ZZ"
-  //   => ZZ
-  it.todo("test_pretty_Domain:5231");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℤ"
-  //   => ℤ
-  it.todo("test_pretty_Domain:5232");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "QQ"
-  //   => QQ
-  it.todo("test_pretty_Domain:5236");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℚ"
-  //   => ℚ
-  it.todo("test_pretty_Domain:5237");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "RR"
-  //   => RR
-  it.todo("test_pretty_Domain:5241");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℝ"
-  //   => ℝ
-  it.todo("test_pretty_Domain:5242");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "QQ[x]"
-  //   => QQ[x]
-  it.todo("test_pretty_Domain:5246");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℚ[x]"
-  //   => ℚ[x]
-  it.todo("test_pretty_Domain:5247");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "QQ[x, y]"
-  //   => QQ[x, y]
-  it.todo("test_pretty_Domain:5251");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℚ[x, y]"
-  //   => ℚ[x, y]
-  it.todo("test_pretty_Domain:5252");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "ZZ(x)"
-  //   => ZZ(x)
-  it.todo("test_pretty_Domain:5256");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℤ(x)"
-  //   => ℤ(x)
-  it.todo("test_pretty_Domain:5257");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "ZZ(x, y)"
-  //   => ZZ(x, y)
-  it.todo("test_pretty_Domain:5261");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℤ(x, y)"
-  //   => ℤ(x, y)
-  it.todo("test_pretty_Domain:5262");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "QQ[x, y, order=grlex]"
-  //   => QQ[x, y, order=grlex]
-  it.todo("test_pretty_Domain:5266");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℚ[x, y, order=grlex]"
-  //   => ℚ[x, y, order=grlex]
-  it.todo("test_pretty_Domain:5267");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "QQ[x, y, order=ilex]"
-  //   => QQ[x, y, order=ilex]
-  it.todo("test_pretty_Domain:5271");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "ℚ[x, y, order=ilex]"
-  //   => ℚ[x, y, order=ilex]
-  it.todo("test_pretty_Domain:5272");
+  it("test_pretty_Domain:5226", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(GF(23, true), { useUnicode: false, wrapLine: false }))).toBe('GF(23)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5227", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(GF(23, true), { useUnicode: true, wrapLine: false }))).toBe('\u2124\u2082\u2083');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5231", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(ZZ, { useUnicode: false, wrapLine: false }))).toBe('ZZ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5232", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(ZZ, { useUnicode: true, wrapLine: false }))).toBe('\u2124');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5236", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ, { useUnicode: false, wrapLine: false }))).toBe('QQ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5237", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ, { useUnicode: true, wrapLine: false }))).toBe('\u211a');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5241", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(RR, { useUnicode: false, wrapLine: false }))).toBe('RR');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5242", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(RR, { useUnicode: true, wrapLine: false }))).toBe('\u211d');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5246", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x), { useUnicode: false, wrapLine: false }))).toBe('QQ[x]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5247", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5251", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5252", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5256", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(ZZ.fracField(x), { useUnicode: false, wrapLine: false }))).toBe('ZZ(x)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5257", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(ZZ.fracField(x), { useUnicode: true, wrapLine: false }))).toBe('\u2124(x)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5261", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(ZZ.fracField(x, y), { useUnicode: false, wrapLine: false }))).toBe('ZZ(x, y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_pretty_Domain:5262", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(ZZ.fracField(x, y), { useUnicode: true, wrapLine: false }))).toBe('\u2124(x, y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_Domain:5266", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y, order=grlex]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_Domain:5267", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y, order=grlex]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_Domain:5271", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y, order=ilex]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it.fails("test_pretty_Domain:5272", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y, order=ilex]');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_prec:5276", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -8070,22 +8242,44 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "x/(x + y)"
-  //   => x/(x + y)
-  it.todo("test_PrettyPoly:6521");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "x/(x + y)"
-  //   => x/(x + y)
-  it.todo("test_PrettyPoly:6522");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == "x + y"
-  //   => x + y
-  it.todo("test_PrettyPoly:6525");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == "x + y"
-  //   => x + y
-  it.todo("test_PrettyPoly:6526");
+  it("test_PrettyPoly:6521", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = new FracField([x, y], QQ, 'lex');
+      expect(text(pretty(v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(new Add([x, y]))), { useUnicode: false, wrapLine: false }))).toBe('x/(x + y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyPoly:6522", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      const v1 = new FracField([x, y], QQ, 'lex');
+      expect(text(pretty(v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(new Add([x, y]))), { useUnicode: true, wrapLine: false }))).toBe('x/(x + y)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyPoly:6525", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([x, y]), [])), { useUnicode: false, wrapLine: false }))).toBe('x + y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyPoly:6526", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new PolyRing([x, y], QQ, 'lex').fromExpr(xreplace(new Add([x, y]), [])), { useUnicode: true, wrapLine: false }))).toBe('x + y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_issue_6285:6530", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -8347,7 +8541,8 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unique = new Sym('unique');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new DiagramGrid(Diagram(new Map<Morphism, SetExpr>([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), finiteSet(unique)], [NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2')]), finiteSet(unique)]]))).toPretty())).toBe('A1  A2\n      \nA3    ');
+      const v1 = NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1');
+      expect(text(new DiagramGrid(Diagram([v1, NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2')], Dict([[v1, finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2')]), finiteSet(unique)]])), {}).toPretty())).toBe('A1  A2\n      \nA3    ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -8356,107 +8551,156 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unique = new Sym('unique');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(new DiagramGrid(Diagram(new Map<Morphism, SetExpr>([[NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), finiteSet(unique)], [NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2'), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2')]), finiteSet(unique)]]))).toPretty())).toBe('A\u2081  A\u2082\n      \nA\u2083    ');
+      const v1 = NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1');
+      expect(text(new DiagramGrid(Diagram([v1, NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2')], Dict([[v1, finiteSet(unique)], [CompositeMorphism([NamedMorphism(new SymObject('A1'), new SymObject('A2'), 'f1'), NamedMorphism(new SymObject('A2'), new SymObject('A3'), 'f2')]), finiteSet(unique)]])), {}).toPretty())).toBe('A\u2081  A\u2082\n      \nA\u2083    ');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert upretty(F) == ucode_str
-  //   =>        2
-  //   ℚ[x, y] 
-  it.todo("test_PrettyModules:6714");
-  // the arguments do not type-check against the public API
-  //   assert pretty(F) == ascii_str
-  //   =>         2
-  //   QQ[x, y] 
-  it.todo("test_PrettyModules:6715");
-  // the arguments do not type-check against the public API
-  //   assert upretty(M) == ucode_str
-  //   => ╱        ⎡    2⎤╲
-  //   ╲[x, y], ⎣1, x ⎦╱
-  it.todo("test_PrettyModules:6728");
-  // the arguments do not type-check against the public API
-  //   assert pretty(M) == ascii_str
-  //   =>               2  
-  //   <[x, y], [1, x ]>
-  it.todo("test_PrettyModules:6729");
-  // the arguments do not type-check against the public API
-  //   assert upretty(I) == ucode_str
-  //   => ╱ 2   ╲
-  //   ╲x , y╱
-  it.todo("test_PrettyModules:6745");
-  // the arguments do not type-check against the public API
-  //   assert pretty(I) == ascii_str
-  //   =>   2    
-  //   <x , y>
-  it.todo("test_PrettyModules:6746");
-  // the arguments do not type-check against the public API
-  //   assert upretty(Q) == ucode_str
-  //   =>            2     
-  //       ℚ[x, y]      
-  //   ─────────────────
-  //   ╱        ⎡    2⎤╲
-  //   ╲[x, y], ⎣1, x ⎦╱
-  it.todo("test_PrettyModules:6768");
-  // the arguments do not type-check against the public API
-  //   assert pretty(Q) == ascii_str
-  //   =>             2    
-  //       QQ[x, y]     
-  //   -----------------
-  //                 2  
-  //   <[x, y], [1, x ]>
-  it.todo("test_PrettyModules:6769");
-  // the arguments do not type-check against the public API
-  //   assert upretty(R) == ucode_str
-  //   =>   ℚ[x]  
-  //   ────────
-  //   ╱ 2    ╲
-  //   ╲x  + 1╱
-  it.todo("test_QuotientRing:6807");
-  // the arguments do not type-check against the public API
-  //   assert pretty(R) == ascii_str
-  //   =>  QQ[x]  
-  //   --------
-  //     2     
-  //   <x  + 1>
-  it.todo("test_QuotientRing:6808");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   =>           1         1
-  //   [0] : ℚ[x]  ──> ℚ[x] 
-  it.todo("test_Homomorphism:6845");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   =>            1          1
-  //   [0] : QQ[x]  --> QQ[x] 
-  it.todo("test_Homomorphism:6846");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   => ⎡0  0⎤       2         2
-  //   ⎢    ⎥ : ℚ[x]  ──> ℚ[x] 
-  //   ⎣0  0⎦                  
-  it.todo("test_Homomorphism:6864");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   => [0  0]        2          2
-  //   [    ] : QQ[x]  --> QQ[x] 
-  //   [0  0]                    
-  it.todo("test_Homomorphism:6865");
-  // the arguments do not type-check against the public API
-  //   assert upretty(expr) == ucode_str
-  //   =>                     1
-  //             1     ℚ[x] 
-  //   [0] : ℚ[x]  ──> ─────
-  //                   <[x]>
-  it.todo("test_Homomorphism:6885");
-  // the arguments do not type-check against the public API
-  //   assert pretty(expr) == ascii_str
-  //   =>                       1
-  //              1     QQ[x] 
-  //   [0] : QQ[x]  --> ------
-  //                    <[x]> 
-  it.todo("test_Homomorphism:6886");
+  it("test_PrettyModules:6714", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2), { useUnicode: true, wrapLine: false }))).toBe('       2\n\u211a[x, y] ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6715", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2), { useUnicode: false, wrapLine: false }))).toBe('        2\nQQ[x, y] ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6728", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([x, y]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([rational(1), new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).ambient, false), { useUnicode: true, wrapLine: false }))).toBe('\u2571        \u23a1    2\u23a4\u2572\n\u2572[x, y], \u23a31, x \u23a6\u2571');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6729", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([x, y]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([rational(1), new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).ambient, false), { useUnicode: false, wrapLine: false }))).toBe('              2  \n<[x, y], [1, x ]>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6745", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new PolynomialRingBase(QQ, [x, y], 'grevlex').ideal(new Pow(x, rational(2)), y), { useUnicode: true, wrapLine: false }))).toBe('\u2571 2   \u2572\n\u2572x , y\u2571');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6746", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new PolynomialRingBase(QQ, [x, y], 'grevlex').ideal(new Pow(x, rational(2)), y), { useUnicode: false, wrapLine: false }))).toBe('  2    \n<x , y>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6768", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new QuotientModule(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([x, y]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([rational(1), new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).ambient, false)), { useUnicode: true, wrapLine: false }))).toBe('           2     \n    \u211a[x, y]      \n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2571        \u23a1    2\u23a4\u2572\n\u2572[x, y], \u23a31, x \u23a6\u2571');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_PrettyModules:6769", () => {
+    const [x, y] = symbols('x y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new QuotientModule(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2), new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([x, y]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).convert([rational(1), new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(2).ambient, false)), { useUnicode: false, wrapLine: false }))).toBe('            2    \n    QQ[x, y]     \n-----------------\n              2  \n<[x, y], [1, x ]>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_QuotientRing:6807", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new QuotientRing(new PolynomialRingBase(QQ, [x], 'grevlex'), new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Add([rational(1), new Pow(x, rational(2))]))), { useUnicode: true, wrapLine: false }))).toBe('  \u211a[x]  \n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2571 2    \u2572\n\u2572x  + 1\u2571');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_QuotientRing:6808", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(new QuotientRing(new PolynomialRingBase(QQ, [x], 'grevlex'), new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Add([rational(1), new Pow(x, rational(2))]))), { useUnicode: false, wrapLine: false }))).toBe(' QQ[x]  \n--------\n  2     \n<x  + 1>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Homomorphism:6845", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).convert([rational(0)])]), { useUnicode: true, wrapLine: false }))).toBe('          1         1\n[0] : \u211a[x]  \u2500\u2500> \u211a[x] ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Homomorphism:6846", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).convert([rational(0)])]), { useUnicode: false, wrapLine: false }))).toBe('           1          1\n[0] : QQ[x]  --> QQ[x] ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Homomorphism:6864", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(0)])]), { useUnicode: true, wrapLine: false }))).toBe('\u23a10  0\u23a4       2         2\n\u23a2    \u23a5 : \u211a[x]  \u2500\u2500> \u211a[x] \n\u23a30  0\u23a6                  ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Homomorphism:6865", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(0)])]), { useUnicode: false, wrapLine: false }))).toBe('[0  0]        2          2\n[    ] : QQ[x]  --> QQ[x] \n[0  0]                    ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Homomorphism:6885", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).convert([x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).ambient, false)), [new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).convert([x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).ambient, false)).convert([rational(0)])]), { useUnicode: true, wrapLine: false }))).toBe('                    1\n          1     \u211a[x] \n[0] : \u211a[x]  \u2500\u2500> \u2500\u2500\u2500\u2500\u2500\n                <[x]>');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Homomorphism:6886", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty(homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).convert([x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).ambient, false)), [new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).convert([x])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(1).ambient, false)).convert([rational(0)])]), { useUnicode: false, wrapLine: false }))).toBe('                      1\n           1     QQ[x] \n[0] : QQ[x]  --> ------\n                 <[x]> ');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_pretty_Add:6898", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -9034,7 +9278,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: false, wrapLine: false }))).toBe(' i\nA \n  ');
+      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: false, wrapLine: false }))).toBe(' i\nA \n  ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9043,7 +9287,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: true, wrapLine: false }))).toBe(' i\nA \n  ');
+      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: true, wrapLine: false }))).toBe(' i\nA \n  ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9052,7 +9296,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: false, wrapLine: false }))).toBe(' i_0\nA   \n    ');
+      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: false, wrapLine: false }))).toBe(' i_0\nA   \n    ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9061,7 +9305,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: true, wrapLine: false }))).toBe(' i\u2080\nA  \n   ');
+      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), { useUnicode: true, wrapLine: false }))).toBe(' i\u2080\nA  \n   ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9070,7 +9314,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: false, wrapLine: false }))).toBe('  \nA \n i');
+      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: false, wrapLine: false }))).toBe('  \nA \n i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9079,7 +9323,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: true, wrapLine: false }))).toBe('  \nA \n i');
+      expect(text(pretty(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: true, wrapLine: false }))).toBe('  \nA \n i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9088,7 +9332,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(-3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: false, wrapLine: false }))).toBe('     \n-3*A \n    i');
+      expect(text(pretty(mul(-3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: false, wrapLine: false }))).toBe('     \n-3*A \n    i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9097,7 +9341,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(-3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: true, wrapLine: false }))).toBe('     \n-3\u22c5A \n    i');
+      expect(text(pretty(mul(-3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: true, wrapLine: false }))).toBe('     \n-3\u22c5A \n    i');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9106,7 +9350,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: false, wrapLine: false }))).toBe(' i \nH  \n  j');
+      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: false, wrapLine: false }))).toBe(' i \nH  \n  j');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9115,7 +9359,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: true, wrapLine: false }))).toBe(' i \nH  \n  j');
+      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: true, wrapLine: false }))).toBe(' i \nH  \n  j');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9124,7 +9368,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: false, wrapLine: false }))).toBe(' L_0   \nH      \n    L_0');
+      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: false, wrapLine: false }))).toBe(' L_0   \nH      \n    L_0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9133,7 +9377,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: true, wrapLine: false }))).toBe(' L\u2080  \nH    \n   L\u2080');
+      expect(text(pretty(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), { useUnicode: true, wrapLine: false }))).toBe(' L\u2080  \nH    \n   L\u2080');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9142,7 +9386,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: false, wrapLine: false }))).toBe(' i     L_0  k\nH    *A   *B \n  L_0        ');
+      expect(text(pretty(mul(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: false, wrapLine: false }))).toBe(' i     L_0  k\nH    *A   *B \n  L_0        ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9151,7 +9395,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: true, wrapLine: false }))).toBe(' i    L\u2080  k\nH   \u22c5A  \u22c5B \n  L\u2080       ');
+      expect(text(pretty(mul(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: true, wrapLine: false }))).toBe(' i    L\u2080  k\nH   \u22c5A  \u22c5B \n  L\u2080       ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9160,7 +9404,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, dim_L] = symbols('x dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Add([rational(1), x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: false, wrapLine: false }))).toBe('         i\n(x + 1)*A \n          ');
+      expect(text(pretty(mul(new Add([rational(1), x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: false, wrapLine: false }))).toBe('         i\n(x + 1)*A \n          ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9169,7 +9413,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const [x, dim_L] = symbols('x dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Add([rational(1), x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: true, wrapLine: false }))).toBe('         i\n(x + 1)\u22c5A \n          ');
+      expect(text(pretty(mul(new Add([rational(1), x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: true, wrapLine: false }))).toBe('         i\n(x + 1)\u22c5A \n          ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9178,7 +9422,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new TensAdd([mul(3, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), { useUnicode: false, wrapLine: false }))).toBe('   i    i\n3*B  + A \n         ');
+      expect(text(pretty(new TensAdd([mul(3, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), { useUnicode: false, wrapLine: false }))).toBe('   i    i\n3*B  + A \n         ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9187,7 +9431,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(new TensAdd([mul(3, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), { useUnicode: true, wrapLine: false }))).toBe('   i    i\n3\u22c5B  + A \n         ');
+      expect(text(pretty(new TensAdd([mul(3, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), { useUnicode: true, wrapLine: false }))).toBe('   i    i\n3\u22c5B  + A \n         ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9196,7 +9440,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: false, wrapLine: false }))).toBe(' d / i\\\n---|A |\n  j\\  /\ndA     \n       ');
+      expect(text(pretty(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: false, wrapLine: false }))).toBe(' d / i\\\n---|A |\n  j\\  /\ndA     \n       ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9205,7 +9449,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: true, wrapLine: false }))).toBe(' \u2202 \u239b i\u239e\n\u2500\u2500\u2500\u239cA \u239f\n  j\u239d  \u23a0\n\u2202A     \n       ');
+      expect(text(pretty(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), { useUnicode: true, wrapLine: false }))).toBe(' \u2202 \u239b i\u239e\n\u2500\u2500\u2500\u239cA \u239f\n  j\u239d  \u23a0\n\u2202A     \n       ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9214,7 +9458,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe(' L_0  d / k   \\\nA   *---|H    |\n       j\\  L_0/\n     dA        \n               ');
+      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe(' L_0  d / k   \\\nA   *---|H    |\n       j\\  L_0/\n     dA        \n               ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9223,7 +9467,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe(' L\u2080  \u2202 \u239b k  \u239e\nA  \u22c5\u2500\u2500\u2500\u239cH   \u239f\n      j\u239d  L\u2080\u23a0\n    \u2202A       \n             ');
+      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe(' L\u2080  \u2202 \u239b k  \u239e\nA  \u22c5\u2500\u2500\u2500\u239cH   \u239f\n      j\u239d  L\u2080\u23a0\n    \u2202A       \n             ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9232,7 +9476,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new TensAdd([mul(3, new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe(' L_0  d /   k       k     \\\nA   *---|3*H     + B *C   |\n       j\\    L_0       L_0/\n     dA                    \n                           ');
+      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new TensAdd([mul(3, new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe(' L_0  d /   k       k     \\\nA   *---|3*H     + B *C   |\n       j\\    L_0       L_0/\n     dA                    \n                           ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9241,7 +9485,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new TensAdd([mul(3, new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe(' L\u2080  \u2202 \u239b   k      k    \u239e\nA  \u22c5\u2500\u2500\u2500\u239c3\u22c5H    + B \u22c5C  \u239f\n      j\u239d    L\u2080       L\u2080\u23a0\n    \u2202A                  \n                        ');
+      expect(text(pretty(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), PartialDerivative(new TensAdd([mul(3, new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe(' L\u2080  \u2202 \u239b   k      k    \u239e\nA  \u22c5\u2500\u2500\u2500\u239c3\u22c5H    + B \u22c5C  \u239f\n      j\u239d    L\u2080       L\u2080\u23a0\n    \u2202A                  \n                        ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9250,7 +9494,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe('/ i    i\\   d  / L_0\\\n|A  + B |*-----|C   |\n\\       /   L_0\\    /\n          dD         \n                     ');
+      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe('/ i    i\\   d  / L_0\\\n|A  + B |*-----|C   |\n\\       /   L_0\\    /\n          dD         \n                     ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9259,7 +9503,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe('\u239b i    i\u239e  \u2202  \u239b L\u2080\u239e\n\u239cA  + B \u239f\u22c5\u2500\u2500\u2500\u2500\u239cC  \u239f\n\u239d       \u23a0   L\u2080\u239d   \u23a0\n          \u2202D       \n                   ');
+      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe('\u239b i    i\u239e  \u2202  \u239b L\u2080\u239e\n\u239cA  + B \u239f\u22c5\u2500\u2500\u2500\u2500\u239cC  \u239f\n\u239d       \u23a0   L\u2080\u239d   \u23a0\n          \u2202D       \n                   ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9268,7 +9512,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe('/ L_0    L_0\\  d /    \\\n|A    + B   |*---|C   |\n\\           /   j\\ L_0/\n              dD       \n                       ');
+      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: false, wrapLine: false }))).toBe('/ L_0    L_0\\  d /    \\\n|A    + B   |*---|C   |\n\\           /   j\\ L_0/\n              dD       \n                       ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9277,7 +9521,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe('\u239b L\u2080    L\u2080\u239e  \u2202 \u239b   \u239e\n\u239cA   + B  \u239f\u22c5\u2500\u2500\u2500\u239cC  \u239f\n\u239d         \u23a0   j\u239d L\u2080\u23a0\n            \u2202D      \n                    ');
+      expect(text(pretty(mul(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), PartialDerivative(new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('D', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]))), { useUnicode: true, wrapLine: false }))).toBe('\u239b L\u2080    L\u2080\u239e  \u2202 \u239b   \u239e\n\u239cA   + B  \u239f\u22c5\u2500\u2500\u2500\u239cC  \u239f\n\u239d         \u23a0   j\u239d L\u2080\u23a0\n            \u2202D      \n                    ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9286,7 +9530,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(PartialDerivative(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: true, wrapLine: false }))).toBe('   2            \n  \u2202    \u239b       \u239e\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u239cA  + B \u239f\n       \u239d i    i\u23a0\n\u2202A  \u2202A          \n  n   j         ');
+      expect(text(pretty(PartialDerivative(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: true, wrapLine: false }))).toBe('   2            \n  \u2202    \u239b       \u239e\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u239cA  + B \u239f\n       \u239d i    i\u23a0\n\u2202A  \u2202A          \n  n   j         ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9295,7 +9539,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(PartialDerivative(mul(3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: true, wrapLine: false }))).toBe('   2         \n  \u2202    \u239b    \u239e\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u239c3\u22c5A \u239f\n       \u239d   i\u23a0\n\u2202A  \u2202A       \n  n   j      ');
+      expect(text(pretty(PartialDerivative(mul(3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), { useUnicode: true, wrapLine: false }))).toBe('   2         \n  \u2202    \u239b    \u239e\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u239c3\u22c5A \u239f\n       \u239d   i\u23a0\n\u2202A  \u2202A       \n  n   j      ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9304,7 +9548,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe(' i=1,j\nH     \n      ');
+      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe(' i=1,j\nH     \n      ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9313,7 +9557,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe(' i=1,j\nH     \n      ');
+      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe(' i=1,j\nH     \n      ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9322,7 +9566,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)], [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe(' i=1,j=1\nH       \n        ');
+      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)], [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe(' i=1,j=1\nH       \n        ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9331,7 +9575,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)], [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe(' i=1,j=1\nH       \n        ');
+      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)], [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe(' i=1,j=1\nH       \n        ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9340,7 +9584,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe('    j\nH    \n i=1 ');
+      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), rational(1)]])), { useUnicode: false, wrapLine: false }))).toBe('    j\nH    \n i=1 ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9349,7 +9593,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe('    j\nH    \n i=1 ');
+      expect(text(pretty(TensorElement(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), rational(1)]])), { useUnicode: true, wrapLine: false }))).toBe('    j\nH    \n i=1 ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -9607,10 +9851,9 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => pretty(I, { imaginaryUnit: I })).toThrow(TypeError);
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: pretty(I, imaginary_unit="kkk"))
-  //   => None
-  it.todo("test_imaginary_unit:7713");
+  it("test_imaginary_unit:7713", () => {
+    expect(() => pretty(I, { imaginaryUnit: 'kkk' })).toThrow(RangeError);
+  });
   it("test_str_special_matrices:7718", () => {
     const unicode = pprintUseUnicode(false);
     try {

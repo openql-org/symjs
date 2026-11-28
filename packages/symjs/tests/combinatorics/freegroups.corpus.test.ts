@@ -304,6 +304,26 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyMatches(new FreeGroup([x, y, z]).generators, '(x, y, z)')).toBe(true);
   });
+  it("test_free_group:26", () => {
+    const [x, y, z] = symbols('x y z');
+    const v1 = new FreeGroup([x, y, z]);
+    expect(sympyStr(v1.contains(v1.dtype([[x, 1], [z, 2]])))).toBe('True');
+  });
+  it("test_free_group:27", () => {
+    const [x, y, z] = symbols('x y z');
+    const v1 = new FreeGroup([x, y, z]);
+    expect(sympyStr(v1.contains(v1.dtype([[x, 1]])))).toBe('True');
+  });
+  it("test_free_group:28", () => {
+    const [x, y, z] = symbols('x y z');
+    const v1 = new FreeGroup([x, y, z]);
+    expect(sympyStr(v1.contains(v1.dtype([[y, 1], [z, -1]])))).toBe('True');
+  });
+  it("test_free_group:29", () => {
+    const [x, y, z] = symbols('x y z');
+    const v1 = new FreeGroup([x, y, z]);
+    expect(sympyStr(v1.contains(v1.dtype([])))).toBe('True');
+  });
   it("test_free_group:30", () => {
     const [x, y, z, a, b, c] = symbols('x y z a b c');
     expect(sympyStr(new FreeGroup([x, y, z]).contains(new FreeGroup([a, b, c]).dtype([[a, 1]])))).toBe('False');
@@ -316,6 +336,10 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
   //   assert not F == G
   //   => False
   it.todo("test_free_group:34");
+  it("test_free_group:35", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new FreeGroup([x, y, z]).order())).toBe('oo');
+  });
   it("test_free_group:36", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]).isAbelian)).toBe('False');
@@ -406,6 +430,10 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
   it("test_FreeGroupElm_methods:97", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]).dtype([]).order())).toBe('1');
+  });
+  it("test_FreeGroupElm_methods:98", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(new FreeGroup([x, y, z]).dtype([[y, 2]]).order())).toBe('oo');
   });
   it("test_FreeGroupElm_methods:99", () => {
     const [x, y, z] = symbols('x y z');

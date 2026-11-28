@@ -227,6 +227,13 @@ describe("sympy/core/tests/test_match.py", () => {
     const x = new Sym('x');
     expect(sympyStr(match(Poly.from(new Mul([I, x]), [x], { domain: 'ZZ_I', pure: false }).asExpr(), new Mul([I, new Wild('p', { exclude: [] })]), { old: false }))).toBe('{p_: x}');
   });
+  it("test_mul_noncommutative:158", () => {
+    expect(sympyStr(rational(1).equals(1))).toBe('True');
+  });
+  it("test_mul_noncommutative:159", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x.equals(x))).toBe('True');
+  });
   it("test_mul_noncommutative:160", () => {
     const A = new Sym('A', { commutative: false });
     expect(sympyStr(match(A, new Mul([new Wild('u', { exclude: [] }), new Wild('v', { exclude: [] })])))).toBe('None');
@@ -357,6 +364,11 @@ describe("sympy/core/tests/test_match.py", () => {
     const B = new Sym('B', { commutative: false });
     const A = new Sym('A', { commutative: false });
     expect(sympyStr(match(new Mul([B, A]), new Mul([new Wild('w', { exclude: [], commutative: false }), new Wild('z', { exclude: [], commutative: false })])))).toBe('{w_: B, z_: A}');
+  });
+  it("test_mul_noncommutative:190", () => {
+    const B = new Sym('B', { commutative: false });
+    const C = new Sym('C', { commutative: false });
+    expect(sympyStr(new Mul([B, C]).equals(new Mul([B, C])))).toBe('True');
   });
   it("test_mul_noncommutative:191", () => {
     const x = new Sym('x');
@@ -491,6 +503,9 @@ describe("sympy/core/tests/test_match.py", () => {
     const A = new Sym('A', { commutative: false });
     const B = new Sym('B', { commutative: false });
     expect(sympyStr(match(new Mul([x, A, B]), new Mul([new Wild('u', { exclude: [] }), new Wild('w', { exclude: [], commutative: false }), B])))).toBe('{u_: x, w_: A}');
+  });
+  it("test_mul_noncommutative:221", () => {
+    expect(sympyStr(rational(1).equals(1))).toBe('True');
   });
   it("test_mul_noncommutative:222", () => {
     const x = new Sym('x');
@@ -630,6 +645,18 @@ describe("sympy/core/tests/test_match.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(match(new Mul([x, fn('cos', [y], { evaluate: false })]), new Mul([new Wild('p', { exclude: [] }), fn('cos', [new Wild('q', { exclude: [] })], { evaluate: false })]), { old: false }), '{p_: x, q_: y}')).toBe(true);
   });
+  it("test_interface:300", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
+  });
+  it("test_interface:301", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
+  });
+  it("test_interface:302", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Add([rational(1), new Mul([x, y])]).equals(new Add([rational(1), new Mul([x, y])])))).toBe('True');
+  });
   it("test_derivative1:312", () => {
     const x = new Sym('x');
     expect(sympyStr(match(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Wild('p', { exclude: [] }), { old: false }))).toBe('{p_: Derivative(f(x), x)}');
@@ -761,6 +788,12 @@ describe("sympy/core/tests/test_match.py", () => {
   it("test_Derivative_bug1:451", () => {
     const x = new Sym('x');
     expect(sympyStr(match(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Add([new Wild('b', { exclude: [new AppliedUndef('f', [x])] }), new Mul([new Wild('a', { exclude: [new AppliedUndef('f', [x])] }), derivative(new AppliedUndef('f', [x]), [[x, 1]])])]), { old: false }))).toBe('{a_: 1, b_: 0}');
+  });
+  it("test_match_wild_wild:459", () => {
+    expect(sympyStr(new Wild('p', { exclude: [] }).equals(new Wild('p', { exclude: [] })))).toBe('True');
+  });
+  it("test_match_wild_wild:460", () => {
+    expect(sympyStr(new Wild('p', { exclude: [] }).equals(new Wild('p', { exclude: [] })))).toBe('True');
   });
   it("test_match_wild_wild:466", () => {
     expect(sympyMatches(match(new Wild('p', { exclude: [] }), new Add([new Wild('q', { exclude: [new Wild('p', { exclude: [] })] }), new Wild('r', { exclude: [] })]), { old: false }), '{q_: 0, r_: p_}')).toBe(true);

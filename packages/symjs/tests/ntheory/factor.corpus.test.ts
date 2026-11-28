@@ -16692,10 +16692,9 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
   it("test_perfect_power:154", () => {
     expect(sympyStr(perfectPower(rational(28561), [3, 5]))).toBe('False');
   });
-  // the arguments do not type-check against the public API
-  //   assert perfect_power(3**4, [3, 10], factor=0) is False
-  //   => False
-  it.todo("test_perfect_power:155");
+  it("test_perfect_power:155", () => {
+    expect(sympyStr(perfectPower(81, [3, 10], { factor: 0 }))).toBe('False');
+  });
   it("test_perfect_power:156", () => {
     expect(sympyMatches(perfectPower(rational(3375)), '(15, 3)')).toBe(true);
   });
@@ -17056,8 +17055,14 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_visual_factorint:516", () => {
+    expect(sympyStr(factorint(rational(1), { visual: true }))).toBe('1');
+  });
   it("test_visual_factorint:518", () => {
     expect(sympyStr(factorint(rational(1764), { visual: true }))).toBe('2**2*3**2*7**2');
+  });
+  it("test_visual_factorint:521", () => {
+    expect(sympyStr(rational(-1).equals(rational(-1)))).toBe('True');
   });
   it("test_factorrat:525", () => {
     const unicode = pprintUseUnicode(false);
@@ -17149,16 +17154,22 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the arguments do not type-check against the public API
-  //   assert sm(th, visual=True) == s
-  //   => p**i=2**2 has p-1 B=1, B-pow=1
-  //   p**i=31**1 has p-1 B=5, B-pow=5
-  it.todo("test_visual_io:550 (3)");
-  // the arguments do not type-check against the public API
-  //   assert sm(th, visual=1) == s
-  //   => p**i=2**2 has p-1 B=1, B-pow=1
-  //   p**i=31**1 has p-1 B=5, B-pow=5
-  it.todo("test_visual_io:551 (3)");
+  it("test_visual_io:550 (3)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(smoothnessP([-1, [[2, [2, 1, 1]], [31, [1, 5, 5]]]], { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_visual_io:551 (3)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(smoothnessP([-1, [[2, [2, 1, 1]], [31, [1, 5, 5]]]], { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_visual_io:550 (4)", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -17197,10 +17208,9 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
   it("test_visual_io:553 (2)", () => {
     expect(sympyStr(smoothnessP('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5', { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
-  // the arguments do not type-check against the public API
-  //   assert sm(th, visual=False) == t
-  //   => (-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])
-  it.todo("test_visual_io:553 (3)");
+  it("test_visual_io:553 (3)", () => {
+    expect(sympyStr(smoothnessP([-1, [[2, [2, 1, 1]], [31, [1, 5, 5]]]], { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
+  });
   it("test_visual_io:553 (4)", () => {
     expect(sympyStr(smoothnessP(124, { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });

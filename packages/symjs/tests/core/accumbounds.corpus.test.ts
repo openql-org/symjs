@@ -127,11 +127,17 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds:18", () => {
     expect(sympyStr(AccumBounds(rational(1), rational(2)).args, 't')).toBe('(1, 2)');
   });
+  it("test_AccumBounds:19", () => {
+    expect(sympyStr(asInstance(asInstance(AccumBounds(rational(1), rational(2)), AccumBoundsNode).delta, Rational))).toBe('1');
+  });
   it("test_AccumBounds:20", () => {
     expect(sympyStr(asInstance(asInstance(AccumBounds(rational(1), rational(2)), AccumBoundsNode).mid, Rational))).toBe('3/2');
   });
   it("test_AccumBounds:21", () => {
     expect(sympyStr(isReal(AccumBounds(rational(1), rational(3))))).toBe('True');
+  });
+  it("test_AccumBounds:23", () => {
+    expect(sympyStr(AccumBounds(rational(1), rational(1)))).toBe('1');
   });
   it("test_AccumBounds:25", () => {
     expect(sympyStr(AccumBounds(rational(1), rational(2)).add(rational(1)))).toBe('AccumBounds(2, 3)');
@@ -169,8 +175,17 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds:39", () => {
     expect(sympyStr(AccumBounds(S.NegativeInfinity, rational(1)).add(oo))).toBe('AccumBounds(-oo, oo)');
   });
+  it("test_AccumBounds:40", () => {
+    expect(sympyStr(AccumBounds(rational(1), oo).add(oo))).toBe('oo');
+  });
   it("test_AccumBounds:41", () => {
     expect(sympyStr(AccumBounds(rational(1), oo).sub(oo))).toBe('AccumBounds(-oo, oo)');
+  });
+  it("test_AccumBounds:42", () => {
+    expect(sympyStr(S.NegativeInfinity.sub(AccumBounds(rational(-1), oo)))).toBe('-oo');
+  });
+  it("test_AccumBounds:43", () => {
+    expect(sympyStr(AccumBounds(S.NegativeInfinity, rational(1)).sub(oo))).toBe('-oo');
   });
   it("test_AccumBounds:45", () => {
     expect(sympyStr(AccumBounds(rational(1), oo).sub(oo))).toBe('AccumBounds(-oo, oo)');
@@ -180,6 +195,9 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   });
   it("test_AccumBounds:47", () => {
     expect(sympyStr(oo.sub(AccumBounds(rational(1), oo)))).toBe('AccumBounds(-oo, oo)');
+  });
+  it("test_AccumBounds:48", () => {
+    expect(sympyStr(S.NegativeInfinity.sub(AccumBounds(rational(1), oo)))).toBe('-oo');
   });
   it("test_AccumBounds:50", () => {
     expect(sympyStr(AccumBounds(rational(1), rational(2)).div(rational(2)))).toBe('AccumBounds(1/2, 1)');
@@ -466,17 +484,44 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds_pow:191", () => {
     expect(sympyStr(AccumBounds(rational(-2), rational(0)).pow(-2))).toBe('AccumBounds(1/4, oo)');
   });
+  it("test_AccumBounds_pow:193", () => {
+    expect(sympyStr(AccumBounds(rational(1, 3), rational(1, 2)).pow(oo))).toBe('0');
+  });
+  it("test_AccumBounds_pow:194", () => {
+    expect(sympyStr(AccumBounds(rational(0), rational(1, 2)).pow(oo))).toBe('0');
+  });
   it("test_AccumBounds_pow:195", () => {
     expect(sympyStr(AccumBounds(rational(1, 2), rational(1)).pow(oo))).toBe('AccumBounds(0, oo)');
   });
   it("test_AccumBounds_pow:196", () => {
     expect(sympyStr(AccumBounds(rational(0), rational(1)).pow(oo))).toBe('AccumBounds(0, oo)');
   });
+  it("test_AccumBounds_pow:197", () => {
+    expect(sympyStr(AccumBounds(rational(2), rational(3)).pow(oo))).toBe('oo');
+  });
   it("test_AccumBounds_pow:198", () => {
     expect(sympyStr(AccumBounds(rational(1), rational(2)).pow(oo))).toBe('AccumBounds(0, oo)');
   });
   it("test_AccumBounds_pow:199", () => {
     expect(sympyStr(AccumBounds(rational(1, 2), rational(3)).pow(oo))).toBe('AccumBounds(0, oo)');
+  });
+  it("test_AccumBounds_pow:200", () => {
+    expect(sympyStr(AccumBounds(rational(-1, 3), rational(-1, 4)).pow(oo))).toBe('0');
+  });
+  it("test_AccumBounds_pow:201", () => {
+    expect(sympyStr(AccumBounds(rational(-1), rational(-1, 2)).pow(oo))).toBe('nan');
+  });
+  it("test_AccumBounds_pow:202", () => {
+    expect(sympyStr(AccumBounds(rational(-3), rational(-2)).pow(oo))).toBe('zoo');
+  });
+  it("test_AccumBounds_pow:203", () => {
+    expect(sympyStr(AccumBounds(rational(-2), rational(-1)).pow(oo))).toBe('nan');
+  });
+  it("test_AccumBounds_pow:204", () => {
+    expect(sympyStr(AccumBounds(rational(-2), rational(-1, 2)).pow(oo))).toBe('nan');
+  });
+  it("test_AccumBounds_pow:205", () => {
+    expect(sympyStr(AccumBounds(rational(-1, 2), rational(1, 2)).pow(oo))).toBe('0');
   });
   it("test_AccumBounds_pow:206", () => {
     expect(sympyStr(AccumBounds(rational(-1, 2), rational(1)).pow(oo))).toBe('AccumBounds(0, oo)');
@@ -499,6 +544,9 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_AccumBounds_pow:213", () => {
     const x = new Sym('x');
     expect(sympyStr(AccumBounds(rational(1), rational(2)).pow(x))).toBe('AccumBounds(1, 2)**x');
+  });
+  it("test_AccumBounds_pow:215", () => {
+    expect(sympyStr(AccumBounds(rational(2), rational(3)).pow(S.NegativeInfinity))).toBe('0');
   });
   it("test_AccumBounds_pow:216", () => {
     expect(sympyStr(AccumBounds(rational(0), rational(2)).pow(S.NegativeInfinity))).toBe('AccumBounds(0, oo)');
@@ -717,6 +765,9 @@ describe("sympy/calculus/tests/test_accumulationbounds.py", () => {
   it("test_contains_AccumBounds:308", () => {
     const a = new Sym('a', { real: true });
     expect(() => asInstance(AccumBounds(rational(1), rational(2)), AccumBoundsNode).contains(a)).toThrow(TypeError);
+  });
+  it("test_contains_AccumBounds:309", () => {
+    expect(sympyStr(asInstance(AccumBounds(rational(-1), rational(0)), AccumBoundsNode).contains(rational(0)))).toBe('True');
   });
   it("test_contains_AccumBounds:310", () => {
     expect(() => asInstance(AccumBounds(rational(-1), rational(0)), AccumBoundsNode).contains(new Add([rational(-1), new Pow(fn('cos', [rational(1)], { evaluate: false }), rational(2)), new Pow(fn('sin', [rational(1)], { evaluate: false }), rational(2))]))).toThrow(TypeError);

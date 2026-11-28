@@ -1000,6 +1000,10 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   //   assert minlex(('bb', 'aaa', 'c', 'a'), key=len) == ('c', 'a', 'bb', 'aaa')
   //   => ('c', 'a', 'bb', 'aaa')
   it.todo("test_minlex:660");
+  it("test_ordered:664", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x.equals(x))).toBe('True');
+  });
   it("test_ordered:667", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(pyItems([x, y]))).toBe('[x, y]');
@@ -1254,10 +1258,9 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
     const v1 = ibin(2, '', { str: true });
     expect(sympyStr(pyItems([v1.next().value, v1.next().value, v1.next().value, v1.next().value]))).toBe('[\'00\', \'01\', \'10\', \'11\']');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: ibin(-.5))
-  //   => None
-  it.todo("test_ibin:850");
+  it("test_ibin:850", () => {
+    expect(() => ibin(new Float(-0.5))).toThrow(RangeError);
+  });
   it("test_ibin:851", () => {
     expect(() => ibin(2, 1)).toThrow(RangeError);
   });

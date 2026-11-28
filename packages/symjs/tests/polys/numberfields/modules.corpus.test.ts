@@ -625,10 +625,10 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(() => makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 1n).equiv(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4)), new Pow(x, rational(5)), new Pow(x, rational(6))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 0n, 0n, 0n, 0n, 0n]), 1n))).toThrow(UnificationFailed);
   });
-  // the arguments do not type-check against the public API
-  //   assert e.equiv(3.14) is False
-  //   => False
-  it.todo("test_ModuleElement_equiv:590");
+  it("test_ModuleElement_equiv:590", () => {
+    const x = new Sym('x');
+    expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 1n).equiv(new Float(3.14)))).toBe('False');
+  });
   it("test_ModuleElement_add:600", () => {
     const x = new Sym('x');
     expect(sympyStr(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), toCol([1n, 2n, 3n, 4n]), 6n).add(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), toCol([5n, 6n, 7n, 8n]), 10n)))).toBe('[10, 14, 18, 22]/15');

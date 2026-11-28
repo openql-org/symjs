@@ -504,6 +504,21 @@ describe("sympy/functions/special/tests/test_beta_functions.py", () => {
 });
 
 describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
+  it.fails("test_gamma:31", () => {
+    expect(sympyStr(fn('gamma', [nan], { evaluate: true }))).toBe('nan');
+  });
+  it("test_gamma:32", () => {
+    expect(sympyStr(fn('gamma', [oo], { evaluate: true }))).toBe('oo');
+  });
+  it("test_gamma:34", () => {
+    expect(sympyStr(fn('gamma', [rational(-100)], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_gamma:35", () => {
+    expect(sympyStr(fn('gamma', [rational(0)], { evaluate: true }))).toBe('zoo');
+  });
+  it.fails("test_gamma:36", () => {
+    expect(sympyStr(fn('gamma', [new Float(-100)], { evaluate: true }))).toBe('zoo');
+  });
   it("test_gamma:38", () => {
     expect(sympyStr(fn('gamma', [rational(1)], { evaluate: true }))).toBe('1');
   });
@@ -800,11 +815,42 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_uppergamma:236", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: -534n }, 1), new Float(1e-16)))).toBe('True');
   });
+  it("test_polygamma:240", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(fn('polygamma', [n, nan], { evaluate: true }))).toBe('nan');
+  });
+  it("test_polygamma:242", () => {
+    expect(sympyStr(fn('polygamma', [rational(0), oo], { evaluate: true }))).toBe('oo');
+  });
+  it("test_polygamma:243", () => {
+    expect(sympyStr(fn('polygamma', [rational(0), S.NegativeInfinity], { evaluate: true }))).toBe('oo');
+  });
+  it("test_polygamma:244", () => {
+    expect(equivalent(sympyStr(fn('polygamma', [rational(0), new Mul([oo, I])], { evaluate: true })), 'oo', [], { fn: 'polygamma', input: '0' })).toBe(true);
+  });
+  it("test_polygamma:245", () => {
+    expect(equivalent(sympyStr(fn('polygamma', [rational(0), new Mul([S.NegativeInfinity, I])], { evaluate: true })), 'oo', [], { fn: 'polygamma', input: '0' })).toBe(true);
+  });
   it("test_polygamma:246", () => {
     expect(sympyStr(fn('polygamma', [rational(1), oo], { evaluate: true }))).toBe('0');
   });
   it("test_polygamma:247", () => {
     expect(sympyStr(fn('polygamma', [rational(5), oo], { evaluate: true }))).toBe('0');
+  });
+  it("test_polygamma:249", () => {
+    expect(sympyStr(fn('polygamma', [rational(0), rational(-9)], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_polygamma:251", () => {
+    expect(sympyStr(fn('polygamma', [rational(0), rational(-9)], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_polygamma:252", () => {
+    expect(sympyStr(fn('polygamma', [rational(0), rational(-1)], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_polygamma:253", () => {
+    expect(sympyStr(fn('polygamma', [rational(3, 2), rational(-1)], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_polygamma:255", () => {
+    expect(sympyStr(fn('polygamma', [rational(0), rational(0)], { evaluate: true }))).toBe('zoo');
   });
   it("test_polygamma:257", () => {
     expect(sympyStr(fn('polygamma', [rational(0), rational(1)], { evaluate: true }))).toBe('-EulerGamma');
@@ -1103,10 +1149,10 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(expand(fn('polygamma', [rational(3), new Add([rational(3, 2), y, new Mul([rational(4), x])])]), { func: true }))).toBe('polygamma(3, 4*x + y + 3/2)');
   });
-  // the arguments do not type-check against the public API
-  //   assert e.expand(func=True, basic=False) == e
-  //   => polygamma(3, x + y + 3/4)
-  it.todo("test_polygamma_expand_func:408");
+  it("test_polygamma_expand_func:408", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(fn('polygamma', [rational(3), new Add([rational(3, 4), x, y])]).expand({ func: true, basic: false }))).toBe('polygamma(3, x + y + 3/4)');
+  });
   it("test_polygamma_expand_func:410", () => {
     const x = new Sym('x');
     expect(sympyStr(expand(fn('polygamma', [rational(-1), x]), { func: true }))).toBe('loggamma(x) - log(pi)/2 - log(2)/2');
@@ -1290,6 +1336,15 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const x = new Sym('x');
     expect(() => fdiff(fn('loggamma', [x]), 2)).toThrow(ArgumentIndexError);
   });
+  it("test_loggamma:531", () => {
+    expect(sympyStr(fn('loggamma', [rational(-1)], { evaluate: true }))).toBe('oo');
+  });
+  it("test_loggamma:532", () => {
+    expect(sympyStr(fn('loggamma', [rational(-2)], { evaluate: true }))).toBe('oo');
+  });
+  it("test_loggamma:533", () => {
+    expect(sympyStr(fn('loggamma', [rational(0)], { evaluate: true }))).toBe('oo');
+  });
   it("test_loggamma:534", () => {
     expect(sympyStr(fn('loggamma', [rational(1)], { evaluate: true }))).toBe('0');
   });
@@ -1306,9 +1361,31 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('loggamma', [n], { evaluate: true }))).toBe('log(gamma(n))');
   });
+  it("test_loggamma:541", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(fn('loggamma', [new Mul([rational(-1), n])], { evaluate: true }))).toBe('oo');
+  });
   it("test_loggamma:542", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(fn('loggamma', [new Mul([rational(1, 2), n])], { evaluate: true }))).toBe('log(2**(1 - n)*sqrt(pi)*gamma(n)/gamma(n/2 + 1/2))');
+  });
+  it("test_loggamma:544", () => {
+    expect(sympyStr(fn('loggamma', [oo], { evaluate: true }))).toBe('oo');
+  });
+  it("test_loggamma:545", () => {
+    expect(sympyStr(fn('loggamma', [S.NegativeInfinity], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_loggamma:546", () => {
+    expect(sympyStr(fn('loggamma', [new Mul([oo, I])], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_loggamma:547", () => {
+    expect(sympyStr(fn('loggamma', [new Mul([S.NegativeInfinity, I])], { evaluate: true }))).toBe('zoo');
+  });
+  it("test_loggamma:548", () => {
+    expect(sympyStr(fn('loggamma', [zoo], { evaluate: true }))).toBe('zoo');
+  });
+  it.fails("test_loggamma:549", () => {
+    expect(sympyStr(fn('loggamma', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_loggamma:553", () => {
     expect(sympyStr(doit(new Add([new Mul([rational(-5), fn('log', [rational(3)], { evaluate: false })]), Sum(fn('log', [new Add([rational(-2), new Mul([rational(3), new Dummy('k', {}, 1000000)])])], { evaluate: false }), [new Dummy('k', {}, 1000000), rational(1), rational(5)]), fn('loggamma', [rational(1, 3)])])))).toBe('-5*log(3) + loggamma(1/3) + log(4) + log(7) + log(10) + log(13)');
@@ -1365,6 +1442,9 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   it("test_loggamma:593", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('conjugate', [fn('loggamma', [x])], { evaluate: true }))).toBe('loggamma(conjugate(x))');
+  });
+  it("test_loggamma:594", () => {
+    expect(sympyStr(fn('conjugate', [oo], { evaluate: true }))).toBe('oo');
   });
   it("test_loggamma:595", () => {
     expect(sympyStr(fn('conjugate', [rational(0)], { evaluate: true }))).toBe('0');
@@ -1541,6 +1621,12 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(dummyEq(new Mul([new Pow(pi, new Mul([rational(1, 4), p, new Add([rational(-1), p])])), Product(fn('gamma', [new Add([rational(1, 2), new Mul([rational(-1, 2), fn('conjugate', [new Dummy('k', {}, 1000001)], { evaluate: false })]), fn('conjugate', [x], { evaluate: false })])]), [new Dummy('k', {}, 1000001), rational(1), p])]), new Mul([new Pow(pi, new Mul([rational(1, 4), p, new Add([rational(-1), p])])), Product(fn('gamma', [new Add([rational(1, 2), new Mul([rational(-1, 2), fn('conjugate', [new Dummy('_k', {}, 1000000)], { evaluate: false })]), fn('conjugate', [x], { evaluate: false })])]), [new Dummy('_k', {}, 1000000), rational(1), p])])))).toBe('True');
   });
+  it.fails("test_multigamma:694", () => {
+    expect(sympyStr(fn('multigamma', [nan, rational(1)], { evaluate: true }))).toBe('nan');
+  });
+  it("test_multigamma:695", () => {
+    expect(sympyStr(doit(oo))).toBe('oo');
+  });
   it("test_multigamma:697", () => {
     expect(sympyStr(fn('multigamma', [rational(1), rational(1)], { evaluate: true }))).toBe('1');
   });
@@ -1561,6 +1647,9 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
   });
   it("test_multigamma:705", () => {
     expect(sympyStr(fn('multigamma', [rational(2), rational(2)], { evaluate: true }))).toBe('pi/2');
+  });
+  it("test_multigamma:707", () => {
+    expect(sympyStr(fn('multigamma', [rational(1), rational(3)], { evaluate: true }))).toBe('zoo');
   });
   it("test_multigamma:708", () => {
     expect(sympyStr(fn('multigamma', [rational(2), rational(3)], { evaluate: true }))).toBe('pi**2/2');

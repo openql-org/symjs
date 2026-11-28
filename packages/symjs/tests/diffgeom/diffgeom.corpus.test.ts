@@ -5,8 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseCovarDerivativeOp, BaseScalarField, BaseVectorField, Commutator, CoordSystem, CoordinateSymbol, CovarDerivativeOp, Differential, LieDerivative, Manifold, Patch, Point, R2, R2Origin, R2P, R2R, TensorProduct, WedgeProduct, contravariantOrder, covariantOrder, intcurveDiffequ, intcurveSeries, metricToChristoffel1st, metricToChristoffel2nd, metricToRicciComponents, metricToRiemannComponents, twoformToMatrix, vectorsInBasis } from '../../src/diffgeom';
-import { Add, AppliedUndef, Array, E, Matrix, Mul, NotImplementedError, Pow, Sym, add, fn, mul, pi, pow, pprintUseUnicode, rational, rcall, symbols } from '../../src';
-import { at, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { Add, AppliedUndef, Array, E, Expr, Matrix, Mul, NotImplementedError, Pow, Sym, add, expand, fn, isReal, mul, pi, pow, pprintUseUnicode, rational, rcall, simplify, slice, symbols } from '../../src';
+import { at, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.diffgeom.diffgeom", () => {
@@ -53,44 +53,69 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
   //   simplify(c_xr(fy**2))
   //   => -2*cos(theta)*y**2/(x**2 + y**2)
   it.todo("simplify(c_xr(fy**2))");
-  // the arguments do not type-check against the public API
-  //   Car2D.dim
-  //   => 2
-  it.todo("Car2D.dim");
-  // the arguments do not type-check against the public API
-  //   Car2D.symbols
-  //   => (x, y)
-  it.todo("Car2D.symbols");
-  // the arguments do not type-check against the public API
-  //   Car2D.transformation(Pol)
-  //   => Lambda((x, y), Matrix([
-  //   [sqrt(x**2 + y**2)],
-  //   [      atan2(y, x)]]))
-  it.todo("Car2D.transformation(Pol)");
-  // the arguments do not type-check against the public API
-  //   Car2D.transform(Pol)
-  //   => Matrix([[sqrt(x**2 + y**2)], [atan2(y, x)]])
-  it.todo("Car2D.transform(Pol)");
-  // the arguments do not type-check against the public API
-  //   Car2D.transform(Pol, [1, 2])
-  //   => Matrix([[sqrt(5)], [atan(2)]])
-  it.todo("Car2D.transform(Pol, [1, 2])");
-  // the arguments do not type-check against the public API
-  //   Pol.jacobian(Car2D)
-  //   => Matrix([[cos(theta), -r*sin(theta)], [sin(theta), r*cos(theta)]])
-  it.todo("Pol.jacobian(Car2D)");
-  // the arguments do not type-check against the public API
-  //   Pol.jacobian(Car2D, [1, pi/2])
-  //   => Matrix([[0, -1], [1, 0]])
-  it.todo("Pol.jacobian(Car2D, [1, pi/2])");
-  // the arguments do not type-check against the public API
-  //   Car2D.jacobian_determinant(Pol)
-  //   => 1/sqrt(x**2 + y**2)
-  it.todo("Car2D.jacobian_determinant(Pol)");
-  // the arguments do not type-check against the public API
-  //   Car2D.jacobian_determinant(Pol, [1,0])
-  //   => 1
-  it.todo("Car2D.jacobian_determinant(Pol, [1,0])");
+  it("Car2D.dim", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).dim)).toBe('2');
+  });
+  it("Car2D.symbols", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).symbols, 't')).toBe('(x, y)');
+  });
+  it("Car2D.transformation(Pol)", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyMatches(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).transformation(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]]))), 'Lambda((x, y), Matrix([\n[sqrt(x**2 + y**2)],\n[      atan2(y, x)]]))')).toBe(true);
+  });
+  it("Car2D.transform(Pol)", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).transform(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]]))))).toBe('Matrix([[sqrt(x**2 + y**2)], [atan2(y, x)]])');
+  });
+  it("Car2D.transform(Pol, [1, 2])", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).transform(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), [rational(1), rational(2)]))).toBe('Matrix([[sqrt(5)], [atan(2)]])');
+  });
+  it("Pol.jacobian(Car2D)", () => {
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).jacobian(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]]))))).toBe('Matrix([[cos(theta), -r*sin(theta)], [sin(theta), r*cos(theta)]])');
+  });
+  it("Pol.jacobian(Car2D, [1, pi/2])", () => {
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).jacobian(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), [rational(1), mul(rational(1, 2), pi)]))).toBe('Matrix([[0, -1], [1, 0]])');
+  });
+  it("Car2D.jacobian_determinant(Pol)", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(equivalent(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).jacobianDeterminant(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])))), '1/sqrt(x**2 + y**2)', [x, y, r, theta], { fn: '.jacobian_determinant', input: 'Car2D' })).toBe(true);
+  });
+  it("Car2D.jacobian_determinant(Pol, [1,0])", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).jacobianDeterminant(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), [rational(1), rational(0)]))).toBe('1');
+  });
   it("R2_p.jacobian(R2_r)", () => {
     expect(sympyStr(R2P.jacobian(R2R))).toBe('Matrix([[cos(theta), -rho*sin(theta)], [sin(theta), rho*cos(theta)]])');
   });
@@ -112,30 +137,53 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
   it("R2_r.transformation(R2_p)", () => {
     expect(sympyMatches(R2R.transformation(R2P), 'Lambda((x, y), Matrix([\n[sqrt(x**2 + y**2)],\n[      atan2(y, x)]]))')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   x.name
-  //   => x
-  it.todo("x.name");
-  // the arguments do not type-check against the public API
-  //   x.coord_sys == Car2D
-  //   => True
-  it.todo("x.coord_sys == Car2D");
-  // the arguments do not type-check against the public API
-  //   x.index
-  //   => 0
-  it.todo("x.index");
-  // the arguments do not type-check against the public API
-  //   x.is_real
-  //   => True
-  it.todo("x.is_real");
-  // the arguments do not type-check against the public API
-  //   x.rewrite(Pol)
-  //   => r*cos(theta)
-  it.todo("x.rewrite(Pol)");
-  // the arguments do not type-check against the public API
-  //   sqrt(x**2 + y**2).rewrite(Pol).simplify()
-  //   => r
-  it.todo("sqrt(x**2 + y**2).rewrite(Pol).simplify()");
+  it("x.name", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(new CoordinateSymbol(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 0).name)).toBe('x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("x.coord_sys == Car2D", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])).equals(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]]))))).toBe('True');
+  });
+  it("x.index", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordinateSymbol(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 0).index)).toBe('0');
+  });
+  it("x.is_real", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(isReal(new CoordinateSymbol(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 0)))).toBe('True');
+  });
+  it("x.rewrite(Pol)", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(new CoordinateSymbol(new CoordSystem('Car2D', new Patch('P', new Manifold('M', 2)), [x, y], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 0).rewrite(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]]))))).toBe('r*cos(theta)');
+  });
+  it("sqrt(x**2 + y**2).rewrite(Pol).simplify()", () => {
+    const r = new Sym('r', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(simplify(pow(add(mul(pow(new CoordinateSymbol(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 0), 2), pow(fn('cos', [new CoordinateSymbol(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 1)], { evaluate: false }), 2)), mul(pow(new CoordinateSymbol(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 0), 2), pow(fn('sin', [new CoordinateSymbol(new CoordSystem('Pol', new Patch('P', new Manifold('M', 2)), [r, theta], new Map<[string, string], Expr[][]>([[['Car2D', 'Pol'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]], [['Pol', 'Car2D'], [[r, theta], [mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))]]]])), 1)], { evaluate: false }), 2))), rational(1, 2))))).toBe('r');
+  });
   it("ch (2)", () => {
     expect(sympyStr(metricToChristoffel2nd(add(TensorProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 0))), TensorProduct(Differential(new BaseScalarField(R2R, 1)), Differential(new BaseScalarField(R2R, 1))))))).toBe('[[[0, 0], [0, 0]], [[0, 0], [0, 0]]]');
   });
@@ -332,14 +380,20 @@ describe("doctests of sympy.diffgeom.diffgeom", () => {
   it("metric_to_Riemann_components(TP(R2.dx, R2.dx) + TP(R2.dy, R2.dy))", () => {
     expect(sympyStr(metricToRiemannComponents(add(TensorProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 0))), TensorProduct(Differential(new BaseScalarField(R2R, 1)), Differential(new BaseScalarField(R2R, 1))))))).toBe('[[[[0, 0], [0, 0]], [[0, 0], [0, 0]]], [[[0, 0], [0, 0]], [[0, 0], [0, 0]]]]');
   });
-  // the arguments do not type-check against the public API
-  //   riemann[0, :, :, :]
-  //   => [[[0, 0], [0, 0]], [[0, exp(-2*rho)*rho], [-exp(-2*rho)*rho, 0]]]
-  it.todo("riemann[0, :, :, :]");
-  // the arguments do not type-check against the public API
-  //   riemann[1, :, :, :]
-  //   => [[[0, -1/rho], [1/rho, 0]], [[0, 0], [0, 0]]]
-  it.todo("riemann[1, :, :, :]");
+  it("riemann[0, :, :, :]", () => {
+    const rho = new Sym('rho', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(Array([rational(0), rational(0), rational(0), rational(0), rational(0), mul(new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [mul(rho, fn('cos', [theta], { evaluate: false })), mul(rho, fn('sin', [theta], { evaluate: false }))]]], [['rectangular', 'polar'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), new Pow(E, mul(-2, new BaseScalarField(R2P, 0)))), mul(-1, new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [mul(rho, fn('cos', [theta], { evaluate: false })), mul(rho, fn('sin', [theta], { evaluate: false }))]]], [['rectangular', 'polar'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), new Pow(E, mul(-2, new BaseScalarField(R2P, 0)))), rational(0), rational(0), mul(-1, pow(new BaseScalarField(R2P, 0), -1)), pow(new BaseScalarField(R2P, 0), -1), rational(0), rational(0), rational(0), rational(0), rational(0)], [2, 2, 2, 2]).get(0, slice(), slice(), slice()))).toBe('[[[0, 0], [0, 0]], [[0, exp(-2*rho)*rho], [-exp(-2*rho)*rho, 0]]]');
+  });
+  it("riemann[1, :, :, :]", () => {
+    const rho = new Sym('rho', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(Array([rational(0), rational(0), rational(0), rational(0), rational(0), mul(new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [mul(rho, fn('cos', [theta], { evaluate: false })), mul(rho, fn('sin', [theta], { evaluate: false }))]]], [['rectangular', 'polar'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), new Pow(E, mul(-2, new BaseScalarField(R2P, 0)))), mul(-1, new BaseScalarField(new CoordSystem('polar', new Patch('origin', new Manifold('R^2', 2)), [rho, theta], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [mul(rho, fn('cos', [theta], { evaluate: false })), mul(rho, fn('sin', [theta], { evaluate: false }))]]], [['rectangular', 'polar'], [[x, y], [pow(add(pow(x, 2), pow(y, 2)), rational(1, 2)), fn('atan2', [y, x])]]]])), 0), new Pow(E, mul(-2, new BaseScalarField(R2P, 0)))), rational(0), rational(0), mul(-1, pow(new BaseScalarField(R2P, 0), -1)), pow(new BaseScalarField(R2P, 0), -1), rational(0), rational(0), rational(0), rational(0), rational(0)], [2, 2, 2, 2]).get(1, slice(), slice(), slice()))).toBe('[[[0, -1/rho], [1/rho, 0]], [[0, 0], [0, 0]]]');
+  });
   it("twoform_to_matrix(TP(R2.dx, R2.dx) + TP(R2.dy, R2.dy))", () => {
     expect(sympyStr(twoformToMatrix(add(TensorProduct(Differential(new BaseScalarField(R2R, 0)), Differential(new BaseScalarField(R2R, 0))), TensorProduct(Differential(new BaseScalarField(R2R, 1)), Differential(new BaseScalarField(R2R, 1))))))).toBe('Matrix([[1, 0], [0, 1]])');
   });
@@ -371,54 +425,54 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
     const [d, c] = symbols('d c');
     expect(() => new CoordSystem('second', R2Origin, [d], new Map([[['first', 'second'], [[c], [new Pow(c, rational(2))]]]])).transform(new CoordSystem('first', R2Origin, [c], new Map([[['first', 'second'], [[c], [new Pow(c, rational(2))]]]])))).toThrow(RangeError);
   });
-  // the arguments do not type-check against the public API
-  //   assert C2.transform(C1) == Matrix([c/2, d/3])
-  //   => Matrix([[c/2], [d/3]])
-  it.todo("test_coordsys_transform:54");
-  // the arguments do not type-check against the public API
-  //   assert C1.transform(C3) == Matrix([6*a, 6*b])
-  //   => Matrix([[6*a], [6*b]])
-  it.todo("test_coordsys_transform:55");
-  // the arguments do not type-check against the public API
-  //   assert C3.transform(C1) == Matrix([e/6, f/6])
-  //   => Matrix([[e/6], [f/6]])
-  it.todo("test_coordsys_transform:56");
-  // the arguments do not type-check against the public API
-  //   assert C3.transform(C2) == Matrix([e/3, f/2])
-  //   => Matrix([[e/3], [f/2]])
-  it.todo("test_coordsys_transform:57");
-  // the arguments do not type-check against the public API
-  //   assert C2.transform(C1) == Matrix([c/2, (d - 1)/3])
-  //   => Matrix([[c/2], [d/3 - 1/3]])
-  it.todo("test_coordsys_transform:68");
-  // the arguments do not type-check against the public API
-  //   assert C1.transform(C3) == Matrix([-2*a - 2, (3*b + 1)/2])
-  //   => Matrix([[-2*a - 2], [3*b/2 + 1/2]])
-  it.todo("test_coordsys_transform:69");
-  // the arguments do not type-check against the public API
-  //   assert C3.transform(C1) == Matrix([-e/2 - 1, (2*f - 1)/3])
-  //   => Matrix([[-e/2 - 1], [2*f/3 - 1/3]])
-  it.todo("test_coordsys_transform:70");
-  // the arguments do not type-check against the public API
-  //   assert C3.transform(C2) == Matrix([-e - 2, 2*f])
-  //   => Matrix([[-e - 2], [2*f]])
-  it.todo("test_coordsys_transform:71");
-  // the arguments do not type-check against the public API
-  //   assert C2.transform(C1) == Matrix([c/2, (d - 1)/3])
-  //   => Matrix([[c/2], [d/3 - 1/3]])
-  it.todo("test_coordsys_transform:83");
-  // the arguments do not type-check against the public API
-  //   assert C1.transform(C3) == Matrix([-2*a - 2, (3*b + 1)/2])
-  //   => Matrix([[-2*a - 2], [3*b/2 + 1/2]])
-  it.todo("test_coordsys_transform:84");
-  // the arguments do not type-check against the public API
-  //   assert C3.transform(C1) == Matrix([-e/2 - 1, (2*f - 1)/3])
-  //   => Matrix([[-e/2 - 1], [2*f/3 - 1/3]])
-  it.todo("test_coordsys_transform:85");
-  // the arguments do not type-check against the public API
-  //   assert C3.transform(C2) == Matrix([-e - 2, 2*f])
-  //   => Matrix([[-e - 2], [2*f]])
-  it.todo("test_coordsys_transform:86");
+  it("test_coordsys_transform:54", () => {
+    const [c, d, a, b] = symbols('c d a b');
+    expect(sympyStr(new CoordSystem('C2', R2Origin, [c, d], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]])).transform(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]]))))).toBe('Matrix([[c/2], [d/3]])');
+  });
+  it("test_coordsys_transform:55", () => {
+    const [a, b, c, d, e, f] = symbols('a b c d e f');
+    expect(sympyStr(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]])).transform(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]]))))).toBe('Matrix([[6*a], [6*b]])');
+  });
+  it("test_coordsys_transform:56", () => {
+    const [e, f, a, b, c, d] = symbols('e f a b c d');
+    expect(sympyStr(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]])).transform(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]]))))).toBe('Matrix([[e/6], [f/6]])');
+  });
+  it("test_coordsys_transform:57", () => {
+    const [e, f, a, b, c, d] = symbols('e f a b c d');
+    expect(sympyStr(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]])).transform(new CoordSystem('C2', R2Origin, [c, d], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Mul([rational(3), b])]]], [['C2', 'C3'], [[c, d], [new Mul([rational(3), c]), new Mul([rational(2), d])]]]]))))).toBe('Matrix([[e/3], [f/2]])');
+  });
+  it("test_coordsys_transform:68", () => {
+    const [c, d, a, b, e, f] = symbols('c d a b e f');
+    expect(equivalent(sympyStr(new CoordSystem('C2', R2Origin, [c, d], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])))), 'Matrix([[c/2], [d/3 - 1/3]])', [c, d, a, b, e, f], { fn: '.transform', input: 'C2' })).toBe(true);
+  });
+  it("test_coordsys_transform:69", () => {
+    const [a, b, e, f] = symbols('a b e f');
+    expect(equivalent(sympyStr(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])))), 'Matrix([[-2*a - 2], [3*b/2 + 1/2]])', [a, b, e, f], { fn: '.transform', input: 'C1' })).toBe(true);
+  });
+  it("test_coordsys_transform:70", () => {
+    const [e, f, a, b] = symbols('e f a b');
+    expect(equivalent(sympyStr(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])))), 'Matrix([[-e/2 - 1], [2*f/3 - 1/3]])', [e, f, a, b], { fn: '.transform', input: 'C3' })).toBe(true);
+  });
+  it("test_coordsys_transform:71", () => {
+    const [e, f, a, b, c, d] = symbols('e f a b c d');
+    expect(sympyStr(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C2', R2Origin, [c, d], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]]))))).toBe('Matrix([[-e - 2], [2*f]])');
+  });
+  it("test_coordsys_transform:83", () => {
+    const [c, d, a, b, e, f] = symbols('c d a b e f');
+    expect(equivalent(sympyStr(new CoordSystem('C2', R2Origin, [c, d], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])))), 'Matrix([[c/2], [d/3 - 1/3]])', [c, d, a, b, e, f], { fn: '.transform', input: 'C2' })).toBe(true);
+  });
+  it("test_coordsys_transform:84", () => {
+    const [a, b, e, f] = symbols('a b e f');
+    expect(equivalent(sympyStr(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])))), 'Matrix([[-2*a - 2], [3*b/2 + 1/2]])', [a, b, e, f], { fn: '.transform', input: 'C1' })).toBe(true);
+  });
+  it("test_coordsys_transform:85", () => {
+    const [e, f, a, b] = symbols('e f a b');
+    expect(equivalent(sympyStr(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C1', R2Origin, [a, b], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])))), 'Matrix([[-e/2 - 1], [2*f/3 - 1/3]])', [e, f, a, b], { fn: '.transform', input: 'C3' })).toBe(true);
+  });
+  it("test_coordsys_transform:86", () => {
+    const [e, f, a, b, c, d] = symbols('e f a b c d');
+    expect(sympyStr(new CoordSystem('C3', R2Origin, [e, f], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]])).transform(new CoordSystem('C2', R2Origin, [c, d], new Map<[string, string], Expr[][]>([[['C1', 'C2'], [[a, b], [new Mul([rational(2), a]), new Add([rational(1), new Mul([rational(3), b])])]]], [['C3', 'C2'], [[e, f], [new Add([rational(-2), new Mul([rational(-1), e])]), new Mul([rational(2), f])]]]]))))).toBe('Matrix([[-e - 2], [2*f]])');
+  });
   it("test_R2:95", () => {
     const x0 = new Sym('x0', { real: true });
     const y0 = new Sym('y0', { real: true });
@@ -812,9 +866,11 @@ describe("sympy/diffgeom/tests/test_diffgeom.py", () => {
   it("test_simplify:320", () => {
     expect(sympyStr(new Mul([new Add([rational(1), new Mul([rational(-1), new BaseScalarField(R2R, 0)])]), Differential(new BaseScalarField(R2R, 0))]).div(new Pow(new Add([rational(1), new Mul([rational(-1), new BaseScalarField(R2R, 0)])]), rational(2))))).toBe('dx/(1 - x)');
   });
-  // the arguments do not type-check against the public API
-  //   assert LieDerivative(X, Y).expand() == (
-  //           R2.x**2*R2.e_x - 3*R2.y**2*R2.e_x - R2.x*R2.y*R2.e_y)
-  //   => x**2*e_x - x*y*e_y - 3*y**2*e_x
-  it.todo("test_issue_17917:326");
+  it("test_issue_17917:326", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    const rho = new Sym('rho', { nonnegative: true });
+    const theta = new Sym('theta', { nonnegative: true });
+    expect(sympyStr(expand(new Add([new Mul([rational(-1), new Add([new Pow(new BaseScalarField(R2R, 0), rational(2)), new Pow(new BaseScalarField(R2R, 1), rational(2))]), new BaseVectorField(R2R, 0)]), new Mul([rational(-2), new Pow(new BaseScalarField(R2R, 1), rational(2)), new BaseVectorField(R2R, 0)]), new Mul([rational(2), new Pow(new BaseScalarField(R2R, 0), rational(2)), new BaseVectorField(R2R, 0)]), new Mul([rational(-1), new BaseScalarField(R2R, 0), new BaseScalarField(new CoordSystem('rectangular', new Patch('origin', new Manifold('R^2', 2)), [x, y], new Map<[string, string], Expr[][]>([[['polar', 'rectangular'], [[rho, theta], [new Mul([rho, fn('cos', [theta], { evaluate: false })]), new Mul([rho, fn('sin', [theta], { evaluate: false })])]]], [['rectangular', 'polar'], [[x, y], [new Pow(new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1, 2)), fn('atan2', [y, x])]]]])), 1), new BaseVectorField(R2R, 1)])]), {}))).toBe('x**2*e_x - x*y*e_y - 3*y**2*e_x');
+  });
 });

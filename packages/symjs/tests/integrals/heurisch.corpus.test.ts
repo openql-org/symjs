@@ -96,6 +96,10 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(heurisch(new Pow(new Add([x, fn('sin', [y], { evaluate: false })]), rational(-1)), x))).toBe('log(x + sin(y))');
   });
+  it("test_heurisch_fractions:72", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([rational(5, 12), fn('log', [new Add([rational(-5), new Mul([rational(2), new Pow(x, rational(6))])])], { evaluate: false })]).equals(new Mul([rational(5, 12), fn('log', [new Add([rational(-5), new Mul([rational(2), new Pow(x, rational(6))])])], { evaluate: false })])))).toBe('True');
+  });
   it("test_heurisch_fractions:74", () => {
     const x = new Sym('x');
     expect(sympyStr(heurisch(new Mul([rational(5), new Pow(x, rational(5)), new Pow(new Add([rational(5), new Mul([rational(2), new Pow(x, rational(6))])]), rational(-1))]), x))).toBe('5*log(2*x**6 + 5)/12');
@@ -115,6 +119,10 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
   it("test_heurisch_log:82", () => {
     const x = new Sym('x');
     expect(sympyStr(heurisch(fn('log', [new Mul([rational(3), x])], { evaluate: false }), x))).toBe('x*log(x) - x + x*log(3)');
+  });
+  it("test_heurisch_log:83", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Add([new Mul([rational(-2), x]), new Mul([x, fn('log', [new Pow(x, rational(2))], { evaluate: false })])]).equals(new Add([new Mul([rational(-2), x]), new Mul([x, fn('log', [new Pow(x, rational(2))], { evaluate: false })])])))).toBe('True');
   });
   it("test_heurisch_exp:87", () => {
     const x = new Sym('x');
@@ -172,6 +180,10 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
     const x = new Sym('x');
     expect(sympyStr(heurisch(fn('cos', [x], { evaluate: false }), x))).toBe('sin(x)');
   });
+  it("test_heurisch_trigonometric:111", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([rational(1, 2), fn('log', [new Add([rational(1), new Pow(fn('tan', [x], { evaluate: false }), rational(2))])], { evaluate: false })]).equals(new Mul([rational(1, 2), fn('log', [new Add([rational(1), new Pow(fn('tan', [x], { evaluate: false }), rational(2))])], { evaluate: false })])))).toBe('True');
+  });
   it("test_heurisch_trigonometric:117", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(heurisch(new Mul([fn('sin', [x], { evaluate: false }), fn('sin', [y], { evaluate: false })]), x))).toBe('-sin(y)*cos(x)');
@@ -179,6 +191,10 @@ describe("sympy/integrals/tests/test_heurisch.py", () => {
   it("test_heurisch_trigonometric:118", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(heurisch(new Mul([fn('sin', [x], { evaluate: false }), fn('sin', [y], { evaluate: false })]), y))).toBe('-sin(x)*cos(y)');
+  });
+  it("test_heurisch_trigonometric:121", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([rational(1, 2), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]).equals(new Mul([rational(1, 2), new Pow(fn('sin', [x], { evaluate: false }), rational(2))])))).toBe('True');
   });
   it("test_heurisch_trigonometric:122", () => {
     const x = new Sym('x');

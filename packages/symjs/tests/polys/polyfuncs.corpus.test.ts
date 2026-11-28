@@ -257,6 +257,18 @@ describe("sympy/polys/tests/test_polyfuncs.py", () => {
     const v1 = new Dummy('x');
     expect(sympyStr(xreplace(interpolate([rational(9), rational(4), rational(9)], v1), [[v1, rational(3)]]))).toBe('9');
   });
+  it("test_interpolate:89", () => {
+    const v1 = new Dummy('x');
+    expect(sympyStr(xreplace(interpolate([rational(1), rational(9), rational(16)], v1), [[v1, rational(1)]]))).toBe('1');
+  });
+  it("test_interpolate:90", () => {
+    const x = new Sym('x');
+    expect(sympyStr(interpolate([[x, rational(1)], [rational(2), rational(3)]], x))).toBe('1');
+  });
+  it("test_interpolate:91", () => {
+    const x = new Sym('x');
+    expect(sympyStr(interpolate([[x, rational(1)], [rational(2), rational(3)]], x))).toBe('1');
+  });
   it("test_interpolate:92", () => {
     const x = new Sym('x');
     expect(sympyStr(interpolate([[rational(2), x], [rational(1), rational(3)]], x))).toBe('x**2 - 4*x + 6');

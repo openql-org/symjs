@@ -47,14 +47,12 @@ describe("doctests of sympy.polys.matrices.ddm", () => {
   it("A.vstack(B, C)", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).vstack(new DDM([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8))]], [2, 2], ZZ), new DDM([[ZZ.fromSympy(rational(9)), ZZ.fromSympy(rational(10))], [ZZ.fromSympy(rational(11)), ZZ.fromSympy(rational(12))]], [2, 2], ZZ)))).toBe('[[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12]]');
   });
-  // the arguments do not type-check against the public API
-  //   A
-  //   => [[1, 2], [3, 4]]
-  it.todo("A");
-  // the arguments do not type-check against the public API
-  //   A
-  //   => [[1, 2], [3, 4]]
-  it.todo("A (2)");
+  it("A", () => {
+    expect(sympyStr(DDM.fromDod(new Map([[0, new Map<number, number>([[0, 1], [1, 2]])], [1, new Map<number, number>([[0, 3], [1, 4]])]]), [2, 2], QQ))).toBe('[[1, 2], [3, 4]]');
+  });
+  it("A (2)", () => {
+    expect(sympyStr(DDM.fromDok(new Map<[number, number], number>([[[0, 0], 1], [[0, 1], 2], [[1, 0], 3], [[1, 1], 4]]), [2, 2], QQ))).toBe('[[1, 2], [3, 4]]');
+  });
   it("elements", () => {
     expect(sympyStr(at(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).toFlatNz(), 0))).toBe('[1, 2, 3, 4]');
   });

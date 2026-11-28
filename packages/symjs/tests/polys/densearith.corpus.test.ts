@@ -180,10 +180,10 @@ describe("doctests of sympy.polys.densearith", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PolyRing([x], QQ, 'lex').dupDiv(new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(1, pow(x, 2)), [])), new PolyRing([x], QQ, 'lex').fromExpr(xreplace(add(-4, mul(2, x)), []))), '(1/2*x + 1, 5)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   R.dup_expand([x**2 - 1, x, 2])
-  //   => 2*x**3 - 2*x
-  it.todo("R.dup_expand([x**2 - 1, x, 2])");
+  it("R.dup_expand([x**2 - 1, x, 2])", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupExpand([new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 2)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(x, [])), 2]))).toBe('2*x**3 - 2*x');
+  });
   it("R.dup_exquo(x**2 - 1, x - 1)", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolyRing([x], ZZ, 'lex').dupExquo(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, pow(x, 2)), [])), new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(add(-1, x), []))))).toBe('x + 1');

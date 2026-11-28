@@ -804,10 +804,10 @@ describe("sympy/core/tests/test_basic.py", () => {
     expect(sympyStr(Basic().equals(rational(0)))).toBe('False');
   });
   it("test_equality:74", () => {
-    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x108231d60>');
+    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x10885ef30>');
   });
   it.fails("test_equality:96", () => {
-    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x108232cf0>');
+    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x10885e540>');
   });
   it("test_matches_basic:108", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -980,10 +980,10 @@ describe("sympy/core/tests/test_basic.py", () => {
   //   assert not b21.has(str)
   //   => False
   it.todo("test_has:120");
-  // the arguments do not type-check against the public API
-  //   assert not Symbol("x").has("x")
-  //   => False
-  it.todo("test_has:121");
+  it("test_has:121", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x.has('x'))).toBe('False');
+  });
   it("test_subs:125", () => {
     expect(sympyStr(Basic(Basic(Basic()), Basic()).subs(Basic(Basic()), Basic()))).toBe('Basic(Basic(), Basic())');
   });
@@ -1011,7 +1011,7 @@ describe("sympy/core/tests/test_basic.py", () => {
   });
   it("test_subs:140", () => {
     // @ts-expect-error -- the public types reject the call as well
-    expect(() => asInstance(Basic(asInstance(Basic(asInstance(Basic(), BasicNode)), BasicNode), asInstance(Basic(), BasicNode)), BasicNode).subs({ b1: 'bad arg' })).toThrow(TypeError);
+    expect(() => asInstance(Basic(asInstance(Basic(asInstance(Basic(), BasicNode)), BasicNode), asInstance(Basic(), BasicNode)), BasicNode).subs(undefined, undefined, { b1: 'bad arg' })).toThrow(TypeError);
   });
   it("test_subs:142", () => {
     const text = new Sym('text');
@@ -1177,6 +1177,9 @@ describe("sympy/core/tests/test_basic.py", () => {
   });
   it("test_literal_evalf_is_number_is_zero_is_comparable:249", () => {
     expect(sympyStr(Float.fromPrec({ man: -1n, exp: -365n }, 10).isComparable)).toBe('True');
+  });
+  it("test_as_Basic:253", () => {
+    expect(sympyStr(rational(1))).toBe('1');
   });
   it("test_as_Basic:254", () => {
     expect(sympyStr(Tuple())).toBe('()');

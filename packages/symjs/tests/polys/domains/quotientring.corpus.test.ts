@@ -63,4 +63,8 @@ describe("sympy/polys/domains/tests/test_quotientring.py", () => {
     const [x, y] = symbols('x y');
     expect(() => new PolynomialRingBase(QQ, [x], 'grevlex').quotientRing(new PolynomialRingBase(QQ, [x, y], 'grevlex').ideal(x))).toThrow(RangeError);
   });
+  // a result object that did not come from the library
+  //   assert R.convert(1) + I == (R/I).convert(1)
+  //   => 1 + <x>
+  it.todo("test_QuotientRing:52");
 });

@@ -40,10 +40,10 @@ describe("doctests of sympy.integrals.intpoly", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(asInstance(intpoly.integrationReduction([asInstance(Segment2D(asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Segment2D)], 0, [0, 1], 3, 1, [x, y], 0), Rational))).toBe('5');
   });
-  // the arguments do not type-check against the public API
-  //   integration_reduction_dynamic(facets, 0, a, b, x, 1, (x, y), 1, 0, 1,                                      x0, monomial_values, 3)
-  //   => 25/2
-  it.todo("integration_reduction_dynamic(facets, 0, a, b, x, 1, (x, y), 1, 0, 1,                               ");
+  it("integration_reduction_dynamic(facets, 0, a, b, x, 1, (x, y), 1, 0, 1,                               ", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(asInstance(intpoly.integrationReductionDynamic([asInstance(Segment2D(asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Segment2D)], 0, [0, 1], 3, x, 1, [x, y], 1, 0, 1, asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), [[0, 0, 0, 0], [1, 0, 0, 5], [y, 0, 1, 15], [x, 1, 0, null]], 3), Rational))).toBe('25/2');
+  });
   it("intersection(l1, l2, \"segment2D\")", () => {
     expect(sympyMatches(asItems(intpoly.intersection(asInstance(Segment2D(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(3), rational(5), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(2), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(2), rational(5), { evaluate: false }), Point2D)), Segment2D), 'segment2D')), '(2, 3)')).toBe(true);
   });
@@ -258,16 +258,14 @@ describe("sympy/integrals/tests/test_intpoly.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(asInstance(intpoly.integrationReduction([asInstance(Segment2D(asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Segment2D)], 0, [0, 1], 3, 0, [x, y], 0), Rational))).toBe('0');
   });
-  // the arguments do not type-check against the public API
-  //   assert integration_reduction_dynamic(facets, 0, a, b, x, 1, (x, y), 1,\
-  //                                            0, 1, x0, monomial_values, 3) == Rational(25, 2)
-  //   => 25/2
-  it.todo("test_integration_reduction_dynamic:606");
-  // the arguments do not type-check against the public API
-  //   assert integration_reduction_dynamic(facets, 0, a, b, 0, 1, (x, y), 1,\
-  //                                            0, 1, x0, monomial_values, 3) == 0
-  //   => 0
-  it.todo("test_integration_reduction_dynamic:608");
+  it("test_integration_reduction_dynamic:606", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(asInstance(intpoly.integrationReductionDynamic([asInstance(Segment2D(asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Segment2D)], 0, [0, 1], 3, x, 1, [x, y], 1, 0, 1, asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), [[0, 0, 0, 0], [1, 0, 0, 5], [y, 0, 1, 15], [x, 1, 0, null]], 3), Rational))).toBe('25/2');
+  });
+  it("test_integration_reduction_dynamic:608", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(asInstance(intpoly.integrationReductionDynamic([asInstance(Segment2D(asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(5), rational(3), { evaluate: false }), Point2D), asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D)), Segment2D), asInstance(Segment2D(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D)), Segment2D)], 0, [0, 1], 3, 0, 1, [x, y], 1, 0, 1, asInstance(Point2D(rational(0), rational(3), { evaluate: false }), Point2D), [[0, 0, 0, 0], [1, 0, 0, 5], [y, 0, 1, 15], [x, 1, 0, null]], 3), Rational))).toBe('0');
+  });
   it("test_is_vertex:613", () => {
     expect(sympyStr(intpoly.isVertex(2))).toBe('False');
   });

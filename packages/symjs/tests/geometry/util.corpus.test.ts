@@ -109,18 +109,20 @@ describe("sympy/geometry/tests/test_util.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(idiff(new Add([new Mul([new Pow(E, new AppliedUndef('f', [x])), new AppliedUndef('f', [x])]), new Mul([rational(-1), x, new Pow(E, x)])]), new AppliedUndef('f', [x]), x))).toBe('(x + 1)*exp(x)*exp(-f(x))/(f(x) + 1)');
   });
-  // the arguments do not type-check against the public API
-  //   assert idiff(f(x) - y * exp(x), [f(x), y], x) == (y + Derivative(y, x))*exp(x)
-  //   => (y + Derivative(y, x))*exp(x)
-  it.todo("test_idiff:32");
-  // the arguments do not type-check against the public API
-  //   assert idiff(f(x) - y * exp(x), [y, f(x)], x) == -y + Derivative(f(x), x)*exp(-x)
-  //   => -y + exp(-x)*Derivative(f(x), x)
-  it.todo("test_idiff:33");
-  // the arguments do not type-check against the public API
-  //   assert idiff(f(x) - g(x), [f(x), g(x)], x) == Derivative(g(x), x)
-  //   => Derivative(g(x), x)
-  it.todo("test_idiff:34");
+  it("test_idiff:32", () => {
+    const y = new Sym('y', { real: true });
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(idiff(new Add([new Mul([rational(-1), y, new Pow(E, x)]), new AppliedUndef('f', [x])]), [new AppliedUndef('f', [x]), y], x))).toBe('(y + Derivative(y, x))*exp(x)');
+  });
+  it("test_idiff:33", () => {
+    const y = new Sym('y', { real: true });
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(idiff(new Add([new Mul([rational(-1), y, new Pow(E, x)]), new AppliedUndef('f', [x])]), [y, new AppliedUndef('f', [x])], x))).toBe('-y + exp(-x)*Derivative(f(x), x)');
+  });
+  it("test_idiff:34", () => {
+    const x = new Sym('x', { real: true });
+    expect(sympyStr(idiff(new Add([new Mul([rational(-1), new AppliedUndef('g', [x])]), new AppliedUndef('f', [x])]), [new AppliedUndef('f', [x]), new AppliedUndef('g', [x])], x))).toBe('Derivative(g(x), x)');
+  });
   it("test_idiff:37", () => {
     const y = new Sym('y', { real: true });
     const x = new Sym('x', { real: true });

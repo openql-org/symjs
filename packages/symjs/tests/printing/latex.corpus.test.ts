@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpr, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
+import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fourierSeries, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
 import { asInstance, at, pyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.latex", () => {
@@ -4254,7 +4254,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // Python test class sympy.printing.tests.test_latex.test_function_subclass_different_name.<locals>.mygamma requires Python method execution
+  // a value without provenance ([object Object] FnClass)
   //   assert latex(mygamma) == r"\operatorname{mygamma}"
   //   => \operatorname{mygamma}
   it.todo("test_function_subclass_different_name:811");
@@ -8216,7 +8216,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
   it("test_categories:2030", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new DiagramGrid(Diagram(new Map<NamedMorphism, SetExpr>([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet]]))), {}))).toBe('\\begin{array}{cc}\nA & B \\\\\n & C \n\\end{array}');
+      expect(text(latex(new DiagramGrid(Diagram([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')], Dict([])), {}), {}))).toBe('\\begin{array}{cc}\nA & B \\\\\n & C \n\\end{array}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10498,7 +10498,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('A{}^{i}');
+      expect(text(latex(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('A{}^{i}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10507,7 +10507,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('A{}^{i_{0}}');
+      expect(text(latex(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('A{}^{i_{0}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10516,7 +10516,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('A{}_{i}');
+      expect(text(latex(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('A{}_{i}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10525,7 +10525,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(mul(-3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('-3A{}^{i}');
+      expect(text(latex(mul(-3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('-3A{}^{i}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10534,7 +10534,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('K{}^{ij}{}_{ki_{0}}');
+      expect(text(latex(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('K{}^{ij}{}_{ki_{0}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10543,7 +10543,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('K{}^{i}{}_{jk}{}^{i_{0}}');
+      expect(text(latex(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('K{}^{i}{}_{jk}{}^{i_{0}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10552,7 +10552,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('K{}^{i}{}_{j}{}^{k}{}_{i_{0}}');
+      expect(text(latex(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('i_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('K{}^{i}{}_{j}{}^{k}{}_{i_{0}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10561,7 +10561,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('H{}^{i}{}_{j}');
+      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('H{}^{i}{}_{j}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10570,7 +10570,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('H{}^{ij}');
+      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), {}))).toBe('H{}^{ij}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10579,7 +10579,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('H{}_{ij}');
+      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('H{}_{ij}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10588,7 +10588,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const [x, dim_L] = symbols('x dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(mul(new Add([rational(1), x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('\\left(x + 1\\right)A{}^{i}');
+      expect(text(latex(mul(new Add([rational(1), x]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('\\left(x + 1\\right)A{}^{i}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10597,7 +10597,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('H{}^{L_{0}}{}_{L_{0}}');
+      expect(text(latex(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), {}))).toBe('H{}^{L_{0}}{}_{L_{0}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10606,7 +10606,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(mul(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('H{}^{i}{}_{L_{0}}A{}^{L_{0}}B{}^{k}');
+      expect(text(latex(mul(new Tensor(TensorHead('H', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(2, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('H{}^{i}{}_{L_{0}}A{}^{L_{0}}B{}^{k}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10615,7 +10615,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(new TensAdd([mul(3, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), {}))).toBe('3B{}^{i} + A{}^{i}');
+      expect(text(latex(new TensAdd([mul(3, new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])]), {}))).toBe('3B{}^{i} + A{}^{i}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10624,7 +10624,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(2)]])), {}))).toBe('K{}^{i=3,j,k=2,l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(2)]])), {}))).toBe('K{}^{i=3,j,k=2,l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10633,7 +10633,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)]])), {}))).toBe('K{}^{i=3,jkl}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)]])), {}))).toBe('K{}^{i=3,jkl}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10642,7 +10642,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(2)]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2,l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(2)]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2,l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10651,7 +10651,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(2)]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2}{}_{l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(2)]])), {}))).toBe('K{}^{i=3}{}_{j}{}^{k=2}{}_{l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10660,7 +10660,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), rational(2)]])), {}))).toBe('K{}^{i=3,j}{}_{k=2,l}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map<TensorIndex, Rational>([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)], [TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), rational(2)]])), {}))).toBe('K{}^{i=3,j}{}_{k=2,l}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10669,7 +10669,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)]])), {}))).toBe('K{}^{i=3,j}{}_{kl}');
+      expect(text(latex(TensorElement(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Map([[TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), rational(3)]])), {}))).toBe('K{}^{i=3,j}{}_{kl}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10678,7 +10678,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('\\frac{\\partial}{\\partial {A{}^{L_{0}}}}{A{}^{L_{0}}}');
+      expect(text(latex(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)])), {}))).toBe('\\frac{\\partial}{\\partial {A{}^{L_{0}}}}{A{}^{L_{0}}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10687,7 +10687,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial}{\\partial {A{}_{j}}}{A{}_{i}}');
+      expect(text(latex(PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial}{\\partial {A{}_{j}}}{A{}_{i}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10696,7 +10696,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(PartialDerivative(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('m', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial^{2}}{\\partial {A{}^{m}} \\partial {A{}_{n}}}{K{}^{ij}{}_{kl}}');
+      expect(text(latex(PartialDerivative(new Tensor(TensorHead('K', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(4, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true), TensorIndex('k', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false), TensorIndex('l', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('m', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial^{2}}{\\partial {A{}^{m}} \\partial {A{}_{n}}}{K{}^{ij}{}_{kl}}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10705,7 +10705,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(PartialDerivative(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial^{2}}{\\partial {A{}_{j}} \\partial {A{}_{n}}}{\\left(A{}_{i} + B{}_{i}\\right)}');
+      expect(text(latex(PartialDerivative(new TensAdd([new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial^{2}}{\\partial {A{}_{j}} \\partial {A{}_{n}}}{\\left(A{}_{i} + B{}_{i}\\right)}');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -10714,7 +10714,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
     const dim_L = new Sym('dim_L');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(PartialDerivative(mul(3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0)), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial^{2}}{\\partial {A{}_{j}} \\partial {A{}_{n}}}{\\left(3A{}_{i}\\right)}');
+      expect(text(latex(PartialDerivative(mul(3, new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('i', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('j', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('n', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), {}))).toBe('\\frac{\\partial^{2}}{\\partial {A{}_{j}} \\partial {A{}_{n}}}{\\left(3A{}_{i}\\right)}');
     } finally {
       pprintUseUnicode(unicode);
     }

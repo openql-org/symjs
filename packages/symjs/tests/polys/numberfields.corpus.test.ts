@@ -1001,8 +1001,8 @@ describe("sympy/polys/numberfields/tests/test_numbers.py", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(new AlgebraicNumber(new CRootOf(new Add([rational(1), x, new Pow(x, rational(2))]), 1), [rational(-1), rational(-1)], {}).toRoot()), '-1/2 - sqrt(3)*I/2', [x], { fn: '.to_root', input: '-CRootOf(x**2 + x + 1, 1) - 1' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert zeta3_squared.to_root(radicals=False) == CRootOf(x**2 + x + 1, 0)
-  //   => CRootOf(x**2 + x + 1, 0)
-  it.todo("test_AlgebraicNumber_to_root:202");
+  it("test_AlgebraicNumber_to_root:202", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new AlgebraicNumber(new CRootOf(new Add([rational(1), x, new Pow(x, rational(2))]), 1), [rational(-1), rational(-1)], {}).toRoot({ radicals: false }))).toBe('CRootOf(x**2 + x + 1, 0)');
+  });
 });

@@ -48,6 +48,11 @@ describe("doctests of sympy.geometry.entity", () => {
 });
 
 describe("sympy/geometry/tests/test_entity.py", () => {
+  it("test_entity:14", () => {
+    const x = new Sym('x', { real: true });
+    const y = new Sym('y', { real: true });
+    expect(sympyStr(new GeometryEntity('GeometryEntity', [x, y]).contains(new GeometryEntity('GeometryEntity', [x, y])))).toBe('True');
+  });
   it("test_entity:15", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { real: true });
@@ -69,10 +74,9 @@ describe("sympy/geometry/tests/test_entity.py", () => {
   it("test_entity:22", () => {
     expect(sympyStr(Segment2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).enclosedBy(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5))))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert GeometryEntity.encloses(c, Line((0, 0), (1, 1))) is False
-  //   => False
-  it.todo("test_entity:23");
+  it("test_entity:23", () => {
+    expect(sympyStr(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })).enclosedBy(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5))))).toBe('False');
+  });
   it("test_entity:24", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(4)).enclosedBy(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5))))).toBe('True');
   });

@@ -556,12 +556,12 @@ describe("sympy/polys/tests/test_fields.py", () => {
     const v1 = new FracField([x, y, z], QQ, 'lex');
     expect(sympyStr(new FracField([x, y, z], QQ, 'lex').index(v1['new'](v1.ring.fromExpr(y), v1.ring.fromExpr(rational(1)))))).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: F.index(1))
-  //   => None
-  it.todo("test_FracField_index:351");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: F.index(a))
-  //   => None
-  it.todo("test_FracField_index:352");
+  it("test_FracField_index:351", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(() => new FracField([x, y, z], QQ, 'lex').index(rational(1))).toThrow(RangeError);
+  });
+  it("test_FracField_index:352", () => {
+    const [x, y, z, a] = symbols('x y z a');
+    expect(() => new FracField([x, y, z], QQ, 'lex').index(a)).toThrow(RangeError);
+  });
 });

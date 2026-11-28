@@ -172,10 +172,10 @@ describe("sympy/polys/tests/test_partfrac.py", () => {
     const [a, x, b, c] = symbols('a x b c');
     expect(sympyStr(apart(new Mul([new Pow(new Add([a, x]), rational(-1)), new Pow(new Add([b, x]), rational(-1)), new Pow(new Add([c, x]), rational(-1))]), x, { full: false }))).toBe('1/((a - c)*(b - c)*(c + x)) - 1/((a - b)*(b - c)*(b + x)) + 1/((a - b)*(a - c)*(a + x))');
   });
-  // the arguments do not type-check against the public API
-  //   assert apart(f, extension=I) == g
-  //   => I/(x + I) - I/(x - I)
-  it.todo("test_apart_extension:107");
+  it("test_apart_extension:107", () => {
+    const x = new Sym('x');
+    expect(sympyStr(apart(new Mul([rational(2), new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1))]), undefined, { extension: I }))).toBe('I/(x + I) - I/(x - I)');
+  });
   it("test_apart_extension:108", () => {
     const x = new Sym('x');
     expect(sympyStr(apart(new Mul([rational(2), new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1))]), undefined, { gaussian: true }))).toBe('I/(x + I) - I/(x - I)');

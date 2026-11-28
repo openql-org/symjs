@@ -228,6 +228,10 @@ describe("sympy/series/tests/test_limitseq.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(limitSeq(new Add([new Mul([rational(-1), fn('log', [y], { evaluate: false })]), Sum(new Pow(x, rational(-1)), [x, rational(1), y])]), y))).toBe('EulerGamma');
   });
+  it("test_limitseq_sum:121", () => {
+    const [y, x] = symbols('y x');
+    expect(sympyStr(limitSeq(new Add([new Mul([rational(-1), new Pow(y, rational(-1))]), Sum(new Pow(x, rational(-1)), [x, rational(1), y])]), y))).toBe('oo');
+  });
   it("test_limitseq_sum:122", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(limitSeq(new Mul([new Pow(Sum(fn('binomial', [new Mul([rational(2), y]), y]), [y, rational(1), x]), rational(-1)), fn('binomial', [new Mul([rational(2), x]), x])]), x))).toBe('3/4');

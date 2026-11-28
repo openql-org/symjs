@@ -75,14 +75,16 @@ describe("sympy/integrals/tests/test_trigonometry.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(trigintegrate(new Pow(fn('cos', [new Mul([x, y])], { evaluate: false }), rational(2)), x))).toBe('Piecewise(((x*y/2 + sin(x*y)*cos(x*y)/2)/y, Ne(y, 0)), (x, True))');
   });
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(sin(y*x), x, conds='none') == -cos(y*x)/y
-  //   => -cos(x*y)/y
-  it.todo("test_trigintegrate_odd:35");
-  // the arguments do not type-check against the public API
-  //   assert trigintegrate(cos(y*x), x, conds='none') == sin(y*x)/y
-  //   => sin(x*y)/y
-  it.todo("test_trigintegrate_odd:36");
+  it("test_trigintegrate_odd:35", () => {
+    const x = new Sym('x');
+    const y = new Sym('y', { positive: true });
+    expect(sympyStr(trigintegrate(fn('sin', [new Mul([x, y])], { evaluate: false }), x, { conds: 'none' }))).toBe('-cos(x*y)/y');
+  });
+  it("test_trigintegrate_odd:36", () => {
+    const x = new Sym('x');
+    const y = new Sym('y', { positive: true });
+    expect(sympyStr(trigintegrate(fn('cos', [new Mul([x, y])], { evaluate: false }), x, { conds: 'none' }))).toBe('sin(x*y)/y');
+  });
   it("test_trigintegrate_odd:38", () => {
     const x = new Sym('x');
     expect(sympyStr(trigintegrate(new Mul([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x))).toBe('sin(x)**2/2');

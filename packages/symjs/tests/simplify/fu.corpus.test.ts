@@ -1030,6 +1030,11 @@ describe("sympy/simplify/tests/test_fu.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(TR14(new Mul([new Pow(new Add([rational(1), fn('sin', [x], { evaluate: false })]), i), new Pow(new Add([rational(-1), fn('sin', [x], { evaluate: false })]), i)])))).toBe('(-cos(x)**2)**i');
   });
+  it("test_TR14:458", () => {
+    const x = new Sym('x');
+    const i = new Sym('i', { integer: true });
+    expect(sympyStr(new Mul([new Pow(new Add([rational(1), fn('cos', [x], { evaluate: false })]), i), new Pow(new Add([rational(-1), fn('cos', [x], { evaluate: false })]), new Add([rational(1), i]))]).equals(new Mul([new Pow(new Add([rational(1), fn('cos', [x], { evaluate: false })]), i), new Pow(new Add([rational(-1), fn('cos', [x], { evaluate: false })]), new Add([rational(1), i]))])))).toBe('True');
+  });
   it("test_TR14:460", () => {
     const x = new Sym('x');
     expect(sympyStr(TR14(new Mul([new Add([rational(1), fn('sin', [x], { evaluate: false })]), new Add([rational(-1), fn('sin', [x], { evaluate: false })])])))).toBe('-cos(x)**2');

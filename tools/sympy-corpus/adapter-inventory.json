@@ -3205,6 +3205,11 @@
   "note": "_linsolve; map EmptySet to the internal Python None result"
  },
  {
+  "name": "_test_args",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
   "name": "acos",
   "status": "unreviewed-adapter",
   "note": "Review required; a passing result is not counted as verified public-API behavior."
@@ -4471,6 +4476,11 @@
  },
  {
   "name": "list2numpy",
+  "status": "unreviewed-adapter",
+  "note": "Review required; a passing result is not counted as verified public-API behavior."
+ },
+ {
+  "name": "list_visitor",
   "status": "unreviewed-adapter",
   "note": "Review required; a passing result is not counted as verified public-API behavior."
  },

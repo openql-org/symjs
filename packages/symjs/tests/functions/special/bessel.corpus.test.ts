@@ -1126,6 +1126,30 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   it("test_yn:432", () => {
     expect(sympyStr(yn(new Add([Float.fromPrec({ man: 1n, exp: 1n }, 53), new Mul([Float.fromPrec({ man: 3n, exp: 0n }, 53), I])]), new Add([Float.fromPrec({ man: 5854679515581645n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), I])])).evalf(15, {}))).toBe('yn(2.0 + 3.0*I, 5.2 + 0.3*I)');
   });
+  it("test_sympify_yn:439", () => {
+    expect(sympyStr(rational(15).equals(rational(15)))).toBe('True');
+  });
+  it("test_bessel_eval:462", () => {
+    expect(sympyStr(besselj(rational(0), rational(0)))).toBe('1');
+  });
+  it("test_bessel_eval:463", () => {
+    expect(sympyStr(besselj(new Float(2.1), rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:464", () => {
+    expect(sympyStr(besselj(rational(-3), rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:465", () => {
+    expect(sympyStr(besselj(new Float(-10.2), rational(0)))).toBe('zoo');
+  });
+  it("test_bessel_eval:466", () => {
+    expect(sympyStr(besselj(new Add([rational(1), new Mul([rational(3), I])]), rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:467", () => {
+    expect(sympyStr(besselj(new Add([rational(-3), I]), rational(0)))).toBe('zoo');
+  });
+  it("test_bessel_eval:468", () => {
+    expect(sympyStr(besselj(new Mul([rational(-2), I]), rational(0)))).toBe('nan');
+  });
   it("test_bessel_eval:469", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(besselj(n, rational(0)))).not.toBe('1');
@@ -1142,6 +1166,31 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
     const m = new Sym('m');
     expect(sympyStr(besselj(m, rational(0)))).not.toBe('0');
   });
+  it("test_bessel_eval:471", () => {
+    const k = new Sym('k', { integer: true, zero: false });
+    expect(sympyStr(besselj(k, rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:462 (2)", () => {
+    expect(sympyStr(besseli(rational(0), rational(0)))).toBe('1');
+  });
+  it("test_bessel_eval:463 (2)", () => {
+    expect(sympyStr(besseli(new Float(2.1), rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:464 (2)", () => {
+    expect(sympyStr(besseli(rational(-3), rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:465 (2)", () => {
+    expect(sympyStr(besseli(new Float(-10.2), rational(0)))).toBe('zoo');
+  });
+  it("test_bessel_eval:466 (2)", () => {
+    expect(sympyStr(besseli(new Add([rational(1), new Mul([rational(3), I])]), rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:467 (2)", () => {
+    expect(sympyStr(besseli(new Add([rational(-3), I]), rational(0)))).toBe('zoo');
+  });
+  it("test_bessel_eval:468 (2)", () => {
+    expect(sympyStr(besseli(new Mul([rational(-2), I]), rational(0)))).toBe('nan');
+  });
   it("test_bessel_eval:469 (3)", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(besseli(n, rational(0)))).not.toBe('1');
@@ -1157,6 +1206,60 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   it("test_bessel_eval:470 (4)", () => {
     const m = new Sym('m');
     expect(sympyStr(besseli(m, rational(0)))).not.toBe('0');
+  });
+  it("test_bessel_eval:471 (2)", () => {
+    const k = new Sym('k', { integer: true, zero: false });
+    expect(sympyStr(besseli(k, rational(0)))).toBe('0');
+  });
+  it("test_bessel_eval:473", () => {
+    expect(sympyStr(bessely(rational(0), rational(0)))).toBe('-oo');
+  });
+  it("test_bessel_eval:474", () => {
+    expect(sympyStr(besselk(rational(0), rational(0)))).toBe('oo');
+  });
+  it("test_bessel_eval:476", () => {
+    expect(sympyStr(bessely(new Add([rational(1), I]), rational(0)))).toBe('zoo');
+  });
+  it("test_bessel_eval:477", () => {
+    expect(sympyStr(bessely(I, rational(0)))).toBe('nan');
+  });
+  it("test_bessel_eval:476 (2)", () => {
+    expect(sympyStr(besselk(new Add([rational(1), I]), rational(0)))).toBe('zoo');
+  });
+  it("test_bessel_eval:477 (2)", () => {
+    expect(sympyStr(besselk(I, rational(0)))).toBe('nan');
+  });
+  it("test_bessel_eval:480", () => {
+    const m = new Sym('m');
+    expect(sympyStr(besselj(m, oo))).toBe('0');
+  });
+  it("test_bessel_eval:481", () => {
+    const m = new Sym('m');
+    expect(sympyStr(besselj(m, S.NegativeInfinity))).toBe('0');
+  });
+  it("test_bessel_eval:480 (2)", () => {
+    const m = new Sym('m');
+    expect(sympyStr(bessely(m, oo))).toBe('0');
+  });
+  it("test_bessel_eval:481 (2)", () => {
+    const m = new Sym('m');
+    expect(sympyStr(bessely(m, S.NegativeInfinity))).toBe('0');
+  });
+  it("test_bessel_eval:484", () => {
+    const m = new Sym('m');
+    expect(sympyStr(besseli(m, new Mul([oo, I])))).toBe('0');
+  });
+  it("test_bessel_eval:485", () => {
+    const m = new Sym('m');
+    expect(sympyStr(besseli(m, new Mul([S.NegativeInfinity, I])))).toBe('0');
+  });
+  it("test_bessel_eval:484 (2)", () => {
+    const m = new Sym('m');
+    expect(sympyStr(besselk(m, new Mul([oo, I])))).toBe('0');
+  });
+  it("test_bessel_eval:485 (2)", () => {
+    const m = new Sym('m');
+    expect(sympyStr(besselk(m, new Mul([S.NegativeInfinity, I])))).toBe('0');
   });
   it("test_bessel_eval:488", () => {
     const z = new Sym('z');
@@ -1675,6 +1778,9 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   it("test_airybi:665", () => {
     expect(sympyStr(airybi(rational(0)))).toBe('3**(5/6)/(3*gamma(2/3))');
   });
+  it("test_airybi:666", () => {
+    expect(sympyStr(airybi(oo))).toBe('oo');
+  });
   it("test_airybi:667", () => {
     expect(sympyStr(airybi(S.NegativeInfinity))).toBe('0');
   });
@@ -1742,6 +1848,9 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
   });
   it("test_airybiprime:735", () => {
     expect(sympyStr(airybiprime(rational(0)))).toBe('3**(1/6)/gamma(1/3)');
+  });
+  it("test_airybiprime:736", () => {
+    expect(sympyStr(airybiprime(oo))).toBe('oo');
   });
   it("test_airybiprime:737", () => {
     expect(sympyStr(airybiprime(S.NegativeInfinity))).toBe('0');

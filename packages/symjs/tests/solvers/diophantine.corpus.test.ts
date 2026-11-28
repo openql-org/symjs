@@ -521,10 +521,12 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const x = new Sym('x', { integer: true });
     expect(sympyStr(diopSolve(new Add([rational(5), new Mul([rational(-4), z]), new Mul([rational(3), y]), new Mul([rational(4), x])])), 't')).toBe('(t_0, 8*t_0 + 4*t_1 + 5, 7*t_0 + 3*t_1 + 5)');
   });
-  // the arguments do not type-check against the public API
-  //   assert diop_solve(4*x + 3*y - 4*z + 5, None) == (0, 5, 5)
-  //   => (0, 5, 5)
-  it.todo("test_linear:104");
+  it("test_linear:104", () => {
+    const z = new Sym('z', { integer: true });
+    const y = new Sym('y', { integer: true });
+    const x = new Sym('x', { integer: true });
+    expect(sympyMatches(diopSolve(new Add([rational(5), new Mul([rational(-4), z]), new Mul([rational(3), y]), new Mul([rational(4), x])]), null), '(0, 5, 5)')).toBe(true);
+  });
   // a primitive result that no library call returned
   //   assert diop_solve(4*x + 2*y + 8*z - 5) == (None, None, None)
   //   => (None, None, None)
@@ -7287,18 +7289,16 @@ describe("sympy/solvers/diophantine/tests/test_diophantine.py", () => {
     const y = new Sym('y', { integer: true });
     expect(sympyMatches(diopLinear(new Add([rational(-3), x, y])), '(t_0, 3 - t_0)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert base_solution_linear(0, 1, 2, t=None) == (0, 0)
-  //   => (0, 0)
-  it.todo("test_diopcoverage:800");
+  it("test_diopcoverage:800", () => {
+    expect(sympyMatches(baseSolutionLinear(rational(0), rational(1), rational(2), null), '(0, 0)')).toBe(true);
+  });
   it("test_diopcoverage:802", () => {
     const t = new Sym('t', { integer: true });
     expect(sympyMatches(baseSolutionLinear(rational(4), rational(8), rational(12), t), '(3*t - 1, 1 - 2*t)')).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert base_solution_linear(4, 8, 12, t=None) == tuple(_.subs(t, 0) for _ in ans)
-  //   => (-1, 1)
-  it.todo("test_diopcoverage:803");
+  it("test_diopcoverage:803", () => {
+    expect(sympyMatches(baseSolutionLinear(rational(4), rational(8), rational(12), null), '(-1, 1)')).toBe(true);
+  });
   it("test_diopcoverage:805", () => {
     expect(sympyStr(new Set())).toBe('set()');
   });

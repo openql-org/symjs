@@ -254,6 +254,9 @@ describe("sympy/ntheory/tests/test_generate.py", () => {
   it("test_generate:103", () => {
     expect(sympyStr(prevprime(rational(20)))).toBe('19');
   });
+  it("test_generate:109", () => {
+    expect(sympyStr(new Sieve().contains(rational(31)))).toBe('True');
+  });
   it("test_generate:111", () => {
     expect(sympyStr(nextprime(rational(90)))).toBe('97');
   });
@@ -10550,14 +10553,12 @@ describe("sympy/ntheory/tests/test_generate.py", () => {
   it("test_generate:128", () => {
     expect(sympyStr(prevprime(rational(10000000000000000000000000000000000000000n)))).toBe('9999999999999999999999999999999999999983');
   });
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Sieve(0))
-  //   => None
-  it.todo("test_generate:130");
-  // the arguments do not type-check against the public API
-  //   raises(ValueError, lambda: Sieve(-1))
-  //   => None
-  it.todo("test_generate:131");
+  it("test_generate:130", () => {
+    expect(() => new Sieve(rational(0))).toThrow(RangeError);
+  });
+  it("test_generate:131", () => {
+    expect(() => new Sieve(rational(-1))).toThrow(RangeError);
+  });
   it("test_generate:146", () => {
     expect(sympyStr(pyItems([]))).toBe('[]');
   });
@@ -10788,6 +10789,9 @@ describe("sympy/ntheory/tests/test_generate.py", () => {
   });
   it("test_primorial:247", () => {
     expect(sympyStr(primorial(rational(4), { nth: false }))).toBe('6');
+  });
+  it("test_search:251", () => {
+    expect(sympyStr(new Sieve().contains(rational(2)))).toBe('True');
   });
   it("test_search:252", () => {
     expect(sympyStr(new Sieve().contains(new Float(2.1)))).toBe('False');

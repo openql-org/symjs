@@ -195,14 +195,29 @@ describe("sympy/geometry/tests/test_plane.py", () => {
   it("test_plane:51", () => {
     expect(sympyStr(Plane(Point3D(rational(1), rational(2), rational(3), { evaluate: false }), { normalVector: [rational(1), rational(2), rational(3)] }).normalVector)).toBe('(1, 2, 3)');
   });
+  it("test_plane:53", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('True');
+  });
+  it("test_plane:54", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(1), rational(1)] }).contains(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('True');
+  });
+  it("test_plane:55", () => {
+    expect(sympyStr(Plane(Point3D(rational(1), rational(2), rational(3), { evaluate: false }), { normalVector: [rational(1), rational(2), rational(3)] }).contains(Point3D(rational(1), rational(2), rational(3), { evaluate: false })))).toBe('True');
+  });
   it("test_plane:57", () => {
     expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).projection(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('Point3D(0, 0, 0)');
   });
   it("test_plane:59", () => {
     expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).projection(Point3D(rational(1), rational(1), rational(0), { evaluate: false })))).toBe('Point3D(7/6, 2/3, 1/6)');
   });
+  it("test_plane:60", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Point3D(rational(7, 6), rational(2, 3), rational(1, 6), { evaluate: false })))).toBe('True');
+  });
   it("test_plane:63", () => {
     expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).projectionLine(Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false }))))).toBe('Line3D(Point3D(0, 0, 0), Point3D(7/6, 2/3, 1/6))');
+  });
+  it("test_plane:64", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(7, 6), rational(2, 3), rational(1, 6), { evaluate: false }))))).toBe('True');
   });
   it("test_plane:71", () => {
     expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Point3D(rational(3692961730785921, 562949953421312), rational(-2449643398333641, 281474976710656), rational(-10113835603592613n, 562949953421312), { evaluate: false })))).toBe('False');
@@ -252,10 +267,9 @@ describe("sympy/geometry/tests/test_plane.py", () => {
   it("test_plane:89", () => {
     expect(sympyStr(Plane(Point3D(rational(2), rational(3), rational(7), { evaluate: false }), { normalVector: [rational(2), rational(2), rational(2)] }).isPerpendicular(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(1), rational(1), { evaluate: false }))))).toBe('True');
   });
-  // the arguments do not type-check against the public API
-  //   assert pl6.is_perpendicular((1, 1)) is False
-  //   => False
-  it.todo("test_plane:90");
+  it("test_plane:90", () => {
+    expect(sympyStr(Plane(Point3D(rational(2), rational(3), rational(7), { evaluate: false }), { normalVector: [rational(2), rational(2), rational(2)] }).isPerpendicular([1, 1]))).toBe('False');
+  });
   it("test_plane:92", () => {
     const v = new Sym('v', { real: true });
     const u = new Sym('u', { real: true });
@@ -455,6 +469,12 @@ describe("sympy/geometry/tests/test_plane.py", () => {
   it("test_plane:198", () => {
     expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(0), rational(12), rational(0)] }).intersection(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(1), rational(1)] })))).toBe('[Line3D(Point3D(0, 0, 0), Point3D(12, 0, -12))]');
   });
+  it("test_plane:199", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Point3D(rational(-5021361506104577, 1125899906842624), rational(-12958723438859059n, 4503599627370496), rational(-2916000426649905, 2251799813685248), { evaluate: false })))).toBe('True');
+  });
+  it("test_plane:200", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Point3D(rational(2823414231671255, 2251799813685248), rational(12101514339707735n, 2251799813685248), rational(21379614447744215n, 2251799813685248), { evaluate: false })))).toBe('True');
+  });
   it("test_plane:203", () => {
     expect(sympyStr(Point3D(rational(0), rational(0), rational(0), { evaluate: false }).equals(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('True');
   });
@@ -484,6 +504,9 @@ describe("sympy/geometry/tests/test_plane.py", () => {
   });
   it("test_plane:216", () => {
     expect(sympyStr(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(-1), rational(0), { evaluate: false })).equals(Line3D(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), Point3D(rational(1), rational(-1), rational(0), { evaluate: false }))))).toBe('True');
+  });
+  it("test_plane:218", () => {
+    expect(sympyStr(Plane(Point3D(rational(0), rational(0), rational(0), { evaluate: false }), { normalVector: [rational(1), rational(-2), rational(1)] }).contains(Point3D(rational(-11081457108232073n, 2251799813685248), rational(-5991113678840577, 1125899906842624), rational(-12882997607130235n, 2251799813685248), { evaluate: false })))).toBe('True');
   });
   it("test_plane:219", () => {
     expect(pyLen([])).toBe(0);

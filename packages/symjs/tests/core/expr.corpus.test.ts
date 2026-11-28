@@ -874,6 +874,34 @@ describe("doctests of sympy.core.expr", () => {
 });
 
 describe("sympy/core/tests/test_expr.py", () => {
+  it("test_relational:375", () => {
+    expect(sympyStr(Lt(pi, 3))).toBe('False');
+  });
+  it("test_relational:376", () => {
+    expect(sympyStr(Le(pi, 3))).toBe('False');
+  });
+  it("test_relational:377", () => {
+    expect(sympyStr(Gt(pi, 3))).toBe('True');
+  });
+  it("test_relational:378", () => {
+    expect(sympyStr(Ge(pi, 3))).toBe('True');
+  });
+  it("test_relational:379", () => {
+    expect(sympyStr(Lt(new Mul([rational(-1), pi]), 3))).toBe('True');
+  });
+  it("test_relational:380", () => {
+    expect(sympyStr(Le(new Mul([rational(-1), pi]), 3))).toBe('True');
+  });
+  it("test_relational:381", () => {
+    expect(sympyStr(Gt(new Mul([rational(-1), pi]), 3))).toBe('False');
+  });
+  it("test_relational:382", () => {
+    expect(sympyStr(Ge(new Mul([rational(-1), pi]), 3))).toBe('False');
+  });
+  it("test_relational:384", () => {
+    const r = new Sym('r', { real: true });
+    expect(sympyStr(Lt(new Add([rational(-2), r]), new Add([rational(-3), r])))).toBe('False');
+  });
   // an error outside the library
   //   assert Lt(x + I, x + I + 2).func == Lt
   //   => <class 'sympy.core.relational.StrictLessThan'>
@@ -893,6 +921,54 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_relational_assumptions:396", () => {
     const m4 = new Sym('m4', { negative: false });
     expect(sympyStr(Ge(m4, 0))).toBe('m4 >= 0');
+  });
+  it("test_relational_assumptions:401", () => {
+    const m1 = new Sym('m1', { nonnegative: false, real: true });
+    expect(sympyStr(Lt(m1, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:402", () => {
+    const m2 = new Sym('m2', { positive: false, real: true });
+    expect(sympyStr(Le(m2, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:403", () => {
+    const m3 = new Sym('m3', { nonpositive: false, real: true });
+    expect(sympyStr(Gt(m3, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:404", () => {
+    const m4 = new Sym('m4', { negative: false, real: true });
+    expect(sympyStr(Ge(m4, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:409", () => {
+    const m1 = new Sym('m1', { negative: true });
+    expect(sympyStr(Lt(m1, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:410", () => {
+    const m2 = new Sym('m2', { nonpositive: true });
+    expect(sympyStr(Le(m2, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:411", () => {
+    const m3 = new Sym('m3', { positive: true });
+    expect(sympyStr(Gt(m3, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:412", () => {
+    const m4 = new Sym('m4', { nonnegative: true });
+    expect(sympyStr(Ge(m4, 0))).toBe('True');
+  });
+  it("test_relational_assumptions:417", () => {
+    const m1 = new Sym('m1', { negative: false, real: true });
+    expect(sympyStr(Lt(m1, 0))).toBe('False');
+  });
+  it("test_relational_assumptions:418", () => {
+    const m2 = new Sym('m2', { nonpositive: false, real: true });
+    expect(sympyStr(Le(m2, 0))).toBe('False');
+  });
+  it("test_relational_assumptions:419", () => {
+    const m3 = new Sym('m3', { positive: false, real: true });
+    expect(sympyStr(Gt(m3, 0))).toBe('False');
+  });
+  it("test_relational_assumptions:420", () => {
+    const m4 = new Sym('m4', { nonnegative: false, real: true });
+    expect(sympyStr(Ge(m4, 0))).toBe('False');
   });
   it("test_basic_nostr:435", () => {
     // @ts-expect-error -- the public types reject the call as well
@@ -1093,6 +1169,10 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_as_leading_term:475", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(new Pow(x, rational(2)), x, {}))).toBe('x**2');
+  });
+  it.fails("test_as_leading_term:476", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asLeadingTerm(new Add([oo, x]), x, {}))).toBe('oo');
   });
   // the generated test does not reproduce the replay
   //   raises(ValueError, lambda: (x + 1).as_leading_term(1))
@@ -1619,6 +1699,18 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_doit:762", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(new Mul([rational(2), integral(x, [x])])))).toBe('x**2');
+  });
+  it("test_args:772", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
+  });
+  it("test_args:773", () => {
+    const y = new Sym('y');
+    expect(sympyStr(y.equals(y))).toBe('True');
+  });
+  it("test_args:774", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Mul([x, y]).equals(new Mul([x, y])))).toBe('True');
   });
   it("test_args:775", () => {
     const [x, y] = symbols('x y');
@@ -2818,6 +2910,12 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyStr(extractMultiplicatively(new Mul([rational(2), x]), rational(1)))).toBe('2*x');
   });
+  it.fails("test_extractions:1326", () => {
+    expect(sympyStr(extractMultiplicatively(S.NegativeInfinity, rational(5)))).toBe('-oo');
+  });
+  it("test_extractions:1327", () => {
+    expect(sympyStr(extractMultiplicatively(oo, rational(5)))).toBe('oo');
+  });
   it("test_extractions:1329", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(extractAdditively(new Mul([new Pow(x, rational(3)), new Pow(y, rational(3))]), rational(1)))).toBe('None');
@@ -2869,6 +2967,12 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_extractions:1341", () => {
     const x = new Sym('x');
     expect(sympyStr(extractAdditively(rational(2), x))).toBe('None');
+  });
+  it("test_extractions:1342", () => {
+    expect(sympyStr(extractAdditively(Float.fromPrec({ man: 1n, exp: 1n }, 53), new Float(2)))).toBe('0');
+  });
+  it("test_extractions:1343", () => {
+    expect(sympyStr(extractAdditively(Float.fromPrec({ man: 1n, exp: 1n }, 53), rational(2)))).toBe('0');
   });
   it("test_extractions:1344", () => {
     const x = new Sym('x');
@@ -4276,6 +4380,18 @@ describe("sympy/core/tests/test_expr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_round:2082", () => {
+    expect(sympyStr(round(nan))).toBe('nan');
+  });
+  it("test_round:2083", () => {
+    expect(sympyStr(round(oo))).toBe('oo');
+  });
+  it("test_round:2084", () => {
+    expect(sympyStr(round(S.NegativeInfinity))).toBe('-oo');
+  });
+  it("test_round:2085", () => {
+    expect(sympyStr(round(zoo))).toBe('zoo');
+  });
   it("test_round:2097", () => {
     expect(sympyStr(rational(0).isInteger)).toBe('True');
   });
@@ -4356,10 +4472,10 @@ describe("sympy/core/tests/test_expr.py", () => {
     const [a, b, t, c, z] = symbols('a b t c z');
     expect(equivalent(sympyStr(diff(new Pow(new Add([new Pow(new Add([a, new Mul([b, t])]), rational(2)), new Pow(new Add([c, new Mul([t, z])]), rational(2))]), rational(1, 2)), t, 2)), '(b**2 + z**2 - (b*(a + b*t) + z*(c + t*z))**2/((a + b*t)**2 + (c + t*z)**2))/sqrt((a + b*t)**2 + (c + t*z)**2)', [a, b, t, c, z], { fn: '.diff', input: 'sqrt((a + b*t)**2 + (c + t*z)**2)' })).toBe(true);
   });
-  // the arguments do not type-check against the public API
-  //   assert diff(e, t, 2, simplify=False) != ans
-  //   => (b**2 + z**2 - (b*(a + b*t) + z*(c + t*z))**2/((a + b*t)**2 + (c + t*z)**2))/sqrt((a + b*t)**2 + (c + t*z)**2)
-  it.todo("test_issue_6325:2178");
+  it("test_issue_6325:2178", () => {
+    const [a, b, t, c, z] = symbols('a b t c z');
+    expect(diff(new Pow(new Add([new Pow(new Add([a, new Mul([b, t])]), rational(2)), new Pow(new Add([c, new Mul([t, z])]), rational(2))]), rational(1, 2)), t, rational(2), { simplify: false }).equals(new Mul([new Pow(new Add([new Pow(new Add([a, new Mul([b, t])]), rational(2)), new Pow(new Add([c, new Mul([t, z])]), rational(2))]), rational(-1, 2)), new Add([new Pow(b, rational(2)), new Pow(z, rational(2)), new Mul([rational(-1), new Pow(new Add([new Pow(new Add([a, new Mul([b, t])]), rational(2)), new Pow(new Add([c, new Mul([t, z])]), rational(2))]), rational(-1)), new Pow(new Add([new Mul([b, new Add([a, new Mul([b, t])])]), new Mul([z, new Add([c, new Mul([t, z])])])]), rational(2))])])]))).toBe(false);
+  });
   it("test_issue_7426:2184", () => {
     const [a, c, x, z] = symbols('a c x z');
     expect(sympyStr(exprEquals(Mod(a, c), Mod(x, z)))).toBe('None');
@@ -4367,6 +4483,10 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_issue_11122:2189", () => {
     const x = new Sym('x', { extendedPositive: false });
     expect(sympyStr(unchanged(Gt, x, rational(0)))).toBe('True');
+  });
+  it("test_issue_11122:2193", () => {
+    const x = new Sym('x', { positive: false, real: true });
+    expect(sympyStr(Gt(x, 0))).toBe('False');
   });
   it("test_issue_10651:2203", () => {
     const x = new Sym('x', { real: true });

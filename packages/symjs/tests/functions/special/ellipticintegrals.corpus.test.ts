@@ -65,6 +65,9 @@ describe("sympy/functions/special/tests/test_elliptic_integrals.py", () => {
   it("test_K:24", () => {
     expect(sympyStr(fn('elliptic_k', [rational(1, 2)]))).toBe('8*pi**(3/2)/gamma(-1/4)**2');
   });
+  it("test_K:25", () => {
+    expect(sympyStr(fn('elliptic_k', [rational(1)]))).toBe('zoo');
+  });
   it("test_K:26", () => {
     expect(sympyStr(fn('elliptic_k', [rational(-1)]))).toBe('sqrt(2)*gamma(1/4)**2/(8*sqrt(pi))');
   });
@@ -187,6 +190,14 @@ describe("sympy/functions/special/tests/test_elliptic_integrals.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(fn('elliptic_e', [new Mul([rational(1, 2), pi, i]), m]))).toBe('i*elliptic_e(m)');
   });
+  it("test_E:85", () => {
+    const z = new Sym('z');
+    expect(sympyStr(fn('elliptic_e', [z, oo]))).toBe('zoo');
+  });
+  it("test_E:86", () => {
+    const z = new Sym('z');
+    expect(sympyStr(fn('elliptic_e', [z, S.NegativeInfinity]))).toBe('zoo');
+  });
   it("test_E:87", () => {
     expect(sympyStr(fn('elliptic_e', [rational(0)]))).toBe('pi/2');
   });
@@ -195,6 +206,12 @@ describe("sympy/functions/special/tests/test_elliptic_integrals.py", () => {
   });
   it("test_E:89", () => {
     expect(sympyStr(fn('elliptic_e', [oo]))).toBe('oo*I');
+  });
+  it("test_E:90", () => {
+    expect(sympyStr(fn('elliptic_e', [S.NegativeInfinity]))).toBe('oo');
+  });
+  it("test_E:91", () => {
+    expect(sympyStr(fn('elliptic_e', [zoo]))).toBe('zoo');
   });
   it("test_E:93", () => {
     const [z, m] = symbols('z m');
@@ -311,9 +328,19 @@ describe("sympy/functions/special/tests/test_elliptic_integrals.py", () => {
     const m = new Sym('m');
     expect(sympyStr(fn('elliptic_pi', [rational(0), m]))).toBe('elliptic_k(m)');
   });
+  it("test_P:140", () => {
+    const m = new Sym('m');
+    expect(sympyStr(fn('elliptic_pi', [rational(1), m]))).toBe('zoo');
+  });
   it("test_P:141", () => {
     const n = new Sym('n');
     expect(sympyStr(fn('elliptic_pi', [n, rational(0)]))).toBe('pi/(2*sqrt(1 - n))');
+  });
+  it("test_P:142", () => {
+    expect(sympyStr(fn('elliptic_pi', [rational(2), rational(1)]))).toBe('-oo');
+  });
+  it("test_P:143", () => {
+    expect(sympyStr(fn('elliptic_pi', [rational(-1), rational(1)]))).toBe('oo');
   });
   it("test_P:144", () => {
     const n = new Sym('n');

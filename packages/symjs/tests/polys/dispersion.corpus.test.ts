@@ -61,6 +61,10 @@ describe("sympy/polys/tests/test_dispersion.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dispersion(Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('4');
   });
+  it("test_dispersion:38", () => {
+    const x = new Sym('x');
+    expect(sympyStr(dispersion(Poly.from(new Add([rational(55), new Pow(x, rational(4)), new Mul([rational(-90), x]), new Mul([rational(-12), new Pow(x, rational(3))]), new Mul([rational(51), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr(), Poly.from(new Add([rational(1), new Pow(x, rational(4)), new Mul([rational(-3), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr()))).toBe('-oo');
+  });
   it("test_dispersion:80", () => {
     const x = new Sym('x');
     const v1 = new Mul([new Add([rational(1), x]), new Add([rational(2), x])]);

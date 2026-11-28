@@ -361,10 +361,9 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
   it("test_construction:369", () => {
     expect(sympyStr(Segment2D(Point2D(rational(-1), rational(0), { evaluate: false }), Point2D(rational(1), rational(0), { evaluate: false })).length)).toBe('2');
   });
-  // the arguments do not type-check against the public API
-  //   raises(GeometryError, lambda: Ellipse(None, None, 1, eccentricity = 1))
-  //   => None
-  it.todo("test_construction:371");
+  it("test_construction:371", () => {
+    expect(() => Ellipse(null, null, 1, { eccentricity: 1 })).toThrow(GeometryError);
+  });
   it("test_construction:374", () => {
     expect(() => Ellipse(Point2D(rational(3), rational(1), { evaluate: false }), { hradius: 3, eccentricity: -3 })).toThrow(GeometryError);
   });

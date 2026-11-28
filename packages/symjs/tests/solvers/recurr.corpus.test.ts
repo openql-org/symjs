@@ -76,6 +76,22 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(at(asItems(rsolveRatio([new Add([rational(-1), new Pow(n, rational(2)), new Mul([rational(-2), new Pow(n, rational(3))]), new Mul([rational(2), n])]), new Add([new Pow(n, rational(2)), new Mul([rational(-6), n]), new Mul([rational(2), new Pow(n, rational(3))])]), new Add([rational(-9), new Mul([rational(-18), n]), new Mul([rational(-11), new Pow(n, rational(2))]), new Mul([rational(-2), new Pow(n, rational(3))])]), new Add([rational(8), new Mul([rational(2), new Pow(n, rational(3))]), new Mul([rational(13), new Pow(n, rational(2))]), new Mul([rational(22), n])])], rational(0), n)), 0), Mul))).toBe('C0*(2*n - 3)/(2*(n**2 - 1))');
   });
+  it("test_rsolve_hyper:40", () => {
+    const [C0, C1] = symbols('C0 C1');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(new Add([new Mul([C0, new Pow(new Add([rational(1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), n)]), new Mul([C1, new Pow(new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), n)])]).equals(new Add([new Mul([C0, new Pow(new Add([rational(1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), n)]), new Mul([C1, new Pow(new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), n)])])))).toBe('True');
+  });
+  it("test_rsolve_hyper:45", () => {
+    const [C0, C1] = symbols('C0 C1');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(new Add([new Mul([C0, fn('rf', [new Mul([rational(-1), new Pow(rational(2), rational(1, 2))]), n])]), new Mul([C1, fn('rf', [new Pow(rational(2), rational(1, 2)), n])])]).equals(new Add([new Mul([C0, fn('rf', [new Mul([rational(-1), new Pow(rational(2), rational(1, 2))]), n])]), new Mul([C1, fn('rf', [new Pow(rational(2), rational(1, 2)), n])])])))).toBe('True');
+  });
+  it("test_rsolve_hyper:50", () => {
+    const [C0, C1] = symbols('C0 C1');
+    const k = new Sym('k', { integer: true });
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(new Add([new Mul([C0, fn('rf', [new Mul([rational(-1), new Pow(k, rational(1, 2))]), n])]), new Mul([C1, fn('rf', [new Pow(k, rational(1, 2)), n])])]).equals(new Add([new Mul([C0, fn('rf', [new Mul([rational(-1), new Pow(k, rational(1, 2))]), n])]), new Mul([C1, fn('rf', [new Pow(k, rational(1, 2)), n])])])))).toBe('True');
+  });
   it("test_rsolve_hyper:55", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(at(asItems(rsolveHyper([new Mul([rational(2), n, new Add([rational(1), n])]), new Add([rational(2), new Mul([rational(-1), new Pow(n, rational(2))]), new Mul([rational(-3), n])]), new Add([rational(-1), n])], rational(0), n)), 0), Add))).toBe('2**n*C0 + C1*factorial(n)');
@@ -294,6 +310,11 @@ describe("sympy/solvers/tests/test_recurr.py", () => {
   it("test_rsolve_0_sol_homogeneous:111", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(n)).toBe('n');
+  });
+  it("test_rsolve:119", () => {
+    const [C0, C1] = symbols('C0 C1');
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(new Add([new Mul([C0, new Pow(new Add([rational(1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), n)]), new Mul([C1, new Pow(new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), n)])]).equals(new Add([new Mul([C0, new Pow(new Add([rational(1, 2), new Mul([rational(-1, 2), new Pow(rational(5), rational(1, 2))])]), n)]), new Mul([C1, new Pow(new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(rational(5), rational(1, 2))])]), n)])])))).toBe('True');
   });
   it("test_rsolve:124", () => {
     const n = new Sym('n', { integer: true });

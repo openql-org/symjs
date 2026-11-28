@@ -1741,7 +1741,12 @@ function setFunction(v: Expr, expr: Expr, base: SetExpr): SetExpr | undefined {
     const slope = coefficients?.get(1);
     if (coefficients && [...coefficients.keys()].every((degree) => degree <= 1) && slope instanceof Rational && slope.isInteger && !slope.isZero) {
       const offset = coefficients.get(0) ?? S.Zero;
-      if (isIntegerQ(offset) === true) return range(add(offset, base === Naturals ? slope : S.Zero), slope.isPositive ? S.Infinity : S.NegativeInfinity, slope);
+      if (isIntegerQ(offset) === true) {
+        const start = add(offset, base === Naturals ? slope : S.Zero);
+        // the image 0, 1, 2, ... or 1, 2, 3, ... is the named set, as in SymPy
+        if (slope.isOne && start instanceof Rational && (start.isZero || start.isOne)) return start.isZero ? Naturals0 : Naturals;
+        return range(start, slope.isPositive ? S.Infinity : S.NegativeInfinity, slope);
+      }
     }
   }
   if (base === Integers && v instanceof Sym) return integersImage(v, expr);

@@ -293,7 +293,7 @@ describe("sympy/series/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(series(fn('cos', [x], { evaluate: false }), x, pi, 3, '+', {}))).toBe('-1 + (x - pi)**2/2 + O((x - pi)**3, (x, pi))');
   });
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert series(exp(x), x, n=8) == 1 + a*b + a**2*b**2/2 + \
   //           a**3*b**3/6 + a**4*b**4/24 + a**5*b**5/120 + a**6*b**6/720 + \
   //           a**7*b**7/5040 + O(a**8*b**8, a, b)

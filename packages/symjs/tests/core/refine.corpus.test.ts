@@ -578,10 +578,10 @@ describe("sympy/assumptions/tests/test_assumptions_2.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Q.positive(x))).not.toBe('~Q.positive(x)');
   });
-  // the arguments do not type-check against the public API
-  //   assert ~Q.positive(x) == ~Q.positive(x)
-  //   => ~Q.positive(x)
-  it.todo("test_equal:14");
+  it("test_equal:14", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Q.positive(x).invert())).toBe('~Q.positive(x)');
+  });
   it("test_pretty:18", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -596,11 +596,23 @@ describe("sympy/assumptions/tests/test_assumptions_2.py", () => {
   //           {Q.positive, Q.integer}) == "{Q.integer, Q.positive}"
   //   => {Q.integer, Q.positive}
   it.todo("test_pretty:19");
+  it("test_global:26", () => {
+    const x = new Sym('x');
+    expect(sympyStr(assuming([Relational(x, rational(0), '>', { evaluate: false })], () => true))).toBe('True');
+  });
   it("test_global:28", () => {
     const x = new Sym('x');
     const v1 = new AssumptionsContext();
     v1.add();
     expect(sympyStr(v1.has(Relational(x, rational(0), '>', { evaluate: false })))).toBe('False');
+  });
+  it("test_global:31", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(assuming([Relational(x, rational(0), '>', { evaluate: false }), Relational(y, rational(0), '>', { evaluate: false })], () => true))).toBe('True');
+  });
+  it("test_global:32", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(assuming([Relational(x, rational(0), '>', { evaluate: false }), Relational(y, rational(0), '>', { evaluate: false })], () => true))).toBe('True');
   });
   it("test_global:34", () => {
     const x = new Sym('x');

@@ -527,6 +527,14 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(fn('sin', [fn('re', [x], { evaluate: false })], { evaluate: false }), x))).toBe('2*pi');
   });
+  it("test_periodicity:211", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(new Add([new Pow(fn('cos', [x], { evaluate: false }), rational(2)), new Pow(fn('sin', [x], { evaluate: false }), rational(2))]), x))).toBe('0');
+  });
+  it("test_periodicity:212", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(periodicity(fn('tan', [x], { evaluate: false }), y))).toBe('0');
+  });
   it("test_periodicity:213", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(new Add([new Mul([I, fn('cos', [x], { evaluate: false })]), fn('sin', [x], { evaluate: false })]), x))).toBe('2*pi');
@@ -699,14 +707,14 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(Mod(new Pow(E, x), rational(3)), x))).toBe('None');
   });
-  // the arguments do not type-check against the public API
-  //   assert periodicity(tan(x), x, check=True) == pi
-  //   => pi
-  it.todo("test_periodicity_check:258");
-  // the arguments do not type-check against the public API
-  //   assert periodicity(sin(x) + cos(x), x, check=True) == 2*pi
-  //   => 2*pi
-  it.todo("test_periodicity_check:259");
+  it("test_periodicity_check:258", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(fn('tan', [x], { evaluate: false }), x, { check: true }))).toBe('pi');
+  });
+  it("test_periodicity_check:259", () => {
+    const x = new Sym('x');
+    expect(sympyStr(periodicity(new Add([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x, { check: true }))).toBe('2*pi');
+  });
   it("test_periodicity_check:260", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(fn('sec', [x], { evaluate: false }), x))).toBe('2*pi');
@@ -774,6 +782,14 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(stationaryPoints(fn('sin', [x], { evaluate: false }), x, interval(new Mul([rational(-1, 2), pi]), new Mul([rational(1, 2), pi]), false, false)))).toBe('{-pi/2, pi/2}');
   });
+  it("test_stationary_points:288", () => {
+    const x = new Sym('x');
+    expect(sympyStr(stationaryPoints(fn('sin', [x], { evaluate: false }), x, interval(rational(0), new Mul([rational(1, 4), pi]), false, true)))).toBe('EmptySet');
+  });
+  it.fails("test_stationary_points:290", () => {
+    const x = new Sym('x');
+    expect(sympyStr(stationaryPoints(fn('tan', [x], { evaluate: false }), x, Reals))).toBe('EmptySet');
+  });
   it("test_stationary_points:292", () => {
     const x = new Sym('x');
     expect(sympyMatches(stationaryPoints(new Mul([fn('cos', [x], { evaluate: false }), fn('sin', [x], { evaluate: false })]), x, interval(rational(0), pi, false, false)), '{3*pi/4, pi/4}')).toBe(true);
@@ -786,6 +802,10 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(stationaryPoints(new Mul([new Add([rational(-2), x]), new Add([rational(3), x])]), x, Reals))).toBe('{-1/2}');
   });
+  it("test_stationary_points:298", () => {
+    const x = new Sym('x');
+    expect(sympyStr(stationaryPoints(new Mul([new Pow(new Add([rational(-2), x]), rational(-1)), new Add([rational(3), x])]), x, interval(rational(-5), rational(5), false, false)))).toBe('EmptySet');
+  });
   it("test_stationary_points:300", () => {
     const x = new Sym('x');
     expect(sympyMatches(stationaryPoints(new Mul([new Pow(new Add([rational(-2), x]), rational(-1)), new Add([rational(3), new Pow(x, rational(2))])]), x, Reals), '{2 + sqrt(7), 2 - sqrt(7)}')).toBe(true);
@@ -797,6 +817,10 @@ describe("sympy/calculus/tests/test_util.py", () => {
   it("test_stationary_points:304", () => {
     const x = new Sym('x');
     expect(sympyStr(stationaryPoints(new Add([new Pow(x, rational(3)), new Pow(x, rational(4)), new Mul([rational(-5), new Pow(x, rational(2))])]), x, Reals))).toBe('{-2, 0, 5/4}');
+  });
+  it("test_stationary_points:306", () => {
+    const x = new Sym('x');
+    expect(sympyStr(stationaryPoints(new Pow(E, x), x, Reals))).toBe('EmptySet');
   });
   it("test_stationary_points:308", () => {
     const x = new Sym('x');
@@ -814,9 +838,21 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(stationaryPoints(y, x, EmptySet))).toBe('EmptySet');
   });
+  it("test_maximum:318", () => {
+    const x = new Sym('x');
+    expect(sympyStr(maximum(fn('sin', [x], { evaluate: false }), x, Reals))).toBe('1');
+  });
   it("test_maximum:319", () => {
     const x = new Sym('x');
     expect(sympyStr(maximum(fn('sin', [x], { evaluate: false }), x, interval(rational(0), rational(1), false, false)))).toBe('sin(1)');
+  });
+  // a function that did not come from the library
+  //   assert maximum(tan(x), x) is oo
+  //   => oo
+  it.todo("test_maximum:320");
+  it("test_maximum:321", () => {
+    const x = new Sym('x');
+    expect(sympyStr(maximum(fn('tan', [x], { evaluate: false }), x, interval(new Mul([rational(-1, 4), pi]), new Mul([rational(1, 4), pi]), false, false)))).toBe('1');
   });
   it("test_maximum:322", () => {
     const x = new Sym('x');
@@ -824,6 +860,10 @@ describe("sympy/calculus/tests/test_util.py", () => {
   });
   it("test_maximum:323", () => {
     expect(sympyStr(simplify(new Mul([new Pow(new Add([rational(1, 2), new Mul([rational(-1, 4), new Pow(rational(2), rational(1, 2))])]), rational(1, 2)), new Pow(new Add([rational(1, 2), new Mul([rational(1, 4), new Pow(rational(2), rational(1, 2))])]), rational(1, 2))]), { inverse: false, rational: false, doit: true }))).toBe('sqrt(2)/4');
+  });
+  it("test_maximum:325", () => {
+    const x = new Sym('x');
+    expect(sympyStr(maximum(new Mul([new Add([rational(-2), x]), new Add([rational(3), x])]), x, Reals))).toBe('oo');
   });
   it("test_maximum:326", () => {
     const x = new Sym('x');
@@ -839,6 +879,13 @@ describe("sympy/calculus/tests/test_util.py", () => {
   it("test_maximum:330", () => {
     const x = new Sym('x');
     expect(sympyStr(maximum(new Pow(E, x), x, interval(S.NegativeInfinity, rational(2), true, false)))).toBe('exp(2)');
+  });
+  it.fails("test_maximum:331", () => {
+    expect(sympyStr(simplify(oo))).toBe('-1');
+  });
+  it.fails("test_maximum:332", () => {
+    const x = new Sym('x');
+    expect(sympyStr(maximum(fn('cos', [x], { evaluate: false }), x, new SetOp('Union', [interval(rational(-6), rational(-3), false, false), interval(rational(0), rational(5), false, false)])))).toBe('1');
   });
   it("test_maximum:334", () => {
     const x = new Sym('x');
@@ -888,9 +935,21 @@ describe("sympy/calculus/tests/test_util.py", () => {
   //   raises(ValueError, lambda : maximum(sin(x), S.One))
   //   => None
   it.todo("test_maximum:346");
+  it("test_minimum:350", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimum(fn('sin', [x], { evaluate: false }), x, Reals))).toBe('-1');
+  });
   it("test_minimum:351", () => {
     const x = new Sym('x');
     expect(sympyStr(minimum(fn('sin', [x], { evaluate: false }), x, interval(rational(1), rational(4), false, false)))).toBe('sin(4)');
+  });
+  // a function that did not come from the library
+  //   assert minimum(tan(x), x) is -oo
+  //   => -oo
+  it.todo("test_minimum:352");
+  it("test_minimum:353", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimum(fn('tan', [x], { evaluate: false }), x, interval(new Mul([rational(-1, 4), pi]), new Mul([rational(1, 4), pi]), false, false)))).toBe('-1');
   });
   it("test_minimum:354", () => {
     const x = new Sym('x');
@@ -914,6 +973,14 @@ describe("sympy/calculus/tests/test_util.py", () => {
   it("test_minimum:360", () => {
     const x = new Sym('x');
     expect(sympyStr(minimum(new Pow(E, x), x, interval(rational(-2), oo, false, true)))).toBe('exp(-2)');
+  });
+  it("test_minimum:361", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimum(new Add([new Mul([rational(-1), x]), fn('log', [x], { evaluate: false })]), x, Reals))).toBe('-oo');
+  });
+  it.fails("test_minimum:362", () => {
+    const x = new Sym('x');
+    expect(sympyStr(minimum(fn('cos', [x], { evaluate: false }), x, new SetOp('Union', [interval(rational(-6), rational(-3), false, false), interval(rational(0), rational(5), false, false)])))).toBe('-1');
   });
   it("test_minimum:364", () => {
     const x = new Sym('x');

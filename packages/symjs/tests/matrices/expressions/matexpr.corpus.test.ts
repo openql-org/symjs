@@ -1375,12 +1375,23 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_MatrixSet:562", () => {
     expect(sympyStr(interval(S.NegativeInfinity, oo, true, true))).toBe('Reals');
   });
+  it("test_MatrixSet:564", () => {
+    expect(sympyStr(MatrixSet(rational(2), rational(2), Reals).contains(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])))).toBe('True');
+  });
+  it("test_MatrixSet:566", () => {
+    expect(sympyStr(MatrixSet(rational(2), rational(2), Reals).contains(ZeroMatrix(rational(2), rational(2))))).toBe('True');
+  });
   // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: A in M)
   //   => None
   it.todo("test_MatrixSet:567");
   it("test_MatrixSet:568", () => {
     expect(() => MatrixSet(rational(2), rational(2), Reals).contains(rational(1))).toThrow(TypeError);
+  });
+  it.fails("test_MatrixSet:570", () => {
+    const n = new Sym('n', { integer: true });
+    const m = new Sym('m', { integer: true });
+    expect(sympyStr(MatrixSet(n, m, Reals).contains(new MatrixSymbol('A', n, m)))).toBe('True');
   });
   // the generated test does not reproduce the replay
   //   raises(TypeError, lambda: C in M)
@@ -1636,7 +1647,7 @@ describe("sympy/matrices/expressions/tests/test_matmul.py", () => {
     expect(sympyStr(MatMul())).toBe('I');
   });
   it("test_generic_identity:171", () => {
-    expect(sympyStr(MatMul())).not.toBe('1');
+    expect(MatMul().equals(rational(1))).toBe(false);
   });
   it("test_issue_23519:180", () => {
     const N = new Sym('N', { integer: true });
@@ -2779,6 +2790,54 @@ describe("sympy/matrices/tests/test_immutable.py", () => {
   it("test_deterimant:113", () => {
     expect(sympyStr(Matrix.of([[rational(0), rational(1), rational(2), rational(3)], [rational(1), rational(2), rational(3), rational(4)], [rational(2), rational(3), rational(4), rational(5)], [rational(3), rational(4), rational(5), rational(6)]]).det())).toBe('0');
   });
+  // expected an expression, got Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  //   assert Equality(IM, IM) is S.true
+  //   => True
+  it.todo("test_Equality:117");
+  // expected an expression, got Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  //   assert Unequality(IM, IM) is S.false
+  //   => False
+  it.todo("test_Equality:118");
+  // expected an expression, got Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  //   assert Equality(IM, IM.subs(1, 2)) is S.false
+  //   => False
+  it.todo("test_Equality:119");
+  // expected an expression, got Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  //   assert Unequality(IM, IM.subs(1, 2)) is S.true
+  //   => True
+  it.todo("test_Equality:120");
+  // expected an expression, got Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  //   assert Equality(IM, 2) is S.false
+  //   => False
+  it.todo("test_Equality:121");
+  // expected an expression, got Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  //   assert Unequality(IM, 2) is S.true
+  //   => True
+  it.todo("test_Equality:122");
+  // expected an expression, got Matrix([[x], [y]])
+  //   assert Equality(M, IM) is S.false
+  //   => False
+  it.todo("test_Equality:124");
+  // expected an expression, got Matrix([[x], [y]])
+  //   assert Unequality(M, IM) is S.true
+  //   => True
+  it.todo("test_Equality:125");
+  it.fails("test_Equality:126", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(Matrix.of([[x], [y]]).sub(Matrix.of([[rational(2)], [y]])).subs(x, rational(2)))).toBe('True');
+  });
+  // expected an expression, got Matrix([[x], [y]])
+  //   assert Unequality(M, M.subs(x, 2)).subs(x, 2) is S.false
+  //   => False
+  it.todo("test_Equality:127");
+  it.fails("test_Equality:128", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(Matrix.of([[x], [y]]).sub(Matrix.of([[rational(2)], [y]])).subs(x, rational(3)))).toBe('False');
+  });
+  // expected an expression, got Matrix([[x], [y]])
+  //   assert Unequality(M, M.subs(x, 2)).subs(x, 3) is S.true
+  //   => True
+  it.todo("test_Equality:129");
   it("test_integrate:134", () => {
     const x = new Sym('x');
     expect(sympyMatches(Matrix.of([[x, new Mul([rational(2), x]), new Mul([rational(3), x])], [new Mul([rational(4), x]), new Mul([rational(5), x]), new Mul([rational(6), x])], [new Mul([rational(7), x]), new Mul([rational(8), x]), new Mul([rational(9), x])]]).shape, '(3, 3)')).toBe(true);

@@ -548,6 +548,10 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceRationalInequalities([[Relational(new Add([rational(-2), new Pow(x, rational(2))]), rational(0), '<', { evaluate: false }), Relational(new Add([rational(-1), new Pow(x, rational(2))]), rational(0), '!=', { evaluate: false })]], x, false))).toBe('Union(Interval.open(-1, 1), Interval.open(1, sqrt(2)), Interval.open(-sqrt(2), -1))');
   });
+  it("test_reduce_poly_inequalities_real_interval:114", () => {
+    const x = new Sym('x');
+    expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, rational(2)), Float.fromPrec({ man: -1n, exp: 0n }, 53), '<', { evaluate: false })]], x))).toBe('False');
+  });
   it("test_reduce_poly_inequalities_complex_relational:118", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceRationalInequalities([[Relational(new Pow(x, rational(2)), rational(0), '==', { evaluate: false })]], x, true))).toBe('Eq(x, 0)');
@@ -705,6 +709,10 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceInequalities([Relational(new Pow(x, rational(2)), rational(0), '==', { evaluate: false }), S['false']], []))).toBe('False');
   });
+  it.fails("test_reduce_inequalities_boolean:221", () => {
+    const x = new Sym('x');
+    expect(sympyStr(reduceInequalities([Relational(new Pow(x, rational(2)), rational(0), '>=', { evaluate: false })], []))).toBe('True');
+  });
   it("test_reduce_inequalities_multivariate:225", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(reduceInequalities([Relational(new Pow(x, rational(2)), rational(1), '>=', { evaluate: false }), Relational(new Pow(y, rational(2)), rational(1), '>=', { evaluate: false })], []))).toBe('(((1 <= x) & (x < oo)) | ((-oo < x) & (x <= -1))) & (((1 <= y) & (y < oo)) | ((-oo < y) & (y <= -1)))');
@@ -860,6 +868,14 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
   it("test_solve_univariate_inequality:328", () => {
     const x = new Sym('x');
     expect(() => solveUnivariateInequality(Relational(new Add([x, new Mul([rational(-1), I])]), rational(0), '<', { evaluate: false }), x)).toThrow(TypeError);
+  });
+  it("test_solve_univariate_inequality:331", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveUnivariateInequality(Relational(new Add([x, new Pow(x, rational(2)), new Mul([rational(-1), x, new Add([rational(1), x])])]), rational(0), '<', { evaluate: false }), x, { relational: false }))).toBe('EmptySet');
+  });
+  it("test_solve_univariate_inequality:332", () => {
+    const x = new Sym('x');
+    expect(sympyStr(solveUnivariateInequality(Relational(new Add([x, new Pow(x, rational(2)), new Mul([rational(-1), x, new Add([rational(1), x])])]), rational(0), '<=', { evaluate: false }), x, { relational: false }))).toBe('Reals');
   });
   it("test_solve_univariate_inequality:335", () => {
     const x = new Sym('x');

@@ -495,7 +495,6 @@
 {"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_F6","line":368,"src":"assert partTest == partDesired","reason":"non-call-expression","count":1},
 {"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_G16","line":407,"src":"assert list(islice(cf_i(pi),10)) == [3, 7, 15, 1, 292, 1, 1, 1, 2, 1]","reason":"stateful-iterator-input","count":1},
 {"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_H4","line":456,"src":"assert type(expr) is Mul","reason":"not-exported-api","count":1},
-{"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_J6","line":728,"src":"assert mpmath.besselj(2, 1 + 1j).ae(mpc('0.04157988694396212', '0.24739764151330632'))","reason":"unserializable-input","detail":"mpc","count":1},
 {"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_K2","line":797,"src":"assert abs(3 - sqrt(7) + I*sqrt(6*sqrt(7) - 15)) == 1","reason":"not-exported-api","count":1},
 {"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_M2","line":902,"src":"assert all(s.expand(complex=True).is_real for s in sol)","reason":"stateful-iterator-input","count":1},
 {"module":"sympy.utilities.tests.test_wester","category":"utilities","test":"test_M6","line":911,"src":"assert set(solveset(x**7 - 1, x)) == \\\n        {cos(n*pi*R(2, 7)) + I*sin(n*pi*R(2, 7)) for n in range(0, 7)}","reason":"not-exported-api","count":1},

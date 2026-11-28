@@ -1281,6 +1281,14 @@ it('replays the upstream set assertions through the public API', () => {
   }
 });
 
+it('names the shifted natural numbers that start at 0 or 1', () => {
+  const lam = (e: sj.Expr) => sj.Lambda(x, e);
+  expect(sj.imageset(lam(x.sub(1)), sj.Naturals)).toBe(sj.Naturals0);
+  expect(sj.imageset(lam(x.add(1)), sj.Naturals0)).toBe(sj.Naturals);
+  expect(sj.str(sj.imageset(lam(x.add(2)), sj.Naturals))).toBe('Range(3, oo, 1)');
+  expect(sj.str(sj.imageset(lam(x.sub(1)), sj.Naturals0))).toBe('Range(-1, oo, 1)');
+});
+
 it('converts interval endpoints at the requested binary precision', () => {
   const bounds = (a: sj.ExprLike, b: sj.ExprLike) => cast(I(a, b), sj.Interval);
   const [e, pi] = bounds(sj.E, sj.pi).toMpi(112);

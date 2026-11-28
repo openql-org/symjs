@@ -131,14 +131,374 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const [x, t] = symbols('x t');
     expect(sympyMatches(fracIn(Poly.from(new Mul([new Pow(new Add([rational(1), x]), rational(-1)), new Add([rational(2), x])]), [t], { domain: 'ZZ(x)', pure: false }), x, { cancel: true }), '(Poly(x + 2, x, domain=\'ZZ\'), Poly(x + 1, x, domain=\'ZZ\'))')).toBe(true);
   });
+  it("test_as_poly_1t:47", () => {
+    const [t, z] = symbols('t z');
+    expect(sympyStr(Poly.from(new Add([t, new Mul([rational(2), z])]), [t, z], { domain: 'ZZ', pure: false }).eq(Poly.from(new Add([t, new Mul([rational(2), z])]), [t, z], { domain: 'ZZ', pure: false })))).toBe('True');
+  });
+  it("test_as_poly_1t:49", () => {
+    const [z, t] = symbols('z t');
+    expect(sympyStr(Poly.from(new Add([new Mul([rational(2), z]), new Mul([rational(3), new Pow(z, rational(2))])]), [t, z], { domain: 'ZZ', pure: false }).eq(Poly.from(new Add([new Mul([rational(2), z]), new Mul([rational(3), new Pow(z, rational(2))])]), [t, z], { domain: 'ZZ', pure: false })))).toBe('True');
+  });
+  it("test_as_poly_1t:51", () => {
+    const [z, t] = symbols('z t');
+    expect(sympyStr(Poly.from(new Mul([rational(2), z, new Pow(new Add([rational(1), new Pow(E, rational(2))]), rational(-1))]), [t, z], { domain: 'ZZ(E)', pure: false }).eq(Poly.from(new Mul([rational(2), z, new Pow(new Add([rational(1), new Pow(E, rational(2))]), rational(-1))]), [t, z], { domain: 'ZZ(E)', pure: false })))).toBe('True');
+  });
+  it("test_as_poly_1t:53", () => {
+    const [t, z] = symbols('t z');
+    expect(sympyStr(Poly.from(new Add([t, new Mul([rational(2), z, new Pow(new Add([rational(1), new Pow(E, rational(2))]), rational(-1))])]), [t, z], { domain: 'ZZ(E)', pure: false }).eq(Poly.from(new Add([t, new Mul([rational(2), z, new Pow(new Add([rational(1), new Pow(E, rational(2))]), rational(-1))])]), [t, z], { domain: 'ZZ(E)', pure: false })))).toBe('True');
+  });
   it("test_as_poly_1t:55", () => {
     const [t, z] = symbols('t z');
     expect(sympyStr(asPoly1t(rational(0), t, z))).toBe('Poly(0, t, z, domain=\'ZZ\')');
   });
+  // a value without provenance ([object Object] Add)
+  //   assert derivation(p, DE) == Poly(-20*x**4*t**6 + (2*x**3 + 16*x**4)*t**5 +
+  //           (21*x**2 + 12*x**3)*t**4 + (x*Rational(7, 2) - 25*x**2 - 12*x**3)*t**3 +
+  //           (-5 - x*Rational(15, 2) + 7*x**2)*t**2 - (3 - 8*x - 10*x**2 - 4*x**3)/(2*x)*t +
+  //           (1 - 4*x**2)/(2*x), t)
+  //   => Poly(-20*x**4*t**6 + (16*x**4 + 2*x**3)*t**5 + (12*x**3 + 21*x**2)*t**4 + (-12*x**3 - 25*x**2 + 7*x/2)*t**3 + (7*x**2 - 15*x/2 - 5)*t**2 + (4*x**3 + 10*x**2 + 8*x - 3)/(2*x)*t + (1 - 4*x**2)/(2*x), t, domain='ZZ(x)')
+  it.todo("test_derivation:62");
+  // a value that depends on itself
+  //   assert derivation(Poly(1, t), DE) == Poly(0, t)
+  //   => Poly(0, t, domain='ZZ')
+  it.todo("test_derivation:66");
+  // a value without provenance ([object Object] Add)
+  //   assert derivation(Poly(t, t), DE) == DE.d
+  //   => Poly(-t**2 - 3/(2*x)*t + 1/(2*x), t, domain='ZZ(x)')
+  it.todo("test_derivation:67");
+  // a value without provenance ([object Object] Add)
+  //   assert derivation(Poly(t**2 + 1/x*t + (1 - 2*x)/(4*x**2), t), DE) == \
+  //           Poly(-2*t**3 - 4/x*t**2 - (5 - 2*x)/(2*x**2)*t - (1 - 2*x)/(2*x**3), t, domain='ZZ(x)')
+  //   => Poly(-2*t**3 - 4/x*t**2 + (2*x - 5)/(2*x**2)*t + (2*x - 1)/(2*x**3), t, domain='ZZ(x)')
+  it.todo("test_derivation:68");
+  // a value without provenance ([object Object] Mul)
+  //   assert derivation(Poly(x*t*t1, t), DE) == Poly(t*t1 + x*t*t1 + t, t)
+  //   => Poly((t1*x + t1 + 1)*t, t, domain='ZZ[x,t1]')
+  it.todo("test_derivation:71");
+  // a value that depends on itself
+  //   assert derivation(Poly(x*t*t1, t), DE, coefficientD=True) == \
+  //           Poly((1 + t1)*t, t)
+  //   => Poly((t1 + 1)*t, t, domain='ZZ[t1]')
+  it.todo("test_derivation:72");
+  // a value without provenance ([object Object] Rational)
+  //   assert derivation(Poly(x, x), DE) == Poly(1, x)
+  //   => Poly(1, x, domain='ZZ')
+  it.todo("test_derivation:75");
+  // a result object that did not come from the library
+  //   assert derivation((x + 1)/(x - 1), DE, basic=True) == -2/(1 - 2*x + x**2)
+  //   => -2/(x**2 - 2*x + 1)
+  it.todo("test_derivation:77");
+  // a result object that did not come from the library
+  //   assert derivation((t + 1)/(t - 1), DE, basic=True) == -2*t/(1 - 2*t + t**2)
+  //   => -2*t/(t**2 - 2*t + 1)
+  it.todo("test_derivation:79");
+  it("test_derivation:80", () => {
+    const t = new Sym('t');
+    expect(sympyStr(t)).toBe('t');
+  });
+  // a value without provenance ([object Object] Add)
+  //   assert splitfactor(p, DE) == (Poly(4*x**4*t**3 + (-8*x**3 - 4*x**4)*t**2 +
+  //           (4*x**2 + 8*x**3)*t - 4*x**2, t, domain='ZZ(x)'),
+  //           Poly(t**2 + 1/x*t + (1 - 2*x)/(4*x**2), t, domain='ZZ(x)'))
+  //   => (Poly(4*x**4*t**3 + (-4*x**4 - 8*x**3)*t**2 + (8*x**3 + 4*x**2)*t - 4*x**2, t, domain='ZZ(x)'), Poly(t**2 + 1/x*t + (1 - 2*x)/(4*x**2), t, domain='ZZ(x)'))
+  it.todo("test_splitfactor:87");
+  // a value without provenance ([object Object] Rational)
+  //   assert splitfactor(Poly(x, t), DE) == (Poly(x, t), Poly(1, t))
+  //   => (Poly(x, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ'))
+  it.todo("test_splitfactor:90");
+  // a value that depends on itself
+  //   assert splitfactor(r, DE, coefficientD=True) == \
+  //           (Poly(x*z - x**2 - z*x**3 + x**4, t), Poly(-x**2 + 4*x**2*z**2, t))
+  //   => (Poly(x**4 - x**3*z - x**2 + x*z, t, domain='ZZ[x,z]'), Poly(4*x**2*z**2 - x**2, t, domain='ZZ[x,z]'))
+  it.todo("test_splitfactor:93");
+  // a primitive result that no library call returned
+  //   assert splitfactor_sqf(r, DE, coefficientD=True) == \
+  //           (((Poly(x*z - x**2 - z*x**3 + x**4, t), 1),), ((Poly(-x**2 + 4*x**2*z**2, t), 1),))
+  //   => (((Poly(x**4 - x**3*z - x**2 + x*z, t, domain='ZZ[x,z]'), 1),), ((Poly(4*x**2*z**2 - x**2, t, domain='ZZ[x,z]'), 1),))
+  it.todo("test_splitfactor:95");
+  // a value without provenance ([object Object] Rational)
+  //   assert splitfactor(Poly(0, t), DE) == (Poly(0, t), Poly(1, t))
+  //   => (Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ'))
+  it.todo("test_splitfactor:97");
+  // a primitive result that no library call returned
+  //   assert splitfactor_sqf(Poly(0, t), DE) == (((Poly(0, t), 1),), ())
+  //   => (((Poly(0, t, domain='ZZ'), 1),), ())
+  it.todo("test_splitfactor:98");
+  // a value without provenance ([object Object] Rational)
+  //   assert canonical_representation(Poly(x - t, t), Poly(t**2, t), DE) == \
+  //           (Poly(0, t, domain='ZZ[x]'), (Poly(0, t, domain='QQ[x]'),
+  //           Poly(1, t, domain='ZZ')), (Poly(-t + x, t, domain='QQ[x]'),
+  //           Poly(t**2, t)))
+  //   => (Poly(0, t, domain='ZZ[x]'), (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='ZZ')), (Poly(-t + x, t, domain='QQ[x]'), Poly(t**2, t, domain='ZZ')))
+  it.todo("test_canonical_representation:103");
+  // a value without provenance ([object Object] Add)
+  //   assert canonical_representation(Poly(t**5 + t**3 + x**2*t + 1, t),
+  //       Poly((t**2 + 1)**3, t), DE) == \
+  //           (Poly(0, t, domain='ZZ[x]'), (Poly(t**5 + t**3 + x**2*t + 1, t, domain='QQ[x]'),
+  //            Poly(t**6 + 3*t**4 + 3*t**2 + 1, t, domain='QQ')),
+  //           (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ')))
+  //   => (Poly(0, t, domain='ZZ[x]'), (Poly(t**5 + t**3 + x**2*t + 1, t, domain='QQ[x]'), Poly(t**6 + 3*t**4 + 3*t**2 + 1, t, domain='QQ')), (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ')))
+  it.todo("test_canonical_representation:108");
+  // a value without provenance ([object Object] Mul)
+  //   assert hermite_reduce(Poly(x - t, t), Poly(t**2, t), DE) == \
+  //           ((Poly(-x, t, domain='QQ[x]'), Poly(t, t, domain='QQ[x]')),
+  //            (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')),
+  //            (Poly(-x, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')))
+  //   => ((Poly(-x, t, domain='QQ[x]'), Poly(t, t, domain='QQ[x]')), (Poly(0, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')), (Poly(-x, t, domain='QQ[x]'), Poly(1, t, domain='QQ[x]')))
+  it.todo("test_hermite_reduce:118");
+  // a value without provenance ([object Object] Add)
+  //   assert hermite_reduce(
+  //               Poly(x**2*t**5 + x*t**4 - nu**2*t**3 - x*(x**2 + 1)*t**2 - (x**2 - nu**2)*t - x**5/4, t),
+  //               Poly(x**2*t**4 + x**2*(x**2 + 2)*t**2 + x**2 + x**4 + x**6/4, t), DE) == \
+  //           ((Poly(-x**2 - 4, t, domain='ZZ(x,nu)'), Poly(4*t**2 + 2*x**2 + 4, t, domain='ZZ(x,nu)')),
+  //            (Poly((-2*nu**2 - x**4)*t - (2*x**3 + 2*x), t, domain='ZZ(x,nu)'),
+  //             Poly(2*x**2*t**2 + x**4 + 2*x**2, t, domain='ZZ(x,nu)')),
+  //            (Poly(x*t + 1, t, domain='ZZ(x,nu)'), Poly(x, t, domain='ZZ(x,nu)')))
+  //   => ((Poly(-x**2 - 4, t, domain='ZZ(x,nu)'), Poly(4*t**2 + 2*x**2 + 4, t, domain='ZZ(x,nu)')), (Poly((-2*nu**2 - x**4)*t - 2*x**3 - 2*x, t, domain='ZZ(x,nu)'), Poly(2*x**2*t**2 + x**4 + 2*x**2, t, domain='ZZ(x,nu)')), (Poly(x*t + 1, t, domain='ZZ(x,nu)'), Poly(x, t, domain='ZZ(x,nu)')))
+  it.todo("test_hermite_reduce:125");
+  // a value without provenance ([object Object] Add)
+  //   assert hermite_reduce(a, d, DE) == \
+  //           ((Poly(3*t**2 + t + 3*x, t, domain='ZZ(x)'),
+  //             Poly(3*t**4 - 9*x*t**3 + 9*x**2*t**2 - 3*x**3*t, t, domain='ZZ(x)')),
+  //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')),
+  //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')))
+  //   => ((Poly(3*t**2 + t + 3*x, t, domain='ZZ(x)'), Poly(3*t**4 - 9*x*t**3 + 9*x**2*t**2 - 3*x**3*t, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')))
+  it.todo("test_hermite_reduce:138");
+  // a value without provenance ([object Object] Rational)
+  //   assert hermite_reduce(
+  //               Poly(-t**2 + 2*t + 2, t, domain='ZZ(x)'),
+  //               Poly(-x*t**2 + 2*x*t - x, t, domain='ZZ(x)'), DE) == \
+  //           ((Poly(3, t, domain='ZZ(x)'), Poly(t - 1, t, domain='ZZ(x)')),
+  //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')),
+  //            (Poly(1, t, domain='ZZ(x)'), Poly(x, t, domain='ZZ(x)')))
+  //   => ((Poly(3, t, domain='ZZ(x)'), Poly(t - 1, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(1, t, domain='ZZ(x)'), Poly(x, t, domain='ZZ(x)')))
+  it.todo("test_hermite_reduce:144");
+  // a value without provenance ([object Object] Add)
+  //   assert hermite_reduce(
+  //               Poly(-x**2*t**6 + (-1 - 2*x**3 + x**4)*t**3 + (-3 - 3*x**4)*t**2 -
+  //                   2*x*t - x - 3*x**2, t, domain='ZZ(x)'),
+  //               Poly(x**4*t**6 - 2*x**2*t**3 + 1, t, domain='ZZ(x)'), DE) == \
+  //           ((Poly(x**3*t + x**4 + 1, t, domain='ZZ(x)'), Poly(x**3*t**3 - x, t, domain='ZZ(x)')),
+  //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')),
+  //            (Poly(-1, t, domain='ZZ(x)'), Poly(x**2, t, domain='ZZ(x)')))
+  //   => ((Poly(x**3*t + x**4 + 1, t, domain='ZZ(x)'), Poly(x**3*t**3 - x, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(-1, t, domain='ZZ(x)'), Poly(x**2, t, domain='ZZ(x)')))
+  it.todo("test_hermite_reduce:151");
+  // a value without provenance ([object Object] Add)
+  //   assert hermite_reduce(
+  //               Poly((-2 + 3*x)*t**3 + (-1 + x)*t**2 + (-4*x + 2*x**2)*t + x**2, t),
+  //               Poly(x*t**6 - 4*x**2*t**5 + 6*x**3*t**4 - 4*x**4*t**3 + x**5*t**2, t), DE) == \
+  //           ((Poly(3*t**2 + t + 3*x, t, domain='ZZ(x)'),
+  //             Poly(3*t**4 - 9*x*t**3 + 9*x**2*t**2 - 3*x**3*t, t, domain='ZZ(x)')),
+  //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')),
+  //            (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')))
+  //   => ((Poly(3*t**2 + t + 3*x, t, domain='ZZ(x)'), Poly(3*t**4 - 9*x*t**3 + 9*x**2*t**2 - 3*x**3*t, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), (Poly(0, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')))
+  it.todo("test_hermite_reduce:159");
+  // a value that depends on itself
+  //   assert polynomial_reduce(Poly(1 + x*t + t**2, t), DE) == \
+  //           (Poly(t, t), Poly(x*t, t))
+  //   => (Poly(t, t, domain='ZZ'), Poly(x*t, t, domain='ZZ[x]'))
+  it.todo("test_polynomial_reduce:170");
+  // a value without provenance ([object Object] KPoly)
+  //   assert polynomial_reduce(Poly(0, t), DE) == \
+  //           (Poly(0, t), Poly(0, t))
+  //   => (Poly(0, t, domain='ZZ'), Poly(0, t, domain='ZZ'))
+  it.todo("test_polynomial_reduce:172");
+  // no adapter for laurent_series
+  //   assert laurent_series(a, d, F, n, DE) == \
+  //           (Poly(-3*t**3 + 3*t**2 - 6*t - 8, t), Poly(t**5 + t**4 - 2*t**3 - 2*t**2 + t + 1, t),
+  //           [Poly(-3*t**3 - 6*t**2, t, domain='QQ'), Poly(2*t**6 + 6*t**5 - 8*t**3, t, domain='QQ')])
+  //   => (Poly(-3*t**3 + 3*t**2 - 6*t - 8, t, domain='ZZ'), Poly(t**5 + t**4 - 2*t**3 - 2*t**2 + t + 1, t, domain='ZZ'), [Poly(-3*t**3 - 6*t**2, t, domain='QQ'), Poly(2*t**6 + 6*t**5 - 8*t**3, t, domain='QQ')])
+  it.todo("test_laurent_series:182");
+  // no adapter for recognize_derivative
+  //   assert recognize_derivative(a, d, DE) == False
+  //   => False
+  it.todo("test_recognize_derivative:191");
+  // no adapter for recognize_derivative
+  //   assert recognize_derivative(a, d, DE) == False
+  //   => False
+  it.todo("test_recognize_derivative:195");
+  // no adapter for recognize_derivative
+  //   assert recognize_derivative(Poly(x*t, t), Poly(1, t), DE) == True
+  //   => True
+  it.todo("test_recognize_derivative:196");
+  // no adapter for recognize_derivative
+  //   assert recognize_derivative(Poly(t, t), Poly(1, t), DE) == True
+  //   => True
+  it.todo("test_recognize_derivative:198");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(a, d, DE, z) == True
+  //   => True
+  it.todo("test_recognize_log_derivative:206");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(Poly(t + 1, t), Poly(t + x, t), DE) == True
+  //   => True
+  it.todo("test_recognize_log_derivative:208");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(Poly(2, t), Poly(t**2 - 1, t), DE) == True
+  //   => True
+  it.todo("test_recognize_log_derivative:209");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(Poly(1, x), Poly(x**2 - 2, x), DE) == False
+  //   => False
+  it.todo("test_recognize_log_derivative:211");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(Poly(1, x), Poly(x**2 + x, x), DE) == True
+  //   => True
+  it.todo("test_recognize_log_derivative:212");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(Poly(1, t), Poly(t**2 - 2, t), DE) == False
+  //   => False
+  it.todo("test_recognize_log_derivative:214");
+  // no adapter for recognize_log_derivative
+  //   assert recognize_log_derivative(Poly(1, t), Poly(t**2 + t, t), DE) == False
+  //   => False
+  it.todo("test_recognize_log_derivative:215");
+  // a value without provenance ([object Object] Add)
+  //   assert residue_reduce(a, d, DE, z, invert=False) == \
+  //           ([(Poly(z**2 - Rational(1, 4), z, domain='ZZ(x)'),
+  //             Poly((1 + 3*x*z - 6*z**2 - 2*x**2 + 4*x**2*z**2)*t - x*z + x**2 +
+  //                 2*x**2*z**2 - 2*z*x**3, t, domain='ZZ(z, x)'))], False)
+  //   => ([(Poly(z**2 - 1/4, z, domain='ZZ(x)'), Poly((4*x**2*z**2 - 2*x**2 + 3*x*z - 6*z**2 + 1)*t - 2*x**3*z + 2*x**2*z**2 + x**2 - x*z, t, domain='ZZ(z,x)'))], False)
+  it.todo("test_residue_reduce:222");
+  // a value that depends on itself
+  //   assert residue_reduce(a, d, DE, z, invert=True) == \
+  //           ([(Poly(z**2 - Rational(1, 4), z, domain='ZZ(x)'), Poly(t + 2*x*z, t))], False)
+  //   => ([(Poly(z**2 - 1/4, z, domain='ZZ(x)'), Poly(t + 2*x*z, t, domain='ZZ[x,z]'))], False)
+  it.todo("test_residue_reduce:226");
+  // a value without provenance ([object Object] Add)
+  //   assert residue_reduce(Poly(-2/x, t), Poly(t**2 - 1, t,), DE, z, invert=False) == \
+  //           ([(Poly(z**2 - 1, z, domain='QQ'), Poly(-2*z*t/x - 2/x, t, domain='ZZ(z,x)'))], True)
+  //   => ([(Poly(z**2 - 1, z, domain='QQ'), Poly(-2*z/x*t - 2/x, t, domain='ZZ(z,x)'))], True)
+  it.todo("test_residue_reduce:228");
+  // a value that depends on itself
+  //   assert ans == ([(Poly(z**2 - 1, z, domain='QQ'), Poly(t + z, t))], True)
+  //   => ([(Poly(z**2 - 1, z, domain='QQ'), Poly(t + z, t, domain='ZZ[z]'))], True)
+  it.todo("test_residue_reduce:231");
+  // a result object that did not come from the library
+  //   assert residue_reduce_to_basic(ans[0], DE, z) == -log(-1 + log(x)) + log(1 + log(x))
+  //   => -log(log(x) - 1) + log(log(x) + 1)
+  it.todo("test_residue_reduce:232");
+  // a value without provenance ([object Object] Add)
+  //   assert residue_reduce(Poly((-2*nu**2 - x**4)/(2*x**2)*t - (1 + x**2)/x, t),
+  //       Poly(t**2 + 1 + x**2/2, t), DE, z) == \
+  //           ([(Poly(z + S.Half, z, domain='QQ'), Poly(t**2 + 1 + x**2/2, t,
+  //               domain='ZZ(x,nu)'))], True)
+  //   => ([(Poly(z + 1/2, z, domain='QQ'), Poly(t**2 + x**2/2 + 1, t, domain='ZZ(x,nu)'))], True)
+  it.todo("test_residue_reduce:236");
+  // a value that depends on itself
+  //   assert residue_reduce(Poly(-2*x*t + 1 - x**2, t),
+  //       Poly(t**2 + 2*x*t + 1 + x**2, t), DE, z) == \
+  //           ([(Poly(z**2 + Rational(1, 4), z), Poly(t + x + 2*z, t))], True)
+  //   => ([(Poly(z**2 + 1/4, z, domain='QQ'), Poly(t + x + 2*z, t, domain='ZZ[x,z]'))], True)
+  it.todo("test_residue_reduce:241");
+  // a value without provenance ([object Object] Add)
+  //   assert residue_reduce(Poly(t, t), Poly(t + sqrt(2), t), DE, z) == \
+  //           ([(Poly(z - 1, z, domain='QQ'), Poly(t + sqrt(2), t))], True)
+  //   => ([(Poly(z - 1, z, domain='QQ'), Poly(t + sqrt(2), t, domain='EX'))], True)
+  it.todo("test_residue_reduce:245");
+  // an error outside the library
+  //   assert integrate_hyperexponential(a, d, DE) == \
+  //           (exp(2*tan(x))*tan(x) + exp(tan(x)), 1 + t1**2, True)
+  //   => (exp(2*tan(x))*tan(x) + exp(tan(x)), t1**2 + 1, True)
+  it.todo("test_integrate_hyperexponential:255");
+  // an error outside the library
+  //   assert integrate_hyperexponential(a, d, DE) == \
+  //           ((x + tan(x))*exp(tan(x)), 0, True)
+  //   => ((x + tan(x))*exp(tan(x)), 0, True)
+  it.todo("test_integrate_hyperexponential:258");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(a, d, DE) == \
+  //           (0, NonElementaryIntegral(exp(x**2), x), False)
+  //   => (0, Integral(exp(x**2), x), False)
+  it.todo("test_integrate_hyperexponential:266");
+  // a value that depends on itself
+  //   assert integrate_hyperexponential(a, d, DE) == (exp(x), 0, True)
+  //   => (exp(x), 0, True)
+  it.todo("test_integrate_hyperexponential:270");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(a, d, DE) == \
+  //           (-(11 - 10*exp(x))/(5 + 25*exp(2*x)) + log(1 + exp(2*x)), -1, True)
+  //   => ((10*exp(x) - 11)/(25*exp(2*x) + 5) + log(exp(2*x) + 1), -1, True)
+  it.todo("test_integrate_hyperexponential:274");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(Poly(2*t0*t**2, t), Poly(1, t), DE) == (exp(2*exp(x)), 0, True)
+  //   => (exp(2*exp(x)), 0, True)
+  it.todo("test_integrate_hyperexponential:278");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(Poly(-27*exp(9) - 162*t0*exp(9) +
+  //       27*x*t0*exp(9), t), Poly((36*exp(18) + x**2*exp(18) - 12*x*exp(18))*t, t), DE) == \
+  //           (27*exp(exp(x))/(-6*exp(9) + x*exp(9)), 0, True)
+  //   => (27*exp(exp(x))/(x*exp(9) - 6*exp(9)), 0, True)
+  it.todo("test_integrate_hyperexponential:282");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(Poly(x**2/2*t, t), Poly(1, t), DE) == \
+  //           ((2 - 2*x + x**2)*exp(x)/2, 0, True)
+  //   => ((x**2 - 2*x + 2)*exp(x)/2, 0, True)
+  it.todo("test_integrate_hyperexponential:287");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(Poly(1 + t, t), Poly(t, t), DE) == \
+  //           (-exp(-x), 1, True)
+  //   => (-exp(-x), 1, True)
+  it.todo("test_integrate_hyperexponential:289");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(Poly(x, t), Poly(t + 1, t), DE) == \
+  //           (0, NonElementaryIntegral(x/(1 + exp(x)), x), False)
+  //   => (0, Integral(x/(exp(x) + 1), x), False)
+  it.todo("test_integrate_hyperexponential:291");
   it("test_integrate_hyperexponential:313", () => {
     const x = new Sym('x');
     expect(sympyStr(factor(new Mul([new Pow(new Add([new Mul([rational(-1), x]), new Mul([rational(2), new Pow(x, rational(3))]), new Mul([new Add([rational(-1), new Mul([rational(2), new Pow(x, rational(2))])]), new Pow(E, new Pow(x, rational(2)))])]), rational(-1)), new Add([new Mul([rational(-1), x, fn('log', [x], { evaluate: false })]), fn('log', [x], { evaluate: false })])]), { deep: false, gaussian: false, fraction: true, expand: true, gens: [] }))).toBe('-(x - 1)*log(x)/((x + exp(x**2))*(2*x**2 - 1))');
   });
+  // a value that depends on itself
+  //   assert integrate_hyperexponential_polynomial(p, DE, z) == (
+  //           Poly((x - t0)*t1**2 + (-2*t0 + 2*x)*t1, t1), Poly(-2*x*t0 + x**2 +
+  //           t0**2, t1), True)
+  //   => (Poly((-t0 + x)*t1**2 + (-2*t0 + 2*x)*t1, t1, domain='ZZ[x,t0]'), Poly(t0**2 - 2*t0*x + x**2, t1, domain='ZZ[x,t0]'), True)
+  it.todo("test_integrate_hyperexponential_polynomial:338");
+  // a value without provenance ([object Object] KPoly)
+  //   assert integrate_hyperexponential_polynomial(Poly(0, t0), DE, z) == (
+  //           Poly(0, t0), Poly(1, t0), True)
+  //   => (Poly(0, t0, domain='ZZ'), Poly(1, t0, domain='ZZ'), True)
+  it.todo("test_integrate_hyperexponential_polynomial:343");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           (exp(x*log(a))/log(a), Ne(log(a), 0)), (x, True)), 0, True)
+  //   => (Piecewise((exp(x*log(a))/log(a), Ne(log(a), 0)), (x, True)), 0, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:350");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           (exp(b*x*log(a))/(b*log(a)), Ne(b*log(a), 0)), (x, True)), 0, True)
+  //   => (Piecewise((exp(b*x*log(a))/(b*log(a)), Ne(b*log(a), 0)), (x, True)), 0, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:353");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           (exp(a*x)/a, Ne(a, 0)), (x, True)), 0, True)
+  //   => (Piecewise((exp(a*x)/a, Ne(a, 0)), (x, True)), 0, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:356");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           ((a*x - 1)*exp(a*x)/a**2, Ne(a**2, 0)), (x**2/2, True)), 0, True)
+  //   => (Piecewise(((a*x - 1)*exp(a*x)/a**2, Ne(a**2, 0)), (x**2/2, True)), 0, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:359");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           ((x**2*a**2 - 2*a*x + 2)*exp(a*x)/a**3, Ne(a**3, 0)),
+  //           (x**3/3, True)), 0, True)
+  //   => (Piecewise(((a**2*x**2 - 2*a*x + 2)*exp(a*x)/a**3, Ne(a**3, 0)), (x**3/3, True)), 0, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:362");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           (exp(log(x)*y)/log(x), Ne(log(x), 0)), (y, True)), z, True)
+  //   => (Piecewise((exp(y*log(x))/log(x), Ne(log(x), 0)), (y, True)), z, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:366");
+  // a result object that did not come from the library
+  //   assert integrate_hyperexponential(DE.fa, DE.fd, DE) == (Piecewise(
+  //           ((exp(2*log(x)*y)*log(x) +
+  //               2*exp(log(x)*y)*log(x))/(2*log(x)**2), Ne(2*log(x)**2, 0)),
+  //               (2*y, True),
+  //           ), z, True)
+  //   => (Piecewise(((exp(2*y*log(x))*log(x) + 2*exp(y*log(x))*log(x))/(2*log(x)**2), Ne(log(x)**2, 0)), (2*y, True)), z, True)
+  it.todo("test_integrate_hyperexponential_returns_piecewise:369");
   it("test_issue_13947:380", () => {
     const t = new Sym('t');
     expect(sympyStr(rischIntegrate(new Mul([new Pow(rational(2), new Mul([rational(-1), pi])), new Pow(new Add([rational(1), new Pow(rational(2), t)]), rational(-1))]), t))).toBe('t/2**pi - log(2**t + 1)/(2**pi*log(2))');
@@ -147,34 +507,199 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const [a, t, s] = symbols('a t s');
     expect(sympyStr(rischIntegrate(new Mul([new Pow(a, new Add([t, new Mul([rational(-1), s])])), new Pow(new Add([rational(1), new Pow(a, t)]), rational(-1))]), t))).toBe('exp(-s*log(a))*log(a**t + 1)/log(a)');
   });
+  // a result object that did not come from the library
+  //   assert integrate_primitive(Poly(t, t), Poly(1, t), DE) == (x*log(x), -1, True)
+  //   => (x*log(x), -1, True)
+  it.todo("test_integrate_primitive:389");
+  // a result object that did not come from the library
+  //   assert integrate_primitive(Poly(x, t), Poly(t, t), DE) == (0, NonElementaryIntegral(x/log(x), x), False)
+  //   => (0, Integral(x/log(x), x), False)
+  it.todo("test_integrate_primitive:390");
+  // a result object that did not come from the library
+  //   assert integrate_primitive(Poly(t1, t2), Poly(t2, t2), DE) == \
+  //           (0, NonElementaryIntegral(log(x)/log(1 + x), x), False)
+  //   => (0, Integral(log(x)/log(x + 1), x), False)
+  it.todo("test_integrate_primitive:394");
+  // a result object that did not come from the library
+  //   assert integrate_primitive(Poly(t2, t2), Poly(t1, t2), DE) == \
+  //           (0, NonElementaryIntegral(log(log(x))/log(x), x), False)
+  //   => (0, Integral(log(log(x))/log(x), x), False)
+  it.todo("test_integrate_primitive:399");
+  // a result object that did not come from the library
+  //   assert integrate_primitive(Poly(x**2*t0**3 + (3*x**2 + x)*t0**2 + (3*x**2
+  //       + 2*x)*t0 + x**2 + x, t0), Poly(x**2*t0**4 + 4*x**2*t0**3 + 6*x**2*t0**2 +
+  //       4*x**2*t0 + x**2, t0), DE) == \
+  //           (-1/(log(x) + 1), NonElementaryIntegral(1/(log(x) + 1), x), False)
+  //   => (-1/(log(x) + 1), Integral(1/(log(x) + 1), x), False)
+  it.todo("test_integrate_primitive:404");
+  // no adapter for integrate_hypertangent_polynomial
+  //   assert integrate_hypertangent_polynomial(Poly(t**2 + x*t + 1, t), DE) == \
+  //           (Poly(t, t), Poly(x/2, t))
+  //   => (Poly(t, t, domain='ZZ'), Poly(x/2, t, domain='QQ[x]'))
+  it.todo("test_integrate_hypertangent_polynomial:411");
+  // no adapter for integrate_hypertangent_polynomial
+  //   assert integrate_hypertangent_polynomial(Poly(t**5, t), DE) == \
+  //           (Poly(1/(4*a)*t**4 - 1/(2*a)*t**2, t), Poly(1/(2*a), t))
+  //   => (Poly(1/(4*a)*t**4 - 1/(2*a)*t**2, t, domain='ZZ(a)'), Poly(1/(2*a), t, domain='ZZ(a)'))
+  it.todo("test_integrate_hypertangent_polynomial:414");
+  // no adapter for integrate_nonlinear_no_specials
+  //   assert integrate_nonlinear_no_specials(a, d, DE) == \
+  //           (-log(1 + f(x)**2 + x**2/2)/2 + (- 4 - x**2)/(4 + 2*x**2 + 4*f(x)**2), True)
+  //   => ((-x**2 - 4)/(2*x**2 + 4*phi_nu(x)**2 + 4) - log(x**2/2 + phi_nu(x)**2 + 1)/2, True)
+  it.todo("test_integrate_nonlinear_no_specials:426");
+  // no adapter for integrate_nonlinear_no_specials
+  //   assert integrate_nonlinear_no_specials(Poly(t, t), Poly(1, t), DE) == \
+  //           (0, False)
+  //   => (0, False)
+  it.todo("test_integrate_nonlinear_no_specials:428");
   it("test_integer_powers:433", () => {
     const x = new Sym('x');
     expect(sympyStr(integerPowers([x, new Mul([rational(1, 2), x]), new Add([rational(1), new Pow(x, rational(2))]), new Mul([rational(2, 3), x])]), 'ltlttttlt')).toBe('[(x/6, [(x, 6), (x/2, 3), (2*x/3, 4)]), (x**2 + 1, [(x**2 + 1, 1)])]');
   });
-  it("test_DifferentialExtension_all_attrs:539", () => {
+  it("test_DifferentialExtension_all_attrs:531", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new Mul([new Pow(E, x), fn('log', [x], { evaluate: false })]))).toBe('exp(x)*log(x)');
+  });
+  it("test_DifferentialExtension_all_attrs:532", () => {
+    const [t0, t1] = symbols('t0 t1');
+    expect(sympyStr(new Mul([t0, t1]))).toBe('t0*t1');
+  });
+  it("test_DifferentialExtension_all_attrs:533", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x)).toBe('x');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.cases == ['base', 'exp', 'primitive']
+  //   => ['base', 'exp', 'primitive']
+  it.todo("test_DifferentialExtension_all_attrs:534");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'primitive'
+  //   => primitive
+  it.todo("test_DifferentialExtension_all_attrs:535");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -1
+  //   => -1
+  it.todo("test_DifferentialExtension_all_attrs:537");
+  it("test_DifferentialExtension_all_attrs:538", () => {
+    const t1 = new Sym('t1');
+    expect(sympyStr(t1)).toBe('t1');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(1/x, t1) == DE.D[DE.level]
+  //   => Poly(1/x, t1, domain='ZZ(x)')
+  it.todo("test_DifferentialExtension_all_attrs:539");
+  it("test_DifferentialExtension_all_attrs:539 (2)", () => {
     const [x, t1] = symbols('x t1');
     expect(sympyStr(Poly.fromExpr(new Pow(x, rational(-1)), [t1], {}))).toBe('Poly(1/x, t1, domain=\'ZZ(x)\')');
   });
-  it("test_DifferentialExtension_all_attrs:544", () => {
+  // a value without provenance ([object Object] KPoly)
+  //   raises(ValueError, lambda: DE.increment_level())
+  //   => None
+  it.todo("test_DifferentialExtension_all_attrs:540");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -2
+  //   => -2
+  it.todo("test_DifferentialExtension_all_attrs:542");
+  it("test_DifferentialExtension_all_attrs:543", () => {
+    const t0 = new Sym('t0');
+    expect(sympyStr(t0)).toBe('t0');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t0, t0) == DE.D[DE.level]
+  //   => Poly(t0, t0, domain='ZZ')
+  it.todo("test_DifferentialExtension_all_attrs:544");
+  it("test_DifferentialExtension_all_attrs:544 (2)", () => {
     const t0 = new Sym('t0');
     expect(sympyStr(Poly.fromExpr(t0, [t0], {}))).toBe('Poly(t0, t0, domain=\'ZZ\')');
   });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'exp'
+  //   => exp
+  it.todo("test_DifferentialExtension_all_attrs:545");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -3
+  //   => -3
+  it.todo("test_DifferentialExtension_all_attrs:547");
   it("test_DifferentialExtension_all_attrs:548", () => {
     const x = new Sym('x');
     expect(sympyStr(x)).toBe('x');
   });
-  it("test_DifferentialExtension_all_attrs:549", () => {
+  it("test_DifferentialExtension_all_attrs:548 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x)).toBe('x');
+  });
+  // a value that depends on itself
+  //   assert DE.d == Poly(1, x) == DE.D[DE.level]
+  //   => Poly(1, x, domain='ZZ')
+  it.todo("test_DifferentialExtension_all_attrs:549");
+  it("test_DifferentialExtension_all_attrs:549 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.fromExpr(rational(1), [x], {}))).toBe('Poly(1, x, domain=\'ZZ\')');
   });
-  it("test_DifferentialExtension_all_attrs:556", () => {
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'base'
+  //   => base
+  it.todo("test_DifferentialExtension_all_attrs:550");
+  // a value without provenance ([object Object] KPoly)
+  //   raises(ValueError, lambda: DE.decrement_level())
+  //   => None
+  it.todo("test_DifferentialExtension_all_attrs:551");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -1
+  //   => -1
+  it.todo("test_DifferentialExtension_all_attrs:554");
+  it("test_DifferentialExtension_all_attrs:555", () => {
+    const t1 = new Sym('t1');
+    expect(sympyStr(t1)).toBe('t1');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(1/x, t1) == DE.D[DE.level]
+  //   => Poly(1/x, t1, domain='ZZ(x)')
+  it.todo("test_DifferentialExtension_all_attrs:556");
+  it("test_DifferentialExtension_all_attrs:556 (2)", () => {
     const [x, t1] = symbols('x t1');
     expect(sympyStr(Poly.fromExpr(new Pow(x, rational(-1)), [t1], {}))).toBe('Poly(1/x, t1, domain=\'ZZ(x)\')');
   });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'primitive'
+  //   => primitive
+  it.todo("test_DifferentialExtension_all_attrs:557");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.indices('log') == [2]
+  //   => [2]
+  it.todo("test_DifferentialExtension_all_attrs:560");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.indices('exp') == [1]
+  //   => [1]
+  it.todo("test_DifferentialExtension_all_attrs:561");
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: DifferentialExtension(extension={'T': [x, t]}))
   //   => None
   it.todo("test_DifferentialExtension_extension_flag:565");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t, t)
+  //   => Poly(t, t, domain='ZZ')
+  it.todo("test_DifferentialExtension_extension_flag:569");
+  it("test_DifferentialExtension_extension_flag:570", () => {
+    const t = new Sym('t');
+    expect(sympyStr(t)).toBe('t');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -1
+  //   => -1
+  it.todo("test_DifferentialExtension_extension_flag:571");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.cases == ['base', 'exp']
+  //   => ['base', 'exp']
+  it.todo("test_DifferentialExtension_extension_flag:572");
+  it("test_DifferentialExtension_extension_flag:573", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x)).toBe('x');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'exp'
+  //   => exp
+  it.todo("test_DifferentialExtension_extension_flag:574");
   // the arguments do not type-check against the public API
   //   raises(ValueError, lambda: DifferentialExtension())
   //   => None
@@ -183,6 +708,110 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const x = new Sym('x');
     expect(() => new DifferentialExtension(fn('sin', [x], { evaluate: false }), x)).toThrow(NotImplementedError);
   });
+  // a primitive result that no library call returned
+  //   assert DifferentialExtension(log(x) + log(x**2), x)._important_attrs in [
+  //           (Poly(3*t0, t0), Poly(2, t0), [Poly(1, x), Poly(2/x, t0)], [x, t0],
+  //           [Lambda(i, log(i**2))], [], [None, ], [], [1], [x**2]),
+  //           (Poly(3*t0, t0), Poly(1, t0), [Poly(1, x), Poly(1/x, t0)], [x, t0],
+  //           [Lambda(i, log(i))], [], [None, 'log'], [None, x])]
+  //   => True
+  it.todo("test_DifferentialExtension_misc:594");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -1
+  //   => -1
+  it.todo("test_DecrementLevel:625");
+  it("test_DecrementLevel:626", () => {
+    const t1 = new Sym('t1');
+    expect(sympyStr(t1)).toBe('t1');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t0/(t0 + 1), t1)
+  //   => Poly(t0/(t0 + 1), t1, domain='ZZ(t0)')
+  it.todo("test_DecrementLevel:627");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'primitive'
+  //   => primitive
+  it.todo("test_DecrementLevel:628");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -2
+  //   => -2
+  it.todo("test_DecrementLevel:631");
+  it("test_DecrementLevel:632", () => {
+    const t0 = new Sym('t0');
+    expect(sympyStr(t0)).toBe('t0');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t0, t0)
+  //   => Poly(t0, t0, domain='ZZ')
+  it.todo("test_DecrementLevel:633");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'exp'
+  //   => exp
+  it.todo("test_DecrementLevel:634");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -3
+  //   => -3
+  it.todo("test_DecrementLevel:637");
+  it("test_DecrementLevel:638", () => {
+    const x = new Sym('x');
+    expect(sympyStr(x)).toBe('x');
+  });
+  // a value that depends on itself
+  //   assert DE.d == Poly(1, x)
+  //   => Poly(1, x, domain='ZZ')
+  it.todo("test_DecrementLevel:639");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'base'
+  //   => base
+  it.todo("test_DecrementLevel:640");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -2
+  //   => -2
+  it.todo("test_DecrementLevel:642");
+  it("test_DecrementLevel:643", () => {
+    const t0 = new Sym('t0');
+    expect(sympyStr(t0)).toBe('t0');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t0, t0)
+  //   => Poly(t0, t0, domain='ZZ')
+  it.todo("test_DecrementLevel:644");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'exp'
+  //   => exp
+  it.todo("test_DecrementLevel:645");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -1
+  //   => -1
+  it.todo("test_DecrementLevel:647");
+  it("test_DecrementLevel:648", () => {
+    const t1 = new Sym('t1');
+    expect(sympyStr(t1)).toBe('t1');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t0/(t0 + 1), t1)
+  //   => Poly(t0/(t0 + 1), t1, domain='ZZ(t0)')
+  it.todo("test_DecrementLevel:649");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'primitive'
+  //   => primitive
+  it.todo("test_DecrementLevel:650");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.level == -1
+  //   => -1
+  it.todo("test_DecrementLevel:661");
+  it("test_DecrementLevel:662", () => {
+    const t1 = new Sym('t1');
+    expect(sympyStr(t1)).toBe('t1');
+  });
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.d == Poly(t0/(t0 + 1), t1)
+  //   => Poly(t0/(t0 + 1), t1, domain='ZZ(t0)')
+  it.todo("test_DecrementLevel:663");
+  // a value without provenance ([object Object] KPoly)
+  //   assert DE.case == 'primitive'
+  //   => primitive
+  it.todo("test_DecrementLevel:664");
   it("test_risch_integrate:668", () => {
     const [t0, x] = symbols('t0 x');
     expect(sympyStr(rischIntegrate(new Mul([t0, new Pow(E, x)]), x))).toBe('t0*exp(x)');

@@ -8,6 +8,145 @@ import { Add, Mul, Poly, PolyMatrix, PolyMatrixRing, Pow, QQ, Sym, rational, sym
 import { pyLen, sympyStr } from '../sympy-str';
 
 describe("sympy/integrals/tests/test_prde.py", () => {
+  // a value without provenance ([object Object] Rational)
+  //   assert prde_normal_denom(fa, fd, G, DE) == \
+  //           (Poly(x, t, domain='ZZ(x)'), (Poly(1, t, domain='ZZ(x)'), Poly(1, t,
+  //               domain='ZZ(x)')), [(Poly(x*t, t, domain='ZZ(x)'),
+  //            Poly(t**2 + 1, t, domain='ZZ(x)')), (Poly(1, t, domain='ZZ(x)'),
+  //                Poly(t**2 + 1, t, domain='ZZ(x)'))], Poly(1, t, domain='ZZ(x)'))
+  //   => (Poly(x, t, domain='ZZ(x)'), (Poly(1, t, domain='ZZ(x)'), Poly(1, t, domain='ZZ(x)')), [(Poly(x*t, t, domain='ZZ(x)'), Poly(t**2 + 1, t, domain='ZZ(x)')), (Poly(1, t, domain='ZZ(x)'), Poly(t**2 + 1, t, domain='ZZ(x)'))], Poly(1, t, domain='ZZ(x)'))
+  it.todo("test_prde_normal_denom:27");
+  // a value without provenance ([object Object] Add)
+  //   assert prde_normal_denom(Poly(x, t), Poly(1, t), G, DE) == \
+  //           (Poly(t + 1, t), (Poly((-1 + x)*t + x, t), Poly(1, t, domain='ZZ[x]')), [(Poly(t, t),
+  //           Poly(1, t)), (Poly(x*t, t), Poly(1, t, domain='ZZ[x]')), (Poly(x*t**2, t),
+  //           Poly(1, t, domain='ZZ[x]'))], Poly(t + 1, t))
+  //   => (Poly(t + 1, t, domain='ZZ'), (Poly((x - 1)*t + x, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]')), [(Poly(t, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(x*t, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]')), (Poly(x*t**2, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]'))], Poly(t + 1, t, domain='ZZ'))
+  it.todo("test_prde_normal_denom:35");
+  // a value without provenance ([object Object] Add)
+  //   assert prde_special_denom(a, ba, bd, G, DE) == \
+  //           (Poly(t + 1, t), Poly(t**2, t), [(Poly(t, t), Poly(1, t)),
+  //           (Poly(t**2, t), Poly(1, t)), (Poly(t**3, t), Poly(1, t))], Poly(1, t))
+  //   => (Poly(t + 1, t, domain='ZZ'), Poly(t**2, t, domain='ZZ'), [(Poly(t, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(t**2, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(t**3, t, domain='ZZ'), Poly(1, t, domain='ZZ'))], Poly(1, t, domain='ZZ'))
+  it.todo("test_prde_special_denom:47");
+  // a value without provenance ([object Object] Rational)
+  //   assert prde_special_denom(Poly(1, t), Poly(t**2, t), Poly(1, t), G, DE) == \
+  //           (Poly(1, t), Poly(t**2 - 1, t), [(Poly(t**2, t), Poly(1, t)),
+  //           (Poly(1, t), Poly(1, t))], Poly(t, t))
+  //   => (Poly(1, t, domain='ZZ'), Poly(t**2 - 1, t, domain='ZZ'), [(Poly(t**2, t, domain='ZZ'), Poly(1, t, domain='ZZ')), (Poly(1, t, domain='ZZ'), Poly(1, t, domain='ZZ'))], Poly(t, t, domain='ZZ'))
+  it.todo("test_prde_special_denom:51");
+  // a value without provenance ([object Object] KPoly)
+  //   assert prde_special_denom(Poly(5*x*t + 1, t), Poly(t**2 + 2*x**3*t, t), Poly(t**3 + 2, t), G, DE) == \
+  //           (Poly(5*x*t + 1, t), Poly(0, t, domain='ZZ[x]'), [(Poly(t, t), Poly(t**2, t)),
+  //           (Poly(2*t, t), Poly(t, t))], Poly(1, x))
+  //   => (Poly(5*x*t + 1, t, domain='ZZ[x]'), Poly(0, t, domain='ZZ[x]'), [(Poly(t, t, domain='ZZ'), Poly(t**2, t, domain='ZZ')), (Poly(2*t, t, domain='ZZ'), Poly(t, t, domain='ZZ'))], Poly(1, x, domain='ZZ'))
+  it.todo("test_prde_special_denom:57");
+  // an error outside the library
+  //   assert prde_special_denom(Poly(5*x*t + 1, t), Poly(t**2 + 2*x**3*t, t), Poly(t**3, t), G, DE) == \
+  //           (Poly(5*x*t + 1, t), Poly(0, t, domain='ZZ[x]'), [(Poly(t + x, t), Poly(x*t, t)),
+  //           (Poly(2*t, t, x), Poly(x**2, t, x))], Poly(1, t))
+  //   => (Poly(5*x*t + 1, t, domain='ZZ[x]'), Poly(0, t, domain='ZZ[x]'), [(Poly(t + x, t, domain='ZZ[x]'), Poly(x*t, t, domain='ZZ[x]')), (Poly(2*t, t, x, domain='ZZ'), Poly(x**2, t, x, domain='ZZ'))], Poly(1, t, domain='ZZ'))
+  it.todo("test_prde_special_denom:62");
+  // an error outside the library
+  //   assert prde_special_denom(Poly(t + 1, t), Poly(t**2, t), Poly(t**3, t), G, DE) == \
+  //           (Poly(t + 1, t), Poly(0, t, domain='ZZ[x]'), [(Poly(t + x, t), Poly(x*t, t)), (Poly(2*t, t, x),
+  //           Poly(x**2, t, x))], Poly(1, t))
+  //   => (Poly(t + 1, t, domain='ZZ'), Poly(0, t, domain='ZZ[x]'), [(Poly(t + x, t, domain='ZZ[x]'), Poly(x*t, t, domain='ZZ[x]')), (Poly(2*t, t, x, domain='ZZ'), Poly(x**2, t, x, domain='ZZ'))], Poly(1, t, domain='ZZ'))
+  it.todo("test_prde_special_denom:65");
+  // a value without provenance ([object Object] Mul)
+  //   assert prde_linear_constraints(Poly(1, x), Poly(0, x), G, DE) == \
+  //           ((Poly(2*x, x, domain='QQ'), Poly(0, x, domain='QQ'), Poly(0, x, domain='QQ')),
+  //               Matrix([[1, 1, -1], [5, 1, 1]], x))
+  //   => ((Poly(2*x, x, domain='QQ'), Poly(0, x, domain='QQ'), Poly(0, x, domain='QQ')), PolyMatrix([
+  //   [1, 1, -1],
+  //   [5, 1,  1]], ring=QQ[x]))
+  it.todo("test_prde_linear_constraints:74");
+  // a value without provenance ([object Object] Pow)
+  //   assert prde_linear_constraints(Poly(t + 1, t), Poly(t**2, t), G, DE) == \
+  //           ((Poly(t, t, domain='QQ'), Poly(t**2, t, domain='QQ'), Poly(t**3, t, domain='QQ')),
+  //               Matrix(0, 3, [], t))
+  //   => ((Poly(t, t, domain='QQ'), Poly(t**2, t, domain='QQ'), Poly(t**3, t, domain='QQ')), PolyMatrix(0, 3, [], ring=QQ[t]))
+  it.todo("test_prde_linear_constraints:79");
+  // a value without provenance ([object Object] Mul)
+  //   assert prde_linear_constraints(Poly(1, t), Poly(0, t), G, DE) == \
+  //           ((Poly(0, t, domain='QQ[x]'), Poly(0, t, domain='QQ[x]')), Matrix([[2*x, -x]], t))
+  //   => ((Poly(0, t, domain='QQ[x]'), Poly(0, t, domain='QQ[x]')), PolyMatrix([[2*x, -x]], ring=ZZ(x)[t]))
+  it.todo("test_prde_linear_constraints:84");
+  // a value without provenance ([object Object] Rational)
+  //   assert constant_system(A, u, DE) == \
+  //           (Matrix([[1, 0, 0],
+  //                    [0, 1, 0],
+  //                    [0, 0, 0],
+  //                    [0, 0, 1]], ring=R), Matrix([0, 1, 0, 0], ring=R))
+  //   => (PolyMatrix([
+  //   [1, 0, 0],
+  //   [0, 1, 0],
+  //   [0, 0, 0],
+  //   [0, 0, 1]], ring=QQ(x)[t]), PolyMatrix([
+  //   [0],
+  //   [1],
+  //   [0],
+  //   [0]], ring=QQ(x)[t]))
+  it.todo("test_constant_system:95");
+  // an error outside the library
+  //   assert prde_spde(Poly(t, t), Poly(-1/x, t), D, n, DE) == \
+  //           (Poly(t, t), Poly(0, t, domain='ZZ(x)'),
+  //           [Poly(2*x, t, domain='ZZ(x)'), Poly(-x, t, domain='ZZ(x)')],
+  //           [Poly(-x**2, t, domain='ZZ(x)'), Poly(0, t, domain='ZZ(x)')], n - 1)
+  //   => (Poly(t, t, domain='ZZ'), Poly(0, t, domain='ZZ(x)'), [Poly(2*x, t, domain='ZZ(x)'), Poly(-x, t, domain='ZZ(x)')], [Poly(-x**2, t, domain='ZZ(x)'), Poly(0, t, domain='ZZ(x)')], n - 1)
+  it.todo("test_prde_spde:106");
+  // a value without provenance ([object Object] Add)
+  //   assert prde_no_cancel_b_large(Poly(1, x), [Poly(x**2, x), Poly(1, x)], 2, DE) == \
+  //           ([Poly(x**2 - 2*x + 2, x), Poly(1, x)], Matrix([[1, 0, -1, 0],
+  //                                                           [0, 1, 0, -1]], x))
+  //   => ([Poly(x**2 - 2*x + 2, x, domain='ZZ'), Poly(1, x, domain='ZZ')], PolyMatrix([
+  //   [1, 0, -1,  0],
+  //   [0, 1,  0, -1]], ring=QQ[x]))
+  it.todo("test_prde_no_cancel:115");
+  // a value without provenance ([object Object] Add)
+  //   assert prde_no_cancel_b_large(Poly(1, x), [Poly(x**3, x), Poly(1, x)], 3, DE) == \
+  //           ([Poly(x**3 - 3*x**2 + 6*x - 6, x), Poly(1, x)], Matrix([[1, 0, -1, 0],
+  //                                                                    [0, 1, 0, -1]], x))
+  //   => ([Poly(x**3 - 3*x**2 + 6*x - 6, x, domain='ZZ'), Poly(1, x, domain='ZZ')], PolyMatrix([
+  //   [1, 0, -1,  0],
+  //   [0, 1,  0, -1]], ring=QQ[x]))
+  it.todo("test_prde_no_cancel:118");
+  // a value that depends on itself
+  //   assert prde_no_cancel_b_large(Poly(x, x), [Poly(x**2, x), Poly(1, x)], 1, DE) == \
+  //           ([Poly(x, x, domain='ZZ'), Poly(0, x, domain='ZZ')], Matrix([[1, -1,  0,  0],
+  //                                                                       [1,  0, -1,  0],
+  //                                                                       [0,  1,  0, -1]], x))
+  //   => ([Poly(x, x, domain='ZZ'), Poly(0, x, domain='ZZ')], PolyMatrix([
+  //   [1, -1,  0,  0],
+  //   [1,  0, -1,  0],
+  //   [0,  1,  0, -1]], ring=QQ[x]))
+  it.todo("test_prde_no_cancel:121");
+  // a value without provenance ([object Object] Add)
+  //   assert prde_no_cancel_b_small(Poly(x*t, t), G, 4, DE) == \
+  //           ([Poly(t**4/4 - x/12*t**3 + x**2/24*t**2 + (Rational(-11, 12) - x**3/24)*t + x/24, t),
+  //           Poly(x/3*t**3 - x**2/6*t**2 + (Rational(-1, 3) + x**3/6)*t - x/6, t), Poly(t, t),
+  //           Poly(0, t), Poly(0, t)], Matrix([[1, 0,              -1, 0, 0,  0,  0,  0,  0,  0],
+  //                                            [0, 1, Rational(-1, 4), 0, 0,  0,  0,  0,  0,  0],
+  //                                            [0, 0,               0, 0, 0,  0,  0,  0,  0,  0],
+  //                                            [0, 0,               0, 1, 0,  0,  0,  0,  0,  0],
+  //                                            [0, 0,               0, 0, 1,  0,  0,  0,  0,  0],
+  //                                            [1, 0,               0, 0, 0, -1,  0,  0,  0,  0],
+  //                                            [0, 1,               0, 0, 0,  0, -1,  0,  0,  0],
+  //                                            [0, 0,               1, 0, 0,  0,  0, -1,  0,  0],
+  //                                            [0, 0,               0, 1, 0,  0,  0,  0, -1,  0],
+  //                                            [0, 0,               0, 0, 1,  0,  0,  0,  0, -1]], ring=R))
+  //   => ([Poly(1/4*t**4 - x/12*t**3 + x**2/24*t**2 + (-x**3/24 - 11/12)*t + x/24, t, domain='QQ[x]'), Poly(x/3*t**3 - x**2/6*t**2 + (x**3/6 - 1/3)*t - x/6, t, domain='QQ[x]'), Poly(t, t, domain='ZZ'), Poly(0, t, domain='ZZ'), Poly(0, t, domain='ZZ')], PolyMatrix([
+  //   [1, 0,   -1, 0, 0,  0,  0,  0,  0,  0],
+  //   [0, 1, -1/4, 0, 0,  0,  0,  0,  0,  0],
+  //   [0, 0,    0, 0, 0,  0,  0,  0,  0,  0],
+  //   [0, 0,    0, 1, 0,  0,  0,  0,  0,  0],
+  //   [0, 0,    0, 0, 1,  0,  0,  0,  0,  0],
+  //   [1, 0,    0, 0, 0, -1,  0,  0,  0,  0],
+  //   [0, 1,    0, 0, 0,  0, -1,  0,  0,  0],
+  //   [0, 0,    1, 0, 0,  0,  0, -1,  0,  0],
+  //   [0, 0,    0, 1, 0,  0,  0,  0, -1,  0],
+  //   [0, 0,    0, 0, 1,  0,  0,  0,  0, -1]], ring=QQ(x)[t]))
+  it.todo("test_prde_no_cancel:133");
   it("test_prde_no_cancel:154", () => {
     const [x, t] = symbols('x t');
     expect(pyLen(PolyMatrix.fromList(17, 18, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 2, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -2, 0, 2, -1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1], [], new PolyMatrixRing(QQ.fracField(x), [t])).nullspace())).toBe(1);
@@ -24,6 +163,10 @@ describe("sympy/integrals/tests/test_prde.py", () => {
     const [x, t] = symbols('x t');
     expect(sympyStr(PolyMatrix.fromList(1, 1, [new Add([rational(-1, 2), x])], [], new PolyMatrixRing(QQ.fracField(x), [t])).get(0))).toBe('Poly(x - 1/2, t, domain=\'QQ(x)\')');
   });
+  // a value that depends on itself
+  //   assert h == [p0, p0, p1, p0, p0, p0, p0, p0, p0, p0, p2, p3, p0, p0, p0, p0]
+  //   => [Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly((x - 1)*t, t, domain='ZZ(x)'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(x - 1, t, domain='ZZ(x)'), Poly(-x**2 + x, t, domain='ZZ(x)'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ'), Poly(0, t, domain='QQ')]
+  it.todo("test_prde_cancel_liouvillian:171");
   it("test_prde_cancel_liouvillian:172", () => {
     const t = new Sym('t');
     expect(sympyStr(PolyMatrix.fromList(16, 18, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [], new PolyMatrixRing(QQ, [t])).rank())).toBe('16');
@@ -32,6 +175,11 @@ describe("sympy/integrals/tests/test_prde.py", () => {
     const [t, x] = symbols('t x');
     expect(sympyStr(PolyMatrix.fromList(1, 16, [0, 0, new Mul([t, new Add([rational(-1), x])]), 0, 0, 0, 0, 0, 0, 0, new Add([rational(-1), x]), new Add([x, new Mul([rational(-1), new Pow(x, rational(2))])]), 0, 0, 0, 0], [], new PolyMatrixRing(QQ.fracField(x), [t])).mul(PolyMatrix.fromList(16, 1, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [], new PolyMatrixRing(QQ, [t]))))).toBe('PolyMatrix([[0]], ring=QQ(x)[t])');
   });
+  // a value that depends on itself
+  //   assert prde_cancel_liouvillian(Poly(0, t, domain='QQ[x]'), [Poly(1, t, domain='QQ(x)')], 0, DE) == \
+  //               ([Poly(1, t, domain='QQ'), Poly(x, t, domain='ZZ(x)')], Matrix([[-1, 0, 1]], DE.t))
+  //   => ([Poly(1, t, domain='QQ'), Poly(x, t, domain='ZZ(x)')], PolyMatrix([[-1, 0, 1]], ring=QQ[t]))
+  it.todo("test_prde_cancel_liouvillian:179");
   it("test_param_poly_rischDE:190", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(4, 4, [-1, 0, 0, 0, 0, -1, 1, 0, 0, 0, -1, 1, 0, 0, 0, 0], [], new PolyMatrixRing(QQ, [x])).nullspace())).toBe('[PolyMatrix([\n[0],\n[1],\n[1],\n[1]], ring=QQ[x])]');
@@ -48,6 +196,10 @@ describe("sympy/integrals/tests/test_prde.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(rational(0), [x], { domain: 'QQ', pure: false }).add(Poly.from(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(-5), x])]), [x], { domain: 'QQ', pure: false })))).toBe('Poly(x**2 - 5*x + 3, x, domain=\'QQ\')');
   });
+  // a value without provenance ([object Object] Add)
+  //   assert len(h) == 3
+  //   => 3
+  it.todo("test_param_rischDE:212");
   it("test_param_rischDE:215", () => {
     const x = new Sym('x');
     expect(pyLen(PolyMatrix.fromList(4, 6, [2, 2, 1, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, -1, 0, 0, 1, 0, 2, 2, 0, 0, 0, 1], [], new PolyMatrixRing(QQ, [x])).nullspace())).toBe(2);
@@ -60,6 +212,10 @@ describe("sympy/integrals/tests/test_prde.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rational(1).sub(new Pow(x, rational(-1))))).toBe('1 - 1/x');
   });
+  // a value that depends on itself
+  //   assert len(h) == 5
+  //   => 5
+  it.todo("test_param_rischDE:225");
   it("test_param_rischDE:228", () => {
     const t = new Sym('t');
     expect(pyLen(PolyMatrix.fromList(4, 7, [-1, 0, 1, 0, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 1], [], new PolyMatrixRing(QQ, [t])).nullspace())).toBe(3);
@@ -71,4 +227,92 @@ describe("sympy/integrals/tests/test_prde.py", () => {
   it("test_param_rischDE:231", () => {
     expect(sympyStr(rational(1).sub(rational(1)))).toBe('0');
   });
+  // a primitive result that no library call returned
+  //   assert limited_integrate_reduce(Poly(x, t), Poly(t**2, t), [(Poly(x, t),
+  //       Poly(t, t))], DE) == \
+  //           (Poly(t, t), Poly(-1/x, t), Poly(t, t), 1, (Poly(x, t), Poly(1, t, domain='ZZ[x]')),
+  //           [(Poly(-x*t, t), Poly(1, t, domain='ZZ[x]'))])
+  //   => (Poly(t, t, domain='ZZ'), Poly(-1/x, t, domain='ZZ(x)'), Poly(t, t, domain='ZZ'), 1, (Poly(x, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]')), [(Poly(-x*t, t, domain='ZZ[x]'), Poly(1, t, domain='ZZ[x]'))])
+  it.todo("test_limited_integrate_reduce:236");
+  // a result object that did not come from the library
+  //   assert limited_integrate(Poly(-(1 + x + 5*x**2 - 3*x**3), x),
+  //       Poly(1 - x - x**2 + x**3, x), G, DE) == \
+  //           ((Poly(x**2 - x + 2, x), Poly(x - 1, x, domain='QQ')), [2])
+  //   => ((Poly(x**2 - x + 2, x, domain='ZZ'), Poly(x - 1, x, domain='QQ')), [2])
+  it.todo("test_limited_integrate:245");
+  // a value without provenance ([object Object] Mul)
+  //   assert limited_integrate(Poly(5*x**2, x), Poly(3, x), G, DE) == \
+  //           ((Poly(5*x**3/9, x), Poly(1, x, domain='QQ')), [0])
+  //   => ((Poly(5/9*x**3, x, domain='QQ'), Poly(1, x, domain='QQ')), [0])
+  it.todo("test_limited_integrate:249");
+  // a primitive result that no library call returned
+  //   assert is_log_deriv_k_t_radical(Poly(2*x, x), Poly(1, x), DE) is None
+  //   => None
+  it.todo("test_is_log_deriv_k_t_radical:256");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical(Poly(x + t2/2, t2), Poly(1, t2), DE) == \
+  //           ([(t1, 1), (x, 1)], t1*x, 2, 0)
+  //   => ([(t1, 1), (x, 1)], t1*x, 2, 0)
+  it.todo("test_is_log_deriv_k_t_radical:260");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical(Poly(x + t/2 + 3, t), Poly(1, t), DE) == \
+  //           ([(t0, 2), (x, 1)], x*t0**2, 2, 3)
+  //   => ([(t0, 2), (x, 1)], t0**2*x, 2, 3)
+  it.todo("test_is_log_deriv_k_t_radical:266");
+  // a result object that did not come from the library
+  //   assert is_deriv_k(Poly(2*x**2 + 2*x, t2), Poly(1, t2), DE) == \
+  //           ([(t1, 1), (t2, 1)], t1 + t2, 2)
+  //   => ([(t1, 1), (t2, 1)], t1 + t2, 2)
+  it.todo("test_is_deriv_k:273");
+  // a result object that did not come from the library
+  //   assert is_deriv_k(Poly(x**2*t2**3, t2), Poly(1, t2), DE) == \
+  //           ([(x, 3), (t1, 2)], 2*t1 + 3*x, 1)
+  //   => ([(x, 3), (t1, 2)], 2*t1 + 3*x, 1)
+  it.todo("test_is_deriv_k:278");
+  // a result object that did not come from the library
+  //   assert is_deriv_k(Poly(x, t1), Poly(1, t1), DE) == \
+  //           ([(t1, S.Half)], t1/2, 1)
+  //   => ([(t1, 1/2)], t1/2, 1)
+  it.todo("test_is_deriv_k:284");
+  // a result object that did not come from the library
+  //   assert is_deriv_k(Poly(1 + x, t0), Poly(1, t0), DE) == \
+  //           ([(t0, S.Half)], t0/2, 1)
+  //   => ([(t0, 1/2)], t0/2, 1)
+  it.todo("test_is_deriv_k:289");
+  // a result object that did not come from the library
+  //   assert is_deriv_k(Poly(1, t), Poly(x, t), DE) == ([(t, 1)], t, 1)
+  //   => ([(t, 1)], t, 1)
+  it.todo("test_is_deriv_k:296");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical_in_field(Poly(5*t + 1, t), Poly(2*t*x, t), DE) == \
+  //           (2, t*x**5)
+  //   => (2, t*x**5)
+  it.todo("test_is_log_deriv_k_t_radical_in_field:303");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical_in_field(Poly(2 + 3*t, t), Poly(5*x*t, t), DE) == \
+  //           (5, x**3*t**2)
+  //   => (5, t**2*x**3)
+  it.todo("test_is_log_deriv_k_t_radical_in_field:305");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical_in_field(Poly(-(1 + 2*t), t),
+  //       Poly(2*x**2 + 2*x**2*t, t), DE) == \
+  //           (2, t + t**2)
+  //   => (2, t**2 + t)
+  it.todo("test_is_log_deriv_k_t_radical_in_field:309");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical_in_field(Poly(-1, t), Poly(x**2, t), DE) == \
+  //           (1, t)
+  //   => (1, t)
+  it.todo("test_is_log_deriv_k_t_radical_in_field:312");
+  // a result object that did not come from the library
+  //   assert is_log_deriv_k_t_radical_in_field(Poly(1, t), Poly(2*x**2, t), DE) == \
+  //           (2, 1/t)
+  //   => (2, 1/t)
+  it.todo("test_is_log_deriv_k_t_radical_in_field:314");
+  // a result object that did not come from the library
+  //   assert parametric_log_deriv_heu(Poly(5*t**2 + t - 6, t), Poly(2*x*t**2, t),
+  //       Poly(-1, t), Poly(x*t**2, t), DE) == \
+  //           (2, 6, t*x**5)
+  //   => (2, 6, t*x**5)
+  it.todo("test_parametric_log_deriv:320");
 });

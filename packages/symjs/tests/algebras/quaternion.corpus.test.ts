@@ -151,10 +151,12 @@ describe("doctests of sympy.algebras.quaternion", () => {
     const [a, b, c, d] = symbols('a b c d');
     expect(sympyStr(Quaternion(a, b, c, d, { realField: true, norm: rational(1) }).norm())).toBe('1');
   });
-  // the arguments do not type-check against the public API
-  //   q.set_norm(None)
-  //   => None
-  it.todo("q.set_norm(None)");
+  it("q.set_norm(None)", () => {
+    const [a, b, c, d] = symbols('a b c d');
+    const v1 = Quaternion(a, b, c, d, { realField: true });
+    v1.setNorm();
+    expect(sympyStr(v1.setNorm())).toBe('None');
+  });
   it("q.norm() (5)", () => {
     const [a, b, c, d] = symbols('a b c d');
     expect(sympyStr(Quaternion(a, b, c, d, { realField: true }).norm())).toBe('sqrt(a**2 + b**2 + c**2 + d**2)');

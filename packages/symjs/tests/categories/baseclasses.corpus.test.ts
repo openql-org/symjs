@@ -307,6 +307,9 @@ describe("sympy/categories/tests/test_baseclasses.py", () => {
   it("test_diagram:114", () => {
     expect(sympyStr(Diagram(Dict([[NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), EmptySet], [IdentityMorphism(new SymObject('A')), EmptySet], [IdentityMorphism(new SymObject('B')), EmptySet], [NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), EmptySet], [IdentityMorphism(new SymObject('C')), EmptySet], [CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]), EmptySet]]), Dict([])).objects)).toBe('{Object("A"), Object("B"), Object("C")}');
   });
+  it("test_diagram:115", () => {
+    expect(sympyStr(CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')]).equals(CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')])))).toBe('True');
+  });
   it("test_diagram:116", () => {
     expect(sympyStr(finiteSet(CompositeMorphism([NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')])))).toBe('{CompositeMorphism((NamedMorphism(Object("A"), Object("B"), "f"), NamedMorphism(Object("B"), Object("C"), "g")))}');
   });
@@ -349,6 +352,12 @@ describe("sympy/categories/tests/test_baseclasses.py", () => {
   it("test_diagram:154", () => {
     const unique = new Sym('unique');
     expect(sympyStr(finiteSet(unique))).toBe('{unique}');
+  });
+  it("test_diagram:158", () => {
+    expect(sympyStr(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f').equals(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f')))).toBe('True');
+  });
+  it("test_diagram:159", () => {
+    expect(sympyStr(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g').equals(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g')))).toBe('True');
   });
   it("test_diagram:165", () => {
     const unique = new Sym('unique');
