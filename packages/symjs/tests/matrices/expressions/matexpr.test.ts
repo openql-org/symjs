@@ -1167,3 +1167,10 @@ it('keeps entries of a dense symbolic three-by-three square root unevaluated', (
   expect(root.at(0, 1)).toBeInstanceOf(MatrixElementNode);
   expect(root.asExplicit().get(0, 1).key).toBe(root.at(0, 1).key);
 });
+
+it('compares explicit matrices using zero tests on their entry differences', () => {
+  const a = ImmutableMatrix([[x, 1]]);
+  expect(sj.Eq(a, ImmutableMatrix([[x, 1]]))).toBe(S.true);
+  expect(sj.Ne(a, ImmutableMatrix([[x, 2]]))).toBe(S.true);
+  expect(sj.Eq(a, ImmutableMatrix([[2, 1]]))).toBeInstanceOf(sj.Rel);
+});

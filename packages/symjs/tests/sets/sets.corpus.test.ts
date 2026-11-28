@@ -421,7 +421,7 @@ describe("sympy/sets/tests/test_conditionset.py", () => {
   it("test_CondSet:52", () => {
     expect(sympyStr(doit(Relational(MatMul(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]]), Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]])), '==', { evaluate: false })))).toBe('True');
   });
-  it.fails("test_CondSet:54", () => {
+  it("test_CondSet:54", () => {
     expect(sympyStr(doit(Relational(MatMul(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]])), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), '==', { evaluate: false })))).toBe('False');
   });
   it("test_CondSet:58", () => {
@@ -1093,11 +1093,11 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ImageSet.of(Lambda(x, new Add([rational(1), x])), Naturals0).doit())).toBe('Naturals');
   });
-  it.fails("test_imageset:37", () => {
+  it("test_imageset:37", () => {
     const x = new Sym('x');
     expect(sympyStr(ImageSet.of(Lambda(x, fn('abs', [x], { evaluate: false })), Naturals0).doit())).toBe('Naturals0');
   });
-  it.fails("test_imageset:38", () => {
+  it("test_imageset:38", () => {
     const x = new Sym('x');
     expect(sympyStr(ImageSet.of(Lambda(x, fn('abs', [x], { evaluate: false })), Naturals).doit())).toBe('Naturals');
   });
@@ -1105,7 +1105,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ImageSet.of(Lambda(x, fn('abs', [x], { evaluate: false })), Integers).doit())).toBe('Naturals0');
   });
-  it.fails("test_imageset:44", () => {
+  it("test_imageset:44", () => {
     const x = new Sym('x');
     const r = new Sym('r', { real: true });
     expect(sympyStr(new ImageSet(x, Tuple(x, x), Reals).hasElement(Tuple(r, r)))).toBe('True');
@@ -1135,7 +1135,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const v1 = x;
     expect(() => Lambda([v1], Lambda([v1], fn('cos', [x], { evaluate: false })).call(v1))).toThrow(RangeError);
   });
-  it.fails("test_imageset:51", () => {
+  it("test_imageset:51", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), Tuple(x, y), Integers, Integers).hasElement(Tuple(sympify(1), sympify(2))))).toBe('True');
   });
@@ -1770,10 +1770,10 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Complement(Reals, finiteSet(rational(0), x)))).toBe('Complement(Union(Interval.open(-oo, 0), Interval.open(0, oo)), {x})');
   });
-  it.fails("test_intersect1:447", () => {
+  it("test_intersect1:447", () => {
     expect(sympyStr(Intersection(Naturals, Naturals0))).toBe('Naturals');
   });
-  it.fails("test_intersect1:448", () => {
+  it("test_intersect1:448", () => {
     expect(sympyStr(Intersection(Naturals0, Naturals))).toBe('Naturals');
   });
   it("test_intersect1:450", () => {
@@ -3281,7 +3281,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const [Eggs, Ham] = symbols('Eggs Ham');
     expect(sympyStr(sup(finiteSet(Eggs, Ham)))).toBe('Max(Eggs, Ham)');
   });
-  it.fails("test_universalset:1130", () => {
+  it("test_universalset:1130", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(UniversalSet, x))).toBe('True');
   });

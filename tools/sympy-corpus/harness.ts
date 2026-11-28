@@ -2132,6 +2132,12 @@ function expressionContainer(v: unknown): Expr {
   if (v instanceof JsDict) return sj.Dict(v.entries.map(([k, x]) => [expressionContainer(k), expressionContainer(x)]));
   return asExpr(v);
 }
+/** Set membership sympifies Python tuple components, including expression strings. */
+function setElement(v: unknown): Expr {
+  const parts = v instanceof JsTuple ? v.items : v;
+  if (Array.isArray(parts)) return sj.Tuple(...parts.map((part) => typeof part === 'string' ? sj.parse(part) : setElement(part)));
+  return expressionContainer(v);
+}
 const asExprList = (value: unknown): Expr[] => {
   if (value instanceof JsList || value instanceof JsTuple || value instanceof JsSet) return value.items.map(asExpr);
   throw new Unsupported('expression sequence');
@@ -3256,7 +3262,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.open': (args, kw, self) => typeMethod(self, 'Interval', () => sj.interval(asExpr(args[0]), asExpr(args[1]), true, true), kw),
   '.Lopen': (args, kw, self) => typeMethod(self, 'Interval', () => sj.interval(asExpr(args[0]), asExpr(args[1]), true, false), kw),
   '.Ropen': (args, kw, self) => typeMethod(self, 'Interval', () => sj.interval(asExpr(args[0]), asExpr(args[1]), false, true), kw),
-  '.contains': (args, kw, self) => (noKw(kw), self instanceof sj.GroebnerBasis ? self.contains(asExpr(args[0])) : sj.contains(asSet(self), expressionContainer(args[0]))),
+  '.contains': (args, kw, self) => (noKw(kw), self instanceof sj.GroebnerBasis ? self.contains(asExpr(args[0])) : sj.contains(asSet(self), setElement(args[0]))),
   '.intersect': (args, kw, self) => (noKw(kw), sj.Intersection(asSet(self), asSet(args[0]))),
   '.union': (args, kw, self) => (noKw(kw), sj.union(asSet(self), asSet(args[0]))),
   '.issubset': (args, kw, self) => (noKw(kw), none(sj.isSubset(asSet(self), asSet(args[0])))),
@@ -3318,8 +3324,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   Contains: (args, kw) => {
     noKw(kw);
     // SymPy Contains evaluates to a truth value when membership is decided
-    const v = sj.containsQ(asSet(args[1]), asExpr(args[0]));
-    return typeof v === 'boolean' ? v : new sj.Contains(asExpr(args[0]), asSet(args[1]));
+    const element = setElement(args[0]), set = asSet(args[1]);
+    const v = sj.containsQ(set, element);
+    return typeof v === 'boolean' ? v : new sj.Contains(element, set);
   },
   FunctionMatrix: (args, kw) => {
     noKw(kw);
@@ -6937,7 +6944,7 @@ const DUNDER: Readonly<Record<string, (self: unknown, args: unknown[]) => unknow
       return result;
     }
     if (a instanceof sj.SetExpr && !(a instanceof sj.MatrixSet)) {
-      return a.hasElement(expressionContainer(b));
+      return a.hasElement(setElement(b));
     }
     if (Array.isArray(a)) return a.some((v) => pyEquals(v, b));
     if (a instanceof Map) return [...a.keys()].some((k) => pyEquals(k, b));

@@ -2607,6 +2607,10 @@ impl.relational = (op, a, b) => {
       && !(a instanceof GenericIdentityNode || b instanceof GenericIdentityNode || a instanceof GenericZeroMatrixNode || b instanceof GenericZeroMatrixNode)) {
     const dims = [Eq(a.rows, b.rows), Eq(a.cols, b.cols)];
     if (dims.includes(S.false)) return op === 'Eq' ? S.false : S.true;
+    if (a instanceof ImmutableMatrixNode && b instanceof ImmutableMatrixNode) {
+      const equal = a.matrix.sub(b.matrix).isZeroMatrix;
+      if (equal !== 'unknown') return equal === (op === 'Eq') ? S.true : S.false;
+    }
     if (dims.every((d) => d === S.true) && a.isIdentity === true && b.isIdentity === true) return op === 'Eq' ? S.true : S.false;
   }
   return previousRelation?.(op, a, b);

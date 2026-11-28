@@ -18,7 +18,7 @@ import type { Truth } from '../core/truth';
 import type { ExprLike } from '../core/nodes';
 import { Add, BoolAtom, Constant, Expr, ExtensionExpr, Float, Fn, Dummy, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, WildFunction, impl } from '../core/nodes';
 import type { UndefinedFunction } from '../core/undef';
-import { isNoMatch, truthAnd } from '../core/truth';
+import { isNoMatch, truthAnd, truthNot } from '../core/truth';
 import { add, div, mul, neg, pow, sympify } from '../core/ops';
 import { Eq, Ge, Gt, Le, Lt } from '../core/logic';
 import { and, not, or } from '../core/boolalg';
@@ -47,7 +47,7 @@ import { toMpf } from '../core/num';
 import { setArgsOrdered } from '../printing/sets';
 import { ordered } from '../core/match';
 import { iproduct, roundrobin } from '../utilities/iterables';
-import { floatToString, precToDps } from '../numeric/mpf';
+import { floatToString, precToDps, toRational } from '../numeric/mpf';
 
 /**
  * Represents a symbolic set and its membership, order and topological operations.
@@ -353,7 +353,7 @@ class NamedSet extends SetExpr {
     throw new NotImplementedError(`boundary of ${this.name}`);
   }
   override get measure(): Expr {
-    if (this.name === 'Reals') return S.Infinity;
+    if (this.name === 'Reals' || this.name === 'UniversalSet') return S.Infinity;
     if (['EmptySet', 'Integers', 'Naturals', 'Naturals0', 'Rationals'].includes(this.name)) return S.Zero;
     throw new NotImplementedError(`measure of ${this.name}`);
   }
@@ -1737,6 +1737,7 @@ function setFunction(v: Expr, expr: Expr, base: SetExpr): SetExpr | undefined {
   const nonEmpty = standard.includes(base) || (base instanceof Interval && cmpReal(base.start, base.end) === -1);
   if (nonEmpty && v instanceof Sym && ![...expr.freeSymbols()].some((u) => u.key === v.key)) return finiteSet(expr);
   if ((base === Naturals || base === Naturals0) && v instanceof Sym) {
+    if (expr.key === fn('abs', [v]).key) return base;
     const coefficients = polyCoefficients(expr, v);
     const slope = coefficients?.get(1);
     if (coefficients && [...coefficients.keys()].every((degree) => degree <= 1) && slope instanceof Rational && slope.isInteger && !slope.isZero) {
@@ -2635,6 +2636,7 @@ export function containsQ(s: SetExpr, x: Expr): boolean | undefined {
   const numericDomain = s instanceof NamedSet || s instanceof Interval;
   if (numericDomain && ((x instanceof ExtensionExpr && !x.isScalar) || x instanceof BasicNode || x instanceof SetExpr || x instanceof TupleNode || x instanceof BoolAtom)) return false;
   if (s === Rationals) {
+    if (x instanceof Sym) return x.assumptions0.get('rational');
     if (x instanceof Rational || isIntegerQ(x) === true) return true;
     // oo, I and the irrational constants pi, E, GoldenRatio and TribonacciConstant are not rational
     if (x instanceof Special || isReal(x) === false || (x instanceof Constant && IRRATIONAL.has(x.name))) return false;
@@ -2661,7 +2663,10 @@ export function containsQ(s: SetExpr, x: Expr): boolean | undefined {
     const v = rangeContains(s, x);
     return v === S.true ? true : v === S.false ? false : undefined;
   }
-  if (s instanceof ImageSet) return imageContains(s, x);
+  if (s instanceof ImageSet) {
+    const result = imageContains(s, x);
+    return result === 'unknown' ? undefined : result;
+  }
   if (s instanceof FiniteSet) {
     if (s.args.some((a) => a.key === x.key)) return true;
     // an element differs when its numeric order or the evaluated equality says so (SymPy FiniteSet._contains)
@@ -2713,14 +2718,11 @@ function membershipTruth(s: SetExpr, x: Expr): Truth {
 /** A decided membership, or 'unknown'. */
 const tri = (v: boolean | undefined): Truth => v ?? 'unknown';
 
-/**
- * SymPy ImageSet._contains for a number x and a polynomial expression: x is in
- * the image when a root of expr = x is in the base set.
- */
-function imageContains(s: ImageSet, x: Expr): boolean | undefined {
+/** An image contains a value when its coordinate equations have a common preimage in the domain. */
+function imageContains(s: ImageSet, x: Expr): Truth {
   const v = s.variable;
   if (!sameSignature(s.expr, x)) return false;
-  if (x instanceof SetExpr) return s.expr instanceof SetExpr ? undefined : false;
+  if (x instanceof SetExpr) return s.expr instanceof SetExpr ? 'unknown' : false;
   if (s.variable instanceof TupleNode && s.base instanceof ProductSetNode) {
     const base = s.base;
     // Polar coordinates have a unique inverse at nonzero radius for a
@@ -2732,40 +2734,93 @@ function imageContains(s: ImageSet, x: Expr): boolean | undefined {
       if (s.expr.key === polar.key && isSubset(domainR, interval(0, S.Infinity)) === true && isSubset(domainT, interval(0, mul(2, S.Pi), false, true)) === true &&
           x.args.every((c) => isReal(c) === true)) {
         const z = add(at(x.args, 0), mul(S.I, at(x.args, 1)));
-        if (isZero(z) === true) return containsQ(domainR, S.Zero);
+        if (isZero(z) === true) return tri(containsQ(domainR, S.Zero));
         if (isZero(z) === false) {
           const radius = fn('abs', [z]), theta = Mod(fn('arg', [z]), mul(2, S.Pi));
-          const result = truthAnd(tri(containsQ(domainR, radius)), tri(containsQ(domainT, theta)));
-          return result === 'unknown' ? undefined : result;
+          return truthAnd(tri(containsQ(domainR, radius)), tri(containsQ(domainT, theta)));
         }
       }
     }
-    const values = x instanceof TupleNode ? x.args : [x];
-    const outputs = s.expr instanceof TupleNode ? s.expr.args : [s.expr];
-    // A coordinate depending on just one parameter can rule out membership independently.
-    for (const [i, output] of outputs.entries()) {
-      const parameters = s.variable.args.filter((p) => output.has(p));
-      if (parameters.length !== 1) continue;
-      const p = first(parameters);
-      if (imageContains(new ImageSet(p, output, at(base.args, s.variable.args.indexOf(p))), at(values, i)) === false) return false;
+  }
+  if (v instanceof TupleNode || s.expr instanceof TupleNode) return tupleImageContains(s, x);
+  return v instanceof Sym ? scalarImageContains(v, s.expr, x, s.base) : 'unknown';
+}
+
+type Coordinate = readonly [output: Expr, value: Expr];
+
+/** Solve independent coordinate equations together for each factor of the parameter domain. */
+function tupleImageContains(s: ImageSet, x: Expr): Truth {
+  const domains = new Map<Sym, SetExpr>();
+  function bind(v: Expr, base: SetExpr): boolean {
+    if (v instanceof Sym) {
+      domains.set(v, base);
+      return true;
+    }
+    return v instanceof TupleNode && base instanceof ProductSetNode && v.args.length === base.args.length &&
+      v.args.every((p, i) => bind(p, at(base.args, i)));
+  }
+  if (!bind(s.variable, s.base)) return 'unknown';
+  const equations = new Map<Sym, Coordinate[]>();
+  const results: Truth[] = [];
+  function collect(output: Expr, value: Expr): void {
+    if (output instanceof TupleNode) {
+      output.args.forEach((part, i) => collect(part, at(value.args, i)));
+      return;
+    }
+    const vars = [...domains.keys()].filter((v) => output.has(v));
+    if (!vars.length) results.push(equalityTruth(output, value));
+    else if (vars.length === 1) {
+      const v = first(vars);
+      const group = equations.get(v) ?? [];
+      group.push([output, value]);
+      equations.set(v, group);
+    } else results.push('unknown');
+  }
+  collect(s.expr, x);
+  for (const [v, domain] of domains) {
+    const group = equations.get(v);
+    if (!group) results.push(truthNot(domain.isEmptyQ));
+    else {
+      const pivot = group.find(([output]) => output.key === v.key) ?? first(group);
+      results.push(scalarImageContains(v, pivot[0], pivot[1], domain, group.filter((eq) => eq !== pivot)));
     }
   }
-  if (!(v instanceof Sym) || x.freeSymbols().size || x instanceof Float || x instanceof TupleNode) return undefined;
-  const eq = add(s.expr, mul(-1, x));
+  return truthAnd(...results);
+}
+
+function equalityTruth(a: Expr, b: Expr): Truth {
+  const eq = Eq(a, b);
+  return eq instanceof BoolAtom ? eq.value : 'unknown';
+}
+
+/** Test preimages of one coordinate against the domain and the other coordinate equations. */
+function scalarImageContains(v: Sym, output: Expr, x: Expr, domain: SetExpr, others: Coordinate[] = []): Truth {
+  const accepts = (r: Expr): Truth => truthAnd(tri(containsQ(domain, r)),
+    ...others.map(([expr, value]) => equalityTruth(expr.subs([[v, r]]), value)));
+  if (output.key === v.key) return accepts(x);
+  const linear = linearIn(output, v);
+  if (linear && isZero(linear[0]) === false) {
+    // Preserve the exact binary values when inverting a floating-point progression.
+    const exact = (e: Expr): Expr => e instanceof Float ? Rational.of(...toRational(e.mpf)) : e;
+    const r = div(add(exact(x), neg(exact(linear[1]))), exact(linear[0]));
+    return accepts(r);
+  }
+  if (x.freeSymbols().size || x instanceof Float) return 'unknown';
+  const eq = add(output, mul(-1, x));
   const [numerator, denominator] = asNumerDenom(eq);
   const pc = polyCoefficients(numerator, v);
-  if (!pc) return undefined;
+  if (!pc) return 'unknown';
   let rs: Expr[];
   try {
     rs = rootsDict(numerator, v, { multiple: true });
   } catch {
     // no formula for the roots
-    return undefined;
+    return 'unknown';
   }
-  const inBase = rs.map((r) => isZero(denominator.subs([[v, r]])) === true ? false : containsQ(s.base, r));
+  const inBase = rs.map((r) => isZero(denominator.subs([[v, r]])) === true ? false : accepts(r));
   if (inBase.some((c) => c === true)) return true;
   // all the roots are known and none is in the base set
-  return rs.length === Math.max(...pc.keys()) && inBase.every((c) => c === false) ? false : undefined;
+  return rs.length === Math.max(...pc.keys()) && inBase.every((c) => c === false) ? false : 'unknown';
 }
 
 /**
@@ -3091,7 +3146,7 @@ function intersectTwo(a: SetExpr, b: SetExpr): SetExpr {
     const r = integersIn(iv, z === Naturals ? S.One : z === Naturals0 ? S.Zero : S.NegativeInfinity);
     if (r) return r;
   }
-  if ((a === Reals && (b === Integers || b === Naturals || b === Naturals0)) || (b === Reals && (a === Integers || a === Naturals || a === Naturals0))) return a === Reals ? b : a;
+  if (a instanceof NamedSet && b instanceof NamedSet) return isSubset(a, b) === true ? a : b;
   if (a === Reals && b instanceof Interval) return b;
   if (b === Reals && a instanceof Interval) return a;
   const special = intersectSpecial(a, b) ?? intersectSpecial(b, a);
@@ -3147,9 +3202,6 @@ function intersectSpecial(a: SetExpr, b: SetExpr): SetExpr | undefined {
     return intersection(union(...realParts), b);
   }
   if (a === Complexes && isSubset(b, Complexes) === true) return b;
-  const integral = (s: SetExpr): boolean => s === Integers || s === Naturals || s === Naturals0 || s instanceof Range;
-  if (a === Rationals && (integral(b) || b === Rationals)) return b;
-  if (a === Rationals && b === Reals) return a;
   if (a instanceof Range) return intersectRange(a, b);
   if (a instanceof ImageSet) return intersectImage(a, b);
   if (a instanceof ProductSetNode && b instanceof ProductSetNode) {
@@ -3170,12 +3222,13 @@ function roundInt(e: Expr, up: boolean): Expr | undefined {
 
 /** SymPy intersection_sets(Range, Integers / Reals / Naturals / Interval / Range). */
 function intersectRange(r: Range, o: SetExpr): SetExpr | undefined {
-  if (o === Integers || o === Reals || o === Rationals || o === Complexes) return r;
+  if (o === Integers || o === Rationals) return r;
+  if (r.isEmpty) return EmptySet;
+  if (o === Reals || o === Complexes) return r;
   // (SymPy does not intersect a symbolic Range with an interval or a Range)
   if (hasSymbol(r)) return undefined;
   if (o === Naturals || o === Naturals0) return intersectRange(r, new Interval(o === Naturals ? S.One : S.Zero, S.Infinity, false, true));
   // the ends of a Range are integers or infinite
-  if (r.isEmpty) return EmptySet;
   if (o instanceof Interval) {
     if (!isNumberOrInf(o.start) || !isNumberOrInf(o.end)) return undefined;
     // the integers of the interval as a Range with step 1
@@ -3292,6 +3345,7 @@ function intersectImage(s: ImageSet, o: SetExpr): SetExpr | undefined {
     const expr = s.expr.subs([[n, parameter]]);
     if (expr.has(S.I)) {
       const im = fn('im', [expr]);
+      if (!im.has(parameter) && isZero(im) === false) return EmptySet;
       const [numerator] = asNumerDenom(im);
       const pc = polyCoefficients(numerator, parameter);
       // SymPy keeps an unfactored nonlinear imaginary part as a condition on the parameter.
@@ -3549,6 +3603,7 @@ export function isSubset(a: SetExpr, b: SetExpr): boolean | undefined {
  */
 export function asRelational(s: SetExpr, x: Expr): Expr {
   if (s === EmptySet) return S.false;
+  if (s === UniversalSet) return S.true;
   if (s === Reals) return and(Lt(S.NegativeInfinity, x), Lt(x, S.Infinity));
   if (s === Integers || s === Naturals || s === Naturals0) {
     const lower = s === Integers ? Lt(S.NegativeInfinity, x) : Ge(x, s === Naturals ? 1 : 0);
@@ -3606,7 +3661,7 @@ function extreme(xs: readonly Expr[], sign: 1 | -1): Expr {
  */
 export function inf(s: SetExpr): Expr {
   if (s instanceof Interval) return s.start;
-  if (s === Reals || s === Integers) return S.NegativeInfinity;
+  if (s === Reals || s === Integers || s === Rationals) return S.NegativeInfinity;
   if (s === Naturals) return S.One;
   if (s === Naturals0) return S.Zero;
   if (s instanceof FiniteSet) return extreme(s.args, 1);
@@ -3630,7 +3685,7 @@ export function inf(s: SetExpr): Expr {
  */
 export function sup(s: SetExpr): Expr {
   if (s instanceof Interval) return s.end;
-  if (s === Reals || s === Integers || s === Naturals || s === Naturals0) return S.Infinity;
+  if (s === Reals || s === Rationals || s === Integers || s === Naturals || s === Naturals0) return S.Infinity;
   if (s instanceof FiniteSet) return extreme(s.args, -1);
   if (s instanceof Range) return rangeEnd(s, -1);
   if (s instanceof SetOp && s.op === 'Union') return extreme(s.args.map(sup), -1);

@@ -1544,3 +1544,30 @@ it('accepts matrix symbols as ConditionSet variables', () => {
   const matrix = sj.MatrixSymbol('A', 2, 2);
   expect(String(Sets.conditionSet(matrix, sj.Gt(x, 0)))).toBe('ConditionSet(A, x > 0)');
 });
+
+it('requires one preimage for all coordinates of a tuple', () => {
+  const diagonal = new sj.ImageSet(x, sj.Tuple(x, x), sj.Reals);
+  expect(sj.containsQ(diagonal, sj.Tuple(2, 3))).toBe(false);
+  expect(sj.containsQ(diagonal, sj.Tuple(2, y))).toBe('unknown');
+  expect(sj.containsQ(diagonal, sj.Tuple(y, y))).toBe('unknown');
+
+  const powers = new sj.ImageSet(x, sj.Tuple(sj.pow(x, 2), sj.pow(x, 3)), sj.Integers);
+  expect(sj.containsQ(powers, sj.Tuple(4, -8))).toBe(true);
+  expect(sj.containsQ(powers, sj.Tuple(4, 27))).toBe(false);
+});
+
+it('preserves uncertainty about the parameter domain', () => {
+  const line = new sj.ImageSet(x, sj.add(sj.mul(2, x), 1), sj.Integers);
+  expect(sj.containsQ(line, y)).toBe('unknown');
+  const points = F(sj.Tuple(1, 2), sj.Tuple(3, 4));
+  const sum = new sj.ImageSet(sj.Tuple(x, y), sj.add(x, y), points);
+  expect(sj.containsQ(sum, sj.S.One)).toBe('unknown');
+});
+
+it('evaluates a matrix condition after substituting the candidate matrix', () => {
+  const m = sj.MatrixSymbol('M', 2, 2);
+  const ones = sj.ImmutableMatrix([[1, 1], [1, 1]]);
+  const fixed = sj.ConditionSet.of(m, sj.Eq(sj.MatMul(m, ones), m));
+  expect(sj.doit(sj.contains(fixed, sj.ImmutableMatrix([[0, 0], [0, 0]])))).toBe(sj.S.true);
+  expect(sj.doit(sj.contains(fixed, sj.ImmutableMatrix([[1, 2], [3, 4]])))).toBe(sj.S.false);
+});

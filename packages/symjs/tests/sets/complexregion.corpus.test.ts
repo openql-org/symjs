@@ -390,11 +390,11 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), new Add([x, y]), finiteSet(rational(1), rational(2), rational(3)), finiteSet(rational(10), rational(20), rational(30))).doit())).toBe('{11, 12, 13, 21, 22, 23, 31, 32, 33}');
   });
-  it.fails("test_ImageSet:132", () => {
+  it("test_ImageSet:132", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), Tuple(x, new Mul([rational(2), y])), ProductSet(interval(rational(1), rational(3), false, false), interval(rational(1), rational(3), false, false))).hasElement(Tuple(sympify(2), sympify(6))))).toBe('True');
   });
-  it.fails("test_ImageSet:133", () => {
+  it("test_ImageSet:133", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), Tuple(x, new Pow(y, rational(-1))), ProductSet(interval(rational(1), rational(3), false, false), interval(rational(1), rational(3), false, false))).hasElement(Tuple(sympify(2), rational(1, 2))))).toBe('True');
   });
@@ -402,15 +402,15 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), Tuple(x, new Pow(y, rational(2))), ProductSet(interval(rational(1), rational(3), false, false), interval(rational(1), rational(3), false, false))).hasElement(Tuple(sympify(2), sympify(-2))))).toBe('False');
   });
-  it.fails("test_ImageSet:135", () => {
+  it("test_ImageSet:135", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), Tuple(x, rational(-2)), ProductSet(interval(rational(1), rational(3), false, false), interval(rational(1), rational(3), false, false))).hasElement(Tuple(sympify(2), sympify(-2))))).toBe('True');
   });
-  it.fails("test_ImageSet:137", () => {
+  it("test_ImageSet:137", () => {
     const [t, y, x] = symbols('t y x');
     expect(sympyStr(new ImageSet(Tuple(t, y, x), Tuple(y, t, x), ProductSet(interval(rational(3), rational(7), false, false), interval(rational(8), rational(11), false, false), interval(rational(5), rational(9), false, false))).hasElement(Tuple(sympify(8), sympify(3), sympify(9))))).toBe('True');
   });
-  it.fails("test_ImageSet:138", () => {
+  it("test_ImageSet:138", () => {
     const [t, y, x] = symbols('t y x');
     expect(sympyStr(new ImageSet(Tuple(t, y, x), Tuple(new Pow(y, rational(-1)), t, x), ProductSet(interval(rational(3), rational(7), false, false), interval(rational(8), rational(11), false, false), interval(rational(5), rational(9), false, false))).hasElement(Tuple(rational(1, 8), sympify(3), sympify(9))))).toBe('True');
   });
@@ -422,7 +422,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), new Mul([rational(2), new Pow(x, rational(-1))]), ProductSet(interval(rational(1), rational(3), false, false), interval(rational(1), rational(3), false, false))).hasElement(rational(1, 50)))).toBe('False');
   });
-  it.fails("test_ImageSet:141", () => {
+  it("test_ImageSet:141", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(Tuple(x, y), new Mul([rational(2), new Pow(x, rational(-1))]), ProductSet(interval(rational(1), rational(3), false, false), interval(rational(1), rational(3), false, false))).hasElement(rational(2, 3)))).toBe('True');
   });
@@ -1940,7 +1940,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_range_interval_intersection:536", () => {
     expect(sympyStr(Intersection(Range.of(rational(0), rational(0), rational(1)), interval(Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -52n }, 53), false, false)))).toBe('EmptySet');
   });
-  it.fails("test_range_interval_intersection:537", () => {
+  it("test_range_interval_intersection:537", () => {
     expect(sympyStr(Intersection(Range.of(rational(0), rational(0), rational(1)), Reals))).toBe('EmptySet');
   });
   it("test_range_is_finite_set:541", () => {
@@ -2116,15 +2116,15 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const v1 = x;
     expect(sympyStr(ImageSet.of(Lambda([v1], Lambda([v1], new Add([rational(-11, 7), new Mul([rational(-2), x])])).call(v1)), Integers).doit())).toBe('ImageSet(Lambda(x, 2*x + 3/7), Integers)');
   });
-  it.fails("test_Integers_eval_imageset:603", () => {
+  it("test_Integers_eval_imageset:603", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new ImageSet(x, new Add([y, new Mul([rational(2), x])]), Integers).hasElement(new Add([rational(4), y])))).toBe('True');
   });
-  it.fails("test_Integers_eval_imageset:605", () => {
+  it("test_Integers_eval_imageset:605", () => {
     const x = new Sym('x');
     expect(sympyStr(new ImageSet(x, new Add([Float.fromPrec({ man: 3314649325744685n, exp: -55n }, 53), new Mul([Float.fromPrec({ man: 6142909891733357n, exp: -54n }, 53), x])]), Integers).hasElement(new Float(0.092)))).toBe('True');
   });
-  it.fails("test_Integers_eval_imageset:606", () => {
+  it("test_Integers_eval_imageset:606", () => {
     const x = new Sym('x');
     expect(sympyStr(new ImageSet(x, new Add([Float.fromPrec({ man: 7800234554605699n, exp: -54n }, 53), new Mul([Float.fromPrec({ man: 6142909891733357n, exp: -54n }, 53), x])]), Integers).hasElement(new Float(0.433)))).toBe('True');
   });
@@ -2505,11 +2505,11 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const n = new Sym('n');
     expect(sympyStr(ImageSet.of(Lambda(n, new Add([rational(1), new Mul([rational(-2), n])])), Naturals).doit())).toBe('Range(-1, -oo, -2)');
   });
-  it.fails("test_ImageSet_contains:863", () => {
+  it("test_ImageSet_contains:863", () => {
     const x = new Sym('x');
     expect(sympyStr(new ImageSet(x, Tuple(x, new Pow(x, rational(-1))), Integers).hasElement(Tuple(sympify(2), rational(1, 2))))).toBe('True');
   });
-  it.fails("test_ImageSet_contains:864", () => {
+  it("test_ImageSet_contains:864", () => {
     const x = new Sym('x');
     expect(sympyStr(Intersection(new ImageSet(x, new Add([x, new Mul([rational(3), I])]), Integers), Reals))).toBe('EmptySet');
   });
@@ -3049,10 +3049,10 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Rationals:1263", () => {
     expect(sympyStr(isSubset(Rationals, Reals))).toBe('True');
   });
-  it.fails("test_Rationals:1264", () => {
+  it("test_Rationals:1264", () => {
     expect(sympyStr(inf(Rationals))).toBe('-oo');
   });
-  it.fails("test_Rationals:1265", () => {
+  it("test_Rationals:1265", () => {
     expect(sympyStr(sup(Rationals))).toBe('oo');
   });
   it("test_Rationals:1270", () => {
@@ -3067,7 +3067,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_Rationals:1274", () => {
     expect(sympyStr(Rationals.hasElement(rational(2)))).toBe('True');
   });
-  it.fails("test_Rationals:1276", () => {
+  it("test_Rationals:1276", () => {
     const r = new Sym('r', { rational: true });
     expect(sympyStr(Rationals.hasElement(r))).toBe('True');
   });
