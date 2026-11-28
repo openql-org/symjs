@@ -3050,7 +3050,13 @@ def corpus_from_events(events, tests, source_sites, categories=None, source_line
         if "reason" in event:
             omitted.append(event)
             continue
-        key = json.dumps(event, sort_keys=True, ensure_ascii=False)
+        try:
+            key = json.dumps(event, sort_keys=True, ensure_ascii=False, allow_nan=False)
+        except ValueError:
+            # a non-finite Python float (inf, nan) has no JSON form
+            omitted.append({k: event[k] for k in ("module", "category", "test", "line", "src")}
+                           | {"reason": "serialization-error", "detail": "non-finite float"})
+            continue
         if key in seen:
             omitted.append({k: event[k] for k in ("module", "category", "test", "line", "src")} | {"reason": "duplicate"})
         else:

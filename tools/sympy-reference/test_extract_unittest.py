@@ -1412,6 +1412,13 @@ def test_matplotlib():
             self.assertEqual(corpus['extraction']['sourceLines'], 1)
             self.assertEqual(corpus['extraction']['retainedModules'], 1)
 
+    def test_a_case_with_a_non_finite_float_is_omitted(self):
+        event = {'module': 'sympy.core.tests.test_fixture', 'category': 'core', 'test': 'test_f', 'line': 2,
+                 'src': 'assert f(x) == oo', 'fn': 'f', 'args': [], 'kwargs': {}, 'expected': 'oo', 'reference': float('inf')}
+        corpus = unit.corpus_from_events([event], [], 1)
+        self.assertEqual(corpus['cases'], [])
+        self.assertEqual([(o['reason'], o['detail']) for o in corpus['extraction']['omitted']], [('serialization-error', 'non-finite float')])
+
     def test_source_lines_count_the_lines_of_assertion_sites(self):
         source = 'def test_f():\n    assert 1 == 1; assert 2 == 2\n    assert 3 == 3\n'
         self.assertEqual(unit.source_line_count(source), 2)
