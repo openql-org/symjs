@@ -61,6 +61,128 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual([(c["src"], c["op"]) for c in corpus["cases"]],
                          [("assert x in S.Reals", "truthy"), ("assert (x - x) is S.Zero", "=="), ("assert oo - oo is S.NaN", "==")])
 
+    def test_chains_preserve_single_evaluation_short_circuit_and_call_provenance(self):
+        corpus = self.extract('''
+            calls = []
+            def middle():
+                calls.append(1)
+                return 2
+            def test_chain():
+                assert Integer(1) < Integer(middle()) < Integer(3)
+                assert Integer(2) == Integer(middle()) != Integer(3)
+                assert Integer(2) < Integer(1) < Integer(middle())
+        ''')
+        self.assertEqual([c["fn"] for c in corpus["cases"]], [".__lt__", ".__lt__", "Integer", "Integer"])
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"test-exception:AssertionError": 1})
+        # If a middle operand runs twice or the tail after a failure runs, the final check fails.
+        corpus = self.extract('''
+            def test_counts():
+                calls = []
+                def next_value():
+                    calls.append(1)
+                    return len(calls)
+                assert Integer(0) < Integer(next_value()) < Integer(2)
+                try:
+                    assert Integer(2) < Integer(1) < Integer(next_value())
+                except AssertionError:
+                    pass
+                assert Integer(len(calls)) == 1
+        ''')
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
+
+    def test_bounds_replay_the_bound_producer_and_exclude_a_sampled_coordinate(self):
+        corpus = self.extract('''
+            def test_bounds():
+                n = Integer(2)
+                assert 1 < n <= 3
+                segment = Segment(Point(0, 0), Point(2, 2))
+                point = segment.random_point()
+                assert 0 <= point.x <= 2
+        ''')
+        self.assertEqual([(c["fn"], c["orderRelation"], c["orderBound"]["p"])
+                          for c in corpus["cases"]],
+                         [("Integer", "__gt__", "1"), ("Integer", "__le__", "3")])
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"],
+                         {"computed-coordinate-bounds": 2})
+
+    def test_chained_membership_replays_the_middle_call(self):
+        corpus = self.extract('''
+            def test_members():
+                assert Integer(1) == Integer(1) in (S.Zero, S.One)
+        ''')
+        equality, membership = corpus["cases"]
+        self.assertEqual((equality["fn"], membership["fn"]), ("Integer", "Integer"))
+        self.assertEqual([option["p"] for option in membership["memberChoices"]], ["0", "1"])
+
+    def test_kind_and_reference_identity_have_distinct_replay_contracts(self):
+        corpus = self.extract('''
+            from sympy.core.kind import NumberKind
+            def test_identity():
+                x = Symbol('x')
+                a = MatrixSymbol('A', 2, 2)
+                assert x.kind is NumberKind
+                assert Trace(a).arg is a
+                assert Float(0)**2 is not S.Zero
+                assert float('-inf') is not float('-inf')
+        ''')
+        kind, arg, zero = corpus["cases"]
+        self.assertEqual((kind["op"], kind["expected"]), ("==", "NumberKind"))
+        self.assertEqual((arg["op"], arg["identityInput"]), ("is", ["self", 0]))
+        self.assertEqual((zero["op"], zero["singleton"]), ("is not", "Zero"))
+
+    def test_group_cache_compares_both_calls_and_preserves_generator_order(self):
+        corpus = self.extract('''
+            from sympy.combinatorics.free_groups import free_group
+            def test_groups():
+                assert free_group("a,b")[0] is free_group("a,b")[0]
+                assert free_group("a,b")[0] is not free_group("b,a")[0]
+        ''')
+        same, different = corpus["cases"]
+        self.assertEqual((same["fn"], same["pick"]), ("free_group", 0))
+        self.assertEqual(same["args"], same["identityCall"]["args"])
+        self.assertNotEqual(different["args"], different["identityCall"]["args"])
+
+    def test_structural_reference_and_sized_truth(self):
+        corpus = self.extract('''
+            from sympy.combinatorics import Subset
+            from sympy.ntheory.ecm import Point
+            def test_values():
+                assert Subset([1], [1, 2]).next_binary() == Subset([1, 2], [1, 2])
+                p = Point(10, 17, 3, 101)
+                assert p.double() == p.double()
+                assert Tuple(3)
+                assert not Matrix([])
+                assert not Float(0)
+        ''')
+        subset, point, *truths = corpus["cases"]
+        self.assertEqual(subset["comparisonTree"]["cls"], "Subset")
+        self.assertEqual(point["comparisonTree"]["t"], "ECMPoint")
+        self.assertNotIn("0x", str(corpus["cases"]))
+        self.assertEqual([c["truthTest"] for c in truths], ["length", "length", "number"])
+
+    def test_direct_raises_and_unsupported_assignment_details(self):
+        corpus = self.extract('''
+            from sympy.polys.matrices import DomainMatrix
+            from sympy.polys.matrices.exceptions import DMBadInputError
+            def test_forms():
+                raises(DMBadInputError, DomainMatrix.from_list_flat, [ZZ(1)], (2, 3), ZZ)
+                with raises(TypeError):
+                    ImmutableMatrix([[1]])[0, 0] = 2
+        ''')
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["self"]["name"], case["raises"]),
+                         (".from_list_flat", "DomainMatrix", "DMBadInputError"))
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-raises"], {"assignment:Subscript": 1})
+
+    def test_symbolic_orders_empty_cycles_and_large_integers_are_lossless(self):
+        import sympy
+        from sympy.combinatorics import Cycle
+        x, n = sympy.symbols("x n")
+        tree = unit.extract.ser(sympy.Derivative(x, (x, n)))
+        self.assertEqual(tree["vc"][0][1], unit.extract.ser(n))
+        self.assertEqual(unit.extract.ser(Cycle()), {"t": "Cycle", "cycles": [], "size": 0})
+        self.assertEqual(unit.extract.ser(10**5000)["p"], "1" + "0" * 5000)
+
     def test_tensor_state_is_captured_before_mutation(self):
         corpus = self.extract('''
             from sympy.tensor.tensor import TensorIndexType, TensorHead, tensor_indices
@@ -335,8 +457,8 @@ def test_print():
                     assert Integer(3) == 3
         ''')
         self.assertEqual(corpus['extraction']['reasons'], {
-            'non-call-expression': 1, 'unsupported-assertion': 1,
-            'python-runtime-api': 2, 'non-boolean-assertion': 1, 'not-executed': 1})
+            'non-call-expression': 1, 'python-runtime-api': 4, 'not-executed': 1})
+        self.assertEqual(corpus["cases"][0]["truthTest"], "length")
 
     def test_bound_names_projections_and_split_assertions(self):
         corpus = self.extract('''

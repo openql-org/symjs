@@ -769,8 +769,23 @@ def custom_class_reason(o):
     return None
 
 
+def integer_string(value):
+    """Exact decimal digits of reference integers, including large number-theory fixtures."""
+    try:
+        return str(value)
+    except ValueError:
+        # Split large reference integers into printable decimal chunks without
+        # changing the process-wide integer/string conversion limit.
+        n = int(value)
+        width = max(1, abs(n).bit_length() * 3 // 20)
+        upper, lower = divmod(abs(n), 10**width)
+        return ("-" if n < 0 else "") + integer_string(upper) + integer_string(lower).zfill(width)
+
+
 def ser(o):
     """Keep an explicit marker when legacy serialization erases custom behavior."""
+    if type(o) is sympy.NumberSymbol:
+        raise Unsupported("abstract NumberSymbol")
     reason = custom_class_reason(o)
     try:
         tree = _ser(o)
@@ -1135,6 +1150,8 @@ def _ser(o):
     if isinstance(o, _CatObject):
         return {"t": "CategoryObject", "name": o.name}
     if isinstance(o, _Class):
+        if not o.args:
+            raise Unsupported("CategoryClass without an object set")
         return {"t": "CategoryClass", "objects": ser(o.args[0])}
     if isinstance(o, _Category):
         return {"t": "Category", "name": o.name, "objects": ser(o.objects.args[0]), "diagrams": [ser(d) for d in o.commutative_diagrams]}
@@ -1197,7 +1214,7 @@ def _ser(o):
     if isinstance(o, _PermGroup):
         return {"t": "PermutationGroup", "generators": [ser(g) for g in o.generators]}
     if isinstance(o, _Cycle):
-        return {"t": "Cycle", "cycles": [[int(i) for i in c] for c in _Perm(o).cyclic_form], "size": int(o.size)}
+        return {"t": "Cycle", "cycles": [[int(i) for i in c] for c in (_Perm(o).cyclic_form if o else [])], "size": int(o.size)}
     from sympy.tensor.array import NDimArray as _NDA
     from sympy.tensor.array.expressions import array_expressions as _AE
     if isinstance(o, _AE.ArraySymbol):
@@ -1219,6 +1236,8 @@ def _ser(o):
     if isinstance(o, _SymPermGroup):
         return {"t": "SymmetricPermutationGroup", "deg": int(o.degree)}
     if isinstance(o, _Polyhedron):
+        if any(not isinstance(i, sympy.Integer) for face in o.args[1] for i in face):
+            raise Unsupported("Polyhedron with symbolic face vertices")
         # rebuilt by the constructor from its corners, faces and the permutations of its group
         return {"t": "Polyhedron", "corners": [ser(c) for c in o.args[0]], "faces": [[int(i) for i in f] for f in o.args[1]],
                 "pgroup": [ser(g) for g in o.args[2]], "rotation": list(o.array_form)}
@@ -1299,7 +1318,7 @@ def _ser(o):
         # a test's own subclass of a Python number or string that sympify must reject
         raise Unsupported(f"CantSympify value of type {type(o).__name__}")
     if isinstance(o, int):
-        return {"t": "Rational", "p": str(o), "q": "1", "py": True}
+        return {"t": "Rational", "p": integer_string(o), "q": "1", "py": True}
     if isinstance(o, float):
         return {"t": "Float", "v": o, "py": True}
     if isinstance(o, str):
@@ -1620,7 +1639,7 @@ def _ser(o):
         a = symbol_assumptions(o)
         return {"t": "Symbol", "name": o.name, "assume": a}
     if isinstance(o, (Integer, Rational)) and o.is_Rational:
-        return {"t": "Rational", "p": str(o.p), "q": str(o.q)}
+        return {"t": "Rational", "p": integer_string(o.p), "q": integer_string(o.q)}
     if isinstance(o, Float):
         sgn, man, exp, _bc = o._mpf_
         return {"t": "Float", "v": float(o), "man": str(-man if sgn else man), "exp": int(exp), "prec": int(o._prec)}
@@ -1640,7 +1659,7 @@ def _ser(o):
     if isinstance(o, sympy.Subs):
         return {"t": "Subs", "expr": ser(o.expr), "vars": [ser(v) for v in o.variables], "point": [ser(p) for p in o.point]}
     if isinstance(o, sympy.Derivative):
-        return {"t": "Derivative", "expr": ser(o.expr), "vc": [[ser(v), int(n)] for v, n in o.variable_count]}
+        return {"t": "Derivative", "expr": ser(o.expr), "vc": [[ser(v), int(n) if isinstance(n, sympy.Integer) else ser(n)] for v, n in o.variable_count]}
     if o is sympy.true or o is sympy.false:
         return {"t": "Js", "v": bool(o)}
     if isinstance(o, Relational):

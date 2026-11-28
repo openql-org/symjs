@@ -278,6 +278,8 @@ const fmtItem = (v: unknown): string => {
 };
 
 export function fmt(v: unknown): string {
+  if (v instanceof sj.ECMPoint) return `Point(${v.x}, ${v.z}, ${v.a24}, ${v.mod})`;
+  if (v instanceof sj.Subset) return `Subset(${fmt(new JsList(v.subset))}, ${fmt(new JsList(v.superset))})`;
   if (v instanceof plotting.intervalmath.interval) return v.toString().replaceAll('Infinity', 'inf');
   if (v instanceof KPoly) return fmt(sj.Poly.from(v.asExpr(), [v.gen]));
   if (v instanceof sj.DomainMatrix && v.domain === sj.EX) {
@@ -3098,7 +3100,9 @@ export const ADAPTERS: Record<string, Adapter> = {
     const classes = new Map<Function, string>([[sj.MutableDenseMatrix, 'dense.MutableDenseMatrix'], [sj.ImmutableMatrix.prototype.constructor, 'immutable.ImmutableDenseMatrix'], [sj.MutableSparseMatrix, 'sparse.MutableSparseMatrix'], [sj.ImmutableSparseMatrix, 'immutable.ImmutableSparseMatrix']]);
     return new TypeRef('matrices.' + classes.get(cls));
   },
-  MutableDenseMatrix: (args, kw) => ADAPTERS['Matrix']!(args, kw),
+  MutableDenseMatrix: (args, kw) => args.length === 1 && args[0] instanceof Matrix
+    ? (noKw(kw), sj.MutableDenseMatrix.from(args[0]))
+    : ADAPTERS['Matrix']!(args, kw),
   MutableMatrix: (args, kw) => ADAPTERS['Matrix']!(args, kw),
   parse_expr: (args, kw) => {
     for (const k of Object.keys(kw)) if (!['transformations', 'evaluate', 'local_dict', 'global_dict'].includes(k)) throw new Unsupported(`kwargs ${k}`);
@@ -3231,9 +3235,15 @@ export const ADAPTERS: Record<string, Adapter> = {
     for (const k of Object.keys(kw)) if (k !== 'left_open' && k !== 'right_open') throw new Unsupported(`Interval kwarg ${k}`);
     return sj.interval(asExpr(args[0]), asExpr(args[1]), toJs(kw['left_open'] ?? args[2] ?? false, false) as boolean, toJs(kw['right_open'] ?? args[3] ?? false, false) as boolean);
   },
-  // a Python set as an element is a FiniteSet (SymPy sympify)
-  // a Python set as an element is a FiniteSet and a tuple a Tuple (SymPy sympify)
-  FiniteSet: (args, kw) => (noKw(kw), sj.finiteSet(...args.map((a) => (a instanceof JsSet ? sj.finiteSet(...a.items.map(asExpr)) : a instanceof JsTuple && !a.isList ? sj.Tuple(...a.items.map(asExpr)) : asExpr(a))))),
+  FiniteSet: (args, kw) => {
+    noKw(kw);
+    return sj.finiteSet(...args.map((item) => {
+      if (typeof item === 'string') return sj.parse(item);
+      if (item instanceof JsSet) return sj.finiteSet(...item.items.map(asExpr));
+      if (item instanceof JsTuple && !item.isList) return sj.Tuple(...item.items.map(asExpr));
+      return asExpr(item);
+    }));
+  },
   Range: (args, kw) => {
     noKw(kw);
     return sj.Range.of(expressionContainer(args[0]), args[1] === undefined ? undefined : asExpr(args[1]), args[2] === undefined ? 1 : asExpr(args[2]));
@@ -6424,6 +6434,7 @@ Object.assign(ADAPTERS, {
 // ---------------------------------------------------------------------------
 
 export interface Case {
+  identityInput?: [number | 'self', number?];
   boundMatrix?: Tree;
   attributeRead?: boolean;
   zeroDefault?: boolean;
@@ -8120,7 +8131,7 @@ function autoAdapter(c: Case): Adapter | undefined {
   if (c.fn === '.is_MatAdd') return (_args, kw, self) => (noKw(kw), self instanceof sj.MatAdd);
   // SymPy's class flag is_Relational is an instance test of the relation class
   if (c.fn === '.is_Relational') return (_args, kw, self) => (noKw(kw), self instanceof sj.Rel);
-  if (c.fn === '.kind') return (_args, kw, self) => (noKw(kw), sj.kindOf(self instanceof Matrix ? self : asExpr(self)));
+  if (c.fn === '.kind') return (_args, kw, self) => (noKw(kw), sj.kindOf(self instanceof Matrix ? self : self instanceof JsTuple ? expressionContainer(self) : asExpr(self)));
   if (c.fn === '.nargs') return (_args, kw, self) => {
     noKw(kw);
     if (self instanceof UFnClass) return sj.nargs(sj.SymFunction(self.name, { nargs: self.nargs, assumptions: self.assumptions }));
@@ -8513,7 +8524,7 @@ export type Outcome = { status: 'pass' } | { status: 'equivalent'; got: string }
 };
 
 /** Optional observation for assertion corpora; deserialization failures are not API exceptions. */
-export type CaseObservation = { value: unknown } | { error: unknown };
+export type CaseObservation = { value: unknown; identityOperand?: unknown } | { error: unknown };
 
 function tensorReplacements(rows: readonly [Tree, Tree][]): Map<Expr, sj.ArrayInput> {
   return new Map(rows.map(([key, value]): [Expr, sj.ArrayInput] => {
@@ -8904,7 +8915,13 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     if (c.pick !== undefined) v = pickResult(v, c.pick);
     if (c.post !== undefined) v = projectResult(v, c.post, c.brackets, c.textOperands);
     if (c.pyFormat !== undefined) v = pyNumberFormat(c.pyFormat, v);
-    observe?.({ value: v });
+    if (c.identityInput) {
+      const [root, child] = c.identityInput;
+      const operand = root === 'self' ? self : args[root];
+      const ref = child === undefined ? operand : operand instanceof Expr ? operand.args[child] : undefined;
+      if (ref === undefined) throw new Unsupported('identity operand unavailable');
+      observe?.({ value: v, identityOperand: ref });
+    } else observe?.({ value: v });
     if ((c.text || c.post === 'str' || c.post === 'repr') && typeof v === 'string' && matchesSympyErratum(c, v)) return { status: 'equivalent', got: v };
     // a printed str()/repr() is compared exactly with Python's text
     if (c.post === 'str' || c.post === 'repr') return v === c.expected ? { status: 'pass' } : { status: 'fail', got: String(v) };

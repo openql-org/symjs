@@ -38,6 +38,8 @@ from collections import Counter, defaultdict
 from collections.abc import Iterator
 
 import sympy
+from sympy.external.pythonmpq import PythonMPQ
+from sympy.plotting.intervalmath.interval_membership import intervalMembership
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
 
@@ -329,6 +331,9 @@ class Instrument(ast.NodeTransformer):
         """A check of a projected call or of a name bound to a measured call, or None."""
         if isinstance(lhs, ast.Compare) and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In):
             value, container = lhs.left, lhs.comparators[0]
+            if getattr(lhs, "shared_member", False) and isinstance(container, (ast.List, ast.Tuple)):
+                tested = call_hook("member_result", site, self.observed(value, site), container)
+                return call_hook("check", site, ast.Constant(op), tested, rhs)
             if isinstance(container, (ast.List, ast.Tuple)) and isinstance(value, ast.Call):
                 tested = call_hook("text_membership", site, ast.Constant(False), self.measured(value, site), container)
                 return call_hook("check", site, ast.Constant(op), tested, rhs)
@@ -370,18 +375,53 @@ class Instrument(ast.NodeTransformer):
             statements.extend(result if isinstance(result, list) else [result])
         return statements
 
+    def chain(self, node):
+        """Split adjacent comparisons while evaluating shared operands only once."""
+        tests = []
+        left = node.test.left
+        for index, (op, right) in enumerate(zip(node.test.ops, node.test.comparators)):
+            if index + 1 < len(node.test.ops):
+                # An AST-only identifier cannot collide with a name in Python source.
+                name = f"@comparison{len(self.sites)}_{index}"
+                target = ast.Name(name, ast.Store())
+                value = right
+                if isinstance(node.test.ops[index + 1], (ast.Is, ast.IsNot, ast.Eq, ast.NotEq, ast.In, ast.NotIn)):
+                    # Retain the producing call for the next assertion on this value.
+                    self.asserted.add(name)
+                    value = self.visit_Assign(ast.Assign([target], right)).value
+                right = ast.NamedExpr(target, value)
+            link = ast.Compare(left, [op], [right])
+            link.chain_link = True
+            if index and isinstance(op, (ast.In, ast.NotIn)):
+                link.shared_member = True
+            if isinstance(op, (ast.Lt, ast.LtE, ast.Gt, ast.GtE)):
+                operands = [node.test.left, *node.test.comparators]
+                link.bound_names = tuple(o.id if isinstance(o, ast.Name) else None for o in operands[index:index + 2])
+                link.coordinate_owners = tuple(o.value.id for o in operands
+                                               if isinstance(o, ast.Attribute) and isinstance(o.value, ast.Name))
+            tests.append(link)
+            if index + 1 < len(node.test.ops):
+                left = ast.Name(name, ast.Load())
+        return self.split(node, tests)
+
     def visit_Assert(self, node):
         test = node.test
-        # assert a and b: separate assertions with Python's short-circuit order.
         if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
             return self.split(node, test.values)
-        # assert a == b == c: one assertion per comparison of adjacent operands.
-        if (isinstance(test, ast.Compare) and len(test.ops) > 1
-                and all(isinstance(o, (ast.Eq, ast.NotEq)) for o in test.ops)):
-            operands = [test.left, *test.comparators]
-            return self.split(node, [ast.Compare(copy.deepcopy(operands[i]), [o], [copy.deepcopy(operands[i + 1])])
-                                     for i, o in enumerate(test.ops)])
+        if isinstance(test, ast.Compare) and len(test.ops) > 1:
+            # A numeric tolerance on computed output needs the computation and its
+            # precision/backend, not two comparisons of captured Python numbers.
+            tolerance = (isinstance(test.left, ast.UnaryOp) and isinstance(test.left.op, ast.USub)
+                         and ast.dump(test.left.operand) == ast.dump(test.comparators[-1])
+                         and any(isinstance(n, (ast.Call, ast.Subscript)) for operand in test.comparators[:-1]
+                                 for n in ast.walk(operand)))
+            if not tolerance and not isinstance(test.ops[0], (ast.In, ast.NotIn)):
+                return self.chain(node)
         site = self.site(node)
+        if getattr(test, "chain_link", False):
+            self.sites[site.value]["chain_link"] = True
+        if hasattr(test, "bound_names"):
+            self.sites[site.value].update(bound_names=test.bound_names, coordinate_owners=test.coordinate_owners)
         lhs, rhs, op = node.test, ast.Constant(True), "truthy"
         if isinstance(lhs, ast.UnaryOp) and isinstance(lhs.op, ast.Not):
             lhs, rhs, op = lhs.operand, ast.Constant(False), "falsy"
@@ -389,12 +429,9 @@ class Instrument(ast.NodeTransformer):
             if len(lhs.ops) == 1 and isinstance(lhs.ops[0], (ast.Eq, ast.NotEq)):
                 lhs, rhs, op = lhs.left, lhs.comparators[0], "==" if isinstance(lhs.ops[0], ast.Eq) else "!="
             elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.Is):
-                # The right-hand side must evaluate to True, False, None or a class such as
-                # sin in `x.func is sin` (checked when run); a class is compared like ==.
+                # Decide which identities can be replayed after evaluating both sides.
                 lhs, rhs, op = lhs.left, lhs.comparators[0], "is"
-            elif (len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.IsNot)
-                  and isinstance(lhs.comparators[0], ast.Constant)
-                  and any(lhs.comparators[0].value is v for v in (True, False, None))):
+            elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.IsNot):
                 lhs, rhs, op = lhs.left, lhs.comparators[0], "is not"
             elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE)):
                 # an order comparison: the relation itself is measured and must be true
@@ -404,11 +441,28 @@ class Instrument(ast.NodeTransformer):
                 rhs, op = ast.Constant(True), "truthy"
             elif len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.NotIn):
                 # x not in items: the membership is measured and must be false
-                lhs = ast.copy_location(ast.Compare(lhs.left, [ast.In()], lhs.comparators), lhs)
+                positive = ast.copy_location(ast.Compare(lhs.left, [ast.In()], lhs.comparators), lhs)
+                positive.shared_member = getattr(lhs, "shared_member", False)
+                lhs = positive
                 rhs, op = ast.Constant(False), "falsy"
             else:
                 form = "Compare:" + ",".join(type(o).__name__ for o in lhs.ops)
+                if len(lhs.ops) > 1 and isinstance(lhs.left, ast.UnaryOp):
+                    form = "computed-tolerance-bounds"
                 return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("unsupported-assertion"), ast.Constant(form))), node), node]
+        if op in ("is", "is not") and all(
+                isinstance(side, ast.Subscript) and isinstance(side.value, ast.Call)
+                and isinstance(side.slice, ast.Constant) and type(side.slice.value) is int for side in (lhs, rhs)):
+            sides = [call_hook("identity_item", site, self.measured(side.value, site), side.slice) for side in (lhs, rhs)]
+            node.test = call_hook("check_items", site, ast.Constant(op), *sides)
+            return node
+        if op in ("is", "is not") and isinstance(rhs, ast.Name):
+            self.sites[site.value]["identity"] = True
+        if (op in ("is", "is not") and isinstance(lhs, ast.Name) and isinstance(rhs, ast.Call)
+                and any(isinstance(arg, ast.Name) and arg.id == lhs.id for arg in rhs.args)):
+            self.sites[site.value]["identity"] = True
+            node.test = call_hook("check_identity_reversed", site, ast.Constant(op), lhs, self.measured(rhs, site))
+            return node
         derived = self.derived(lhs, site, op, rhs)
         if derived is not None:
             node.test = ast.copy_location(derived, node.test)
@@ -439,13 +493,32 @@ class Instrument(ast.NodeTransformer):
         if not raises_call(node):
             return self.generic_visit(node)
         site = self.site(node)
-        if len(node.args) == 2 and isinstance(node.args[1], ast.Lambda):
+        if len(node.args) == 2 and not node.keywords and isinstance(node.args[1], ast.Lambda):
             measured = self.raised_expression(node.args[1].body, site)
             if measured is not None:
                 callback = ast.Lambda(node.args[1].args, measured)
                 return ast.copy_location(call_hook("raises_lambda", site, node.func, node.args[0], callback), node)
-        # Preserve unsupported raises forms and count them when actually reached.
-        return ast.copy_location(call_hook("unmeasured_raises", site, node.func, *node.args), node)
+        if len(node.args) >= 2 and isinstance(node.args[1], (ast.Name, ast.Attribute)):
+            self.sites[site.value]["direct_raises"] = True
+            fn = node.args[1]
+            if isinstance(fn, ast.Attribute):
+                wrapped = call_hook("method", site, fn.value, ast.Constant(fn.attr))
+            else:
+                wrapped = call_hook("function", site, fn)
+            call = call_hook("raises_callable", site, node.func, node.args[0], wrapped, *node.args[2:])
+            call.keywords = node.keywords
+            return ast.copy_location(call, node)
+        form = "arguments"
+        if len(node.args) > 1 and isinstance(node.args[1], ast.Lambda):
+            body = node.args[1].body
+            form = type(body).__name__
+            if isinstance(body, ast.UnaryOp):
+                form += ":" + type(body.op).__name__
+            elif isinstance(body, ast.Attribute):
+                form += ":" + body.attr
+        call = call_hook("unmeasured_raises", site, ast.Constant(form), node.func, *node.args)
+        call.keywords = node.keywords
+        return ast.copy_location(call, node)
 
     def visit_With(self, node):
         if len(node.items) == 1 and raises_call(node.items[0].context_expr):
@@ -454,13 +527,20 @@ class Instrument(ast.NodeTransformer):
             # A single expression/assignment is unambiguous; do not guess which
             # call in an arbitrary multi-statement suite is supposed to raise.
             statement = node.body[0] if len(node.body) == 1 else None
-            value = statement.value if isinstance(statement, (ast.Expr, ast.Assign, ast.AnnAssign)) else None
+            value = statement.value if isinstance(statement, ast.Expr) else None
+            if (isinstance(statement, ast.Assign) and all(isinstance(t, ast.Name) for t in statement.targets)
+                    or isinstance(statement, ast.AnnAssign) and isinstance(statement.target, ast.Name)):
+                value = statement.value
             measured = self.raised_expression(value, site) if value is not None else None
-            if len(context.args) == 1 and measured is not None:
+            if len(context.args) == 1 and not context.keywords and measured is not None:
                 statement.value = measured
                 node.items[0].context_expr = call_hook("raises_context", site, context.func, context.args[0])
                 return node
-            return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("unsupported-raises"))), node), node]
+            form = type(statement).__name__ if statement is not None else "multiple-statements"
+            if isinstance(statement, ast.Assign):
+                form = "assignment:" + type(statement.targets[0]).__name__
+            omitted = call_hook("omit", site, ast.Constant("unsupported-raises"), ast.Constant(form))
+            return [ast.copy_location(ast.Expr(omitted), node), node]
         return self.generic_visit(node)
 
 
@@ -777,6 +857,7 @@ class Capture:
         self.exceptions = {}
         self.bindings = {}
         self.printers = {}
+        self.identity_inputs = {}
 
     def metadata(self, site):
         return {"module": self.module, "category": self.category, "test": self.test,
@@ -838,7 +919,7 @@ class Capture:
             # a call made under `with evaluate(False)` builds its result unevaluated
             if not sympy.core.parameters.global_parameters.evaluate and name in ("Max", "Min", ".__add__", ".__sub__"):
                 record["globalEvaluate"] = False
-            if name in ("classof", "srepr"):
+            if name in ("classof", "srepr") or (name == "MutableDenseMatrix" and site is not None and self.sites[site].get("identity")):
                 for arg, tree in zip(args, record["args"]):
                     if tree["t"] == "Matrix":
                         tree["matrixClass"] = type(arg).__name__
@@ -911,8 +992,8 @@ class Capture:
             if str(error).startswith("Python test class "):
                 return {"reason": str(error)}
             return {"reason": "unserializable-input", "detail": str(error)[:120]}
-        except Exception:
-            return {"reason": "serialization-error"}
+        except Exception as error:
+            return {"reason": "serialization-error", "detail": type(error).__name__ + ":" + name}
 
     def prepare(self, site, name, receiver, function, args, kwargs, tables=()):
         """Observe a one-pass argument only as its documented consumer requests each item."""
@@ -964,6 +1045,16 @@ class Capture:
         return record, actual, kw
 
     def invoke(self, site, name, receiver, function, args, kwargs, *, attribute_read=False):
+        if self.sites[site].get("identity"):
+            # Keep a reference into the actual call, including a direct Basic operand.
+            # Structural equality would lose the idempotence/aliasing requirement.
+            inputs = {}
+            for root, obj in [("self", receiver), *enumerate(args)]:
+                if isinstance(obj, (sympy.Basic, sympy.MatrixBase)):
+                    inputs[id(obj)] = (obj, [root])
+                    for index, arg in enumerate(obj.args if isinstance(obj, sympy.Basic) else ()):
+                        inputs.setdefault(id(arg), (arg, [root, index]))
+            self.identity_inputs[site] = inputs
         args, tables = tabulated(args)
         record, args, kwargs = self.prepare(site, name, receiver, function, args, kwargs, tables)
         self.pending[site] = record
@@ -1013,25 +1104,66 @@ class Capture:
 
     def synthetic(self, site, name, receiver, *args):
         function = (lambda *a: OPS[name](receiver, *a)) if name in OPS else (lambda: getattr(receiver, name))
+        names = self.sites[site].get("bound_names")
+        if names and len(args) == 1 and all(isinstance(x, (int, float, sympy.Number, PythonMPQ)) for x in (receiver, args[0])):
+            if any(name in self.bindings and self.bindings[name][0].get("fn") == ".random_point"
+                   for name in self.sites[site]["coordinate_owners"]):
+                self.pending[site] = {"reason": "unsupported-assertion", "detail": "computed-coordinate-bounds"}
+                return function(*args)
+            for index, label in enumerate(names):
+                if label is None:
+                    continue
+                value, bound = (receiver, args[0]) if index == 0 else (args[0], receiver)
+                record = self.binding_record(label, value)
+                if "reason" not in record:
+                    reverse = {"__lt__": "__gt__", "__le__": "__ge__", "__gt__": "__lt__", "__ge__": "__le__"}
+                    self.pending[site] = {**record, "orderRelation": name if index == 0 else reverse[name],
+                                          "orderBound": extract.ser(bound)}
+                    return function(*args)
         return self.invoke(site, "." + name, receiver, function, args, {}, attribute_read=name not in OPS)
 
     def finish(self, site, record, op, expected, **extra):
         if "reason" in record:
             self.omit(site, record["reason"], record.get("detail"))
             return
+        if record.get("exclusion") and (self.sites[site].get("chain_link") or self.sites[site].get("direct_raises")):
+            self.omit(site, "unserializable-input", record["exclusion"])
+            return
         if (type(expected).__module__ or "").startswith(("_pytest.", "pytest")):
             # pytest.approx(...): an approximate comparison helper of the test runner
             self.omit(site, "test-utility")
             return
-        text = str(expected)
+        if isinstance(expected, (int, sympy.Integer)) and not isinstance(expected, bool):
+            text = extract.integer_string(expected)
+        elif type(expected) is tuple and all(type(x) is int for x in expected):
+            text = "(" + ", ".join(map(extract.integer_string, expected)) + ("," if len(expected) == 1 else "") + ")"
+        else:
+            text = str(expected)
         # Like extract_doctest.py: strings are compared as text, all other values by
         # their str form. Monomials in tuples need str instead of address repr.
         from sympy.polys.monomials import Monomial
         if isinstance(expected, tuple) and any(isinstance(x, Monomial) for x in expected):
             text = "(" + ", ".join(str(x) for x in expected) + ")"
         if re.search(r"<[^<>\n]*\bat 0x[0-9a-fA-F]+>", text):
-            self.omit(site, "unstable-result-representation")
-            return
+            from sympy.combinatorics.subsets import Subset
+            from sympy.ntheory.ecm import Point
+            if op in ("==", "!=") and type(expected) in (Subset, Point):
+                try:
+                    operand = json_numbers(extract.ser(expected))
+                except extract.Unsupported as error:
+                    self.omit(site, "unstable-result-representation", str(error))
+                    return
+                if reason := record.get("exclusion") or custom_reason(operand):
+                    self.omit(site, "unserializable-input", reason)
+                    return
+                extra["comparisonTree"] = operand
+                if type(expected) is Subset:
+                    text = f"Subset({expected.subset!r}, {expected.superset!r})"
+                else:
+                    text = f"Point({expected.x_cord}, {expected.z_cord}, {expected.a_24}, {expected.mod})"
+            if re.search(r"<[^<>\n]*\bat 0x[0-9a-fA-F]+>", text):
+                self.omit(site, "unstable-result-representation", type(expected).__name__)
+                return
         case = {**self.metadata(site), **{k: v for k, v in record.items() if k != "_dummyIds"}, "expected": text, "op": op, **extra}
         if self.category == "matrices":
             from sympy.matrices.common import _MinimalMatrix
@@ -1085,6 +1217,27 @@ class Capture:
 
     def check(self, site, op, lhs, rhs):
         return self.compare(site, op, self.pending.pop(site), lhs, rhs)
+
+    def identity_item(self, site, collection, index):
+        return collection[index], {**self.pending.pop(site), "pick": index}
+
+    def check_items(self, site, op, left, right):
+        from sympy.combinatorics.free_groups import FreeGroup
+        lhs, first = left
+        rhs, second = right
+        if type(lhs) is not FreeGroup or type(rhs) is not FreeGroup:
+            return self.compare(site, op, first, lhs, rhs)
+        result = OPERATORS[op](lhs, rhs)
+        if not result:
+            self.omit(site, "reference-assertion-failed")
+        elif reason := next((r for r in (first, second) if "reason" in r or "exclusion" in r), None):
+            self.omit(site, reason.get("reason", "unserializable-input"), reason.get("detail") or reason.get("exclusion"))
+        else:
+            self.finish(site, first, op, rhs, identityCall={k: v for k, v in second.items() if k != "_dummyIds"})
+        return result
+
+    def check_identity_reversed(self, site, op, expected, actual):
+        return self.check(site, op, actual, expected)
 
     def check_reversed(self, site, expected, actual):
         result = expected == actual
@@ -1196,6 +1349,22 @@ class Capture:
         self.pending[site] = record
         return value
 
+    def member_result(self, site, value, choices):
+        result = value in choices
+        record = self.pending[site]
+        if "reason" not in record:
+            if all(isinstance(option, (sympy.Basic, sympy.MatrixBase)) and not extract.custom_class_reason(option) for option in choices):
+                try:
+                    operands = [json_numbers(extract.ser(option)) for option in choices]
+                    if reason := custom_reason(operands):
+                        raise extract.Unsupported(reason)
+                    self.pending[site] = {**record, "memberChoices": operands}
+                except extract.Unsupported as error:
+                    self.pending[site] = {"reason": "unsupported-assertion", "detail": "membership:" + str(error)}
+            else:
+                self.pending[site] = {"reason": "unsupported-assertion", "detail": "membership:runtime-operand"}
+        return result
+
     def text_membership(self, site, contains, value, container):
         record = self.pending[site]
         if ("reason" not in record and "post" not in record and type(value) is str
@@ -1263,28 +1432,74 @@ class Capture:
         return result
 
     def compare(self, site, op, record, projected, rhs):
+        identity = self.identity_inputs.pop(site, {}).get(id(rhs))
         result = OPERATORS[op](projected, rhs)
         if not result:
             self.omit(site, "reference-assertion-failed")
         elif "reason" in record:
-            self.omit(site, record["reason"], record.get("detail"))
+            detail = record.get("detail")
+            if not detail and op in ("is", "is not"):
+                detail = op + ":" + type(rhs).__name__
+            self.omit(site, record["reason"], detail)
+        elif record.get("exclusion") and (op in ("is", "is not") or
+                op in ("truthy", "falsy") and not isinstance(projected, (bool, sympy.logic.boolalg.BooleanAtom))):
+            self.omit(site, "unserializable-input", record["exclusion"])
         elif op in ("truthy", "falsy") and not (projected is None or isinstance(projected, (bool, sympy.logic.boolalg.BooleanAtom))):
-            if default_truth(projected):
+            if record.get("kwargs", {}).get("postprocess") == {"t": "JsFunc", "name": "cse_release_variables"}:
+                self.omit(site, "non-boolean-assertion", "unported-callback:cse_release_variables")
+            elif default_truth(projected):
                 self.omit(site, "python-runtime-api", "default-object-truth")
+            elif record.get("fn") == "ordered" and any(a.get("t") == "JsFunc" and a["name"].startswith("_")
+                                                      for a in record["args"]):
+                self.omit(site, "non-boolean-assertion", "private-ordering-key")
+            elif (type(projected) in (list, tuple, set, frozenset, dict, str, sympy.Tuple, sympy.Dict, sympy.FiniteSet, intervalMembership)
+                  or isinstance(projected, (sympy.MatrixBase, sympy.geometry.Point))):
+                self.finish(site, record, op, rhs, truthTest="length")
+            elif (type(projected) is sympy.ProductSet and all(factor.is_empty is not None for factor in projected.sets)
+                  and all(bool(factor) == (not factor.is_empty) for factor in projected.sets)):
+                self.finish(site, record, op, rhs, truthTest="nonempty-set")
+            elif type(projected) in (int, float, sympy.Float, sympy.Integer, sympy.Rational) or projected is sympy.S.Zero:
+                self.finish(site, record, op, rhs, truthTest="number")
             else:
-                self.omit(site, "non-boolean-assertion")
+                self.omit(site, "non-boolean-assertion", type(projected).__name__)
         elif op == "is" and isinstance(type(rhs), sympy.core.singleton.Singleton):
             # x is S.NaN: SymPy's singletons are unique, so identity is equality
             self.finish(site, record, "==", rhs)
-        elif op == "is" and not (isinstance(rhs, type) or any(rhs is v for v in (True, False, None))):
-            self.omit(site, "unsupported-assertion", "is:" + type(rhs).__name__)
+        elif identity and isinstance(rhs, (sympy.Poly, sympy.Expr, sympy.MatrixBase)):
+            self.finish(site, record, op, rhs, identityInput=identity[1])
+        elif op in ("is", "is not") and isinstance(rhs, sympy.core.kind.Kind):
+            self.finish(site, record, "==" if op == "is" else "!=", rhs)
+        elif op == "is not" and record["fn"] == ".func" and isinstance(rhs, sympy.FunctionClass) and rhs.__name__ in extract.PUBLIC:
+            self.finish(site, record, op, rhs)
+        elif (op == "is not" and isinstance(projected, sympy.Basic)
+              and any(rhs is atom for atom in (sympy.S.Zero, sympy.S.One, sympy.nan, sympy.true, sympy.false,
+                                               sympy.S.EmptySet, sympy.S.IdentityFunction))):
+            self.finish(site, record, op, rhs, singleton=type(rhs).__name__)
+        elif op in ("is", "is not") and not (op == "is" and isinstance(rhs, type)
+                                              or any(rhs is v for v in (True, False, None))):
+            self.omit(site, "unsupported-assertion", op + ":" + type(rhs).__name__)
         else:
             self.finish(site, record, op, None if op == "falsy" and projected is None else rhs)
         return result
 
-    def unmeasured_raises(self, site, raises, *args):
-        self.omit(site, "unsupported-raises")
-        return raises(*args)
+    def raises_callable(self, site, raises, exception, callback, /, *args, **kwargs):
+        # SymPy's standalone raises helper only accepts a zero-argument callback.
+        # Its pytest form passes the remaining arguments directly to the callable.
+        from sympy.testing.pytest import raises as sympy_raises
+        if raises is sympy_raises:
+            return self.raises_lambda(site, raises, exception, lambda: callback(*args, **kwargs))
+        self.exceptions[site] = exception
+        try:
+            return raises(exception, callback, *args, **kwargs)
+        finally:
+            self.exceptions.pop(site, None)
+            if site in self.pending:
+                self.pending.pop(site)
+                self.omit(site, "reference-did-not-raise")
+
+    def unmeasured_raises(self, site, form, raises, /, *args, **kwargs):
+        self.omit(site, "unsupported-raises", form)
+        return raises(*args, **kwargs)
 
 
 def mark_name(node):
@@ -1467,6 +1682,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                         capture.omit(site, reason)
                     capture.pending.clear()
                     capture.exceptions.clear()
+                    capture.identity_inputs.clear()
                     test_audit.append({"module": module, "test": name, "parameter": index, "status": reason})
                     if reason != "completed":
                         skipped[name] = reason

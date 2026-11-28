@@ -3,8 +3,9 @@
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { Dyadic, Expr, capture, Matrix, sympify, sympifyMethod, Vector } from '../../packages/symjs/src';
-import { deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
+import { Dict, Dyadic, ECMPoint, EmptySet, Expr, FiniteSet, Float, Ge, Gt, Id, ImmutableMatrix, Le, Lt, Matrix, Point, PythonMPQ as JsMPQ, Rational, S, SetExpr, Subset, TupleNode, capture, sympify, sympifyMethod, Vector } from '../../packages/symjs/src';
+import { JsDict, JsFloat, JsFrozenSet, JsList, JsSet, JsTuple, deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
+import { intervalmath } from '../../packages/symjs/src/plotting';
 import { capturedIterable, withQueryFixture } from './ports';
 import type { Case, CaseObservation, Outcome, Tree } from './harness';
 
@@ -13,6 +14,12 @@ export interface TestCase extends Case {
   line: number;
   op: '==' | '!=' | 'is' | 'is not' | 'truthy' | 'falsy';
   raises?: string;
+  memberChoices?: Tree[];
+  identityCall?: Pick<Case, 'fn' | 'pick' | 'args' | 'kwargs' | 'self'>;
+  orderRelation?: '__lt__' | '__gt__' | '__le__' | '__ge__';
+  orderBound?: Tree;
+  truthTest?: 'number' | 'length' | 'nonempty-set';
+  singleton?: string;
   capturedPrinter?: Pick<Case, 'self' | 'fn' | 'args' | 'kwargs'>;
   expectedOperand?: Tree;
   comparisonTree?: Tree;
@@ -55,6 +62,26 @@ const ERROR_CLASSES: Readonly<Record<string, readonly string[]>> = {
   IndexError: ['RangeError'], KeyError: ['RangeError'],
 };
 
+function assertionTruth(value: unknown, test: NonNullable<TestCase['truthTest']>): boolean | undefined {
+  if (test === 'nonempty-set') return value instanceof SetExpr && value.isEmptyQ !== 'unknown' ? !value.isEmptyQ : undefined;
+  if (test === 'number') {
+    if (typeof value === 'bigint' || typeof value === 'number') return value !== 0 && value !== 0n;
+    if (value instanceof JsFloat) return value.v !== 0;
+    if (value instanceof Rational || value instanceof Float) return !value.isZero;
+    return undefined;
+  }
+  if (value instanceof JsTuple || value instanceof JsList || value instanceof JsSet || value instanceof JsFrozenSet) return value.items.length > 0;
+  if (value instanceof JsDict) return value.entries.length > 0;
+  if (value instanceof Dict || value instanceof Map || value instanceof Set) return value.size > 0;
+  if (value instanceof FiniteSet || value instanceof TupleNode) return value.args.length > 0;
+  if (value === EmptySet) return false;
+  if (value instanceof intervalmath.intervalMembership) return value.length > 0;
+  if (value instanceof Point) return value.ambientDimension > 0;
+  if (value instanceof Matrix) return value.rows * value.cols > 0;
+  if (Array.isArray(value) || typeof value === 'string') return value.length > 0;
+  return undefined;
+}
+
 export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: CaseObservation): TestOutcome {
   if (c.raises !== undefined) {
     // An unknown adapter or failed deserialization never proves that an API raises.
@@ -67,6 +94,63 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
     }
     if (outcome.status === 'unsupported' || outcome.status === 'error') return outcome;
     return { status: 'fail', got: 'did not raise' };
+  }
+  const structural = c.comparisonTree?.t === 'ECMPoint' ||
+    c.comparisonTree?.t === 'PublicObject' && c.comparisonTree.cls === 'Subset';
+  if (c.truthTest || c.singleton || structural || c.identityInput || c.identityCall || c.orderRelation || c.memberChoices) {
+    if (!observation || !('value' in observation)) return outcome.status === 'error' || outcome.status === 'unsupported'
+      ? outcome : { status: 'unsupported', reason: 'missing call result' };
+    const value = observation.value;
+    if (c.memberChoices) {
+      // SymPy compares explicit mutable and immutable matrices by their entries.
+      const operand = (v: unknown) => v instanceof Matrix ? ImmutableMatrix(v) : v;
+      const element = operand(value);
+      const present = c.memberChoices.some((tree) => pyEquals(element, operand(deserialize(tree))));
+      return present === (c.op === 'truthy') ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
+    }
+    if (c.orderRelation && c.orderBound) {
+      const rational = (v: unknown): unknown => v instanceof JsMPQ ? Rational.of(v.numerator, v.denominator) : v;
+      const left = rational(value);
+      const right = rational(deserialize(c.orderBound));
+      const scalar = (v: unknown): v is Expr | number | bigint => v instanceof Expr || typeof v === 'number' || typeof v === 'bigint';
+      if (!scalar(left) || !scalar(right)) return { status: 'unsupported', reason: 'non-scalar ordered result' };
+      const relation = { __lt__: Lt, __le__: Le, __gt__: Gt, __ge__: Ge }[c.orderRelation](left, right);
+      return relation === S.true ? { status: 'pass' } : { status: 'fail', got: fmt(left) };
+    }
+    if (c.identityCall) {
+      let other: CaseObservation | undefined;
+      const outcome = runCase({ module: c.module, category: c.category, src: c.src, expected: c.expected, ...c.identityCall },
+        (event) => { other = event; });
+      if (!other || !('value' in other)) return outcome.status === 'error' || outcome.status === 'unsupported'
+        ? outcome : { status: 'unsupported', reason: 'missing comparison call result' };
+      return (value === other.value) === (c.op === 'is') ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
+    }
+    if (c.identityInput) {
+      if (!('identityOperand' in observation)) return { status: 'unsupported', reason: 'identity operand unavailable' };
+      return (value === observation.identityOperand) === (c.op === 'is')
+        ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
+    }
+    if (c.truthTest) {
+      const truth = assertionTruth(value, c.truthTest);
+      return truth === (c.op === 'truthy') ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
+    }
+    if (c.singleton) {
+      const atoms: Readonly<Record<string, Expr>> = {
+        Zero: S.Zero, One: S.One, NaN: S.NaN, BooleanTrue: S.true, BooleanFalse: S.false, EmptySet, IdentityFunction: Id,
+      };
+      const target = atoms[c.singleton];
+      if (target === undefined) return { status: 'unsupported', reason: `singleton ${c.singleton}` };
+      const same = value instanceof Expr && target instanceof Expr ? value.constructor === target.constructor && value.equals(target)
+        : value === target || value === true && target === S.true || value === false && target === S.false;
+      return value !== undefined && !same ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
+    }
+    if (!c.comparisonTree) return outcome;
+    const rhs = deserialize(c.comparisonTree);
+    // Montgomery coordinates are projective. Cross-multiply modulo the shared modulus.
+    const equal = rhs instanceof ECMPoint && value instanceof ECMPoint
+      ? value.mod === rhs.mod && value.a24 === rhs.a24 && (value.x * rhs.z - rhs.x * value.z) % rhs.mod === 0n
+      : rhs instanceof Subset && value instanceof Subset && value.equals(rhs);
+    return equal === (c.op === '==') ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
   }
   if (c.op === '==' && c.expectedOperand && observation && 'value' in observation && observation.value instanceof Matrix) {
     const operand = c.expectedOperand;
