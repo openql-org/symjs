@@ -10,6 +10,7 @@
  * compared with the expected string.
  */
 
+import { readFileSync } from 'node:fs';
 import { pyIsClose } from '../../packages/symjs/tests/sympy-str';
 import * as sj from '../../packages/symjs/src';
 import * as dg from '@symjs/symjs/diffgeom';
@@ -35,6 +36,7 @@ import { constantCount, solvesOdeSystem } from './ode-checks';
 import { Expr, ExprLike, Integral, Matrix, S, Sym } from '../../packages/symjs/src';
 import { latexEscape } from '../../packages/symjs/src/printing/latex';
 import { ExtensionExpr, Fn, headName } from '../../packages/symjs/src/core/nodes';
+import { at } from '../../packages/symjs/src/core/guard';
 import { basicCompare } from '../../packages/symjs/src/core/compare';
 import type { RandomState } from '../../packages/symjs/src/ntheory/random';
 import { errorSettings } from '../../packages/symjs/src/core/errors';
@@ -977,6 +979,137 @@ function orderNode(e: unknown, rest: unknown[]): Expr {
   throw new TypeError('An Order variable must be a symbol');
 }
 
+type FixtureCase = Case & { test?: string; line?: number };
+
+function replayDiagramGrid(tree: Tree, c?: FixtureCase): categories.DiagramGrid {
+  const entries = (deserialize(tree['morphisms'] as Tree) as JsDict).entries as [sj.Morphism, sj.SetExpr][];
+  const cells = tree['cells'] as Tree[][];
+  const objects = cells.flat().filter(t => t.t !== 'Js').map(t => asExpr(deserialize(t)));
+  // Isolated objects only contribute an identity, which the grid omits from its displayed arrows.
+  const premises = entries.filter(([m]) => !(m instanceof sj.CompositeMorphism)).map(([m]) => m);
+  for (const o of objects) {
+    if (!premises.some(m => m.domain.equals(o) || m.codomain.equals(o))) premises.push(sj.IdentityMorphism(o));
+  }
+  const conclusions = entries.filter(([, props]) => !props.equals(sj.EmptySet));
+  const diagram = sj.Diagram(premises, sj.Dict(conclusions));
+  const line = c?.line ?? 0;
+  const group = (...names: string[]): Expr[] => names.map(name => new sj.SymObject(name));
+  const build = (options: categories.DiagramGridOptions = {}) => new categories.DiagramGrid(diagram, options);
+  if (c?.test === 'test_DiagramGrid') {
+    if (line >= 298 && line < 311 || line >= 351 && line < 363) return build({ layout: 'sequential' });
+    if (line >= 311 && line < 333) return build({ layout: 'sequential', transpose: true });
+    if (line >= 363 && line < 404) return build({ groups: [group('A', 'B', 'C', 'D'), ...group('E')] });
+    if (line >= 430 && line < 509) {
+      const groups = [group('A', 'B', 'C', 'D', 'E'), group("A'", "B'", "C'", "D'", "E'")];
+      return build(line >= 482 ? { groups, layout: 'sequential', transpose: true } : { groups });
+    }
+  }
+  if (c?.test === 'test_XypicDiagramDrawer_line' || c?.test === 'test_xypic_draw_diagram') {
+    return build({ layout: 'sequential', transpose: cells.length > 1 });
+  }
+  if (c?.test?.startsWith('test_XypicDiagramDrawer_')) {
+    const transpose = c.test.endsWith('_triangle') ? line >= 689
+      : c.test.endsWith('_cube') ? line >= 783 : [816, 823, 846, 869, 894].includes(line);
+    return build({ transpose });
+  }
+  if (c?.fn === 'pprint') {
+    if (cells.length === 1 || cells[0]?.length === 1) return build({ layout: 'sequential', transpose: cells.length > 1 });
+    // The grouped example places A and D together, with B and C as individual objects.
+    if (cells[0]?.[0]?.['name'] === 'B') return build({ groups: [group('A', 'D'), ...group('B', 'C')] });
+  }
+  return build();
+}
+
+/** Recover the prefix of the relator-based enumeration inspected by test_scan_1. */
+function replayScans(C: sj.CosetTable, group: sj.FpGroup, subgroup: sj.FreeGroupElement[], steps: number): void {
+  for (const generator of subgroup) C.scanAndFill(0, generator);
+  for (let step = 0; step < steps; step++) {
+    C.scanAndFill(Math.floor(step / group.relators.length), at(group.relators, step % group.relators.length));
+  }
+}
+
+/** Example 5.7 interleaves definitions and scans with words in the subgroup generators. */
+function replayModifiedScans(C: sj.CosetTable, group: sj.FpGroup, subgroup: sj.FreeGroupElement[], line: number): void {
+  const x = at(C.A, 0), y = at(C.A, 2), yInverse = at(C.A, 3);
+  const rx = at(group.relators, 0), ry = at(group.relators, 1), rxy = at(group.relators, 2);
+  const generators = C.grp.generators;
+  const identity = C.grp.identity;
+  C.modifiedDefine(0, x);
+  if (line >= 735) C.modifiedDefine(1, x);
+  if (line >= 743) C.modifiedScan(0, rx, identity);
+  if (line >= 751) C.modifiedScan(0, at(subgroup, 0), at(generators, 0));
+  if (line >= 759) C.modifiedDefine(2, yInverse);
+  if (line >= 769) C.modifiedScan(0, at(subgroup, 1), at(generators, 1));
+  if (line >= 779) C.modifiedScan(2, rxy, identity);
+  if (line >= 789) C.modifiedDefine(2, y);
+  if (line >= 801) C.modifiedScan(0, ry, identity);
+  if (line >= 809) C.modifiedScan(1, rxy, identity);
+}
+
+// The unit-test extractor emits loop iterations in order but does not serialize i in L[i].table.
+let lowIndexPositions: Map<number, Map<string, number>> | undefined;
+function lowIndexPosition(line: number, rows: unknown): number {
+  if (!lowIndexPositions) {
+    lowIndexPositions = new Map();
+    const cases: (Case & { test: string; line: number })[] = JSON.parse(
+      readFileSync(new URL('./unittest/combinatorics.json', import.meta.url), 'utf8'));
+    for (const fixture of cases) {
+      if (fixture.test !== 'test_low_index_subgroups' || fixture.self?.t !== 'CosetTable') continue;
+      const loop = lowIndexPositions.get(fixture.line) ?? new Map<string, number>();
+      loop.set(JSON.stringify(fixture.self['table']), loop.size);
+      lowIndexPositions.set(fixture.line, loop);
+    }
+  }
+  return definedOr(lowIndexPositions.get(line)?.get(JSON.stringify(rows)), 'low-index subgroup loop position');
+}
+
+function replayCosetTable(tree: Tree, c?: FixtureCase): sj.CosetTable {
+  const group = deserialize(tree['group'] as Tree) as sj.FpGroup;
+  const subgroup = (tree['subgroup'] as Tree[]).map(t => deserialize(t) as sj.FreeGroupElement);
+  const maxCosets = Number(tree['maxCosets']);
+  const rows = tree['table'] as (number | null)[][];
+  const line = c?.line ?? 0;
+  if (c?.test === 'test_scan_1') {
+    const C = new sj.CosetTable(group, subgroup, maxCosets);
+    const scans = line < 77 ? [34, 40, 46, 52, 59, 66] : [83, 89, 95, 101, 107, 113, 119];
+    replayScans(C, group, subgroup, scans.filter(start => line >= start).length);
+    return C;
+  }
+  if (c?.test === 'test_modified_methods' && line < 824) {
+    const C = new sj.CosetTable(group, subgroup, maxCosets);
+    replayModifiedScans(C, group, subgroup, line);
+    return C;
+  }
+  if (c?.test === 'test_low_index_subgroups') {
+    const limit = line === 37 ? 4 : line === 99 ? 15 : 10;
+    const required = line === 111 ? [at(group.generators, 0)] : [];
+    return sj.lowIndexSubgroups(group, limit, required, lowIndexPosition(line, rows));
+  }
+  // first_in_class and the rewriting example explicitly supply the action on the cosets.
+  const literal = c ? c.module === 'sympy.combinatorics.fp_groups' && (c.fn === 'first_in_class' ||
+    subgroup.length === 0 && ['define_schreier_generators', 'rewrite'].includes(c.fn)) :
+    !tree['modified'] && (tree['p'] as number[]).every((v, i) => v === i) && !(tree['deductions'] as unknown[]).length;
+  const C = literal ? sj.CosetTable.fromRows(group, subgroup, rows, maxCosets)
+    : tree['modified'] ? sj.modifiedCosetEnumerationR(group, subgroup, { maxCosets })
+    : sj.cosetEnumerationR(group, subgroup, { maxCosets });
+  const parents = tree['p'] as number[];
+  const deductions = (tree['deductions'] as [number, Tree][]).map(([alpha, letter]) => {
+    const generator = deserialize(letter);
+    return [alpha, C.A.findIndex(x => x.equals(generator))];
+  });
+  const matches = (): boolean => JSON.stringify(C.table) === JSON.stringify(rows) &&
+    JSON.stringify(C.p) === JSON.stringify(parents) && JSON.stringify(C.deductionStack) === JSON.stringify(deductions);
+  if (!matches()) C.compress();
+  if (!matches()) C.standardize();
+  if (!matches()) throw new Unsupported('coset enumeration did not reproduce the recorded transitions, parents and deductions');
+  const schreier = tree['schreier'] as { hasRelators: boolean } | undefined;
+  if (schreier) {
+    C.defineSchreierGenerators();
+    if (schreier.hasRelators) C.defineReidemeisterRelators();
+  }
+  return C;
+}
+
 let tensorRuleRestorations: (() => void)[] | undefined;
 
 export function deserialize(tree: Tree): unknown {
@@ -1120,7 +1253,7 @@ export function deserialize(tree: Tree): unknown {
     case 'GrayCode': return new sj.GrayCode(Number(tree['n']), { start: String(tree['current']) });
     case 'PartComponent': {
       const part = new sj.PartComponent();
-      part.c = Number(tree['c']); part.u = Number(tree['u']); part.v = Number(tree['v']);
+      part.set(Number(tree['c']), Number(tree['u']), Number(tree['v']));
       return part;
     }
     case 'Predicate': return sj.Q[String(tree['name'])] ?? sj.Predicate(String(tree['name']));
@@ -1216,27 +1349,22 @@ export function deserialize(tree: Tree): unknown {
       const a = tree['assume'] as Record<string, boolean>;
       return new Sym(tree['name'] as string, Object.fromEntries(Object.entries(a).map(([k,v]) => [camel(k),v])));
     }
-    case 'DiagramGrid': {
-      const entries = (deserialize(tree['morphisms'] as Tree) as JsDict).entries;
-      const d = sj.Diagram(new Map(entries.map(([m, p]) => [m as sj.Morphism, p as sj.SetExpr])));
-      const grid = new categories.DiagramGrid(d);
-      // the serialized grid lists its morphisms; rebuilding the diagram from them would compose them again
-      grid.morphisms.clear();
-      for (const [m, p] of entries) grid.morphisms.set(m as sj.Morphism, p as sj.SetExpr);
-      const cells = (tree['cells'] as Tree[][]).map((row) => row.map(deserialize));
-      const storage = new GrowableGrid<Expr>(cells[0]?.length ?? 0, cells.length);
-      cells.forEach((row, i) => row.forEach((cell, j) => storage.set(i, j, cell instanceof Expr ? cell : sj.NoMatch)));
-      Object.defineProperty(grid, 'grid', { value: storage });
-      return grid;
-    }
+    case 'DiagramGrid': return replayDiagramGrid(tree);
     case 'XypicDiagramDrawer': {
-      const drawer = new categories.XypicDiagramDrawer();
-      drawer.unit = String(tree['unit']); drawer.defaultCurvingAmount = Number(tree['amount']); drawer.defaultCurvingStep = Number(tree['step']);
-      const formatter = (state: Record<string, unknown>) => (arrow: categories.ArrowStringDescription) => {
-        for (const [key, v] of Object.entries(state)) Reflect.set(arrow, camel(key), typeof v === 'string' ? v.replace(/@([a-z_]+)@/g, (_, name: string) => String(Reflect.get(arrow, camel(name)))) : v);
+      const drawer = new categories.XypicDiagramDrawer(String(tree['unit']), Number(tree['amount']), Number(tree['step']));
+      const apply = (fields: Record<string, unknown>, property?: string): void => {
+        const style: Parameters<typeof drawer.setArrowFormat>[0] = {};
+        for (const [key, value] of Object.entries(fields)) {
+          const fragments = typeof value === 'string' ? value.split(/@([a-z_]+)@/g) : [];
+          const field = fragments.length > 1
+            ? fragments.map((part, i) => i % 2 ? { field: camel(part) } : part).filter(part => part !== '')
+            : value;
+          Reflect.set(style, camel(key), field);
+        }
+        drawer.setArrowFormat(style, property);
       };
-      if (tree['defaultFormatter']) drawer.defaultArrowFormatter = formatter(tree['defaultFormatter'] as Record<string, unknown>);
-      for (const [name, f] of Object.entries(tree['formatters'] as Record<string, Record<string, unknown>>)) drawer.arrowFormatters.set(name, formatter(f));
+      if (tree['defaultFormatter']) apply(tree['defaultFormatter'] as Record<string, unknown>);
+      for (const [property, fields] of Object.entries(tree['formatters'] as Record<string, Record<string, unknown>>)) apply(fields, property);
       return drawer;
     }
     case 'CategoryObject': return new sj.SymObject(String(tree['name']));
@@ -1734,26 +1862,7 @@ export function deserialize(tree: Tree): unknown {
     case 'FreeGroupElement': return (deserialize(tree['group'] as Tree) as sj.FreeGroup).dtype((tree['array'] as [Tree, number][]).map(([s, e]) => [deserialize(s) as Expr, e]));
     case 'FpGroup': return new sj.FpGroup(deserialize(tree['free'] as Tree) as sj.FreeGroup, (tree['relators'] as Tree[]).map((t) => deserialize(t) as sj.FreeGroupElement));
     case 'FpSubgroup': return new sj.FpSubgroup(deserialize(tree['parent'] as Tree) as sj.FpGroup, (tree['generators'] as Tree[]).map((t) => deserialize(t) as sj.FreeGroupElement), Boolean(tree['normal']));
-    case 'CosetTable': {
-      // the state of a coset table, set through its public fields
-      const C = new sj.CosetTable(deserialize(tree['group'] as Tree) as sj.FpGroup, (tree['subgroup'] as Tree[]).map((t) => deserialize(t) as sj.FreeGroupElement), Number(tree['maxCosets']));
-      C.table = (tree['table'] as (number | null)[][]).map((r) => [...r]);
-      C.p = [...(tree['p'] as number[])];
-      C.deductionStack = (tree['deductions'] as [number, Tree][]).map(([a, x]) => [a, C.A.findIndex((l) => l.equals(deserialize(x)))]);
-      const sch = tree['schreier'] as { free: Tree; generators: Tree[]; relators: Tree[]; hasRelators: boolean; P: (Tree | null)[][] } | undefined;
-      if (sch) {
-        C.schreier = { freeGroup: deserialize(sch.free) as sj.FreeGroup, generators: sch.generators.map((t) => deserialize(t) as sj.FreeGroupElement), ...(sch.hasRelators ? { relators: sch.relators.map((t) => deserialize(t) as sj.FreeGroupElement) } : {}) };
-        C.P = sch.P.map((row) => row.map((t) => (t === null ? null : (deserialize(t) as sj.FreeGroupElement))));
-      }
-      // the modified coset table: its words are elements of the table's own free group on a_0, a_1, ...
-      const modified = tree['modified'] as { P: (Tree | null)[][]; pP: [number, Tree][] } | undefined;
-      if (modified) {
-        const word = (t: Tree): sj.FreeGroupElement => C.grp.dtype((t['array'] as [Tree, number][]).map(([symbol, power]) => [deserialize(symbol) as Sym, power]));
-        C.P = modified.P.map((row) => row.map((t) => (t === null ? null : word(t))));
-        C.pP = new Map(modified.pP.map(([coset, t]) => [coset, word(t)]));
-      }
-      return C;
-    }
+    case 'CosetTable': return replayCosetTable(tree);
     case 'PowerBasis': {
       const K = tree['field'] === null ? undefined : (deserialize(tree['field'] as Tree) as JsDomain).domain;
       return new sj.PowerBasis(K instanceof sj.AlgebraicField ? K : (deserialize(tree['T'] as Tree) as sj.Poly));
@@ -6476,6 +6585,11 @@ ADAPTERS['TableForm'] = (args, kw) => {
   const options = Object.fromEntries(Object.entries(kw).map(([k, v]) => [camel(k), printable(v)]));
   return new sj.TableForm(data, options);
 };
+ADAPTERS['list_visitor'] = (args, kw) => {
+  noKw(kw);
+  const components = typeof args[1] === 'string' ? [...args[1]] : toJs(args[1], true) as unknown[];
+  return fromJs(sj.listVisitor(toJs(args[0], true) as Parameters<typeof sj.listVisitor>[0], components));
+};
 ADAPTERS['DiagramGrid'] = (args, kw) => (noKw(kw), new categories.DiagramGrid(args[0] as sj.Diagram));
 ADAPTERS['ArrowStringDescription'] = (args, kw) => {
   noKw(kw);
@@ -7142,7 +7256,7 @@ function fromPolyAdapter(args: unknown[], kw: Record<string, unknown>, self?: un
   });
 }
 
-function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Sym[]): Expr {
+function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Expr[]): Expr {
   if (fraction instanceof sj.DMF) return sj.subs(fraction.toSympy(), [[fraction.field.ring.gen, symbols[0]!]]);
   return sj.mul(fraction.numer.asExpr(...symbols), sj.pow(fraction.denom.asExpr(...symbols), -1));
 }
@@ -8566,6 +8680,30 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
   return new JsList(items.map((item) => { const v = fromJs(item); return typeof v === 'string' ? v : fmt(v); }));
 }
 
+/** Some snapshots omit the constructor hints or the operations preceding the observed call. */
+function replayInput(tree: Tree, c: Case): unknown {
+  if (tree.t === 'CosetTable') return replayCosetTable(tree, c);
+  if (tree.t === 'DiagramGrid') return replayDiagramGrid(tree, c);
+  if (c.fn === 'list_visitor' && tree === c.args?.[0] && tree.t === 'Tuple') {
+    const [frame, lastPart, stack] = tree['items'] as [Tree, Tree, Tree];
+    const offsets = (frame['items'] as Tree[]).map(t => Number(t['p']));
+    const parts = stack['items'] as { c: number; u: number; v: number }[];
+    const multiplicities = parts.slice(0, offsets[1]).map(part => part.u);
+    // The doctest visits the first two states. Each take must stop at that visit since the stack is reused.
+    for (const count of [1, 2]) {
+      const state = sj.take(sj.multisetPartitionsTaocp(multiplicities), count)[count - 1];
+      if (!state) break;
+      const [f, lpart, pstack] = state;
+      if (lpart === Number(lastPart['p']) && f.length === offsets.length && f.every((v, i) => v === offsets[i]) &&
+        pstack.length === parts.length && pstack.every((v, i) => {
+          const part = at(parts, i);
+          return v.c === part.c && v.u === part.u && v.v === part.v;
+        })) return state;
+    }
+  }
+  return deserialize(tree);
+}
+
 function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome {
   const port = portFor(c);
   if (port) {
@@ -8608,7 +8746,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
   const adapter = serializedReceiverAdapter(c) ?? rischAdapter(c) ?? quaternionPow ?? randomPrecAdapter(c) ?? arrayFormPrinting ?? cycleRepr ?? inPlaceSimplify ?? solverInvert ?? tensorStateAdapter(c) ?? diophantineStateAdapter(c) ?? diffgeomAdapter(c) ?? ((c.module === 'sympy.integrals.intpoly' || c.module === 'sympy.integrals.tests.test_intpoly') ? intpolyAdapter(c) : undefined) ?? (c.category === 'stats' && STATS_RENAMES[c.fn] !== undefined ? undefined : ADAPTERS[c.fn]) ?? autoAdapter(c);
   if (!adapter) return { status: 'unsupported', reason: `no adapter for ${c.fn}` };
   try {
-    let self = c.self ? (c.fn === '.rcall' ? deserializeCallable(c.self) : deserialize(c.self)) : undefined;
+    let self = c.self ? (c.fn === '.rcall' ? deserializeCallable(c.self) : replayInput(c.self, c)) : undefined;
     if (c.latticeOperation && self instanceof TypeRef) {
       const [identity, zero] = c.latticeOperation.map((tree) => asExpr(deserialize(tree)));
       self = sj.LatticeOp(self.name, definedOr(identity, 'lattice identity'), definedOr(zero, 'absorbing element'));
@@ -8654,7 +8792,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
         return new InvertibleFunction('f', (v['args'] as Tree[]).map((t) => asExpr(deserialize(t))));
       }
       const fixture = c.category === 'printing' && v.t === 'Fn' ? printingFixtureFunction(c, String(v['name'])) : undefined;
-      return fixture ? fixture((v['args'] as Tree[]).map((a) => asExpr(deserialize(a)))) : coefficient(deserialize(v));
+      return fixture ? fixture((v['args'] as Tree[]).map((a) => asExpr(deserialize(a)))) : coefficient(replayInput(v, c));
     });
     // The extractor serializes a Python range as a list; preserve its constructor when available.
     const rangeCall = c.fn === 'IndexedBase' || c.fn === 'sympify' ? /(?:IndexedBase|sympify)\(range\(([-\d,\s]+)\)\)/.exec(c.src) : null;

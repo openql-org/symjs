@@ -12,9 +12,7 @@ const ENUM_RANGE: [number[], number, number, string[][][], number][] = [[[2, 2],
 
 const mk = (c: number, u: number, v: number): PartComponent => {
   const p = new PartComponent();
-  p.c = c;
-  p.u = u;
-  p.v = v;
+  p.set(c, u, v);
   return p;
 };
 
@@ -55,14 +53,6 @@ describe('MultisetPartitionTraverser', () => {
 
 
 describe('enumerative', () => {
-  const mk = (c: number, u: number, v: number): PartComponent => {
-    const p = new PartComponent();
-    p.c = c;
-    p.u = u;
-    p.v = v;
-    return p;
-  };
-
   it('enum_range without a number of parts in range', () => {
     // SymPy raises IndexError for ub = 1 <= lb (symjs looped forever) and yields nothing for 1 < ub <= lb
     for (const [m, lb, ub] of [

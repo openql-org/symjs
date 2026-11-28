@@ -11,8 +11,8 @@
  */
 
 import { at, defined } from '../core/guard';
-import type { FreeGroup, FreeGroupElement } from './freegroups';
-import { freeGroup, uniqueWords } from './freegroups';
+import type { FreeGroupElement } from './freegroups';
+import { FreeGroup, freeGroup, uniqueWords } from './freegroups';
 
 /** The part of a finitely presented group a coset table uses. */
 export interface CosetGroup {
@@ -151,6 +151,119 @@ export class CosetTable {
     this.deductionStack = [];
     this.grp = defined(freeGroup(subgroup.map((_h, i) => `a_${i}`).join(', '))[0], 'free group');
     this.pP = new Map();
+  }
+
+  /**
+   * Builds a table from explicitly given generator transitions on live cosets.
+   * Missing transitions in a partial table are represented by null.
+   * @param group - The group acting on the cosets.
+   * @param subgroup - Generators of the subgroup.
+   * @param rows - One row per coset, in generator and inverse order.
+   * @param maxCosets - Maximum number of cosets in the table.
+   * @returns A coset table owning a copy of the supplied rows.
+   * @see SymPy `sympy.combinatorics.coset_table.CosetTable.table`
+   */
+  static fromRows(group: CosetGroup, subgroup: readonly FreeGroupElement[], rows: readonly (readonly (number | null)[])[], maxCosets?: number): CosetTable {
+    const result = new CosetTable(group, subgroup, maxCosets);
+    if (!rows.length || rows.length > result.cosetTableLimit || rows.some(row => row.length !== result.A.length ||
+      row.some(target => target !== null && (!Number.isInteger(target) || target < 0 || target >= rows.length)))) {
+      throw new RangeError('Invalid coset table dimensions or transition');
+    }
+    result.table = rows.map(row => [...row]);
+    result.p = rows.map((_, i) => i);
+    result.P = rows.map(() => result.#emptyRow());
+    return result;
+  }
+
+  /**
+   * Labels the transitions of this standardized table with Schreier generators.
+   * @param homomorphism - Whether to compute the images of the subgroup generators.
+   * @see SymPy `sympy.combinatorics.fp_groups.define_schreier_generators`
+   */
+  defineSchreierGenerators(homomorphism = false): void {
+    const y: string[] = [];
+    let gamma = 1;
+    const f = this.fpGroup;
+    const tau = new Map<number, FreeGroupElement>([[0, f.identity]]);
+    const genElems = new Map<string, FreeGroupElement>();
+    const n = this.n;
+    const P: (FreeGroupElement | string | null)[][] = Array.from({ length: n }, () => Array<null>(this.A.length).fill(null));
+    for (const alpha of this.omega) {
+      for (let x = 0; x < this.A.length; x++) {
+        const beta = defined(at(at(this.table, alpha), x), 'coset table entry');
+        const letter = at(this.A, x);
+        if (beta === gamma) {
+          at(P, alpha)[x] = '<identity>';
+          at(P, beta)[x ^ 1] = '<identity>';
+          gamma++;
+          if (homomorphism) tau.set(beta, defined(tau.get(alpha), 'tau').mul(letter));
+        } else if (x % 2 === 0 && at(P, alpha)[x] === null) {
+          const name = `${String(letter)}_${alpha}`;
+          y.push(name);
+          at(P, alpha)[x] = name;
+          if (homomorphism) genElems.set(name, defined(tau.get(alpha), 'tau').mul(letter).mul(defined(tau.get(beta), 'tau').inverse()));
+        }
+      }
+    }
+    const F = new FreeGroup(y.join(', '));
+    const schreierGens = [...F.generators];
+    this.schreier = { freeGroup: F, generators: schreierGens, ...(homomorphism ? { genElements: genElems } : {}) };
+    const out: (FreeGroupElement | null)[][] = P.map((row) => row.map((e) => (typeof e === 'string' ? null : e)));
+    P.forEach((row, i) =>
+      row.forEach((e, j) => {
+        if (e === '<identity>') at(out, i)[j] = F.identity;
+        else if (typeof e === 'string') {
+          const r = at(schreierGens, y.indexOf(e));
+          at(out, i)[j] = r;
+          const beta = defined(at(at(this.table, i), j), 'coset table entry');
+          at(out, beta)[j + 1] = r.inverse();
+        }
+      }),
+    );
+    this.P = out;
+  }
+
+  /**
+   * Rewrites the defining relations using the Schreier generators of this table.
+   * @see SymPy `sympy.combinatorics.fp_groups.reidemeister_relators`
+   */
+  defineReidemeisterRelators(): void {
+    const R = this.fpGroup.relators;
+    let rels: FreeGroupElement[] = [];
+    for (const word of R) for (let coset = 0; coset < this.n; coset++) rels.push(this.reidemeisterRewrite(coset, word));
+    const order1 = uniqueWords(rels.filter((r) => r.length === 1));
+    const trivial = (word: FreeGroupElement): boolean => order1.some(r => r.equals(word));
+    rels = rels.filter((r) => !trivial(r)).map((w) => w.eliminateWords(order1, true));
+    this.schreier.generators = defined(this.schreier.generators, 'Schreier generators').filter((g) => !(trivial(g) || trivial(g.inverse())));
+    let i = 0;
+    while (i < rels.length) {
+      const w = at(rels, i);
+      let j = i + 1;
+      while (j < rels.length) {
+        if (w.isCyclicConjugate(at(rels, j))) rels.splice(j, 1);
+        else j++;
+      }
+      i++;
+    }
+    this.schreier.relators = rels;
+  }
+
+  /**
+   * Reads a word starting at the given coset in the Schreier generators.
+   * @param alphaIn - Starting coset.
+   * @param w - Word in the parent group.
+   * @returns The corresponding word in the Schreier generators.
+   * @see SymPy `sympy.combinatorics.fp_groups.rewrite`
+   */
+  reidemeisterRewrite(alphaIn: number, w: FreeGroupElement): FreeGroupElement {
+    let alpha = alphaIn;
+    let v = defined(this.schreier.freeGroup, 'Schreier free group').identity;
+    for (const c of w.letters) {
+      const x = column(c);
+      v = v.mul(defined(at(at(this.P, alpha), x), 'P entry'));
+      alpha = defined(at(at(this.table, alpha), x), 'coset table entry');
+    }
+    return v;
   }
 
   #emptyRow(): null[] {

@@ -740,7 +740,19 @@ export class FpSubgroup {
  * lowIndexSubgroups(G, 3).map(table => table.n); // => [1, 3]
  * ```
  */
-export function lowIndexSubgroups(G: FpGroup, N: number, Y: readonly FreeGroupElement[] = []): CosetTable[] {
+export function lowIndexSubgroups(G: FpGroup, N: number, Y?: readonly FreeGroupElement[]): CosetTable[];
+/**
+ * Selects one table in the traversal order of the low-index subgroup search.
+ * @param G - Finitely presented group.
+ * @param N - Maximum subgroup index.
+ * @param Y - Words required to belong to the subgroup.
+ * @param index - Position in the enumeration, counting negative indices from the end.
+ * @returns The selected coset table.
+ * @see SymPy `sympy.combinatorics.fp_groups.low_index_subgroups`
+ */
+export function lowIndexSubgroups(G: FpGroup, N: number, Y: readonly FreeGroupElement[], index: number): CosetTable;
+export function lowIndexSubgroups(G: FpGroup, N: number, Y: readonly FreeGroupElement[] = [], index?: number): CosetTable[] | CosetTable {
+  if (index !== undefined && !Number.isSafeInteger(index)) throw new TypeError('Subgroup index must be an integer');
   const C = new CosetTable(G, []);
   const R = uniqueWords(G.relators);
   const lenShortRel = 5;
@@ -749,7 +761,7 @@ export function lowIndexSubgroups(G: FpGroup, N: number, Y: readonly FreeGroupEl
   const R1cList = conjugatesByLetter(C.A, R1);
   const S: CosetTable[] = [];
   descendantSubgroups(S, C, R1cList, at(C.A, 0), R2, N, Y);
-  return S;
+  return index === undefined ? S : at(S, index);
 }
 
 const colOf = (x: FreeGroupElement): number => {
@@ -1026,46 +1038,7 @@ export function eliminationTechnique1(gensIn: readonly FreeGroupElement[], relsI
  * @see SymPy `sympy.combinatorics.fp_groups.define_schreier_generators`
  */
 export function defineSchreierGenerators(C: CosetTable, homomorphism = false): void {
-  const y: string[] = [];
-  let gamma = 1;
-  const f = C.fpGroup;
-  const tau = new Map<number, FreeGroupElement>([[0, f.identity]]);
-  const genElems = new Map<string, FreeGroupElement>();
-  const n = C.n;
-  const P: (FreeGroupElement | string | null)[][] = Array.from({ length: n }, () => Array<null>(C.A.length).fill(null));
-  for (const alpha of C.omega) {
-    for (let x = 0; x < C.A.length; x++) {
-      const beta = defined(at(at(C.table, alpha), x), 'coset table entry');
-      const letter = at(C.A, x);
-      if (beta === gamma) {
-        at(P, alpha)[x] = '<identity>';
-        at(P, beta)[x ^ 1] = '<identity>';
-        gamma++;
-        if (homomorphism) tau.set(beta, defined(tau.get(alpha), 'tau').mul(letter));
-      } else if (x % 2 === 0 && at(P, alpha)[x] === null) {
-        const name = `${String(letter)}_${alpha}`;
-        y.push(name);
-        at(P, alpha)[x] = name;
-        if (homomorphism) genElems.set(name, defined(tau.get(alpha), 'tau').mul(letter).mul(defined(tau.get(beta), 'tau').inverse()));
-      }
-    }
-  }
-  const F = new FreeGroup(y.join(', '));
-  const schreierGens = [...F.generators];
-  C.schreier = { freeGroup: F, generators: schreierGens, ...(homomorphism ? { genElements: genElems } : {}) };
-  const out: (FreeGroupElement | null)[][] = P.map((row) => row.map((e) => (typeof e === 'string' ? null : e)));
-  P.forEach((row, i) =>
-    row.forEach((e, j) => {
-      if (e === '<identity>') at(out, i)[j] = F.identity;
-      else if (typeof e === 'string') {
-        const r = at(schreierGens, y.indexOf(e));
-        at(out, i)[j] = r;
-        const beta = defined(at(at(C.table, i), j), 'coset table entry');
-        at(out, beta)[j + 1] = r.inverse();
-      }
-    }),
-  );
-  C.P = out;
+  C.defineSchreierGenerators(homomorphism);
 }
 
 /**
@@ -1074,23 +1047,7 @@ export function defineSchreierGenerators(C: CosetTable, homomorphism = false): v
  * @see SymPy `sympy.combinatorics.fp_groups.reidemeister_relators`
  */
 export function reidemeisterRelators(C: CosetTable): void {
-  const R = C.fpGroup.relators;
-  let rels: FreeGroupElement[] = [];
-  for (const word of R) for (let coset = 0; coset < C.n; coset++) rels.push(reidemeisterRewrite(C, coset, word));
-  const order1 = uniqueWords(rels.filter((r) => r.length === 1));
-  rels = rels.filter((r) => !hasWord(order1, r)).map((w) => w.eliminateWords(order1, true));
-  C.schreier.generators = defined(C.schreier.generators, 'Schreier generators').filter((g) => !(hasWord(order1, g) || hasWord(order1, g.inverse())));
-  let i = 0;
-  while (i < rels.length) {
-    const w = at(rels, i);
-    let j = i + 1;
-    while (j < rels.length) {
-      if (w.isCyclicConjugate(at(rels, j))) rels.splice(j, 1);
-      else j++;
-    }
-    i++;
-  }
-  C.schreier.relators = rels;
+  C.defineReidemeisterRelators();
 }
 
 /**
@@ -1112,14 +1069,7 @@ export function reidemeisterRelators(C: CosetTable): void {
  * ```
  */
 export function reidemeisterRewrite(C: CosetTable, alphaIn: number, w: FreeGroupElement): FreeGroupElement {
-  let alpha = alphaIn;
-  let v = defined(C.schreier.freeGroup, 'Schreier free group').identity;
-  for (const c of w.letters) {
-    const x = 2 * (Math.abs(c) - 1) + (c < 0 ? 1 : 0);
-    v = v.mul(defined(at(at(C.P, alpha), x), 'P entry'));
-    alpha = defined(at(at(C.table, alpha), x), 'coset table entry');
-  }
-  return v;
+  return C.reidemeisterRewrite(alphaIn, w);
 }
 
 /**

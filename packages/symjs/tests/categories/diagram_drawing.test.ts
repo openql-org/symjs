@@ -719,3 +719,14 @@ it('weights labeled composites and respects custom loop and property formatters'
   const parallel = Diagram([f, NamedMorphism(A, B, 'f2'), g, h, NamedMorphism(A, D, 'long')]);
   expect(drawer.draw(parallel, new DiagramGrid(parallel, { layout: 'sequential' }))).toContain('long');
 });
+
+it('combines a default label displacement with the style for one morphism property', () => {
+  const A = new SymObject('A'), B = new SymObject('B');
+  const f = NamedMorphism(A, B, 'f');
+  const diagram = Diagram(new Map([[f, 'unique']]));
+  const drawer = new XypicDiagramDrawer('cm', 1, 2);
+  expect([drawer.unit, drawer.defaultCurvingAmount, drawer.defaultCurvingStep]).toEqual(['cm', 1, 2]);
+  drawer.setArrowFormat({ labelDisplacement: '(0.45)' });
+  drawer.setArrowFormat({ label: ['\\exists !', { field: 'label' }], arrowStyle: '{-->}' }, 'unique');
+  expect(drawer.draw(diagram, new DiagramGrid(diagram))).toContain('\\ar@{-->}[r]^(0.45){\\exists !f}');
+});

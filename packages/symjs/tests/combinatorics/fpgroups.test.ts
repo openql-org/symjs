@@ -280,3 +280,12 @@ describe('more paths', () => {
   });
 });
 
+
+it('selects a low-index subgroup by its position in the search', () => {
+  const group = new FpGroup(F, [x.pow(2), y.pow(3), x.mul(y).pow(4)]);
+  const tables = lowIndexSubgroups(group, 4);
+  expect(lowIndexSubgroups(group, 4, [], 2).table).toEqual(tables[2]?.table);
+  expect(lowIndexSubgroups(group, 4, [], -1).table).toEqual(tables.at(-1)?.table);
+  expect(() => lowIndexSubgroups(group, 4, [], tables.length)).toThrow();
+  expect(() => lowIndexSubgroups(group, 4, [], 0.5)).toThrow(TypeError);
+});

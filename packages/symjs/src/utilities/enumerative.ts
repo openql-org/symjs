@@ -36,6 +36,19 @@ export class PartComponent {
   v = 0;
 
   /**
+   * Sets the component, available multiplicity and amount allocated to this part.
+   * @param c - Component number.
+   * @param u - Multiplicity available before this part.
+   * @param v - Multiplicity allocated to this part.
+   * @see SymPy `sympy.utilities.enumerative.PartComponent`
+   */
+  set(c: number, u: number, v: number): void {
+    this.c = c;
+    this.u = u;
+    this.v = v;
+  }
+
+  /**
    * Formats this value as a string.
    *
    * @returns The formatted text.
@@ -68,10 +81,8 @@ export function* multisetPartitionsTaocp(multiplicities: readonly number[]): Gen
   const pstack = Array.from({ length: n * m + 1 }, () => new PartComponent());
   const f: number[] = new Array<number>(n + 1).fill(0);
   for (let j = 0; j < m; j++) {
-    const ps = at(pstack, j);
-    ps.c = j;
-    ps.u = at(multiplicities, j);
-    ps.v = at(multiplicities, j);
+    const count = at(multiplicities, j);
+    at(pstack, j).set(j, count, count);
   }
   f[0] = 0;
   let a = 0;
@@ -184,10 +195,8 @@ export class MultisetPartitionTraverser {
     this.pstack = Array.from({ length: numComponents * cardinality + 1 }, () => new PartComponent());
     this.f = new Array<number>(cardinality + 1).fill(0);
     for (let j = 0; j < numComponents; j++) {
-      const ps = at(this.pstack, j);
-      ps.c = j;
-      ps.u = at(multiplicities, j);
-      ps.v = at(multiplicities, j);
+      const count = at(multiplicities, j);
+      at(this.pstack, j).set(j, count, count);
     }
     this.f[0] = 0;
     this.f[1] = numComponents;
