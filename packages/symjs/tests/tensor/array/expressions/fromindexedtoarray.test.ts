@@ -60,3 +60,12 @@ it('uses declared dimensions or the complete summation range for indexed bases',
   expect(str(convertIndexedToArray(Sum(base.at(i), [i, 0, 2])))).toBe('ArrayContraction(X, (0,))');
   expect(() => convertIndexedToArray(Sum(unshaped, [i, 1, 3]))).toThrow(NotImplementedError);
 });
+
+it('returns the index labels of converted axes before fixed-coordinate selection', () => {
+  const product = Sum(mul(M.at(i, j), N.at(j, k)), [j, 0, 1]);
+  const converted = convertIndexedToArray(product, { returnIndices: true });
+  expect(converted.indices).toEqual([i, k]);
+  expect(converted.expression.equals(convertIndexedToArray(product))).toBe(true);
+  expect(convertIndexedToArray(M.at(0, j), { returnIndices: true })).toEqual({ expression: M, indices: [S.Zero, j] });
+  expect(() => convertIndexedToArray(M.at(add(i, 1), j), { returnIndices: true })).toThrow(NotImplementedError);
+});

@@ -46,6 +46,7 @@ from sympy.ntheory.primetest import is_euler_pseudoprime
 from sympy.tensor.array import SparseNDimArray
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
+from unittest_witnesses import fixture_tree, hypothesis_examples, matrix_operand, plot_observation, property_call, public_call, reviewed_sites
 
 
 OPTIONAL = {"numpy", "scipy", "gmpy", "gmpy2", "flint", "matplotlib", "hypothesis",
@@ -244,8 +245,10 @@ def slice_call(node):
 class Instrument(ast.NodeTransformer):
     """Wrap only the measured expression, leaving Python evaluation/control flow intact."""
 
-    def __init__(self, source):
+    def __init__(self, source, review=None):
+        self.review = review or {}
         self.source = source
+        self.source_lines = source.encode().split(b"\n")
         self.sites = []
         self.owner = "<module>"
         # Names that assertions of the current function read: only their assignments are bound.
@@ -253,7 +256,10 @@ class Instrument(ast.NodeTransformer):
 
     def site(self, node):
         index = len(self.sites)
-        self.sites.append({"line": node.lineno, "src": ast.get_source_segment(self.source, node),
+        lines = self.source_lines[node.lineno - 1:node.end_lineno]
+        lines[-1] = lines[-1][:node.end_col_offset]
+        lines[0] = lines[0][node.col_offset:]
+        self.sites.append({"line": node.lineno, "src": b"\n".join(lines).decode(),
                            "owner": self.owner})
         return ast.Constant(index)
 
@@ -445,6 +451,19 @@ class Instrument(ast.NodeTransformer):
 
     def visit_Assert(self, node):
         test = node.test
+        row = self.review.get(node.lineno)
+        if (row and row[0] == "FLINT/GMPY guards on exact domain arithmetic" and isinstance(test, ast.BoolOp)
+                and ast.unparse(test).startswith("F3.of_type(a) and a == ")):
+            site = self.site(node)
+            node.test = call_hook("field_result", site, ast.Name("F3", ast.Load()), ast.Name("a", ast.Load()),
+                                  test.values[1].comparators[0], test)
+            return node
+        recipe = property_call(row[0], test) if row and row[2] else None
+        if recipe:
+            site = self.site(node)
+            operands = [ast.parse(arg, mode="eval").body for arg in recipe[1:]]
+            node.test = call_hook("property_check", site, ast.Constant(recipe[0]), test, *operands)
+            return node
         if isinstance(test, ast.BoolOp) and isinstance(test.op, ast.And):
             return self.split(node, test.values)
         if isinstance(test, ast.Compare) and len(test.ops) > 1:
@@ -457,6 +476,18 @@ class Instrument(ast.NodeTransformer):
             if not tolerance and not isinstance(test.ops[0], (ast.In, ast.NotIn)):
                 return self.chain(node)
         site = self.site(node)
+        row = self.review.get(node.lineno)
+        if row and row[2] and row[0].startswith("Matplotlib guard on"):
+            if observation := plot_observation(test):
+                name, index, field, left, expected = observation
+                node.test = call_hook("plot_result", site, ast.Constant(name), ast.Name(name, ast.Load()),
+                                      ast.Constant(index), ast.Constant(field), left, expected)
+                return node
+            if row[0].endswith("plot arguments"):
+                # Some upstream range checks end in "or (y, -10, 10)", a truthy tuple.
+                omitted = call_hook("omit", site, ast.Constant("unsupported-assertion"),
+                                    ast.Constant("plot argument assertion has no discriminating comparison"))
+                return [ast.copy_location(ast.Expr(omitted), node), node]
         if getattr(test, "chain_link", False):
             self.sites[site.value]["chain_link"] = True
         if hasattr(test, "bound_names"):
@@ -1098,6 +1129,12 @@ def delegated_call(function, args, kwargs):
 class Capture:
     def __init__(self, module, category, sites):
         self.module, self.category, self.sites = module, category, sites
+        self.review = reviewed_sites().get(module, {})
+        self.reviewed_tests = defaultdict(set)
+        for site in sites:
+            if row := self.review.get(site["line"]):
+                if row[2]:
+                    self.reviewed_tests[site["owner"]].add(row[0])
         self.test = "<module>"
         self.events = []
         self.pending = {}
@@ -1107,6 +1144,26 @@ class Capture:
         self.identity_inputs = {}
         self.transaction_start = 0
         self.integer_inputs = {}
+
+    def field_result(self, site, field, value, expected, result):
+        record = self.binding_record("a", value)
+        if "reason" not in record:
+            record = {**record, "fieldResult": [extract.ser(field), extract.ser(expected)]}
+        return self.compare(site, "==", record, result, True)
+
+    def property_check(self, site, name, result, *args):
+        if result:
+            token = extract.FIXTURE_ENCODER.set(fixture_tree)
+            try:
+                extract.DUMMY_IDS.clear()
+                self.finish(site, {"fn": name, "args": [extract.ser(v) for v in args], "kwargs": {}}, "truthy", True)
+            except (extract.Unsupported, extract.PythonRuntime) as error:
+                self.omit(site, "unserializable-input", str(error))
+            finally:
+                extract.FIXTURE_ENCODER.reset(token)
+        else:
+            self.omit(site, "reference-assertion-failed")
+        return result
 
     def prime_check(self, site, op, expected, function, *args):
         actual = function(*args)
@@ -1162,7 +1219,48 @@ class Capture:
                 origin = callable_detail(function)
             function, receiver, args, kwargs = delegated
             name = ("." if receiver is not None else "") + getattr(function, "__name__", name)
+        token = None
         try:
+            review = self.review.get(self.sites[site]["line"]) if site is not None else None
+            groups = {review[0]} if review and review[2] else self.reviewed_tests.get(self.test, ()) if site is None else ()
+            mapped = False
+            if "Group certificates" in groups and name == "_verify_bsgs":
+                group, base, gens = args
+                for record, index, previous, signature in self.bindings.values():
+                    candidate = previous()
+                    matches = (record.get("fn") == ".schreier_sims_incremental" and index == 1 and candidate is gens
+                               or record.get("fn") == ".baseswap" and isinstance(candidate, tuple)
+                               and candidate[0] is base and candidate[1] is gens)
+                    if matches and record.get("self") == extract.ser(group) and fingerprint(candidate) == signature:
+                        return {**record, "fn": "certify_" + record["fn"][1:]}
+                return {"reason": "private-api", "detail": "BSGS producer or generating predicate unavailable"}
+            if "NumPy/mpmath optional repetitions" in groups:
+                if name == "lambdify" and site is None and len(args) >= 2:
+                    provider = kwargs.get("modules", args[2] if len(args) > 2 else None)
+                    if provider is None or provider == "math" or getattr(provider, "__name__", None) == "math":
+                        return {"fn": "scalar_lambdify_call", "args": [extract.ser(v) for v in args[:2]], "kwargs": {}}
+                    return {"reason": "optional-dependency", "detail": "external numeric backend repetition"}
+                for record, _, previous, _ in self.bindings.values():
+                    if previous() is function and record.get("fn") == "scalar_lambdify_call":
+                        return {**record, "args": record["args"] + [extract.ser(v) for v in args]}
+            if groups:
+                token = extract.FIXTURE_ENCODER.set(fixture_tree)
+                if name == "sympify" and len(args) == 1 and fixture_tree(args[0], extract.ser):
+                    name, mapped = "fixture_sympify", True
+                if name == "join" and getattr(function, "__module__", None) == "sympy.core.tests.test_operations":
+                    name, mapped = "fixture_join", True
+                if (isinstance(function, type) and function.__module__ == "sympy.core.tests.test_function"
+                        and function.__qualname__ in ("test_fdiff_argument_index_error.<locals>.myfunc",
+                                                     "test_eval_sympified.<locals>.F", "test_eval_sympified.<locals>.F2")):
+                    name, mapped = "fixture_function", True
+                    args = (function.__name__, *args)
+            if groups and any(group.endswith("OnlyMatrix") for group in groups):
+                if isinstance(function, type) and matrix_operand(function) is sympy.Matrix:
+                    function, name = sympy.Matrix, "MutableDenseMatrix"
+                receiver, args = matrix_operand(receiver), matrix_operand(args)
+            if groups and (witness := public_call(name, receiver, args, kwargs, function)) is not None:
+                name, receiver, args, kwargs = witness
+                mapped = True
             if receiver is sympy.S and name == ".__call__" and args:
                 if args[0] is None:
                     raise extract.Unsupported("sympify(None)")
@@ -1172,7 +1270,7 @@ class Capture:
                 member = getattr(receiver, name[1:])
                 if not type(member).__module__.startswith("sympy.") or ".tests." in type(member).__module__:
                     raise extract.Unsupported("custom registry member " + name[1:])
-            if isinstance(function, type) and (reason := extract.custom_class_reason(function)):
+            if not mapped and isinstance(function, type) and (reason := extract.custom_class_reason(function)):
                 return {"reason": reason, "detail": function.__qualname__}
             # extract.ser materializes iterators. Before-call capture must never
             # consume the iterator the real test is about to pass to its API.
@@ -1183,7 +1281,9 @@ class Capture:
                 return {"reason": "stateful-iterator-input", "detail": detail}
             if deprecated_matrix_input((receiver, args, kwargs)):
                 return {"reason": "deprecated-api"}
-            if name.startswith("."):
+            if mapped:
+                pass
+            elif name.startswith("."):
                 sparse_storage = name == "._sparse_array" and isinstance(receiver, SparseNDimArray)
                 if name[1:].startswith("_") and name not in extract.OPERATOR_FNS and not sparse_storage:
                     return {"reason": "private-api"}
@@ -1341,6 +1441,9 @@ class Capture:
             return {"reason": "unserializable-input", "detail": str(error)[:120]}
         except Exception as error:
             return {"reason": "serialization-error", "detail": type(error).__name__ + ":" + name}
+        finally:
+            if token is not None:
+                extract.FIXTURE_ENCODER.reset(token)
 
     def prepare(self, site, name, receiver, function, args, kwargs, tables=()):
         """Observe a one-pass argument only as its documented consumer requests each item."""
@@ -1479,6 +1582,17 @@ class Capture:
         return lambda *args, **kw: self.invoke(site, "." + name, receiver, function, args, kw)
 
     def synthetic(self, site, name, receiver, *args):
+        review = self.review.get(self.sites[site]["line"])
+        if review and review[0].endswith("OnlyMatrix"):
+            for label, (record, _, previous, _) in self.bindings.items():
+                if previous() is receiver and record.get("fn") in (".columnspace", ".rowspace", ".nullspace", ".vec"):
+                    call = self.binding_record(label, receiver)
+                    if "reason" not in call and name == "__getitem__" and len(args) == 1 and type(args[0]) is int:
+                        self.pending[site] = {**call, "pick": args[0]}
+                        return receiver[args[0]]
+                    if "reason" not in call and name == "cols":
+                        self.pending[site] = {**call, "post": "matrix-cols"}
+                        return receiver.cols
         function = (lambda *a: OPS[name](receiver, *a)) if name in OPS else (lambda: getattr(receiver, name))
         names = self.sites[site].get("bound_names")
         if names and len(args) == 1 and all(isinstance(x, (int, float, sympy.Number, PythonMPQ)) for x in (receiver, args[0])):
@@ -1509,6 +1623,9 @@ class Capture:
             # pytest.approx(...): an approximate comparison helper of the test runner
             self.omit(site, "test-utility")
             return
+        review = self.review.get(self.sites[site]["line"])
+        if review and review[2] and review[0].endswith("OnlyMatrix") and op in ("==", "!="):
+            expected = matrix_operand(expected)
         if isinstance(expected, (int, sympy.Integer)) and not isinstance(expected, bool):
             text = extract.integer_string(expected)
         elif type(expected) is tuple and all(type(x) is int for x in expected):
@@ -1749,6 +1866,16 @@ class Capture:
         elif "reason" not in record:
             record = {**record, "post": kind}
         return self.bind(name, record, result)
+
+    def plot_result(self, site, name, plot, index, field, actual, expected):
+        record = self.binding_record(name, plot)
+        if record.get("fn") in ("plot", "plot_parametric", "plot3d", "plot_contour",
+                                "plot3d_parametric_line", "plot3d_parametric_surface"):
+            record = {**record, "fn": "plot_series_value",
+                      "args": [extract.ser(record["fn"]), extract.ser(index), extract.ser(field), *record["args"]]}
+        elif "reason" not in record:
+            record = {"reason": "unserializable-input", "detail": "plot constructor or mutation history"}
+        return self.compare(site, "==", record, actual, expected)
 
     def bound_result(self, site, name, value):
         record = self.binding_record(name, value)
@@ -2048,7 +2175,7 @@ def unreached_site(tree, site, skipped):
     return "not-executed", detail
 
 
-def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS):
+def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS, *, selected_tests=None):
     original = ast.parse(source, filename)
     functions = {n.name: n for n in original.body if isinstance(n, ast.FunctionDef)}
     optional = OPTIONAL - ALLOWED_OPTIONAL.get(category, set())
@@ -2056,9 +2183,36 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
     skipped = {name: skip_reason(n, aliases, functions, optional=optional) for name, n in functions.items()
                if name.startswith("test")}
     skipped.update({name: "not-collected" for name, n in functions.items() if disabled_test(n, original)})
-    transform = Instrument(source)
+    transform = Instrument(source, reviewed_sites().get(module))
     tree = ast.fix_missing_locations(transform.visit(copy.deepcopy(original)))
+    if module in ("sympy.ntheory.tests.test_hypothesis", "sympy.polys.tests.test_hypothesis"):
+        # Only the example provider is replaced. Execute the original test bodies
+        # with concrete members of the same strategies, including a nonzero divisor.
+        tree.body = [n for n in tree.body if not (isinstance(n, ast.ImportFrom) and n.module == "hypothesis")]
+        for n in tree.body:
+            if isinstance(n, ast.FunctionDef):
+                n.decorator_list = [d for d in n.decorator_list if mark_name(d) != "given"]
+    if module == "sympy.polys.tests.test_densearith":
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name == "test_dup_ff_div_gmpy2":
+                # Only the coefficient constructor and domain provider differ.
+                body = next(i for i, n in enumerate(node.body) if isinstance(n, ast.Assign)
+                            and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "f")
+                node.body = ast.parse("from sympy import QQ\nK = QQ\nmpq = QQ").body + node.body[body:]
     capture = Capture(module, category, transform.sites)
+    originally_optional = {name for name, reason in skipped.items() if reason == "optional-dependency"}
+    for name in originally_optional:
+        if any(capture.review.get(site["line"], (None, None, False))[1:] == ("optional-dependency", True)
+               for site in transform.sites if site["owner"] == name):
+            skipped[name] = None
+    if module == "sympy.stats.tests.test_discrete_rv":
+        optional = optional - {"numpy"}
+    if module in ("sympy.stats.tests.test_rv", "sympy.stats.tests.test_stochastic_process"):
+        optional = optional - {"numpy", "scipy"}
+    if module == "sympy.plotting.tests.test_plot":
+        optional = optional - {"matplotlib"}
+    if selected_tests is not None:
+        skipped = {name: reason for name, reason in skipped.items() if name in selected_tests}
     test_audit = []
     failures = {}
     previous_handler = signal.signal(signal.SIGALRM, test_alarm)
@@ -2130,7 +2284,7 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 test_audit.append({"module": module, "test": name, "status": reason or "not-collected"})
                 continue
             test_start = len(test_audit)
-            for index, kwargs in enumerate(parameters(function)):
+            for index, kwargs in enumerate(hypothesis_examples(module, name) or parameters(function)):
                 capture.test = name
                 capture.bindings.clear()
                 reason = kwargs.pop("_compat_skip", None)
@@ -2188,6 +2342,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
                 failures.pop(name, None)
         seen = {site for site, _ in capture.events}
         for site, details in enumerate(transform.sites):
+            if selected_tests is not None and details["owner"] not in selected_tests:
+                continue
             if site not in seen:
                 capture.test = details["owner"]
                 reason = skipped.get(details["owner"])
@@ -2205,7 +2361,25 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         builtins.__import__ = original_import
         warnings.warn = original_warn
         random.Random = original_random
-    return [event for _, event in capture.events], test_audit, len(transform.sites)
+    events = []
+    for _, event in capture.events:
+        review = capture.review.get(event["line"])
+        if review and not review[2]:
+            group, reason, _ = review
+            reason = event.get("reason", reason) if reason == "test-class" else reason
+            event = {k: event[k] for k in ("module", "category", "test", "line", "src", "count") if k in event}
+            event.update(reason=reason, detail=group)
+        elif review and review[0] == "NumPy/SciPy as default sample provider":
+            event = {k: event[k] for k in ("module", "category", "test", "line", "src")} | {
+                "reason": "optional-dependency", "detail": "Public sample iterator and its distribution are not ported"}
+        elif event["test"] in originally_optional and (not review or review[1] != "optional-dependency"):
+            event = {k: event[k] for k in ("module", "category", "test", "line", "src", "count") if k in event}
+            event.update(reason="optional-dependency")
+        elif review and event.get("exclusion"):
+            event = {k: event[k] for k in ("module", "category", "test", "line", "src")} | {
+                "reason": "unserializable-input", "detail": event["exclusion"]}
+        events.append(event)
+    return events, test_audit, len(transform.sites)
 
 
 def source_line_count(source):

@@ -1116,9 +1116,54 @@ function replayCosetTable(tree: Tree, c?: FixtureCase): sj.CosetTable {
 
 let tensorRuleRestorations: (() => void)[] | undefined;
 
+const fixtureJoin = sj.LatticeOp('join', S.One, S.Zero);
+class HookBase { [sj.sympifyMethod](): Expr { return S.One; } }
+class HookOverride extends HookBase { override [sj.sympifyMethod](): Expr { return sj.Rational.of(2); } }
+class HookInherited extends HookBase {}
+class ConverterBase {}
+class ConverterOverride extends ConverterBase {}
+class ConverterInherited extends ConverterBase {}
+
+class RecordedExtension extends ExtensionExpr {
+  constructor(name: string, args: readonly Expr[], readonly fixture: string, readonly commutative: boolean) {
+    super(name, args);
+  }
+  withArgs(args: readonly Expr[]): Expr { return new RecordedExtension(this.name, args, this.fixture, this.commutative); }
+  override get isCommutative(): boolean { return this.commutative; }
+  override simplifySelf(): Expr | undefined { return this.fixture === 'test_polymorphism.<locals>.A' ? S.One : undefined; }
+  override diffSelf(x: Expr): Expr | undefined {
+    return this.fixture === 'test_unhandled.<locals>.MyExpr' && x instanceof Sym && !x.name.startsWith('xi') ? this : undefined;
+  }
+}
+
+class PrimeFixture extends sj.BasicNode { constructor() { super([], 'MyType'); } }
+
 export function deserialize(tree: Tree): unknown {
   if (tree['unsupportedClass']) throw new Unsupported(String(tree['unsupportedClass']));
   switch (tree.t) {
+    case 'ConversionFixture': {
+      const family = tree['family'], cls = tree['cls'];
+      if (family === 'test_sympify_converter') return cls === 'a' ? new ConverterBase() : cls === 'b' ? new ConverterOverride() : new ConverterInherited();
+      if (family === 'test_sympify_mro') return cls === 'a' ? new HookBase() : cls === 'b' ? new HookOverride() : new HookInherited();
+      if (family === 'test_sympify_raises') return { toString: () => 'x' };
+      class MyInt { [sj.sympifyMethod](): Expr { return sj.Rational.of(5); } }
+      if (cls === 'I5c') return new class extends MyInt { valueOf(): number { return 5; } }();
+      if (family === 'test_SAGE1') return cls === 'type' ? MyInt : new MyInt();
+      if (family === 'test__sympify') return new MyInt();
+      return { [sj.sympifyMethod]: () => family === 'test_sympify2' ? sj.pow(new Sym('x'), 3) : new Sym('x') };
+    }
+    case 'NativeObjectConstructor': return Object;
+    case 'CompoundFormalSeries': {
+      const [first, second] = (tree['series'] as Tree[]).map(deserialize);
+      if (!(first instanceof sj.FormalPowerSeries)) throw new Unsupported('formal series');
+      if (tree['operation'] === 'FormalPowerSeriesInverse') return first.inverse();
+      if (!(second instanceof sj.FormalPowerSeries)) throw new Unsupported('second formal series');
+      return tree['operation'] === 'FormalPowerSeriesProduct' ? first.product(second) : first.compose(second);
+    }
+    case 'PrimePredicateFixture': return new PrimeFixture();
+    case 'InvalidModuleFixture': return { container: { convert: (v: unknown) => v }, submodule: () => null };
+    case 'ExtensionFixture': return new RecordedExtension(String(tree['name']), (tree['args'] as Tree[]).map(t => asExpr(deserialize(t))), String(tree['fixture']), tree['commutative'] === true);
+    case 'LatticeFixture': return tree['cls'] ? fixtureJoin : fixtureJoin(...(tree['args'] as Tree[]).map(t => asExpr(deserialize(t))));
     case 'QuantumTrace': return Tr(asExpr(deserialize(tree['operand'] as Tree)), (tree['indices'] as Tree[]).map(i => asExpr(deserialize(i))));
     case 'UnificationCompound': return sj.usympy.deconstruct(asExpr(deserialize(tree['expr'] as Tree)));
     case 'SingletonRegistry': return S;
@@ -2732,7 +2777,289 @@ function numericString(args: unknown[], kw: Record<string, unknown>, fullPrec: b
   return sj.sstr(asExpr(value), { fullPrec: fullPrec ? true : 'auto' });
 }
 
+function plotArgument(value: unknown): unknown {
+  if (value instanceof JsTuple || value instanceof JsList) return value.items.map(plotArgument);
+  if (value instanceof JsDict) return Object.fromEntries(value.entries.map(([k, v]) => [String(k), plotArgument(v)]));
+  if (value instanceof JsLambda) return (...xs: number[]) => {
+    const z = value.call(...xs.map(x => sj.sympify(x))).toComplex();
+    return z.im === 0 ? z.re : z;
+  };
+  if (value instanceof JsFloat) return value.v;
+  return toJs(value, true);
+}
+
+const plotSeriesValue: Adapter = ([constructor, index, field, ...args], kw) => {
+  const constructors = { plot: plotting.plot, plot_parametric: plotting.plotParametric, plot3d: plotting.plot3d,
+    plot_contour: plotting.plotContour, plot3d_parametric_line: plotting.plot3dParametricLine,
+    plot3d_parametric_surface: plotting.plot3dParametricSurface };
+  const build = constructors[String(constructor) as keyof typeof constructors];
+  const inputs = args.map(plotArgument);
+  if (Object.keys(kw).length) inputs.push(Object.fromEntries(Object.entries(kw).map(([k,v]) => [camel(k), plotArgument(v)])));
+  const series = build(...inputs).get(intArg(index));
+  switch (field) {
+    case 'expressions': return series.expressions.length === 1 ? series.expressions[0] : new JsTuple(series.expressions);
+    case 'label': return series.getLabel(false);
+    case 'label-has-dummy': return series.getLabel(false).includes('Dummy');
+    case 'rendering': return new JsDict(Object.entries(series.renderingKw));
+    case 'ranges': return new JsList(series.ranges.map(r => new JsTuple(r)));
+    case 'callable': return series.expressions.length === 1 && typeof series.expressions[0] === 'function';
+    case 'all-callable': return series.expressions.every(e => typeof e === 'function');
+    case 'start': return at(series.ranges, 0)[1];
+    case 'end': return at(series.ranges, 0)[2];
+    case 'at-least-30-samples': return at(series.getData(), 0).length >= 30;
+    case 'data-length': return series.getData().length;
+    case 'points-length': case 'meshes-length': {
+      const method = field === 'points-length' ? 'getPoints' : 'getMeshes';
+      const result = callMethod(series, [method], [])?.value;
+      if (!Array.isArray(result)) throw new Unsupported(method);
+      return result.length;
+    }
+    case 'LineOver1DRangeSeries': return series instanceof plotting.LineOver1DRangeSeries;
+    case 'Parametric2DLineSeries': return series instanceof plotting.Parametric2DLineSeries;
+    case 'Parametric3DLineSeries': return series instanceof plotting.Parametric3DLineSeries;
+    case 'ParametricSurfaceSeries': return series instanceof plotting.ParametricSurfaceSeries;
+    case 'SurfaceOver2DRangeSeries': return series instanceof plotting.SurfaceOver2DRangeSeries;
+    default: {
+      const range = /^ranges\[([01])\](\[1:\])?$/.exec(String(field));
+      if (!range) throw new Unsupported(String(field));
+      const values = at(series.ranges, Number(range[1]));
+      return new JsTuple(range[2] ? values.slice(1) : values);
+    }
+  }
+};
+
+function permutationList(value: unknown): sj.Permutation[] {
+  return asExprList(value).map(p => {
+    if (!(p instanceof sj.Permutation)) throw new Unsupported('permutation generator');
+    return p;
+  });
+}
+
+function certifyStrongGenerators(group: sj.PermutationGroup, base: number[], gens: sj.Permutation[]): boolean {
+  let stabilizer = group;
+  let generators = gens;
+  for (const point of base) {
+    const order = generators.length ? new sj.PermutationGroup(generators).order() : 1n;
+    if (order !== stabilizer.order()) return false;
+    stabilizer = stabilizer.stabilizer(point);
+    generators = generators.filter(g => g.call(point) === point);
+  }
+  return stabilizer.order() === 1n;
+}
+
 export const ADAPTERS: Record<string, Adapter> = {
+  plot_series_value: plotSeriesValue,
+  indexed_array_with_indices: ([e], kw) => {
+    noKw(kw);
+    const result = sj.convertIndexedToArray(asExpr(e), { returnIndices: true });
+    return new JsTuple([result.expression, new JsTuple(result.indices)]);
+  },
+  '.extract_data': ([replacements], kw, self) => {
+    noKw(kw);
+    if (!(self instanceof sj.TensExpr && replacements instanceof JsDict)) throw new Unsupported('tensor replacements');
+    const arrays = new sj.ExprMap<sj.NDimArray>();
+    for (const [k, v] of replacements.entries) arrays.set(asExpr(k), new sj.ImmutableDenseNDimArray(toJs(v, false) as sj.ArrayInput));
+    const [indices, components] = self.extractData(arrays);
+    return new JsTuple([new JsList(indices), components]);
+  },
+  domain_hermite_form: ([matrix, d], kw) => {
+    noKw(kw);
+    if (!(matrix instanceof sj.DomainMatrix)) throw new Unsupported('DomainMatrix operand');
+    return sj.hermiteNormalForm(matrix, d === undefined ? {} : { D: toJs(d, true) as bigint | number });
+  },
+  ternary_quadratic_solution_set: ([eq], kw) => {
+    noKw(kw);
+    const solution = sj.diopTernaryQuadraticNormal(asExpr(eq));
+    return Array.isArray(solution) ? new JsSet([new JsTuple(solution)]) : solution;
+  },
+  named_galois_group: ([p], kw) => (noKw(kw), new JsTuple(sj.galoisGroup(asPoly(p), { byName: true }))),
+  product_set_size: ([set], kw) => {
+    noKw(kw);
+    if (!(set instanceof sj.ProductSet)) throw new Unsupported('Cartesian product');
+    return set.length;
+  },
+  expand_mul_multinomial: ([e], kw) => (noKw(kw), sj.expandMul(sj.expandMultinomial(asExpr(e)))),
+  rotation_equation_check: ([system, inverse, expected], kw) => {
+    noKw(kw);
+    if (!(system instanceof sj.CoordSys3D)) throw new Unsupported('coordinate system');
+    const matrix = inverse ? system.inverseRotationMatrix() : system.parentRotationMatrix;
+    const coordinates = matrix.mul(Matrix.col(...system.baseScalars()));
+    return pyEquals(new JsTuple(coordinates.data), expected);
+  },
+  create_plot_ranges: ([expressions, ranges, n], kw) => {
+    noKw(kw);
+    const expression = sj.add(...asExprList(expressions));
+    const [series] = plotting.checkArguments([expression, ...plotArgument(ranges) as plotting.PlotRange[]], 1, intArg(n));
+    return new JsList(definedOr(series, 'plot series').slice(1));
+  },
+  registered_prime: ([v], kw) => {
+    noKw(kw);
+    sj.Q.prime.register([PrimeFixture], () => true);
+    return sj.ask(sj.Q.prime(asExpr(v)));
+  },
+  permutation_subclass_equality: ([values, other], kw) => {
+    noKw(kw);
+    class CustomPermutation extends sj.Permutation {
+      override equals(o: unknown): boolean {
+        return o instanceof sj.Permutation && this.arrayForm.length === o.arrayForm.length &&
+          this.arrayForm.every((v, i) => v === o.arrayForm[i]);
+      }
+    }
+    return new CustomPermutation(asExprList(values).map(intArg)).equals(other);
+  },
+  hook_equality: ([obj, expression], kw) => (noKw(kw), sj.Eq(Reflect.apply(sj.sympify, undefined, [obj]), asExpr(expression)) === S.true),
+  refine_preserves_member: ([member], kw) => {
+    noKw(kw);
+    class RefineFixture extends ExtensionExpr {
+      constructor(readonly member: unknown, args: readonly Expr[] = []) { super('MyClass', args); }
+      withArgs(args: readonly Expr[]): Expr { return new RefineFixture(this.member, args); }
+    }
+    const input = new RefineFixture(member);
+    const output = sj.refine(input);
+    return output instanceof RefineFixture && output.member === input.member;
+  },
+  square_divisor_parity: ([v], kw) => {
+    noKw(kw);
+    const n = integerBigArg(v);
+    return sj.integerNthroot(n, 2)[1] === (sj.divisors(n).length % 2 === 1);
+  },
+  divisor_convolution: ([v], kw) => {
+    noKw(kw);
+    const n = integerBigArg(v), divisors = sj.divisors(n);
+    const sum = sj.add(...divisors.map(i => sj.mul(sj.divisorSigma(i), sj.totient(n / i))));
+    return sum.equals(sj.Rational.of(n * BigInt(divisors.length)));
+  },
+  totient_upper_bound: ([v], kw) => (noKw(kw), sj.Le(sj.totient(asExpr(v)), asExpr(v)) === S.true),
+  totient_divisor_sum: ([v], kw) => (noKw(kw), sj.add(...sj.divisors(integerBigArg(v)).map(i => sj.totient(i))).equals(asExpr(v))),
+  gcd_symmetric: ([f, g], kw) => (noKw(kw), asPoly(f).gcd(asPoly(g)).equals(asPoly(g).gcd(asPoly(f)))),
+  gcd_add_multiple: ([f, g, r], kw) => (noKw(kw), asPoly(f).gcd(asPoly(g)).equals(asPoly(g).gcd(asPoly(f).add(asPoly(r).mul(asPoly(g)))))),
+  remainder_degree: ([f, g], kw) => {
+    noKw(kw);
+    const degree = asPoly(f).rem(asPoly(g)).degree();
+    return asPoly(g).degree() >= degree || degree === 0;
+  },
+  scalar_lambdify_call: ([variable, expression, value], kw) => {
+    noKw(kw);
+    const input = value instanceof JsFloat ? value.v : asExpr(value).toComplex();
+    const output = sj.lambdify(asExpr(expression), [asSym(variable)])(input);
+    return output.im === 0 ? output.re : output;
+  },
+  invert_equation: invertEquationAdapter,
+  endpoint_difference: ([input, variable, left, right], kw) => {
+    noKw(kw);
+    const expr = asExpr(input), x = asSym(variable);
+    const at = (branch: Expr, point: Expr, dir: '+' | '-') => {
+      const value = sj.subs(branch, [[x, point]]);
+      return value.has(S.NaN) || value.has(S.ComplexInfinity) ? sj.limit(branch, x, point, dir) : value;
+    };
+    if (left === null) return sj.subs(expr, [[x, asExpr(right)]]);
+    if (right === null) return sj.neg(sj.subs(expr, [[x, asExpr(left)]]));
+    const a = asExpr(left), b = asExpr(right);
+    if (a.equals(b)) return S.Zero;
+    const reversed = sj.Gt(a, b) === S.true;
+    const [lo, hi] = reversed ? [b, a] : [a, b];
+    const diff = (branch: Expr, start: Expr, end: Expr) => sj.sub(at(branch, end, '-'), at(branch, start, '+'));
+    const value = expr instanceof sj.Piecewise
+      ? sj.add(...sj.asExprSetPairs(expr, sj.interval(lo, hi)).map(([branch, part]) => {
+        if (part instanceof sj.FiniteSet) return S.Zero;
+        if (!(part instanceof sj.Interval)) throw new Unsupported('piecewise endpoint domain');
+        return diff(branch, part.start, part.end);
+      }))
+      : diff(expr, lo, hi);
+    return reversed ? sj.neg(value) : value;
+  },
+  solve_system_in_domains: ([equations, variables, sets], kw) => {
+    noKw(kw);
+    const domains = asExprList(sets).map(asSet);
+    const solutions = sj.nonlinsolve(asExprList(equations), asExprList(variables), { asSet: true });
+    if (solutions === sj.EmptySet) return solutions;
+    if (!(solutions instanceof sj.FiniteSet)) throw new Unsupported('non-finite system solutions');
+    return sj.finiteSet(...solutions.args.filter(row => row.args.every((v, i) => {
+      const membership = sj.contains(domains[i]!, v);
+      if (membership !== S.true && membership !== S.false) throw new Unsupported('undecidable solution domain');
+      return membership === S.true;
+    })));
+  },
+  certify_baseswap: ([base, gens, pos], kw, group) => {
+    if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('permutation group');
+    const bsgs = group.baseswap(asExprList(base).map(intArg), permutationList(gens), intArg(pos), kw['randomized'] !== false);
+    return certifyStrongGenerators(group, ...bsgs);
+  },
+  certify_schreier_sims_incremental: (args, kw, group) => {
+    if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('permutation group');
+    const base = args[0] ?? kw['base'], gens = args[1] ?? kw['gens'];
+    const bsgs = group.schreierSimsIncremental(base ? asExprList(base).map(intArg) : [], gens ? permutationList(gens) : undefined);
+    return certifyStrongGenerators(group, ...bsgs);
+  },
+  sparse_vector_roundtrip: ([gens, domain, order, vector, rank, expected], kw) => {
+    noKw(kw);
+    const K = toJs(domain, false);
+    if (!(K instanceof sj.Domain) || (order !== 'lex' && order !== 'ilex')) throw new Unsupported('module order or domain');
+    const fractions = asExprList(vector).map(v => sj.fraction(sj.together(v)));
+    const cleared = fractions.map(([n], i) => sj.mul(n, ...fractions.filter((_, j) => i !== j).map(([, d]) => d)));
+    const symbols = asExprList(gens);
+    const sparse = sj.sdmFromVector(cleared, order === 'lex' ? sj.lex : sj.ilex, K, { gens: symbols });
+    const restored = sj.sdmToVector(sparse, symbols, K, intArg(rank));
+    return pyEquals(new JsList(restored), expected);
+  },
+  gaussian_coordinates: ([element, value], kw) => {
+    noKw(kw);
+    if (!(element instanceof sj.GaussianElement)) throw new Unsupported('Gaussian domain');
+    try {
+      const z = element.parent().convert(value);
+      return new JsTuple([z.re, z.im]);
+    } catch (error) {
+      if (error instanceof sj.CoercionFailed) return new JsTuple([null, null]);
+      throw error;
+    }
+  },
+  gaussian_divmod: ([a, b], kw) => {
+    noKw(kw);
+    const left = a instanceof sj.GaussianElement ? a : b instanceof sj.GaussianElement ? b.parent().convert(a) : undefined;
+    if (!left) throw new Unsupported('Gaussian domain');
+    return new JsTuple(left.divmod(b));
+  },
+  verify_centralizer: ([group, arg], kw) => {
+    noKw(kw);
+    if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('group for centralizer');
+    const generators = arg instanceof sj.PermutationGroup ? arg.generators : arg instanceof sj.Permutation ? [arg] : asExprList(arg).map(g => { if (!(g instanceof sj.Permutation)) throw new Unsupported("permutation generator"); return g; });
+    const candidate = group.centralizer(generators);
+    return candidate.isSubgroup(group) && [...group.generateDimino()].every(g => candidate.contains(g) === generators.every(h => g.commutesWith(h)));
+  },
+  verify_normal_closure: ([group, arg], kw) => {
+    noKw(kw);
+    if (!(group instanceof sj.PermutationGroup)) throw new Unsupported('group for normal closure');
+    const generators = arg instanceof sj.PermutationGroup ? arg.generators : arg instanceof sj.Permutation ? [arg] : asExprList(arg).map(g => { if (!(g instanceof sj.Permutation)) throw new Unsupported("permutation generator"); return g; });
+    const conjugates = [...group.generateDimino()].flatMap(h => generators.map(g => g.xor(h)));
+    const expected = new sj.PermutationGroup(conjugates);
+    const closure = group.normalClosure(generators);
+    return closure.isSubgroup(expected) && expected.isSubgroup(closure);
+  },
+  fixture_join: (args, kw) => (noKw(kw), Reflect.apply(fixtureJoin, undefined, args)),
+  fixture_function: ([name, ...args], kw) => {
+    noKw(kw);
+    const def = name === 'myfunc' ? { nargs: 1, fdiff: () => sj.NoMatch } : name === 'F' ? {
+      eval: (x: Expr) => { if (x !== S.One) throw new TypeError('expected sympified one'); return 1; },
+    } : { eval: (x: Expr) => x.equals(S.Zero) ? '1' : undefined };
+    return Reflect.apply(Reflect.apply(sj.defineFunction, undefined, [String(name), def]), undefined, args.map(v => toJs(v, true)));
+  },
+  fixture_sympify: ([value], kw) => {
+    noKw(kw);
+    if (!(value instanceof ConverterBase)) return Reflect.apply(sj.sympify, undefined, [value]);
+    sj.converter.set(ConverterBase, () => S.One);
+    sj.converter.set(ConverterOverride, () => sj.Rational.of(2));
+    try { return Reflect.apply(sj.sympify, undefined, [value]); }
+    finally { sj.converter.delete(ConverterBase); sj.converter.delete(ConverterOverride); }
+  },
+  strict_sympify: ([value], kw) => {
+    noKw(kw);
+    return Reflect.apply(sj.sympify, undefined, [value instanceof JsFloat ? value.v : value]);
+  },
+  evaluated_array_product: (args, kw) => (noKw(kw), new sj.ArrayTensorProduct(...args.map(asExpr)).doit()),
+  evaluated_array_add: (args, kw) => (noKw(kw), new sj.ArrayAdd(...args.map(asExpr)).doit()),
+  evaluated_array_diagonal: ([expr, ...groups], kw) => (noKw(kw), new sj.ArrayDiagonal(asExpr(expr), ...groups.map(g => asExprList(g).map(intArg))).doit()),
+  evaluated_array_contraction: ([expr, ...groups], kw) => (noKw(kw), new sj.ArrayContraction(asExpr(expr), ...groups.map(g => asExprList(g).map(intArg))).doit()),
+  evaluated_permute_dims: ([expr, perm], kw) => (noKw(kw), new sj.PermuteDims(asExpr(expr), perm instanceof sj.Permutation ? perm : asExprList(perm).map(intArg)).doit()),
   // SymPy's test_args: the expression is rebuilt from its head and arguments (an atom is itself)
   _test_args: (args, kw) => {
     noKw(kw);
@@ -6701,7 +7028,8 @@ export interface Case {
   /** Index or nested index path selected by unpacking a call result into named targets. */
   pick?: number | number[];
   /** Collection, printing, membership or symbolic type projection applied to the public call result. */
-  post?: 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
+  fieldResult?: [Tree, Tree];
+  post?: 'matrix-cols' | 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
   /** Strings supplied by the assertion for a substring or alternative-output check. */
   textOperands?: readonly string[];
   /** For str()/repr(): the Python lists ('l') and tuples ('t') of the result in preorder (JS arrays are either). */
@@ -7618,6 +7946,24 @@ function rischAdapter(c: Case): Adapter | undefined {
 
 /** Python receiver protocols whose public TypeScript representation has a different shape. */
 function serializedReceiverAdapter(c: Case): Adapter | undefined {
+  if (c.fieldResult && c.fn !== '.__call__') {
+    return (args, kw, self) => {
+      noKw(kw);
+      const left = plain(self), right = plain(args[0]);
+      const a = left instanceof sj.ModularInteger ? left : right instanceof sj.ModularInteger ? right.field.new(integerBigArg(left)) : undefined;
+      if (!a) throw new Unsupported('finite field operand');
+      if (c.fn === '.__neg__') return a.neg();
+      if (c.fn === '.__pow__') return a.pow(intArg(right));
+      const b = right instanceof sj.ModularInteger ? right : integerBigArg(right);
+      switch (c.fn) {
+        case '.__add__': return a.add(b);
+        case '.__sub__': return a.sub(b);
+        case '.__mul__': return a.mul(b);
+        case '.__truediv__': return a.div(b);
+        default: throw new Unsupported('finite field operation ' + c.fn);
+      }
+    };
+  }
   if (c.self?.t === 'IntervalMembership') {
     const methods = { '.__and__': 'and', '.__or__': 'or', '.__xor__': 'xor' } as const;
     return (args, kw, self) => {
@@ -9087,6 +9433,7 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     if (!(value instanceof Expr)) throw new Unsupported('symbolic type query requires an expression');
     return sj.isInstance(value, post.slice('isinstance:'.length));
   }
+  if (post === 'matrix-cols' && value instanceof Matrix) return value.cols;
   if (post === 'iterated-length') return resultItems(value, post).length;
   if (post === 'positive-length') return intArg(projectResult(value, 'len')) > 0;
   if (post === 'len') {
@@ -9312,6 +9659,11 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       v = new JsList([...data]);
     }
     if (c.pick !== undefined) v = pickResult(v, c.pick);
+    if (c.fieldResult) {
+      const [field, expected] = c.fieldResult.map(deserialize);
+      if (!(field instanceof JsDomain && field.domain instanceof sj.FiniteField)) throw new Unsupported('finite field');
+      v = field.domain.ofType(v) && v instanceof sj.ModularInteger && v.equals(expected);
+    }
     if (c.post !== undefined) {
       try {
         v = projectResult(v, c.post, c.brackets, c.textOperands);
