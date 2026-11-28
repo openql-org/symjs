@@ -160,3 +160,18 @@ describe('the CosetTable API', () => {
     expect(() => E.cosetRepresentative(1)).toThrow(RangeError);
   });
 });
+
+it('constructs independent partial tables from explicit coset transitions', () => {
+  const group = new FpGroup(F);
+  const rows = [[1, null, null, null], [null, 0, null, null]];
+  const C = CosetTable.fromRows(group, [], rows);
+  C.define(0, y);
+  expect(C.p).toEqual([0, 1, 2]);
+  expect(C.table[0]).toEqual([1, null, 2, null]);
+  expect(rows[0]).toEqual([1, null, null, null]);
+  expect(C.P).toHaveLength(3);
+  for (const invalid of [[], [[0]], [[0, 1, null, null]], [[-1, null, null, null]], [[0.5, null, null, null]]]) {
+    expect(() => CosetTable.fromRows(group, [], invalid)).toThrow(RangeError);
+  }
+  expect(() => CosetTable.fromRows(group, [], rows, 1)).toThrow(RangeError);
+});

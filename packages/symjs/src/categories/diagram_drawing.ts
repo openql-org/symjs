@@ -370,6 +370,12 @@ export class ArrowStringDescription {
  * @param arrow - Mutable style, label and direction of the arrow.
  */
 export type ArrowFormatter = (arrow: ArrowStringDescription) => void;
+type ArrowField = Exclude<keyof ArrowStringDescription, 'toString'>;
+type ArrowText = readonly (string | { readonly field: ArrowField })[];
+type ArrowFormat = {
+  [K in ArrowField]?: ArrowStringDescription[K] | (ArrowStringDescription[K] extends string ? ArrowText : never);
+};
+
 /** Options for hiding morphisms and formatting an Xy-pic diagram. */
 export interface XypicDrawOptions {
   /** Morphisms to omit from the drawing. */
@@ -461,16 +467,48 @@ function freeSpace(p: Point, q: Point, g: DiagramGrid): [boolean, boolean, boole
  * ```
  */
 export class XypicDiagramDrawer {
-  /** Length unit used for arrow curvature. */
-  unit = 'mm';
-  /** Initial curvature applied to a bent arrow. */
-  defaultCurvingAmount = 3;
-  /** Extra bend separating successive parallel arrows. */
-  defaultCurvingStep = 4;
+  /**
+   * Constructs a drawer with the given arrow curvature settings.
+   * @param unit - Xy-pic length unit.
+   * @param defaultCurvingAmount - Initial bend of a curved arrow.
+   * @param defaultCurvingStep - Additional bend between parallel arrows.
+   * @see SymPy `sympy.categories.diagram_drawing.XypicDiagramDrawer`
+   */
+  constructor(
+    /** Length unit used for arrow curvature. */
+    public unit = 'mm',
+    /** Initial curvature applied to a bent arrow. */
+    public defaultCurvingAmount = 3,
+    /** Extra bend separating successive parallel arrows. */
+    public defaultCurvingStep = 4,
+  ) {}
+
   /** Arrow formatting callbacks keyed by morphism property. */
   arrowFormatters = new Map<string, ArrowFormatter>();
   /** Formatting callback applied to every drawn arrow. */
   defaultArrowFormatter: ArrowFormatter | NoMatchResult = NoMatch;
+  /**
+   * Formats every arrow or the arrows with a particular morphism property.
+   * Text fields can combine literals with existing arrow fields, for example
+   * `{ label: ['!', { field: 'label' }] }` prefixes each arrow's own label.
+   * @param style - Arrow fields to update in order, with their values or text fragments.
+   * @param property - Morphism property selecting the arrows to format.
+   * @see SymPy `sympy.categories.diagram_drawing.XypicDiagramDrawer.arrow_formatters`
+   */
+  setArrowFormat(style: ArrowFormat, property?: string): void {
+    const fields = Object.entries(style);
+    const format = (arrow: ArrowStringDescription): void => {
+      for (const [name, value] of fields) {
+        const text = Array.isArray(value)
+          ? value.map((part: ArrowText[number]) => typeof part === 'string' ? part : String(arrow[part.field])).join('')
+          : value;
+        Reflect.set(arrow, name, text);
+      }
+    };
+    if (property === undefined) this.defaultArrowFormatter = format;
+    else this.arrowFormatters.set(property, format);
+  }
+
   /**
    * Returns the Xy-pic representation of `diagram` laid out in `grid`.
    *
