@@ -1714,6 +1714,12 @@ export function deserialize(tree: Tree): unknown {
       return new sj.ConditionSet(expressionContainer(deserialize(tree['sym'] as Tree)), asExpr(deserialize(tree['condition'] as Tree)), deserialize(tree['base'] as Tree) as sj.SetExpr);
     case 'FourierSeries': {
       const [f, x, a, b] = (['f', 'x', 'a', 'b'] as const).map((k) => deserialize(tree[k] as Tree) as Expr);
+      const coefficients = tree['coefficients'] as [Tree, Tree, Tree] | undefined;
+      if (coefficients) {
+        const [a0, an, bn] = coefficients.map((term) => deserialize(term));
+        if (!(an instanceof sj.SeqBase) || !(bn instanceof sj.SeqBase)) throw new Unsupported('Fourier coefficient sequences');
+        return new sj.FourierSeries(asExpr(f), asSym(x), asExpr(a), asExpr(b), { coefficients: [asExpr(a0), an, bn] });
+      }
       return sj.fourierSeries(f!, x as Sym, [a!, b!]);
     }
     case 'FormalPowerSeries':
@@ -1941,7 +1947,9 @@ export function deserialize(tree: Tree): unknown {
     case 'NDimArray': {
       const cls = (sj as unknown as Record<string, (flat: unknown, shape: number[]) => unknown>)[tree['cls'] as string];
       if (!cls) throw new Unsupported(`array class ${tree['cls']}`);
-      return cls((tree['flat'] as Tree[]).map((x) => deserialize(x)), tree['shape'] as number[]);
+      const entries = tree['entries'] as [number, Tree][] | undefined;
+      const data = entries ? new Map(entries.map(([index, item]) => [index, deserialize(item)])) : (tree['flat'] as Tree[]).map((item) => deserialize(item));
+      return cls(data, tree['shape'] as number[]);
     }
     case 'Idx': {
       const label = deserialize(tree['label'] as Tree) as Expr;
@@ -3499,7 +3507,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   Union: (args, kw) => kw['evaluate'] === false ? new sj.SetOp('Union', args.map(asSetOperand)) : (noKw(kw), sj.union(...args.map(asSetOperand))),
   Intersection: (args, kw) => (noKw(kw), sj.Intersection(...args.map(asSetOperand))),
   ProductSet: (args, kw) => (noKw(kw), sj.ProductSet(...args.map(asSet))),
-  Complement: (args, kw) => (noKw(kw), sj.complement(asSet(args[0]), asSet(args[1]))),
+  Complement: (args, kw) => kw['evaluate'] === false ? new sj.SetOp('Complement', args.map(asSet)) : (noKw(kw), sj.complement(asSet(args[0]), asSet(args[1]))),
   '.open': (args, kw, self) => typeMethod(self, 'Interval', () => sj.interval(asExpr(args[0]), asExpr(args[1]), true, true), kw),
   '.Lopen': (args, kw, self) => typeMethod(self, 'Interval', () => sj.interval(asExpr(args[0]), asExpr(args[1]), true, false), kw),
   '.Ropen': (args, kw, self) => typeMethod(self, 'Interval', () => sj.interval(asExpr(args[0]), asExpr(args[1]), false, true), kw),
@@ -6668,6 +6676,11 @@ Object.assign(ADAPTERS, {
 
 export interface Case {
   identityInput?: [number | 'self', number?];
+  /** Bitmap of observed final integer arguments sharing the same predicate and expected answer. */
+  integerInputs?: { start: number; bits: string };
+  /** Structural reference value for arrays too large to print densely. */
+  sparseExpected?: Tree;
+  memberLookup?: boolean;
   boundMatrix?: Tree;
   attributeRead?: boolean;
   zeroDefault?: boolean;
@@ -6688,7 +6701,7 @@ export interface Case {
   /** Index or nested index path selected by unpacking a call result into named targets. */
   pick?: number | number[];
   /** Collection, printing, membership or symbolic type projection applied to the public call result. */
-  post?: 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
+  post?: 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
   /** Strings supplied by the assertion for a substring or alternative-output check. */
   textOperands?: readonly string[];
   /** For str()/repr(): the Python lists ('l') and tuples ('t') of the result in preorder (JS arrays are either). */
@@ -8841,6 +8854,7 @@ function autoAdapter(c: Case): Adapter | undefined {
         const opts = Object.fromEntries(Object.entries(kw).map(([k, v]) => [camel(k), conv(v)]));
         return fromJs(g(self, ...args.map(conv), ...(Object.keys(opts).length ? [opts] : [])));
       }
+      if (c.fn === '._sparse_array' && self instanceof sj.SparseNDimArray) return self.sparseArray;
       if (name === 'args' && self instanceof Integral) {
         const limits = ADAPTERS['.limits']!([], {}, self) as JsTuple;
         return new JsTuple([self.function, ...limits.items]);
@@ -8933,6 +8947,34 @@ function diophantineStateAdapter(c: Case): Adapter | undefined {
 }
 
 export function runCase(recorded: Case, observe?: (event: CaseObservation) => void): Outcome {
+  if (recorded.integerInputs) {
+    const { start, bits } = recorded.integerInputs;
+    const prefix = recorded.args?.[0];
+    const prime = recorded.fn === 'isprime';
+    if (!prime && (recorded.fn !== 'is_euler_pseudoprime' || prefix?.t !== 'Rational')) {
+      return { status: 'unsupported', reason: 'unknown integer predicate' };
+    }
+    const candidate = prime ? 0n : BigInt(String(prefix?.p));
+    const expected = recorded.expected === 'True';
+    for (const [byte, mask] of Buffer.from(bits, 'base64').entries()) {
+      for (let bit = 0; bit < 8; bit++) {
+        if (!(mask & (1 << bit))) continue;
+        const input = start + 8 * byte + bit;
+        try {
+          const actual = prime ? sj.isprime(input) : sj.isEulerPseudoprime(candidate, input);
+          if (actual !== expected) {
+            observe?.({ value: actual });
+            return { status: 'fail', got: `${actual} at ${input}` };
+          }
+        } catch (error) {
+          observe?.({ error });
+          return { status: 'error', reason: `at ${input}: ${String(error)}` };
+        }
+      }
+    }
+    observe?.({ value: expected });
+    return { status: 'pass' };
+  }
   // a call recorded under `with evaluate(False)` is replayed with evaluate=False
   const c: Case = recorded.globalEvaluate === false && ['Max', 'Min'].includes(recorded.fn) && recorded.kwargs?.['evaluate'] === undefined
     ? { ...recorded, kwargs: { ...recorded.kwargs, evaluate: { t: 'Js', v: false } } } : recorded;
@@ -9046,6 +9088,7 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return sj.isInstance(value, post.slice('isinstance:'.length));
   }
   if (post === 'iterated-length') return resultItems(value, post).length;
+  if (post === 'positive-length') return intArg(projectResult(value, 'len')) > 0;
   if (post === 'len') {
     if (value instanceof sj.Dict) return value.size;
     if (value instanceof sj.NumberFieldModuleElement) return value.n;
@@ -9220,6 +9263,13 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     };
     if (c.fn === 'comp' && c.args?.[1]?.t === 'Float' && c.args[1]['py'] === true && args[1] instanceof sj.Float) args[1] = args[1].value;
     let v: unknown;
+    const lookupMember: Adapter = (_args, _kw, receiver) => {
+      const object = receiver instanceof JsTuple ? expressionContainer(receiver) : receiver;
+      if (!object || typeof object !== 'object') throw new Unsupported('member lookup requires an object');
+      const name = camel(c.fn.slice(1));
+      if (!(name in object)) throw new AttributeError(name);
+      return Reflect.get(object, name);
+    };
     // matrix expressions (MatMul, Trace, BlockMatrix, ...) use their own methods and constructors
     const isMatExpr = (x: unknown) => x instanceof sj.MatrixExpr || x instanceof sj.MatScalar;
     // DomainMatrix, DDM and SDM methods (and their classes' static methods) share names with Matrix and Poly adapters
@@ -9228,7 +9278,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     const matrixAuto = !['ask', 'refine', '.rewrite', 're', 'im'].includes(c.fn) && !(['.applyfunc', '.replace'].includes(c.fn) && self instanceof sj.MatrixExpr) && (isMatExpr(self) || args.some(isMatExpr));
     const auto0 = matrixAuto || self instanceof sj.DMPJs || c.self?.t === 'DMP' && (c.module === 'sympy.polys.tests.test_polyclasses' || c.fn === '.cancel') || isDomainMatrix(self) || self instanceof sj.NDimArray || (self instanceof sj.Indexed && c.fn !== '.is_constant') ? autoAdapter(c) : undefined;
     try {
-      v = call(auto0 ?? adapter);
+      v = call(c.memberLookup ? lookupMember : auto0 ?? adapter);
     } catch (e) {
       // an adapter written for another owner of the same method name (Poly.add, ...): try the generic one
       // (or the adapter, when the generic one was tried first for a matrix expression)
@@ -9262,7 +9312,14 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       v = new JsList([...data]);
     }
     if (c.pick !== undefined) v = pickResult(v, c.pick);
-    if (c.post !== undefined) v = projectResult(v, c.post, c.brackets, c.textOperands);
+    if (c.post !== undefined) {
+      try {
+        v = projectResult(v, c.post, c.brackets, c.textOperands);
+      } catch (error) {
+        if (!(error instanceof Unsupported)) observe?.({ error });
+        throw error;
+      }
+    }
     if (c.pyFormat !== undefined) v = pyNumberFormat(c.pyFormat, v);
     if (c.identityInput) {
       const [root, child] = c.identityInput;
@@ -9271,6 +9328,12 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       if (ref === undefined) throw new Unsupported('identity operand unavailable');
       observe?.({ value: v, identityOperand: ref });
     } else observe?.({ value: v });
+    if (c.memberLookup) return { status: 'fail', got: 'member exists' };
+    if (c.sparseExpected) {
+      const rhs = deserialize(c.sparseExpected);
+      const equal = v instanceof sj.NDimArray && rhs instanceof sj.NDimArray && v.equals(rhs);
+      return equal ? { status: 'pass' } : { status: 'fail', got: 'different sparse array' };
+    }
     if ((c.text || c.post === 'str' || c.post === 'repr') && typeof v === 'string' && matchesSympyErratum(c, v)) return { status: 'equivalent', got: v };
     // a printed str()/repr() is compared exactly with Python's text
     if (c.post === 'str' || c.post === 'repr') return v === c.expected ? { status: 'pass' } : { status: 'fail', got: String(v) };

@@ -77,3 +77,28 @@ it('infers the variable and combines series on the same interval', () => {
   expect(() => sj.fourierSeries(x, x, [0, sj.oo])).toThrow(RangeError);
   expect(() => sj.fourierSeries(x, x, [sj.S.NegativeInfinity, 0])).toThrow(RangeError);
 });
+
+it('uses the supplied Fourier coefficients independently of the represented function', () => {
+  const n = V('n');
+  const limits = [n, sj.S.One, sj.oo] as const;
+  const cosine = sj.SeqFormula(P('2*cos(n*x)'), limits);
+  const sine = sj.SeqFormula(P('3*sin(n*x)'), limits);
+  const series = new sj.FourierSeries(x, x, sj.S.Pi.neg(), sj.S.Pi, {
+    coefficients: [sj.rational(4), cosine, sine],
+  });
+  expect(String(series.term(2))).toBe('3*sin(2*x) + 2*cos(2*x)');
+  expect(String(series.an(2))).toBe('2');
+  expect(String(series.bn(2))).toBe('3');
+  expect(String(series.a0())).toBe('4');
+  expect(String(series.shiftx(1).scale(2).shift(-1).term(0))).toBe('7');
+  expect(series.shiftx(1).scale(2).term(1).equals(P('4*cos(x + 1) + 6*sin(x + 1)'))).toBe(true);
+  expect(series.withArgs(series.args).equals(series)).toBe(true);
+  expect(String(series)).toBe('FourierSeries(x, (x, -pi, pi), (4, SeqFormula(2*cos(n*x), (n, 1, oo)), SeqFormula(3*sin(n*x), (n, 1, oo))))');
+  expect(series.add(series.neg()).equals(0)).toBe(true);
+  const doubled = series.add(series);
+  expect(doubled instanceof sj.FourierSeries && doubled.term(1).equals(P('4*cos(x) + 6*sin(x)'))).toBe(true);
+  const computed = sj.fourierSeries(x, x);
+  const combined = computed.add(series);
+  expect(combined instanceof sj.FourierSeries && combined.term(1).equals(P('2*cos(x) + 5*sin(x)'))).toBe(true);
+  expect(String(computed)).toContain('FourierSeries(x, (x, -pi');
+});

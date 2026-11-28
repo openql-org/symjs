@@ -12,7 +12,7 @@ import { add, mul, pow, sub, sympify } from '../core/ops';
 import { and } from '../core/boolalg';
 import { piecewise } from '../core/logic';
 import { asIndependent } from '../core/methods';
-import { SeqFormula } from './sequences';
+import { SeqBase, SeqFormula } from './sequences';
 import { piecewiseFold, subs } from '../core/traverse';
 import { cos, fn, sin } from '../functions/elementary/elementary';
 import { integrate } from '../integrals/integrate';
@@ -21,6 +21,8 @@ import { str } from '../printing/str';
 import { at, cast } from '../core/guard';
 import { interval, type SetExpr } from '../sets/sets';
 import { SeriesBase } from './series_class';
+
+type FourierCoefficients = readonly [Expr, SeqBase, SeqBase];
 
 const isZeroExpr = (e: Expr): boolean => e instanceof Rational && e.isZero;
 
@@ -44,6 +46,7 @@ export class FourierSeries extends SeriesBase {
   /** The expression class name used when printing the series. */
   override readonly name = 'FourierSeries';
   private readonly L: Expr;
+  private readonly coefficients?: FourierCoefficients;
   /** The function whose coefficients are computed (fn itself unless transformed). */
   private readonly source: Expr;
   /** What x is replaced with in the terms (shiftx, scalex). */
@@ -59,7 +62,7 @@ export class FourierSeries extends SeriesBase {
    * @param x - Variable of the expansion.
    * @param a - Left endpoint of the period.
    * @param b - Right endpoint of the period.
-   * @param transform - Source function and the accumulated change of argument, scale and offset.
+   * @param options - Constant term and cosine and sine sequences for an explicit expansion, or the source and accumulated transformations of a computed series.
    */
   constructor(
     /**
@@ -78,14 +81,15 @@ export class FourierSeries extends SeriesBase {
     readonly a: Expr,
     /** The right endpoint of the Fourier interval. */
     readonly b: Expr,
-    transform?: { source: Expr; xmap: Expr; factor: Expr; offset: Expr },
+    options?: { coefficients?: FourierCoefficients; source?: Expr; xmap?: Expr; factor?: Expr; offset?: Expr },
   ) {
-    super(fn, x, a, b, transform?.source ?? fn, transform?.xmap ?? x, transform?.factor ?? S.One, transform?.offset ?? S.Zero);
+    super(fn, x, a, b, options?.source ?? fn, options?.xmap ?? x, options?.factor ?? S.One, options?.offset ?? S.Zero, ...(options?.coefficients ?? []));
+    this.coefficients = options?.coefficients;
     this.L = mul(sub(b, a), Rational.of(1n, 2n));
-    this.source = transform?.source ?? fn;
-    this.xmap = transform?.xmap ?? x;
-    this.termFactor = transform?.factor ?? S.One;
-    this.offset = transform?.offset ?? S.Zero;
+    this.source = options?.source ?? fn;
+    this.xmap = options?.xmap ?? x;
+    this.termFactor = options?.factor ?? S.One;
+    this.offset = options?.offset ?? S.Zero;
   }
   /**
    * Rebuilds this expression with the supplied operands.
@@ -96,6 +100,7 @@ export class FourierSeries extends SeriesBase {
   override withArgs(args: readonly Expr[]): Expr {
     return new FourierSeries(at(args, 0), cast(at(args, 1), Sym), at(args, 2), at(args, 3), {
       source: at(args, 4), xmap: at(args, 5), factor: at(args, 6), offset: at(args, 7),
+      ...(this.coefficients && { coefficients: [at(args, 8), cast(at(args, 9), SeqBase), cast(at(args, 10), SeqBase)] as const }),
     });
   }
   /**
@@ -105,19 +110,25 @@ export class FourierSeries extends SeriesBase {
    * @returns A plain-text representation.
    */
   override printStr(print: (e: Expr) => string): string {
+    return `FourierSeries(${print(this.fn)}, (${print(this.x)}, ${print(this.a)}, ${print(this.b)}), (${print(this.a0())}, ${print(this.#sequence(cos))}, ${print(this.#sequence(sin))}))`;
+  }
+
+  #sequence(trig: (e: Expr) => Expr): SeqBase {
+    if (this.coefficients) {
+      const seq = this.coefficients[trig === cos ? 1 : 2];
+      const shifted = this.xmap.equals(this.x) ? seq : cast(subs(seq, [[this.x, this.xmap]]), SeqBase);
+      return this.termFactor.equals(1) ? shifted : shifted.coeffMul(this.termFactor);
+    }
     const n = new Dummy('n');
     const [constant, dependent] = asIndependent(this.source, [this.x], { asAdd: false });
-    const sequence = (trig: (e: Expr) => Expr): Expr => {
-      const harmonic = trig(mul(n, S.Pi, this.x, pow(this.L, -1)));
-      let integral = piecewiseFold(integrate(mul(dependent, harmonic), this.x, [this.a, this.b]));
-      if (integral instanceof Piecewise) {
-        const finite = and(new Rel('Gt', n, S.NegativeInfinity), new Rel('Lt', n, S.Infinity));
-        integral = piecewise(...integral.pairs.map(([value, cond]) => [value, cond === S.true ? cond : and(finite, cond)] as const));
-      }
-      const term = mul(this.termFactor, constant, integral, trig(this.arg(n)), pow(this.L, -1));
-      return SeqFormula(term, [term.equals(0) ? new Dummy('k') : n, S.One, S.Infinity]);
-    };
-    return `FourierSeries(${print(this.fn)}, (${print(this.x)}, ${print(this.a)}, ${print(this.b)}), (${print(this.a0())}, ${print(sequence(cos))}, ${print(sequence(sin))}))`;
+    const harmonic = trig(mul(n, S.Pi, this.x, pow(this.L, -1)));
+    let integral = piecewiseFold(integrate(mul(dependent, harmonic), this.x, [this.a, this.b]));
+    if (integral instanceof Piecewise) {
+      const finite = and(new Rel('Gt', n, S.NegativeInfinity), new Rel('Lt', n, S.Infinity));
+      integral = piecewise(...integral.pairs.map(([value, cond]) => [value, cond === S.true ? cond : and(finite, cond)] as const));
+    }
+    const term = mul(this.termFactor, constant, integral, trig(this.arg(n)), pow(this.L, -1));
+    return SeqFormula(term, [term.equals(0) ? new Dummy('k') : n, S.One, S.Infinity]);
   }
   /**
    * Specifies the range over which the Fourier expansion repeats.
@@ -153,6 +164,14 @@ export class FourierSeries extends SeriesBase {
     if (!(other instanceof FourierSeries)) return super.add(other);
     if (!this.a.equals(other.a) || !this.b.equals(other.b)) throw new RangeError('Both series should have the same period');
     const rename = (e: Expr) => subs(e, [[other.x, this.x]]);
+    if (this.coefficients || other.coefficients) {
+      const fn = add(this.fn, rename(other.fn));
+      if (!fn.has(this.x)) return fn;
+      const combined = (trig: (e: Expr) => Expr) => this.#sequence(trig).add(rename(other.#sequence(trig)));
+      return new FourierSeries(fn, this.x, this.a, this.b, {
+        coefficients: [add(this.a0(), other.a0()), combined(cos), combined(sin)],
+      });
+    }
     if (!this.xmap.equals(rename(other.xmap))) return super.add(other);
     const source = add(mul(this.termFactor, this.source), rename(mul(other.termFactor, other.source)));
     const offset = add(this.offset, rename(other.offset));
@@ -209,8 +228,9 @@ export class FourierSeries extends SeriesBase {
     return mul(k, S.Pi, this.xmap, pow(this.L, -1));
   }
   private coefficient(k: ExprLike, trig: (e: Expr) => Expr): Expr {
+    if (this.coefficients) return mul(this.#sequence(trig).coeff(k), pow(trig(this.arg(k)), -1));
     const v = integrate(mul(this.source, trig(mul(k, S.Pi, this.x, pow(this.L, -1)))), this.x, [this.a, this.b]);
-    return simplify(mul(v, pow(this.L, -1)));
+    return mul(simplify(mul(v, pow(this.L, -1))), this.termFactor);
   }
   /**
    * Computes the contribution of the zero-frequency Fourier mode.
@@ -219,7 +239,7 @@ export class FourierSeries extends SeriesBase {
    * @see SymPy `sympy.series.fourier.FourierSeries.a0`
    */
   a0(): Expr {
-    const c = simplify(mul(integrate(this.source, this.x, [this.a, this.b]), Rational.of(1n, 2n), pow(this.L, -1)));
+    const c = this.coefficients?.[0] ?? simplify(mul(integrate(this.source, this.x, [this.a, this.b]), Rational.of(1n, 2n), pow(this.L, -1)));
     return add(mul(c, this.termFactor), this.offset);
   }
   /**
@@ -230,7 +250,7 @@ export class FourierSeries extends SeriesBase {
    * @see SymPy `sympy.series.fourier.FourierSeries.an`
    */
   an(k: ExprLike): Expr {
-    return mul(this.coefficient(k, cos), this.termFactor);
+    return this.coefficient(k, cos);
   }
   /**
    * Obtains the sine coefficient for a positive harmonic index.
@@ -240,11 +260,12 @@ export class FourierSeries extends SeriesBase {
    * @see SymPy `sympy.series.fourier.FourierSeries.bn`
    */
   bn(k: ExprLike): Expr {
-    return mul(this.coefficient(k, sin), this.termFactor);
+    return this.coefficient(k, sin);
   }
   /** The terms of order k (k = 0 is the constant term). */
   protected override evalTerm(k: Expr): Expr {
     if (isZeroExpr(k)) return this.a0();
+    if (this.coefficients) return add(this.#sequence(cos).coeff(k), this.#sequence(sin).coeff(k));
     return add(mul(this.an(k), cos(this.arg(k))), mul(this.bn(k), sin(this.arg(k))));
   }
   /**
@@ -272,6 +293,7 @@ export class FourierSeries extends SeriesBase {
   }
   private transformed(fnew: Expr, change: Partial<{ xmap: Expr; factor: Expr; offset: Expr }>): FourierSeries {
     return new FourierSeries(fnew, this.x, this.a, this.b, {
+      ...(this.coefficients && { coefficients: this.coefficients }),
       source: this.source,
       xmap: change.xmap ?? this.xmap,
       factor: change.factor ?? this.termFactor,
