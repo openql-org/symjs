@@ -178,7 +178,7 @@ def raises_call(node):
 
 # Python builtins applied to a measured value in an assertion (len(f(x)) == 2, str(f(x)) == '...'):
 # the case measures the inner call and the replay applies the same projection to its result.
-PROJECTIONS = {"len", "list", "tuple", "str", "repr"}
+PROJECTIONS = {"len", "list", "tuple", "str", "repr", "set"}
 
 
 def comprehension_projection(node):
@@ -205,15 +205,17 @@ def projection(node):
 
 
 def assignment_targets(node):
-    """Names bound by `name = <call>` or `a, b = <call>`, or None."""
-    if len(node.targets) != 1:
+    """A name or nested sequence of names bound by assignment, excluding starred targets."""
+    def target_names(target):
+        if isinstance(target, ast.Name):
+            return target.id
+        if isinstance(target, (ast.Tuple, ast.List)) and target.elts:
+            names = tuple(target_names(t) for t in target.elts)
+            if None not in names:
+                return names
         return None
-    target = node.targets[0]
-    if isinstance(target, ast.Name):
-        return target.id
-    if isinstance(target, (ast.Tuple, ast.List)) and target.elts and all(isinstance(t, ast.Name) for t in target.elts):
-        return tuple(t.id for t in target.elts)
-    return None
+
+    return target_names(node.targets[0]) if len(node.targets) == 1 else None
 
 
 def slice_call(node):
@@ -243,11 +245,22 @@ class Instrument(ast.NodeTransformer):
         self.owner = node.name
         self.asserted = {name for child in ast.walk(node) if isinstance(child, ast.Assert)
                          for name in asserted_names(child.test)}
+        # Follow local aliases back to the assignment that produced their value.
+        aliases = [(n.targets[0].id, n.value.id) for n in ast.walk(node)
+                   if isinstance(n, ast.Assign) and len(n.targets) == 1
+                   and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Name)]
+        while extra := {source for target, source in aliases if target in self.asserted} - self.asserted:
+            self.asserted.update(extra)
         self.generic_visit(node)
         self.owner, self.asserted = before, asserted
         return node
 
     def measured(self, node, site):
+        if isinstance(node, ast.NamedExpr):
+            value = self.measured(node.value, site)
+            if value is not None:
+                bound = call_hook("bind_result", site, ast.Constant(node.target.id), value)
+                return ast.copy_location(ast.NamedExpr(node.target, bound), node)
         if isinstance(node, ast.Call):
             if (isinstance(node.func, ast.Name) and node.func.id == "capture" and len(node.args) == 1
                     and isinstance(node.args[0], ast.Lambda)):
@@ -271,40 +284,83 @@ class Instrument(ast.NodeTransformer):
             return "__getitem__", node.value, [slice_call(node.slice)]
         return extract.synthetic_call(node)
 
+    @staticmethod
+    def assigned_call(label, value):
+        if isinstance(value.func, ast.Attribute):
+            prepared = call_hook("bind_method", label, value.func.value, ast.Constant(value.func.attr))
+        else:
+            prepared = call_hook("bind_function", label, value.func)
+        return ast.copy_location(ast.Call(prepared, value.args, value.keywords), value)
+
     def visit_Assign(self, node):
         names = None if raises_call(node.value) else assignment_targets(node)
         node = self.generic_visit(node)
         value = node.value
-        if names is None or not self.asserted.intersection([names] if isinstance(names, str) else names):
+        if names is None or not any(n.id in self.asserted for n in ast.walk(node.targets[0]) if isinstance(n, ast.Name)):
             return node
         label = ast.Constant(names)
+        if isinstance(names, str) and isinstance(value, ast.Name):
+            node.value = call_hook("bind_alias", label, ast.Constant(value.id), value)
+            return node
+        projected = projection(value)
+        if (isinstance(names, str) and projected and projected[0] in ("list", "tuple")
+                and isinstance(projected[1], ast.Call)):
+            builtin, inner = projected
+            node.value = call_hook("bind_collection", label, ast.Constant(builtin), value.func,
+                                   self.assigned_call(label, inner))
+            return node
         if isinstance(value, ast.Call):
-            if isinstance(value.func, ast.Attribute):
-                prepared = call_hook("bind_method", label, value.func.value, ast.Constant(value.func.attr))
-            else:
-                prepared = call_hook("bind_function", label, value.func)
-            node.value = ast.copy_location(ast.Call(prepared, value.args, value.keywords), value)
+            node.value = self.assigned_call(label, value)
             return node
         syn = self.synthetic(value)
         if syn is not None:
             name, receiver, args = syn
             node.value = ast.copy_location(call_hook("bind_synthetic", label, ast.Constant(name), receiver, *args), value)
+        else:
+            node.value = call_hook("unbind", label, value)
         return node
+
+    def observed(self, node, site):
+        if isinstance(node, ast.Name):
+            return call_hook("bound_result", site, ast.Constant(node.id), node)
+        return self.measured(node, site)
 
     def derived(self, lhs, site, op, rhs):
         """A check of a projected call or of a name bound to a measured call, or None."""
+        if isinstance(lhs, ast.Compare) and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In):
+            value, container = lhs.left, lhs.comparators[0]
+            if isinstance(container, (ast.List, ast.Tuple)) and isinstance(value, ast.Call):
+                tested = call_hook("text_membership", site, ast.Constant(False), self.measured(value, site), container)
+                return call_hook("check", site, ast.Constant(op), tested, rhs)
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                observed = self.observed(container, site)
+                if observed is not None:
+                    tested = call_hook("text_membership", site, ast.Constant(True), value, observed)
+                    return call_hook("check", site, ast.Constant(op), tested, rhs)
         projected = projection(lhs)
         builtin, inner = (None, lhs) if projected is None else projected
         builtin_node = ast.Constant(None) if builtin is None else ast.Name("str" if builtin == "str-items" else builtin, ast.Load())
-        if isinstance(inner, ast.Name):
-            return call_hook("check_bound", site, ast.Constant(op), ast.Constant(builtin), builtin_node,
-                             ast.Constant(inner.id), inner, rhs)
-        if builtin is None:
+        if builtin == "len" and (collection := projection(inner)) and collection[0] in ("list", "tuple"):
+            measured = self.observed(collection[1], site)
+            if measured is not None:
+                converted = call_hook("project_result", site, ast.Constant(collection[0]), inner.func, measured)
+                counted = call_hook("project_result", site, ast.Constant("len"), builtin_node, converted)
+                return call_hook("check", site, ast.Constant(op), counted, rhs)
+        if (isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name) and lhs.func.id == "isinstance"
+                and len(lhs.args) == 2 and not lhs.keywords and isinstance(lhs.args[1], (ast.Name, ast.Attribute))):
+            value, cls = lhs.args
+            observed = self.observed(value, site)
+            if observed is not None:
+                tested = call_hook("instance_result", site, lhs.func, observed, cls)
+                return call_hook("check", site, ast.Constant(op), tested, rhs)
+        if builtin is None and not isinstance(inner, ast.Name):
             return None
-        measured = self.measured(inner, site)
+        measured = self.observed(inner, site)
         if measured is None:
             return None
-        return call_hook("check_projection", site, ast.Constant(op), ast.Constant(builtin), builtin_node, measured, rhs)
+        if builtin:
+            measured = call_hook("project_result", site, ast.Constant(builtin), builtin_node, measured)
+        return call_hook("check", site, ast.Constant(op), measured, rhs)
 
     def split(self, node, tests):
         """Separate assertions, in order, for the given tests of one assert statement."""
@@ -357,21 +413,34 @@ class Instrument(ast.NodeTransformer):
         if derived is not None:
             node.test = ast.copy_location(derived, node.test)
             return node
-        if projection(lhs) is not None:
-            # str([...]), len(x.args[0]): the builtin applies to a value no measured call produced.
-            return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("non-call-expression"))), node), node]
-        measured = self.measured(lhs, site)
+        projected = projection(lhs)
+        measured = None if projected else self.measured(lhs, site)
         if measured is None:
-            return [ast.copy_location(ast.Expr(call_hook("omit", site, ast.Constant("non-call-expression"))), node), node]
+            if op == "==" and isinstance(lhs, (ast.Tuple, ast.List, ast.Constant)) and isinstance(rhs, ast.Call):
+                right = self.measured(rhs, site)
+                node.test = ast.copy_location(call_hook("check_reversed", site, lhs, right), node.test)
+                return node
+            form = type(lhs).__name__ if not projected else f"{projected[0]}:{type(projected[1]).__name__}"
+            if isinstance(lhs, ast.Attribute) and lhs.attr.startswith("_"):
+                form = "private-attribute"
+            omitted = call_hook("omit", site, ast.Constant("non-call-expression"), ast.Constant(form))
+            return [ast.copy_location(ast.Expr(omitted), node), node]
         node.test = ast.copy_location(call_hook("check", site, ast.Constant(op), measured, rhs), node.test)
         return node
+
+    def raised_expression(self, value, site):
+        projected = projection(value)
+        if projected and projected[0] in ("list", "tuple", "set") and isinstance(projected[1], ast.Call):
+            measured = self.measured(projected[1], site)
+            return call_hook("exhaust_for_raises", site, ast.Constant(projected[0]), value.func, measured)
+        return self.measured(value, site)
 
     def visit_Call(self, node):
         if not raises_call(node):
             return self.generic_visit(node)
         site = self.site(node)
         if len(node.args) == 2 and isinstance(node.args[1], ast.Lambda):
-            measured = self.measured(node.args[1].body, site)
+            measured = self.raised_expression(node.args[1].body, site)
             if measured is not None:
                 callback = ast.Lambda(node.args[1].args, measured)
                 return ast.copy_location(call_hook("raises_lambda", site, node.func, node.args[0], callback), node)
@@ -386,7 +455,7 @@ class Instrument(ast.NodeTransformer):
             # call in an arbitrary multi-statement suite is supposed to raise.
             statement = node.body[0] if len(node.body) == 1 else None
             value = statement.value if isinstance(statement, (ast.Expr, ast.Assign, ast.AnnAssign)) else None
-            measured = self.measured(value, site) if value is not None else None
+            measured = self.raised_expression(value, site) if value is not None else None
             if len(context.args) == 1 and measured is not None:
                 statement.value = measured
                 node.items[0].context_expr = call_hook("raises_context", site, context.func, context.args[0])
@@ -402,7 +471,7 @@ def public_names(module):
 
 def sympy_object(value):
     """A SymPy object, including one that subclasses a Python container (Cycle is a dict)."""
-    return extract.is_sympy_operand(value, []) or (
+    return isinstance(value, sympy.Basic) or extract.is_sympy_operand(value, []) or (
         not isinstance(value, type) and (type(value).__module__ or "").startswith("sympy."))
 
 
@@ -416,6 +485,77 @@ TEST_UTILITIES = {
     "all_close": "approximate structural comparison used by SymPy's tests (sympy.core.numbers.all_close)",
     "verify_numerically": "random numerical spot check used by SymPy's tests (sympy.core.random.verify_numerically)",
 }
+
+
+# Symbolic type queries implemented by the public isInstance matcher.
+INSTANCE_CLASSES = frozenset(getattr(sympy, n) for n in (
+    "Add", "Mul", "Pow", "Symbol", "Wild", "Dummy", "Number", "Integer", "Rational", "Float",
+    "NumberSymbol", "Function", "Derivative", "Atom", "Expr", "Basic", "Equality", "Unequality",
+    "LessThan", "GreaterThan", "StrictLessThan", "StrictGreaterThan"))
+
+
+def iterator_slot(function, args, kwargs):
+    """The iterable parameter of public functions that consume it as a sequence."""
+    if not ((args and isinstance(args[0], Iterator)) or any(isinstance(v, Iterator) for v in kwargs.values())):
+        return None
+    from sympy.crypto.crypto import check_and_join
+    from sympy.functions.combinatorial.numbers import nC, nD
+    from sympy.logic.algorithms.dpll import unit_propagate_int_repr
+    from sympy.matrices.common import MatrixOperations
+    method = getattr(function, "__func__", None)
+    if len(args) == 1 and method in (sympy.Basic.subs, sympy.MatrixBase.subs, MatrixOperations.subs):
+        keys = ()
+    elif method is sympy.Basic.fromiter.__func__ and function.__self__ is sympy.Tuple:
+        keys = ("args",)
+    elif function is nD:
+        keys = ("i", "m")
+    elif function is nC:
+        keys = ("n",)
+    elif function is sympy.Poly:
+        keys = ("rep",)
+    elif function is sympy.prod:
+        keys = ("a",)
+    elif function is check_and_join:
+        keys = ("phrase",)
+    elif function is unit_propagate_int_repr:
+        keys = ("clauses",)
+    else:
+        return None
+    if args and isinstance(args[0], Iterator):
+        return 0
+    return next((key for key in keys if isinstance(kwargs.get(key), Iterator)), None)
+
+
+def append_iterator_item(record, items, value):
+    """Serialize each yielded item before the producer can mutate it, sharing operand Dummy IDs."""
+    if len(items) >= extract.MAX_RANGE_ITEMS or contains_iterator(value):
+        return False
+    previous = extract.DUMMY_IDS
+    try:
+        extract.DUMMY_IDS = record["_dummyIds"]
+        if extract.tensor_state(value) or deprecated_matrix_input(value):
+            return False
+        tree = json_numbers(extract.ser(value))
+        items.append(tree)
+        if reason := custom_reason(tree):
+            record["exclusion"] = reason
+        return True
+    except (extract.Timeout, TestDeadline):
+        raise
+    except Exception:
+        return False
+    finally:
+        extract.DUMMY_IDS = previous
+
+
+def custom_reason(value):
+    if isinstance(value, dict):
+        if "unsupportedClass" in value:
+            return value["unsupportedClass"]
+        return next((reason for item in value.values() if (reason := custom_reason(item))), None)
+    if isinstance(value, list):
+        return next((reason for item in value if (reason := custom_reason(item))), None)
+    return None
 
 
 def contains_iterator(value):
@@ -459,7 +599,6 @@ def json_numbers(value):
 
 # str(x) and repr(x) are replayed by printing the result (str of a SymPy object is sstr, and so is
 # its repr, except for classes such as Permutation whose repr is their constructor call).
-REPLAY_PROJECTIONS = {"len", "list", "tuple", "str-items", "str", "repr"}
 # Builtin values whose str()/repr() the replay reproduces: containers print their items by repr.
 PRINTABLE_BUILTINS = (type(None), bool, int, float, str, list, tuple, dict, set, frozenset)
 
@@ -536,14 +675,6 @@ def fill_tables(record, tables):
     for i, rows in entries.items():
         args[i] = {"t": "JsTable", "entries": json_numbers(rows)}
     return {**record, "args": args}
-
-
-def project(projection, value):
-    if projection is None:
-        return value
-    if projection == "str-items":
-        return [str(item) for item in value]
-    return getattr(builtins, projection)(value)
 
 
 def held(value):
@@ -665,21 +796,24 @@ class Capture:
             # extract.ser materializes iterators. Before-call capture must never
             # consume the iterator the real test is about to pass to its API.
             if contains_iterator((receiver, args, kwargs)):
-                return {"reason": "stateful-iterator-input"}
+                detail = ("iterator-receiver" if isinstance(receiver, Iterator) else
+                          "builtin:" + name if getattr(function, "__module__", "") == "builtins" else
+                          "iterable-argument:" + name)
+                return {"reason": "stateful-iterator-input", "detail": detail}
             if deprecated_matrix_input((receiver, args, kwargs)):
                 return {"reason": "deprecated-api"}
             if name.startswith("."):
                 if name[1:].startswith("_") and name not in extract.OPERATOR_FNS:
                     return {"reason": "private-api"}
                 if not (extract.is_sympy_operand(receiver, args) or sympy_object(receiver)):
-                    return {"reason": "python-runtime-api"}
+                    return {"reason": "python-runtime-api", "detail": "receiver:" + type(receiver).__name__ + name}
             elif name in TEST_UTILITIES:
                 return {"reason": "test-utility"}
             elif name in TEST_PROPERTIES and ".tests." in (getattr(function, "__module__", "") or ""):
                 pass
             elif function is isinstance:
                 # Python type introspection of a result, not a mathematical API.
-                return {"reason": "python-runtime-api"}
+                return {"reason": "python-runtime-api", "detail": "type-introspection"}
             else:
                 module = getattr(function, "__module__", "") or ""
                 if (name.startswith("_") and module.startswith("sympy.") and ".tests." not in module
@@ -702,7 +836,7 @@ class Capture:
             if not name.startswith(".") and isinstance(owner, sympy.MatrixBase):
                 record["boundMatrix"] = extract.ser(owner)
             # a call made under `with evaluate(False)` builds its result unevaluated
-            if not sympy.core.parameters.global_parameters.evaluate and name in ("Max", "Min"):
+            if not sympy.core.parameters.global_parameters.evaluate and name in ("Max", "Min", ".__add__", ".__sub__"):
                 record["globalEvaluate"] = False
             if name in ("classof", "srepr"):
                 for arg, tree in zip(args, record["args"]):
@@ -761,14 +895,6 @@ class Capture:
             state = extract.tensor_state((receiver, args, kwargs))
             if state:
                 record["tensorData"] = state
-            def custom_reason(value):
-                if isinstance(value, dict):
-                    if "unsupportedClass" in value:
-                        return value["unsupportedClass"]
-                    return next((reason for item in value.values() if (reason := custom_reason(item))), None)
-                if isinstance(value, list):
-                    return next((reason for item in value if (reason := custom_reason(item))), None)
-                return None
             reason = custom_reason(record)
             if reason:
                 record["exclusion"] = reason
@@ -780,7 +906,7 @@ class Capture:
         except (extract.Timeout, TestDeadline):
             raise
         except extract.PythonRuntime:
-            return {"reason": "python-runtime-api"}
+            return {"reason": "python-runtime-api", "detail": "runtime-operand"}
         except extract.Unsupported as error:
             if str(error).startswith("Python test class "):
                 return {"reason": str(error)}
@@ -788,9 +914,58 @@ class Capture:
         except Exception:
             return {"reason": "serialization-error"}
 
+    def prepare(self, site, name, receiver, function, args, kwargs, tables=()):
+        """Observe a one-pass argument only as its documented consumer requests each item."""
+        serialized = [None if i in tables else a for i, a in enumerate(args)]
+        snapshot = lambda a, kw: self.snapshot(site, name, receiver, a, kw, function=function)
+        slot = iterator_slot(function, args, kwargs)
+        if slot is None:
+            return snapshot(serialized, kwargs), args, kwargs
+        kw = dict(kwargs)
+        if isinstance(slot, int):
+            source = serialized[slot]
+            serialized[slot] = []
+        else:
+            source = kw[slot]
+            kw[slot] = []
+        if type(source).__module__ not in ("builtins", "itertools"):
+            return snapshot(args, kwargs), args, kwargs
+        complete = snapshot(serialized, kw)
+        if "reason" in complete:
+            return complete, args, kwargs
+        record = {"reason": "stateful-iterator-input", "detail": "partially-consumed:" + name}
+        target = complete["args"][slot] if isinstance(slot, int) else complete["kwargs"][slot]
+
+        def observed():
+            mutable = []
+            for item in source:
+                if not append_iterator_item(complete, target["items"], item):
+                    record["detail"] = "unrecordable-item:" + name
+                    yield item
+                    for remaining in source:
+                        yield remaining
+                    return
+                if not isinstance(item, (sympy.Basic, int, float, complex, str, bytes, type(None))):
+                    mutable.append((item, target["items"][-1]))
+                yield item
+            for item, before in mutable:
+                after = []
+                if not append_iterator_item(complete, after, item) or after[0] != before:
+                    record["detail"] = "changed-iterator-item:" + name
+                    return
+            record.clear()
+            record.update(complete)
+
+        actual = list(args)
+        if isinstance(slot, int):
+            actual[slot] = observed()
+        else:
+            kw[slot] = observed()
+        return record, actual, kw
+
     def invoke(self, site, name, receiver, function, args, kwargs, *, attribute_read=False):
         args, tables = tabulated(args)
-        record = self.snapshot(site, name, receiver, [None if i in tables else a for i, a in enumerate(args)], kwargs, function=function)
+        record, args, kwargs = self.prepare(site, name, receiver, function, args, kwargs, tables)
         self.pending[site] = record
         try:
             result = function(*args, **kwargs)
@@ -909,7 +1084,33 @@ class Capture:
         self.events.append((site, case))
 
     def check(self, site, op, lhs, rhs):
-        return self.compare(site, op, self.pending.pop(site), None, None, lhs, rhs)
+        return self.compare(site, op, self.pending.pop(site), lhs, rhs)
+
+    def check_reversed(self, site, expected, actual):
+        result = expected == actual
+        record = self.pending.pop(site)
+        if not result:
+            self.omit(site, "reference-assertion-failed")
+        else:
+            self.finish(site, record, "==", expected)
+        return result
+
+    def exhaust_for_raises(self, site, kind, builtin, value):
+        try:
+            return builtin(value)
+        except (extract.Timeout, TestDeadline):
+            raise
+        except BaseException as error:
+            record = self.pending.pop(site)
+            expected = self.exceptions[site]
+            if not isinstance(error, expected):
+                self.omit(site, "reference-exception")
+            elif builtin is not getattr(builtins, kind) or not inspect.isgenerator(value):
+                self.omit(site, "python-runtime-api", "collection-conversion")
+            else:
+                self.finish(site, {**record, "post": kind}, "is", None,
+                            raises=(type(error) if isinstance(expected, tuple) else expected).__name__)
+            raise
 
     @contextlib.contextmanager
     def raises_context(self, site, raises, exception):
@@ -933,26 +1134,89 @@ class Capture:
                 self.pending.pop(site)
                 self.omit(site, "reference-did-not-raise")
 
-    def bind(self, names, record, value):
-        """Remember which measured call produced the value of each assigned name.
-
-        Values are held weakly where possible: a test may check that its value is collected.
-        """
+    def bind(self, names, record, value, path=()):
+        """Remember which call and unpacking indices produced each assigned name."""
         if isinstance(names, str):
-            self.bindings[names] = (record, None, held(value), fingerprint(value))
+            index = path[0] if len(path) == 1 else list(path) if path else None
+            self.bindings[names] = (record, index, held(value), fingerprint(value))
             return value
-        items = tuple(value) if isinstance(value, Iterator) else value
+        if path and type(value) not in (list, tuple):
+            # Nested unpacking can run user code that reads an earlier assignment.
+            self.unbind(names, value)
+            return value
+        items = tuple(itertools.islice(value, len(names) + 1)) if isinstance(value, Iterator) else value
         try:
             values = list(items)
         except TypeError:
             return items
         if len(values) == len(names):
-            for index, (name, item) in enumerate(zip(names, values)):
-                self.bindings[name] = (record, index, held(item), fingerprint(item))
+            for i, (name, item) in enumerate(zip(names, values)):
+                self.bind(name, record, item, (*path, i))
         return items
 
+    def binding_record(self, name, value):
+        binding = self.bindings.get(name)
+        if binding is None:
+            return {"reason": "non-call-expression", "detail": "unbound-name"}
+        record, index, previous, signature = binding
+        if previous() is not value:
+            return {"reason": "non-call-expression", "detail": "reassigned-name"}
+        if signature is None or fingerprint(value) != signature:
+            return {"reason": "non-call-expression", "detail": "changed-value"}
+        return {**record, "pick": index} if index is not None and "reason" not in record else record
+
+    def unbind(self, names, value):
+        if isinstance(names, str):
+            self.bindings.pop(names, None)
+        else:
+            for name in names:
+                self.unbind(name, value)
+        return value
+
+    def bind_result(self, site, name, value):
+        return self.bind(name, self.pending[site], value)
+
+    def bind_alias(self, target, source, value):
+        return self.bind(target, self.binding_record(source, value), value)
+
+    def bind_collection(self, name, kind, builtin, value):
+        record = self.binding_record(name, value)
+        result = builtin(value)
+        if builtin is not getattr(builtins, kind) or record.get("post"):
+            record = {"reason": "non-call-expression", "detail": "unsupported-projection"}
+        elif "reason" not in record:
+            record = {**record, "post": kind}
+        return self.bind(name, record, result)
+
+    def bound_result(self, site, name, value):
+        record = self.binding_record(name, value)
+        if isinstance(value, Iterator) and not (
+                inspect.isgenerator(value) and inspect.getgeneratorstate(value) == inspect.GEN_CREATED):
+            record = {"reason": "stateful-iterator-input", "detail": "iterator-position"}
+        self.pending[site] = record
+        return value
+
+    def text_membership(self, site, contains, value, container):
+        record = self.pending[site]
+        if ("reason" not in record and "post" not in record and type(value) is str
+                and (type(container) is str if contains else all(type(s) is str for s in container))):
+            self.pending[site] = {**record, "post": "contains-text" if contains else "one-of-text",
+                                  "textOperands": [value] if contains else list(container)}
+            return value in container
+        return self.synthetic(site, "__contains__", container, value)
+
+    def instance_result(self, site, builtin, value, cls):
+        result = builtin(value, cls)
+        record = self.pending[site]
+        if (builtin is isinstance and isinstance(value, sympy.Basic) and isinstance(cls, type)
+                and cls in INSTANCE_CLASSES and "reason" not in record and "post" not in record):
+            self.pending[site] = {**record, "post": "isinstance:" + cls.__name__}
+        else:
+            self.pending[site] = {"reason": "python-runtime-api", "detail": "type-introspection"}
+        return result
+
     def bound_call(self, names, name, receiver, function, args, kwargs):
-        record = self.snapshot(None, name, receiver, args, kwargs, function=function)
+        record, args, kwargs = self.prepare(None, name, receiver, function, args, kwargs)
         return self.bind(names, record, function(*args, **kwargs))
 
     def bind_function(self, names, function):
@@ -974,48 +1238,49 @@ class Capture:
         function = (lambda *a: OPS[name](receiver, *a)) if name in OPS else (lambda: getattr(receiver, name))
         return self.bound_call(names, "." + name, receiver, function, args, {})
 
-    def compare(self, site, op, record, builtin, projection, value, rhs):
-        """Evaluate the (projected) assertion like Python and record it as a case of the measured call."""
-        projected = project(projection, value)
+    def project_result(self, site, projection, builtin, value):
+        record = self.pending[site]
+        expected_builtin = getattr(builtins, "str" if projection == "str-items" else projection)
+        result = [builtin(item) for item in value] if projection == "str-items" else builtin(value)
+        if builtin is not expected_builtin:
+            record = {"reason": "non-call-expression", "detail": "shadowed-builtin"}
+        elif (record.get("reason") == "non-call-expression" and projection == "str"
+                and isinstance(value, sympy.Basic) and type(value).__str__ is sympy.Basic.__str__):
+            record = self.snapshot(site, "sstr", None, [value], {}, function=sympy.sstr)
+        elif "reason" not in record:
+            if record.get("post"):
+                if projection == "len" and record["post"] in ("list", "tuple"):
+                    record = {**record, "post": "iterated-length"}
+                else:
+                    record = {"reason": "non-call-expression", "detail": "composed-projection"}
+            elif projection in ("str", "repr") and python_representation(value):
+                record = {"reason": "python-object-representation"}
+            else:
+                record = {**record, "post": projection}
+                if projection in ("str", "repr") and (brackets := bracket_kinds(value)):
+                    record["brackets"] = brackets
+        self.pending[site] = record
+        return result
+
+    def compare(self, site, op, record, projected, rhs):
         result = OPERATORS[op](projected, rhs)
-        if builtin is not None and builtin is not getattr(builtins, "str" if projection == "str-items" else projection):
-            self.omit(site, "non-call-expression")
-        elif not result:
+        if not result:
             self.omit(site, "reference-assertion-failed")
         elif "reason" in record:
             self.omit(site, record["reason"], record.get("detail"))
         elif op in ("truthy", "falsy") and not (projected is None or isinstance(projected, (bool, sympy.logic.boolalg.BooleanAtom))):
-            self.omit(site, "python-runtime-api" if default_truth(projected) else "non-boolean-assertion")
+            if default_truth(projected):
+                self.omit(site, "python-runtime-api", "default-object-truth")
+            else:
+                self.omit(site, "non-boolean-assertion")
         elif op == "is" and isinstance(type(rhs), sympy.core.singleton.Singleton):
             # x is S.NaN: SymPy's singletons are unique, so identity is equality
             self.finish(site, record, "==", rhs)
         elif op == "is" and not (isinstance(rhs, type) or any(rhs is v for v in (True, False, None))):
             self.omit(site, "unsupported-assertion", "is:" + type(rhs).__name__)
-        elif projection in ("str", "repr") and python_representation(value):
-            self.omit(site, "python-object-representation")
-        elif projection in ("str", "repr"):
-            brackets = bracket_kinds(value)
-            self.finish(site, {**record, "post": projection, **({"brackets": brackets} if brackets else {})}, op, rhs)
         else:
-            # an undecided query (None) asserted false is recorded as None
-            self.finish(site, {**record, "post": projection} if projection in REPLAY_PROJECTIONS else record,
-                        op, None if op == "falsy" and projected is None else rhs)
+            self.finish(site, record, op, None if op == "falsy" and projected is None else rhs)
         return result
-
-    def check_projection(self, site, op, projection, builtin, value, rhs):
-        return self.compare(site, op, self.pending.pop(site), builtin, projection, value, rhs)
-
-    def check_bound(self, site, op, projection, builtin, name, value, rhs):
-        binding = self.bindings.get(name)
-        if binding is None or binding[2]() is not value or binding[3] is None or fingerprint(value) != binding[3]:
-            # Not produced by a measured call (or changed since): only Python evaluates it.
-            result = OPERATORS[op](project(projection, value), rhs)
-            self.omit(site, "non-call-expression")
-            return result
-        record, index, _, _ = binding
-        if index is not None and "reason" not in record:
-            record = {**record, "pick": index}
-        return self.compare(site, op, record, builtin, projection, value, rhs)
 
     def unmeasured_raises(self, site, raises, *args):
         self.omit(site, "unsupported-raises")
@@ -1247,9 +1512,13 @@ def corpus_from_events(events, tests, source_sites, categories=None, source_line
         os_ = [c for c in omitted if category is None or c["category"] == category]
         # Records retained from an audit file carry the multiplicity of identical omissions.
         reasons = Counter()
+        details = defaultdict(Counter)
         for c in os_:
+            if "detail" in c:
+                details[c["reason"]][c["detail"]] += c.get("count", 1)
             reasons[c["reason"]] += c.get("count", 1)
-        return {"examined": len(cs) + sum(reasons.values()), "cases": len(cs), "reasons": dict(sorted(reasons.items()))}
+        return {"examined": len(cs) + sum(reasons.values()), "cases": len(cs), "reasons": dict(sorted(reasons.items())),
+                "details": {k: dict(sorted(v.items())) for k, v in sorted(details.items())}}
     return {"sympy": sympy.__version__, "cases": cases,
             "extraction": {**audit(), "sourceSites": source_sites,
                            **({} if source_lines is None else {"sourceLines": source_lines}),
