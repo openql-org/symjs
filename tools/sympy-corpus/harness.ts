@@ -4075,7 +4075,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     return sj.rcall(asExpr(lambdaAsNode(self)), ...args.map(asExpr));
   },
-  '.fromiter': (args, kw) => (noKw(kw), new JsTuple((args[0] as JsTuple).items)),
+  '.fromiter': (args, kw) => (noKw(kw), sj.Tuple(...resultItems(args[0], 'fromiter').map(expressionContainer))),
   Xor: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'evaluate') throw new Unsupported(`kwargs ${k}`);
     return sj.Xor(...args.map(asExpr));
@@ -4995,6 +4995,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     }
     if (self instanceof sj.Poly && args.length === 2) return self.subs(asExpr(args[0]), asExpr(args[1]));
     if (self instanceof Matrix) {
+      if (args.length === 1 && args[0] instanceof JsTuple) return self.map(entry => subsArgs(entry, args));
       if (args.length !== 2) throw new Unsupported('Matrix.subs');
       return self.subs(asExpr(args[0]), asExpr(args[1]));
     }
@@ -6324,10 +6325,12 @@ export interface Case {
   args?: Tree[];
   kwargs?: Record<string, Tree>;
   self?: Tree;
-  /** Component displayed after unpacking the call's result into named targets. */
-  pick?: number;
-  /** Python builtin applied to the result before comparison: len(...), list(...), tuple(...), [str(r) for r in ...], str(...), repr(...). */
-  post?: 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
+  /** Index or nested index path selected by unpacking a call result into named targets. */
+  pick?: number | number[];
+  /** Collection, printing, membership or symbolic type projection applied to the public call result. */
+  post?: 'contains-text' | 'one-of-text' | 'set' | 'iterated-length' | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
+  /** Strings supplied by the assertion for a substring or alternative-output check. */
+  textOperands?: readonly string[];
   /** For str()/repr(): the Python lists ('l') and tuples ('t') of the result in preorder (JS arrays are either). */
   brackets?: string;
   unsupportedArg?: string;
@@ -6649,7 +6652,7 @@ for (const name of Object.keys(sj.Q)) {
 /** Categories whose integer arguments are JS numbers (indices, sizes, sequences). */
 const NUMERIC_CATEGORIES = new Set(['combinatorics', 'utilities', 'tensor', 'discrete', 'geometry', 'crypto', 'liealgebras']);
 /** Functions of other categories whose integer arguments are JS numbers (variable numbers of the integer representation of clauses). */
-const NUMERIC_FUNCTIONS = new Set(['jacobi_poly', 'gegenbauer_poly', 'chebyshevt_poly', 'chebyshevu_poly', 'hermite_poly', 'hermite_prob_poly', 'legendre_poly', 'laguerre_poly', 'bernoulli_poly', 'bernoulli_c_poly', 'genocchi_poly', 'euler_poly', 'andre_poly', '.dup_zz_cyclotomic_poly', 'cyclotomic_poly', 'swinnerton_dyer_poly', 'symmetric_poly', 'interpolating_poly', 'dmp_alg_inject', 'solve_de', 'hyper_algorithm', 'bool_maxterm', 'bool_minterm', 'bool_monomial', 'unit_propagate_int_repr', '.reorder_limit', '.__pow__', 'ImmutableMatrix', 'ImmutableDenseMatrix', 'gauss_legendre', 'gauss_laguerre', 'gauss_hermite', 'gauss_gen_laguerre', 'gauss_jacobi', 'gauss_chebyshev_t', 'gauss_chebyshev_u', 'gauss_lobatto']);
+const NUMERIC_FUNCTIONS = new Set(['itermonomials', 'multiset_permutations', 'multiset_combinations', 'multiset_partitions', 'partitions', 'jacobi_poly', 'gegenbauer_poly', 'chebyshevt_poly', 'chebyshevu_poly', 'hermite_poly', 'hermite_prob_poly', 'legendre_poly', 'laguerre_poly', 'bernoulli_poly', 'bernoulli_c_poly', 'genocchi_poly', 'euler_poly', 'andre_poly', '.dup_zz_cyclotomic_poly', 'cyclotomic_poly', 'swinnerton_dyer_poly', 'symmetric_poly', 'interpolating_poly', 'dmp_alg_inject', 'solve_de', 'hyper_algorithm', 'bool_maxterm', 'bool_minterm', 'bool_monomial', 'unit_propagate_int_repr', '.reorder_limit', '.__pow__', 'ImmutableMatrix', 'ImmutableDenseMatrix', 'gauss_legendre', 'gauss_laguerre', 'gauss_hermite', 'gauss_gen_laguerre', 'gauss_jacobi', 'gauss_chebyshev_t', 'gauss_chebyshev_u', 'gauss_lobatto']);
 /** Python operators recorded as their special methods (the number-field doctests), and the methods that implement them. */
 /** A value that symjs arithmetic accepts directly (an expression or a JS number). */
 const isScalar = (v: unknown): v is ExprLike => v instanceof Expr || typeof v === 'number' || typeof v === 'bigint';
@@ -7142,7 +7145,7 @@ function fromPolyAdapter(args: unknown[], kw: Record<string, unknown>, self?: un
   });
 }
 
-function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Sym[]): Expr {
+function denseFractionExpr(fraction: sj.DMF | sj.FracElement, symbols: readonly Expr[]): Expr {
   if (fraction instanceof sj.DMF) return sj.subs(fraction.toSympy(), [[fraction.field.ring.gen, symbols[0]!]]);
   return sj.mul(fraction.numer.asExpr(...symbols), sj.pow(fraction.denom.asExpr(...symbols), -1));
 }
@@ -7207,6 +7210,16 @@ function rischAdapter(c: Case): Adapter | undefined {
 
 /** Python receiver protocols whose public TypeScript representation has a different shape. */
 function serializedReceiverAdapter(c: Case): Adapter | undefined {
+  if (c.self?.t === 'PermutationGroup' && c.fn === '.generate' && (c.kwargs?.['af'] !== undefined || c.args?.length === 2)) {
+    return function* (args, kw, group) {
+      const method = args[0] ?? kw['method'] ?? 'coset';
+      const arrayForm = args[1] ?? kw['af'];
+      if (!(group instanceof sj.PermutationGroup) || (method !== 'coset' && method !== 'dimino') || typeof arrayForm !== 'boolean') {
+        throw new Unsupported('PermutationGroup.generate arguments');
+      }
+      for (const permutation of group.generate(method)) yield arrayForm ? permutation.arrayForm : permutation;
+    };
+  }
   if (c.self?.t === 'Domain' && c.args?.[0]?.t === 'DMF' && ['.is_unit', '.revert', '.exquo'].includes(c.fn)) return ([value, divisor], _kw, receiver) => {
     const ring = toJs(receiver, false) as sj.PolynomialRingBase;
     const expr = denseFractionExpr(value as sj.DMF | sj.FracElement, ring.symbols);
@@ -8446,7 +8459,7 @@ function diophantineStateAdapter(c: Case): Adapter | undefined {
 
 export function runCase(recorded: Case, observe?: (event: CaseObservation) => void): Outcome {
   // a call recorded under `with evaluate(False)` is replayed with evaluate=False
-  const c: Case = recorded.globalEvaluate === false && recorded.kwargs?.['evaluate'] === undefined
+  const c: Case = recorded.globalEvaluate === false && ['Max', 'Min'].includes(recorded.fn) && recorded.kwargs?.['evaluate'] === undefined
     ? { ...recorded, kwargs: { ...recorded.kwargs, evaluate: { t: 'Js', v: false } } } : recorded;
   const replay = () => asDoctest(c, () => c.category === 'printing' ? withPrintingContext(c, () => runCase0(c, observe)) : runCase0(c, observe));
   const parentRules = tensorRuleRestorations;
@@ -8471,8 +8484,9 @@ function isIterableResult(value: unknown): value is Iterable<unknown> {
     && Symbol.iterator in value && typeof value[Symbol.iterator] === 'function');
 }
 
-/** Replay Python's flat unpacking without indexing formatted output. */
-function pickResult(value: unknown, index: number): unknown {
+/** Select an unpacked component of the public result using the recorded index path. */
+function pickResult(value: unknown, index: number | number[]): unknown {
+  if (Array.isArray(index)) return index.reduce<unknown>((part, position) => pickResult(part, position), value);
   if (!Number.isSafeInteger(index) || index < 0) throw new RangeError(`pick ${index}: expected a nonnegative integer index`);
   if (value instanceof JsTuple || value instanceof JsList || Array.isArray(value)) {
     const items = Array.isArray(value) ? value : value.items;
@@ -8497,7 +8511,10 @@ function resultItems(value: unknown, post: string): readonly unknown[] {
   if (value instanceof sj.DDM) return value.toList();
   if (value instanceof sj.MatrixExpr) return value.asExplicit().data;
   if (value instanceof JsTuple || value instanceof JsList) return value.items;
-  if (isIterableResult(value) && typeof value !== 'string') return [...value];
+  if (value instanceof JsSet || value instanceof JsFrozenSet) return value.items;
+  if (value instanceof JsDict) return value.entries.map(([key]) => key);
+  if (value instanceof Map) return [...value.keys()];
+  if (isIterableResult(value)) return [...value];
   throw new TypeError(`${post}: call result is not iterable`);
 }
 
@@ -8526,7 +8543,7 @@ function withBrackets(value: unknown, kinds: string): unknown {
   return walk(value);
 }
 
-function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets = ''): unknown {
+function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets = '', textOperands?: readonly string[]): unknown {
   // Python's str() and repr() of a SymPy object are its sstr form, printed by symjs's str printer;
   // inside containers (and for repr) items print by repr: quoted strings, Permutation(1, 2), ...
   if ((post === 'str' || post === 'repr') && value instanceof sj.DifferentialExtension) {
@@ -8544,6 +8561,15 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
   }
   if (post === 'str') return typeof value === 'string' ? value : fmt(withBrackets(value, brackets));
   if (post === 'repr') return fmtItem(withBrackets(value, brackets));
+  if (post === 'contains-text' || post === 'one-of-text') {
+    if (typeof value !== 'string' || textOperands === undefined) throw new TypeError('text membership requires strings');
+    return post === 'one-of-text' ? textOperands.includes(value) : value.includes(definedOr(textOperands[0], 'substring'));
+  }
+  if (post.startsWith('isinstance:')) {
+    if (!(value instanceof Expr)) throw new Unsupported('symbolic type query requires an expression');
+    return sj.isInstance(value, post.slice('isinstance:'.length));
+  }
+  if (post === 'iterated-length') return resultItems(value, post).length;
   if (post === 'len') {
     if (value instanceof sj.Dict) return value.size;
     if (value instanceof sj.NumberFieldModuleElement) return value.n;
@@ -8560,6 +8586,11 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return resultItems(value, post).length;
   }
   const items = resultItems(value, post);
+  if (post === 'set') {
+    const unique: unknown[] = [];
+    for (const item of items) if (!unique.some(other => pyEquals(item, other))) unique.push(item);
+    return new JsSet(unique);
+  }
   if (post === 'list' && value instanceof sj.ModuleElement) return new JsList(items.map((e) => new JsModuleCoefficient(e as Expr, value.module)));
   if (post === 'list') return new JsList(items.map(fromJs));
   if (post === 'tuple') return new JsTuple(items.map(fromJs));
@@ -8573,7 +8604,7 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     try {
       const result = port();
       const picked = c.pick === undefined ? result : pickResult(result, c.pick);
-      const v = fromJs(c.post === undefined ? picked : projectResult(picked, c.post, c.brackets));
+      const v = fromJs(c.post === undefined ? picked : projectResult(picked, c.post, c.brackets, c.textOperands));
       if (c.post === 'str' || c.post === 'repr') return v === c.expected ? { status: 'pass' } : { status: 'fail', got: String(v) };
       return (c.text ? textMatches(v, c) : matches(v, c.expected)) ? { status: 'pass' } : { status: 'fail', got: typeof v === 'string' ? v : fmt(v) };
     } catch (e) {
@@ -8678,7 +8709,10 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
     }
     // The entire expression in this assertion is constructed inside SymPy's evaluate(False) context.
     if (c.module === 'sympy.printing.tests.test_str' && 'line' in c && c.line === 298 && c.fn === 'Mul') kwargs['evaluate'] = false;
-    const call = (a: Adapter): unknown => (c.assume ? sj.assuming(c.assume.map((t) => deserialize(t) as Expr), () => a(args, kwargs, self)) : a(args, kwargs, self));
+    const call = (a: Adapter): unknown => {
+      const invoke = () => c.globalEvaluate === false ? sj.evaluate(false, () => a(args, kwargs, self)) : a(args, kwargs, self);
+      return c.assume ? sj.assuming(c.assume.map((t) => deserialize(t) as Expr), invoke) : invoke();
+    };
     if (c.fn === 'comp' && c.args?.[1]?.t === 'Float' && c.args[1]['py'] === true && args[1] instanceof sj.Float) args[1] = args[1].value;
     let v: unknown;
     // matrix expressions (MatMul, Trace, BlockMatrix, ...) use their own methods and constructors
@@ -8716,14 +8750,14 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
         throw fallbackError;
       }
     }
-    if (c.tensorData && v instanceof sj.TensExpr && ['list', 'tuple', 'str-items'].includes(c.post ?? '')) {
+    if (c.tensorData && v instanceof sj.TensExpr && ['list', 'tuple', 'str-items', 'iterated-length', 'set'].includes(c.post ?? '')) {
       const replacements = tensorReplacements(c.tensorData);
       const data = v.replaceWithArrays(replacements);
       if (!(data instanceof sj.NDimArray)) throw new TypeError('scalar tensor data is not iterable');
       v = new JsList([...data]);
     }
     if (c.pick !== undefined) v = pickResult(v, c.pick);
-    if (c.post !== undefined) v = projectResult(v, c.post, c.brackets);
+    if (c.post !== undefined) v = projectResult(v, c.post, c.brackets, c.textOperands);
     if (c.pyFormat !== undefined) v = pyNumberFormat(c.pyFormat, v);
     observe?.({ value: v });
     if ((c.text || c.post === 'str' || c.post === 'repr') && typeof v === 'string' && matchesSympyErratum(c, v)) return { status: 'equivalent', got: v };

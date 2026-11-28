@@ -373,12 +373,12 @@ def test_print():
         self.assertEqual(cases[0]['test'], '_test_disabled')
         self.assertEqual([(c['fn'], c.get('pick'), c.get('post')) for c in cases[1:]], [
             ('div', 0, None), ('.all_coeffs', None, 'str-items'), ('Tuple', None, 'len'), ('Tuple', None, 'list'),
-            ('Integer', None, 'str'), ('Integer', None, 'repr'), ('Integer', None, None), ('Integer', None, None),
+            ('Integer', None, 'str'), ('Integer', None, 'repr'), ('expand', None, None), ('Integer', None, None), ('Integer', None, None),
             ('Integer', None, None), ('Integer', None, None), ('.__getitem__', None, None), ('.__call__', None, None)])
         self.assertEqual(cases[2]['expected'], "['1']")
         self.assertTrue(cases[5]['text'])
         self.assertEqual(cases[-2]['args'][0]['t'], 'Slice')
-        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 3, 'python-runtime-api': 4})
+        self.assertEqual(corpus['extraction']['reasons'], {'non-call-expression': 2, 'python-runtime-api': 4})
 
     def test_str_and_repr_are_replayed_as_printed_text(self):
         corpus = self.extract('''
@@ -493,9 +493,195 @@ def test_print():
                 assert Tuple.fromiter(x for x in range(3)) == Tuple(0, 1, 2)
                 x, y = symbols('x y')
                 assert x.subs(reversed([(x, y)])) == y
+                matrix = Matrix([x, y]).subs(zip((x, y), (1, 2)))
+                assert matrix == Matrix([1, 2])
         ''')
         self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
-        self.assertEqual(corpus['extraction']['reasons'], {'stateful-iterator-input': 2})
+        self.assertEqual(corpus['extraction']['reasons'], {})
+        fromiter, subs, matrix = corpus['cases']
+        self.assertEqual((matrix['fn'], matrix['self']['t']), ('.subs', 'Matrix'))
+        self.assertEqual(len(matrix['args'][0]['items']), 2)
+        self.assertEqual((fromiter['fn'], subs['fn']), ('.fromiter', '.subs'))
+        self.assertEqual([x['p'] for x in fromiter['args'][0]['items']], ['0', '1', '2'])
+        self.assertTrue(subs['args'][0]['list'])
+        self.assertEqual([x['name'] for x in subs['args'][0]['items'][0]['items']], ['x', 'y'])
+
+    def test_iterators_are_observed_once_at_their_current_position(self):
+        corpus = self.extract('''
+            from itertools import count
+            from sympy.functions.combinatorial.numbers import nD
+            def test_inputs():
+                visits = []
+                def items():
+                    for i in range(4):
+                        visits.append(i)
+                        yield i
+                it = items()
+                next(it)
+                alias = Tuple.fromiter(it)
+                assert alias == Tuple(1, 2, 3)
+                assert visits == [0, 1, 2, 3]
+                assert nD(m=(i for i in range(4))) == 3
+                never = count()
+                assert next(never) == 0
+                assert next(never) == 1
+        ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+        observed, count = corpus['cases']
+        self.assertEqual([x['p'] for x in observed['args'][0]['items']], ['1', '2', '3'])
+        self.assertEqual([x['p'] for x in count['kwargs']['m']['items']], ['0', '1', '2', '3'])
+        self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'], {'builtin:next': 2})
+
+    def test_public_call_projections_and_local_bindings(self):
+        corpus = self.extract('''
+            def test_projections():
+                source = divisors(12, generator=True)
+                assert len(list(source)) == 6
+                values = list(divisors(10, generator=True))
+                intermediate = values
+                saved = intermediate
+                assert len(saved) == 4
+                assert saved == [1, 2, 5, 10]
+                values.pop()
+                assert saved == [1, 2, 5]
+                assert set(divisors(9, generator=True)) == {1, 3, 9}
+                x = Symbol('x')
+                assert isinstance(expand((x + 1)**2), Add)
+                assert not isinstance(x, Integer)
+                assert isinstance(x.name, str)
+                assert str(pi) == 'pi'
+                assert (1, 2) == Tuple(1, 2)
+                def f():
+                    return 1
+                assert f() == 1
+        ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+        self.assertEqual([(c['fn'], c.get('post')) for c in corpus['cases']], [
+            ('divisors', 'iterated-length'), ('divisors', 'iterated-length'), ('divisors', 'list'),
+            ('divisors', 'set'), ('expand', 'isinstance:Add'), ('Symbol', 'isinstance:Integer'),
+            ('sstr', None), ('Tuple', None)])
+        self.assertEqual(corpus['extraction']['details']['non-call-expression'], {'changed-value': 1})
+        self.assertEqual(corpus['extraction']['details']['python-runtime-api'], {'type-introspection': 1})
+
+    def test_membership_of_public_printer_output(self):
+        corpus = self.extract('''
+            def test_text():
+                x = Symbol("x")
+                assert latex(x) in ["x", "X"]
+                rendered = sstr(x + 1)
+                assert "x" in rendered
+                assert "y" not in rendered
+                assert Integer(1) in [0, 1]
+        ''')
+        choices, substring, missing, ordinary = corpus['cases']
+        self.assertEqual((choices['fn'], choices['post'], choices['textOperands']), ('latex', 'one-of-text', ['x', 'X']))
+        self.assertEqual((substring['fn'], substring['post'], substring['textOperands']), ('sstr', 'contains-text', ['x']))
+        self.assertEqual((missing['op'], missing['textOperands']), ('falsy', ['y']))
+        self.assertEqual(ordinary['fn'], '.__contains__')
+
+    def test_nested_unpacking_records_each_component_path(self):
+        corpus = self.extract('''
+            def test_nested():
+                replacements, (expr,) = cse([42])
+                assert len(replacements) == 0
+                saved = expr
+                assert saved == 42
+        ''')
+        self.assertEqual([(c['fn'], c['pick'], c.get('post')) for c in corpus['cases']],
+                         [('cse', 0, 'len'), ('cse', [1, 0], None)])
+
+    def test_assignment_expression_preserves_producer_and_reassignment(self):
+        corpus = self.extract('''
+            def test_walrus():
+                assert (pair := Tuple(1, 2)) == (1, 2)
+                assert len(pair) == 2
+                n = len(pair)
+                n = 2
+                assert n == 2
+        ''')
+        self.assertEqual([(c['fn'], c.get('post')) for c in corpus['cases']], [('Tuple', None), ('Tuple', 'len')])
+        self.assertEqual(corpus['extraction']['details'], {'non-call-expression': {'unbound-name': 1}})
+
+    def test_iterators_yielding_mutable_or_nested_iterators(self):
+        corpus = self.extract('''
+            def test_mutated():
+                x = Symbol('x')
+                def replacements():
+                    item = [x, 1]
+                    yield item
+                    item[1] = 2
+                    yield item
+                assert x.subs(replacements()) == 1
+                child = iter([2])
+                assert next(iter([child])) is child
+                assert next(child) == 2
+        ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+        self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'],
+                         {'changed-iterator-item:.subs': 1, 'builtin:next': 2})
+
+    def test_projection_evaluation_order_and_shadowing(self):
+        corpus = self.extract('''
+            def test_shadowed():
+                def list(value):
+                    return 7
+                assert list(Tuple(1, 2)) == 7
+            def test_order():
+                it = divisors(6, generator=True)
+                assert len(list(it)) == 4 + len(list(it))
+            def test_advanced():
+                it = divisors(6, generator=True)
+                next(it)
+                assert list(it) == [2, 3, 6]
+        ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 3})
+        self.assertEqual(corpus['extraction']['details'], {
+            'stateful-iterator-input': {'iterator-position': 1}, 'non-call-expression': {'shadowed-builtin': 1}})
+        self.assertEqual(corpus['cases'][0]['post'], 'iterated-length')
+
+    def test_partial_and_oversize_streams_keep_original_execution(self):
+        with patch.object(unit.extract, 'MAX_RANGE_ITEMS', 2):
+            corpus = self.extract('''
+                def test_public_calls():
+                    x = Symbol('x')
+                    pairs = iter([1, (x, 2)])
+                    raises(TypeError, lambda: x.subs(pairs))
+                    assert next(pairs) == (x, 2)
+                    assert Tuple.fromiter(iter(range(3))) == (0, 1, 2)
+                    f = Function('f')
+                    assert f(x).diff(x) == Derivative(f(x), x)
+            ''')
+        self.assertEqual(corpus['extraction']['testStatuses'], {'completed': 1})
+        self.assertEqual([c['fn'] for c in corpus['cases']], ['.diff'])
+        self.assertEqual(corpus['extraction']['details']['stateful-iterator-input'],
+                         {'partially-consumed:.subs': 1, 'builtin:next': 1, 'unrecordable-item:.fromiter': 1})
+
+    def test_generator_exception_during_projection(self):
+        corpus = self.extract('''
+            from sympy.polys.monomials import itermonomials
+            def test_monomials():
+                raises(ValueError, lambda: set(itermonomials([], -1)))
+                with raises(ValueError):
+                    list(itermonomials([], -1))
+                raises(TypeError, lambda: list(Integer(1)))
+        ''')
+        self.assertEqual([(c['fn'], c['post'], c['raises']) for c in corpus['cases']],
+                         [('itermonomials', 'set', 'ValueError'), ('itermonomials', 'list', 'ValueError')])
+        self.assertEqual(corpus['extraction']['details'], {'python-runtime-api': {'collection-conversion': 1}})
+
+    def test_unmeasured_expression_details_and_repeated_sites(self):
+        corpus = self.extract('''
+            def test_python():
+                for value in [1, 2, 3]:
+                    assert value == value
+                assert [i for i in range(2)] == [0, 1]
+                assert [1].count(1) == 1
+                assert Symbol('x')
+        ''')
+        details = {'non-call-expression': {'unbound-name': 3, 'ListComp': 1},
+                   'python-runtime-api': {'receiver:list.count': 1, 'default-object-truth': 1}}
+        self.assertEqual(corpus['extraction']['details'], details)
+        self.assertEqual(corpus['extraction']['categories']['core']['details'], details)
 
     def test_deprecated_matrix_inputs_are_omitted(self):
         corpus = self.extract('''
