@@ -188,11 +188,11 @@ describe("sympy/polys/tests/test_pythonrational.py", () => {
   it("test_PythonRational__truediv__:111", () => {
     expect(sympyStr(rational(1, 2).div(rational(2)))).toBe('1/4');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ZeroDivisionError, lambda: QQ(1, 2) / QQ(0))
   //   => None
   it.todo("test_PythonRational__truediv__:113");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ZeroDivisionError, lambda: QQ(1, 2) / 0)
   //   => None
   it.todo("test_PythonRational__truediv__:114");

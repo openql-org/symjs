@@ -102,7 +102,7 @@ describe("sympy/geometry/tests/test_entity.py", () => {
   it("test_subs:61", () => {
     expect(sympyStr(Point2D(rational(1), rational(2), { evaluate: false }).subs(rational(1), rational(2)))).toBe('Point2D(2, 2)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Point(1, 2).subs(1))
   //   => None
   it.todo("test_subs:62");

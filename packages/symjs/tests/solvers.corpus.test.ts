@@ -423,6 +423,10 @@ describe("sympy/solvers/tests/test_numeric.py", () => {
   it("test_nsolve_precision:98", () => {
     expect(sympyStr(Lt(0, new Float(1e-128)))).toBe('True');
   });
+  // printed with isinstance:Float
+  //   assert isinstance(sol, Float)
+  //   => True
+  it.todo("test_nsolve_precision:99");
   it("test_nsolve_precision:103", () => {
     expect(sympyMatches(Matrix.of([[Float.fromPrec({ man: 307151817289591094339204692003705771390089237464157545862484913138767556926733293957904650691085158143763665987860077241200352119n, exp: -426n }, 429)], [Float.fromPrec({ man: 922838303980162579273102517619410736599328906919996678566756503103454317307800337078286601805168350075804093775715177628442752435n, exp: -428n }, 429)]]).shape, '(2, 1)')).toBe(true);
   });

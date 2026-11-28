@@ -68,3 +68,11 @@ describe("sympy/unify/tests/test_sympy.py", () => {
     expect(sympyStr(b.equals(b))).toBe('True');
   });
 });
+
+describe("sympy/unify/tests/test_unify.py", () => {
+  // no adapter for allcombinations
+  //   assert set(allcombinations((1,2), (1,2), 'commutative')) ==\
+  //           {(((1,),(2,)), ((1,),(2,))), (((1,),(2,)), ((2,),(1,)))}
+  //   => {(((1,), (2,)), ((1,), (2,))), (((1,), (2,)), ((2,), (1,)))}
+  it.todo("test_allcombinations:62");
+});

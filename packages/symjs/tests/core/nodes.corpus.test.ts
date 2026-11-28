@@ -362,7 +362,7 @@ describe("sympy/core/tests/test_symbol.py", () => {
   //   assert a1 == a2 != b
   //   => b
   it.todo("test_Str:18 (2)");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Str())
   //   => None
   it.todo("test_Str:19");
@@ -392,7 +392,19 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_Symbol:36", () => {
     expect(new Dummy('x', {}).equals(new Dummy('x', {}, 1000000))).toBe(false);
   });
-  // no library call
+  // a value without provenance ([object Object] TypeRef)
+  //   assert isinstance(d, Dummy)
+  //   => True
+  it.todo("test_Symbol:38");
+  // a value without provenance ([object Object] TypeRef)
+  //   assert isinstance(c, Dummy)
+  //   => True
+  it.todo("test_Symbol:40");
+  // a value without provenance ([object Object] TypeRef)
+  //   assert isinstance(d, Dummy)
+  //   => True
+  it.todo("test_Symbol:41");
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Symbol())
   //   => None
   it.todo("test_Symbol:42");
@@ -1025,23 +1037,23 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_symbols:333", () => {
     expect(() => expandSymbolNames('::a')).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: beta(2))
   //   => None
   it.todo("test_symbols_become_functions_issue_3539:338");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: beta(2.5))
   //   => None
   it.todo("test_symbols_become_functions_issue_3539:339");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: phi(2.5))
   //   => None
   it.todo("test_symbols_become_functions_issue_3539:340");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: alpha(2.5))
   //   => None
   it.todo("test_symbols_become_functions_issue_3539:341");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: phi(t))
   //   => None
   it.todo("test_symbols_become_functions_issue_3539:342");
@@ -1049,7 +1061,7 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const x = new Sym('x');
     expect(sympyStr(x)).toBe('x');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Symbol(1))
   //   => None
   it.todo("test_unicode:350");
@@ -1232,7 +1244,7 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(() => O(new Pow(E, x), [x, x])).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Order(x, 2 - x))
   //   => None
   it.todo("test_simple_1:51");
@@ -1474,7 +1486,7 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asInstance(O(rational(1), x, rational(0)), Order).contains(O(rational(1))))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Order(x*y**2) in Order(x**2*y))
   //   => None
   it.todo("test_contains:154");
@@ -1638,6 +1650,16 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(sympyStr(extractLeadingOrder(new Add([x, new Pow(x, rational(2))]), x), 'tt')).toBe('((x, O(x)),)');
   });
+  // printed with set
+  //   assert set((2 + pi + x**2).extract_leading_order(x)) == {(pi, O(1, x)),
+  //               (S(2), O(1, x))}
+  //   => {(2, O(1)), (pi, O(1))}
+  it.todo("test_leading_order2:244");
+  // printed with set
+  //   assert set((2*x + pi*x + x**2).extract_leading_order(x)) == {(2*x, O(x)),
+  //               (x*pi, O(x))}
+  //   => {(pi*x, O(x)), (2*x, O(x))}
+  it.todo("test_leading_order2:246");
   it("test_order_symbols:256", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(O(new Mul([x, y, integral(x, [x, rational(1), rational(2)]), fn('sin', [x], { evaluate: false })])))).toBe('O(x**2*y, x, y)');

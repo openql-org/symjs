@@ -8,11 +8,11 @@ import { DomainScalar, Float, PythonMPQ, QQ, Rational, ZZ, rational } from '../.
 import { asInstance, sympyStr } from '../../sympy-str';
 
 describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: DomainScalar(ZZ(1), QQ))
   //   => None
   it.todo("test_DomainScalar___new__:10");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: DomainScalar(ZZ(1), 1))
   //   => None
   it.todo("test_DomainScalar___new__:11");

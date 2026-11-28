@@ -788,7 +788,7 @@ describe("sympy/core/tests/test_logic.py", () => {
     const [b, a] = symbols('b a');
     expect(equivalent(sympyStr(toNnf(Not(Or(b, a)))), 'And(Not(b), Not(a))', [b, a], { fn: 'Not', input: 'a | b' })).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Not(1))
   //   => None
   it.todo("test_logic_not:177");
@@ -833,6 +833,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(Relational(p, rational(0), '!=', { evaluate: true }))).toBe('True');
   });
+  // printed with isinstance:Equality
+  //   assert isinstance(e, Equality)
+  //   => True
+  it.todo("test_rel_subs:77");
   it("test_rel_subs:78", () => {
     const z = new Sym('z');
     expect(sympyStr(z)).toBe('z');
@@ -841,6 +845,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const y = new Sym('y');
     expect(sympyStr(y)).toBe('y');
   });
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(e, GreaterThan)
+  //   => True
+  it.todo("test_rel_subs:84");
   it("test_rel_subs:85", () => {
     const z = new Sym('z');
     expect(sympyStr(z)).toBe('z');
@@ -849,6 +857,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const y = new Sym('y');
     expect(sympyStr(y)).toBe('y');
   });
+  // printed with isinstance:LessThan
+  //   assert isinstance(e, LessThan)
+  //   => True
+  it.todo("test_rel_subs:91");
   it("test_rel_subs:92", () => {
     const z = new Sym('z');
     expect(sympyStr(z)).toBe('z');
@@ -857,6 +869,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const y = new Sym('y');
     expect(sympyStr(y)).toBe('y');
   });
+  // printed with isinstance:StrictGreaterThan
+  //   assert isinstance(e, StrictGreaterThan)
+  //   => True
+  it.todo("test_rel_subs:98");
   it("test_rel_subs:99", () => {
     const z = new Sym('z');
     expect(sympyStr(z)).toBe('z');
@@ -865,6 +881,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const y = new Sym('y');
     expect(sympyStr(y)).toBe('y');
   });
+  // printed with isinstance:StrictLessThan
+  //   assert isinstance(e, StrictLessThan)
+  //   => True
+  it.todo("test_rel_subs:105");
   it("test_rel_subs:106", () => {
     const z = new Sym('z');
     expect(sympyStr(z)).toBe('z');
@@ -2731,6 +2751,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyStr(Xor(Relational(x, y, '<', { evaluate: false }), Relational(z, t, '<', { evaluate: false })))).toBe('(x < y) ^ (z < t)');
   });
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(~(x < y), GreaterThan)
+  //   => True
+  it.todo("test_relational_logic_symbols:437");
   it("test_univariate_relational_as_set:444", () => {
     const x = new Sym('x');
     expect(sympyStr(asSet(Relational(x, rational(0), '>', { evaluate: false })))).toBe('Interval.open(0, oo)');
@@ -5714,6 +5738,10 @@ describe("sympy/core/tests/test_relational.py", () => {
     const x = new Sym('x');
     expect(sympyStr(trigsimp(Relational(fn('sin', [new Mul([rational(2), x])], { evaluate: false }), fn('cos', [new Mul([rational(2), x])], { evaluate: false }), '==', { evaluate: false }), { old: false, deep: false, inverse: false }))).toBe('Eq(sin(2*x), cos(2*x))');
   });
+  // printed with isinstance:Equality
+  //   assert isinstance(changed, Eq)
+  //   => True
+  it.todo("test_trigsimp:1133");
   it("test_trigsimp:1134", () => {
     const x = new Sym('x');
     expect(sympyStr(Relational(new Mul([new Pow(rational(2), rational(1, 2)), fn('sin', [new Add([new Mul([rational(2), x]), new Mul([rational(1, 4), pi])])], { evaluate: false })]), new Pow(rational(2), rational(1, 2)), '==', { evaluate: false }).subs(x, new Mul([rational(1, 8), pi])))).toBe('True');
@@ -5948,7 +5976,7 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Piecewise([x, true], { evaluate: true }))).toBe('x');
   });
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Piecewise())
   //   => None
   it.todo("test_piecewise1:56");
@@ -5964,7 +5992,7 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Piecewise([x, false], { evaluate: true }))).toBe('nan');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Piecewise(x))
   //   => None
   it.todo("test_piecewise1:62");
@@ -5980,7 +6008,7 @@ describe("sympy/functions/elementary/tests/test_piecewise.py", () => {
     const x = new Sym('x');
     expect(() => Piecewise([x, new Pow(x, rational(2))], { evaluate: true })).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Piecewise(([1], True)))
   //   => None
   it.todo("test_piecewise1:66");

@@ -556,7 +556,7 @@ describe("doctests of sympy.solvers.ode.single", () => {
 });
 
 describe("sympy/solvers/ode/tests/test_ode.py", () => {
-  // no library call
+  // the error comes from the replay, not from the library
   //   with raises(ValueError):
   //           get_numbered_constants(None)
   //   => None
@@ -789,11 +789,31 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(solveIcs([Relational(new AppliedUndef('f', [x]), new Add([new Mul([C1, fn('sin', [x], { evaluate: false })]), new Mul([C2, fn('cos', [x], { evaluate: false })])]), '==', { evaluate: false })], [new AppliedUndef('f', [x])], [C1, C2], new Map([[new AppliedUndef('f', [rational(0)]), 1]])))).toBe('{C2: 1}');
   });
+  // printed with set
+  //   assert set(dsolve(f(x).diff(x)*(f(x).diff(x, 2)-x), ics={f(0):0, f(x).diff(x).subs(x, 1):0})) == \
+  //           {Eq(f(x), 0), Eq(f(x), x ** 3 / 6 - x / 2)}
+  //   => {Eq(f(x), x**3/6 - x/2), Eq(f(x), 0)}
+  it.todo("test_solve_ics:519");
+  // printed with set
+  //   assert set(dsolve(f(x).diff(x)*(f(x).diff(x, 2)-x), ics={f(0):0})) == \
+  //           {Eq(f(x), 0), Eq(f(x), C2*x + x**3/6)}
+  //   => {Eq(f(x), 0), Eq(f(x), C2*x + x**3/6)}
+  it.todo("test_solve_ics:521");
   it("test_solve_ics:526", () => {
     const [r, K, f0] = symbols('r K f0');
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(Relational(derivative(new AppliedUndef('f', [x]), [[x, 1]]), new Mul([r, new Add([rational(1), new Mul([rational(-1), new Pow(K, rational(-1)), new AppliedUndef('f', [x])])]), new AppliedUndef('f', [x])]), '==', { evaluate: false }), new AppliedUndef('f', [x]), { ics: [[new AppliedUndef('f', [rational(0)]), f0]] }))).toBe('Eq(f(x), K*f0*exp(r*x)/((-K + f0)*(f0*exp(r*x)/(-K + f0) - 1)))');
   });
+  // printed with set
+  //   assert set(dsolve(f(x).diff(x)*(f(x).diff(x, 2)-x), ics={f(x).diff(x).subs(x,0):0, f(0):0})) == \
+  //           {Eq(f(x), 0), Eq(f(x), x ** 3 / 6)}
+  //   => {Eq(f(x), x**3/6), Eq(f(x), 0)}
+  it.todo("test_solve_ics:530");
+  // printed with set
+  //   assert set(dsolve(f(x).diff(x)*(f(x).diff(x, 2)-x), ics={f(0):0, f(x).diff(x).subs(x,0):0})) == \
+  //           {Eq(f(x), 0), Eq(f(x), x ** 3 / 6)}
+  //   => {Eq(f(x), x**3/6), Eq(f(x), 0)}
+  it.todo("test_solve_ics:532");
   it("test_solve_ics:536", () => {
     const [C1, C2] = symbols('C1 C2');
     const x = new Sym('x', { real: true });
@@ -1303,6 +1323,10 @@ describe("sympy/solvers/ode/tests/test_ode.py", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(new Mul([new Add([rational(-2), new AppliedUndef('f', [x])]), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), undefined, {}))).toBe('Eq(f(x), C1)');
   });
+  // printed with set
+  //   assert set(dsolve(eq)) == sol
+  //   => {Eq(f(x), sin(x)), Eq(f(x), C1 + C2*x)}
+  it.todo("test_dsolve_remove_redundant_solutions:1033");
   it("test_dsolve_remove_redundant_solutions:1037", () => {
     const x = new Sym('x', { real: true });
     expect(sympyStr(dsolve(new Mul([new Add([rational(1), new Pow(new AppliedUndef('f', [x]), rational(2)), new Mul([rational(-2), new AppliedUndef('f', [x])])]), derivative(new AppliedUndef('f', [x]), [[x, 3]])]), undefined, {}))).toBe('Eq(f(x), C1 + C2*x + C3*x**2)');

@@ -9,6 +9,30 @@ import { extractSolution } from '../../src/plotting';
 import { pyLen, sympyMatches } from '../sympy-str';
 
 describe("sympy/plotting/tests/test_utils.py", () => {
+  // printed with isinstance:Expr
+  //   assert isinstance(r[0], Expr)
+  //   => True
+  it.todo("test_plot_sympify:22");
+  // printed with isinstance:Integer
+  //   assert isinstance(r[1], Integer)
+  //   => True
+  it.todo("test_plot_sympify:23");
+  // printed with isinstance:Expr
+  //   assert isinstance(r[0], Expr)
+  //   => True
+  it.todo("test_plot_sympify:29");
+  // printed with isinstance:Integer
+  //   assert isinstance(r[3], Integer)
+  //   => True
+  it.todo("test_plot_sympify:32");
+  // printed with isinstance:Integer
+  //   assert isinstance(r[0][1][1], Integer)
+  //   => True
+  it.todo("test_plot_sympify:41");
+  // printed with isinstance:Integer
+  //   assert isinstance(r[1][1][1], Integer)
+  //   => True
+  it.todo("test_plot_sympify:45");
   it("test_create_ranges:69", () => {
     const x = new Sym('x');
     expect(sympyMatches([x, rational(-10), rational(10)], '(x, -10, 10)')).toBe(true);

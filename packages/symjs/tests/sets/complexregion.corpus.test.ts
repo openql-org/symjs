@@ -314,7 +314,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(Integers, x))).toBe('(-oo < x) & (x < oo) & Eq(floor(x), x)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: ImageSet(x, S.Integers))
   //   => None
   it.todo("test_ImageSet:97");
@@ -441,7 +441,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_ImageSet:151", () => {
     expect(sympyStr(finiteSet(rational(3), rational(7)).hasElement(rational(3)))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: ImageSet(Lambda(x, x**2), 1))
   //   => None
   it.todo("test_ImageSet:156");
@@ -1217,11 +1217,11 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])).args, 't')).toBe('(i, 10*i, 3*i)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: xr.reversed)
   //   => None
   it.todo("test_Range_symbolic:379");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: sr.reversed)
   //   => None
   it.todo("test_Range_symbolic:380");
@@ -1327,11 +1327,11 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const i = new Sym('i', { integer: true });
     expect(sympyStr(asInstance(asInstance(Range.of(i, new Mul([rational(10), i]), new Mul([rational(3), i])), Range).size, Rational))).toBe('3');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: xr.size)
   //   => None
   it.todo("test_Range_symbolic:412");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: sr.size)
   //   => None
   it.todo("test_Range_symbolic:414");
@@ -2640,7 +2640,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const n = new Sym('n');
     expect(() => asInstance(Range.of(n, new Add([rational(1), n]), 1), Range).at(0)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Range(n).size)
   //   => None
   it.todo("test_symbolic_Range:935");
@@ -2655,7 +2655,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(asInstance(Range.of(n, new Add([rational(1), n]), 1), Range).at(0), Sym))).toBe('n');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Range(n).size)
   //   => None
   it.todo("test_symbolic_Range:941");
@@ -2803,7 +2803,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_ComplexRegion_union:1052", () => {
     expect(sympyStr(Union(new CartesianComplexRegion(ProductSet(interval(rational(2), rational(5), false, false), interval(rational(6), rational(9), false, false))), interval(rational(2), rational(4), false, false)))).toBe('CartesianComplexRegion(Union(ProductSet(Interval(2, 4), {0}), ProductSet(Interval(2, 5), Interval(6, 9))))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: c1.from_real(c1))
   //   => None
   it.todo("test_ComplexRegion_from_real:1058");

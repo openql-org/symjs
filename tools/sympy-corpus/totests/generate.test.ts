@@ -414,7 +414,10 @@ it('converts the corpora', async () => {
         p.helpers.add('attributeAbsent');
         body = p.finish([...p.lines, `expect(attributeAbsent(${e}, ${P.quote(attribute)})).toBe(true);`]);
       } else if (c.raises !== undefined) {
-        // the call that is expected to raise: the one that threw, or for a case that did not raise, the last call
+        // the call that is expected to raise: the one that threw, or for a case that did not raise, the last call;
+        // an error the replay raised itself (its emulation of Python) has no library call to test
+        const replayError = observation !== undefined && 'error' in observation && observation['error'] !== undefined;
+        if (!libraryError && replayError) throw new P.Unprintable('the error comes from the replay, not from the library');
         const node = libraryError ? thrown.node : tr.results.at(-1)?.node;
         if (node === undefined) throw new P.Unprintable('no library call');
         const cls = RAISES[c.raises] ?? c.raises;

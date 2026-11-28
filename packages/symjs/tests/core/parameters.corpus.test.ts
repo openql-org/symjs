@@ -34,27 +34,59 @@ describe("doctests of sympy.core.parameters", () => {
 });
 
 describe("sympy/core/tests/test_parameters.py", () => {
-  it("test_add:10", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (oo, -oo)
+  //   => True
+  it.todo("test_add:10");
+  it("test_add:10 (2)", () => {
     expect(sympyStr(new Add([oo, S.NegativeInfinity]).args, 't')).toBe('(oo, -oo)');
   });
-  it("test_add:12", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (-oo, 5)
+  //   => True
+  it.todo("test_add:12");
+  it("test_add:12 (2)", () => {
     expect(sympyStr(new Add([S.NegativeInfinity, rational(5)]).args, 't')).toBe('(-oo, 5)');
   });
-  it("test_add:14", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (oo, -5)
+  //   => True
+  it.todo("test_add:14");
+  it("test_add:14 (2)", () => {
     expect(sympyStr(new Add([oo, rational(-5)]).args, 't')).toBe('(oo, -5)');
   });
-  it("test_add:16", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (oo, 5)
+  //   => True
+  it.todo("test_add:16");
+  it("test_add:16 (2)", () => {
     expect(sympyStr(new Add([oo, rational(5)]).args, 't')).toBe('(oo, 5)');
   });
-  it("test_add:18", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (oo, 5)
+  //   => True
+  it.todo("test_add:18");
+  it("test_add:18 (2)", () => {
     expect(sympyStr(new Add([oo, rational(5)]).args, 't')).toBe('(oo, 5)');
   });
-  it("test_add:20", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (-oo, 5)
+  //   => True
+  it.todo("test_add:20");
+  it("test_add:20 (2)", () => {
     expect(sympyStr(new Add([S.NegativeInfinity, rational(5)]).args, 't')).toBe('(-oo, 5)');
   });
-  it("test_add:22", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(p, Add) and p.args == (-oo, -5)
+  //   => True
+  it.todo("test_add:22");
+  it("test_add:22 (2)", () => {
     expect(sympyStr(new Add([S.NegativeInfinity, rational(-5)]).args, 't')).toBe('(-oo, -5)');
   });
+  // printed with isinstance:Add
+  //   assert isinstance(expr, Add)
+  //   => True
+  it.todo("test_add:26");
   it("test_add:27", () => {
     const x = new Sym('x');
     expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
@@ -67,18 +99,26 @@ describe("sympy/core/tests/test_parameters.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new Add([x, x]).args, 't')).toBe('(x, x)');
   });
-  it("test_add:37", () => {
-    expect(equivalent(sympyStr(rational(1).add(rational(1))), '1 + 1', [], { fn: '.__add__', input: '1' })).toBe(true);
-  });
-  it("test_add:38", () => {
-    expect(equivalent(sympyStr(rational(1).add(rational(1))), '1 + 1', [], { fn: '.__add__', input: '1' })).toBe(true);
-  });
-  it("test_add:40", () => {
-    expect(equivalent(sympyStr(rational(4).sub(rational(3))), '-3 + 4', [], { fn: '.__sub__', input: '4' })).toBe(true);
-  });
-  it("test_add:41", () => {
-    expect(equivalent(sympyStr(rational(-3).add(rational(4))), '-3 + 4', [], { fn: '.__add__', input: '-3' })).toBe(true);
-  });
+  // printed with isinstance:Mul
+  //   assert isinstance(x + x, Mul)
+  //   => True
+  it.todo("test_add:34");
+  // a value that depends on itself
+  //   assert S.One + 1 == Add(1, 1)
+  //   => 1 + 1
+  it.todo("test_add:37");
+  // a value that depends on itself
+  //   assert 1 + S.One == Add(1, 1)
+  //   => 1 + 1
+  it.todo("test_add:38");
+  // a value that depends on itself
+  //   assert S(4) - 3 == Add(4, -3)
+  //   => -3 + 4
+  it.todo("test_add:40");
+  // a value that depends on itself
+  //   assert -3 + S(4) == Add(4, -3)
+  //   => -3 + 4
+  it.todo("test_add:41");
   it("test_add:43", () => {
     expect(equivalent(sympyStr(rational(2).mul(rational(4))), '2*4', [], { fn: '.__mul__', input: '2' })).toBe(true);
   });
@@ -103,18 +143,22 @@ describe("sympy/core/tests/test_parameters.py", () => {
   it("test_add:53", () => {
     expect(equivalent(sympyStr(new Pow(rational(2), rational(-1)).mul(rational(2))), '2/2**1', [], { fn: '.__mul__', input: '1/2' })).toBe(true);
   });
-  it("test_add:55", () => {
-    expect(equivalent(sympyStr(new Mul([rational(2), new Pow(rational(3), rational(-1))]).add(rational(1))), '2/3**1 + 1', [], { fn: '.__add__', input: '2/3' })).toBe(true);
-  });
-  it("test_add:56", () => {
-    expect(equivalent(sympyStr(rational(1).add(new Mul([rational(2), new Pow(rational(3), rational(-1))]))), '2/3**1 + 1', [], { fn: '.__add__', input: '1' })).toBe(true);
-  });
-  it("test_add:58", () => {
-    expect(equivalent(sympyStr(new Mul([rational(4), new Pow(rational(7), rational(-1))]).sub(rational(3))), '-3 + 4/7**1', [], { fn: '.__sub__', input: '4/7' })).toBe(true);
-  });
-  it("test_add:59", () => {
-    expect(equivalent(sympyStr(rational(-3).add(new Mul([rational(4), new Pow(rational(7), rational(-1))]))), '-3 + 4/7**1', [], { fn: '.__add__', input: '-3' })).toBe(true);
-  });
+  // a value that depends on itself
+  //   assert S(2) / 3 + 1 == Add(S(2) / 3, 1)
+  //   => 2/3**1 + 1
+  it.todo("test_add:55");
+  // a value that depends on itself
+  //   assert 1 + S(2) / 3 == Add(1, S(2) / 3)
+  //   => 2/3**1 + 1
+  it.todo("test_add:56");
+  // a value that depends on itself
+  //   assert S(4) / 7 - 3 == Add(S(4) / 7, -3)
+  //   => -3 + 4/7**1
+  it.todo("test_add:58");
+  // a value that depends on itself
+  //   assert -3 + S(4) / 7 == Add(-3, S(4) / 7)
+  //   => -3 + 4/7**1
+  it.todo("test_add:59");
   it("test_add:61", () => {
     expect(equivalent(sympyStr(new Mul([rational(2), new Pow(rational(4), rational(-1))]).mul(rational(4))), '(2/4**1)*4', [], { fn: '.__mul__', input: '2/4' })).toBe(true);
   });
@@ -127,12 +171,14 @@ describe("sympy/core/tests/test_parameters.py", () => {
   it("test_add:65", () => {
     expect(equivalent(sympyStr(new Pow(rational(3), rational(-1)).mul(rational(6))), '6/3**1', [], { fn: '.__mul__', input: '1/3' })).toBe(true);
   });
-  it("test_add:67", () => {
-    expect(sympyStr(new Pow(rational(3), rational(-1)).add(new Pow(rational(3), rational(1, 2))))).toBe('1/3 + sqrt(3)');
-  });
-  it("test_add:68", () => {
-    expect(sympyStr(new Pow(rational(3), rational(1, 2)).add(new Pow(rational(3), rational(-1))))).toBe('1/3 + sqrt(3)');
-  });
+  // a value that depends on itself
+  //   assert S.One / 3 + sqrt(3) == Add(S.One / 3, sqrt(3))
+  //   => 1/3 + sqrt(3)
+  it.todo("test_add:67");
+  // a value that depends on itself
+  //   assert sqrt(3) + S.One / 3 == Add(sqrt(3), S.One / 3)
+  //   => 1/3 + sqrt(3)
+  it.todo("test_add:68");
   it("test_add:70", () => {
     expect(equivalent(sympyStr(new Pow(rational(2), rational(-1)).mul(new Float(10.333))), '10.333/2**1', [], { fn: '.__mul__', input: '1/2' })).toBe(true);
   });
@@ -142,14 +188,14 @@ describe("sympy/core/tests/test_parameters.py", () => {
   it("test_add:73", () => {
     expect(equivalent(sympyStr(new Pow(rational(2), rational(1, 2)).mul(new Pow(rational(2), rational(1, 2)))), 'sqrt(2)*sqrt(2)', [], { fn: '.__mul__', input: 'sqrt(2)' })).toBe(true);
   });
-  it("test_add:75", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new Pow(rational(2), rational(-1)).add(x))).toBe('x + 1/2');
-  });
-  it("test_add:76", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x.add(new Pow(rational(2), rational(-1))))).toBe('x + 1/2');
-  });
+  // a value that depends on itself
+  //   assert S.One / 2 + x == Add(S.One / 2, x)
+  //   => x + 1/2
+  it.todo("test_add:75");
+  // a value that depends on itself
+  //   assert x + S.One / 2 == Add(x, S.One / 2)
+  //   => x + 1/2
+  it.todo("test_add:76");
   // a function that did not come from the library
   //   assert S.One / x * x == Mul(S.One / x, x)
   //   => x/x

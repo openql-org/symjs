@@ -542,7 +542,7 @@ describe("sympy/algebras/tests/test_quaternion.py", () => {
     const [w, x, y, z] = symbols('w x y z');
     expect(sympyStr(Quaternion(rational(1), rational(2), rational(3), rational(4), { realField: true }).axis().addQuaternion(Quaternion(w, x, y, z, { realField: true }).axis()).isZeroQuaternion())).toBe('None');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Quaternion.arc_coplanar(q1, q0))
   //   => None
   it.todo("test_quaternion_functions:237");
@@ -671,6 +671,9 @@ describe("sympy/algebras/tests/test_quaternion.py", () => {
   });
   it("test_issue_16318:365", () => {
     expect(sympyMatches(Quaternion.rotatePoint([1, 1, 1], [[new Mul([rational(2, 29), new Pow(rational(29), rational(1, 2))]), new Mul([rational(3, 29), new Pow(rational(29), rational(1, 2))]), new Mul([rational(4, 29), new Pow(rational(29), rational(1, 2))])], new Mul([rational(2), fn('acos', [new Mul([rational(1, 30), new Pow(rational(30), rational(1, 2))])], { evaluate: false })])]), '(1/5, 1, 7/5)')).toBe(true);
+  });
+  it("test_issue_16318:370", () => {
+    expect(sympyMatches(Quaternion(rational(-1), rational(1), rational(1), rational(1), { realField: true }).toAxisAngle(), '((-sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3), 2*pi/3)')).toBe(true);
   });
   it("test_to_euler_iss24504:393", () => {
     const phi = new Sym('phi');

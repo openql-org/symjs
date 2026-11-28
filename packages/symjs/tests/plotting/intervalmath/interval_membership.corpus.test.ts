@@ -9,11 +9,11 @@ import { intervalmath } from '../../../src/plotting';
 import { pyRepr, pyStr } from '../../sympy-str';
 
 describe("sympy/plotting/intervalmath/tests/test_interval_membership.py", () => {
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: intervalMembership(True))
   //   => None
   it.todo("test_creation:10");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: intervalMembership(True, True, True))
   //   => None
   it.todo("test_creation:11");

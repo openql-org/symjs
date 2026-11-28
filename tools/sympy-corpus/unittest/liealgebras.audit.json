@@ -1,6 +1,6 @@
 {"omitted":[
-{"module":"sympy.liealgebras.tests.test_type_D","category":"liealgebras","test":"test_type_D","line":15,"src":"assert diag == c.dynkin_diagram()","reason":"non-call-expression","count":1},
-{"module":"sympy.liealgebras.tests.test_type_G","category":"liealgebras","test":"test_type_G","line":14,"src":"assert diag == c.dynkin_diagram()","reason":"non-call-expression","count":1}
+{"module":"sympy.liealgebras.tests.test_type_D","category":"liealgebras","test":"test_type_D","line":15,"src":"assert diag == c.dynkin_diagram()","reason":"non-call-expression","detail":"unbound-name","count":1},
+{"module":"sympy.liealgebras.tests.test_type_G","category":"liealgebras","test":"test_type_G","line":14,"src":"assert diag == c.dynkin_diagram()","reason":"non-call-expression","detail":"unbound-name","count":1}
 ],"tests":[
 {"module":"sympy.liealgebras.tests.test_cartan_matrix","test":"test_CartanMatrix","parameter":0,"status":"completed"},
 {"module":"sympy.liealgebras.tests.test_cartan_type","test":"test_Standard_Cartan","parameter":0,"status":"completed"},

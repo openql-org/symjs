@@ -126,6 +126,10 @@ describe("sympy/combinatorics/tests/test_graycode.py", () => {
   it("test_graycode:16", () => {
     expect(sympyStr(new GrayCode(6, { start: '000000' }).rank)).toBe('0');
   });
+  // printed with iterated-length
+  //   assert len(list(a.generate_gray())) == 64
+  //   => 64
+  it.todo("test_graycode:17");
   it("test_graycode:26", () => {
     const v1 = new GrayCode(6, { start: '000000' }).generateGray({ start: '011001' });
     expect(sympyStr(pyItems([v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value]))).toBe('[\'011001\', \'011011\', \'011010\', \'011110\', \'011111\', \'011101\', \'011100\', \'010100\', \'010101\', \'010111\', \'010110\', \'010010\', \'010011\', \'010001\', \'010000\', \'110000\', \'110001\', \'110011\', \'110010\', \'110110\', \'110111\', \'110101\', \'110100\', \'111100\', \'111101\', \'111111\', \'111110\', \'111010\', \'111011\', \'111001\', \'111000\', \'101000\', \'101001\', \'101011\', \'101010\', \'101110\', \'101111\', \'101101\', \'101100\', \'100100\', \'100101\', \'100111\', \'100110\', \'100010\', \'100011\', \'100001\', \'100000\']');
@@ -221,6 +225,9 @@ describe("sympy/combinatorics/tests/test_graycode.py", () => {
   });
   it("test_graycode:64", () => {
     expect(() => getSubsetFromBitstring(['c', 'a', 'c'], '1100')).toThrow(RangeError);
+  });
+  it("test_graycode:65", () => {
+    expect(() => new GrayCode(3, { start: '000' }).generateGray({ start: '1111' }).next()).toThrow(RangeError);
   });
   it("test_live_issue_117:69", () => {
     const unicode = pprintUseUnicode(false);

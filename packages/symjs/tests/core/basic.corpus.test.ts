@@ -76,15 +76,15 @@ describe("doctests of sympy.core.basic", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(new Set([x, y]), '{y, x}')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // a callback whose invocations return different values
   //   (1 + x + 2*sin(y + I*pi)).atoms(Number)
   //   => {1, 2}
   it.todo("(1 + x + 2*sin(y + I*pi)).atoms(Number)");
-  // the generated test does not reproduce the replay
+  // a callback whose invocations return different values
   //   (1 + x + 2*sin(y + I*pi)).atoms(Number, NumberSymbol)
   //   => {1, 2, pi}
   it.todo("(1 + x + 2*sin(y + I*pi)).atoms(Number, NumberSymbol)");
-  // the generated test does not reproduce the replay
+  // a callback whose invocations return different values
   //   (1 + x + 2*sin(y + I*pi)).atoms(Number, NumberSymbol, I)
   //   => {1, 2, pi, I}
   it.todo("(1 + x + 2*sin(y + I*pi)).atoms(Number, NumberSymbol, I)");
@@ -92,15 +92,14 @@ describe("doctests of sympy.core.basic", () => {
     const [x, y] = symbols('x y');
     expect(sympyMatches(new Set([x, y]), '{y, x}')).toBe(true);
   });
-  it("(1 + x + 2*sin(y + I*pi)).atoms(S(1))", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(new Set([at(atoms(add(1, x, mul(2, fn('sin', [add(y, mul(pi, I))], { evaluate: false }))), (_p0) => true), 0)]))).toBe('{1}');
-  });
-  it("(1 + x + 2*sin(y + I*pi)).atoms(S(2))", () => {
-    const [x, y] = symbols('x y');
-    const v1 = rational(2);
-    expect(sympyStr(new Set([at(atoms(add(1, x, mul(2, fn('sin', [add(y, mul(pi, I))], { evaluate: false }))), (_p0) => true), 0), v1]))).toBe('{1, 2}');
-  });
+  // a callback whose invocations return different values
+  //   (1 + x + 2*sin(y + I*pi)).atoms(S(1))
+  //   => {1}
+  it.todo("(1 + x + 2*sin(y + I*pi)).atoms(S(1))");
+  // a callback whose invocations return different values
+  //   (1 + x + 2*sin(y + I*pi)).atoms(S(2))
+  //   => {1, 2}
+  it.todo("(1 + x + 2*sin(y + I*pi)).atoms(S(2))");
   it("(1 + f(x) + 2*sin(y + I*pi)).atoms(Function)", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(new Set([fn('sin', [add(y, mul(pi, I))], { evaluate: false }), new AppliedUndef('f', [x])]))).toBe('{sin(y + I*pi), f(x)}');
@@ -109,7 +108,7 @@ describe("doctests of sympy.core.basic", () => {
     const x = new Sym('x');
     expect(sympyStr(new Set([new AppliedUndef('f', [x])]))).toBe('{f(x)}');
   });
-  // the generated test does not reproduce the replay
+  // a callback whose invocations return different values
   //   (1 + x + 2*sin(y + I*pi)).atoms(Mul)
   //   => {I*pi, 2*sin(y + I*pi)}
   it.todo("(1 + x + 2*sin(y + I*pi)).atoms(Mul)");
@@ -179,9 +178,10 @@ describe("doctests of sympy.core.basic", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(hasFree(derivative(x, [[y, 1]]), y))).toBe('True');
   });
-  it("Tuple.fromiter(i for i in range(5))", () => {
-    expect(sympyStr([rational(0), rational(1), rational(2), rational(3), rational(4)], 't')).toBe('(0, 1, 2, 3, 4)');
-  });
+  // a value without provenance ([object Generator] )
+  //   Tuple.fromiter(i for i in range(5))
+  //   => (0, 1, 2, 3, 4)
+  it.todo("Tuple.fromiter(i for i in range(5))");
   it("a.args", () => {
     const x = new Sym('x');
     expect(sympyStr(mul(2, x).args, 't')).toBe('(2, x)');
@@ -383,11 +383,11 @@ describe("doctests of sympy.core.basic", () => {
   //   f.replace(sin(a), lambda a: sin(2*a))
   //   => log(sin(2*x)) + tan(sin(2*x**2))
   it.todo("f.replace(sin(a), lambda a: sin(2*a))");
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   g.replace(lambda expr: expr.is_Number, lambda expr: expr**2)
   //   => 4*sin(x**9)
   it.todo("g.replace(lambda expr: expr.is_Number, lambda expr: expr**2)");
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   e.replace(lambda x: x.is_Mul, lambda x: 2*x)
   //   => 2*x*(2*x*y + 1)
   it.todo("e.replace(lambda x: x.is_Mul, lambda x: 2*x)");
@@ -804,10 +804,10 @@ describe("sympy/core/tests/test_basic.py", () => {
     expect(sympyStr(Basic().equals(rational(0)))).toBe('False');
   });
   it("test_equality:74", () => {
-    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x10885ef30>');
+    expect(sympyStr(Basic())).not.toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Foo object at 0x109617410>');
   });
   it.fails("test_equality:96", () => {
-    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x10885e540>');
+    expect(sympyStr(Basic())).toBe('<sympy.core.tests.test_basic.test_equality.<locals>.Bar object at 0x109485910>');
   });
   it("test_matches_basic:108", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -1002,13 +1002,14 @@ describe("sympy/core/tests/test_basic.py", () => {
   it("test_subs:133", () => {
     expect(sympyStr(subs(Basic(Basic(Basic()), Basic()), new Map<BasicNode, BasicNode>([[Basic(Basic()), Basic()], [Basic(), Basic(Basic())]])))).toBe('Basic(Basic(Basic()), Basic(Basic()))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: b21.subs('bad arg'))
   //   => None
   it.todo("test_subs:135");
-  it.fails("test_subs:136", () => {
-    expect(() => Basic(Basic(Basic()))).toThrow(TypeError);
-  });
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: b21.subs(b1, b2, b3))
+  //   => None
+  it.todo("test_subs:136");
   it("test_subs:140", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Basic(asInstance(Basic(asInstance(Basic(), BasicNode)), BasicNode), asInstance(Basic(), BasicNode)), BasicNode).subs(undefined, undefined, { b1: 'bad arg' })).toThrow(TypeError);
@@ -1103,11 +1104,11 @@ describe("sympy/core/tests/test_basic.py", () => {
   //   assert f.xreplace({f: b1}, hack2=True) == b1
   //   => Basic()
   it.todo("test_xreplace:185 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: sin(x)({ x : 1, sin(x) : 2}))
   //   => None
   it.todo("test_call:197");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: sin(x)(1))
   //   => None
   it.todo("test_call:198");
@@ -1153,6 +1154,9 @@ describe("sympy/core/tests/test_basic.py", () => {
   //   assert f.is_number is False
   //   => False
   it.todo("test_literal_evalf_is_number_is_zero_is_comparable:231");
+  it("test_literal_evalf_is_number_is_zero_is_comparable:233", () => {
+    expect(sympyStr(new AppliedUndef('f', [rational(1)]).isNumber)).toBe('False');
+  });
   it("test_literal_evalf_is_number_is_zero_is_comparable:240", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(rational(0), [x, x, x]).evalf(15, {}))).toBe('0');
@@ -1184,7 +1188,7 @@ describe("sympy/core/tests/test_basic.py", () => {
   it("test_as_Basic:254", () => {
     expect(sympyStr(Tuple())).toBe('()');
   });
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: as_Basic([]))
   //   => None
   it.todo("test_as_Basic:255");
@@ -1240,7 +1244,7 @@ describe("sympy/core/tests/test_basic.py", () => {
     const [x, _0] = symbols('x _0');
     expect(sympyStr(canonicalVariables(integral(x, [x, new Add([_0, x])])))).toBe('{x: _1}');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: e.replace(sin, 2))
   //   => None
   it.todo("test_replace_exceptions:299");

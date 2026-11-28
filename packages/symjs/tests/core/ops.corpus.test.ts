@@ -2146,10 +2146,18 @@ describe("sympy/core/tests/test_sympify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(isAdd(new Add([x, new Mul([rational(3), x]), rational(2)])))).toBe('True');
   });
+  // printed with set
+  //   assert u.is_Add and set(u.args) == {x, 3*x, 2}
+  //   => {3*x, x, 2}
+  it.todo("test_issue_21536:867 (2)");
   it("test_issue_21536:868", () => {
     const x = new Sym('x');
     expect(sympyStr(isAdd(new Add([new Mul([rational(2), x]), new Mul([rational(4), x]), rational(2), rational(4)])))).toBe('True');
   });
+  // printed with set
+  //   assert v.is_Add and set(v.args) == {2*x, 4*x, 2, 4}
+  //   => {2, 4*x, 4, 2*x}
+  it.todo("test_issue_21536:868 (2)");
   // a function that did not come from the library
   //   assert sympify(["x+3*x+2", "2*x+4*x+2+4"], evaluate=False) == [u, v]
   //   => [x + 3*x + 2, 2*x + 4*x + 2 + 4]
@@ -2158,10 +2166,18 @@ describe("sympy/core/tests/test_sympify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(isAdd(new Add([rational(2), new Mul([rational(4), x])])))).toBe('True');
   });
+  // printed with set
+  //   assert u.is_Add and set(u.args) == {4*x, 2}
+  //   => {2, 4*x}
+  it.todo("test_issue_21536:875 (2)");
   it("test_issue_21536:876", () => {
     const x = new Sym('x');
     expect(sympyStr(isAdd(new Add([rational(6), new Mul([rational(6), x])])))).toBe('True');
   });
+  // printed with set
+  //   assert v.is_Add and set(v.args) == {6*x, 6}
+  //   => {6*x, 6}
+  it.todo("test_issue_21536:876 (2)");
   // a function that did not come from the library
   //   assert sympify(["x+3*x+2", "2*x+4*x+2+4"], evaluate=True) == [u, v]
   //   => [4*x + 2, 6*x + 6]
@@ -2170,10 +2186,18 @@ describe("sympy/core/tests/test_sympify.py", () => {
     const x = new Sym('x');
     expect(sympyStr(isAdd(new Add([rational(2), new Mul([rational(4), x])])))).toBe('True');
   });
+  // printed with set
+  //   assert u.is_Add and set(u.args) == {4*x, 2}
+  //   => {2, 4*x}
+  it.todo("test_issue_21536:883 (2)");
   it("test_issue_21536:884", () => {
     const x = new Sym('x');
     expect(sympyStr(isAdd(new Add([rational(6), new Mul([rational(6), x])])))).toBe('True');
   });
+  // printed with set
+  //   assert v.is_Add and set(v.args) == {6*x, 6}
+  //   => {6*x, 6}
+  it.todo("test_issue_21536:884 (2)");
   // a function that did not come from the library
   //   assert sympify(["x+3*x+2", "2*x+4*x+2+4"]) == [u, v]
   //   => [4*x + 2, 6*x + 6]
@@ -6560,6 +6584,11 @@ describe("sympy/functions/elementary/tests/test_miscellaneous.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(equivalent(sympyStr(fn('Min', [fn('Max', [x, y], { evaluate: false }), fn('Max', [x, z], { evaluate: false })], { evaluate: true })), 'Max(x, Min(y, z))', [x, y, z], { fn: 'Min', input: 'Max(x, y)' })).toBe(true);
   });
+  // printed with set
+  //   assert set(Min(Max(w, x), Max(y, z)).args) == {
+  //           Max(w, x), Max(y, z)}
+  //   => {Max(w, x), Max(y, z)}
+  it.todo("test_instantiation_evaluation:424");
   it("test_instantiation_evaluation:426", () => {
     const [x, y, z, w] = symbols('x y z w');
     expect(equivalent(sympyStr(fn('Min', [fn('Max', [x, y], { evaluate: false }), fn('Max', [x, z], { evaluate: false }), w], { evaluate: true })), 'Min(w, Max(x, Min(y, z)))', [x, y, z, w], { fn: 'Min', input: 'Max(x, y)' })).toBe(true);
@@ -6736,6 +6765,18 @@ describe("sympy/functions/elementary/tests/test_miscellaneous.py", () => {
     const [w, x, y, z] = symbols('w x y z');
     expect(sympyStr(xreplace(new Add([new Mul([rational(-1, 2), fn('abs', [new Add([new Mul([rational(1, 2), w]), new Mul([rational(1, 2), x]), new Mul([rational(1, 2), fn('abs', [new Add([w, new Mul([rational(-1), x])])], { evaluate: false })]), new Mul([rational(-1, 2), y]), new Mul([rational(-1, 2), z]), new Mul([rational(-1, 2), fn('abs', [new Add([y, new Mul([rational(-1), z])])], { evaluate: false })])])], { evaluate: false })]), new Mul([rational(1, 4), w]), new Mul([rational(1, 4), x]), new Mul([rational(1, 4), y]), new Mul([rational(1, 4), z]), new Mul([rational(1, 4), fn('abs', [new Add([w, new Mul([rational(-1), x])])], { evaluate: false })]), new Mul([rational(1, 4), fn('abs', [new Add([y, new Mul([rational(-1), z])])], { evaluate: false })])]), [[y, rational(3)], [x, rational(2)], [w, rational(1)], [z, rational(0)]]))).toBe('2');
   });
+  // printed with isinstance:Pow
+  //   assert isinstance(sqrt(4, evaluate=False), Pow) == True
+  //   => True
+  it.todo("test_issue_14000:453");
+  // printed with isinstance:Pow
+  //   assert isinstance(cbrt(3.5, evaluate=False), Pow) == True
+  //   => True
+  it.todo("test_issue_14000:454");
+  // printed with isinstance:Pow
+  //   assert isinstance(root(16, 4, evaluate=False), Pow) == True
+  //   => True
+  it.todo("test_issue_14000:455");
   it("test_issue_14000:457", () => {
     expect(sympyStr(sqrt(4, { evaluate: false }))).toBe('sqrt(4)');
   });
@@ -6817,24 +6858,25 @@ describe("sympy/functions/elementary/tests/test_miscellaneous.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(fn('Min', [rational(0), p], { evaluate: false }).args, 't')).toBe('(0, p)');
   });
-  it("test_minmax_no_evaluate:499", () => {
-    expect(sympyStr(fn('Max', [rational(1), rational(3)], { evaluate: false }))).not.toBe('3');
-  });
+  // a value that depends on itself
+  //   assert Max(1, 3) != 3
+  //   => 3
+  it.todo("test_minmax_no_evaluate:499");
   it("test_minmax_no_evaluate:500", () => {
     expect(sympyStr(fn('Max', [rational(1), rational(3)], { evaluate: false }).args, 't')).toBe('(1, 3)');
   });
-  it("test_minmax_no_evaluate:501", () => {
-    const p = new Sym('p', { positive: true });
-    expect(sympyStr(fn('Max', [rational(0), p], { evaluate: false }))).not.toBe('p');
-  });
+  // a value that depends on itself
+  //   assert Max(0, p) != p
+  //   => p
+  it.todo("test_minmax_no_evaluate:501");
   it("test_minmax_no_evaluate:502", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(fn('Max', [rational(0), p], { evaluate: false }).args, 't')).toBe('(0, p)');
   });
-  it("test_minmax_no_evaluate:503", () => {
-    const p = new Sym('p', { positive: true });
-    expect(sympyStr(fn('Min', [rational(0), p], { evaluate: false }))).not.toBe('0');
-  });
+  // a value that depends on itself
+  //   assert Min(0, p) != 0
+  //   => 0
+  it.todo("test_minmax_no_evaluate:503");
   it("test_minmax_no_evaluate:504", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(fn('Min', [rational(0), p], { evaluate: false }).args, 't')).toBe('(0, p)');

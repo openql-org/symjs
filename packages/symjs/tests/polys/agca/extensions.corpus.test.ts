@@ -209,7 +209,7 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(new FiniteExtension(asInstance(Poly.from(asInstance(xreplace(new Add([rational(1), new Pow(x, rational(3))]), []), Add), [x], { domain: 'QQ', pure: false }), Poly)).convert(asInstance(xreplace(x, []), Sym)), ExtensionElement).mod([])).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: [] % xf)
   //   => None
   it.todo("test_FiniteExtension_mod:86");

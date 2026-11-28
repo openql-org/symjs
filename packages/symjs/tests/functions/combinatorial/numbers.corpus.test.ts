@@ -597,6 +597,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('rf', [new Add([new Pow(x, rational(2)), new Mul([rational(3), x])]), rational(2)]))).toBe('(x**2 + 3*x)*(x**2 + 3*x + 1)');
   });
+  // printed with isinstance:Mul
+  //   assert isinstance(rf(x**2 + 3*x, 2), Mul)
+  //   => True
+  it.todo("test_rf_eval_apply:66");
   it("test_rf_eval_apply:67", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('rf', [new Add([x, new Pow(x, rational(3))]), rational(-2)]))).toBe('1/((x**3 + x - 2)*(x**3 + x - 1))');
@@ -1068,6 +1072,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('ff', [new Add([new Mul([rational(-5), x]), new Mul([rational(2), new Pow(x, rational(2))])]), rational(2)]))).toBe('(2*x**2 - 5*x)*(2*x**2 - 5*x - 1)');
   });
+  // printed with isinstance:Mul
+  //   assert isinstance(ff(2*x**2 - 5*x, 2), Mul)
+  //   => True
+  it.todo("test_ff_eval_apply:148");
   it("test_ff_eval_apply:149", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('ff', [new Add([new Pow(x, rational(2)), new Mul([rational(3), x])]), rational(-2)]))).toBe('1/((x**2 + 3*x + 1)*(x**2 + 3*x + 2))');
@@ -6216,357 +6224,3653 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_primepi:967 (100)", () => {
     expect(sympyStr(fn('primepi', [new Float(50.5)], { evaluate: true }))).toBe('15');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001");
   it("test_nC_nP_nT:1003", () => {
     expect(sympyStr(nP(rational(7), rational(0)))).toBe('1');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (2)");
   it("test_nC_nP_nT:1003 (2)", () => {
     expect(sympyStr(nP(rational(7), rational(1)))).toBe('7');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (3)");
   it("test_nC_nP_nT:1003 (3)", () => {
     expect(sympyStr(nP(rational(7), rational(2)))).toBe('42');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (4)");
   it("test_nC_nP_nT:1003 (4)", () => {
     expect(sympyStr(nP(rational(7), rational(3)))).toBe('210');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (5)");
   it("test_nC_nP_nT:1003 (5)", () => {
     expect(sympyStr(nP(rational(7), rational(4)))).toBe('840');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (6)");
   it("test_nC_nP_nT:1003 (6)", () => {
     expect(sympyStr(nP(rational(7), rational(5)))).toBe('2520');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (7)");
   it("test_nC_nP_nT:1003 (7)", () => {
     expect(sympyStr(nP(rational(7), rational(6)))).toBe('5040');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (8)");
   it("test_nC_nP_nT:1003 (8)", () => {
     expect(sympyStr(nP(rational(7), rational(7)))).toBe('5040');
   });
   it("test_nC_nP_nT:1004", () => {
     expect(sympyStr(nP('mynbiqp'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (9)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (10)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (11)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (12)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (13)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (14)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (15)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (16)");
   it("test_nC_nP_nT:1004 (2)", () => {
     expect(sympyStr(nP('mzjplsg'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (17)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (18)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (19)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (20)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (21)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (22)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (23)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (24)");
   it("test_nC_nP_nT:1004 (3)", () => {
     expect(sympyStr(nP('qejeydt'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (25)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (26)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (27)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (28)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (29)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (30)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (31)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (32)");
   it("test_nC_nP_nT:1004 (4)", () => {
     expect(sympyStr(nP('zirwzte'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (33)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (34)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (35)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (36)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (37)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (38)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (39)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (40)");
   it("test_nC_nP_nT:1004 (5)", () => {
     expect(sympyStr(nP('jdxcvkp'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (41)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (42)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (43)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (44)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (45)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (46)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (47)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (48)");
   it("test_nC_nP_nT:1004 (6)", () => {
     expect(sympyStr(nP('rdlnktu'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (49)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (50)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (51)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (52)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (53)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (54)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (55)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (56)");
   it("test_nC_nP_nT:1004 (7)", () => {
     expect(sympyStr(nP('grpoqib'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (57)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (58)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (59)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (60)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (61)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (62)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (63)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (64)");
   it("test_nC_nP_nT:1004 (8)", () => {
     expect(sympyStr(nP('zracxmw'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (65)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (66)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (67)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (68)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (69)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (70)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (71)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (72)");
   it("test_nC_nP_nT:1004 (9)", () => {
     expect(sympyStr(nP('zvuatpk'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (73)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (74)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (75)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (76)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (77)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (78)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (79)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (80)");
   it("test_nC_nP_nT:1004 (10)", () => {
     expect(sympyStr(nP('hxkwcgs'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (81)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (82)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 22
+  it.todo("test_nC_nP_nT:1001 (83)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 84
+  it.todo("test_nC_nP_nT:1001 (84)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 270
+  it.todo("test_nC_nP_nT:1001 (85)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 690
+  it.todo("test_nC_nP_nT:1001 (86)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (87)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (88)");
   it("test_nC_nP_nT:1004 (11)", () => {
     expect(sympyStr(nP('hhzezro'))).toBe('3592');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (89)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (90)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (91)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (92)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (93)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (94)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (95)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (96)");
   it("test_nC_nP_nT:1004 (12)", () => {
     expect(sympyStr(nP('cckqpdj'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (97)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (98)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1001 (99)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 73
+  it.todo("test_nC_nP_nT:1001 (100)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 208
+  it.todo("test_nC_nP_nT:1001 (101)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (102)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (103)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (104)");
   it("test_nC_nP_nT:1004 (13)", () => {
     expect(sympyStr(nP('rjwdrkr'))).toBe('2468');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (105)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (106)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (107)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (108)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (109)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (110)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (111)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (112)");
   it("test_nC_nP_nT:1004 (14)", () => {
     expect(sympyStr(nP('gztrsjo'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (113)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (114)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (115)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (116)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (117)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (118)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (119)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (120)");
   it("test_nC_nP_nT:1004 (15)", () => {
     expect(sympyStr(nP('ctzmksh'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (121)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (122)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (123)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (124)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (125)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (126)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (127)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (128)");
   it("test_nC_nP_nT:1004 (16)", () => {
     expect(sympyStr(nP('jfgfbtv'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (129)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (130)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (131)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (132)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (133)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (134)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (135)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (136)");
   it("test_nC_nP_nT:1004 (17)", () => {
     expect(sympyStr(nP('ipccvye'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (137)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (138)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (139)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (140)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (141)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (142)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (143)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (144)");
   it("test_nC_nP_nT:1004 (18)", () => {
     expect(sympyStr(nP('ebcwrvm'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (145)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (146)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (147)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (148)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (149)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (150)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (151)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (152)");
   it("test_nC_nP_nT:1004 (19)", () => {
     expect(sympyStr(nP('wqiqzhg'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (153)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (154)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (155)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (156)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (157)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (158)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (159)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (160)");
   it("test_nC_nP_nT:1004 (20)", () => {
     expect(sympyStr(nP('vsnsiop'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (161)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (162)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (163)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (164)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (165)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (166)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (167)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (168)");
   it("test_nC_nP_nT:1004 (21)", () => {
     expect(sympyStr(nP('vuwzlck'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (169)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (170)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (171)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (172)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (173)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (174)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (175)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (176)");
   it("test_nC_nP_nT:1004 (22)", () => {
     expect(sympyStr(nP('tdpsukg'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (177)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (178)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (179)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (180)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (181)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (182)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (183)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (184)");
   it("test_nC_nP_nT:1004 (23)", () => {
     expect(sympyStr(nP('haxidwh'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (185)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (186)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (187)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (188)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (189)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (190)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (191)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (192)");
   it("test_nC_nP_nT:1004 (24)", () => {
     expect(sympyStr(nP('lzfknbd'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (193)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (194)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (195)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (196)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (197)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (198)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (199)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (200)");
   it("test_nC_nP_nT:1004 (25)", () => {
     expect(sympyStr(nP('zewhbsu'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (201)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (202)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (203)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (204)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (205)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (206)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (207)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (208)");
   it("test_nC_nP_nT:1004 (26)", () => {
     expect(sympyStr(nP('rtvcadu'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (209)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (210)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (211)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (212)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (213)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (214)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (215)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (216)");
   it("test_nC_nP_nT:1004 (27)", () => {
     expect(sympyStr(nP('gtsdmcl'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (217)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (218)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (219)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (220)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (221)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (222)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (223)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (224)");
   it("test_nC_nP_nT:1004 (28)", () => {
     expect(sympyStr(nP('dbtagfw'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (225)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (226)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (227)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (228)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (229)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (230)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (231)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (232)");
   it("test_nC_nP_nT:1004 (29)", () => {
     expect(sympyStr(nP('dpgxzbv'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (233)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (234)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (235)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (236)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (237)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (238)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (239)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (240)");
   it("test_nC_nP_nT:1004 (30)", () => {
     expect(sympyStr(nP('arntdic'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (241)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (242)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (243)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (244)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (245)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (246)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (247)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (248)");
   it("test_nC_nP_nT:1004 (31)", () => {
     expect(sympyStr(nP('hcujlnf'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (249)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (250)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (251)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (252)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (253)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (254)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (255)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (256)");
   it("test_nC_nP_nT:1004 (32)", () => {
     expect(sympyStr(nP('bqobtdw'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (257)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (258)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (259)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (260)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (261)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (262)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (263)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (264)");
   it("test_nC_nP_nT:1004 (33)", () => {
     expect(sympyStr(nP('mgilxps'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (265)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (266)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (267)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (268)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (269)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (270)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (271)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (272)");
   it("test_nC_nP_nT:1004 (34)", () => {
     expect(sympyStr(nP('fwvgybz'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (273)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (274)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (275)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (276)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (277)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (278)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (279)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (280)");
   it("test_nC_nP_nT:1004 (35)", () => {
     expect(sympyStr(nP('vffkqid'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (281)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (282)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (283)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (284)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (285)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (286)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (287)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (288)");
   it("test_nC_nP_nT:1004 (36)", () => {
     expect(sympyStr(nP('tovfapv'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (289)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (290)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (291)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (292)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (293)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (294)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (295)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (296)");
   it("test_nC_nP_nT:1004 (37)", () => {
     expect(sympyStr(nP('nsqjulm'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (297)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (298)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (299)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (300)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (301)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (302)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (303)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (304)");
   it("test_nC_nP_nT:1004 (38)", () => {
     expect(sympyStr(nP('vierwao'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (305)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (306)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (307)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (308)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (309)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (310)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (311)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (312)");
   it("test_nC_nP_nT:1004 (39)", () => {
     expect(sympyStr(nP('xckxbri'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (313)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (314)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (315)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (316)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (317)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (318)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (319)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (320)");
   it("test_nC_nP_nT:1004 (40)", () => {
     expect(sympyStr(nP('ehypltj'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (321)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (322)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (323)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (324)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (325)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (326)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (327)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (328)");
   it("test_nC_nP_nT:1004 (41)", () => {
     expect(sympyStr(nP('vlsutew'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (329)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (330)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (331)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (332)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (333)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (334)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (335)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (336)");
   it("test_nC_nP_nT:1004 (42)", () => {
     expect(sympyStr(nP('jmxnuca'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (337)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (338)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (339)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (340)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (341)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (342)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (343)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (344)");
   it("test_nC_nP_nT:1004 (43)", () => {
     expect(sympyStr(nP('tgwkfhh'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (345)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (346)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (347)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (348)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (349)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (350)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (351)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (352)");
   it("test_nC_nP_nT:1004 (44)", () => {
     expect(sympyStr(nP('uomwvsn'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (353)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (354)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (355)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (356)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (357)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (358)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (359)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (360)");
   it("test_nC_nP_nT:1004 (45)", () => {
     expect(sympyStr(nP('bmwsnyv'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (361)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (362)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (363)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (364)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (365)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (366)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (367)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (368)");
   it("test_nC_nP_nT:1004 (46)", () => {
     expect(sympyStr(nP('wbfociw'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (369)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (370)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (371)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (372)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (373)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (374)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (375)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (376)");
   it("test_nC_nP_nT:1004 (47)", () => {
     expect(sympyStr(nP('foqprty'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (377)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (378)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (379)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (380)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (381)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (382)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (383)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (384)");
   it("test_nC_nP_nT:1004 (48)", () => {
     expect(sympyStr(nP('abpkjob'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (385)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (386)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (387)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (388)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (389)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (390)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (391)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (392)");
   it("test_nC_nP_nT:1004 (49)", () => {
     expect(sympyStr(nP('zzngruc'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (393)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (394)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (395)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (396)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (397)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (398)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (399)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (400)");
   it("test_nC_nP_nT:1004 (50)", () => {
     expect(sympyStr(nP('xeamvnk'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (401)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (402)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1001 (403)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 73
+  it.todo("test_nC_nP_nT:1001 (404)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 208
+  it.todo("test_nC_nP_nT:1001 (405)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (406)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (407)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (408)");
   it("test_nC_nP_nT:1004 (51)", () => {
     expect(sympyStr(nP('agawyav'))).toBe('2468');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (409)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (410)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 22
+  it.todo("test_nC_nP_nT:1001 (411)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 84
+  it.todo("test_nC_nP_nT:1001 (412)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 270
+  it.todo("test_nC_nP_nT:1001 (413)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 690
+  it.todo("test_nC_nP_nT:1001 (414)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (415)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (416)");
   it("test_nC_nP_nT:1004 (52)", () => {
     expect(sympyStr(nP('qtdgdtu'))).toBe('3592');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (417)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (418)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (419)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (420)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (421)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (422)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (423)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (424)");
   it("test_nC_nP_nT:1004 (53)", () => {
     expect(sympyStr(nP('gjiwfdp'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (425)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (426)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (427)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (428)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (429)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (430)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (431)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (432)");
   it("test_nC_nP_nT:1004 (54)", () => {
     expect(sympyStr(nP('mucaioz'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (433)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (434)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (435)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (436)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (437)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (438)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (439)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (440)");
   it("test_nC_nP_nT:1004 (55)", () => {
     expect(sympyStr(nP('zdieuqu'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (441)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (442)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (443)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (444)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (445)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (446)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (447)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (448)");
   it("test_nC_nP_nT:1004 (56)", () => {
     expect(sympyStr(nP('uldeiab'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (449)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (450)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (451)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (452)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (453)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (454)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (455)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (456)");
   it("test_nC_nP_nT:1004 (57)", () => {
     expect(sympyStr(nP('bgvirkl'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (457)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (458)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (459)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (460)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (461)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (462)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (463)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (464)");
   it("test_nC_nP_nT:1004 (58)", () => {
     expect(sympyStr(nP('sbxwtup'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (465)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (466)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (467)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (468)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (469)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (470)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (471)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (472)");
   it("test_nC_nP_nT:1004 (59)", () => {
     expect(sympyStr(nP('wuounlr'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (473)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (474)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (475)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (476)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (477)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (478)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (479)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (480)");
   it("test_nC_nP_nT:1004 (60)", () => {
     expect(sympyStr(nP('fgmsjae'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (481)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (482)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (483)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (484)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (485)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (486)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (487)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (488)");
   it("test_nC_nP_nT:1004 (61)", () => {
     expect(sympyStr(nP('eikkzlw'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (489)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (490)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (491)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (492)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (493)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (494)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (495)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (496)");
   it("test_nC_nP_nT:1004 (62)", () => {
     expect(sympyStr(nP('ckytbbi'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (497)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (498)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (499)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (500)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (501)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (502)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (503)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (504)");
   it("test_nC_nP_nT:1004 (63)", () => {
     expect(sympyStr(nP('fesjlmr'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (505)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (506)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (507)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (508)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (509)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (510)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (511)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (512)");
   it("test_nC_nP_nT:1004 (64)", () => {
     expect(sympyStr(nP('ejdpxhb'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (513)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (514)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (515)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (516)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (517)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (518)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (519)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (520)");
   it("test_nC_nP_nT:1004 (65)", () => {
     expect(sympyStr(nP('jfqxcjm'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (521)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (522)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (523)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (524)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (525)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (526)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (527)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (528)");
   it("test_nC_nP_nT:1004 (66)", () => {
     expect(sympyStr(nP('kjnddrp'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (529)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 4
+  it.todo("test_nC_nP_nT:1001 (530)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1001 (531)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 51
+  it.todo("test_nC_nP_nT:1001 (532)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 150
+  it.todo("test_nC_nP_nT:1001 (533)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 360
+  it.todo("test_nC_nP_nT:1001 (534)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 630
+  it.todo("test_nC_nP_nT:1001 (535)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 630
+  it.todo("test_nC_nP_nT:1001 (536)");
   it("test_nC_nP_nT:1004 (67)", () => {
     expect(sympyStr(nP('pkzzkdp'))).toBe('1841');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (537)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (538)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (539)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (540)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (541)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (542)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (543)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (544)");
   it("test_nC_nP_nT:1004 (68)", () => {
     expect(sympyStr(nP('dwpnbjk'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (545)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (546)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (547)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (548)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (549)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (550)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (551)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (552)");
   it("test_nC_nP_nT:1004 (69)", () => {
     expect(sympyStr(nP('xvefusm'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (553)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 4
+  it.todo("test_nC_nP_nT:1001 (554)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 14
+  it.todo("test_nC_nP_nT:1001 (555)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 43
+  it.todo("test_nC_nP_nT:1001 (556)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 114
+  it.todo("test_nC_nP_nT:1001 (557)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 250
+  it.todo("test_nC_nP_nT:1001 (558)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 420
+  it.todo("test_nC_nP_nT:1001 (559)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 420
+  it.todo("test_nC_nP_nT:1001 (560)");
   it("test_nC_nP_nT:1004 (70)", () => {
     expect(sympyStr(nP('zucczcg'))).toBe('1266');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (561)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (562)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (563)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (564)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (565)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (566)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (567)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (568)");
   it("test_nC_nP_nT:1004 (71)", () => {
     expect(sympyStr(nP('xhbmadm'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (569)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (570)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (571)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (572)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (573)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (574)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (575)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (576)");
   it("test_nC_nP_nT:1004 (72)", () => {
     expect(sympyStr(nP('rqjopzs'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (577)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (578)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (579)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (580)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (581)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (582)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (583)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (584)");
   it("test_nC_nP_nT:1004 (73)", () => {
     expect(sympyStr(nP('wvgnclh'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (585)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (586)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (587)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (588)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (589)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (590)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (591)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (592)");
   it("test_nC_nP_nT:1004 (74)", () => {
     expect(sympyStr(nP('isyfngl'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (593)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (594)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (595)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (596)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (597)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (598)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (599)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (600)");
   it("test_nC_nP_nT:1004 (75)", () => {
     expect(sympyStr(nP('dcwaqoy'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (601)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (602)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (603)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (604)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (605)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (606)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (607)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (608)");
   it("test_nC_nP_nT:1004 (76)", () => {
     expect(sympyStr(nP('vgdpmig'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (609)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (610)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (611)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (612)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (613)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (614)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (615)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (616)");
   it("test_nC_nP_nT:1004 (77)", () => {
     expect(sympyStr(nP('ubzgted'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (617)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (618)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (619)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (620)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (621)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (622)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (623)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (624)");
   it("test_nC_nP_nT:1004 (78)", () => {
     expect(sympyStr(nP('gomlred'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (625)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (626)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (627)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (628)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (629)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (630)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (631)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (632)");
   it("test_nC_nP_nT:1004 (79)", () => {
     expect(sympyStr(nP('tpesmuv'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (633)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (634)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1001 (635)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 73
+  it.todo("test_nC_nP_nT:1001 (636)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 208
+  it.todo("test_nC_nP_nT:1001 (637)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (638)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (639)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (640)");
   it("test_nC_nP_nT:1004 (80)", () => {
     expect(sympyStr(nP('nqpvkpp'))).toBe('2468');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (641)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (642)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (643)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (644)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (645)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (646)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (647)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (648)");
   it("test_nC_nP_nT:1004 (81)", () => {
     expect(sympyStr(nP('uvgrtha'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (649)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (650)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1001 (651)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 73
+  it.todo("test_nC_nP_nT:1001 (652)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 208
+  it.todo("test_nC_nP_nT:1001 (653)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (654)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (655)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (656)");
   it("test_nC_nP_nT:1004 (82)", () => {
     expect(sympyStr(nP('kwxkkbq'))).toBe('2468');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (657)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (658)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (659)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (660)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (661)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (662)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (663)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (664)");
   it("test_nC_nP_nT:1004 (83)", () => {
     expect(sympyStr(nP('eitzems'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (665)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (666)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 22
+  it.todo("test_nC_nP_nT:1001 (667)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 84
+  it.todo("test_nC_nP_nT:1001 (668)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 270
+  it.todo("test_nC_nP_nT:1001 (669)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 690
+  it.todo("test_nC_nP_nT:1001 (670)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (671)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (672)");
   it("test_nC_nP_nT:1004 (84)", () => {
     expect(sympyStr(nP('jwwzpcz'))).toBe('3592');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (673)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (674)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 22
+  it.todo("test_nC_nP_nT:1001 (675)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 84
+  it.todo("test_nC_nP_nT:1001 (676)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 270
+  it.todo("test_nC_nP_nT:1001 (677)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 690
+  it.todo("test_nC_nP_nT:1001 (678)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (679)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (680)");
   it("test_nC_nP_nT:1004 (85)", () => {
     expect(sympyStr(nP('cqbcheb'))).toBe('3592');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (681)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (682)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (683)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (684)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (685)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (686)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (687)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (688)");
   it("test_nC_nP_nT:1004 (86)", () => {
     expect(sympyStr(nP('jayokfz'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (689)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (690)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (691)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (692)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (693)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (694)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (695)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (696)");
   it("test_nC_nP_nT:1004 (87)", () => {
     expect(sympyStr(nP('euolqmq'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (697)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (698)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (699)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (700)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (701)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (702)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (703)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (704)");
   it("test_nC_nP_nT:1004 (88)", () => {
     expect(sympyStr(nP('qbscvzz'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (705)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (706)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (707)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (708)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (709)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (710)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (711)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (712)");
   it("test_nC_nP_nT:1004 (89)", () => {
     expect(sympyStr(nP('qytcxny'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (713)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (714)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (715)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (716)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (717)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (718)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (719)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (720)");
   it("test_nC_nP_nT:1004 (90)", () => {
     expect(sympyStr(nP('gjrtnpz'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (721)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (722)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (723)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (724)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (725)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (726)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (727)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (728)");
   it("test_nC_nP_nT:1004 (91)", () => {
     expect(sympyStr(nP('mtshzav'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (729)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (730)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (731)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (732)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (733)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (734)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (735)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (736)");
   it("test_nC_nP_nT:1004 (92)", () => {
     expect(sympyStr(nP('axfjqsi'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (737)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (738)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (739)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (740)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (741)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (742)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (743)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (744)");
   it("test_nC_nP_nT:1004 (93)", () => {
     expect(sympyStr(nP('kcpijyn'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (745)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (746)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (747)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (748)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (749)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (750)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (751)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (752)");
   it("test_nC_nP_nT:1004 (94)", () => {
     expect(sympyStr(nP('mzmbfue'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (753)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (754)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (755)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (756)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (757)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (758)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (759)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (760)");
   it("test_nC_nP_nT:1004 (95)", () => {
     expect(sympyStr(nP('hjxkbbp'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (761)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (762)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (763)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (764)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (765)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (766)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (767)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (768)");
   it("test_nC_nP_nT:1004 (96)", () => {
     expect(sympyStr(nP('neptwcv'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (769)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (770)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (771)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (772)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (773)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (774)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (775)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (776)");
   it("test_nC_nP_nT:1004 (97)", () => {
     expect(sympyStr(nP('wezlnbt'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (777)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1001 (778)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1001 (779)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1001 (780)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 480
+  it.todo("test_nC_nP_nT:1001 (781)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1320
+  it.todo("test_nC_nP_nT:1001 (782)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (783)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (784)");
   it("test_nC_nP_nT:1004 (98)", () => {
     expect(sympyStr(nP('omobdpy'))).toBe('7013');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (785)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1001 (786)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 22
+  it.todo("test_nC_nP_nT:1001 (787)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 84
+  it.todo("test_nC_nP_nT:1001 (788)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 270
+  it.todo("test_nC_nP_nT:1001 (789)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 690
+  it.todo("test_nC_nP_nT:1001 (790)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (791)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1260
+  it.todo("test_nC_nP_nT:1001 (792)");
   it("test_nC_nP_nT:1004 (99)", () => {
     expect(sympyStr(nP('eabtteu'))).toBe('3592');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1001 (793)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1001 (794)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 42
+  it.todo("test_nC_nP_nT:1001 (795)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 210
+  it.todo("test_nC_nP_nT:1001 (796)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 840
+  it.todo("test_nC_nP_nT:1001 (797)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 2520
+  it.todo("test_nC_nP_nT:1001 (798)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (799)");
+  // printed with iterated-length
+  //   assert len(list(multiset_permutations(s, i))) == check
+  //   => 5040
+  it.todo("test_nC_nP_nT:1001 (800)");
   it("test_nC_nP_nT:1004 (100)", () => {
     expect(sympyStr(nP('kdwrulg'))).toBe('13700');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (2)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (3)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (4)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (5)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (6)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (7)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (8)");
   it("test_nC_nP_nT:1020", () => {
     expect(sympyStr(nC('mzyypdb'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (9)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (10)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (11)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (12)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (13)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (14)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (15)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (16)");
   it("test_nC_nP_nT:1020 (2)", () => {
     expect(sympyStr(nC('twotuku'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (17)");
   it("test_nC_nP_nT:1019", () => {
     expect(sympyStr(nC(rational(7), rational(0)))).toBe('1');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (18)");
   it("test_nC_nP_nT:1019 (2)", () => {
     expect(sympyStr(nC(rational(7), rational(1)))).toBe('7');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (19)");
   it("test_nC_nP_nT:1019 (3)", () => {
     expect(sympyStr(nC(rational(7), rational(2)))).toBe('21');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (20)");
   it("test_nC_nP_nT:1019 (4)", () => {
     expect(sympyStr(nC(rational(7), rational(3)))).toBe('35');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (21)");
   it("test_nC_nP_nT:1019 (5)", () => {
     expect(sympyStr(nC(rational(7), rational(4)))).toBe('35');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (22)");
   it("test_nC_nP_nT:1019 (6)", () => {
     expect(sympyStr(nC(rational(7), rational(5)))).toBe('21');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (23)");
   it("test_nC_nP_nT:1019 (7)", () => {
     expect(sympyStr(nC(rational(7), rational(6)))).toBe('7');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (24)");
   it("test_nC_nP_nT:1019 (8)", () => {
     expect(sympyStr(nC(rational(7), rational(7)))).toBe('1');
   });
@@ -6576,294 +9880,3398 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1022", () => {
     expect(sympyStr(nC(rational(7)))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (25)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (26)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (27)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (28)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (29)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (30)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (31)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (32)");
   it("test_nC_nP_nT:1020 (4)", () => {
     expect(sympyStr(nC('mzjxvzd'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (33)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (34)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (35)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (36)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (37)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (38)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (39)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (40)");
   it("test_nC_nP_nT:1020 (5)", () => {
     expect(sympyStr(nC('qzgbzmo'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (41)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (42)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (43)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (44)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (45)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (46)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (47)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (48)");
   it("test_nC_nP_nT:1020 (6)", () => {
     expect(sympyStr(nC('lygolzu'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (49)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (50)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (51)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (52)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (53)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (54)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (55)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (56)");
   it("test_nC_nP_nT:1020 (7)", () => {
     expect(sympyStr(nC('cbbpiaq'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (57)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (58)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (59)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (60)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (61)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (62)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (63)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (64)");
   it("test_nC_nP_nT:1020 (8)", () => {
     expect(sympyStr(nC('vssghcy'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (65)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (66)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (67)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1017 (68)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1017 (69)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (70)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (71)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (72)");
   it("test_nC_nP_nT:1020 (9)", () => {
     expect(sympyStr(nC('uyqwqnq'))).toBe('64');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (73)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (74)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (75)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (76)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (77)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (78)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (79)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (80)");
   it("test_nC_nP_nT:1020 (10)", () => {
     expect(sympyStr(nC('jdensnc'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (81)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (82)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (83)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (84)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (85)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (86)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (87)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (88)");
   it("test_nC_nP_nT:1020 (11)", () => {
     expect(sympyStr(nC('dncdnye'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (89)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (90)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (91)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (92)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (93)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (94)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (95)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (96)");
   it("test_nC_nP_nT:1020 (12)", () => {
     expect(sympyStr(nC('xazonvn'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (97)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (98)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (99)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (100)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (101)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (102)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (103)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (104)");
   it("test_nC_nP_nT:1020 (13)", () => {
     expect(sympyStr(nC('apkxicl'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (105)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (106)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (107)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1017 (108)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1017 (109)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (110)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (111)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (112)");
   it("test_nC_nP_nT:1020 (14)", () => {
     expect(sympyStr(nC('cdlwall'))).toBe('64');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (113)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (114)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (115)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (116)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (117)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (118)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (119)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (120)");
   it("test_nC_nP_nT:1020 (15)", () => {
     expect(sympyStr(nC('fahlcte'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (121)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (122)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (123)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (124)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (125)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (126)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (127)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (128)");
   it("test_nC_nP_nT:1020 (16)", () => {
     expect(sympyStr(nC('gagvvxd'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (129)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (130)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (131)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (132)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (133)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (134)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (135)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (136)");
   it("test_nC_nP_nT:1020 (17)", () => {
     expect(sympyStr(nC('xajlwat'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (137)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (138)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (139)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (140)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (141)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (142)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (143)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (144)");
   it("test_nC_nP_nT:1020 (18)", () => {
     expect(sympyStr(nC('hefodpl'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (145)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (146)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (147)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (148)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (149)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (150)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (151)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (152)");
   it("test_nC_nP_nT:1020 (19)", () => {
     expect(sympyStr(nC('wieaglk'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (153)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (154)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (155)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (156)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (157)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (158)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (159)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (160)");
   it("test_nC_nP_nT:1020 (20)", () => {
     expect(sympyStr(nC('pjjrukf'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (161)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (162)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (163)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (164)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (165)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (166)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (167)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (168)");
   it("test_nC_nP_nT:1020 (21)", () => {
     expect(sympyStr(nC('scdrsjf'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (169)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (170)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (171)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (172)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (173)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (174)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (175)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (176)");
   it("test_nC_nP_nT:1020 (22)", () => {
     expect(sympyStr(nC('meezhkq'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (177)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (178)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (179)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (180)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (181)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (182)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (183)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (184)");
   it("test_nC_nP_nT:1020 (23)", () => {
     expect(sympyStr(nC('hhyfjln'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (185)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (186)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (187)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (188)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (189)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (190)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (191)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (192)");
   it("test_nC_nP_nT:1020 (24)", () => {
     expect(sympyStr(nC('vbetamc'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (193)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (194)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (195)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (196)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (197)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (198)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (199)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (200)");
   it("test_nC_nP_nT:1020 (25)", () => {
     expect(sympyStr(nC('wcenjrn'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (201)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (202)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (203)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (204)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (205)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (206)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (207)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (208)");
   it("test_nC_nP_nT:1020 (26)", () => {
     expect(sympyStr(nC('xesnjul'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (209)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (210)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (211)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (212)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (213)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (214)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (215)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (216)");
   it("test_nC_nP_nT:1020 (27)", () => {
     expect(sympyStr(nC('chouluq'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (217)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (218)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (219)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (220)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (221)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (222)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (223)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (224)");
   it("test_nC_nP_nT:1020 (28)", () => {
     expect(sympyStr(nC('bmnanxk'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (225)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (226)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (227)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (228)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (229)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (230)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (231)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (232)");
   it("test_nC_nP_nT:1020 (29)", () => {
     expect(sympyStr(nC('ogljpcf'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (233)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (234)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (235)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (236)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (237)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (238)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (239)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (240)");
   it("test_nC_nP_nT:1020 (30)", () => {
     expect(sympyStr(nC('zdidrtw'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (241)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (242)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (243)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (244)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (245)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (246)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (247)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (248)");
   it("test_nC_nP_nT:1020 (31)", () => {
     expect(sympyStr(nC('ezwomfy'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (249)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (250)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (251)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (252)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (253)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (254)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (255)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (256)");
   it("test_nC_nP_nT:1020 (32)", () => {
     expect(sympyStr(nC('nnfhokq'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (257)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (258)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (259)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (260)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (261)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (262)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (263)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (264)");
   it("test_nC_nP_nT:1020 (33)", () => {
     expect(sympyStr(nC('elouucp'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (265)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (266)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (267)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (268)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (269)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (270)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (271)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (272)");
   it("test_nC_nP_nT:1020 (34)", () => {
     expect(sympyStr(nC('ygjawot'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (273)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (274)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (275)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (276)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (277)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (278)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (279)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (280)");
   it("test_nC_nP_nT:1020 (35)", () => {
     expect(sympyStr(nC('oagjdyu'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (281)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (282)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (283)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (284)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (285)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (286)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (287)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (288)");
   it("test_nC_nP_nT:1020 (36)", () => {
     expect(sympyStr(nC('jrtenwy'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (289)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (290)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (291)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (292)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (293)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (294)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (295)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (296)");
   it("test_nC_nP_nT:1020 (37)", () => {
     expect(sympyStr(nC('pcvpyhr'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (297)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (298)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (299)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (300)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (301)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (302)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (303)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (304)");
   it("test_nC_nP_nT:1020 (38)", () => {
     expect(sympyStr(nC('ymiuadi'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (305)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (306)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (307)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (308)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (309)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (310)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (311)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (312)");
   it("test_nC_nP_nT:1020 (39)", () => {
     expect(sympyStr(nC('vbaimqs'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (313)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (314)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (315)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (316)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (317)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (318)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (319)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (320)");
   it("test_nC_nP_nT:1020 (40)", () => {
     expect(sympyStr(nC('wmodxil'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (321)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (322)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (323)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (324)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (325)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (326)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (327)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (328)");
   it("test_nC_nP_nT:1020 (41)", () => {
     expect(sympyStr(nC('jyvgtcb'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (329)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (330)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (331)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (332)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (333)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (334)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (335)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (336)");
   it("test_nC_nP_nT:1020 (42)", () => {
     expect(sympyStr(nC('czijrkd'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (337)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (338)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (339)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (340)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (341)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (342)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (343)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (344)");
   it("test_nC_nP_nT:1020 (43)", () => {
     expect(sympyStr(nC('qhyfcnj'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (345)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (346)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (347)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (348)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (349)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (350)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (351)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (352)");
   it("test_nC_nP_nT:1020 (44)", () => {
     expect(sympyStr(nC('jqesqug'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (353)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (354)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (355)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (356)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (357)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (358)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (359)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (360)");
   it("test_nC_nP_nT:1020 (45)", () => {
     expect(sympyStr(nC('rdnurmx'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (361)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (362)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (363)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (364)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (365)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (366)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (367)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (368)");
   it("test_nC_nP_nT:1020 (46)", () => {
     expect(sympyStr(nC('yzijols'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (369)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (370)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (371)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (372)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (373)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (374)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (375)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (376)");
   it("test_nC_nP_nT:1020 (47)", () => {
     expect(sympyStr(nC('uefdwdm'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (377)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (378)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (379)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (380)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (381)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (382)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (383)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (384)");
   it("test_nC_nP_nT:1020 (48)", () => {
     expect(sympyStr(nC('msoervj'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (385)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (386)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (387)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (388)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (389)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (390)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (391)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (392)");
   it("test_nC_nP_nT:1020 (49)", () => {
     expect(sympyStr(nC('lupxngp'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (393)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (394)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (395)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (396)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (397)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (398)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (399)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (400)");
   it("test_nC_nP_nT:1020 (50)", () => {
     expect(sympyStr(nC('pwqkpub'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (401)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (402)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (403)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (404)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (405)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (406)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (407)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (408)");
   it("test_nC_nP_nT:1020 (51)", () => {
     expect(sympyStr(nC('ojexpbt'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (409)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (410)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (411)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (412)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (413)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (414)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (415)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (416)");
   it("test_nC_nP_nT:1020 (52)", () => {
     expect(sympyStr(nC('galpmaq'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (417)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 4
+  it.todo("test_nC_nP_nT:1017 (418)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 8
+  it.todo("test_nC_nP_nT:1017 (419)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (420)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (421)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 8
+  it.todo("test_nC_nP_nT:1017 (422)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 4
+  it.todo("test_nC_nP_nT:1017 (423)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (424)");
   it("test_nC_nP_nT:1020 (53)", () => {
     expect(sympyStr(nC('cvcvxvm'))).toBe('48');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (425)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (426)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (427)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (428)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (429)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (430)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (431)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (432)");
   it("test_nC_nP_nT:1020 (54)", () => {
     expect(sympyStr(nC('albdtai'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (433)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (434)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (435)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (436)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (437)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (438)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (439)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (440)");
   it("test_nC_nP_nT:1020 (55)", () => {
     expect(sympyStr(nC('uwjxhey'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (441)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (442)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (443)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (444)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (445)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (446)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (447)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (448)");
   it("test_nC_nP_nT:1020 (56)", () => {
     expect(sympyStr(nC('sjgdnow'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (449)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (450)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (451)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (452)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (453)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (454)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (455)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (456)");
   it("test_nC_nP_nT:1020 (57)", () => {
     expect(sympyStr(nC('kmfknuv'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (457)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (458)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (459)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (460)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (461)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (462)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (463)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (464)");
   it("test_nC_nP_nT:1020 (58)", () => {
     expect(sympyStr(nC('neoweqk'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (465)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (466)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (467)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (468)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (469)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (470)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (471)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (472)");
   it("test_nC_nP_nT:1020 (59)", () => {
     expect(sympyStr(nC('egfolzm'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (473)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (474)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (475)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (476)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (477)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (478)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (479)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (480)");
   it("test_nC_nP_nT:1020 (60)", () => {
     expect(sympyStr(nC('nzpmxhz'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (481)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (482)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (483)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (484)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (485)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (486)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (487)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (488)");
   it("test_nC_nP_nT:1020 (61)", () => {
     expect(sympyStr(nC('gogswbm'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (489)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (490)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (491)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (492)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (493)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (494)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (495)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (496)");
   it("test_nC_nP_nT:1020 (62)", () => {
     expect(sympyStr(nC('bhucflb'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (497)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (498)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (499)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (500)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (501)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (502)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (503)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (504)");
   it("test_nC_nP_nT:1020 (63)", () => {
     expect(sympyStr(nC('xuvfhtj'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (505)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (506)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (507)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (508)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (509)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (510)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (511)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (512)");
   it("test_nC_nP_nT:1020 (64)", () => {
     expect(sympyStr(nC('tcwqyjy'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (513)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (514)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (515)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (516)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (517)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (518)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (519)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (520)");
   it("test_nC_nP_nT:1020 (65)", () => {
     expect(sympyStr(nC('lnobuwq'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (521)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (522)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (523)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (524)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (525)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (526)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (527)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (528)");
   it("test_nC_nP_nT:1020 (66)", () => {
     expect(sympyStr(nC('vurxnso'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (529)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (530)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (531)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (532)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (533)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (534)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (535)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (536)");
   it("test_nC_nP_nT:1020 (67)", () => {
     expect(sympyStr(nC('piwpgki'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (537)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (538)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (539)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1017 (540)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1017 (541)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1017 (542)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (543)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (544)");
   it("test_nC_nP_nT:1020 (68)", () => {
     expect(sympyStr(nC('bbbflaj'))).toBe('64');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (545)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (546)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (547)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (548)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (549)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (550)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (551)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (552)");
   it("test_nC_nP_nT:1020 (69)", () => {
     expect(sympyStr(nC('uaecznv'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (553)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (554)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (555)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (556)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (557)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (558)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (559)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (560)");
   it("test_nC_nP_nT:1020 (70)", () => {
     expect(sympyStr(nC('htmrhog'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (561)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (562)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (563)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (564)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (565)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (566)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (567)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (568)");
   it("test_nC_nP_nT:1020 (71)", () => {
     expect(sympyStr(nC('ktdtczk'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (569)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (570)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (571)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (572)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (573)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (574)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (575)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (576)");
   it("test_nC_nP_nT:1020 (72)", () => {
     expect(sympyStr(nC('krokiaq'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (577)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (578)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (579)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (580)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (581)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (582)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (583)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (584)");
   it("test_nC_nP_nT:1020 (73)", () => {
     expect(sympyStr(nC('bglcgql'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (585)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (586)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (587)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (588)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 18
+  it.todo("test_nC_nP_nT:1017 (589)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1017 (590)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 5
+  it.todo("test_nC_nP_nT:1017 (591)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (592)");
   it("test_nC_nP_nT:1020 (74)", () => {
     expect(sympyStr(nC('ggivxxj'))).toBe('72');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (593)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (594)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (595)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (596)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (597)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (598)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (599)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (600)");
   it("test_nC_nP_nT:1020 (75)", () => {
     expect(sympyStr(nC('jqmiplw'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (601)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (602)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (603)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (604)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (605)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (606)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (607)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (608)");
   it("test_nC_nP_nT:1020 (76)", () => {
     expect(sympyStr(nC('hbjrcao'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (609)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (610)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (611)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (612)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (613)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (614)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (615)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (616)");
   it("test_nC_nP_nT:1020 (77)", () => {
     expect(sympyStr(nC('pxobznp'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (617)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 4
+  it.todo("test_nC_nP_nT:1017 (618)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 9
+  it.todo("test_nC_nP_nT:1017 (619)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 13
+  it.todo("test_nC_nP_nT:1017 (620)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 13
+  it.todo("test_nC_nP_nT:1017 (621)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 9
+  it.todo("test_nC_nP_nT:1017 (622)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 4
+  it.todo("test_nC_nP_nT:1017 (623)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (624)");
   it("test_nC_nP_nT:1020 (78)", () => {
     expect(sympyStr(nC('oodcchd'))).toBe('54');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (625)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (626)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (627)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (628)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (629)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (630)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (631)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (632)");
   it("test_nC_nP_nT:1020 (79)", () => {
     expect(sympyStr(nC('yengotc'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (633)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (634)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (635)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (636)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (637)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (638)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (639)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (640)");
   it("test_nC_nP_nT:1020 (80)", () => {
     expect(sympyStr(nC('nrymbfh'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (641)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (642)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (643)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (644)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (645)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (646)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (647)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (648)");
   it("test_nC_nP_nT:1020 (81)", () => {
     expect(sympyStr(nC('pheilkn'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (649)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (650)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (651)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (652)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (653)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (654)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (655)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (656)");
   it("test_nC_nP_nT:1020 (82)", () => {
     expect(sympyStr(nC('drjtrzg'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (657)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (658)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (659)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (660)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (661)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (662)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (663)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (664)");
   it("test_nC_nP_nT:1020 (83)", () => {
     expect(sympyStr(nC('wjyoqto'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (665)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (666)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (667)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (668)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (669)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (670)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (671)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (672)");
   it("test_nC_nP_nT:1020 (84)", () => {
     expect(sympyStr(nC('ruiihad'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (673)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (674)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (675)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (676)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (677)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (678)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (679)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (680)");
   it("test_nC_nP_nT:1020 (85)", () => {
     expect(sympyStr(nC('tzwdfxn'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (681)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (682)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (683)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (684)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (685)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (686)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (687)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (688)");
   it("test_nC_nP_nT:1020 (86)", () => {
     expect(sympyStr(nC('hgjxvax'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (689)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (690)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (691)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (692)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (693)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (694)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (695)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (696)");
   it("test_nC_nP_nT:1020 (87)", () => {
     expect(sympyStr(nC('rqnbdmu'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (697)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (698)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (699)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (700)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (701)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (702)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (703)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (704)");
   it("test_nC_nP_nT:1020 (88)", () => {
     expect(sympyStr(nC('idxslhv'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (705)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (706)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (707)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (708)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (709)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (710)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (711)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (712)");
   it("test_nC_nP_nT:1020 (89)", () => {
     expect(sympyStr(nC('wwrvjhx'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (713)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (714)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (715)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (716)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (717)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (718)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (719)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (720)");
   it("test_nC_nP_nT:1020 (90)", () => {
     expect(sympyStr(nC('hcqjvkh'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (721)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (722)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (723)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (724)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (725)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (726)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (727)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (728)");
   it("test_nC_nP_nT:1020 (91)", () => {
     expect(sympyStr(nC('lupjsfe'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (729)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (730)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (731)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (732)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (733)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (734)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (735)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (736)");
   it("test_nC_nP_nT:1020 (92)", () => {
     expect(sympyStr(nC('zarqkls'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (737)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (738)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (739)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (740)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (741)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (742)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (743)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (744)");
   it("test_nC_nP_nT:1020 (93)", () => {
     expect(sympyStr(nC('uazemef'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (745)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (746)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (747)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (748)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1017 (749)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1017 (750)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1017 (751)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (752)");
   it("test_nC_nP_nT:1020 (94)", () => {
     expect(sympyStr(nC('qceygzy'))).toBe('96');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (753)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (754)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (755)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (756)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (757)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (758)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (759)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (760)");
   it("test_nC_nP_nT:1020 (95)", () => {
     expect(sympyStr(nC('psywghx'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (761)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (762)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (763)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (764)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (765)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (766)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (767)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (768)");
   it("test_nC_nP_nT:1020 (96)", () => {
     expect(sympyStr(nC('ehymlts'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (769)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (770)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (771)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (772)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (773)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (774)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (775)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (776)");
   it("test_nC_nP_nT:1020 (97)", () => {
     expect(sympyStr(nC('eupdtaq'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (777)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (778)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (779)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (780)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (781)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (782)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (783)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (784)");
   it("test_nC_nP_nT:1020 (98)", () => {
     expect(sympyStr(nC('tlpojah'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (785)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (786)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (787)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (788)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (789)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (790)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (791)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (792)");
   it("test_nC_nP_nT:1020 (99)", () => {
     expect(sympyStr(nC('rufvpzx'))).toBe('128');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (793)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (794)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (795)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (796)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1017 (797)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1017 (798)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1017 (799)");
+  // printed with iterated-length
+  //   assert len(list(multiset_combinations(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1017 (800)");
   it("test_nC_nP_nT:1020 (100)", () => {
     expect(sympyStr(nC('prkwcie'))).toBe('128');
   });
@@ -6918,51 +13326,295 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1034 (9)", () => {
     expect(sympyStr(nT(rational(9)))).toBe('30');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (2)");
   it("test_nC_nP_nT:1042", () => {
     expect(sympyStr(nT([0]))).toBe('1');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (3)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (4)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (5)");
   it("test_nC_nP_nT:1042 (2)", () => {
     expect(sympyStr(nT([0, 1]))).toBe('2');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (6)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 3
+  it.todo("test_nC_nP_nT:1041 (7)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (8)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (9)");
   it("test_nC_nP_nT:1042 (3)", () => {
     expect(sympyStr(nT([0, 1, 2]))).toBe('5');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (10)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 7
+  it.todo("test_nC_nP_nT:1041 (11)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 6
+  it.todo("test_nC_nP_nT:1041 (12)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (13)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (14)");
   it("test_nC_nP_nT:1042 (4)", () => {
     expect(sympyStr(nT([0, 1, 2, 3]))).toBe('15');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (15)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1041 (16)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 25
+  it.todo("test_nC_nP_nT:1041 (17)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 10
+  it.todo("test_nC_nP_nT:1041 (18)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (19)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (20)");
   it("test_nC_nP_nT:1042 (5)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4]))).toBe('52');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (21)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1041 (22)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1041 (23)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 65
+  it.todo("test_nC_nP_nT:1041 (24)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 15
+  it.todo("test_nC_nP_nT:1041 (25)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (26)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (27)");
   it("test_nC_nP_nT:1042 (6)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5]))).toBe('203');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (28)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1041 (29)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1041 (30)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1041 (31)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1041 (32)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1041 (33)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (34)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (35)");
   it("test_nC_nP_nT:1042 (7)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6]))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (36)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 127
+  it.todo("test_nC_nP_nT:1041 (37)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 966
+  it.todo("test_nC_nP_nT:1041 (38)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1701
+  it.todo("test_nC_nP_nT:1041 (39)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1050
+  it.todo("test_nC_nP_nT:1041 (40)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 266
+  it.todo("test_nC_nP_nT:1041 (41)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 28
+  it.todo("test_nC_nP_nT:1041 (42)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (43)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (44)");
   it("test_nC_nP_nT:1042 (8)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6, 7]))).toBe('4140');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (45)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 255
+  it.todo("test_nC_nP_nT:1041 (46)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 3025
+  it.todo("test_nC_nP_nT:1041 (47)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 7770
+  it.todo("test_nC_nP_nT:1041 (48)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 6951
+  it.todo("test_nC_nP_nT:1041 (49)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 2646
+  it.todo("test_nC_nP_nT:1041 (50)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 462
+  it.todo("test_nC_nP_nT:1041 (51)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 36
+  it.todo("test_nC_nP_nT:1041 (52)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1041 (53)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(list(range(i)), j))) == check
+  //   => 0
+  it.todo("test_nC_nP_nT:1041 (54)");
   it("test_nC_nP_nT:1042 (9)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6, 7, 8]))).toBe('21147');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052");
   it("test_nC_nP_nT:1054", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(1)))).toBe('1');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (2)");
   it("test_nC_nP_nT:1054 (2)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(2)))).toBe('63');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (3)");
   it("test_nC_nP_nT:1054 (3)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(3)))).toBe('301');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (4)");
   it("test_nC_nP_nT:1054 (4)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(4)))).toBe('350');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (5)");
   it("test_nC_nP_nT:1054 (5)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(5)))).toBe('140');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (6)");
   it("test_nC_nP_nT:1054 (6)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(6)))).toBe('21');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (7)");
   it("test_nC_nP_nT:1054 (7)", () => {
     expect(sympyStr(nT([0, 1, 2, 3, 4, 5, 6], rational(7)))).toBe('1');
   });
@@ -6972,300 +13624,3072 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1057", () => {
     expect(sympyStr(nT('tmwgkzj'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (8)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (9)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (10)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (11)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (12)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (13)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (14)");
   it("test_nC_nP_nT:1057 (2)", () => {
     expect(sympyStr(nT('mbgbkxx'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (15)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1052 (16)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 104
+  it.todo("test_nC_nP_nT:1052 (17)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 102
+  it.todo("test_nC_nP_nT:1052 (18)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 46
+  it.todo("test_nC_nP_nT:1052 (19)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1052 (20)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (21)");
   it("test_nC_nP_nT:1057 (3)", () => {
     expect(sympyStr(nT('hkovxvv'))).toBe('296');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (22)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (23)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (24)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (25)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (26)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (27)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (28)");
   it("test_nC_nP_nT:1057 (4)", () => {
     expect(sympyStr(nT('hilvfja'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (29)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (30)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (31)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (32)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (33)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (34)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (35)");
   it("test_nC_nP_nT:1057 (5)", () => {
     expect(sympyStr(nT('lsrbxue'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (36)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (37)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (38)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (39)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (40)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (41)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (42)");
   it("test_nC_nP_nT:1057 (6)", () => {
     expect(sympyStr(nT('lapubah'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (43)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (44)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (45)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (46)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (47)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (48)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (49)");
   it("test_nC_nP_nT:1057 (7)", () => {
     expect(sympyStr(nT('bahukcb'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (50)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (51)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (52)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (53)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (54)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (55)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (56)");
   it("test_nC_nP_nT:1057 (8)", () => {
     expect(sympyStr(nT('lvnegon'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (57)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (58)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (59)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (60)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (61)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (62)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (63)");
   it("test_nC_nP_nT:1057 (9)", () => {
     expect(sympyStr(nT('eljfukx'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (64)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (65)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (66)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (67)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (68)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (69)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (70)");
   it("test_nC_nP_nT:1057 (10)", () => {
     expect(sympyStr(nT('zxnmani'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (71)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (72)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (73)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (74)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (75)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (76)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (77)");
   it("test_nC_nP_nT:1057 (11)", () => {
     expect(sympyStr(nT('rrzxvwo'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (78)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (79)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (80)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (81)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (82)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (83)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (84)");
   it("test_nC_nP_nT:1057 (12)", () => {
     expect(sympyStr(nT('ybsdnmf'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (85)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (86)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (87)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (88)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (89)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (90)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (91)");
   it("test_nC_nP_nT:1057 (13)", () => {
     expect(sympyStr(nT('aqetvqx'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (92)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (93)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (94)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (95)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (96)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (97)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (98)");
   it("test_nC_nP_nT:1057 (14)", () => {
     expect(sympyStr(nT('weckhfh'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (99)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (100)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (101)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (102)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (103)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (104)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (105)");
   it("test_nC_nP_nT:1057 (15)", () => {
     expect(sympyStr(nT('azfxzvr'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (106)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (107)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (108)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (109)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (110)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (111)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (112)");
   it("test_nC_nP_nT:1057 (16)", () => {
     expect(sympyStr(nT('fwcntdt'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (113)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (114)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (115)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (116)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (117)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (118)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (119)");
   it("test_nC_nP_nT:1057 (17)", () => {
     expect(sympyStr(nT('uowettb'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (120)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (121)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (122)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (123)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (124)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (125)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (126)");
   it("test_nC_nP_nT:1057 (18)", () => {
     expect(sympyStr(nT('ikzxxma'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (127)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (128)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (129)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (130)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (131)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (132)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (133)");
   it("test_nC_nP_nT:1057 (19)", () => {
     expect(sympyStr(nT('ubpcljv'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (134)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (135)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (136)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (137)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (138)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (139)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (140)");
   it("test_nC_nP_nT:1057 (20)", () => {
     expect(sympyStr(nT('eohqlfx'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (141)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (142)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (143)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (144)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (145)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (146)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (147)");
   it("test_nC_nP_nT:1057 (21)", () => {
     expect(sympyStr(nT('ymkizpm'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (148)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (149)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (150)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (151)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (152)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (153)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (154)");
   it("test_nC_nP_nT:1057 (22)", () => {
     expect(sympyStr(nT('ajqjrpb'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (155)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (156)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (157)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (158)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (159)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (160)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (161)");
   it("test_nC_nP_nT:1057 (23)", () => {
     expect(sympyStr(nT('yrsrivb'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (162)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (163)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (164)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (165)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (166)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (167)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (168)");
   it("test_nC_nP_nT:1057 (24)", () => {
     expect(sympyStr(nT('omxdmlp'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (169)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (170)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (171)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (172)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (173)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (174)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (175)");
   it("test_nC_nP_nT:1057 (25)", () => {
     expect(sympyStr(nT('baixbiv'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (176)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (177)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (178)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (179)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (180)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (181)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (182)");
   it("test_nC_nP_nT:1057 (26)", () => {
     expect(sympyStr(nT('vswyjvy'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (183)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (184)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (185)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (186)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (187)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (188)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (189)");
   it("test_nC_nP_nT:1057 (27)", () => {
     expect(sympyStr(nT('gyqqkmi'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (190)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (191)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (192)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (193)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (194)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (195)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (196)");
   it("test_nC_nP_nT:1057 (28)", () => {
     expect(sympyStr(nT('gdskzhs'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (197)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (198)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (199)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (200)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (201)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (202)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (203)");
   it("test_nC_nP_nT:1057 (29)", () => {
     expect(sympyStr(nT('vxrvlfe'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (204)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (205)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (206)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (207)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (208)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (209)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (210)");
   it("test_nC_nP_nT:1057 (30)", () => {
     expect(sympyStr(nT('kxasbse'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (211)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (212)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (213)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (214)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (215)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (216)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (217)");
   it("test_nC_nP_nT:1057 (31)", () => {
     expect(sympyStr(nT('lljujkp'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (218)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (219)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (220)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (221)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (222)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (223)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (224)");
   it("test_nC_nP_nT:1057 (32)", () => {
     expect(sympyStr(nT('zmtnfaz'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (225)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (226)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (227)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (228)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (229)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (230)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (231)");
   it("test_nC_nP_nT:1057 (33)", () => {
     expect(sympyStr(nT('esboeka'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (232)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (233)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (234)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (235)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (236)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (237)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (238)");
   it("test_nC_nP_nT:1057 (34)", () => {
     expect(sympyStr(nT('xpvvyix'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (239)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (240)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (241)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (242)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (243)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (244)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (245)");
   it("test_nC_nP_nT:1057 (35)", () => {
     expect(sympyStr(nT('tgcrnif'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (246)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (247)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (248)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (249)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (250)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (251)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (252)");
   it("test_nC_nP_nT:1057 (36)", () => {
     expect(sympyStr(nT('qfcvufs'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (253)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (254)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (255)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (256)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (257)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (258)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (259)");
   it("test_nC_nP_nT:1057 (37)", () => {
     expect(sympyStr(nT('dquzrtm'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (260)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (261)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (262)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (263)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (264)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (265)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (266)");
   it("test_nC_nP_nT:1057 (38)", () => {
     expect(sympyStr(nT('ynijjan'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (267)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (268)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (269)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (270)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (271)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (272)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (273)");
   it("test_nC_nP_nT:1057 (39)", () => {
     expect(sympyStr(nT('ywiirqr'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (274)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (275)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (276)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (277)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (278)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (279)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (280)");
   it("test_nC_nP_nT:1057 (40)", () => {
     expect(sympyStr(nT('kkgwznz'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (281)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (282)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (283)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (284)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (285)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (286)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (287)");
   it("test_nC_nP_nT:1057 (41)", () => {
     expect(sympyStr(nT('eayqezv'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (288)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (289)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (290)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (291)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (292)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (293)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (294)");
   it("test_nC_nP_nT:1057 (42)", () => {
     expect(sympyStr(nT('wzsmlob'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (295)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (296)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (297)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (298)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (299)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (300)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (301)");
   it("test_nC_nP_nT:1057 (43)", () => {
     expect(sympyStr(nT('rnutzzy'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (302)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (303)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (304)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (305)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (306)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (307)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (308)");
   it("test_nC_nP_nT:1057 (44)", () => {
     expect(sympyStr(nT('halqfvg'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (309)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (310)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (311)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (312)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (313)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (314)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (315)");
   it("test_nC_nP_nT:1057 (45)", () => {
     expect(sympyStr(nT('uluwpax'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (316)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (317)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (318)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (319)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (320)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (321)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (322)");
   it("test_nC_nP_nT:1057 (46)", () => {
     expect(sympyStr(nT('xhshify'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (323)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (324)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (325)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (326)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (327)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (328)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (329)");
   it("test_nC_nP_nT:1057 (47)", () => {
     expect(sympyStr(nT('ncsohxw'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (330)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (331)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (332)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (333)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (334)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (335)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (336)");
   it("test_nC_nP_nT:1057 (48)", () => {
     expect(sympyStr(nT('oqzzwdg'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (337)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (338)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (339)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (340)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (341)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (342)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (343)");
   it("test_nC_nP_nT:1057 (49)", () => {
     expect(sympyStr(nT('focnumi'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (344)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (345)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (346)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (347)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (348)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (349)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (350)");
   it("test_nC_nP_nT:1057 (50)", () => {
     expect(sympyStr(nT('inyyltk'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (351)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (352)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (353)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (354)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (355)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (356)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (357)");
   it("test_nC_nP_nT:1057 (51)", () => {
     expect(sympyStr(nT('cjapayi'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (358)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (359)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (360)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (361)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (362)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (363)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (364)");
   it("test_nC_nP_nT:1057 (52)", () => {
     expect(sympyStr(nT('gymmnyu'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (365)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (366)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (367)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (368)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (369)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (370)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (371)");
   it("test_nC_nP_nT:1057 (53)", () => {
     expect(sympyStr(nT('uvmwbso'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (372)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (373)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (374)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (375)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (376)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (377)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (378)");
   it("test_nC_nP_nT:1057 (54)", () => {
     expect(sympyStr(nT('lseswik'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (379)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (380)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (381)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (382)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (383)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (384)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (385)");
   it("test_nC_nP_nT:1057 (55)", () => {
     expect(sympyStr(nT('ampqebc'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (386)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (387)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (388)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (389)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (390)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (391)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (392)");
   it("test_nC_nP_nT:1057 (56)", () => {
     expect(sympyStr(nT('sllacgw'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (393)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (394)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (395)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (396)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (397)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (398)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (399)");
   it("test_nC_nP_nT:1057 (57)", () => {
     expect(sympyStr(nT('dvrpbka'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (400)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (401)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (402)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (403)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (404)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (405)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (406)");
   it("test_nC_nP_nT:1057 (58)", () => {
     expect(sympyStr(nT('kmeyuin'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (407)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (408)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (409)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (410)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (411)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (412)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (413)");
   it("test_nC_nP_nT:1057 (59)", () => {
     expect(sympyStr(nT('vetemjq'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (414)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (415)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (416)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (417)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (418)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (419)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (420)");
   it("test_nC_nP_nT:1057 (60)", () => {
     expect(sympyStr(nT('bfeepwu'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (421)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (422)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (423)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (424)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (425)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (426)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (427)");
   it("test_nC_nP_nT:1057 (61)", () => {
     expect(sympyStr(nT('wyxbxqb'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (428)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (429)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (430)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (431)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (432)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (433)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (434)");
   it("test_nC_nP_nT:1057 (62)", () => {
     expect(sympyStr(nT('rwxwumf'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (435)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (436)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (437)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (438)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (439)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (440)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (441)");
   it("test_nC_nP_nT:1057 (63)", () => {
     expect(sympyStr(nT('lzsccrf'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (442)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (443)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (444)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (445)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (446)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (447)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (448)");
   it("test_nC_nP_nT:1057 (64)", () => {
     expect(sympyStr(nT('igzikww'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (449)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (450)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (451)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (452)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (453)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (454)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (455)");
   it("test_nC_nP_nT:1057 (65)", () => {
     expect(sympyStr(nT('iziqoey'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (456)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (457)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (458)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (459)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (460)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (461)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (462)");
   it("test_nC_nP_nT:1057 (66)", () => {
     expect(sympyStr(nT('orebusf'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (463)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (464)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (465)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (466)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (467)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (468)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (469)");
   it("test_nC_nP_nT:1057 (67)", () => {
     expect(sympyStr(nT('uqbykcg'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (470)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (471)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (472)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (473)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (474)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (475)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (476)");
   it("test_nC_nP_nT:1057 (68)", () => {
     expect(sympyStr(nT('uzothzo'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (477)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (478)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (479)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (480)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (481)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (482)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (483)");
   it("test_nC_nP_nT:1057 (69)", () => {
     expect(sympyStr(nT('qfwkuep'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (484)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (485)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (486)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (487)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (488)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (489)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (490)");
   it("test_nC_nP_nT:1057 (70)", () => {
     expect(sympyStr(nT('yrbrcqk'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (491)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (492)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (493)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (494)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (495)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (496)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (497)");
   it("test_nC_nP_nT:1057 (71)", () => {
     expect(sympyStr(nT('aycdntl'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (498)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (499)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (500)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (501)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (502)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (503)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (504)");
   it("test_nC_nP_nT:1057 (72)", () => {
     expect(sympyStr(nT('sokmqlu'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (505)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (506)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (507)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (508)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (509)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (510)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (511)");
   it("test_nC_nP_nT:1057 (73)", () => {
     expect(sympyStr(nT('dekafxe'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (512)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (513)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (514)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (515)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (516)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (517)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (518)");
   it("test_nC_nP_nT:1057 (74)", () => {
     expect(sympyStr(nT('aktgbnu'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (519)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (520)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (521)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (522)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (523)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (524)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (525)");
   it("test_nC_nP_nT:1057 (75)", () => {
     expect(sympyStr(nT('bwjzmbt'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (526)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (527)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (528)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (529)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (530)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (531)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (532)");
   it("test_nC_nP_nT:1057 (76)", () => {
     expect(sympyStr(nT('yzwflcn'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (533)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (534)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (535)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (536)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (537)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (538)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (539)");
   it("test_nC_nP_nT:1057 (77)", () => {
     expect(sympyStr(nT('bolttyi'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (540)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (541)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (542)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (543)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (544)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (545)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (546)");
   it("test_nC_nP_nT:1057 (78)", () => {
     expect(sympyStr(nT('vjszonf'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (547)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (548)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (549)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (550)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (551)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (552)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (553)");
   it("test_nC_nP_nT:1057 (79)", () => {
     expect(sympyStr(nT('aozigmc'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (554)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 26
+  it.todo("test_nC_nP_nT:1052 (555)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 85
+  it.todo("test_nC_nP_nT:1052 (556)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 87
+  it.todo("test_nC_nP_nT:1052 (557)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 40
+  it.todo("test_nC_nP_nT:1052 (558)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 9
+  it.todo("test_nC_nP_nT:1052 (559)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (560)");
   it("test_nC_nP_nT:1057 (80)", () => {
     expect(sympyStr(nT('lddalaf'))).toBe('249');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (561)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (562)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (563)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (564)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (565)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (566)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (567)");
   it("test_nC_nP_nT:1057 (81)", () => {
     expect(sympyStr(nT('mtwuako'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (568)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (569)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (570)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (571)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (572)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (573)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (574)");
   it("test_nC_nP_nT:1057 (82)", () => {
     expect(sympyStr(nT('zrxwppc'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (575)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (576)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (577)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (578)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (579)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (580)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (581)");
   it("test_nC_nP_nT:1057 (83)", () => {
     expect(sympyStr(nT('brmzzia'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (582)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (583)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (584)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (585)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (586)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (587)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (588)");
   it("test_nC_nP_nT:1057 (84)", () => {
     expect(sympyStr(nT('uqdckld'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (589)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (590)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (591)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (592)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (593)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (594)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (595)");
   it("test_nC_nP_nT:1057 (85)", () => {
     expect(sympyStr(nT('pbequzj'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (596)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (597)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (598)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (599)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (600)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (601)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (602)");
   it("test_nC_nP_nT:1057 (86)", () => {
     expect(sympyStr(nT('bamkfrw'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (603)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1052 (604)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 104
+  it.todo("test_nC_nP_nT:1052 (605)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 102
+  it.todo("test_nC_nP_nT:1052 (606)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 46
+  it.todo("test_nC_nP_nT:1052 (607)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1052 (608)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (609)");
   it("test_nC_nP_nT:1057 (87)", () => {
     expect(sympyStr(nT('effyfuv'))).toBe('296');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (610)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (611)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (612)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (613)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (614)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (615)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (616)");
   it("test_nC_nP_nT:1057 (88)", () => {
     expect(sympyStr(nT('htkapuv'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (617)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (618)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (619)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (620)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (621)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (622)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (623)");
   it("test_nC_nP_nT:1057 (89)", () => {
     expect(sympyStr(nT('mbhhujk'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (624)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 35
+  it.todo("test_nC_nP_nT:1052 (625)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 128
+  it.todo("test_nC_nP_nT:1052 (626)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 135
+  it.todo("test_nC_nP_nT:1052 (627)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 59
+  it.todo("test_nC_nP_nT:1052 (628)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 12
+  it.todo("test_nC_nP_nT:1052 (629)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (630)");
   it("test_nC_nP_nT:1057 (90)", () => {
     expect(sympyStr(nT('fhlhfno'))).toBe('371');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (631)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (632)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (633)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (634)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (635)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (636)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (637)");
   it("test_nC_nP_nT:1057 (91)", () => {
     expect(sympyStr(nT('lsemsya'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (638)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (639)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (640)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (641)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (642)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (643)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (644)");
   it("test_nC_nP_nT:1057 (92)", () => {
     expect(sympyStr(nT('fsavmwz'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (645)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1052 (646)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 104
+  it.todo("test_nC_nP_nT:1052 (647)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 102
+  it.todo("test_nC_nP_nT:1052 (648)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 46
+  it.todo("test_nC_nP_nT:1052 (649)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 11
+  it.todo("test_nC_nP_nT:1052 (650)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (651)");
   it("test_nC_nP_nT:1057 (93)", () => {
     expect(sympyStr(nT('feaakqa'))).toBe('296');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (652)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (653)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (654)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (655)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (656)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (657)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (658)");
   it("test_nC_nP_nT:1057 (94)", () => {
     expect(sympyStr(nT('bbydste'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (659)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (660)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (661)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (662)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (663)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (664)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (665)");
   it("test_nC_nP_nT:1057 (95)", () => {
     expect(sympyStr(nT('yevzmza'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (666)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (667)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (668)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (669)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (670)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (671)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (672)");
   it("test_nC_nP_nT:1057 (96)", () => {
     expect(sympyStr(nT('nnsvkwh'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (673)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 63
+  it.todo("test_nC_nP_nT:1052 (674)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 301
+  it.todo("test_nC_nP_nT:1052 (675)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 350
+  it.todo("test_nC_nP_nT:1052 (676)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 140
+  it.todo("test_nC_nP_nT:1052 (677)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 21
+  it.todo("test_nC_nP_nT:1052 (678)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (679)");
   it("test_nC_nP_nT:1057 (97)", () => {
     expect(sympyStr(nT('elqgrmc'))).toBe('877');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (680)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (681)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (682)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (683)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (684)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (685)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (686)");
   it("test_nC_nP_nT:1057 (98)", () => {
     expect(sympyStr(nT('ensvldn'))).toBe('566');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (687)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 23
+  it.todo("test_nC_nP_nT:1052 (688)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 68
+  it.todo("test_nC_nP_nT:1052 (689)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 66
+  it.todo("test_nC_nP_nT:1052 (690)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 31
+  it.todo("test_nC_nP_nT:1052 (691)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 8
+  it.todo("test_nC_nP_nT:1052 (692)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (693)");
   it("test_nC_nP_nT:1057 (99)", () => {
     expect(sympyStr(nT('nhpmhmh'))).toBe('198');
   });
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (694)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 47
+  it.todo("test_nC_nP_nT:1052 (695)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 196
+  it.todo("test_nC_nP_nT:1052 (696)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 215
+  it.todo("test_nC_nP_nT:1052 (697)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 90
+  it.todo("test_nC_nP_nT:1052 (698)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 16
+  it.todo("test_nC_nP_nT:1052 (699)");
+  // printed with iterated-length
+  //   assert len(list(multiset_partitions(s, i))) == check
+  //   => 1
+  it.todo("test_nC_nP_nT:1052 (700)");
   it("test_nC_nP_nT:1057 (100)", () => {
     expect(sympyStr(nT('upmscii'))).toBe('566');
   });
@@ -7302,6 +16726,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1128 (2)", () => {
     expect(sympyStr(nC('abcdd', rational(2), { replacement: true }))).toBe('10');
   });
+  // printed with iterated-length
+  //   assert nC(4, 2, replacement=True) == nC('abcdd', 2, replacement=True) == \
+  //           len(list(multiset_combinations('aabbccdd', 2))) == 10
+  //   => 10
+  it.todo("test_nC_nP_nT:1128 (3)");
   it("test_nC_nP_nT:1130", () => {
     expect(sympyStr(nC('abcdd'))).toBe('24');
   });
@@ -7314,9 +16743,17 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_nC_nP_nT:1132 (2)", () => {
     expect(sympyStr(nT(rational(4)))).toBe('5');
   });
+  // a primitive result that no library call returned
+  //   assert nT('aaaa') == nT(4) == len(list(partitions(4))) == 5
+  //   => 5
+  it.todo("test_nC_nP_nT:1132 (3)");
   it("test_nC_nP_nT:1133", () => {
     expect(sympyStr(nT('aaab'))).toBe('7');
   });
+  // printed with iterated-length
+  //   assert nT('aaab') == len(list(multiset_partitions('aaab'))) == 7
+  //   => 7
+  it.todo("test_nC_nP_nT:1133 (2)");
   it("test_nC_nP_nT:1134", () => {
     expect(sympyStr(nC('aabbaabbaabb', rational(3)))).toBe('4');
   });
@@ -7529,7 +16966,13 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     expect(sympyStr(nD('112', {}))).toBe('0');
   });
   it("test_nD_derangements:1222", () => {
+    expect(sympyStr(nD([0, 1, 2, 3], {}))).toBe('9');
+  });
+  it("test_nD_derangements:1222 (2)", () => {
     expect(sympyStr(nD('0123', {}))).toBe('9');
+  });
+  it("test_nD_derangements:1223", () => {
+    expect(sympyStr(nD(undefined, { m: [0, 1, 2, 3] }))).toBe('3');
   });
   it("test_nD_derangements:1224", () => {
     expect(sympyStr(nD(undefined, { m: new Map<number, number>([[0, 1], [1, 1], [2, 1], [3, 1]]) }))).toBe('3');

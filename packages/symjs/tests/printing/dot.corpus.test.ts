@@ -168,6 +168,22 @@ describe("sympy/printing/tests/test_dot.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with contains-text
+  //   assert 'digraph' in text
+  //   => True
+  it.todo("test_dotprint:68");
+  // printed with contains-text
+  //   assert 'digraph' in text
+  //   => True
+  it.todo("test_dotprint:75");
+  // printed with contains-text
+  //   assert 'digraph' in text
+  //   => True
+  it.todo("test_dotprint:87");
+  // printed with contains-text
+  //   assert "depth" not in text
+  //   => False
+  it.todo("test_dotprint_depth:94");
   it("test_Matrix_and_non_basics:99", () => {
     const n = new Sym('n');
     const unicode = pprintUseUnicode(false);

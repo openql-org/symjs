@@ -2466,299 +2466,299 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   //              [([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]
   //   => [([0, 0], False), ([0, 1], False), ([1, 0], False), ([1, 1], True)]
   it.todo("test_truth_table:956");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: -t)
   //   => None
   it.todo("test_issue_8571:963");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (6)");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: -t)
   //   => None
   it.todo("test_issue_8571:963 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (9)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (9)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (9)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (9)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (9)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (9)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (10)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (10)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (10)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (10)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (10)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (10)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (11)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (11)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (11)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (11)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (11)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (11)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o + t)
   //   => None
   it.todo("test_issue_8571:970 (12)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o - t)
   //   => None
   it.todo("test_issue_8571:971 (12)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o % t)
   //   => None
   it.todo("test_issue_8571:972 (12)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o * t)
   //   => None
   it.todo("test_issue_8571:973 (12)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o / t)
   //   => None
   it.todo("test_issue_8571:974 (12)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: o ** t)
   //   => None
   it.todo("test_issue_8571:975 (12)");
@@ -24085,6 +24085,10 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
   it("test_relational_threeterm_simplification_patterns_numerically:1344 (1584)", () => {
     expect(sympyStr(xreplace(And(Relational(new Wild('a', { exclude: [] }), new Wild('b', { exclude: [] }), '>=', { evaluate: false }), Relational(new Wild('b', { exclude: [] }), new Wild('c', { exclude: [] }), '>=', { evaluate: false }), Relational(new Wild('c', { exclude: [] }), new Wild('a', { exclude: [] }), '>=', { evaluate: false })), [[new Wild('a', { exclude: [] }), rational(1)], [new Wild('b', { exclude: [] }), rational(1)], [new Wild('c', { exclude: [] }), rational(-2)]]))).toBe('False');
   });
+  // printed with set
+  //   assert set(x.args) == {And(a, c), Eq(a, b)}
+  //   => {a & c, Eq(a, b)}
+  it.todo("test_issue_25451:1352");
   it("test_issue_26985:1366", () => {
     const [d, b, c, a] = symbols('d b c a');
     expect(sympyStr(toAnf(Xor(d, And(b, c), And(Xor(a, b, And(a, c)), Xor(c, And(a, b), And(a, c))))))).toBe('d');

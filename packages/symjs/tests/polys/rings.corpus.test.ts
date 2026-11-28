@@ -2352,7 +2352,7 @@ describe("sympy/polys/tests/test_rings.py", () => {
     const u = new Sym('u');
     expect(sympyStr(new PolyRing([u], ZZ, 'lex').fromExpr(xreplace(new Add([rational(1), new Pow(u, rational(2)), new Pow(u, rational(14)), new Pow(u, rational(16)), new Mul([rational(-1), new Pow(u, rational(6))]), new Mul([rational(-1), new Pow(u, rational(8))]), new Mul([rational(-1), new Pow(u, rational(10))])]), [])).isCyclotomic)).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(MultivariatePolynomialError, lambda: x.is_cyclotomic)
   //   => None
   it.todo("test_PolyElement_is_:1343");

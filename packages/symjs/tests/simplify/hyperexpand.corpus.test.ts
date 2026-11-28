@@ -92,6 +92,10 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(new Mul([z, hyper([rational(1, 2), rational(1, 2)], [rational(3, 2)], new Pow(z, rational(2)), { evaluate: false })])))).toBe('asin(z)');
   });
+  // printed with isinstance:Expr
+  //   assert isinstance(Sum(binomial(2, z)*z**2, (z, 0, a)).doit(), Expr)
+  //   => True
+  it.todo("test_hyperexpand:54");
   it("test_polynomial:105", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpand(hyper([], [rational(-1)], z, { evaluate: false })))).toBe('oo');

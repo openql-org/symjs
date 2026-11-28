@@ -666,6 +666,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nfloat(new CRootOf(new Add([rational(7), new Pow(x, rational(5)), new Mul([rational(3), new Pow(x, rational(3))])]), 0), 15, false))).toBe('-1.17012506256761');
   });
+  // printed with iterated-length
+  //   assert all(isinstance(i, CRootOf) for i in sol) and len(sol) == 6
+  //   => 6
+  it.todo("test_return_root_of:497");
   // a result object that did not come from the library
   //   assert root.func == CRootOf
   //   => <class 'sympy.polys.rootoftools.ComplexRootOf'>
@@ -1000,6 +1004,10 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([new Mul([rational(-1, 3), pi]), fn('atan2', [x, rational(2)])]), x))).toBe('{2*sqrt(3)}');
   });
+  // printed with set
+  //   assert set(solveset_real(eq, x)) == set(FiniteSet(-1, 5))
+  //   => {5, -1}
+  it.todo("test_piecewise_solveset:806");
   it("test_piecewise_solveset:812", () => {
     const x = new Sym('x');
     const y = new Sym('y', { positive: true });

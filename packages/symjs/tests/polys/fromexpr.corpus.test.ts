@@ -231,7 +231,7 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
   //   assert Domain.preprocess('GF(23)') == GF(23)
   //   => GF(23)
   it.todo("test_Domain_preprocess:175");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(OptionError, lambda: Domain.preprocess('Z[]'))
   //   => None
   it.todo("test_Domain_preprocess:177");
@@ -299,7 +299,7 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
   //   assert Domain.preprocess('CC[x,y]') == CC[x, y]
   //   => CC[x,y]
   it.todo("test_Domain_preprocess:197");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(OptionError, lambda: Domain.preprocess('Z()'))
   //   => None
   it.todo("test_Domain_preprocess:199");
@@ -352,7 +352,7 @@ describe("sympy/polys/tests/test_polyoptions.py", () => {
   //           'QQ<sqrt(2), I>') == QQ.algebraic_field(sqrt(2), I)
   //   => QQ<sqrt(2) + I>
   it.todo("test_Domain_preprocess:217");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(OptionError, lambda: Domain.preprocess('abc'))
   //   => None
   it.todo("test_Domain_preprocess:220");

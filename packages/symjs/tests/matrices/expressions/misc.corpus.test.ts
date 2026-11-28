@@ -215,7 +215,7 @@ describe("sympy/matrices/expressions/tests/test_sets.py", () => {
   it("test_MatrixSet:24", () => {
     expect(sympyStr(MatrixSet(rational(2), rational(2), Reals).contains(ZeroMatrix(rational(2), rational(2))))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A in M)
   //   => None
   it.todo("test_MatrixSet:25");
@@ -227,11 +227,11 @@ describe("sympy/matrices/expressions/tests/test_sets.py", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyStr(MatrixSet(n, m, Reals).contains(new MatrixSymbol('A', n, m)))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: C in M)
   //   => None
   it.todo("test_MatrixSet:29");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: X in M)
   //   => None
   it.todo("test_MatrixSet:30");
@@ -247,7 +247,7 @@ describe("sympy/matrices/expressions/tests/test_sets.py", () => {
   it("test_MatrixSet:37", () => {
     expect(() => MatrixSet(new Float(2.4), rational(-1), Reals)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: MatrixSet(2, 2, (1, 2, 3)))
   //   => None
   it.todo("test_MatrixSet:38");

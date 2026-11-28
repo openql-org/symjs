@@ -336,6 +336,10 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-6), new Pow(x, rational(3)), new Mul([rational(-6), new Pow(x, rational(2))]), new Mul([rational(11), x])]), []))), 0))).toBe('1');
   });
+  // printed with set
+  //   assert set(factors) == {(x - 3, 1), (x - 2, 1), (x - 1, 1)}
+  //   => {(x - 3, 1), (x - 1, 1), (x - 2, 1)}
+  it.todo("test_dup_zz_factor:186");
   it("test_dup_zz_factor:188", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzFactorSqf(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-6), new Pow(x, rational(3)), new Mul([rational(-6), new Pow(x, rational(2))]), new Mul([rational(11), x])]), []))), '(1, [x - 3, x - 2, x - 1])')).toBe(true);
@@ -352,6 +356,10 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(x, rational(6))])]), []))), 0))).toBe('-1');
   });
+  // printed with set
+  //   assert set(factors) == {(x, 2), (x - 1, 1), (x + 1, 1), (x**2 + 1, 1)}
+  //   => {(x, 2), (x**2 + 1, 1), (x + 1, 1), (x - 1, 1)}
+  it.todo("test_dup_zz_factor:203");
   it("test_dup_zz_factor:207", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-324), new Mul([rational(-648), new Pow(x, rational(3))]), new Mul([rational(129), new Pow(x, rational(2))]), new Mul([rational(744), new Pow(x, rational(5))]), new Mul([rational(1080), new Pow(x, rational(8))]), new Mul([rational(2099), new Pow(x, rational(6))]), new Mul([rational(2736), new Pow(x, rational(4))]), new Mul([rational(5184), new Pow(x, rational(7))])]), []))), '(1, [(5*x**4 + 24*x**3 + 9*x**2 + 12, 1), (216*x**4 + 31*x**2 - 27, 1)])')).toBe(true);
@@ -360,10 +368,29 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(95367431640625), new Mul([rational(-29802322387695312500000000000000000000n), new Pow(x, rational(25))]), new Mul([rational(-210106372833251953125n), new Pow(x, rational(5))]), new Mul([rational(114142894744873046875000000n), new Pow(x, rational(10))]), new Mul([rational(1743435859680175781250000000000n), new Pow(x, rational(15))]), new Mul([rational(2980232238769531250000000000000000n), new Pow(x, rational(20))])]), []))), 0))).toBe('-95367431640625');
   });
+  // printed with set
+  //   assert set(factors) == {
+  //           (5*x - 1, 1),
+  //           (100*x**2 + 10*x - 1, 2),
+  //           (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1),
+  //           (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2),
+  //           (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2),
+  //       }
+  //   => {(10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2), (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (5*x - 1, 1), (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1), (100*x**2 + 10*x - 1, 2)}
+  it.todo("test_dup_zz_factor:220");
   it("test_dup_zz_factor:236", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), new Pow(x, rational(10))]), []))), 0))).toBe('1');
   });
+  // printed with set
+  //   assert set(F_0) == set(F_1) == {
+  //           (x - 1, 1),
+  //           (x + 1, 1),
+  //           (x**4 - x**3 + x**2 - x + 1, 1),
+  //           (x**4 + x**3 + x**2 + x + 1, 1),
+  //       }
+  //   => {(x**4 + x**3 + x**2 + x + 1, 1), (x**4 - x**3 + x**2 - x + 1, 1), (x + 1, 1), (x - 1, 1)}
+  it.todo("test_dup_zz_factor:237");
   it("test_dup_zz_factor:254", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(1), new Pow(x, rational(10))]), []))), '(1, [(x**2 + 1, 1), (x**8 - x**6 + x**4 - x**2 + 1, 1)])')).toBe(true);

@@ -1007,6 +1007,26 @@ describe("sympy/core/tests/test_match.py", () => {
   it("test_issue_4559:637", () => {
     expect(sympyStr(match(new Mul([rational(-1), pi]), new Pow(new Wild('a', { exclude: [] }), rational(2)), { old: false }))).toBe('{a_: I*sqrt(pi)}');
   });
+  // printed with set
+  //   assert set(p.match(pat).values()) == ans
+  //   => {0, y - 1/8}
+  it.todo("test_issue_4319:661");
+  // printed with set
+  //   assert set(p.match(pat).values()) == ans
+  //   => {0, y - 1/8}
+  it.todo("test_issue_4319:661 (2)");
+  // printed with set
+  //   assert set(p.match(pat).values()) == ans
+  //   => {0, y - 1/8}
+  it.todo("test_issue_4319:661 (3)");
+  // printed with set
+  //   assert set(p.match(pat).values()) == ans
+  //   => {0, y - 1/8}
+  it.todo("test_issue_4319:661 (4)");
+  // printed with set
+  //   assert set(p.match(pat).values()) == ans
+  //   => {0, y - 1/8}
+  it.todo("test_issue_4319:661 (5)");
   it("test_issue_3778:676", () => {
     const x = new Sym('x');
     expect(sympyMatches(match(new Pow(fn('sin', [x], { evaluate: false }), rational(2)), new Mul([new Wild('c', { exclude: [] }), fn('sin', [new Wild('p', { exclude: [] })], { evaluate: false }), fn('sin', [new Wild('q', { exclude: [] })], { evaluate: false })]), { old: false }), '{q_: x, c_: 1, p_: x}')).toBe(true);

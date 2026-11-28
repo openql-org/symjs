@@ -1,7 +1,6 @@
 {"omitted":[
 {"module":"sympy.algebras.tests.test_quaternion","category":"algebras","test":"test_quaternion_multiplication","line":343,"src":"assert Quaternion._generic_mul(S(4), S.One) == 4","reason":"private-api","count":1},
 {"module":"sympy.algebras.tests.test_quaternion","category":"algebras","test":"test_quaternion_multiplication","line":344,"src":"assert (Quaternion._generic_mul(S(4), q1) ==\n            Quaternion(12 + 16*I, 8 + 20*I, 0, 28 + 32*I))","reason":"private-api","count":1},
-{"module":"sympy.algebras.tests.test_quaternion","category":"algebras","test":"test_issue_16318","line":370,"src":"assert (axis, angle) == q.to_axis_angle()","reason":"non-call-expression","count":1},
 {"module":"sympy.algebras.tests.test_quaternion","category":"algebras","test":"test_to_euler","line":384,"src":"assert q_back == q_normalized","reason":"marked-slow","count":1},
 {"module":"sympy.algebras.tests.test_quaternion","category":"algebras","test":"test_one_case","line":424,"src":"assert angle_error < 10e-7","reason":"not-executed","count":1}
 ],"tests":[

@@ -8966,11 +8966,11 @@ describe("sympy/polys/domains/tests/test_polynomialring.py", () => {
   //   assert X*(Y**2 + 1)/(1 + X) == R.convert(x*(y**2 + 1)/(1 + x))
   //   => DMF(([[MPQ(1,1), MPQ(0,1), MPQ(1,1)], []], [[MPQ(1,1)], [MPQ(1,1)]]), QQ)
   it.todo("test_localring:50");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x/Y)
   //   => None
   it.todo("test_localring:51");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: X/y)
   //   => None
   it.todo("test_localring:52");

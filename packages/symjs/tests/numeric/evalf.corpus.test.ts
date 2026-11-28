@@ -319,10 +319,20 @@ describe("sympy/core/tests/test_evalf.py", () => {
   //   assert (0**x).evalf(subs={x: 0}) == 1.0
   //   => 1.0
   it.todo("test_evalf_power_subs_bugs:374");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: pi.evalf(method="garbage"))
   //   => None
   it.todo("test_evalf_arguments:378");
+  it.fails("test_implemented_function_evalf:387", () => {
+    expect(sympyStr(new AppliedUndef('f', [rational(2)]).evalf(15, {}))).toBe('3.0');
+  });
+  it("test_implemented_function_evalf:388", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new AppliedUndef('f', [x]).evalf(15, {}))).toBe('f(x)');
+  });
+  it("test_implemented_function_evalf:390", () => {
+    expect(new AppliedUndef('sin', [rational(2)]).evalf(15, {}).equals(fn('sin', [rational(2)], { evaluate: false }))).toBe(false);
+  });
   it("test_evaluate_false:396", () => {
     expect(sympyStr(isAdd(new Add([rational(3), rational(2)])))).toBe('True');
   });
@@ -362,7 +372,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_bugs:427", () => {
     expect(sympyStr(rational(0).evalf(15, {}))).toBe('0');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x.evalf(subs=(x, 1)))
   //   => None
   it.todo("test_subs:435");
@@ -388,7 +398,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_scaled_zero:485", () => {
     expect(sympyStr(scaledZero([[1], 1, 100, 1]), 't')).toBe('(1, 1, 100, 1)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: scaled_zero(scaled_zero(100)))
   //   => None
   it.todo("test_scaled_zero:486");
@@ -398,7 +408,7 @@ describe("sympy/core/tests/test_evalf.py", () => {
   it("test_scaled_zero:488", () => {
     expect(() => scaledZero(100, 0)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: scaled_zero((1, 5, 1, 3)))
   //   => None
   it.todo("test_scaled_zero:489");
@@ -652,6 +662,10 @@ describe("sympy/core/tests/test_evalf.py", () => {
   //   assert evalf(a, 1, {}) == evalf(x, 1, {})
   //   => ((1, 1, 1, 1), None, 9, None)
   it.todo("test_issue_22849:711");
+  // printed with isinstance:Float
+  //   assert isinstance(z, Float)
+  //   => True
+  it.todo("test_evalf_real_alg_num:723");
   it("test_issue_20733:730", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -755,6 +769,9 @@ describe("sympy/utilities/tests/test_lambdify.py", () => {
   it("test_dummification:1115", () => {
     const t = new Sym('t');
     expect(() => lambdify(new Mul([rational(2), new AppliedUndef('F', [t])]), new Add([rational(5), new Mul([rational(4), new AppliedUndef('F', [t])])]))).toThrow(SyntaxError);
+  });
+  it.fails("test_issue_12092:1230", () => {
+    expect(sympyStr(new AppliedUndef('f', [new AppliedUndef('f', [rational(2)])]).evalf(15, {}))).toBe('16.0000000000000');
   });
   it("test_Sum:1313", () => {
     const [z, y, x] = symbols('z y x');

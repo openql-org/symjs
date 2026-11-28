@@ -70,6 +70,10 @@ describe("sympy/matrices/expressions/tests/test_hadamard.py", () => {
     const [n, m, k] = symbols('n m k');
     expect(sympyMatches(asItems(asInstance(MatMul(asInstance(HadamardProduct(asInstance(MatMul(new MatrixSymbol('Z', n, n), new MatrixSymbol('A', n, m)), MatMul), new MatrixSymbol('B', n, m)), HadamardProduct), new MatrixSymbol('C', m, k)), MatMul).shape), '(n, k)')).toBe(true);
   });
+  // printed with set
+  //   assert set(HadamardProduct(A, B, A).T.args) == {A.T, A.T, B.T}
+  //   => {A.T, B.T}
+  it.todo("test_HadamardProduct:30");
   it("test_HadamardProduct_isnt_commutative:34", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(HadamardProduct(new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, m)))).not.toBe('HadamardProduct(B, A)');

@@ -1,7 +1,7 @@
 {"omitted":[
-{"module":"sympy.holonomic.tests.test_holonomic","category":"holonomic","test":"test_HolonomicFunction_power","line":109,"src":"assert a == p**n","reason":"non-call-expression","count":9},
-{"module":"sympy.holonomic.tests.test_holonomic","category":"holonomic","test":"test_DifferentialOperatorPow","line":850,"src":"assert a == do**n","reason":"non-call-expression","count":9},
-{"module":"sympy.holonomic.tests.test_recurrence","category":"holonomic","test":"test_RecurrenceOperatorPow","line":40,"src":"assert a == rr**m","reason":"non-call-expression","count":9}
+{"module":"sympy.holonomic.tests.test_holonomic","category":"holonomic","test":"test_HolonomicFunction_power","line":109,"src":"assert a == p**n","reason":"non-call-expression","detail":"reassigned-name","count":9},
+{"module":"sympy.holonomic.tests.test_holonomic","category":"holonomic","test":"test_DifferentialOperatorPow","line":850,"src":"assert a == do**n","reason":"non-call-expression","detail":"reassigned-name","count":9},
+{"module":"sympy.holonomic.tests.test_recurrence","category":"holonomic","test":"test_RecurrenceOperatorPow","line":40,"src":"assert a == rr**m","reason":"non-call-expression","detail":"reassigned-name","count":9}
 ],"tests":[
 {"module":"sympy.holonomic.tests.test_holonomic","test":"test_DifferentialOperator","parameter":0,"status":"completed"},
 {"module":"sympy.holonomic.tests.test_holonomic","test":"test_HolonomicFunction_addition","parameter":0,"status":"completed"},

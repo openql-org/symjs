@@ -418,7 +418,7 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => rational(2).div(asInstance(new FreeGroup([x, y, z]).dtype([[x, 1]]), FreeGroupElement))).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x**2 + y**2)
   //   => None
   it.todo("test_FreeGroupElm_type_error:92");

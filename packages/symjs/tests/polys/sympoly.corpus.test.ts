@@ -1963,7 +1963,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const [x, y] = symbols('x y');
     expect(() => Poly.fromExpr(new Add([x, y]), [x, y], { domain: ZZ.polyRing(y) })).toThrow(GeneratorsError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(OptionError, lambda: Poly(x, x, symmetric=True))
   //   => None
   it.todo("test_Poly__new__:373");
@@ -2038,6 +2038,10 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert Poly({2: a, 1: b, 0: c}, x) == f
   //   => a*x**2 + b*x + c
   it.todo("test_Poly__new__:404");
+  // the printed result differs (false)
+  //   assert Poly(iter([a, b, c]), x) == f
+  //   => a*x**2 + b*x + c
+  it.todo("test_Poly__new__:405");
   // the printed result differs (false)
   //   assert Poly([a, b, c], x) == f
   //   => a*x**2 + b*x + c
@@ -3744,7 +3748,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Poly.from(new Mul([x, new Pow(y, rational(2))]), []).degreeList(), 't')).toBe('(1, 2)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: degree_list(1))
   //   => None
   it.todo("test_Poly_degree_list:1366");
@@ -3955,15 +3959,15 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   raises(NotImplementedError, lambda: p.coeff(x))
   //   => None
   it.todo("test_Poly_coeff:1451");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Poly(x + 1).coeff_monomial(0))
   //   => None
   it.todo("test_Poly_coeff:1453");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Poly(x + 1).coeff_monomial(3*x))
   //   => None
   it.todo("test_Poly_coeff:1454");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Poly(x + 1).coeff_monomial(3*x*y))
   //   => None
   it.todo("test_Poly_coeff:1455");
@@ -4398,15 +4402,15 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(x, [x], { domain: 'ZZ', pure: false }).eval(rational(7), x, true))).toBe('7');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(PolynomialError, lambda: Poly(1, x).eval(1, 7))
   //   => None
   it.todo("test_Poly_eval:1656");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(PolynomialError, lambda: Poly(1, x).eval(y, 7))
   //   => None
   it.todo("test_Poly_eval:1657");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(PolynomialError, lambda: Poly(1, x).eval('y', 7))
   //   => None
   it.todo("test_Poly_eval:1658");
@@ -5080,11 +5084,11 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert exquo(f, g, auto=True) == q
   //   => x/2
   it.todo("test_div:1888");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ExactQuotientFailed, lambda: exquo(f, g, auto=False))
   //   => None
   it.todo("test_div:1889");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ExactQuotientFailed, lambda: exquo(f, g, domain=ZZ))
   //   => None
   it.todo("test_div:1890");
@@ -5096,7 +5100,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert exquo(f, g, domain=ZZ, auto=True) == q
   //   => x/2
   it.todo("test_div:1892");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ExactQuotientFailed, lambda: exquo(f, g, domain=ZZ, auto=False))
   //   => None
   it.todo("test_div:1893");
@@ -5491,7 +5495,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_gcd_list:2081 (2)", () => {
     expect(sympyStr(gcdList([new Mul([rational(-1), new Pow(rational(2), rational(1, 2))]), new Pow(rational(2), rational(1, 2))]))).toBe('sqrt(2)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: gcd_list([], polys=True))
   //   => None
   it.todo("test_gcd_list:2083");
@@ -5533,7 +5537,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(rational(1), [x], { domain: 'ZZ', pure: false }).isOne)).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: lcm_list([], polys=True))
   //   => None
   it.todo("test_lcm_list:2104");
@@ -5785,6 +5789,14 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(lcm(new Add([rational(2), x, new Mul([rational(4), new Pow(x, rational(2))])]), new Add([rational(2), x, new Mul([rational(4), new Pow(x, rational(2))])]), { domain: QQ }))).toBe('x**2 + x/4 + 1/2');
   });
+  // printed with isinstance:Integer
+  //   assert isinstance(gcd(3, 9), Integer)
+  //   => True
+  it.todo("test_gcd_numbers_vs_polys:2214");
+  // printed with isinstance:Integer
+  //   assert isinstance(gcd(3*x, 9), Integer)
+  //   => True
+  it.todo("test_gcd_numbers_vs_polys:2215");
   it("test_gcd_numbers_vs_polys:2217", () => {
     expect(sympyStr(gcd(rational(3), rational(9), {}))).toBe('3');
   });
@@ -5792,6 +5804,14 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(gcd(new Mul([rational(3), x]), rational(9), {}))).toBe('3');
   });
+  // printed with isinstance:Rational
+  //   assert isinstance(gcd(Rational(3, 2), Rational(9, 4)), Rational)
+  //   => True
+  it.todo("test_gcd_numbers_vs_polys:2220");
+  // printed with isinstance:Rational
+  //   assert isinstance(gcd(Rational(3, 2)*x, Rational(9, 4)), Rational)
+  //   => True
+  it.todo("test_gcd_numbers_vs_polys:2221");
   it("test_gcd_numbers_vs_polys:2223", () => {
     expect(sympyStr(gcd(rational(3, 2), rational(9, 4), {}))).toBe('3/4');
   });
@@ -5799,6 +5819,14 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(gcd(new Mul([rational(3, 2), x]), rational(9, 4), {}))).toBe('1');
   });
+  // printed with isinstance:Float
+  //   assert isinstance(gcd(3.0, 9.0), Float)
+  //   => True
+  it.todo("test_gcd_numbers_vs_polys:2226");
+  // printed with isinstance:Float
+  //   assert isinstance(gcd(3.0*x, 9.0), Float)
+  //   => True
+  it.todo("test_gcd_numbers_vs_polys:2227");
   // the printed result differs (false)
   //   assert gcd(3.0, 9.0) == 1.0
   //   => 1.0
@@ -5985,7 +6013,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const v1 = Poly.from(new Add([rational(-1), new Mul([rational(2), x])]), [x], { domain: 'QQ', pure: false });
     expect(sympyStr(Poly.from(v1.asExpr(), [at(sortGens([at(v1.gens, 0)]), 0)], { domain: 'QQ' }).monic(true).asExpr())).toBe('x - 1/2');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: monic(4))
   //   => None
   it.todo("test_monic:2311");
@@ -6017,7 +6045,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(2), new Mul([rational(4), x])]), []).content())).toBe('2');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: content(4))
   //   => None
   it.todo("test_content:2326");
@@ -6053,7 +6081,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert primitive(F, polys=False) == (2, g)
   //   => (2, 2*x + 1)
   it.todo("test_primitive:2343");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: primitive(4))
   //   => None
   it.todo("test_primitive:2345");
@@ -6754,7 +6782,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(() => factor(new Add([rational(3), x, new Pow(x, rational(2)), new Mul([rational(-1), x, new Add([rational(1), x])])]), { deep: false, gaussian: false, fraction: true, expand: false, gens: [x] })).toThrow(PolynomialError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(FlagError, lambda: factor(x**2 - 1, polys=True))
   //   => None
   it.todo("test_factor:2718");
@@ -7161,7 +7189,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(() => asInstance(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: false }), Poly).intervals(asInstance(nsimplify(new Float(0)), Rational), { fast: false })).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(
   //           ValueError, lambda: intervals([x**2 - 2, x**2 - 3], eps=10**-100000))
   //   => None
@@ -7796,10 +7824,18 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   it("test_cancel:3313", () => {
     expect(sympyStr(cancel(oo, { greedy: true }))).toBe('oo');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: cancel((1, 2, 3)))
   //   => None
   it.todo("test_cancel:3315");
+  // a result object that did not come from the library
+  //   assert (t:=cancel((2, 3))) == (1, 2, 3)
+  //   => (1, 2, 3)
+  it.todo("test_cancel:3318");
+  // a result object that did not come from the library
+  //   assert (t:=cancel((1, 0), x)) == (1, 1, 0)
+  //   => (1, 1, 0)
+  it.todo("test_cancel:3322");
   // a result object that did not come from the library
   //   assert cancel((0, 1), x) == (1, 0, 1)
   //   => (1, 0, 1)
@@ -7820,6 +7856,13 @@ describe("sympy/polys/tests/test_polytools.py", () => {
   //   assert cancel((f, g), (x,)) == (1, p, q)
   //   => (1, 2*x + 2, 1)
   it.todo("test_cancel:3332");
+  it("test_cancel:3334", () => {
+    const x = new Sym('x');
+    const v1 = Poly.from(new Add([rational(-2), new Mul([rational(2), x])]), [x], { domain: 'ZZ', pure: false });
+    const v2 = sortGens([at(v1.gens, 0)]);
+    const v3 = Poly.from(Poly.from(new Add([rational(-4), new Mul([rational(4), new Pow(x, rational(2))])]), [x], { domain: 'ZZ', pure: false }).asExpr(), [at(v2, 0)], { domain: 'ZZ' }).cancel(Poly.from(v1.asExpr(), [at(v2, 0)], { domain: 'ZZ' }), true);
+    expect(sympyStr([S.One, at(v3, 0), at(v3, 1)], 't')).toBe('(1, Poly(2*x + 2, x, domain=\'ZZ\'), Poly(1, x, domain=\'ZZ\'))');
+  });
   it("test_cancel:3336", () => {
     const x = new Sym('x');
     const v1 = new Add([rational(-2), new Mul([rational(2), x])]);
@@ -8181,7 +8224,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const v2 = asInstance(Poly.from(rational(1), [v1], {}), Poly);
     expect(sympyStr(asItems(reduced(asInstance(v2.asExpr(), Rational), [asInstance(asInstance(Poly.from(rational(1), [v1], {}), Poly).asExpr(), Rational)], [asInstance(at(asItems(v2.gens), 0), Sym)])), 't')).toBe('([1], 0)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ComputationFailed, lambda: reduced(1, [1]))
   //   => None
   it.todo("test_reduced:3575");
@@ -8192,7 +8235,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const v3 = parallelPolyFromExpr([at(at(v2, 0), 0), at(at(v2, 0), 1), at(v2, 1)], [at(v1.gens, 0), at(v1.gens, 1)]);
     expect(sympyStr([[at(at(v3, 0), 0), at(at(v3, 0), 1)], at(at(v3, 0), 2)], 't')).toBe('([Poly(x**2 - 1/2*x*y**3 + 1/2*x*y + 1/4*y**6 - 1/2*y**4 + 1/4*y**2, x, y, domain=\'QQ\'), Poly(-1/4*y**5 + 1/2*y**3 + 3/4*y, x, y, domain=\'QQ\')], Poly(0, x, y, domain=\'QQ\'))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: G_poly.reduce(f_wrong_gens))
   //   => None
   it.todo("test_reduced:3591");
@@ -8649,7 +8692,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(() => Poly.from(new Add([rational(1), new Pow(fn('sin', [x], { evaluate: false }), rational(3)), new Mul([rational(-1), fn('sin', [x], { evaluate: false })])]), []).countRoots(rational(-1), rational(1))).toThrow(PolynomialError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(PolynomialError, lambda: real_roots(eq))
   //   => None
   it.todo("test_issue_19113:3935");
@@ -8657,7 +8700,7 @@ describe("sympy/polys/tests/test_polytools.py", () => {
     const x = new Sym('x');
     expect(() => nroots(new Add([rational(1), new Pow(fn('sin', [x], { evaluate: false }), rational(3)), new Mul([rational(-1), fn('sin', [x], { evaluate: false })])]), 15)).toThrow(PolynomialError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(PolynomialError, lambda: ground_roots(eq))
   //   => None
   it.todo("test_issue_19113:3937");

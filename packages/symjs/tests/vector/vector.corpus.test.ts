@@ -483,7 +483,7 @@ describe("sympy/vector/tests/test_vector.py", () => {
     const v1 = asInstance(BaseDyadic(asInstance(at(asItems(asInstance(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector), asInstance(at(asItems(asInstance(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: asInstance(asInstance(Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]), Matrix).map((p0) => asInstance(rebuild(p0), Rational)), Matrix) }), CoordSys3D).baseVectors()), 1), BaseVector)), BaseDyadic);
     expect(sympyStr(asInstance(asMap(v1.components).get(v1), Rational))).toBe('1');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: k.dot(1))
   //   => None
   it.todo("test_vector_dot:267");

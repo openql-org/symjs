@@ -338,7 +338,7 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])), MutablePolyDenseMatrix).add(rational(1))).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: 1 - M)
   //   => None
   it.todo("test_polymatrix_arithmetic:141");
@@ -362,7 +362,7 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).mul(rational(2)))).toBe('PolyMatrix([\n[2, 4],\n[6, 8]], ring=QQ[x])');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: [] * M)
   //   => None
   it.todo("test_polymatrix_arithmetic:148");

@@ -248,6 +248,10 @@ describe("sympy/matrices/expressions/tests/test_blockmatrix.py", () => {
   //   assert det(X) == det(A) * det(X.schur('A'))
   //   => Determinant(-C*A**(-1)*B + D)*Determinant(A)
   it.todo("test_BlockMatrix_Determinant:137");
+  // printed with isinstance:Expr
+  //   assert isinstance(det(X), Expr)
+  //   => True
+  it.todo("test_BlockMatrix_Determinant:139");
   it("test_BlockMatrix_Determinant:140", () => {
     expect(sympyStr(det(BlockMatrix(Matrix.of([[new MatrixSymbol('A', rational(3), rational(3))]]))))).toBe('Determinant(A)');
   });

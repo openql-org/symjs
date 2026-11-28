@@ -315,6 +315,10 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[rational(-1, 3)], rational(1)]]).mul(new PuiseuxRing([x], QQ).fromDict([[[rational(1, 3)], rational(1)]])))).toBe('1');
   });
+  it("test_puiseux_poly_normalization:85 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).ringNew(new Map([[[0], 1]])))).toBe('1');
+  });
   it("test_puiseux_poly_monoms:90", () => {
     const x = new Sym('x');
     expect(sympyMatches(new PuiseuxRing([x], QQ).fromDict([[[rational(1)], rational(1)]]).monoms(), '[(1,)]')).toBe(true);
@@ -641,27 +645,27 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[rational(1)], rational(1)]]).mul(new PuiseuxRing([y], QQ).fromDict([[[rational(1)], rational(1)]]))).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x + None)
   //   => None
   it.todo("test_puiseux_poly_arit:154");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x - None)
   //   => None
   it.todo("test_puiseux_poly_arit:155");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x * None)
   //   => None
   it.todo("test_puiseux_poly_arit:156");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: None + x)
   //   => None
   it.todo("test_puiseux_poly_arit:157");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: None - x)
   //   => None
   it.todo("test_puiseux_poly_arit:158");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: None * x)
   //   => None
   it.todo("test_puiseux_poly_arit:159");
@@ -731,17 +735,21 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const [x, y] = symbols('x y');
     expect(() => new PuiseuxRing([x], QQ).fromDict([[[rational(1)], rational(1)]]).truediv(new PuiseuxRing([y], QQ).fromDict([[[rational(1)], rational(1)]]))).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x / None)
   //   => None
   it.todo("test_puiseux_poly_div:175");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: None / x)
   //   => None
   it.todo("test_puiseux_poly_div:176");
   it("test_puiseux_poly_pow:182", () => {
     const x = new Sym('x');
     expect(sympyStr(new PuiseuxRing([x], QQ).fromDict([[[rational(1)], rational(1)]]).pow(0))).toBe('1');
+  });
+  it("test_puiseux_poly_pow:182 (2)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new PuiseuxRing([x], QQ).ringNew(new Map([[[0], 1]])))).toBe('1');
   });
   it("test_puiseux_poly_pow:183", () => {
     const x = new Sym('x');
@@ -819,7 +827,7 @@ describe("sympy/polys/tests/test_puiseux.py", () => {
     const v1 = new PuiseuxRing([x], ZZ).fromDict([[[rational(-2)], rational(1)]]);
     expect(sympyStr(v1.ring.ringNew(rational(2)).mul(v1))).toBe('2*x**(-2)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x**None)
   //   => None
   it.todo("test_puiseux_poly_pow:191");

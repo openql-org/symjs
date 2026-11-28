@@ -613,11 +613,11 @@ describe("sympy/matrices/expressions/tests/test_inverse.py", () => {
   it("test_inverse:44", () => {
     expect(sympyStr(OneMatrix(rational(1), rational(1)).I)).toBe('I');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(NonInvertibleMatrixError, lambda: ZeroMatrix(n, n).I)
   //   => None
   it.todo("test_inverse_non_invertible:48");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(NonInvertibleMatrixError, lambda: OneMatrix(2, 2).I)
   //   => None
   it.todo("test_inverse_non_invertible:49");
@@ -653,6 +653,14 @@ describe("sympy/matrices/expressions/tests/test_matadd.py", () => {
   it("test_sort_key:16", () => {
     expect(sympyStr(MatAdd(new MatrixSymbol('X', rational(2), rational(2)), new MatrixSymbol('Y', rational(2), rational(2))).args, 't')).toBe('(X, Y)');
   });
+  // symbolic type query requires an expression
+  //   assert isinstance(MatAdd(eye(1), eye(1)).args[0], Basic)
+  //   => True
+  it.todo("test_matadd_sympify:20");
+  // symbolic type query requires an expression
+  //   assert isinstance(add(eye(1), eye(1)).args[0], Basic)
+  //   => True
+  it.todo("test_matadd_sympify:21");
   it("test_matadd_of_matrices:25", () => {
     expect(sympyStr(MatAdd(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]), Matrix.of([[rational(4), rational(0)], [rational(0), rational(4)]]), Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]])).doit())).toBe('Matrix([[6, 0], [0, 6]])');
   });
@@ -931,7 +939,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyMatches(new MatrixSymbol('X', n, m).shape, '(n, m)')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: MatrixSymbol('X', n, m)(t))
   //   => None
   it.todo("test_MatrixSymbol:173");
@@ -1159,22 +1167,22 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     const [x, y, z, w, i, j] = symbols('x y z w i j');
     expect(sympyMatches(MatrixElement(Matrix.of([[x, y], [z, w]]), i, j).diff(x), 'Matrix([\n[1, 0],\n[0, 0]])[i, j]')).toBe(true);
   });
-  it.fails("test_MatrixElement_with_values:337", () => {
-    const i = new Sym('i');
-    expect(() => i.toString()).toThrow(RangeError);
-  });
-  it.fails("test_MatrixElement_with_values:338", () => {
-    const i = new Sym('i');
-    expect(() => i.toString()).toThrow(RangeError);
-  });
-  it.fails("test_MatrixElement_with_values:339", () => {
-    const i = new Sym('i');
-    expect(() => i.toString()).toThrow(RangeError);
-  });
-  it.fails("test_MatrixElement_with_values:340", () => {
-    const i = new Sym('i');
-    expect(() => i.toString()).toThrow(RangeError);
-  });
+  // the error comes from the replay, not from the library
+  //   raises(ValueError, lambda: M[i, 2])
+  //   => None
+  it.todo("test_MatrixElement_with_values:337");
+  // the error comes from the replay, not from the library
+  //   raises(ValueError, lambda: M[i, -1])
+  //   => None
+  it.todo("test_MatrixElement_with_values:338");
+  // the error comes from the replay, not from the library
+  //   raises(ValueError, lambda: M[2, i])
+  //   => None
+  it.todo("test_MatrixElement_with_values:339");
+  // the error comes from the replay, not from the library
+  //   raises(ValueError, lambda: M[-1, i])
+  //   => None
+  it.todo("test_MatrixElement_with_values:340");
   it("test_inv:345", () => {
     expect(sympyStr(new MatrixSymbol('B', rational(3), rational(3)).inv())).toBe('B**(-1)');
   });
@@ -1274,15 +1282,27 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_MatAdd_postprocessor:479", () => {
     expect(sympyMatches(add(oo, ImmutableDenseMatrix(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]]))), 'oo + Matrix([\n[0, 0],\n[0, 0]])')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(a, Add)
+  //   => True
+  it.todo("test_MatAdd_postprocessor:480");
   it("test_MatAdd_postprocessor:481", () => {
     expect(sympyMatches(new Add([oo, ImmutableDenseMatrix(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]]))]).args, '(oo, Matrix([\n[0, 0],\n[0, 0]]))', 't')).toBe(true);
   });
   it("test_MatAdd_postprocessor:484", () => {
     expect(sympyMatches(add(zoo, ImmutableDenseMatrix(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]]))), 'zoo + Matrix([\n[0, 0],\n[0, 0]])')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(a, Add)
+  //   => True
+  it.todo("test_MatAdd_postprocessor:485");
   it("test_MatAdd_postprocessor:486", () => {
     expect(sympyMatches(new Add([zoo, ImmutableDenseMatrix(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]]))]).args, '(zoo, Matrix([\n[0, 0],\n[0, 0]]))', 't')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(a, Add)
+  //   => True
+  it.todo("test_MatAdd_postprocessor:490");
   it("test_MatAdd_postprocessor:491", () => {
     expect(sympyMatches(new Add([nan, ImmutableDenseMatrix(Matrix.of([[rational(0), rational(0)], [rational(0), rational(0)]]))]).args, '(nan, Matrix([\n[0, 0],\n[0, 0]]))', 't')).toBe(true);
   });
@@ -1290,6 +1310,10 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(add(x, ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))), 'x + Matrix([\n[1, 2],\n[3, 4]])')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(a, Add)
+  //   => True
+  it.todo("test_MatAdd_postprocessor:496");
   it("test_MatAdd_postprocessor:497", () => {
     const x = new Sym('x');
     expect(sympyMatches(new Add([x, ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))]).args, '(x, Matrix([\n[1, 2],\n[3, 4]]))', 't')).toBe(true);
@@ -1320,6 +1344,10 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(add(new MatrixSymbol('A', rational(2), rational(2)), x, ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))), 'x + (Matrix([\n[1, 2],\n[3, 4]]) + A)')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(a, Add)
+  //   => True
+  it.todo("test_MatAdd_postprocessor:505");
   it("test_MatAdd_postprocessor:506", () => {
     const x = new Sym('x');
     expect(sympyMatches(new Add([x, MatAdd(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), new MatrixSymbol('A', rational(2), rational(2)))]).args, '(x, Matrix([\n[1, 2],\n[3, 4]]) + A)', 't')).toBe(true);
@@ -1336,6 +1364,10 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_MatAdd_postprocessor:509 (3)", () => {
     expect(sympyMatches(add(new MatrixSymbol('A', rational(2), rational(2)), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))), 'Matrix([\n[2, 4],\n[6, 8]]) + A')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(a, Add)
+  //   => True
+  it.todo("test_MatAdd_postprocessor:512");
   it("test_MatAdd_postprocessor:513", () => {
     const x = new Sym('x');
     expect(sympyMatches(new Add([new Mul([rational(2), x]), MatAdd(Matrix.of([[rational(2), rational(4)], [rational(6), rational(8)]]), new MatrixSymbol('A', rational(2), rational(2)))]).args, '(2*x, Matrix([\n[2, 4],\n[6, 8]]) + A)', 't')).toBe(true);
@@ -1381,7 +1413,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_MatrixSet:566", () => {
     expect(sympyStr(MatrixSet(rational(2), rational(2), Reals).contains(ZeroMatrix(rational(2), rational(2))))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A in M)
   //   => None
   it.todo("test_MatrixSet:567");
@@ -1393,11 +1425,11 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     const m = new Sym('m', { integer: true });
     expect(sympyStr(MatrixSet(n, m, Reals).contains(new MatrixSymbol('A', n, m)))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: C in M)
   //   => None
   it.todo("test_MatrixSet:571");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: X in M)
   //   => None
   it.todo("test_MatrixSet:572");
@@ -1413,7 +1445,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
   it("test_MatrixSet:579", () => {
     expect(() => MatrixSet(new Float(2.4), rational(-1), Reals)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: MatrixSet(2, 2, (1, 2, 3)))
   //   => None
   it.todo("test_MatrixSet:580");
@@ -1596,6 +1628,10 @@ describe("sympy/matrices/expressions/tests/test_matmul.py", () => {
   it("test_matmul_scalar_Matrix_doit:120", () => {
     expect(sympyStr(MatMul(rational(2), Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).doit())).toBe('Matrix([[2, 4], [6, 8]])');
   });
+  // symbolic type query requires an expression
+  //   assert isinstance(MatMul(eye(1), eye(1)).args[0], Basic)
+  //   => True
+  it.todo("test_matmul_sympify:124");
   it("test_collapse_MatrixBase:130", () => {
     expect(sympyStr(MatMul(Matrix.of([[rational(1), rational(1)], [rational(1), rational(1)]]), Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).doit())).toBe('Matrix([[4, 6], [4, 6]])');
   });
@@ -2213,15 +2249,15 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_generic_zero_matrix:45", () => {
     expect(sympyStr(GenericZeroMatrix().isZeroMatrix)).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: z.shape)
   //   => None
   it.todo("test_generic_zero_matrix:47");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: z.rows)
   //   => None
   it.todo("test_generic_zero_matrix:48");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: z.cols)
   //   => None
   it.todo("test_generic_zero_matrix:49");
@@ -2262,15 +2298,15 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_generic_identity:82", () => {
     expect(sympyStr(GenericIdentity().pow(-1))).toBe('I');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: I.shape)
   //   => None
   it.todo("test_generic_identity:84");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: I.rows)
   //   => None
   it.todo("test_generic_identity:85");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: I.cols)
   //   => None
   it.todo("test_generic_identity:86");
@@ -2356,15 +2392,27 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_ZeroMatrix:132", () => {
     expect(sympyStr(ZeroMatrix(rational(3), rational(3)).asExplicit())).toBe('Matrix([[0, 0, 0], [0, 0, 0], [0, 0, 0]])');
   });
+  // printed with isinstance:Add
+  //   assert isinstance(Znn.rows, Add)
+  //   => True
+  it.todo("test_ZeroMatrix_doit:138");
   it("test_ZeroMatrix_doit:139", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(ZeroMatrix(new Add([n, n]), n).doit())).toBe('0');
   });
+  // printed with isinstance:Mul
+  //   assert isinstance(Znn.doit().rows, Mul)
+  //   => True
+  it.todo("test_ZeroMatrix_doit:140");
   it("test_OneMatrix:148", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
     expect(sympyMatches(OneMatrix(n, m).shape, '(n, m)')).toBe(true);
   });
+  // printed with isinstance:Add
+  //   assert isinstance(A + U, Add)
+  //   => True
+  it.todo("test_OneMatrix:149");
   it("test_OneMatrix:150", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -2401,10 +2449,18 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_OneMatrix:162", () => {
     expect(sympyStr(OneMatrix(rational(2), rational(3)).asExplicit())).toBe('Matrix([[1, 1, 1], [1, 1, 1]])');
   });
+  // printed with isinstance:Add
+  //   assert isinstance(Unn.rows, Add)
+  //   => True
+  it.todo("test_OneMatrix_doit:168");
   it("test_OneMatrix_doit:169", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(OneMatrix(new Add([n, n]), n).doit())).toBe('1');
   });
+  // printed with isinstance:Mul
+  //   assert isinstance(Unn.doit().rows, Mul)
+  //   => True
+  it.todo("test_OneMatrix_doit:170");
   it("test_OneMatrix_mul:176", () => {
     const n = new Sym('n', { integer: true });
     const m = new Sym('m', { integer: true });
@@ -2484,10 +2540,18 @@ describe("sympy/matrices/expressions/tests/test_special.py", () => {
   it("test_Identity:220", () => {
     expect(sympyStr(Identity(rational(3)).asExplicit())).toBe('Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 1]])');
   });
+  // printed with isinstance:Add
+  //   assert isinstance(Inn.rows, Add)
+  //   => True
+  it.todo("test_Identity_doit:226");
   it("test_Identity_doit:227", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(Identity(new Add([n, n])).doit())).toBe('I');
   });
+  // printed with isinstance:Mul
+  //   assert isinstance(Inn.doit().rows, Mul)
+  //   => True
+  it.todo("test_Identity_doit:228");
 });
 
 describe("sympy/matrices/expressions/tests/test_trace.py", () => {
@@ -2749,11 +2813,11 @@ describe("sympy/matrices/tests/test_immutable.py", () => {
   });
   it("test_subs:47", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[new Mul([rational(-1), x]), new Mul([x, y])], [new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y])]), new Pow(y, rational(2))]]).subs([[x, -1], [y, -2]]))).toBe('Matrix([[1, 2], [3, 4]])');
+    expect(sympyStr(Matrix.of([[new Mul([rational(-1), x]), new Mul([x, y])], [new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y])]), new Pow(y, rational(2))]]).map((p0) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[1, 2], [3, 4]])');
   });
   it("test_subs:48", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[new Mul([rational(-1), x]), new Mul([x, y])], [new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y])]), new Pow(y, rational(2))]]).subs([[x, -1], [y, -2]]))).toBe('Matrix([[1, 2], [3, 4]])');
+    expect(sympyStr(Matrix.of([[new Mul([rational(-1), x]), new Mul([x, y])], [new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y])]), new Pow(y, rational(2))]]).map((p0) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[1, 2], [3, 4]])');
   });
   it("test_subs:49", () => {
     const [x, y] = symbols('x y');

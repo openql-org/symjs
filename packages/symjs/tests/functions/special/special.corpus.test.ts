@@ -1328,7 +1328,7 @@ describe("sympy/functions/special/tests/test_gamma_functions.py", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(expand(fn('polygamma', [rational(1), new Add([rational(3), y, new Mul([rational(4), x])])]), { func: true, multinomial: false }))).toBe('polygamma(1, 4*x + y) - 1/(4*x + y + 2)**2 - 1/(4*x + y + 1)**2 - 1/(4*x + y)**2');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: loggamma(2, 3))
   //   => None
   it.todo("test_loggamma:528");

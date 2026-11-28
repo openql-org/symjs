@@ -1441,34 +1441,34 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_sympy_parser:60 (26)", () => {
     expect(sympyStr(Q.even(parse('x', {})))).toBe('Q.even(x)');
   });
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda:
   //           parse_expr('x', standard_transformations))
   //   => None
   it.todo("test_sympy_parser:62");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda:
   //           parse_expr('x', transformations=lambda x,y: 1))
   //   => None
   it.todo("test_sympy_parser:64");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda:
   //           parse_expr('x', transformations=(lambda x,y: 1,)))
   //   => None
   it.todo("test_sympy_parser:66");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: parse_expr('x', transformations=((),)))
   //   => None
   it.todo("test_sympy_parser:68");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: parse_expr('x', {}, [], []))
   //   => None
   it.todo("test_sympy_parser:69");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: parse_expr('x', [], [], {}))
   //   => None
   it.todo("test_sympy_parser:70");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: parse_expr('x', [], [], {}))
   //   => None
   it.todo("test_sympy_parser:71");
@@ -1986,7 +1986,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: parse_expr('x', {'': 1}))
   //   => None
   it.todo("test_issue_22822:369");

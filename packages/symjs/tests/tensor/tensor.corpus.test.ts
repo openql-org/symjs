@@ -3100,6 +3100,10 @@ describe("sympy/tensor/tests/test_tensor.py", () => {
   it("test_tensor_expand:1848", () => {
     expect(sympyStr(doit(mul(3)))).toBe('3');
   });
+  // printed with isinstance:Integer
+  //   assert isinstance(tm, Integer)
+  //   => True
+  it.todo("test_tensor_expand:1849");
   it("test_tensor_expand:1854", () => {
     const dim_L = new Sym('dim_L');
     expect(sympyStr(mul(new Tensor(TensorHead('A', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_0', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]), new TensAdd([mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)])), mul(new Tensor(TensorHead('B', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('C', [TensorIndexType('L', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('L_1', TensorIndexType('L', { dim: dim_L, dummyName: 'L' }), false)]))])).expand())).toBe('A(L_0)*C(-L_0)*B(L_1)*B(-L_1) + A(L_0)*C(-L_0)*B(L_1)*C(-L_1)');

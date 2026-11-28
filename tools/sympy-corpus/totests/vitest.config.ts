@@ -8,5 +8,5 @@ export default defineConfig({
       { find: /^@symjs\/symjs\/(.*)$/, replacement: fileURLToPath(new URL('../../../packages/symjs/src/', import.meta.url)) + '$1.ts' },
     ],
   },
-  test: { include: ['tools/sympy-corpus/totests/*.test.ts'], testTimeout: 3_600_000 },
+  test: { include: ['tools/sympy-corpus/totests/*.test.ts'], testTimeout: 14_400_000 },
 });

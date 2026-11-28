@@ -333,7 +333,7 @@ describe("sympy/series/tests/test_formal.py", () => {
     const [x, y] = symbols('x y');
     expect(() => fps(new Mul([x, y]), undefined, sympify(0), '+', { rational: true, hyper: true })).toThrow(NotImplementedError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: fps(x, dir=0))
   //   => None
   it.todo("test_fps:197");

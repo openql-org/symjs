@@ -865,10 +865,10 @@ describe("sympy/series/tests/test_nseries.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('abs', [fn('sin', [x], { evaluate: false })], { evaluate: false }), x, sympify(0), 4, { dir: '+', cdir: 0 }))).toBe('x - x**3/6 + O(x**4)');
   });
-  // the case takes more than 4 seconds
-  //   assert abs(x - a).nseries(x, 1) == -a*sign(1 - a) + (x - 1)*sign(1 - a) + sign(1 - a)
-  //   => -a*sign(1 - a) + (x - 1)*sign(1 - a) + sign(1 - a)
-  it.todo("test_abs:480");
+  it("test_abs:480", () => {
+    const [a, x] = symbols('a x');
+    expect(sympyStr(nseries(fn('abs', [new Add([a, new Mul([rational(-1), x])])], { evaluate: false }), x, rational(1), 6, { dir: '+', cdir: 0 }))).toBe('Abs(a - 1) + (x - 1)*re(sign(1 - a)) + (x - 1)**3*(re(sign(1 - a))**3/2 - re(sign(1 - a))/2)/Abs(a - 1)**2 + (x - 1)**4*(-5*re(sign(1 - a))**4/8 + 3*re(sign(1 - a))**2/4 - 1/8)/Abs(a - 1)**3 + (x - 1)**5*(7*re(sign(1 - a))**5/8 - 5*re(sign(1 - a))**3/4 + 3*re(sign(1 - a))/8)/Abs(a - 1)**4 + (1/2 - re(sign(1 - a))**2/2)*(x - 1)**2/Abs(a - 1) + O((x - 1)**6, (x, 1))');
+  });
   it("test_dir:484", () => {
     const x = new Sym('x');
     expect(sympyStr(series(fn('abs', [x], { evaluate: false }), x, rational(0), 6, '+', {}))).toBe('x');

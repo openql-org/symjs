@@ -17,6 +17,10 @@ describe("doctests of sympy.sets.setexpr", () => {
 });
 
 describe("sympy/sets/tests/test_setexpr.py", () => {
+  // printed with isinstance:Expr
+  //   assert isinstance(se, Expr)
+  //   => True
+  it.todo("test_setexpr:22");
   it("test_scalar_funcs:26", () => {
     expect(sympyStr(interval(rational(0), rational(1), false, false))).toBe('Interval(0, 1)');
   });

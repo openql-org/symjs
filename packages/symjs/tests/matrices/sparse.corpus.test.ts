@@ -537,7 +537,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_errors:585", () => {
     expect(() => new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]).get(1, 2)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError,
   //           lambda: SparseMatrix([[1, 2], [3, 4]]).copyin_list([0, 1], set()))
   //   => None

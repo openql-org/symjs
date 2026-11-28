@@ -569,67 +569,67 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_igcd:233", () => {
     expect(sympyStr(igcd(10n, 20n, 30n))).toBe('10');
   });
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: igcd())
   //   => None
   it.todo("test_igcd:234");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: igcd(2))
   //   => None
   it.todo("test_igcd:235");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(0, None))
   //   => None
   it.todo("test_igcd:236");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(1, 2.2))
   //   => None
   it.todo("test_igcd:237");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:239");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:239 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:239 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:239 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:239 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:239 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:241");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:241 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:241 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:241 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:241 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: igcd(*args))
   //   => None
   it.todo("test_igcd:241 (6)");
@@ -672,15 +672,15 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_ilcm:274", () => {
     expect(sympyStr(Rational.of(60n))).toBe('60');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: ilcm(8.1, 7))
   //   => None
   it.todo("test_ilcm:275");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: ilcm(8, 7.1))
   //   => None
   it.todo("test_ilcm:276");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: ilcm(8))
   //   => None
   it.todo("test_ilcm:277");
@@ -714,11 +714,11 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Integer_new:302", () => {
     expect(sympyStr(Rational.of(-1n))).toBe('-1');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: cls(Symbol('x')))
   //   => None
   it.todo("test_Integer_new:310");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Integer("10.5"))
   //   => None
   it.todo("test_Integer_new:321");
@@ -740,10 +740,13 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Rational_new:302", () => {
     expect(sympyStr(rationalFromString('-1'))).toBe('-1');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: cls(Symbol('x')))
   //   => None
   it.todo("test_Rational_new:310");
+  it("test_Rational_new:336", () => {
+    expect(sympyStr(Rational.of(2n, 2n, {}))).toBe('1');
+  });
   it("test_Rational_new:337", () => {
     expect(sympyStr(Rational.of(3n, 2n, {}))).toBe('3/2');
   });
@@ -2370,11 +2373,11 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_integer_log:1075", () => {
     expect(() => integerLog(0n, 2n)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: integer_log(1.1, 2))
   //   => None
   it.todo("test_integer_log:1076");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: integer_log(1, 2.2))
   //   => None
   it.todo("test_integer_log:1077");
@@ -2780,7 +2783,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => rational(2).lshift(new Float(0))).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: 0.0 << Integer(2))
   //   => None
   it.todo("test_lshift_Integer:1305");
@@ -2845,7 +2848,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => rational(2).rshift(new Float(0))).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: 0.0 >> Integer(2))
   //   => None
   it.todo("test_rshift_Integer:1335");
@@ -4250,32 +4253,44 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_NegativeInfinity:2217", () => {
     expect(sympyStr(S.NegativeInfinity.pow(12))).toBe('oo');
   });
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: (-oo < None))
   //   => None
   it.todo("test_issue_6133:2221");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: (S(-2) < None))
   //   => None
   it.todo("test_issue_6133:2222");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: (oo < None))
   //   => None
   it.todo("test_issue_6133:2223");
-  // no library call
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: (oo > None))
   //   => None
   it.todo("test_issue_6133:2224");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: (S(2) < None))
   //   => None
   it.todo("test_issue_6133:2225");
+  // printed with isinstance:Number
+  //   assert(isinstance(x, numbers.Number))
+  //   => True
+  it.todo("test_abc:2231");
   it("test_abc:2235", () => {
     expect(sympyStr(Rational.of(1n))).toBe('1');
   });
   it("test_abc:2236", () => {
     expect(sympyStr(Rational.of(3n))).toBe('3');
   });
+  // printed with isinstance:Number
+  //   assert(isinstance(z, numbers.Number))
+  //   => True
+  it.todo("test_abc:2240");
+  // printed with isinstance:Rational
+  //   assert(isinstance(z, numbers.Rational))
+  //   => True
+  it.todo("test_abc:2242");
   it("test_floordiv:2247", () => {
     expect(sympyStr(floor(mul(2, pow(rational(1, 2), -1))))).toBe('4');
   });

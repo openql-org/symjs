@@ -257,10 +257,6 @@ symjs gives a mathematically equal result printed differently from SymPy (`packa
 | unit tests | packages/symjs/tests/core/ops.corpus.test.ts > sympy/functions/elementary/tests/test_miscellaneous.py > test_issue_8413:284 | `Min(x, ceiling(x))` | `x` |
 | unit tests | packages/symjs/tests/core/ops.corpus.test.ts > sympy/functions/elementary/tests/test_miscellaneous.py > test_issue_8413:285 | `Max(x, floor(x))` | `x` |
 | unit tests | packages/symjs/tests/core/ops.corpus.test.ts > sympy/functions/elementary/tests/test_miscellaneous.py > test_issue_8413:286 | `Max(x, ceiling(x))` | `ceiling(x)` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:37 | `2` | `1 + 1` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:38 | `2` | `1 + 1` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:40 | `1` | `-3 + 4` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:41 | `1` | `-3 + 4` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:43 | `8` | `2*4` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:44 | `8` | `2*4` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:46 | `2` | `6/3**1` |
@@ -269,10 +265,6 @@ symjs gives a mathematically equal result printed differently from SymPy (`packa
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:50 | `512` | `2**9` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:52 | `1` | `2/2**1` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:53 | `1` | `2/2**1` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:55 | `2/3 + 1` | `2/3**1 + 1` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:56 | `2/3 + 1` | `2/3**1 + 1` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:58 | `-3 + 4/7` | `-3 + 4/7**1` |
-| unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:59 | `-3 + 4/7` | `-3 + 4/7**1` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:61 | `2` | `(2/4**1)*4` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:62 | `2` | `4*(2/4**1)` |
 | unit tests | packages/symjs/tests/core/parameters.corpus.test.ts > sympy/core/tests/test_parameters.py > test_add:64 | `2` | `6/3**1` |

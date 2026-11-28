@@ -1,7 +1,7 @@
 {"omitted":[
 {"module":"sympy.diffgeom.tests.test_diffgeom","category":"diffgeom","test":"test_correct_arguments","line":289,"src":"raises(ValueError, lambda: Differential(Differential(R2.e_x)))","reason":"not-executed","count":1},
-{"module":"sympy.diffgeom.tests.test_function_diffgeom_book","category":"diffgeom","test":"test_functional_diffgeom_ch3","line":71,"src":"assert all(\n        term == cos(t).taylor_term(i, t) for i, term in enumerate(series_x))","reason":"stateful-iterator-input","count":1},
-{"module":"sympy.diffgeom.tests.test_function_diffgeom_book","category":"diffgeom","test":"test_functional_diffgeom_ch3","line":73,"src":"assert all(\n        term == sin(t).taylor_term(i, t) for i, term in enumerate(series_y))","reason":"stateful-iterator-input","count":1}
+{"module":"sympy.diffgeom.tests.test_function_diffgeom_book","category":"diffgeom","test":"test_functional_diffgeom_ch3","line":71,"src":"assert all(\n        term == cos(t).taylor_term(i, t) for i, term in enumerate(series_x))","reason":"stateful-iterator-input","detail":"builtin:all","count":1},
+{"module":"sympy.diffgeom.tests.test_function_diffgeom_book","category":"diffgeom","test":"test_functional_diffgeom_ch3","line":73,"src":"assert all(\n        term == sin(t).taylor_term(i, t) for i, term in enumerate(series_y))","reason":"stateful-iterator-input","detail":"builtin:all","count":1}
 ],"tests":[
 {"module":"sympy.diffgeom.tests.test_class_structure","test":"test_point","parameter":0,"status":"completed"},
 {"module":"sympy.diffgeom.tests.test_class_structure","test":"test_subs","parameter":0,"status":"completed"},

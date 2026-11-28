@@ -1187,11 +1187,11 @@ describe("sympy/series/tests/test_limits.py", () => {
     const [x, y] = symbols('x y');
     expect(() => limit(new Pow(E, new Mul([rational(-1), x, y])), x, oo, '+')).toThrow(NotImplementedError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Limit(x, x, 0, dir=0))
   //   => None
   it.todo("test_Limit_dir:540");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Limit(x, x, 0, dir='0'))
   //   => None
   it.todo("test_Limit_dir:541");

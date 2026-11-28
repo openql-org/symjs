@@ -179,6 +179,22 @@ describe("sympy/stats/tests/test_rv.py", () => {
     const X = new Sym('X');
     expect(() => given(new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(0), rational(1)])])), new Add([rational(3), new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(0), rational(1)])]))]), {})).toThrow(TypeError);
   });
+  // printed with set
+  //   assert set(random_symbols(2*X + 1)) == {X}
+  //   => {X}
+  it.todo("test_random_symbols:59");
+  // printed with set
+  //   assert set(random_symbols(2*X + Y)) == {X, Y}
+  //   => {Y, X}
+  it.todo("test_random_symbols:60");
+  // printed with set
+  //   assert set(random_symbols(2*X + Y.symbol)) == {X}
+  //   => {X}
+  it.todo("test_random_symbols:61");
+  // printed with set
+  //   assert set(random_symbols(2)) == set()
+  //   => set()
+  it.todo("test_random_symbols:62");
   it("test_characteristic_function:77", () => {
     const _t = new Sym('_t');
     expect(sympyStr(dummyEq(Lambda([new Dummy('t', { real: true }, 1000000)], new Pow(E, new Mul([rational(-1, 2), new Pow(new Dummy('t', { real: true }, 1000000), rational(2))]))), Lambda([_t], new Pow(E, new Mul([rational(-1, 2), new Pow(_t, rational(2))])))))).toBe('True');

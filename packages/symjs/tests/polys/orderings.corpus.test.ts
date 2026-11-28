@@ -85,7 +85,7 @@ describe("sympy/polys/tests/test_orderings.py", () => {
   it("test_monomial_key:108", () => {
     expect(() => monomialKey('foo')).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: monomial_key(1))
   //   => None
   it.todo("test_monomial_key:109");

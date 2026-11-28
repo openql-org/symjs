@@ -467,10 +467,22 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Le(Idx(i14, [rational(1), rational(4)]), 4))).toBe('True');
   });
+  // printed with isinstance:StrictLessThan
+  //   assert isinstance(i14 < 4, StrictLessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:102");
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(i14 >= 4, GreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:103");
   it("test_Idx_inequalities:104", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Gt(Idx(i14, [rational(1), rational(4)]), 4))).toBe('False');
   });
+  // printed with isinstance:LessThan
+  //   assert isinstance(i14 <= 1, LessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:106");
   it("test_Idx_inequalities:107", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Lt(Idx(i14, [rational(1), rational(4)]), 1))).toBe('False');
@@ -479,6 +491,10 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Ge(Idx(i14, [rational(1), rational(4)]), 1))).toBe('True');
   });
+  // printed with isinstance:StrictGreaterThan
+  //   assert isinstance(i14 > 1, StrictGreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:109");
   it("test_Idx_inequalities:111", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Le(Idx(i14, [rational(1), rational(4)]), 0))).toBe('False');
@@ -495,6 +511,22 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Gt(Idx(i14, [rational(1), rational(4)]), 0))).toBe('True');
   });
+  // printed with isinstance:StrictLessThan
+  //   assert isinstance(i14 < x, StrictLessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:118");
+  // printed with isinstance:StrictGreaterThan
+  //   assert isinstance(i14 > x, StrictGreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:119");
+  // printed with isinstance:LessThan
+  //   assert isinstance(i14 <= x, LessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:120");
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(i14 >= x, GreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:121");
   it("test_Idx_inequalities:123", () => {
     const i14 = new Sym('i14', { integer: true });
     const i79 = new Sym('i79', { integer: true });
@@ -520,11 +552,51 @@ describe("sympy/tensor/tests/test_indexed.py", () => {
     const i46 = new Sym('i46', { integer: true });
     expect(sympyStr(Le(Idx(i14, [rational(1), rational(4)]), Idx(i46, [rational(4), rational(6)])))).toBe('True');
   });
+  // printed with isinstance:StrictLessThan
+  //   assert isinstance(i14 < i46, StrictLessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:129");
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(i14 >= i46, GreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:130");
   it("test_Idx_inequalities:131", () => {
     const i14 = new Sym('i14', { integer: true });
     const i46 = new Sym('i46', { integer: true });
     expect(sympyStr(Gt(Idx(i14, [rational(1), rational(4)]), Idx(i46, [rational(4), rational(6)])))).toBe('False');
   });
+  // printed with isinstance:StrictLessThan
+  //   assert isinstance(i14 < i35, StrictLessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:133");
+  // printed with isinstance:StrictGreaterThan
+  //   assert isinstance(i14 > i35, StrictGreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:134");
+  // printed with isinstance:LessThan
+  //   assert isinstance(i14 <= i35, LessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:135");
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(i14 >= i35, GreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:136");
+  // printed with isinstance:StrictLessThan
+  //   assert isinstance(iNone1 < iNone2, StrictLessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:141");
+  // printed with isinstance:StrictGreaterThan
+  //   assert isinstance(iNone1 > iNone2, StrictGreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:142");
+  // printed with isinstance:LessThan
+  //   assert isinstance(iNone1 <= iNone2, LessThan)
+  //   => True
+  it.todo("test_Idx_inequalities:143");
+  // printed with isinstance:GreaterThan
+  //   assert isinstance(iNone1 >= iNone2, GreaterThan)
+  //   => True
+  it.todo("test_Idx_inequalities:144");
   it("test_Idx_inequalities_current_fails:150", () => {
     const i14 = new Sym('i14', { integer: true });
     expect(sympyStr(Ge(5, Idx(i14, [rational(1), rational(4)])))).toBe('True');

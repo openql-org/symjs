@@ -2622,7 +2622,7 @@ describe("sympy/core/tests/test_assumptions.py", () => {
   it("test_check_assumptions:1283", () => {
     expect(sympyStr(checkAssumptions(new Dummy('Dummy_64132069953820', { integer: false }, 1000000), { integer: null }))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: check_assumptions(2*x, x, positive=True))
   //   => None
   it.todo("test_check_assumptions:1284");

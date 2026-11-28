@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace, zoo } from '../../src';
 import { asInstance, pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -344,6 +344,22 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_Catalan:99", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.Catalan, {}))).toBe('Catalan');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ComplexInfinity:103", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(zoo, {}))).toBe('zoo');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Derivative:107", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -416,11 +432,35 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_Dummy:127", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(new Dummy('d', {}, 1000000), {}))).toBe('_d');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Dummy:128", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
       expect(pyStr(new Dummy('d', {}, 1000000).add(x))).toBe('_d + x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_EulerGamma:132", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.EulerGamma, {}))).toBe('EulerGamma');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Exp:136", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(E, {}))).toBe('E');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -606,6 +646,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_GoldenRatio:181", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.GoldenRatio, {}))).toBe('GoldenRatio');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Heaviside:185", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -629,6 +677,30 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(pyStr(Heaviside(x, rational(1)))).toBe('Heaviside(x, 1)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_TribonacciConstant:190", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.TribonacciConstant, {}))).toBe('TribonacciConstant');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_ImaginaryUnit:194", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(I, {}))).toBe('I');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Infinity:198", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(oo, {}))).toBe('oo');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1096,6 +1168,14 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_NaN:316", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(nan, {}))).toBe('nan');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_NegativeInfinity:320", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1341,6 +1421,14 @@ describe("sympy/printing/tests/test_str.py", () => {
   //   assert sstr(Permutation([1, 0, 2])) == 'Permutation([1, 0, 2])'
   //   => Permutation([1, 0, 2])
   it.todo("test_Permutation_Cycle:396");
+  it("test_Pi:400", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(pi, {}))).toBe('pi');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_Poly:404", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2786,6 +2874,33 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_Symbol:694", () => {
+    const y = new Sym('y');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(y, {}))).toBe('y');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Symbol:695", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(x, {}))).toBe('x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_Symbol:697", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(x, {}))).toBe('x');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_tuple:701", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2992,6 +3107,27 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert sstr(S("0.3")*x, full_prec=True) in [
+  //           "0.300000000000000*x",
+  //           "x*0.300000000000000"
+  //       ]
+  //   => True
+  it.todo("test_full_prec:889");
+  // printed with one-of-text
+  //   assert sstr(S("0.3")*x, full_prec="auto") in [
+  //           "0.3*x",
+  //           "x*0.3"
+  //       ]
+  //   => True
+  it.todo("test_full_prec:893");
+  // printed with one-of-text
+  //   assert sstr(S("0.3")*x, full_prec=False) in [
+  //           "0.3*x",
+  //           "x*0.3"
+  //       ]
+  //   => True
+  it.todo("test_full_prec:897");
   it("test_noncommutative:906", () => {
     const A = new Sym('A', { commutative: false });
     const B = new Sym('B', { commutative: false });

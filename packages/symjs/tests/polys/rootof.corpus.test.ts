@@ -512,11 +512,11 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const v1 = asInstance(Poly.from(new Mul([new Pow(new Add([rational(3), x, new Pow(x, rational(3))]), rational(3)), new Add([rational(-7), x])])), Poly);
     expect(sympyStr(asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda([r], asInstance(fn('log', [new Mul([r, x])], { evaluate: false }), Fn)), Lambda), { auto: true, quadratic: false }), Add))).toBe('log(7*x) + 3*RootSum(x**3 + x + 3, Lambda(r, log(r*x)))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(MultivariatePolynomialError, lambda: RootSum(x**3 + x + y))
   //   => None
   it.todo("test_RootSum___new__:445");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: RootSum(x**2 + 3, lambda x: x))
   //   => None
   it.todo("test_RootSum___new__:446");
@@ -710,7 +710,7 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
   it("test_pure_key_dict:624", () => {
     expect(sympyStr(rational(1))).toBe('1');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(KeyError, lambda: p[1])
   //   => None
   it.todo("test_pure_key_dict:625");

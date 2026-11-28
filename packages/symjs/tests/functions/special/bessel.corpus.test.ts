@@ -367,67 +367,67 @@ describe("sympy/functions/special/tests/test_bessel.py", () => {
     const z = new Sym('z');
     expect(sympyStr(testDerivativeNumerically(fn('hn2', [rational(-2), z]), z))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (2)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (3)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (4)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (5)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (6)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (7)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1))
   //   => None
   it.todo("test_bessel_twoinputs:43 (8)");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: f(1, 2, 3))
   //   => None
   it.todo("test_bessel_twoinputs:44 (8)");

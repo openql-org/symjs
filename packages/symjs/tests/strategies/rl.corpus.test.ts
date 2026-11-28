@@ -22,6 +22,10 @@ describe("doctests of sympy.strategies.rl", () => {
 });
 
 describe("sympy/strategies/tests/test_rl.py", () => {
+  // printed with set
+  //   assert set(result.args) == set(expected.args)
+  //   => {3*x, 5}
+  it.todo("test_glom:32");
   it("test_flatten:36", () => {
     expect(sympyStr(flatten(Basic(rational(1), rational(2), Basic(rational(3), rational(4)))))).toBe('Basic(1, 2, 3, 4)');
   });

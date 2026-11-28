@@ -45,35 +45,52 @@ const percent = (n: number, t: Tally): string => (total(t) === 0 ? '-' : `${((10
 interface SiteRecord { module: string; line?: number; reason?: string }
 
 /** The unit-test extraction by source site: extracted sites and the omission reasons of the others. */
+/**
+ * How each omission reason is handled: `extract` (the extractor is to cover it) or `to decide` (whether symjs should
+ * verify it: SymPy-internal and Python-specific behavior, SymPy's own expected failures, optional dependencies).
+ */
+const OMISSION_PLAN: Readonly<Record<string, string>> = {
+  'marked-slow': 'to decide', 'marked-tooslow': 'to decide', 'marked-xfail': 'to decide', 'marked-skip': 'to decide',
+  'upstream-skip': 'to decide', 'private-api': 'to decide', 'python-runtime-api': 'to decide', 'optional-dependency': 'to decide',
+  'test-utility': 'to decide', 'deprecated-api': 'to decide',
+};
+const planOf = (reason: string): string => OMISSION_PLAN[reason] ?? (reason.startsWith('Python test class ') ? 'to decide' : 'extract');
+
 function unitSites(): string[] {
   const index = readIndex<{ sympy: string; categories: Record<string, Category & { sourceSites: number; sourceLines: number }> }>('unittest');
   const key = (r: SiteRecord): string => `${r.module}:${r.line ?? ''}`;
   const extracted = new Set<string>();
   for (const c of readCases<SiteRecord>('unittest')) extracted.add(key(c));
+  // omitted: lines without any case; partly omitted: lines with cases and omitted records of other inputs
   const omitted = new Map<string, Set<string>>();
+  const partly = new Map<string, Set<string>>();
   for (const summary of Object.values(index.categories)) {
     for (const o of readCorpusFile<{ omitted: SiteRecord[] }>('unittest', summary.auditFile).omitted) {
-      if (extracted.has(key(o))) continue;
       const reason = o.reason ?? 'unknown';
-      const sites = omitted.get(reason) ?? new Set<string>();
-      omitted.set(reason, sites);
+      const into = extracted.has(key(o)) ? partly : omitted;
+      const sites = into.get(reason) ?? new Set<string>();
+      into.set(reason, sites);
       sites.add(key(o));
     }
   }
   const assertions = Object.values(index.categories).reduce((n, c) => n + c.sourceSites, 0);
   const sources = Object.values(index.categories).reduce((n, c) => n + c.sourceLines, 0);
   const omittedSites = new Set([...omitted.values()].flatMap((s) => [...s]));
+  const partlySites = new Set([...partly.values()].flatMap((s) => [...s]));
   const unrecorded = sources - extracted.size - omittedSites.size;
+  const reasons = [...new Set([...omitted.keys(), ...partly.keys()])]
+    .sort((a, b) => (omitted.get(b)?.size ?? 0) - (omitted.get(a)?.size ?? 0) || (partly.get(b)?.size ?? 0) - (partly.get(a)?.size ?? 0) || a.localeCompare(b));
   return [
     '', '## Unit-test extraction by source site', '',
-    `A site is a line of SymPy's test source with assertions (${assertions} assertions on ${sources} lines), counted once however often a loop runs it. Omitted: every record of the site is an omission (a site with several reasons counts under each). Unrecorded: no record at all (the replay never reached it).`, '',
+    `A site is a line of SymPy's test source with assertions (${assertions} assertions on ${sources} lines), counted once however often a loop runs it. Omitted: the line has no case, only omitted records (a site with several reasons counts under each). Partly omitted: the line has cases, and other inputs of it are omitted. Unrecorded: no record at all (the replay never reached it). Plan: \`extract\` for a reason the extractor is to cover, \`to decide\` for one whose verification by symjs is still to be decided.`, '',
     '| Sites | Count |', '| --- | ---: |',
     `| in the test source | ${sources} |`,
     `| with extracted cases | ${extracted.size} |`,
     `| omitted | ${omittedSites.size} |`,
+    `| partly omitted | ${partlySites.size} |`,
     `| unrecorded | ${unrecorded} |`,
-    '', '| Omission reason | Sites |', '| --- | ---: |',
-    ...[...omitted].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).map(([reason, sites]) => `| ${reason} | ${sites.size} |`),
+    '', '| Omission reason | Plan | Omitted sites | Partly omitted sites |', '| --- | --- | ---: | ---: |',
+    ...reasons.map((reason) => `| ${reason} | ${planOf(reason)} | ${omitted.get(reason)?.size ?? 0} | ${partly.get(reason)?.size ?? 0} |`),
   ];
 }
 

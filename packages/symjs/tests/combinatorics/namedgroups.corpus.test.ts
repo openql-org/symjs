@@ -38,6 +38,10 @@ describe("sympy/combinatorics/tests/test_named_groups.py", () => {
   it("test_SymmetricGroup:10", () => {
     expect(sympyStr(new Perm([1, 2, 3, 4, 0]).size)).toBe('5');
   });
+  // printed with iterated-length
+  //   assert len(elements) == 120
+  //   => 120
+  it.todo("test_SymmetricGroup:11");
   it("test_SymmetricGroup:12", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 0]), new Perm([1, 0, 2, 3, 4])]).isSolvable)).toBe('False');
   });
@@ -56,6 +60,10 @@ describe("sympy/combinatorics/tests/test_named_groups.py", () => {
   it("test_SymmetricGroup:19", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 0])]).order())).toBe('2');
   });
+  // printed with iterated-length
+  //   assert len(elements) == 10
+  //   => 10
+  it.todo("test_CyclicGroup:25");
   it("test_CyclicGroup:26", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])]).order())).toBe('1');
   });
@@ -74,6 +82,10 @@ describe("sympy/combinatorics/tests/test_named_groups.py", () => {
   it("test_CyclicGroup:33", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 0])]).order())).toBe('2');
   });
+  // printed with iterated-length
+  //   assert len(elements) == 12
+  //   => 12
+  it.todo("test_DihedralGroup:39");
   it("test_DihedralGroup:40", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 4, 5, 0]), new Perm([5, 4, 3, 2, 1, 0])]).isTransitive())).toBe('True');
   });
@@ -98,6 +110,10 @@ describe("sympy/combinatorics/tests/test_named_groups.py", () => {
   it("test_DihedralGroup:49", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 0, 3, 2]), new Perm([2, 3, 0, 1]), new Perm([3, 2, 1, 0])]).isNilpotent)).toBe('True');
   });
+  // printed with iterated-length
+  //   assert len(elements) == 60
+  //   => 60
+  it.todo("test_AlternatingGroup:55");
   it("test_AlternatingGroup:58", () => {
     expect(sympyStr(PermutationGroup([new Perm([0])]).order())).toBe('1');
   });

@@ -133,7 +133,7 @@ describe("sympy/series/tests/test_fourier.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fourierSeries(x, x, [new Mul([rational(-1), pi]), pi]).subs(x, new Pow(x, rational(2))))).toBe('FourierSeries(x, (x, -pi, pi), (0, SeqFormula(0, (_k, 1, oo)), SeqFormula(Piecewise((-2*pi*cos(_n*pi)/_n + 2*sin(_n*pi)/_n**2, (_n > -oo) & (_n < oo) & Ne(_n, 0)), (0, True))*sin(_n*x)/pi, (_n, 1, oo))))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: fourier_series(x, (0, 1, 2)))
   //   => None
   it.todo("test_FourierSeries:66");
@@ -225,6 +225,10 @@ describe("sympy/series/tests/test_fourier.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fourierSeries(new Add([x, new Mul([rational(-1), new Pow(x, rational(2))])]), x, [new Mul([rational(-1), pi]), pi]).truncate())).toBe('2*sin(x) - sin(2*x) + 4*cos(x) - cos(2*x) - pi**2/3');
   });
+  // printed with isinstance:Add
+  //   assert isinstance(fo + 1, Add)
+  //   => True
+  it.todo("test_FourierSeries__add__sub:145");
   it("test_FourierSeries__add__sub:147", () => {
     const x = new Sym('x');
     expect(() => fourierSeries(x, x, [new Mul([rational(-1), pi]), pi]).add(fourierSeries(x, x, [rational(0), rational(2)]))).toThrow(RangeError);

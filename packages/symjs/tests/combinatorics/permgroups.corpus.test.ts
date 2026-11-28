@@ -403,10 +403,22 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_has:36", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1])]).has(PermutationGroup([new Perm([2, 0, 1])])))).toBe('True');
   });
+  it("test_generate:42", () => {
+    const v1 = PermutationGroup([new Perm([1, 0])]).generate();
+    expect(sympyStr(pyItems([v1.next().value, v1.next().value]))).toBe('[Permutation(1), Permutation(0, 1)]');
+  });
+  // printed with iterated-length
+  //   assert len(list(PermutationGroup(Permutation((0, 1))).generate())) == 1
+  //   => 1
+  it.todo("test_generate:43");
   it("test_generate:45", () => {
     const v1 = PermutationGroup([new Perm([1, 0])]).generate('dimino');
     expect(sympyStr(pyItems([v1.next().value, v1.next().value]))).toBe('[Permutation(1), Permutation(0, 1)]');
   });
+  // a result object that did not come from the library
+  //   assert len(list(g)) == 360
+  //   => 360
+  it.todo("test_generate:59");
   it("test_order:66", () => {
     expect(sympyStr(PermutationGroup([new Perm([2, 0, 1, 3, 4, 5, 6, 7, 8, 9]), new Perm([2, 1, 3, 4, 5, 6, 7, 8, 9, 0])]).order())).toBe('1814400');
   });
@@ -440,6 +452,10 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_stabilizer:102", () => {
     expect(sympyStr(PermutationGroup([new Perm([3, 7, 2, 6, 1, 5, 0, 4]), new Perm([0, 4, 2, 6, 1, 5, 3, 7]), new Perm([6, 7, 2, 3, 4, 5, 0, 1]), new Perm([3, 1, 2, 0, 7, 5, 6, 4]), new Perm([6, 4, 2, 0, 7, 5, 3, 1])]).order())).toBe('6');
   });
+  // a result object that did not come from the library
+  //   assert v == [[0, 1, 2, 3, 4, 5, 6, 7], [3, 1, 2, 0, 7, 5, 6, 4]]
+  //   => [[0, 1, 2, 3, 4, 5, 6, 7], [3, 1, 2, 0, 7, 5, 6, 4]]
+  it.todo("test_stabilizer:105");
   it("test_stabilizer:115", () => {
     expect(sympyStr(PermutationGroup([new Perm([0, 1, 2, 3, 4, 5, 19, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 7, 17, 18]), new Perm([0, 1, 2, 3, 4, 5, 6, 7, 9, 18, 16, 11, 12, 13, 14, 15, 8, 17, 10, 19])]).order())).toBe('181440');
   });
@@ -1206,6 +1222,10 @@ describe("sympy/combinatorics/tests/test_perm_groups.py", () => {
   it("test_make_perm:801", () => {
     expect(sympyStr(PermutationGroup([new Perm([1, 2, 3, 0, 5, 6, 7, 4]), new Perm([4, 0, 3, 7, 5, 1, 2, 6]), new Perm([4, 5, 1, 0, 7, 6, 2, 3]), new Perm([1, 0, 4, 5, 2, 3, 7, 6]), new Perm([6, 2, 1, 5, 7, 3, 0, 4]), new Perm([6, 7, 3, 2, 5, 4, 0, 1]), new Perm([3, 7, 4, 0, 2, 6, 5, 1]), new Perm([4, 7, 6, 5, 0, 3, 2, 1]), new Perm([6, 5, 4, 7, 2, 1, 0, 3]), new Perm([0, 3, 7, 4, 1, 2, 6, 5]), new Perm([5, 1, 0, 4, 6, 2, 3, 7]), new Perm([5, 6, 2, 1, 4, 7, 3, 0]), new Perm([7, 4, 0, 3, 6, 5, 1, 2])]).makePerm(7, [0, 1, 2, 3, 4, 5, 6]))).toBe('(0 6)(1 7)(2 3)(4 5)');
   });
+  // printed with set
+  //   assert set(PermutationGroup(p).elements) == {Permutation(3), Permutation(2, 3)}
+  //   => {Permutation(3), Permutation(2, 3)}
+  it.todo("test_elements:809");
   it("test_elements:810", () => {
     expect(sympyStr(finiteSet(new Perm([0, 1, 2, 3]), new Perm([0, 1, 3, 2])))).toBe('{(2 3), (3)}');
   });

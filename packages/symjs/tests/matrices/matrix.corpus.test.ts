@@ -2400,6 +2400,16 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_is_hessenberg:298", () => {
     expect(sympyStr(Matrix.of([[rational(3), rational(4), rational(1)], [rational(2), rational(4), rational(5)], [rational(3), rational(1), rational(2)]]).isUpperHessenberg)).toBe('False');
   });
+  // printed with set
+  //   assert set(Matrix(2, 2, [0, 1, 2, 3]
+  //           ).values()) == {1, 2, 3}
+  //   => {1, 2, 3}
+  it.todo("test_values:302");
+  // printed with set
+  //   assert set(Matrix(2, 2, [x, 0, 0, 1]
+  //           ).values()) == {x, 1}
+  //   => {1, x}
+  it.todo("test_values:305");
   it("test_conjugate:313", () => {
     expect(sympyStr(Matrix.of([[rational(0), I, rational(5)], [rational(1), rational(2), rational(0)]]).T)).toBe('Matrix([[0, 1], [I, 2], [5, 0]])');
   });
@@ -2474,11 +2484,11 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   });
   it("test_subs:377", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).subs([[x, -1], [y, -2]]))).toBe('Matrix([[-1, 2], [-3, 4]])');
+    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).map((p0) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[-1, 2], [-3, 4]])');
   });
   it("test_subs:379", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).subs([[x, -1], [y, -2]]))).toBe('Matrix([[-1, 2], [-3, 4]])');
+    expect(sympyStr(Matrix.of([[x, rational(2)], [new Add([x, y]), rational(4)]]).map((p0) => p0.subs(x, rational(-1)).subs(y, rational(-2))))).toBe('Matrix([[-1, 2], [-3, 4]])');
   });
   it("test_subs:381", () => {
     const [x, y] = symbols('x y');
@@ -2678,7 +2688,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_diagonal:667", () => {
     expect(() => linalg.diagonal(Matrix.of([[rational(0), rational(1), rational(2)], [rational(3), rational(4), rational(5)], [rational(6), rational(7), rational(8)]]), -3)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: m.diagonal(pi))
   //   => None
   it.todo("test_diagonal:668");
@@ -2772,7 +2782,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Matrix.of([[rational(1), rational(2), rational(3)], [rational(4), rational(5), rational(6)], [rational(7), rational(8), rational(9)]]), Matrix).mul([1, 1, 1])).toThrow(TypeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: v*M)
   //   => None
   it.todo("test_issue_13774:772");
@@ -2804,6 +2814,17 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     const [c0, x, c1, c2] = symbols('c0 x c1 c2');
     expect(sympyStr(companion(Poly.from(new Add([c0, new Pow(x, rational(3)), new Mul([c1, x]), new Mul([c2, new Pow(x, rational(2))])]), [x], { domain: 'ZZ[c0,c1,c2]', pure: false })))).toBe('Matrix([[0, 0, -c0], [1, 0, -c1], [0, 1, -c2]])');
   });
+  it("test_issue_10589:795", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(sympyStr(Matrix.of([[x], [y], [z]]).map((p0) => p0.subs(x, rational(1)).subs(y, rational(2)).subs(z, rational(3))))).toBe('Matrix([[1], [2], [3]])');
+  });
+  it("test_issue_10589:799", () => {
+    const x = new Sym('x');
+    expect(sympyStr(Matrix.of([[x, x, x, x, x], [x, x, x, x, x], [x, x, x, x, x]]).map((p0) => {
+      const v1 = x;
+      return p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, p0.subs(v1, rational(1))))))))))))))));
+    }))).toBe('Matrix([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1]])');
+  });
   // Python test class sympy.matrices.tests.test_matrixbase.test_rmul_pr19860.<locals>.Foo requires Python method execution
   //   assert c == Matrix([[7, 10], [15, 22]])
   //   => Matrix([[7, 10], [15, 22]])
@@ -2817,7 +2838,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
     expect(() => asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix).add(asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray))).toThrow(TypeError);
   });
   it("test__eq__:833", () => {
-    expect(sympyStr(Matrix.row(rational(1), rational(2)).reshape(2, 1))).not.toBe('<sympy.matrices.tests.test_matrixbase.test__eq__.<locals>.My object at 0x10daaa630>');
+    expect(sympyStr(Matrix.row(rational(1), rational(2)).reshape(2, 1))).not.toBe('<sympy.matrices.tests.test_matrixbase.test__eq__.<locals>.My object at 0x1101c8c20>');
   });
   it("test__eq__:837", () => {
     const rhs = sympify({ [sympifyMethod]: () => Matrix.of([[rational(1)], [rational(2)]]) });
@@ -3993,7 +4014,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_diag:2225", () => {
     expect(sympyStr(blockDiagSized([Matrix.col(rational(1), rational(2), rational(3))], {}))).toBe('Matrix([[1], [2], [3]])');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: diag(m))
   //   => None
   it.todo("test_diag:2227");
@@ -4023,7 +4044,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_creation_args:2254", () => {
     expect(() => Matrix.zeros(3, -1)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: zeros(1, 2, 3, 4))
   //   => None
   it.todo("test_creation_args:2255");
@@ -4341,7 +4362,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2647", () => {
     expect(() => MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).copyinMatrix(1, 0, Matrix.of([[rational(1)], [rational(2)]]))).toThrow(ShapeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Matrix([[1, 2], [3, 4]]).copyin_list([0,
   //              1], set()))
   //   => None
@@ -4364,7 +4385,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2660", () => {
     expect(() => Matrix.of([[rational(1)], [rational(2)]]).trace()).toThrow(NonSquareMatrixError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Matrix([1]).applyfunc(1))
   //   => None
   it.todo("test_errors:2661");
@@ -4424,18 +4445,18 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2679", () => {
     expect(() => Matrix.of([[rational(1)], [rational(2)]]).det()).toThrow(NonSquareMatrixError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError,
   //           lambda: Matrix([[1, 2], [3, 4]]).det(method='Not a real method'))
   //   => None
   it.todo("test_errors:2680");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError,
   //           lambda: Matrix([[1, 2, 3, 4], [5, 6, 7, 8],
   //           [9, 10, 11, 12], [13, 14, 15, 16]]).det(iszerofunc="Not function"))
   //   => None
   it.todo("test_errors:2682");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError,
   //           lambda: Matrix([[1, 2, 3, 4], [5, 6, 7, 8],
   //           [9, 10, 11, 12], [13, 14, 15, 16]]).det(iszerofunc=False))
@@ -4460,7 +4481,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_errors:2693", () => {
     expect(() => Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).get(2, 5)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: M.det('method=LU_decomposition()'))
   //   => None
   it.todo("test_errors:2695");
@@ -5265,7 +5286,7 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   it("test_dot:3223", () => {
     expect(sympyStr(dot(Matrix.of([[I], [new Mul([rational(2), I])]]), Matrix.of([[I], [new Mul([rational(2), I])]]), true, 'maths'))).toBe('5');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Matrix([1, 2]).dot(Matrix([3, 4]), hermitian=True, conjugate_convention="test"))
   //   => None
   it.todo("test_dot:3224");
@@ -5721,7 +5742,7 @@ describe("sympy/matrices/tests/test_repmatrix.py", () => {
   it("test_matrix_inv_mod:47", () => {
     expect(() => invMod(Matrix.of([[rational(1), rational(2)], [rational(3), rational(3, 4)]]), 2n)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A.inv_mod(Rational(1, 2)))
   //   => None
   it.todo("test_matrix_inv_mod:49");

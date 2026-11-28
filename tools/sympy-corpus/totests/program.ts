@@ -315,6 +315,11 @@ export class Program {
 
   private callback(info: CallbackInfo): string {
     const body = info.bodies[0];
+    // the callback is printed from its first invocation: invocations with other primitive results are not that callback
+    const primitive = (v: unknown): boolean => v === null || (typeof v !== 'object' && typeof v !== 'function');
+    if (body !== undefined && primitive(body.result) && info.bodies.some((b) => primitive(b.result) && b.result !== body.result)) {
+      throw new Unprintable('a callback whose invocations return different values');
+    }
     const names = Array.from({ length: info.params }, (_, i) => `p${i}`);
     this.params.set(info, names);
     if (body === undefined) return `(${names.map((n) => `_${n}`).join(', ')}) => undefined`;

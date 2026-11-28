@@ -882,6 +882,10 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
     expect(() => new Perm([1, 2, 3, 0]).call([1, 2])).toThrow(TypeError);
   });
   // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
+  //   assert [2, 3] == p([1, 2])
+  //   => [2, 3]
+  it.todo("test_Permutation_subclassing:261");
+  // Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution
   //   assert p(list(range(p.size))) == list(p)
   //   => [0, 1, 2, 3]
   it.todo("test_Permutation_subclassing:26");
@@ -1604,7 +1608,7 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_Cycle:438", () => {
     expect(() => new Cycle(1, 2, 1)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Cycle(1, 2)*{})
   //   => None
   it.todo("test_Cycle:439");
@@ -1830,6 +1834,10 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
   it("test_permutation_apply:547", () => {
     expect(sympyStr(new Perm([1, 2, 0]).apply(0))).toBe('1');
   });
+  // printed with isinstance:Integer
+  //   assert isinstance(p.apply(0), Integer)
+  //   => True
+  it.todo("test_permutation_apply:548");
   it("test_permutation_apply:549", () => {
     const x = new Sym('x');
     expect(sympyStr(new Perm([1, 2, 0]).apply(x))).toBe('AppliedPermutation((0 1 2), x)');
@@ -1842,10 +1850,10 @@ describe("sympy/combinatorics/tests/test_permutations.py", () => {
     const x = new Sym('x', { negative: true });
     expect(() => new Perm([1, 2, 0]).apply(x)).toThrow(NotImplementedError);
   });
-  it.fails("test_AppliedPermutation:561", () => {
-    const x = new Sym('x');
-    expect(() => x).toThrow(RangeError);
-  });
+  // the error comes from the replay, not from the library
+  //   raises(ValueError, lambda: AppliedPermutation((0, 1, 2), x))
+  //   => None
+  it.todo("test_AppliedPermutation:561");
   it("test_AppliedPermutation:562", () => {
     expect(sympyStr(AppliedPermutation.of(new Perm([1, 2, 0]), rational(1), { evaluate: true }))).toBe('2');
   });

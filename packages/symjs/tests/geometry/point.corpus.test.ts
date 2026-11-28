@@ -307,7 +307,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
   //   assert Point.distance(p3, p2) == sqrt(p2.x**2 + p2.y**2)
   //   => sqrt(y1**2 + y2**2)
   it.todo("test_point:52");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Point.distance(p1, 0))
   //   => None
   it.todo("test_point:53");
@@ -332,7 +332,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
   //   assert Point.canberra_distance(p4, p5) == 1
   //   => 1
   it.todo("test_point:62");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Point.canberra_distance(p3, p3))
   //   => None
   it.todo("test_point:63");
@@ -536,7 +536,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
   //   assert Point.is_scalar_multiple(Point(0, 0), (0, -1))
   //   => True
   it.todo("test_point:106");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(Undecidable, lambda: Point.is_scalar_multiple(Point(sympify("x1%y1"), sympify("x2%y2")), Point(0, 1)))
   //   => None
   it.todo("test_point:108");

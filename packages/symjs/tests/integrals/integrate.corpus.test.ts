@@ -1852,7 +1852,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integrate(new Add([new Pow(rational(2), x), new Pow(rational(3), x)]), x, undefined, { conds: 'piecewise', heurisch: false }))).toBe('2**x/log(2) + 3**x/log(3)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: integrate(1/x, x, manual=True, meijerg=True))
   //   => None
   it.todo("test_manual_option:1312");
@@ -1860,7 +1860,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   //   assert integrate(log(1+x)/x, (x, 0, 1), manual=True).has(Integral)
   //   => True
   it.todo("test_manual_option:1314");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: integrate(1/x, x, meijerg=True, risch=True))
   //   => None
   it.todo("test_meijerg_option:1318");
@@ -1868,7 +1868,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(integrate(fn('tan', [x], { evaluate: false }), x)), 'Integral(tan(x), x)', [x], { fn: 'integrate', input: 'tan(x)' })).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: integrate(1/log(x), (x, 0, oo), risch=True))
   //   => None
   it.todo("test_risch_option:1325");

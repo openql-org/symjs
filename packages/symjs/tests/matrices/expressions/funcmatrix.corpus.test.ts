@@ -111,7 +111,7 @@ describe("sympy/matrices/expressions/tests/test_funcmatrix.py", () => {
     const i = new Sym('i');
     expect(() => FunctionMatrix(rational(2), rational(2), Lambda([i], rational(0)))).toThrow(RangeError);
   });
-  // a value without provenance ([object Object] JsLambda)
+  // the error comes from the replay, not from the library
   //   raises(SympifyError, lambda: FunctionMatrix(2, 2, lambda i, j: 0))
   //   => None
   it.todo("test_funcmatrix_creation:22");

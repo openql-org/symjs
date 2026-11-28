@@ -790,7 +790,7 @@ describe("sympy/polys/tests/test_polyroots.py", () => {
     const [x, y] = symbols('x y');
     expect(pyLen(roots(Poly.from(new Add([x, y, new Pow(y, rational(3)), new Mul([new Pow(x, rational(1, 2)), new Pow(y, rational(2))])]), [y], { domain: 'ZZ[x,sqrt(x)]', pure: false }), { skipQuintic: true, cubics: true, quartics: true, quintics: false, strict: false, trig: false }))).toBe(3);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(PolynomialError, lambda: roots(eq))
   //   => None
   it.todo("test_issue_19113:740");

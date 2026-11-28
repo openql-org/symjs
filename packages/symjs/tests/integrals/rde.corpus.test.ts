@@ -88,7 +88,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //   assert weak_normalizer(r[1][0], r[1][1], DE, z) == (Poly(1, t), r[1])
   //   => (Poly(1, t, domain='ZZ'), (Poly(0, t, domain='ZZ'), Poly(1, t, domain='ZZ')))
   it.todo("test_weak_normalizer:55");
-  // the error class NonElementaryIntegralException is not public
+  // the error comes from the replay, not from the library
   //   raises(NonElementaryIntegralException, lambda: normal_denom(Poly(1, x), Poly(1, x),
   //       Poly(1, x), Poly(x, x), DE))
   //   => None
@@ -119,7 +119,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //               Poly(t, t, t0, domain='ZZ'), Poly(1, t0, domain='ZZ'))
   //   => (Poly(1, t, t0, domain='ZZ'), Poly(t**2, t0, t, domain='ZZ[x]'), Poly(t, t, t0, domain='ZZ'), Poly(1, t0, domain='ZZ'))
   it.todo("test_special_denom:90");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: special_denom(Poly(1, t), Poly(t**2, t), Poly(1, t), Poly(t**2 - 1, t),
   //       Poly(t, t), DE, case='unrecognized_case'))
   //   => None
@@ -138,7 +138,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //   assert bound_degree(Poly(t, t), Poly((t - 1)*(t**2 + 1), t), Poly(1, t), DE) == 0
   //   => 0
   it.todo("test_bound_degree:123");
-  // the error class NonElementaryIntegralException is not public
+  // the error comes from the replay, not from the library
   //   raises(NonElementaryIntegralException, lambda: spde(Poly(t, t), Poly((t - 1)*(t**2 + 1), t), Poly(1, t), 0, DE))
   //   => None
   it.todo("test_spde:128");
@@ -167,7 +167,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //           (Poly(0, x, domain='QQ'), Poly(x/2 - Rational(1, 4), x), -2 + n, Poly(x**2 + x + 1, x), Poly(x*Rational(5, 4), x))
   //   => (Poly(0, x, domain='QQ'), Poly(1/2*x - 1/4, x, domain='QQ'), n - 2, Poly(x**2 + x + 1, x, domain='ZZ'), Poly(5/4*x, x, domain='QQ'))
   it.todo("test_spde:142");
-  // the error class NonElementaryIntegralException is not public
+  // the error comes from the replay, not from the library
   //   raises(NonElementaryIntegralException, lambda: spde(Poly((t - 1)*(t**2 + 1)**2, t), Poly((t - 1)*(t**2 + 1), t), Poly(1, t), 0, DE))
   //   => None
   it.todo("test_spde:146");
@@ -212,7 +212,7 @@ describe("sympy/integrals/tests/test_rde.py", () => {
   //           Poly(t, t)
   //   => Poly(t, t, domain='ZZ')
   it.todo("test_solve_poly_rde_cancel:177");
-  // the error class NonElementaryIntegralException is not public
+  // the error comes from the replay, not from the library
   //   raises(NonElementaryIntegralException, lambda: cancel_primitive(Poly(1, t), Poly(t, t), oo, DE))
   //   => None
   it.todo("test_solve_poly_rde_cancel:186");

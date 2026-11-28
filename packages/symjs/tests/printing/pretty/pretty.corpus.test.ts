@@ -1050,6 +1050,30 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
+  //   => True
+  it.todo("test_pretty_basic:619");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
+  //   => True
+  it.todo("test_pretty_basic:620");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_basic:639");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_basic:640");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_basic:659");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_basic:660");
   it("test_pretty_basic:675", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -1086,6 +1110,30 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_basic:719");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_basic:720");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
+  //   => True
+  it.todo("test_pretty_basic:747");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
+  //   => True
+  it.todo("test_pretty_basic:748");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_basic:776");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_basic:777");
   it("test_pretty_basic:788", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -1889,6 +1937,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_EulerGamma:1147 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.EulerGamma, {}))).toBe('EulerGamma');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_EulerGamma:1148", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1901,6 +1957,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(S.GoldenRatio, { useUnicode: false, wrapLine: false }))).toBe('GoldenRatio');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GoldenRatio:1152 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.GoldenRatio, {}))).toBe('GoldenRatio');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2019,6 +2083,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_relational:1246");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_relational:1247");
   it("test_pretty_rational:1342", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2073,6 +2145,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1415");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
+  //   => True
+  it.todo("test_pretty_functions:1416");
   it("test_pretty_functions:1427", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2091,6 +2171,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1459");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1460");
   it("test_pretty_functions:1475", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2163,6 +2251,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1533");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1534");
   it("test_pretty_functions:1545", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -2253,6 +2349,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1615");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1616");
   it("test_pretty_functions:1632", () => {
     const k = new Sym('k');
     const n = new Sym('n', { integer: true });
@@ -2587,6 +2691,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1871");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1872");
   it("test_pretty_functions:1883", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2623,6 +2735,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1923");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1924");
   it("test_pretty_functions:1945", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2695,6 +2815,22 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:2017");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:2018");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:2045");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_functions:2046");
   it("test_pretty_functions:2061", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2807,6 +2943,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_functions:1415 (2)");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
+  //   => True
+  it.todo("test_pretty_functions:1416 (2)");
   it("test_pretty_functions:1989 (2)", () => {
     const [b, a] = symbols('b a');
     const unicode = pprintUseUnicode(false);
@@ -3216,6 +3360,38 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_derivatives:3025");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_derivatives:3026");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_derivatives:3054");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2], upretty(expr)
+  //   => True
+  it.todo("test_pretty_derivatives:3055");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
+  //   => True
+  it.todo("test_pretty_derivatives:3101");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
+  //   => True
+  it.todo("test_pretty_derivatives:3102");
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
+  //   => True
+  it.todo("test_pretty_derivatives:3147");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
+  //   => True
+  it.todo("test_pretty_derivatives:3148");
   it("test_pretty_derivatives:3167", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -3480,6 +3656,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
+  //   => True
+  it.todo("test_pretty_matrix:3479");
+  // printed with one-of-text
+  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
+  //   => True
+  it.todo("test_pretty_matrix:3480");
   it("test_pretty_matrix:3501", () => {
     const [x, y, theta, k, phi] = symbols('x y theta k phi');
     const unicode = pprintUseUnicode(false);
@@ -7151,6 +7335,27 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert xpretty(S("0.3")*x, full_prec=True, use_unicode=False, wrap_line=False) in [
+  //           "0.300000000000000*x",
+  //           "x*0.300000000000000"
+  //       ]
+  //   => True
+  it.todo("test_pretty_prec:5279");
+  // printed with one-of-text
+  //   assert xpretty(S("0.3")*x, full_prec="auto", use_unicode=False, wrap_line=False) in [
+  //           "0.3*x",
+  //           "x*0.3"
+  //       ]
+  //   => True
+  it.todo("test_pretty_prec:5283");
+  // printed with one-of-text
+  //   assert xpretty(S("0.3")*x, full_prec=False, use_unicode=False, wrap_line=False) in [
+  //           "0.3*x",
+  //           "x*0.3"
+  //       ]
+  //   => True
+  it.todo("test_pretty_prec:5287");
   it("test_pretty_sum:5355", () => {
     const [k, n] = symbols('k n');
     const unicode = pprintUseUnicode(false);

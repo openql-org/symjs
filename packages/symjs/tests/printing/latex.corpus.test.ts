@@ -5845,6 +5845,14 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert latex(y) in [r'\beta + x', r'x + \beta']
+  //   => True
+  it.todo("test_issue_3568:1417");
+  // printed with one-of-text
+  //   assert latex(y) in [r'\beta + x', r'x + \beta']
+  //   => True
+  it.todo("test_issue_3568:1421");
   it("test_latex:1425", () => {
     const tau = new Sym('tau');
     const unicode = pprintUseUnicode(false);
@@ -7683,6 +7691,22 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert latex(C - 2*B) in [r'- 2 B + C', r'C -2 B']
+  //   => True
+  it.todo("test_matAdd:1852");
+  // printed with one-of-text
+  //   assert latex(C + 2*B) in [r'2 B + C', r'C + 2 B']
+  //   => True
+  it.todo("test_matAdd:1853");
+  // printed with one-of-text
+  //   assert latex(B - 2*C) in [r'B - 2 C', r'- 2 C + B']
+  //   => True
+  it.todo("test_matAdd:1854");
+  // printed with one-of-text
+  //   assert latex(B + 2*C) in [r'B + 2 C', r'2 C + B']
+  //   => True
+  it.todo("test_matAdd:1855");
   it("test_matAdd:1857", () => {
     const n = new Sym('n');
     const unicode = pprintUseUnicode(false);
@@ -7766,6 +7790,11 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  // printed with one-of-text
+  //   assert latex(-2*A*(A + 2*B)) in [r'- 2 A \left(A + 2 B\right)',
+  //                                           r'- 2 A \left(2 B + A\right)']
+  //   => True
+  it.todo("test_matMul:1873");
   it("test_latex_MatrixSlice:1884", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);

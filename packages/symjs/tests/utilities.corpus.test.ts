@@ -399,6 +399,25 @@ describe("sympy/utilities/tests/test_wester.py", () => {
     const x = new Sym('x');
     expect(sympyStr(subs(new Add([new Mul([rational(-1), new Pow(new Add([rational(1), new Pow(fn('tan', [x], { evaluate: false }), rational(2))]), rational(1, 2))]), new Mul([new Pow(fn('tan', [new Add([new Mul([rational(1, 2), x]), new Mul([rational(1, 4), pi])])], { evaluate: false }), rational(-1)), new Add([rational(1, 2), new Mul([rational(1, 2), new Pow(fn('tan', [new Add([new Mul([rational(1, 2), x]), new Mul([rational(1, 4), pi])])], { evaluate: false }), rational(2))])])])]), new Map([[x, rational(0)]])))).toBe('0');
   });
+  // printed with set
+  //   assert set(solveset(x**7 - 1, x)) == \
+  //           {cos(n*pi*R(2, 7)) + I*sin(n*pi*R(2, 7)) for n in range(0, 7)}
+  //   => {1, -cos(3*pi/7) + I*sin(3*pi/7), -cos(pi/7) + I*sin(pi/7), cos(2*pi/7) - I*sin(2*pi/7), cos(2*pi/7) + I*sin(2*pi/7), -cos(3*pi/7) - I*sin(3*pi/7), -cos(pi/7) - I*sin(pi/7)}
+  it.todo("test_M6:911");
+  // printed with set
+  //   assert set(solve(x**8 - 8*x**7 + 34*x**6 - 92*x**5 + 175*x**4 - 236*x**3 +
+  //           226*x**2 - 140*x + 46, x)) == {
+  //           1 - sqrt(2)*I*sqrt(-sqrt(-3 + 4*sqrt(3)) + 3)/2,
+  //           1 - sqrt(2)*sqrt(-3 + I*sqrt(3 + 4*sqrt(3)))/2,
+  //           1 - sqrt(2)*I*sqrt(sqrt(-3 + 4*sqrt(3)) + 3)/2,
+  //           1 - sqrt(2)*sqrt(-3 - I*sqrt(3 + 4*sqrt(3)))/2,
+  //           1 + sqrt(2)*I*sqrt(sqrt(-3 + 4*sqrt(3)) + 3)/2,
+  //           1 + sqrt(2)*sqrt(-3 - I*sqrt(3 + 4*sqrt(3)))/2,
+  //           1 + sqrt(2)*sqrt(-3 + I*sqrt(3 + 4*sqrt(3)))/2,
+  //           1 + sqrt(2)*I*sqrt(-sqrt(-3 + 4*sqrt(3)) + 3)/2,
+  //           }
+  //   => {1 - sqrt(2)*sqrt(-3 - I*sqrt(3 + 4*sqrt(3)))/2, 1 + sqrt(2)*sqrt(-3 + I*sqrt(3 + 4*sqrt(3)))/2, 1 + sqrt(2)*I*sqrt(sqrt(-3 + 4*sqrt(3)) + 3)/2, 1 - sqrt(2)*I*sqrt(sqrt(-3 + 4*sqrt(3)) + 3)/2, 1 + sqrt(2)*sqrt(-3 - I*sqrt(3 + 4*sqrt(3)))/2, 1 - sqrt(2)*I*sqrt(3 - sqrt(-3 + 4*sqrt(3)))/2, 1 - sqrt(2)*sqrt(-3 + I*sqrt(3 + 4*sqrt(3)))/2, 1 + sqrt(2)*I*sqrt(3 - sqrt(-3 + 4*sqrt(3)))/2}
+  it.todo("test_M7:921");
   it("test_M10:957", () => {
     const x = new Sym('x');
     expect(sympyStr(solve(new Add([new Mul([rational(-1), x]), new Pow(E, x)]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-LambertW(-1)]');

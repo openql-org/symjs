@@ -36,6 +36,14 @@ describe("doctests of sympy.core.containers", () => {
 });
 
 describe("sympy/core/tests/test_containers.py", () => {
+  // printed with set
+  //   assert set(sympify(t)) == set(st)
+  //   => {1, 2, 3, 4}
+  it.todo("test_Tuple:26");
+  // printed with set
+  //   assert set(sympify(t[:2])) == set(st[:2])
+  //   => {1, 2}
+  it.todo("test_Tuple:28");
   it("test_Tuple:30", () => {
     expect(sympyStr(Tuple(rational(1), rational(2), rational(3), rational(4)))).toBe('(1, 2, 3, 4)');
   });
@@ -63,11 +71,14 @@ describe("sympy/core/tests/test_containers.py", () => {
   });
   it("test_Tuple:43", () => {
     const [p, q, r, s] = symbols('p q r s');
-    expect(sympyStr([p, q, r, s], 't')).toBe('(p, q, r, s)');
+    expect(sympyStr(Tuple(p, q, r, s))).toBe('(p, q, r, s)');
+  });
+  it("test_Tuple:44", () => {
+    expect(sympyStr(Tuple(rational(0), rational(1), rational(2), rational(3)))).toBe('(0, 1, 2, 3)');
   });
   it("test_Tuple:45", () => {
     const [p, q, r, s] = symbols('p q r s');
-    expect(sympyStr([p, q, r, s], 't')).toBe('(p, q, r, s)');
+    expect(sympyStr(Tuple(p, q, r, s))).toBe('(p, q, r, s)');
   });
   it("test_Tuple_contains:50", () => {
     expect(sympyStr(rational(1).equals(1))).toBe('True');
@@ -84,11 +95,11 @@ describe("sympy/core/tests/test_containers.py", () => {
   it("test_Tuple_concatenation:57", () => {
     expect(sympyStr(Tuple(rational(1), rational(2)).concat(Tuple(rational(3), rational(4))))).toBe('(1, 2, 3, 4)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Tuple(1, 2) + 3)
   //   => None
   it.todo("test_Tuple_concatenation:58");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: 1 + Tuple(2, 3))
   //   => None
   it.todo("test_Tuple_concatenation:59");
@@ -232,11 +243,11 @@ describe("sympy/core/tests/test_containers.py", () => {
   it("test_Tuple_mul:126", () => {
     expect(sympyStr(Tuple(rational(1), rational(2), rational(3)).repeat(2))).toBe('(1, 2, 3, 1, 2, 3)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Tuple(1, 2, 3)*S.Half)
   //   => None
   it.todo("test_Tuple_mul:128");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: S.Half*Tuple(1, 2, 3))
   //   => None
   it.todo("test_Tuple_mul:129");
@@ -249,11 +260,11 @@ describe("sympy/core/tests/test_containers.py", () => {
   it("test_Dict:166", () => {
     expect(sympyStr(rational(2))).toBe('2');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(KeyError, lambda: d[2])
   //   => None
   it.todo("test_Dict:167");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(KeyError, lambda: d['2'])
   //   => None
   it.todo("test_Dict:168");
@@ -261,6 +272,14 @@ describe("sympy/core/tests/test_containers.py", () => {
   //   assert len(d) == 3
   //   => 3
   it.todo("test_Dict:169");
+  // a result object that did not come from the library
+  //   assert set(d.keys()) == {x, y, z}
+  //   => {y, x, z}
+  it.todo("test_Dict:170");
+  // printed with set
+  //   assert set(d.values()) == {S.One, S(2), S(3)}
+  //   => {1, 2, 3}
+  it.todo("test_Dict:171");
   // a primitive result that no library call returned
   //   assert d.get(5, 'default') == 'default'
   //   => default
@@ -297,10 +316,19 @@ describe("sympy/core/tests/test_containers.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(Dict([[x, rational(1)], [y, rational(2)], [z, rational(3)]]))).toBe('{x: 1, y: 2, z: 3}');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: Dict(((x, 1), (y, 2), (z, 3))))
   //   => None
   it.todo("test_Dict:183");
+  // no adapter for .items
+  //   assert set(
+  //           d.items()) == {Tuple(x, S.One), Tuple(y, S(2)), Tuple(z, S(3))}
+  //   => {(x, 1), (y, 2), (z, 3)}
+  it.todo("test_Dict:187");
+  // printed with set
+  //   assert set(d) == {x, y, z}
+  //   => {y, x, z}
+  it.todo("test_Dict:189");
   it("test_Dict:190", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
@@ -327,6 +355,14 @@ describe("sympy/core/tests/test_containers.py", () => {
   //   assert len(d) == 3
   //   => 3
   it.todo("test_Dict:204");
+  // a result object that did not come from the library
+  //   assert set(d.keys()) == {x, y, z}
+  //   => {y, x, z}
+  it.todo("test_Dict:205");
+  // printed with set
+  //   assert set(d.values()) == {S.Zero, S.Zero, S.Zero}
+  //   => {0}
+  it.todo("test_Dict:206");
   it("test_issue_5788:214", () => {
     expect(sympyStr(Dict([[rational(1), rational(2)], [rational(2), rational(1)]]))).toBe('{1: 2, 2: 1}');
   });

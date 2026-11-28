@@ -528,15 +528,15 @@ describe("sympy/concrete/tests/test_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(() => Product(n)).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Product(n, k))
   //   => None
   it.todo("test_simple_products:196");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Product(n, k, 1))
   //   => None
   it.todo("test_simple_products:197");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Product(n, k, 1, 10))
   //   => None
   it.todo("test_simple_products:198");
@@ -1572,7 +1572,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(Sum(new Pow(n, rational(2)), [n, rational(-1), rational(1)]))).toBe('Sum(n**2, (n, -1, 1))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Sum(x, x))
   //   => None
   it.todo("test_sum_reconstruct:584");
@@ -1636,7 +1636,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(Sum(new Mul([x, new AppliedUndef('f', [y])]), [x, rational(0), oo], [y, rational(0), oo]).subs(new AppliedUndef('f', [y]), y))).toBe('Sum(x*y, (x, 0, oo), (y, 0, oo))');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Sum(x, x))
   //   => None
   it.todo("test_equality:609");
@@ -1746,6 +1746,10 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const a = new Sym('a');
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(doitConcrete(asInstance(Sum(new Mul([n, asInstance(integral(new Pow(a, rational(2)), [a]), Integral)]), [n, rational(0), rational(2)]), Concrete)), Mul))).toBe('3*Integral(a**2, a)');
+  });
+  it("test_Sum_doit:638", () => {
+    const n = new Sym('n', { integer: true });
+    expect(sympyStr(factor(new Add([new Mul([n, new Add([new Mul([rational(2), n]), new Mul([rational(2), new Pow(n, rational(2))])])]), new Mul([new Add([rational(-2), new Mul([rational(-2), n])]), new Add([new Mul([rational(1, 2), n]), new Mul([rational(1, 2), new Pow(n, rational(2))])])]), new Mul([rational(-1), n, new Add([rational(1), n]), new Add([rational(-1), n])])])))).toBe('0');
   });
   it("test_Sum_doit:641", () => {
     const [x, y] = symbols('x y');
@@ -3547,11 +3551,11 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Sum(x, [x, Range.of(rational(3), S.NegativeInfinity, rational(-2))]))).toBe('Sum(3 - 2*x, (x, 0, oo))');
   });
-  it.fails("test_process_limits:1658", () => {
-    const x = new Sym('x');
-    expect(() => Relational(x, rational(0), '>', { evaluate: false })).toThrow(TypeError);
-  });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: D(x, x > 0))
+  //   => None
+  it.todo("test_process_limits:1658");
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: D(x, Interval(1, 3)))
   //   => None
   it.todo("test_process_limits:1659");
@@ -3583,11 +3587,11 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Product(x, [x, Range.of(rational(3), S.NegativeInfinity, rational(-2))]))).toBe('Product(3 - 2*x, (x, 0, oo))');
   });
-  it.fails("test_process_limits:1658 (2)", () => {
-    const x = new Sym('x');
-    expect(() => Relational(x, rational(0), '>', { evaluate: false })).toThrow(TypeError);
-  });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
+  //   raises(TypeError, lambda: D(x, x > 0))
+  //   => None
+  it.todo("test_process_limits:1658 (2)");
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: D(x, Interval(1, 3)))
   //   => None
   it.todo("test_process_limits:1659 (2)");

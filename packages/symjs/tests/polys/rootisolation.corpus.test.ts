@@ -372,6 +372,12 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it("test_dup_isolate_real_roots_sqf:235", () => {
     expect(sympyMatches(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { eps: rational(1, 100000000000), fast: false }), '[(MPQ(-10000090000001,1), MPQ(-10000090000001,1)), (MPQ(-1,2000100003), MPQ(-1,2000100003)), (MPQ(1,10000300007), MPQ(1,10000300007)), (MPQ(10000005000008,1), MPQ(10000005000008,1))]')).toBe(true);
   });
+  it("test_dup_isolate_real_roots_sqf:240", () => {
+    expect(sympyMatches(at(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { fast: true }), 1), '(MPQ(-1,1), MPQ(0,1))')).toBe(true);
+  });
+  it("test_dup_isolate_real_roots_sqf:240 (2)", () => {
+    expect(sympyMatches(at(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { fast: true }), 2), '(MPQ(0,1), MPQ(1,1))')).toBe(true);
+  });
   it("test_dup_isolate_real_roots_sqf:242", () => {
     expect(sympyMatches(isolateRealRootsSqf([20001600074001600021n, 1700135866278935491773999857n, -2000179008931031182161141026995283662899200197n, -800027600594323913802305066986600025n, 100000950000540000725000008n], { eps: rational(1, 100000000000000000000000000000n), fast: true }), '[(MPQ(-10000090000001,1), MPQ(-10000090000001,1)), (MPQ(-1,2000100003), MPQ(-1,2000100003)), (MPQ(1,10000300007), MPQ(1,10000300007)), (MPQ(10000005000008,1), MPQ(10000005000008,1))]')).toBe(true);
   });
@@ -435,7 +441,7 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it("test_dup_isolate_real_roots_sqf:284", () => {
     expect(sympyMatches(isolateRealRootsSqf([6168n, -87374n, -85n], { fast: false }), '[(-1, 0), (14, 15)]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DomainError, lambda: R.dup_isolate_real_roots_sqf(x + 3))
   //   => None
   it.todo("test_dup_isolate_real_roots_sqf:287");
@@ -537,7 +543,7 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
   it("test_dup_isolate_real_roots:361", () => {
     expect(sympyMatches(isolateRealRoots([[[1n, -45n, 990n, -15180n, 683100n, -15028200n, 9366819n, -475031535n, 11942694225n, -65833126205n, 311977072121n, -1287475718841n, 4674832778265n, -15060119389305n, 43340869408005n, -112054796722869n, 261498506637984n, -552988291150350n, 1063134139375990n, -1863205212710710n, 2983312901087046n, -4372018217142246n, 5872499744300910n, -7237391445328590n, 8189862156666450n, -8513106647032026n, 8129534331930066n, -7130616046466770n, 5741910730411570n, -4241306789714610n, 2870491337898954n, -1777327038536874n, 1004847031836945n, -517517628649575n, 242097159568155n, -102512887059771n, 39125923072691n, -13391912849315n, 4085425084455n, -1102494668055n, 260741464269n, -53412310809n, 9334997925n, -1364404965n, 162237285n, -15074823n, 1026766n, -46575n, 16170n, 0n, 0n, -9366819n, 53524680n, -260932815n, 1101716330n, -4076350421n, 13340783196n, -38910617655n, 101766230790n, -239877544005n, 511738760544n, -991493848554n, 1749695026860n, -2818953098830n, 4154246671960n, -5608233007146n, 6943526580276n, -7890371113950n, 8233430727600n, -7890371113950n, 6943526580276n, -5608233007146n, 4154246671960n, -2818953098830n, 1749695026860n, -991493848554n, 511738760544n, -239877544005n, 101766230790n, -38910617655n, 13340783196n, -4076350421n, 1101716330n, -260932815n, 53524680n, -9366819n, 1370754n, -163185n, 15180n, -1035n, 47n, -1n], 1]], undefined, { fast: false }), '[((0, MPQ(1,2)), 1), ((MPQ(2,3), MPQ(3,4)), 1), ((MPQ(3,4), 1), 1), ((6, 7), 1), ((24, 25), 1)]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DomainError, lambda: R.dup_isolate_real_roots(x + 3))
   //   => None
   it.todo("test_dup_isolate_real_roots:365");
@@ -632,7 +638,7 @@ describe("sympy/polys/tests/test_rootisolation.py", () => {
     const v3 = asItems(asInstance(Poly.from(asInstance(asInstance(new PolyRing([x], ZZ, 'lex').fromExpr(asInstance(xreplace(new Add([new Pow(x, rational(9)), new Mul([rational(-1), new Pow(x, rational(7))]), new Mul([rational(-8), new Pow(x, rational(4))]), new Mul([rational(-8), new Pow(x, rational(5))]), new Mul([rational(-4), new Pow(x, rational(2))]), new Mul([rational(-3), new Pow(x, rational(8))]), new Mul([rational(11), new Pow(x, rational(6))]), new Mul([rational(12), new Pow(x, rational(3))])]), []), Add)), PolyElement).asExpr(), Add), [asInstance(at(asItems(v1.symbols), 0), Sym)]), Poly).allCoeffs());
     expect(sympyMatches(asItems(isolateRealRootsList([[asInstance(at(v2, 0), Rational), asInstance(at(v3, 1), Rational), asInstance(at(v3, 2), Rational), asInstance(at(v3, 3), Rational), asInstance(at(v3, 4), Rational), asInstance(at(v3, 5), Rational), asInstance(at(v3, 6), Rational), asInstance(at(v3, 7), Rational), asInstance(at(v2, 5), Rational), asInstance(at(v2, 5), Rational)], [asInstance(at(v2, 0), Rational), asInstance(at(v2, 1), Rational), asInstance(at(v2, 2), Rational), asInstance(at(v2, 3), Rational), asInstance(at(v2, 4), Rational), asInstance(at(v2, 5), Rational)]], { fast: false, strict: false })), '[((-2, -1), {0: 2}, [1, 0, -2]), ((0, 0), {0: 2, 1: 1}, [1, 0]), ((1, 1), {0: 3, 1: 2}, [1, -1]), ((1, 2), {0: 2}, [1, 0, -2])]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DomainError, lambda: R.dup_isolate_real_roots_list([x + 3]))
   //   => None
   it.todo("test_dup_isolate_real_roots_list:428");

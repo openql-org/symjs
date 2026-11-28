@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseCovarDerivativeOp, BaseScalarField, BaseVectorField, Commutator, CoordSystem, CoordinateSymbol, Differential, LieDerivative, Manifold, Patch, TensorProduct, WedgeProduct } from '../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, ArcsinDistribution, Array, ArrayComprehension, ArrayDerivative, ArrayElement, ArraySymbol, ArrayTensorProduct, AssumptionsWrapper, AxisOrienter, BaseDyadic, Basic, BeniniDistribution, BernoulliDistribution, BernoulliProcessNode, BetaBinomialDistribution, BetaDistribution, BetaNoncentralDistribution, BetaPrimeDistribution, BinomialDistribution, BlockDiagMatrix, BlockMatrix, BodyOrienter, BoundedParetoDistribution, CRootOf, CartesianComplexRegion, Category, CauchyDistribution, Cbrt, CentralMomentNode, ChiDistribution, ChiNoncentralDistribution, ChiSquaredDistribution, Circle, CircularEnsembleModel, CircularOrthogonalEnsembleModel, CircularSymplecticEnsembleModel, CircularUnitaryEnsembleModel, CompanionMatrix, Complexes, CompositeMorphism, CompoundDistribution, CompoundPSpace, ConditionSet, ConditionalContinuousDomain, ConditionalDiscreteDomain, ConditionalFiniteDomain, Contains, ContinuousDistributionHandmade, ContinuousMarkovChainNode, ContinuousPSpace, ContinuousTimeStochasticProcess, CoordSys3D, Coset, CosineTransform, CovarianceNode, CrossCovarianceMatrixNode, Curl, Curve, DFT, DagumDistribution, DavisDistribution, Del, Density, Determinant, DiagMatrix, DiagonalMatrix, DiagonalOf, Diagram, Dict, DieDistribution, DiracDelta, DiscreteDistributionHandmade, DiscreteMarkovChainNode, DiscretePSpace, DiscreteTimeStochasticProcess, DiscreteUniformDistribution, DisjointUnion, Divergence, DotProduct, Dummy, Dyadic, DyadicAdd, DyadicMul, E, EigenValues, EigenVectors, ElementwiseApplyFunction, Ellipse, EmptySequence, EmptySet, Equivalent, ExGaussianDistribution, ExpectationMatrixNode, ExpectationNode, ExponentialDistribution, ExponentialPowerDistribution, Expr, FDistributionDistribution, FiniteDistributionHandmade, FinitePSpace, FisherZDistribution, Float, FlorySchulzDistribution, FourierTransform, FrechetDistribution, FunctionMatrix, GammaDistribution, GammaInverseDistribution, GammaProcessNode, GaussianEnsembleModel, GaussianInverseDistribution, GaussianOrthogonalEnsembleModel, GaussianSymplecticEnsembleModel, GaussianUnitaryEnsembleModel, GeneralizedMultivariateLogGammaDistribution, GeneratorMatrixOfNode, GenericIdentity, GenericZeroMatrix, GeometricDistribution, GompertzDistribution, Gradient, GumbelDistribution, HadamardPower, HadamardProduct, Heaviside, HermiteDistribution, HyperRep, HypergeometricDistribution, I, IDFT, ITE, IdealSolitonDistribution, Identity, IdentityMorphism, Idx, ImageSet, ImmutableDenseMatrix, ImmutableSparseNDimArray, ImplicitRegion, Implies, IndependentProductPSpace, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, JointDistributionHandmade, JointRandomSymbol, KroneckerDelta, KroneckerProduct, KumaraswamyDistribution, Lambda, LambertW, LaplaceDistribution, LaplaceTransform, Laplacian, LeviCivita, LevyDistribution, Limit, Line2D, Line3D, LofCholesky, LofLU, LogCauchyDistribution, LogLogisticDistribution, LogNormalDistribution, LogarithmicDistribution, LogisticDistribution, LogitNormalDistribution, LomaxDistribution, Lt, MarginalDistribution, MatAdd, MatMul, MatPow, Matrix, MatrixDomain, MatrixElement, MatrixGammaDistribution, MatrixNormalDistribution, MatrixPermute, MatrixSet, MatrixSlice, MatrixSolve, MatrixStudentTDistribution, MatrixSymbol, MaxwellDistribution, MellinTransform, Mod, MomentNode, MoyalDistribution, Mul, MultinomialDistribution, MultivariateBetaDistribution, MultivariateEwensDistribution, MultivariateLaplaceDistribution, MultivariateNormalDistribution, MultivariateTDistribution, MutableSparseMatrix, NakagamiDistribution, NamedMorphism, Naturals, Naturals0, NegativeBinomialDistribution, NegativeMultinomialDistribution, NonElementaryIntegral, NormalDistribution, NormalGammaDistribution, O, OneArray, OneMatrix, Or, PSpace, Parabola, ParametricRegion, ParetoDistribution, PartialDerivative, Partition, Perm, Permanent, PermutationGroup, PermutationMatrix, PermuteDims, Plane, Point2D, Point3D, PoissonDistribution, PoissonProcessNode, PolarComplexRegion, Poly, Pow, PowerFunctionDistribution, PowerSet, Predicate, ProbabilityNode, Product, ProductContinuousDomain, ProductDiscreteDomain, ProductDomain, ProductFiniteDomain, ProductFinitePSpace, ProductSet, Prufer, Q, QofQR, QuadraticUDistribution, Quaternion, QuaternionOrienter, RademacherDistribution, RaisedCosineDistribution, RandomIndexedSymbol, RandomMatrixEnsembleModel, RandomMatrixPSpace, RandomMatrixSymbol, RandomSymbol, Range, Rational, Rationals, Ray2D, Ray3D, RayleighDistribution, Reals, ReciprocalDistribution, RecursiveSeq, RegularPolygon, Relational, Rem, Reshape, RobustSolitonDistribution, RofQR, RootSumNode, S, SchurNumber, Segment2D, Segment3D, SeqAddNode, SeqExprOp, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, ShiftedGompertzDistribution, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleDiscreteDomain, SingleDiscretePSpace, SingleDomain, SingleFiniteDomain, SingleFinitePSpace, SingularityFunction, SkellamDistribution, SofSVD, SpaceOrienter, Sqrt, StochasticPSpace, StochasticProcess, StochasticStateSpaceOfNode, StudentTDistribution, Subs, Sum, Sym, SymObject, SymmetricPermutationGroup, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, TransitionMatrixOfNode, Transpose, TrapezoidalDistribution, TriangularDistribution, Tuple, TupleNode, UndefFn, UnevaluatedExpr, UniformDistribution, UniformSumDistribution, UniversalSet, UnspecifiedDistribution, UofCholesky, UofLU, UofSVD, VarianceMatrixNode, VarianceNode, Vector, VectorAdd, VectorMul, VectorPoint, VofSVD, VonMisesDistribution, WeibullDistribution, WienerProcessNode, WignerSemicircleDistribution, Wild, WildFunction, WildTensorHead, WildTensorIndex, WishartDistribution, Xor, YuleSimonDistribution, ZeroArray, ZeroMatrix, ZetaDistribution, add, adjoint, asCoeffMul, asContentPrimitive, asRealImag, bell, cancel, combsimp, comp, compareKeys, conjugate, countOps, countOpsVisual, cse, derivative, diff, doit, dummyEq, epsilonEq, exp, exp2, expand, expandComplex, expandLog, expandMultinomial, expm1, factor, finiteSet, fma, fn, fourierSeries, fps, frac, gammasimp, hyper, hypot, integral, interval, isAntihermitian, isComplex, isEven, isExtendedPositive, isExtendedReal, isFinite, isFloat, isHermitian, isImaginary, isIntegerValued, isIrrational, isMul, isNegative, isNonnegative, isNonpositive, isOdd, isPolar, isPositive, isPow, isRational, isReal, isZero, isinf, isnan, jn, log, log10, log1p, log2, match, meijerg, mul, nan, not, nsimplify, oo, parse, pi, piecewise, pow, radsimp, rational, rebuild, rewrite, separate, simplify, sqrt, subs, subsFunction, symbol, symbols, transpose, trigsimp, unchanged, xreplace, yn, zoo } from '../src';
+import { AccumBounds, Add, Adjoint, AlgebraicNumber, And, AppliedUndef, ArcsinDistribution, Array, ArrayComprehension, ArrayDerivative, ArrayElement, ArraySymbol, ArrayTensorProduct, AssumptionsWrapper, AxisOrienter, BaseDyadic, Basic, BeniniDistribution, BernoulliDistribution, BernoulliProcessNode, BetaBinomialDistribution, BetaDistribution, BetaNoncentralDistribution, BetaPrimeDistribution, BinomialDistribution, BlockDiagMatrix, BlockMatrix, BodyOrienter, BoundedParetoDistribution, CRootOf, CartesianComplexRegion, Category, CauchyDistribution, Cbrt, CentralMomentNode, ChiDistribution, ChiNoncentralDistribution, ChiSquaredDistribution, Circle, CircularEnsembleModel, CircularOrthogonalEnsembleModel, CircularSymplecticEnsembleModel, CircularUnitaryEnsembleModel, CompanionMatrix, Complexes, CompositeMorphism, CompoundDistribution, CompoundPSpace, ConditionSet, ConditionalContinuousDomain, ConditionalDiscreteDomain, ConditionalFiniteDomain, Contains, ContinuousDistributionHandmade, ContinuousMarkovChainNode, ContinuousPSpace, ContinuousTimeStochasticProcess, CoordSys3D, Coset, CosineTransform, CovarianceNode, CrossCovarianceMatrixNode, Curl, Curve, DFT, DagumDistribution, DavisDistribution, Del, Density, Determinant, DiagMatrix, DiagonalMatrix, DiagonalOf, Diagram, Dict, DieDistribution, DiracDelta, DiscreteDistributionHandmade, DiscreteMarkovChainNode, DiscretePSpace, DiscreteTimeStochasticProcess, DiscreteUniformDistribution, DisjointUnion, Divergence, DotProduct, Dummy, Dyadic, DyadicAdd, DyadicMul, E, EigenValues, EigenVectors, ElementwiseApplyFunction, Ellipse, EmptySequence, EmptySet, Equivalent, ExGaussianDistribution, ExpectationMatrixNode, ExpectationNode, ExponentialDistribution, ExponentialPowerDistribution, Expr, FDistributionDistribution, FiniteDistributionHandmade, FinitePSpace, FisherZDistribution, Float, FlorySchulzDistribution, FourierTransform, FrechetDistribution, FunctionMatrix, GammaDistribution, GammaInverseDistribution, GammaProcessNode, GaussianEnsembleModel, GaussianInverseDistribution, GaussianOrthogonalEnsembleModel, GaussianSymplecticEnsembleModel, GaussianUnitaryEnsembleModel, GeneralizedMultivariateLogGammaDistribution, GeneratorMatrixOfNode, GenericIdentity, GenericZeroMatrix, GeometricDistribution, GompertzDistribution, Gradient, GumbelDistribution, HadamardPower, HadamardProduct, Heaviside, HermiteDistribution, HyperRep, HypergeometricDistribution, I, IDFT, ITE, IdealSolitonDistribution, Identity, IdentityMorphism, Idx, ImageSet, ImmutableDenseMatrix, ImmutableSparseNDimArray, ImplicitRegion, Implies, IndependentProductPSpace, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, JointDistributionHandmade, JointRandomSymbol, KroneckerDelta, KroneckerProduct, KumaraswamyDistribution, Lambda, LambertW, LaplaceDistribution, LaplaceTransform, Laplacian, LeviCivita, LevyDistribution, Limit, Line2D, Line3D, LofCholesky, LofLU, LogCauchyDistribution, LogLogisticDistribution, LogNormalDistribution, LogarithmicDistribution, LogisticDistribution, LogitNormalDistribution, LomaxDistribution, Lt, MarginalDistribution, MatAdd, MatMul, MatPow, Matrix, MatrixDomain, MatrixElement, MatrixGammaDistribution, MatrixNormalDistribution, MatrixPermute, MatrixSet, MatrixSlice, MatrixSolve, MatrixStudentTDistribution, MatrixSymbol, MaxwellDistribution, MellinTransform, Mod, MomentNode, MoyalDistribution, Mul, MultinomialDistribution, MultivariateBetaDistribution, MultivariateEwensDistribution, MultivariateLaplaceDistribution, MultivariateNormalDistribution, MultivariateTDistribution, MutableSparseMatrix, NakagamiDistribution, NamedMorphism, Naturals, Naturals0, NegativeBinomialDistribution, NegativeMultinomialDistribution, NonElementaryIntegral, NormalDistribution, NormalGammaDistribution, O, OneArray, OneMatrix, Or, PSpace, Parabola, ParametricRegion, ParetoDistribution, PartialDerivative, Partition, Perm, Permanent, PermutationGroup, PermutationMatrix, PermuteDims, Plane, Point2D, Point3D, PoissonDistribution, PoissonProcessNode, PolarComplexRegion, Poly, Pow, PowerFunctionDistribution, PowerSet, Predicate, ProbabilityNode, Product, ProductContinuousDomain, ProductDiscreteDomain, ProductDomain, ProductFiniteDomain, ProductFinitePSpace, ProductSet, Prufer, Q, QofQR, QuadraticUDistribution, Quaternion, QuaternionOrienter, RademacherDistribution, RaisedCosineDistribution, RandomIndexedSymbol, RandomMatrixEnsembleModel, RandomMatrixPSpace, RandomMatrixSymbol, RandomSymbol, Range, Rational, Rationals, Ray2D, Ray3D, RayleighDistribution, Reals, ReciprocalDistribution, RecursiveSeq, RegularPolygon, Relational, Rem, Reshape, RobustSolitonDistribution, RofQR, RootSumNode, S, SchurNumber, Segment2D, Segment3D, SeqAddNode, SeqExprOp, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, ShiftedGompertzDistribution, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleDiscreteDomain, SingleDiscretePSpace, SingleDomain, SingleFiniteDomain, SingleFinitePSpace, SingularityFunction, SkellamDistribution, SofSVD, SpaceOrienter, Sqrt, StochasticPSpace, StochasticProcess, StochasticStateSpaceOfNode, StudentTDistribution, Subs, Sum, Sym, SymObject, SymmetricPermutationGroup, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorSymmetry, Trace, TransitionMatrixOfNode, Transpose, TrapezoidalDistribution, TriangularDistribution, Tuple, TupleNode, UndefFn, UnevaluatedExpr, UniformDistribution, UniformSumDistribution, UniversalSet, UnspecifiedDistribution, UofCholesky, UofLU, UofSVD, VarianceMatrixNode, VarianceNode, Vector, VectorAdd, VectorMul, VectorPoint, VofSVD, VonMisesDistribution, WeibullDistribution, WienerProcessNode, WignerSemicircleDistribution, Wild, WildFunction, WildTensorHead, WildTensorIndex, WishartDistribution, Xor, YuleSimonDistribution, ZeroArray, ZeroMatrix, ZetaDistribution, add, adjoint, asCoeffAdd, asCoeffMul, asContentPrimitive, asRealImag, bell, cancel, combsimp, comp, compareKeys, conjugate, countOps, countOpsVisual, cse, derivative, diff, doit, dummyEq, epsilonEq, exp, exp2, expand, expandComplex, expandLog, expandMultinomial, expm1, factor, finiteSet, fma, fn, fourierSeries, fps, frac, gammasimp, hyper, hypot, integral, interval, isAntihermitian, isComplex, isEven, isExtendedPositive, isExtendedReal, isFinite, isFloat, isHermitian, isImaginary, isIntegerValued, isIrrational, isMul, isNegative, isNonnegative, isNonpositive, isOdd, isPolar, isPositive, isPow, isRational, isReal, isZero, isinf, isnan, jn, log, log10, log1p, log2, match, meijerg, mul, nan, not, nsimplify, oo, parse, pi, piecewise, pow, radsimp, rational, rebuild, rewrite, separate, simplify, sqrt, subs, subsFunction, symbol, symbols, transpose, trigsimp, unchanged, xreplace, yn, zoo } from '../src';
 import { at, sympyMatches, sympyStr } from './sympy-str';
 import { equivalent } from './sympy-equivalent';
 
@@ -2910,6 +2910,10 @@ describe("sympy/core/tests/test_args.py", () => {
     const v1 = PartialDerivative(new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('a', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]), new Tensor(TensorHead('A', [TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' })], new TensorSymmetry(1, 0), S.Zero), [TensorIndex('b', TensorIndexType('Lorentz', { dim: dim_L, dummyName: 'L' }), true)]));
     expect(sympyStr(rebuild(v1, [at(v1.args, 0), at(v1.args, 1)]).equals(v1))).toBe('True');
   });
+  it("test_as_coeff_add:4801", () => {
+    const x = new Sym('x');
+    expect(sympyStr(asCoeffAdd(new Add([rational(7), new Mul([rational(3), x]), new Mul([rational(4), new Pow(x, rational(2))])]), []), 'tt')).toBe('(7, (3*x, 4*x**2))');
+  });
   it("test_sympy__geometry__curve__Curve:4806", () => {
     const x = new Sym('x');
     const v1 = Curve([x, rational(1)], [x, rational(0), rational(1)]);
@@ -4123,6 +4127,10 @@ describe("sympy/core/tests/test_arit.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rational(0).mul(x))).toBe('0');
   });
+  // printed with set
+  //   assert set((Float(1) * pi * x).args) == {Float(1), pi, x}
+  //   => {1.00000000000000, pi, x}
+  it.todo("test_real_mul:297");
   it("test_ncmul:304", () => {
     const A = new Sym('A', { commutative: false });
     const B = new Sym('B', { commutative: false });
@@ -4197,25 +4205,46 @@ describe("sympy/core/tests/test_arit.py", () => {
     const A = new Sym('A', { commutative: false });
     expect(sympyStr(A.div(new Add([rational(1), A])))).toBe('A*(1 + A)**(-1)');
   });
-  it("test_mul_add_identity:330", () => {
+  // printed with set
+  //   assert set((A + B + 2*(A + B)).args) == \
+  //           {A, B, 2*(A + B)}
+  //   => {A, 2*(A + B), B}
+  it.todo("test_ncmul:324");
+  // printed with isinstance:Rational
+  //   assert isinstance(m, Rational) and m.p == 2 and m.q == 1
+  //   => True
+  it.todo("test_mul_add_identity:330");
+  it("test_mul_add_identity:330 (2)", () => {
     expect(sympyStr(rational(2).p)).toBe('2');
   });
-  it("test_mul_add_identity:330 (2)", () => {
+  it("test_mul_add_identity:330 (3)", () => {
     expect(sympyStr(rational(2).q)).toBe('1');
   });
-  it("test_mul_add_identity:332", () => {
+  // printed with isinstance:Mul
+  //   assert isinstance(m, Mul) and m.args == (1, 2)
+  //   => True
+  it.todo("test_mul_add_identity:332");
+  it("test_mul_add_identity:332 (2)", () => {
     expect(sympyStr(new Mul([rational(1), rational(2)]).args, 't')).toBe('(1, 2)');
   });
   it("test_mul_add_identity:334", () => {
     expect(sympyStr(mul(0, 1))).toBe('0');
   });
-  it("test_mul_add_identity:336", () => {
+  // printed with isinstance:Mul
+  //   assert isinstance(m, Mul) and m.args == (0, 1)
+  //   => True
+  it.todo("test_mul_add_identity:336");
+  it("test_mul_add_identity:336 (2)", () => {
     expect(sympyStr(new Mul([rational(0), rational(1)]).args, 't')).toBe('(0, 1)');
   });
   it("test_mul_add_identity:338", () => {
     expect(sympyStr(add(0, 1))).toBe('1');
   });
-  it("test_mul_add_identity:340", () => {
+  // printed with isinstance:Add
+  //   assert isinstance(m, Add) and m.args == (0, 1)
+  //   => True
+  it.todo("test_mul_add_identity:340");
+  it("test_mul_add_identity:340 (2)", () => {
     expect(sympyStr(new Add([rational(0), rational(1)]).args, 't')).toBe('(0, 1)');
   });
   it("test_ncpow:351", () => {
@@ -9348,9 +9377,10 @@ describe("sympy/core/tests/test_arit.py", () => {
   it("test_suppressed_evaluation:1671", () => {
     expect(new Add([rational(0), rational(3), rational(2)]).equals(rational(6))).toBe(false);
   });
-  it.fails("test_suppressed_evaluation:1672", () => {
-    expect(sympyStr(mul(0, 1))).toBe('<class \'sympy.core.add.Add\'>');
-  });
+  // a function that did not come from the library
+  //   assert a.func is Add
+  //   => <class 'sympy.core.add.Add'>
+  it.todo("test_suppressed_evaluation:1672");
   it("test_suppressed_evaluation:1673", () => {
     expect(sympyStr(new Add([rational(0), rational(3), rational(2)]).args, 't')).toBe('(0, 3, 2)');
   });
@@ -10348,6 +10378,10 @@ describe("sympy/core/tests/test_arit.py", () => {
     const x = new Sym('x');
     expect(sympyStr(unchanged(Mod, new Mul([rational(3), x]), rational(2)))).toBe('True');
   });
+  // printed with isinstance:Integer
+  //   assert isinstance(Mod(Pow(2, 2, evaluate=False), 3), Integer)
+  //   => True
+  it.todo("test_Mod_Pow:2016");
   it("test_Mod_Pow:2018", () => {
     expect(sympyStr(Mod(new Pow(rational(4), rational(13)), rational(497)))).toBe('445');
   });
@@ -11778,6 +11812,14 @@ describe("sympy/core/tests/test_count_ops.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(countOps(MatrixElement(new MatrixSymbol('M', new Add([m, n]), new Pow(m, rational(2))), rational(0), rational(1))))).toBe('2');
   });
+  it("test_issue_21532:154", () => {
+    const x = new Sym('x');
+    expect(sympyStr(countOpsVisual(new AppliedUndef('f', [x])))).toBe('FUNC_F');
+  });
+  it("test_issue_21532:155", () => {
+    const x = new Sym('x');
+    expect(sympyStr(countOpsVisual(new AppliedUndef('g', [x])))).toBe('FUNC_G');
+  });
 });
 
 describe("sympy/core/tests/test_diff.py", () => {
@@ -12083,7 +12125,7 @@ describe("sympy/core/tests/test_equal.py", () => {
   });
   it("test_cmp_bug1:55", () => {
     const x = new Sym('x');
-    expect(sympyStr(x)).not.toBe('<sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T object at 0x1087fc1d0>');
+    expect(sympyStr(x)).not.toBe('<sympy.core.tests.test_equal.test_cmp_bug1.<locals>.T object at 0x10956c920>');
   });
   // a primitive result that no library call returned
   //   assert not (Symbol == 1)
@@ -14774,6 +14816,14 @@ describe("sympy/core/tests/test_subs.py", () => {
     const B = new Sym('B', { commutative: false });
     expect(sympyStr(new Pow(A, rational(6)).subs(new Pow(A, rational(3)), B))).toBe('B**2');
   });
+  it("test_subs_iter:558", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(x.subs(x, y))).toBe('y');
+  });
+  it("test_subs_iter:560", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(x.subs(x, y))).toBe('y');
+  });
   it("test_subs_iter:561", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(x.subs(x, y))).toBe('y');
@@ -14790,6 +14840,10 @@ describe("sympy/core/tests/test_subs.py", () => {
     const x = new Sym('x');
     expect(sympyStr(subs(fn('sin', [x], { evaluate: false }), new Map<Expr, Rational>([[fn('sin', [x], { evaluate: false }), rational(2)], [x, rational(1)]])))).toBe('2');
   });
+  it("test_subs_dict:572", () => {
+    const x = new Sym('x');
+    expect(sympyStr(fn('sin', [x], { evaluate: false }).subs(x, rational(1)).subs(fn('sin', [x], { evaluate: false }), rational(2)))).toBe('sin(1)');
+  });
   it("test_subs_dict:580", () => {
     const [x, c, a, b, e, d] = symbols('x c a b e d');
     expect(sympyStr(subs(new Add([new Mul([new Pow(fn('sin', [new Mul([rational(2), x])], { evaluate: false }), rational(1, 2)), fn('cos', [new Mul([rational(2), x])], { evaluate: false }), fn('sin', [new Mul([x, new Pow(E, x)])], { evaluate: false })]), fn('sin', [new Mul([rational(2), x])], { evaluate: false })]), new Map<Expr, Sym>([[fn('sin', [new Mul([rational(2), x])], { evaluate: false }), c], [new Pow(fn('sin', [new Mul([rational(2), x])], { evaluate: false }), rational(1, 2)), a], [fn('cos', [new Mul([rational(2), x])], { evaluate: false }), b], [new Pow(E, x), e], [x, d]])))).toBe('a*b*sin(d*e) + c');
@@ -14797,6 +14851,10 @@ describe("sympy/core/tests/test_subs.py", () => {
   it("test_subs_dict:583", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new Add([x, y]).subs(x, rational(3)).subs(y, new Pow(x, rational(2))))).toBe('x**2 + 3');
+  });
+  it("test_subs_dict:584", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new Add([x, y]).subs(y, new Pow(x, rational(2))).subs(x, rational(3)))).toBe('12');
   });
   it("test_subs_dict:590", () => {
     const [y, x, z] = symbols('y x z');

@@ -1174,7 +1174,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(new Add([oo, x]), x, {}))).toBe('oo');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: (x + 1).as_leading_term(1))
   //   => None
   it.todo("test_as_leading_term:478");
@@ -2079,7 +2079,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert (2*x).replace(a*x + b, lambda a, b: b - a, exact=False) == 2/x
   //   => 2/x
   it.todo("test_replace:940");
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   assert g.replace(
   //           lambda expr: expr.is_Number, lambda expr: expr**2) == 4*sin(x**9)
   //   => 4*sin(x**9)
@@ -2092,11 +2092,11 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert sin(x).replace(cos, sin) == sin(x)
   //   => sin(x)
   it.todo("test_replace:948");
-  // a value that depends on itself
+  // a callback whose invocations return different values
   //   assert (x*y).replace(cond, func, map=True) == (2*x*y, {x*y: 2*x*y})
   //   => (2*x*y, {x*y: 2*x*y})
   it.todo("test_replace:951");
-  // a value that depends on itself
+  // a callback whose invocations return different values
   //   assert (x*(1 + x*y)).replace(cond, func, map=True) == \
   //           (2*x*(2*x*y + 1), {x*(2*x*y + 1): 2*x*(2*x*y + 1), x*y: 2*x*y})
   //   => (2*x*(2*x*y + 1), {x*(2*x*y + 1): 2*x*(2*x*y + 1), x*y: 2*x*y})
@@ -2121,12 +2121,12 @@ describe("sympy/core/tests/test_expr.py", () => {
   //           simultaneous=False) == x**2/2 + O(x**3)
   //   => x**2/2 + O(x**3)
   it.todo("test_replace:961");
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   assert (x*(x*y + 3)).replace(lambda x: x.is_Mul, lambda x: 2 + x) == \
   //           x*(x*y + 5) + 2
   //   => x*(x*y + 5) + 2
   it.todo("test_replace:963");
-  // a value that depends on itself
+  // a callback whose invocations return different values
   //   assert e.replace(cond, func, map=True) == (
   //           2*((2*x*y + 1)*(4*x*y + 1)) + 1,
   //           {2*x*y: 4*x*y, x*y: 2*x*y, (2*x*y + 1)*(4*x*y + 1):
@@ -2187,7 +2187,7 @@ describe("sympy/core/tests/test_expr.py", () => {
   //   assert expr.find(Integer, group=True) == {S(2): 1, S(3): 1}
   //   => {2: 1, 3: 1}
   it.todo("test_find:1005");
-  // the arguments do not type-check against the public API
+  // a callback whose invocations return different values
   //   assert expr.find(Symbol, group=True) == {x: 2, y: 1}
   //   => {x: 2, y: 1}
   it.todo("test_find:1006");
@@ -2206,7 +2206,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const v1 = fn('sin', [x], { evaluate: false });
     expect(sympyMatches(new Set([v1, fn('sin', [v1], { evaluate: false })]), '{sin(sin(x)), sin(x)}')).toBe(true);
   });
-  // the arguments do not type-check against the public API
+  // a callback whose invocations return different values
   //   assert expr.find(sin(a), group=True) == {sin(x): 2, sin(sin(x)): 1}
   //   => {sin(x): 2, sin(sin(x)): 1}
   it.todo("test_find:1017");
@@ -2215,7 +2215,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const v1 = fn('sin', [x], { evaluate: false });
     expect(sympyMatches(new Set([v1, fn('sin', [v1], { evaluate: false })]), '{sin(sin(x)), sin(x)}')).toBe(true);
   });
-  // the arguments do not type-check against the public API
+  // a callback whose invocations return different values
   //   assert expr.find(sin, group=True) == {sin(x): 2, sin(sin(x)): 1}
   //   => {sin(x): 2, sin(sin(x)): 1}
   it.todo("test_find:1020");
@@ -2241,6 +2241,9 @@ describe("sympy/core/tests/test_expr.py", () => {
     expect(sympyStr(Rational.of(1))).toBe('1');
   });
   it("test_count:1037", () => {
+    expect(sympyStr(Rational.of(1))).toBe('1');
+  });
+  it("test_count:1039", () => {
     expect(sympyStr(Rational.of(1))).toBe('1');
   });
   it("test_count:1040", () => {
@@ -3595,7 +3598,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyMatches([new Set([x, new Pow(x, rational(2))]), []], '[{x**2, x}, []]')).toBe(true);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(ValueError, lambda: Mul(x, x, evaluate=False).args_cnc(cset=True))
   //   => None
   it.todo("test_args_cnc:1594");
@@ -3707,6 +3710,10 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyStr(hasFree(new AppliedUndef('f', [x]), x))).toBe('True');
   });
+  it("test_has_free:1643", () => {
+    const x = new Sym('x');
+    expect(sympyStr(hasFree(new AppliedUndef('f', [x]), new AppliedUndef('f', [x])))).toBe('True');
+  });
   it("test_has_free:1644", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(hasFree(integral(new AppliedUndef('f', [x]), [new AppliedUndef('f', [x]), rational(1), y]), y))).toBe('True');
@@ -3731,7 +3738,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(hasFree(new Add([rational(2), new Mul([rational(3), x, y])]), new Mul([rational(3), x])))).toBe('True');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x.has_free({x, y}))
   //   => None
   it.todo("test_has_free:1651");
@@ -3743,7 +3750,7 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(sympyStr(hasFree(piecewise([rational(1), Relational(x, rational(3), '>', { evaluate: false })], [rational(4), true], { evaluate: false }), finiteSet(rational(1), rational(2))))).toBe('False');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x.has_free(y, []))
   //   => None
   it.todo("test_has_free:1656");
@@ -3759,11 +3766,11 @@ describe("sympy/core/tests/test_expr.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(hasXfree(new Add([rational(1), x, y]), [new Add([rational(1), x])]))).toBe('False');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x.has_xfree(x))
   //   => None
   it.todo("test_has_xfree:1663");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: x.has_xfree([x]))
   //   => None
   it.todo("test_has_xfree:1664");
@@ -4300,6 +4307,9 @@ describe("sympy/core/tests/test_expr.py", () => {
     const x = new Sym('x');
     expect(() => x.round()).toThrow(TypeError);
   });
+  it("test_round:2049", () => {
+    expect(() => new AppliedUndef('f', [rational(1)]).round()).toThrow(TypeError);
+  });
   it("test_round:2052", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -4415,6 +4425,10 @@ describe("sympy/core/tests/test_expr.py", () => {
   it("test_round:2099 (2)", () => {
     expect(sympyStr(rational(1).isInteger)).toBe('True');
   });
+  // printed with isinstance:Mul
+  //   assert isinstance(e1, Mul)
+  //   => True
+  it.todo("test_held_expression_UnevaluatedExpr:2120");
   it("test_held_expression_UnevaluatedExpr:2121", () => {
     const x = new Sym('x');
     expect(sympyStr(new Mul([x, new UnevaluatedExpr(new Pow(x, rational(-1)))]).args, 't')).toBe('(x, 1/x)');

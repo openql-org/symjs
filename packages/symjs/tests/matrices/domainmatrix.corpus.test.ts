@@ -850,19 +850,19 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_add:445 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'dense' }).add(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'dense' })))).toBe('DomainMatrix([[2, 4], [6, 8]], (2, 2), ZZ)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A + L)
   //   => None
   it.todo("test_DomainMatrix_add:449");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: L + A)
   //   => None
   it.todo("test_DomainMatrix_add:450");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DMShapeError, lambda: A1 + A2)
   //   => None
   it.todo("test_DomainMatrix_add:454");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DMShapeError, lambda: A2 + A1)
   //   => None
   it.todo("test_DomainMatrix_add:455");
@@ -910,19 +910,19 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_sub:482 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'dense' }).sub(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'dense' })))).toBe('DomainMatrix([[0, 0], [0, 0]], (2, 2), ZZ)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A - L)
   //   => None
   it.todo("test_DomainMatrix_sub:486");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: L - A)
   //   => None
   it.todo("test_DomainMatrix_sub:487");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DMShapeError, lambda: A1 - A2)
   //   => None
   it.todo("test_DomainMatrix_sub:491");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(DMShapeError, lambda: A2 - A1)
   //   => None
   it.todo("test_DomainMatrix_sub:492");
@@ -973,11 +973,11 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_mul:524 (2)", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'dense' }).matmul(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'dense' })))).toBe('DomainMatrix([[7, 10], [15, 22]], (2, 2), ZZ)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A * L)
   //   => None
   it.todo("test_DomainMatrix_mul:528");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: L * A)
   //   => None
   it.todo("test_DomainMatrix_mul:529");
@@ -1720,7 +1720,7 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_truediv:1255", () => {
     expect(() => new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ, { fmt: 'sparse' }).div(rational(0))).toThrow(RangeError);
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(TypeError, lambda: A / 1.5)
   //   => None
   it.todo("test_DomainMatrix_truediv:1256");
@@ -1757,11 +1757,11 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_getitem:1277", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ, { fmt: 'dense' }).extract([2, 1, 0], [0, 1, 2]))).toBe('DomainMatrix([[7, 8, 9], [4, 5, 6], [1, 2, 3]], (3, 3), ZZ)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(IndexError, lambda: dM[4, :-2])
   //   => None
   it.todo("test_DomainMatrix_getitem:1282");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(IndexError, lambda: dM[:-2, 4])
   //   => None
   it.todo("test_DomainMatrix_getitem:1283");
@@ -1777,15 +1777,15 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_getitem:1288", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ, { fmt: 'dense' }).getitem(2, 0))).toBe('7');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(IndexError, lambda: dM[3, 3])
   //   => None
   it.todo("test_DomainMatrix_getitem:1290");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(IndexError, lambda: dM[1, 4])
   //   => None
   it.todo("test_DomainMatrix_getitem:1291");
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(IndexError, lambda: dM[-1, -4])
   //   => None
   it.todo("test_DomainMatrix_getitem:1292");
@@ -1798,7 +1798,7 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_getitem:1299", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(1))]], [2, 1], ZZ, { fmt: 'sparse' }).extract([0, 1], [0]))).toBe('DomainMatrix({1: {0: 1}}, (2, 1), ZZ)');
   });
-  // the generated test does not reproduce the replay
+  // the error comes from the replay, not from the library
   //   raises(IndexError, lambda: dM[3, 0])
   //   => None
   it.todo("test_DomainMatrix_getitem:1300");
@@ -1820,6 +1820,10 @@ describe("sympy/polys/matrices/tests/test_domainmatrix.py", () => {
   it("test_DomainMatrix_getitem_sympy:1314", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [5, 5], ZZ, { fmt: 'sparse' }).getitemSympy(2, 2))).toBe('2');
   });
+  // printed with isinstance:Integer
+  //   assert val2 == 2 and isinstance(val2, Integer)
+  //   => True
+  it.todo("test_DomainMatrix_getitem_sympy:1314 (2)");
   it("test_DomainMatrix_extract:1325", () => {
     expect(sympyStr(new DomainMatrix([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ, { fmt: 'dense' }).extract([0, 2], [0, 2]))).toBe('DomainMatrix([[1, 3], [7, 9]], (2, 2), ZZ)');
   });
