@@ -13,10 +13,7 @@ def exclude(module, lines, mark, detail):
 exclude("integrals.tests.test_meijerint", (359, 366, 368), "slow", "Meijer integration lookup table")
 exclude("polys.tests.test_rootoftools", (278, 280, *range(642, 647), *range(651, 656),
         *range(662, 667), *range(671, 676)), "slow", "Root isolation state")
-for module, line in (("assumptions.tests.test_matrices", 46), ("concrete.tests.test_sums_products", 1161),
-                     ("integrals.tests.test_failing_integrals", 42), ("simplify.tests.test_hyperexpand", 94),
-                     ("solvers.tests.test_solvers", 416), ("utilities.tests.test_wester", 238)):
-    exclude(module, (line,), "xfail", "Confirmed failing reference assertions")
+exclude("simplify.tests.test_hyperexpand", (94,), "xfail", "Confirmed failing reference assertions")
 exclude("utilities.tests.test_wester", (2442, 2453), "xfail", "Improper integrals at an interior pole")
 exclude("core.tests.test_numbers", (1841, 1843, 1845, 1848), "xfail", "mpmath representation")
 exclude("assumptions.tests.test_rel_queries", (148,), "xfail",
@@ -49,26 +46,32 @@ QUALIFIED = {
     # Equality permits substitution in prime, real and imaginary predicates (170-172).
     "sympy.assumptions.tests.test_rel_queries": {135, 136, 138, 139, 143, 149, 170, 171, 172},
     # A sum of lower triangular matrices has zeros above the diagonal.
-    "sympy.assumptions.tests.test_matrices": {209, 211, 212},
+    # A full-rank square matrix is invertible (46).
+    "sympy.assumptions.tests.test_matrices": {46, 209, 211, 212},
     # One of y and y+k is even for k odd, and likewise for x and x+k.
     "sympy.core.tests.test_arit": {553, 554, 572, 573},
     "sympy.assumptions.tests.test_query": {1346, 1347, 1855, 1856, 2354},  # acos(0) = pi/2.
-    # Dirichlet's test: exp(2*i*n) has bounded partial sums and 1/n decreases to zero.
-    "sympy.concrete.tests.test_sums_products": {1162},
+    # Dirichlet's test: sin(n) (1161) and exp(2*i*n) (1162) have bounded partial sums and 1/n decreases to zero.
+    "sympy.concrete.tests.test_sums_products": {1161, 1162},
     # The base is >= 1, so the extrema occur at the indicated corners. A
     # negative integer exponent reverses the order on the positive axis.
     "sympy.calculus.tests.test_accumulationbounds": {154, 156},
     # Integrate exp(x**2 +/- I*x) by completing the square and applying erfi.
-    "sympy.integrals.tests.test_failing_integrals": {183},
+    # An antiderivative of sign(x) is abs(x) (42).
+    "sympy.integrals.tests.test_failing_integrals": {42, 183},
     # At u=sqrt(2)-1 the logarithm arguments are u**2 and u**4 (257).
     # The roots of tan(x)=1 or sin(x)=cos(x) are pi/4 + k*pi.
     # The matrix inverse in 1457 follows from its determinant y*(x**2-1).
     # For x>0 the radical in W3-W5 is abs(x-1)/sqrt(x), and the
     # integrand in W6 is abs(sin(x)). The transform of 1 is delta.
-    "sympy.utilities.tests.test_wester": {257, 978, 984, 1457, 2461, 2468, 2475, 2482, 2983},
+    # (3 + sqrt(7))**3 = 90 + 34*sqrt(7), and the principal cube root of a positive number is real (238).
+    "sympy.utilities.tests.test_wester": {238, 257, 978, 984, 1457, 2461, 2468, 2475, 2482, 2983},
     # Each of the first three equations has a unique real solution by the
     # definition of W on positive arguments (substitute -x in the last two).
     "sympy.solvers.tests.test_solveset": {1304, 1305, 1306},
+    # The last row gives x = 0; then y + z = 100 and 10*y + 5*z = 200 give y = -60, z = 160,
+    # which also satisfy 15*y + 10*z = 700.
+    "sympy.solvers.tests.test_solvers": {416},
     # Matrix multiplication distributes on both sides without permuting factors.
     "sympy.matrices.expressions.tests.test_matexpr": {365, 366},
     # The support of Uniform(l, l+w) for w > 0 is [l, l+w].

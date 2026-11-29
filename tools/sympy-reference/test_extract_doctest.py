@@ -151,6 +151,60 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(surface["ranges"][1], [extract.ser(v) for v in contour.ranges[1]])
         self.assertEqual(surface["options"]["clabels"], extract.ser(False))
 
+    def test_operands_rebuilt_by_their_public_construction(self):
+        from sympy.combinatorics.fp_groups import FpGroup
+        from sympy.combinatorics.free_groups import free_group
+        from sympy.combinatorics.permutations import AppliedPermutation, Permutation
+        from sympy.plotting.series import ImplicitSeries
+        from sympy.polys.numberfields.utilities import AlgIntPowers
+        from sympy.printing.tableform import TableForm
+        from sympy.solvers.diophantine.diophantine import BinaryQuadratic
+        from sympy.tensor.functions import TensorProduct
+        x, y = sympy.symbols("x y")
+        f, g = sympy.fps(sympy.exp(x)), sympy.fps(sympy.sin(x))
+        self.assertEqual(extract.ser(f.compose(g, x)), {"t": "CompoundFormalSeries", "operation": "FormalPowerSeriesCompose",
+                                                         "series": [extract.ser(f), extract.ser(g)]})
+        self.assertEqual(extract.ser(f.inverse(x))["series"], [extract.ser(f)])
+        finite = sympy.fourier_series(sympy.sin(x))
+        self.assertEqual(extract.ser(finite), {"t": "FourierSeries", "f": extract.ser(sympy.sin(x)), "x": extract.ser(x),
+                                               "a": extract.ser(-sympy.pi), "b": extract.ser(sympy.pi)})
+        F, a, b = free_group("a, b")
+        G = FpGroup(F, [a**3, b**3, (a*b)**2])
+        system = G._rewriting_system
+        self.assertEqual(extract.ser(system)["completed"], False)
+        system.make_confluent()
+        self.assertEqual(extract.ser(system), {"t": "RewritingSystem", "group": extract.ser(G), "completed": True, "max": 32767})
+        system.add_rule(a**2, b)
+        with self.assertRaisesRegex(extract.Unsupported, "add_rule"):
+            extract.ser(system)
+        table = extract.ser(TableForm([[0, x], ["c", 1]], headings=("automatic", None), formats=["(%s)", None]))
+        self.assertEqual((table["headings"], table["alignments"], table["formats"]), ([["1", "2"], None], "rll", [extract.ser("(%s)"), None]))
+        with self.assertRaisesRegex(extract.Unsupported, "callback"):
+            extract.ser(TableForm([[1]], formats=[lambda v, i, j: None]))
+        relation = sympy.Eq(sympy.cos(x - y), 0)
+        implicit = extract.ser(ImplicitSeries(relation, (x, -1, 1), (y, -1, 1), None))
+        self.assertEqual((implicit["exprs"], implicit["label"], implicit["options"]["depth"]), ([extract.ser(relation)], None, extract.ser(0)))
+        self.assertEqual(extract.ser(ImplicitSeries(x - y, (x, -1, 1), (y, -1, 1), "line"))["exprs"], [extract.ser(sympy.Eq(x - y, 0))])
+        A, B = sympy.MatrixSymbol("A", 2, 2), sympy.MatrixSymbol("B", 2, 2)
+        self.assertEqual(extract.ser(TensorProduct(A, B)), {"t": "TensorProduct", "args": [extract.ser(A), extract.ser(B)], "evaluate": True})
+        self.assertEqual(extract.ser(TensorProduct(3, 4, evaluate=False))["evaluate"], False)
+        p = Permutation([1, 0])
+        self.assertEqual(extract.ser(AppliedPermutation(p, x))["args"], [extract.ser(p), extract.ser(x)])
+        self.assertEqual(extract.ser(BinaryQuadratic(x**2 - y))["args"], [extract.ser(x**2 - y), extract.ser([x, y])])
+        T = sympy.Poly(x**2 + 1)
+        self.assertEqual(extract.ser(AlgIntPowers(T, 7))["args"], [extract.ser(T), extract.ser(7)])
+
+    def test_unported_operands_name_why(self):
+        from sympy.physics.units import meter
+        from sympy.ntheory.factor_ import factor_cache
+        import decimal
+        with self.assertRaisesRegex(extract.Unsupported, r"Quantity \(sympy.physics.units.quantities\): physics"):
+            extract.ser(meter)
+        with self.assertRaisesRegex(extract.Unsupported, "global cache"):
+            extract.ser(factor_cache)
+        with self.assertRaisesRegex(extract.Unsupported, "Python runtime value"):
+            extract.ser(decimal.Decimal("0.1"))
+
     def test_unification_and_trace_operands(self):
         from sympy.physics.quantum.trace import Tr
         from sympy.unify.usympy import deconstruct, Compound
