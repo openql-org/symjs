@@ -738,7 +738,7 @@
   {
    "group": "SymPy internals that symjs does not port",
    "reason": "^(not-exported-api|unserializable-input|python-runtime-api)$",
-   "detail": "is not in the port|not part of the port|SymPy-internal|not ported|internal to |private |global (cache|registry)|abstract base class|keeps only the tables|^(_MinimalMatrix|AssocOpDispatcher|ClassFactRegistry|FactorBaseElem)$|^RealInterval|^_EditArrayContraction|^_TensorManager|test utility of SymPy's test suite",
+   "detail": "^(?!<dynamic>\\._lambdifygenerated|sympy\\.polys\\.polytools\\.Poly\\.same_root)(?:.*(?:is not in the port|not part of the port|SymPy-internal|not ported|internal to |private |global (cache|registry)|abstract base class|keeps only the tables|test utility of SymPy's test suite)|(?:_MinimalMatrix|AssocOpDispatcher|ClassFactRegistry|FactorBaseElem)$|RealInterval|_EditArrayContraction|_TensorManager)",
    "why": "The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it"
   },
   {
@@ -764,6 +764,12 @@
    "reason": "^(reference-exception|reference-did-not-raise|marked-xfail|test-exception:.*|not-collected|not-executed|upstream-skip|marked-skip|marked-tooslow|test-timeout)$",
    "detail": "",
    "why": "SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which)"
+  },
+  {
+   "group": "No SymPy reference",
+   "reason": "^unsupported-assertion$",
+   "detail": "holds for any series",
+   "why": "The upstream assertion ends in 'or' with a non-empty tuple, so it holds for any series and verifies nothing"
   }
  ]
 }
