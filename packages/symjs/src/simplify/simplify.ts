@@ -447,7 +447,7 @@ export function simplify(ex: ExprLike | AlgebraicNumber, opts: SimplifyOptions =
   // for expressions that evaluate to 0)
   if (sympified.isAtom) return done(sympified);
   // an integral known to be zero (SymPy Integral._eval_is_zero: equal limits or a zero integrand)
-  if (sympified instanceof Integral && (isZero(sympified.integrand) === true || (sympified.limits !== undefined && sympified.limits[0].equals(sympified.limits[1])))) return S.Zero;
+  if (sympified instanceof Integral && (isZero(sympified.integrand) === true || sympified.limits?.[0].equals(sympified.limits[1]) === true)) return S.Zero;
   // Integral and Sum have their own _eval_simplify in SymPy: simplify the
   // bound expression without forcing evaluation of the outer operator.
   if (sympified instanceof Integral) {
