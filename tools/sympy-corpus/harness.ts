@@ -9322,7 +9322,8 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
       const options = new sj.Options([], {});
       for (const [name, v] of value.entries) options.set(String(name), name === 'gens' ? expressionContainer(v) : toJs(v, true));
       spec.postprocess?.(options);
-      return null;
+      // Option.postprocess(opt) completes the options dict it is given in place
+      return c.mutatedArgument === 0 ? fromJs(options) : null;
     }
     throw new Unsupported(`polynomial option method ${c.fn}`);
   };
