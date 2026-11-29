@@ -149,6 +149,9 @@ export function pyRepr(v: unknown, brackets = ''): string {
 export function pyItems(v: unknown): unknown[] {
   if (typeof v === 'string') return Array.from(v);
   if (v instanceof Map) return [...v.keys()];
+  // a matrix iterates its entries row by row, a Dict its keys
+  if (v instanceof sj.Matrix) return [...v.data];
+  if (v instanceof sj.Dict) return [...v.keys()];
   if (typeof v === 'object' && v !== null && Symbol.iterator in v) return [...(v as Iterable<unknown>)];
   throw new TypeError(`pyItems: ${Object.prototype.toString.call(v)} is not iterable`);
 }
@@ -162,6 +165,77 @@ export function pyLen(v: unknown): number {
     if (typeof n === 'number') return n;
   }
   return pyItems(v).length;
+}
+
+/** An integer item as a bigint (Python's sorted() of integers). */
+function integerKey(v: unknown): bigint {
+  if (v instanceof sj.Rational && v.q === 1n) return v.p;
+  if (typeof v === 'bigint') return v;
+  if (typeof v === 'number' && Number.isInteger(v)) return BigInt(v);
+  throw new TypeError(`pySorted: ${Object.prototype.toString.call(v)} is not an integer`);
+}
+
+/** Python's sorted() of a result whose items are all strings or all integers. */
+export function pySorted(v: unknown): unknown[] {
+  const items = pyItems(v);
+  if (items.every((x) => typeof x === 'string')) return items.sort();
+  return items.sort((a, b) => {
+    const x = integerKey(a);
+    const y = integerKey(b);
+    return x < y ? -1 : x > y ? 1 : 0;
+  });
+}
+
+const isScalar = (v: unknown): v is sj.Expr | number | bigint => v instanceof sj.Expr || typeof v === 'number' || typeof v === 'bigint';
+
+/**
+ * Python's == of two values: containers item by item, expressions structurally, polynomials and
+ * domain elements by their own equality (`eq` or `equals`), numbers by value.
+ */
+export function pyEquals(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => pyEquals(x, b[i]));
+  if (a instanceof Map && b instanceof Map) return a.size === b.size && [...a].every(([k, x]) => [...b].some(([l, y]) => pyEquals(k, l) && pyEquals(x, y)));
+  if (a instanceof Set && b instanceof Set) return a.size === b.size && [...a].every((x) => [...b].some((y) => pyEquals(x, y)));
+  if (a instanceof sj.Poly) return (b instanceof sj.Poly || isScalar(b)) && a.eq(b);
+  if (a instanceof sj.Expr && b instanceof sj.Expr) return a.equals(b);
+  if (a instanceof sj.Expr && !isScalar(b)) return false;
+  if (typeof a === 'object' && a !== null) {
+    for (const name of ['equals', 'eq']) {
+      const m: unknown = Reflect.get(a, name);
+      if (typeof m !== 'function') continue;
+      const r: unknown = Reflect.apply(m, a, [b]);
+      return r === true || (r instanceof sj.Expr && sj.str(r) === 'True');
+    }
+  }
+  if (isScalar(a) && isScalar(b)) return sj.sympify(a).equals(sj.sympify(b));
+  return a === b;
+}
+
+const pyEqual = pyEquals;
+
+/** Python's set() of a result: its items without repeats, in the order they first appear. */
+export function pySet(v: unknown): Set<unknown> {
+  const unique: unknown[] = [];
+  for (const x of pyItems(v)) if (!unique.some((y) => pyEqual(x, y))) unique.push(x);
+  return new Set(unique);
+}
+
+/** Python's `item in collection` for a collection that iterates its items. */
+export function pyContains(collection: unknown, item: unknown): boolean {
+  return pyItems(collection).some((x) => pyEqual(item, x));
+}
+
+/** Python's dict() of a result: a map, the terms of a ring element, the rows of a sparse matrix or key and value pairs. */
+export function pyDict(v: unknown): Map<unknown, unknown> {
+  if (v instanceof sj.PolyElement) return new Map([...v.toDict()].map(([monom, coeff]) => [[...monom], coeff]));
+  if (v instanceof sj.SDM) return v.toDod();
+  if (v instanceof sj.Dict) return new Map(v.items());
+  if (v instanceof Map) return v;
+  return new Map(pyItems(v).map((pair) => {
+    const items = Array.isArray(pair) ? pair : pair instanceof sj.Expr ? pair.args : [];
+    if (items.length !== 2) throw new TypeError('pyDict: an item is not a key and value pair');
+    return [items[0], items[1]];
+  }));
 }
 
 /** The str() of each item of a result ([str(r) for r in result]). */

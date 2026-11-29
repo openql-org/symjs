@@ -48,6 +48,12 @@ interface CorpusCase {
   pick?: number;
   pyFormat?: string;
   brackets?: string;
+  textOperands?: string[];
+  mutatedArgument?: number;
+  category?: string;
+  comparisonTree?: Tree;
+  fieldResult?: Tree[];
+  memberCall?: { fn: string; args?: Tree[]; kwargs?: Record<string, unknown>; self?: Tree };
   ws?: boolean;
   unsupportedArg?: string;
   expectedOperand?: Tree;
@@ -251,6 +257,9 @@ it('converts the corpora', async () => {
     return out.join('').replace(/l+$/, '');
   };
   const ABSENCE_TESTS = new Set(['isNoMatch', 'isUnsolved']);
+  /** Calls the replay makes to compare and print results, not to compute them. */
+  const REPLAY_CALLS = new Set(['equals', 'eq', 'pprintUseUnicode', 'dummyEq', 'compare']);
+  const calleeName = (n: TraceNode): string => (n.k === 'call' && n.fn.k === 'ref' ? n.fn.name : n.k === 'method' && typeof n.name === 'string' ? n.name : '');
   const isAbsenceTest = (n: TraceNode): boolean => n.k === 'call' && n.fn.k === 'ref' && ABSENCE_TESTS.has(n.fn.name);
   const absent = (v: unknown): boolean => v === null || v === undefined || v === 'unknown' || tr.quiet(() => sj.isNoMatch(v) || sj.isUnsolved(v));
   /** The last library call that returned each value, and the value of each call, for the current recording. */
@@ -292,7 +301,15 @@ it('converts the corpora', async () => {
   /** A library container with the same items as a non-empty public container: a call's result, or a container inside one. */
   const wholeOf = (pv: unknown[] | Map<unknown, unknown> | Set<unknown>): unknown => {
     const size = pv instanceof Map || pv instanceof Set ? pv.size : pv.length;
-    if (size === 0) return undefined;
+    if (size === 0) {
+      // an empty result: the last call that returned an empty container of its kind
+      // (an empty set the replay made of an empty list)
+      const empty = (v: unknown): boolean => (Array.isArray(pv) ? Array.isArray(v) && v.length === 0 : pv instanceof Map ? v instanceof Map && v.size === 0 : (v instanceof Set && v.size === 0) || (Array.isArray(v) && v.length === 0));
+      const last = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && empty(tr.unwrap(r.value)));
+      if (last === undefined) return undefined;
+      const call = lastCall.get(tr.unwrap(last.value)) ?? new P.ResultOf(last.node);
+      return pv instanceof Set && Array.isArray(tr.unwrap(last.value)) ? new P.SetOf(call) : call;
+    }
     const inside = (v: unknown, depth: number): unknown => {
       if (depth > 0 && (Array.isArray(v) ? v.length : v instanceof Map ? v.size : -1) === size && sameItems(v, pv)) return v;
       if (depth > 3) return undefined;
@@ -307,6 +324,8 @@ it('converts the corpora', async () => {
       if (isAbsenceTest(r.node)) continue;
       const v = tr.unwrap(r.value);
       if (sameItems(v, pv)) return lastCall.get(v) ?? new P.ResultOf(r.node);
+      // a set that the replay made of a list the library returned (atoms, find)
+      if (pv instanceof Set && Array.isArray(v) && sameItems(v, [...pv])) return new P.SetOf(lastCall.get(v) ?? new P.ResultOf(r.node));
       const nested = inside(v, 0);
       if (nested !== undefined) return nested;
     }
@@ -340,12 +359,29 @@ it('converts the corpora', async () => {
     }
     throw new P.Unprintable(objectLike ? 'a result object that did not come from the library' : 'a primitive result that no library call returned');
   };
+  /** The projections that iterate the result. */
+  const ITERATING = new Set(['list', 'tuple', 'iterated-length', 'sorted', 'set', 'str-items', 'dict']);
+  const isIterator = (v: unknown): v is Iterator<unknown> => typeof v === 'object' && v !== null && !Array.isArray(v) && Symbol.iterator in v && typeof Reflect.get(v, 'next') === 'function';
+  /**
+   * The library call that returned an iterator whose items the replay collected into a list: the last
+   * iterator returned, when the replay stepped it to its end and its items are the list's.
+   */
+  const iteratorList = (pv: unknown[]): ResultOf | undefined => {
+    const source = [...tr.results].reverse().find((r) => !isAbsenceTest(r.node) && !(r.node.k === 'method' && r.node.name === 'next') && isIterator(tr.unwrap(r.value)));
+    if (source === undefined) return undefined;
+    const steps = tr.results.filter((s) => s.node.k === 'method' && s.node.name === 'next' && s.node.obj === source.node).map((s) => tr.unwrap(s.value) as IteratorResult<unknown> | undefined);
+    const last = steps.at(-1);
+    if (last?.done !== true || steps.slice(0, -1).some((s) => s?.done !== false)) return undefined;
+    const items = steps.slice(0, -1).map((s) => s?.value);
+    return items.length === pv.length && items.every((x, i) => sameItems(x, pv[i])) ? new P.ResultOf(source.node) : undefined;
+  };
   const deepUnwrap = (v: unknown): unknown => {
     if (Array.isArray(v)) return v.map(deepUnwrap);
     if (v instanceof Map) return new Map([...v].map(([k, x]) => [deepUnwrap(k), deepUnwrap(x)]));
     if (v instanceof Set) return new Set([...v].map(deepUnwrap));
     if (v instanceof P.ResultOf) return valueOf.get(v.node);
     if (v instanceof P.Negated) return !valueOf.get(v.inner.node);
+    if (v instanceof P.SetOf) return new Set(deepUnwrap(v.inner) as unknown[]);
     return tr.unwrap(v);
   };
 
@@ -390,7 +426,10 @@ it('converts the corpora', async () => {
     const { value: outcome0 } = tr.record(() => H.runCase(replay as never, (ev) => { observation = ev as Record<string, unknown>; }));
     const seconds = (performance.now() - started) / 1000;
     if (seconds > SLOW_SECONDS) return todo(`the case takes more than ${SLOW_SECONDS} seconds`);
+    const firstResults = tr.results.length;
     const outcome = unit ? T.assertionOutcome(c as never, outcome0, observation as never) : outcome0;
+    // the collection of `x in f(...)` is replayed again when the test is written: the calls of the case come first
+    if (c.memberCall !== undefined) tr.results.length = firstResults;
     if (outcome.status === 'unsupported') return todo((outcome as { reason?: string }).reason ?? 'unsupported');
     const equivalentForm = outcome.status === 'equivalent';
     let passing = equivalentForm || outcome.status === 'pass' && !('exceptionMismatch' in outcome && outcome.exceptionMismatch !== undefined);
@@ -461,6 +500,35 @@ it('converts the corpora', async () => {
         const lhs = p.expr(left);
         const rhs = p.expr(right);
         body = p.finish([...p.lines, `expect(${lhs}.equals(${rhs})).toBe(false);`]);
+      } else if (c.fieldResult !== undefined && c.post === undefined && observation && typeof observation['value'] === 'boolean') {
+        // `F.of_type(a) and a == b`: the element is of the field's type, a ModularInteger, and equal to b
+        const last = (name: string): TraceNode | undefined => [...tr.results].reverse().find((r) => r.node.k === 'method' && r.node.name === name)?.node;
+        const ofType = last('ofType');
+        const equal = last('equals');
+        if (ofType?.k !== 'method' || equal?.k !== 'method' || !(ofType.args[0] instanceof tr.Snap) || ofType.args[0].node !== equal.obj) throw new P.Unprintable('a field membership that the replay decided without the library');
+        const valueAt = (n: TraceNode): unknown => tr.unwrap([...tr.results].reverse().find((r) => r.node === n)?.value);
+        const actual = valueAt(ofType) === true && tr.valueAt.get(equal.obj) instanceof sj.ModularInteger && valueAt(equal) === true;
+        if (actual !== observation['value']) throw new P.Unprintable(`the printed result differs (${String(actual)})`);
+        const element = new P.ResultOf(equal.obj);
+        const checks = [new P.ResultOf(ofType), new P.ResultOf(equal)];
+        p.count(element);
+        p.count(element);
+        checks.forEach((x) => p.count(x));
+        const v = p.expr(element);
+        const [a, b] = checks.map((x) => p.expr(x));
+        body = p.finish([...p.lines, `expect(${a} && ${v} instanceof ${p.importName('index', 'ModularInteger')} && ${b}).toBe(${c.expected === 'True'});`]);
+      } else if (unit && c.op === '!=' && c.expectedOperand === undefined && c.comparisonTree && c.post === undefined && (c.category === 'polys' || c.category === 'geometry') && observation && 'value' in observation) {
+        // Python's != of polynomial objects and geometric entities: their own equality, not their printed forms
+        indexResults();
+        const left = fromLibrary(toPublic(observation['value'], []));
+        const right = H.deserialize(c.comparisonTree);
+        const actual = tr.quiet(() => helpers.pyEquals(deepUnwrap(left), tr.unwrap(right)));
+        if (passing && actual) throw new P.Unprintable('the printed result differs (true)');
+        p.count(left);
+        p.count(right);
+        p.helpers.add('pyEquals');
+        const lhs = p.expr(left);
+        body = p.finish([...p.lines, `expect(pyEquals(${lhs}, ${p.expr(right)})).toBe(false);`]);
       } else if (c.op === '==' && c.expectedOperand && observation && observation['value'] instanceof sj.Matrix) {
         const lhs = p.expr(observation['value']);
         const operand = c.expectedOperand;
@@ -475,6 +543,24 @@ it('converts the corpora', async () => {
           const rhs = p.expr(H.deserialize(operand));
           body = p.finish([...p.lines, `expect(${lhs}.equals(${rhs})).toBe(true);`]);
         }
+      } else if (c.memberCall !== undefined && c.post === undefined && observation !== undefined && 'value' in observation) {
+        // `x in f(...)`: the item is among the items of the collection that the other call returns
+        indexResults();
+        const element = fromLibrary(toPublic(observation['value'], []));
+        let other: Record<string, unknown> | undefined;
+        const member = { module: c.module, category: Reflect.get(c, 'category') as unknown, src: c.src, expected: c.expected, ...c.memberCall };
+        tr.record(() => H.runCase(member as never, (ev) => { other = ev as Record<string, unknown>; }));
+        if (other === undefined || !('value' in other)) throw new P.Unprintable('no collection');
+        indexResults();
+        const collection = fromLibrary(toPublic(other['value'], []));
+        const expected = c.op === 'truthy';
+        const actual = tr.quiet(() => helpers.pyContains(deepUnwrap(collection), deepUnwrap(element)));
+        if (passing && actual !== expected) throw new P.Unprintable(`the printed result differs (${String(actual)})`);
+        p.count(element);
+        p.count(collection);
+        p.helpers.add('pyContains');
+        const item = p.expr(element);
+        body = p.finish([...p.lines, `expect(pyContains(${p.expr(collection)}, ${item})).toBe(${expected});`]);
       } else if (libraryError) {
         if (passing) throw new P.Unprintable('an error for a passing case');
         const r = new P.ResultOf(thrown.node);
@@ -487,10 +573,23 @@ it('converts the corpora', async () => {
         indexResults();
         // A public multiplication table already has the nested Map representation of the Python dict.
         const table = c.fn === '.mult_tab' ? [...tr.results].reverse().find(r => r.node.k === 'method' && r.node.name === 'multTab') : undefined;
-        const pv = table === undefined ? fromLibrary(toPublic(observation['value'], kinds)) : new P.ResultOf(table.node);
-        const value = deepUnwrap(pv);
+        const pub = table === undefined ? toPublic(observation['value'], kinds) : undefined;
+        // Python's list(), len(list()), sorted() and set() of an iterator the library returned: the test iterates the iterator itself
+        const iterated = c.post !== undefined && ITERATING.has(c.post) && Array.isArray(pub) ? iteratorList(pub) : undefined;
+        const fromCase = (): unknown => {
+          try {
+            return fromLibrary(pub);
+          } catch (e) {
+            // the items an in-place function wrote into a literal argument: the test reads the argument after the call
+            if (e instanceof P.Unprintable && c.mutatedArgument !== undefined && Array.isArray(pub)) return pub;
+            throw e;
+          }
+        };
+        const pv = table !== undefined ? new P.ResultOf(table.node) : iterated ?? fromCase();
+        const value = deepUnwrap(iterated !== undefined ? pub : pv);
         const op = c.op ?? '==';
         const positive = !(op === '!=' || op === 'is not');
+        const byValue = op === '==' && c.post === undefined && !c.text && value instanceof sj.ModularInteger && /^-?\d{1,15}$/.test(c.expected);
         // the assertion: a helper applied to the result, its printed form and the expected text
         let check: { call: (e: string) => string; actual: () => unknown; expected: unknown };
         if (c.post !== undefined) {
@@ -498,19 +597,83 @@ it('converts the corpora', async () => {
           toPublic(realValue, shown);
           const k = bracketsOf(observation['value'], c.brackets ?? '');
           const q = (x: string): string => (x ? `, ${P.quote(x)}` : '');
-          switch (c.post) {
+          const ks = shown.join('').replace(/l+$/, '');
+          // a projection that the replay prints as True or False: a test of the result that reads it more than once
+          const truth = (): boolean => {
+            if (c.expected !== 'True' && c.expected !== 'False') throw new P.Unprintable(`printed with ${c.post}`);
+            return c.expected === 'True';
+          };
+          const flag = (call: (b: string) => string, actual: (v: unknown) => boolean): typeof check => ({ call: (e) => call(p.bind(e)), actual: () => actual(value), expected: truth() });
+          const cls = (name: string): string => p.importName('index', name);
+          const post = c.post;
+          const library = (name: string): unknown => tr.quiet(() => tr.unwrap(Reflect.get(sj, name)));
+          const instanceOf = (v: unknown, name: string): boolean => { const C = library(name); return typeof C === 'function' && v instanceof C; };
+          if (post.startsWith('class:')) {
+            const name = post.slice(6);
+            const NODES: Readonly<Record<string, string>> = { ArrayDerivative: 'ArrayDerivativeNode', RootSum: 'RootSumNode', SeqAdd: 'SeqAddNode', SeqExpr: 'SeqExprNode', SeqFormula: 'SeqFormulaNode', SeqMul: 'SeqMulNode', SeqPer: 'SeqPerNode' };
+            if (name === 'MutableDenseMatrix') {
+              check = flag((b) => `${b} instanceof ${cls('MutableDenseMatrix')} || (${b} instanceof ${cls('Matrix')} && ${b}.constructor === ${cls('Matrix')})`,
+                (v) => v instanceof sj.MutableDenseMatrix || (v instanceof sj.Matrix && v.constructor === tr.unwrap(sj.Matrix)));
+            } else if (name === 'MatrixBase') {
+              check = flag((b) => `${b} instanceof ${cls('Matrix')} || ${b} instanceof ${cls('ImmutableMatrix')}`, (v) => v instanceof sj.Matrix || v instanceof sj.ImmutableMatrix);
+            } else {
+              const exported = NODES[name] ?? name;
+              const C = library(exported);
+              if (typeof C !== 'function' || !Reflect.get(C, 'prototype')) throw new P.Unprintable(`printed with ${post}`);
+              check = flag((b) => `${b} instanceof ${cls(exported)}`, (v) => instanceOf(v, exported));
+            }
+          } else if (post.startsWith('head:')) {
+            const HEADS: Readonly<Record<string, string>> = { FallingFactorial: 'ff' };
+            const name = HEADS[post.slice(5)] ?? post.slice(5);
+            check = flag((b) => `${b} instanceof ${cls('Expr')} && !(${b} instanceof ${cls('UndefFn')}) && ${cls('funcName')}(${b}) === ${P.quote(name)}`,
+              (v) => v instanceof sj.Expr && !(v instanceof sj.UndefFn) && tr.quiet(() => sj.funcName(v)) === name);
+          } else if (post === 'isinstance:BlockMatrix') {
+            check = flag((b) => `${b} instanceof ${cls('BlockMatrix')}`, (v) => v instanceof sj.BlockMatrix);
+          } else if (post.startsWith('isinstance:')) {
+            const name = post.slice('isinstance:'.length);
+            if (!(value instanceof sj.Expr)) throw new P.Unprintable(`printed with ${post}`);
+            check = flag((b) => `${cls('isInstance')}(${b}, ${P.quote(name)})`, (v) => tr.quiet(() => sj.isInstance(v as never, name)));
+          } else switch (post) {
+            case 'iterated-length': check = { call: (e) => `pyItems(${e}).length`, actual: () => helpers.pyItems(value).length, expected: Number(c.expected) }; break;
+            case 'positive-length': check = { call: (e) => `pyLen(${e}) > 0`, actual: () => helpers.pyLen(value) > 0, expected: truth() }; break;
+            case 'sorted': check = { call: (e) => `sympyStr(pySorted(${e})${q(ks)})`, actual: () => helpers.sympyStr(helpers.pySorted(value), ks), expected: c.expected }; break;
+            // Python prints sets and dicts in hash order: the items are compared in any order
+            case 'set': check = { call: (e) => `sympyMatches(pySet(${e}), ${P.quote(c.expected)}${q(ks)})`, actual: () => helpers.sympyMatches(helpers.pySet(value), c.expected, ks), expected: true }; break;
+            case 'dict': check = { call: (e) => `sympyMatches(pyDict(${e}), ${P.quote(c.expected)}${q(ks)})`, actual: () => helpers.sympyMatches(helpers.pyDict(value), c.expected, ks), expected: true }; break;
+            case 'inequality': check = flag((b) => `${b} instanceof ${cls('Rel')} && ${b}.op !== 'Eq' && ${b}.op !== 'Ne'`, (v) => v instanceof sj.Rel && !['Eq', 'Ne'].includes(v.op)); break;
+            case 'or-xor': check = flag((b) => `${b} instanceof ${cls('BoolOp')} && (${b}.className === 'Or' || ${b}.className === 'Xor')`, (v) => v instanceof sj.BoolOp && ['Or', 'Xor'].includes(v.className)); break;
+            case 'pure-poly': check = flag((b) => `${b} instanceof ${cls('Poly')} && ${b}.pure`, (v) => v instanceof sj.Poly && v.pure); break;
+            case 'iterable': check = { call: (e) => `${cls('iterable')}(${e})`, actual: () => tr.quiet(() => sj.iterable(value)), expected: truth() }; break;
+            case 'matrix-cols':
+              if (!(value instanceof sj.Matrix)) throw new P.Unprintable(`printed with ${post}`);
+              check = { call: (e) => `asInstance(${e}, ${cls('Matrix')}).cols`, actual: () => tr.quiet(() => (value as InstanceType<typeof sj.Matrix>).cols), expected: Number(c.expected) };
+              p.helpers.add('asInstance');
+              break;
+            case 'contains-text': case 'one-of-text': {
+              const operands = c.textOperands;
+              if (operands === undefined || typeof value !== 'string') throw new P.Unprintable(`printed with ${post}`);
+              const [first] = operands;
+              if (post === 'contains-text' && first === undefined) throw new P.Unprintable(`printed with ${post}`);
+              check = post === 'one-of-text'
+                ? { call: (e) => `[${operands.map(P.quote).join(', ')}].includes(${e})`, actual: () => operands.includes(value), expected: truth() }
+                : { call: (e) => `${e}.includes(${P.quote(first ?? '')})`, actual: () => value.includes(first ?? ''), expected: truth() };
+              break;
+            }
             case 'str': check = { call: (e) => `pyStr(${e}${q(k)})`, actual: () => helpers.pyStr(value, k), expected: c.expected }; break;
             case 'repr': check = { call: (e) => `pyRepr(${e}${q(k)})`, actual: () => helpers.pyRepr(value, k), expected: c.expected }; break;
             case 'len': check = { call: (e) => `pyLen(${e})`, actual: () => helpers.pyLen(value), expected: Number(c.expected) }; break;
             case 'str-items': check = { call: (e) => `sympyStr(strItems(${e}))`, actual: () => helpers.sympyStr(helpers.strItems(value)), expected: c.expected }; break;
-            case 'list': case 'tuple': {
-              const ks = shown.join('').replace(/l+$/, '');
+            case 'list': case 'tuple':
               check = { call: (e) => `sympyStr(pyItems(${e})${q(ks)})`, actual: () => helpers.sympyStr(helpers.pyItems(value), ks), expected: c.expected };
               break;
-            }
-            default: throw new P.Unprintable(`printed with ${c.post}`);
+            default: throw new P.Unprintable(`printed with ${post}`);
           }
-          p.helpers.add(c.post === 'str' ? 'pyStr' : c.post === 'repr' ? 'pyRepr' : c.post === 'len' ? 'pyLen' : c.post === 'str-items' ? 'strItems' : 'pyItems');
+          const HELPERS: Readonly<Record<string, string[]>> = { str: ['pyStr'], repr: ['pyRepr'], len: ['pyLen'], 'positive-length': ['pyLen'], 'str-items': ['strItems'],
+            list: ['pyItems'], tuple: ['pyItems'], 'iterated-length': ['pyItems'], sorted: ['pySorted'], set: ['pySet', 'sympyMatches'], dict: ['pyDict', 'sympyMatches'] };
+          for (const h of HELPERS[post] ?? []) p.helpers.add(h);
+        } else if (byValue) {
+          check = { call: (e) => `pyEquals(${e}, ${c.expected})`, actual: () => helpers.pyEquals(value, Number(c.expected)), expected: true };
+          p.helpers.add('pyEquals');
         } else if (c.text) {
           const ws = Boolean(c.ws);
           if (typeof value !== 'string') throw new P.Unprintable('text that is not a string');
@@ -542,11 +705,28 @@ it('converts the corpora', async () => {
           }
         }
         p.count(pv);
-        for (const r of tr.results) if (r.value === undefined && r.node.k === 'method' && p.uses_(r.node.obj)) p.effect(r.node);
-        const e = p.expr(pv);
+        // a mutating method of an object the test reads, or of an exported class (CRootOf.clearCache())
+        for (const r of tr.results) if (r.value === undefined && r.node.k === 'method' && (p.uses_(r.node.obj) || r.node.obj.k === 'ref')) p.effect(r.node);
+        // an in-place function (ddm_irref(a)) whose result is the argument it wrote into: the call is made first
+        let written: string | undefined;
+        if (c.mutatedArgument !== undefined) {
+          const target = pv instanceof P.ResultOf ? pv.node : tr.provenance(pv);
+          const index = c.mutatedArgument;
+          // the last call with the argument object the result is, or with a literal argument (a list of lists) of its length
+          const writes = (n: TraceNode): boolean => {
+            const arg = n.k === 'call' && !isAbsenceTest(n) ? n.args[index] : undefined;
+            return arg instanceof tr.Snap ? arg.node === target : target === undefined && Array.isArray(arg) && Array.isArray(value) && arg.length === value.length;
+          };
+          const last = [...tr.results].reverse().find((r) => writes(r.node));
+          if (last === undefined) throw new P.Unprintable('an in-place call whose argument the test does not read');
+          written = p.effectOn(last.node, index);
+        }
+        const e = written ?? p.expr(pv);
         const actual = tr.quiet(check.actual);
         // Python's != and `is not` compare structure: a different printed form satisfies them
         if (!positive && !c.text && c.post === undefined && !equivalentForm) passing = actual !== check.expected;
+        // Python compares a finite field element with an int by value, which its printed form ("4 mod 7") does not show
+        if (byValue) passing = actual === check.expected;
         if (passing && (positive ? actual !== check.expected : actual === check.expected)) throw new P.Unprintable(equivalentForm ? 'an equivalent form that the declared symbols do not confirm' : `the printed result differs (${String(actual).slice(0, 40)})`);
         const lit = typeof check.expected === 'number' || typeof check.expected === 'boolean' ? String(check.expected) : P.quote(String(check.expected));
         const assertion = `expect(${check.call(e)})${positive ? '' : '.not'}.toBe(${lit});`;
@@ -558,6 +738,15 @@ it('converts the corpora', async () => {
     } catch (e) {
       if (e instanceof P.Unprintable) return todo(e.message);
       return todo(`the conversion failed: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
+    }
+    // a list or a truth value that the replay computed and then tested itself (hyperexpand removed every hyper)
+    // is part of what the replay checks: a test without it would check less (the replay's own comparisons and
+    // printer settings are not results)
+    if (c.raises === undefined) {
+      const inspected = (v: unknown): boolean => typeof v === 'boolean' || Array.isArray(tr.unwrap(v));
+      const own = c.post === undefined ? tr.results.slice(0, firstResults) : tr.results;
+      const unused = own.filter((r) => (r.node.k === 'call' || r.node.k === 'method') && !isAbsenceTest(r.node) && !REPLAY_CALLS.has(calleeName(r.node)) && inspected(r.value) && !p.uses_(r.node));
+      if (unused.length) return todo('the replay tests a library result that the generated test does not use');
     }
     count(passing ? 'it' : 'it.fails');
     list.push({ ...base, kind: passing ? 'pass' : 'fails', body, imports: p.imports, helpers: p.helpers });

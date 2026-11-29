@@ -112,7 +112,7 @@ function wrapOut(v: unknown, n: Node): unknown {
 
 /** A plain container and its items, nested containers included, get the node that reaches them. */
 function registerItems(v: unknown[] | Map<unknown, unknown>, n: Node): void {
-  nodeOf.set(v, n);
+  setProvenance(v, n);
   const item = (x: unknown, m: Node): void => {
     if (!isObjectLike(x)) return;
     valueAt.set(m, targetOf.get(x) ?? x);
@@ -136,9 +136,17 @@ function proxyFor(v: object): object {
 function setNode(item: object, n: Node): void {
   const t = targetOf.get(item) ?? item;
   if (nodeOf.get(t)?.k === 'ref') return;
-  nodeOf.set(t, n);
+  setProvenance(t, n);
   const p = proxyOf.get(t);
-  if (p !== undefined) nodeOf.set(p, n);
+  if (p !== undefined) setProvenance(p, n);
+}
+
+/** The provenance writes made while the arguments of a callback are wrapped, with the values they replace. */
+let journal: [object, Node | undefined][] | undefined;
+
+function setProvenance(o: object, n: Node): void {
+  journal?.push([o, nodeOf.get(o)]);
+  nodeOf.set(o, n);
 }
 
 /** The arguments of a call as they are now: library objects become snapshots of their provenance. */
@@ -164,7 +172,10 @@ function unwrapIn(v: unknown): unknown {
   if (typeof v === 'function' && !targetOf.has(v)) return traceCallback(v as (...a: unknown[]) => unknown);
   if (Array.isArray(v)) {
     const t = targetOf.get(v);
-    return t ?? v.map(unwrapIn);
+    if (t !== undefined) return t;
+    // an array whose items pass unchanged is passed itself: an in-place function writes into the caller's array
+    const items = v.map(unwrapIn);
+    return items.every((x, i) => x === v[i]) ? v : items;
   }
   if (isObjectLike(v)) {
     const t = targetOf.get(v);
@@ -186,14 +197,27 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
     depth = 0;
     const created: Node[] = [];
     log = created;
+    // an argument (and an item of it) is a parameter only inside the callback: afterwards it has its earlier provenance again
+    const earlier: [object, Node | undefined][] = [];
+    const savedJournal = journal;
+    journal = earlier;
+    let wrapped: unknown[];
     try {
-      const wrapped = args.map((a, i) => wrapOut(a, { k: 'param', fn: info, index: i }));
+      wrapped = args.map((a, i) => wrapOut(a, { k: 'param', fn: info, index: i }));
+    } finally {
+      journal = savedJournal;
+    }
+    try {
       const result = f.apply(this, wrapped);
-      info.bodies.push({ created, result });
+      info.bodies.push({ created, result: snap(result) });
       return unwrapIn(result);
     } finally {
       depth = savedDepth;
       log = savedLog;
+      for (const [o, n] of earlier.reverse()) {
+        if (n === undefined) nodeOf.delete(o);
+        else nodeOf.set(o, n);
+      }
     }
   };
   Object.defineProperty(g, 'length', { value: f.length });
@@ -204,14 +228,50 @@ function traceCallback(f: (...a: unknown[]) => unknown): (...a: unknown[]) => un
   return g;
 }
 
+/** Run a library call and copy what it wrote into the unwrapped copies of array arguments back into the caller's arrays. */
+function withWriteBack<T>(args: unknown[], real: unknown[], run: () => T): T {
+  try {
+    return run();
+  } finally {
+    args.forEach((a, i) => writeBack(a, real[i]));
+  }
+}
+
+function writeBack(original: unknown, copy: unknown): void {
+  if (!Array.isArray(original) || !Array.isArray(copy) || original === copy || targetOf.has(original)) return;
+  for (let i = 0; i < copy.length; i++) {
+    const x: unknown = copy[i];
+    const o: unknown = original[i];
+    if (Array.isArray(x) && Array.isArray(o) && x !== o) writeBack(o, x);
+    else if (Array.isArray(x) ? x !== o : unwrap(o) !== x) original[i] = isObjectLike(x) ? proxyOf.get(x) ?? x : x;
+  }
+  original.length = copy.length;
+}
+
 function argsIn(args: unknown[]): unknown[] {
   return args.map(unwrapIn);
 }
 
 /** The arguments with the replay's functions replaced by their recorded wrappers. */
 function withCallbacks(args: unknown[], real: unknown[]): unknown[] {
-  return args.map((a, i) => (typeof a === 'function' && !targetOf.has(a) ? real[i] : a));
+  return args.map((a, i) => withCallback(a, real[i]));
 }
+
+/** A value with its functions, in plain objects and arrays too, replaced by the wrappers that unwrapIn made for them. */
+function withCallback(a: unknown, real: unknown): unknown {
+  if (typeof a === 'function') return targetOf.has(a) ? a : real;
+  if (Array.isArray(a) && Array.isArray(real) && !targetOf.has(a) && a.length === real.length && a.some((x) => typeof x === 'function' || isPlainObject(x))) {
+    return a.map((x, i) => withCallback(x, real[i]));
+  }
+  if (isPlainObject(a) && isPlainObject(real) && Object.values(a).some((x) => typeof x === 'function' || Array.isArray(x) || isPlainObject(x))) {
+    const o: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(a)) o[k] = withCallback(x, real[k]);
+    return o;
+  }
+  return a;
+}
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && Object.getPrototypeOf(v) === Object.prototype;
 
 function recorded(args: unknown[]): unknown[] {
   return args.map(snap);
@@ -255,7 +315,7 @@ const handler: ProxyHandler<object> = {
       // classes stored as properties (S.Integers is an object, Q.even a function) keep their identity
       const bound = function (this: unknown, ...args: unknown[]): unknown {
         const real = argsIn(args);
-        return invoke({ k: 'method', obj: self, name: prop, args: recorded(withCallbacks(args, real)) }, () => method.apply(target, real));
+        return invoke({ k: 'method', obj: self, name: prop, args: recorded(withCallbacks(args, real)) }, () => withWriteBack(args, real, () => method.apply(target, real)));
       };
       Object.defineProperty(bound, 'name', { value: method.name });
       Object.defineProperty(bound, 'length', { value: method.length });
@@ -279,7 +339,7 @@ const handler: ProxyHandler<object> = {
     if (/^class[\s{]/.test(Function.prototype.toString.call(target))) return handler.construct!(target, args, target as Function);
     if (self === undefined || depth > 0) return Reflect.apply(target as (...a: unknown[]) => unknown, unwrap(thisArg), argsIn(args));
     const real = argsIn(args);
-    return invoke({ k: 'call', fn: self, args: recorded(withCallbacks(args, real)) }, () => Reflect.apply(target as (...a: unknown[]) => unknown, unwrap(thisArg), real));
+    return invoke({ k: 'call', fn: self, args: recorded(withCallbacks(args, real)) }, () => withWriteBack(args, real, () => Reflect.apply(target as (...a: unknown[]) => unknown, unwrap(thisArg), real)));
   },
   construct(target, args, newTarget) {
     const self = nodeOf.get(target);

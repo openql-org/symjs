@@ -19,6 +19,16 @@ export class Negated {
   constructor(readonly inner: ResultOf) {}
 }
 
+/** The set of the items of an array result (Python's set of a list that SymPy returns as a set). */
+export class SetOf {
+  constructor(readonly inner: ResultOf) {}
+}
+
+/** Code printed as it is (a constant the program declared). */
+class Code {
+  constructor(readonly text: string) {}
+}
+
 const IDENT = /^[A-Za-z_$][\w$]*$/;
 const RESERVED = new Set(['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'enum', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'yield', 'let', 'static', 'implements', 'interface', 'package', 'private', 'protected', 'public', 'await']);
 
@@ -55,7 +65,7 @@ export class Program {
 
   /** Count how often each node is referenced from the values that will be printed. */
   count(v: unknown, seen = new Set<unknown>()): void {
-    if (v instanceof Negated) return this.count(v.inner, seen);
+    if (v instanceof Negated || v instanceof SetOf) return this.count(v.inner, seen);
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) {
       this.countNode(n, seen);
@@ -101,8 +111,31 @@ export class Program {
     this.lines.push(`${this.indent}${this.nodeText(n)};`);
   }
 
+  /** A function call made for its effect on its argument at `index` (an in-place function such as ddmIrref). */
+  effectOn(n: Node, index: number): string | undefined {
+    if (n.k !== 'call') throw new Unprintable('an in-place operation that is not a function call');
+    const target = n.args[index];
+    this.uses.set(n, (this.uses.get(n) ?? 0) + 1);
+    this.countNode(n.fn, new Set());
+    n.args.forEach((a) => this.count(a));
+    if (target instanceof Snap) {
+      // the argument is bound to a constant so that the effect applies to the object the test then reads
+      this.uses.set(target.node, (this.uses.get(target.node) ?? 0) + 2);
+      this.lines.push(`${this.indent}${this.nodeText(n)};`);
+      return undefined;
+    }
+    // a literal argument (a list of lists) is bound to a constant, which the test reads after the call
+    const name = `v${++this.counter}`;
+    this.lines.push(`${this.indent}const ${name} = ${this.expr(target)};`);
+    const args = n.args.map((a, i) => (i === index ? new Code(name) : a));
+    this.lines.push(`${this.indent}${this.callee(n.fn)}(${this.args(args)});`);
+    return name;
+  }
+
   /** The expression of a value; nodes used more than once are bound to constants first. */
   expr(v: unknown): string {
+    if (v instanceof Code) return v.text;
+    if (v instanceof SetOf) return `new Set(${this.expr(v.inner)})`;
     if (v instanceof Negated) return `!${this.expr(v.inner)}`;
     const n = v instanceof ResultOf || v instanceof Snap ? v.node : provenanceOf(v);
     if (n !== undefined) return this.node(n);
@@ -295,6 +328,14 @@ export class Program {
     const out = args.map((a) => this.argExpr(a, exprLike));
     while (out.length && out[out.length - 1] === 'undefined') out.pop();
     return out.join(', ');
+  }
+
+  /** Bind an expression to a new constant (a value that the assertion reads more than once). */
+  bind(text: string): string {
+    if (IDENT.test(text)) return text;
+    const name = `v${++this.counter}`;
+    this.lines.push(`${this.indent}const ${name} = ${text};`);
+    return name;
   }
 
   importName(module: string, name: string): string {
