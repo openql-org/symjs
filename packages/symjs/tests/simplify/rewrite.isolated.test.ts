@@ -11,5 +11,5 @@ it('rewrites Ci without the special functions registration', () => {
   const expanded = rewrite(new Fn('Ci', [x]), 'expint');
   expect(expanded.has(S.I)).toBe(true);
   expect(expanded.key).not.toBe(new Fn('Ci', [x]).key);
-  expect(String(rewrite(Ci(x), 'expint'))).toBe('-expint(1, x*polar_lift(-I))/2 - expint(1, x*polar_lift(I))/2');
+  expect(String(rewrite(Ci(x), 'expint'))).toBe('-expint(1, x*exp_polar(-I*pi/2))/2 - expint(1, x*exp_polar(I*pi/2))/2');
 });

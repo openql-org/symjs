@@ -1291,13 +1291,7 @@ function approachDirection(arg: Expr, x: Sym, cdir: number): Expr | undefined {
 
 type BranchRule = (arg0: Expr, re: number, im: number, res: Expr) => Expr | undefined;
 const sgn = (v: number): number => (Math.abs(v) < 1e-12 ? 0 : Math.sign(v));
-const numberOf = (e: Expr): { re: number; im: number } | undefined => {
-  try {
-    return e.isNumber ? e.toComplex() : undefined;
-  } catch {
-    return undefined;
-  }
-};
+const numberOf = (e: Expr): { re: number; im: number } | undefined => (e.isNumber ? e.toComplex() : undefined);
 const iPi = (k: number): Expr => mul(k, S.I, S.Pi);
 /** The value at 0 as a complex number (NaN parts when it is not a number, which no rule accepts). */
 const valueOf = (e: Expr): { re: number; im: number } => numberOf(e) ?? { re: NaN, im: NaN };

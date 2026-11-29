@@ -413,7 +413,7 @@ describe('rewrites of Piecewise as ITE and of the exponential integrals', () => 
     // conditions without a symbol and conditions that do not cover the reals
     expect(sstr(rewrite(parse('Piecewise((a, x < 1), (b, x > 3))'), 'ITE'))).toBe('Piecewise((a, x < 1), (b, x > 3))');
     expect(sstr(rewrite(parse('Piecewise((a, x < y), (b, True))'), 'ITE'))).toBe('ITE(x < y, a, b)');
-    expect(sstr(rewrite(parse('Piecewise((a, x**x < 1), (b, True))'), 'ITE'))).toBe('ITE(x**x < 1, a, b)');
+    expect(sstr(rewrite(parse('Piecewise((a, sin(x) < x), (b, True))'), 'ITE'))).toBe('ITE(x > sin(x), a, b)');
   });
   it('writes expint of integer order in terms of Ei', () => {
     expect(sstr(rewrite(fn('expint', [2, x]), 'Ei'))).toBe('-x*(-Ei(x*exp_polar(I*pi)) + I*pi) + exp(-x)');
