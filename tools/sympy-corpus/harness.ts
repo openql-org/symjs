@@ -1117,6 +1117,25 @@ function replayCosetTable(tree: Tree, c?: FixtureCase): sj.CosetTable {
 let tensorRuleRestorations: (() => void)[] | undefined;
 
 /** Compare numerical coefficients and recurse through the ordered symbolic arguments. */
+/** r = f(x) has no f left, and |f(x.n()).n() - r.n()| < 1e-10. */
+function closedFormAgrees(f: (x: Expr) => Expr, x: Expr): boolean {
+  const r = f(x);
+  const head = sj.funcName(f(sj.symbol('t')));
+  if (sj.atoms(r, (node) => node instanceof Expr && sj.funcName(node) === head).length) return false;
+  return sj.evalf(sj.Abs(sj.evalf(f(sj.evalf(x))).sub(sj.evalf(r)))).toNumber() < 1e-10;
+}
+
+/** verify_numerically(f.subs(values), g.subs(values), z) at the recorded point: comp of both evaluations. */
+function numericallyEqual(f: Expr, g: Expr, z: unknown, values: unknown, point: unknown, tol: unknown): boolean {
+  const items = (v: unknown): readonly unknown[] => v instanceof JsTuple || v instanceof JsList ? v.items : v instanceof Expr ? v.args : [];
+  const pairs = items(values).map((pair) => {
+    const [k, v] = items(pair);
+    return [asExpr(k), asExpr(v)] as const;
+  });
+  const at = (e: Expr) => sj.evalf(sj.subs(sj.subs(e, pairs), [[asExpr(z), asExpr(point)]]));
+  return sj.comp(at(f), at(g), tol instanceof JsFloat ? tol.v : asExpr(tol).toNumber());
+}
+
 function structurallyClose(a: Expr, b: Expr, rtol: number, atol: number): boolean {
   const numeric = (v: Expr): v is sj.Rational | sj.Float => v instanceof sj.Rational || v instanceof sj.Float;
   const close = (x: Expr, y: Expr) => numeric(x) && numeric(y) && Math.abs(x.toNumber() - y.toNumber()) <= atol + rtol * Math.abs(y.toNumber());
@@ -3081,6 +3100,15 @@ export const ADAPTERS: Record<string, Adapter> = {
     const output = sj.lambdify(asExpr(expression), [asSym(variable)])(input);
     return output.im === 0 ? output.re : output;
   },
+  // f(*values) of f = lambdify(params, expression): the numerical function at Python numbers
+  lambdify_call: ([vars, expression, values], kw) => {
+    noKw(kw);
+    const params = vars instanceof Sym ? [vars] : asExprList(vars).map(asSym);
+    if (!(values instanceof JsTuple)) throw new Unsupported('lambdified call arguments');
+    const inputs = values.items.map((v) => v instanceof JsFloat ? v.v : asExpr(v).toComplex());
+    const output = sj.lambdify(asExpr(expression), params)(...inputs);
+    return output.im === 0 ? output.re : output;
+  },
   invert_equation: invertEquationAdapter,
   endpoint_difference: ([input, variable, left, right], kw) => {
     noKw(kw);
@@ -3149,6 +3177,13 @@ export const ADAPTERS: Record<string, Adapter> = {
       if (error instanceof sj.CoercionFailed) return new JsTuple([null, null]);
       throw error;
     }
+  },
+  // Python divmod(a, b) of a SymPy operand: the quotient and remainder of its // and % operators
+  divmod: ([a, b], kw) => {
+    noKw(kw);
+    const operand = (v: unknown) => v instanceof JsFloat ? new sj.Float(v.v) : v;
+    const left = operand(a), right = operand(b);
+    return new JsTuple([definedOr(DUNDER['.__floordiv__'], '//')(left, [right]), definedOr(DUNDER['.__mod__'], '%')(left, [right])]);
   },
   gaussian_divmod: ([a, b], kw) => {
     noKw(kw);
@@ -3301,6 +3336,55 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     const expanded = sj.hyperexpand(sj.hyper(asExprList(ap), asExprList(bq), asExpr(z)));
     return sj.atoms(expanded, node => node instanceof sj.Hyper).length === 0;
+  },
+  // test_polygamma's and test_digamma's t(m, n): the value at m/n evaluates in closed form and agrees numerically
+  polygamma_closed_form: ([m, n], kw) => (noKw(kw), closedFormAgrees(x => sj.polygamma(0, x), asExpr(m).div(asExpr(n)))),
+  digamma_closed_form: ([m, n], kw) => (noKw(kw), closedFormAgrees(x => sj.digamma(x), asExpr(m).div(asExpr(n)))),
+  // can_do(ap, bq): hyperexpand removes the hypergeometric function and agrees with it at the recorded values
+  hyperexpand_numerically: ([ap, bq, z, values, point, tol], kw) => {
+    noKw(kw);
+    const h = sj.hyper(asExprList(ap), asExprList(bq), asExpr(z));
+    const expanded = sj.hyperexpand(h);
+    if (sj.atoms(expanded, node => node instanceof sj.Hyper).length) return false;
+    const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) }) as Expr;
+    return numericallyEqual(h, unbranched, z, values, point, tol);
+  },
+  meijerg_expanded_without_meijerg: ([a1, a2, b1, b2, z], kw) => {
+    noKw(kw);
+    const g = sj.meijerg(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z));
+    return sj.atoms(sj.hyperexpand(g), node => node instanceof sj.MeijerG).length === 0;
+  },
+  // can_do_meijer(a1, a2, b1, b2): the expansion, unpolarified as the helper does, agrees with G at the recorded values
+  meijerg_expand_numerically: ([a1, a2, b1, b2, z, values, point, tol], kw) => {
+    noKw(kw);
+    const g = sj.meijerg(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z));
+    const expanded = sj.hyperexpand(g);
+    if (sj.atoms(expanded, node => node instanceof sj.MeijerG).length) return false;
+    const r = sj.unpolarify(sj.expand(expanded, { force: true, power_base: true, power_exp: false, mul: false, log: false, multinomial: false, basic: false }));
+    return numericallyEqual(g, r, z, values, point, tol);
+  },
+  // test_meijerg_confluence's u: a partial expansion (allow_hyper) agrees with G at the recorded point
+  meijerg_confluence_numerically: ([an, ap, bm, bq, z, values, point, tol], kw) => {
+    noKw(kw);
+    const g = sj.meijerg(asExprList(an), asExprList(ap), asExprList(bm), asExprList(bq), asExpr(z));
+    const expanded = sj.hyperexpand(g, { allowHyper: true });
+    if (sj.atoms(expanded, node => node instanceof sj.MeijerG).length && !(expanded instanceof sj.Piecewise && expanded.pairs.length === 3)) return false;
+    return numericallyEqual(g, expanded, z, values, point, tol);
+  },
+  // test_meijerg_confluence's t: the expansion is Piecewise((a, |z| < 1), (b, |1/z| < 1), (G, True)) and its
+  // branches agree with a and b at the recorded point and its reciprocal
+  meijerg_confluence_branches: ([g, a, b, z, point], kw) => {
+    noKw(kw);
+    const original = asExpr(g), left = asExpr(a), right = asExpr(b), x = asExpr(z), z0 = asExpr(point);
+    const expanded = sj.hyperexpand(original);
+    const expected = sj.Piecewise([left, sj.Lt(sj.Abs(x), 1)], [right, sj.Lt(sj.Abs(sj.pow(x, -1)), 1)], [original, S.true]);
+    // Python's structural ==, through the printed forms: the recorded operands keep their unevaluated trees
+    const same = (p: Expr, q: Expr) => String(p) === String(q);
+    if (!(expanded instanceof sj.Piecewise) || !same(expanded, expected)) return false;
+    if (!(same(at(expanded.pairs, 0)[0], left) && same(at(expanded.pairs, 1)[0], right))) return false;
+    const distance = (p: Expr, q: Expr, value: Expr) =>
+      sj.evalf(sj.Abs(sj.evalf(sj.subs(p, [[x, value]])).sub(sj.evalf(sj.subs(q, [[x, value]]))))).toNumber();
+    return distance(expanded, left, z0) <= 1e-10 && distance(expanded, right, sj.pow(z0, -1)) <= 1e-10;
   },
   check_integral_derivatives: ([value], kw) => {
     noKw(kw);
@@ -7262,7 +7346,7 @@ export interface Case {
   mathmlNode?: { path: number[]; field: 'length' | 'nodeName' | 'nodeValue' | 'hasChildNodes' | 'toxml'; compare?: { printer: Tree; expr: Tree } };
   pick?: number | number[];
   /** Collection, printing, membership or symbolic type projection applied to the public call result. */
-  post?: 'sum-squares' | 'matrix-cols' | 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | 'inequality' | 'or-xor' | 'pure-poly' | `class:${string}` | `head:${string}` | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'str-items' | 'str' | 'repr';
+  post?: 'sum-squares' | 'matrix-cols' | 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | 'inequality' | 'or-xor' | 'pure-poly' | `class:${string}` | `head:${string}` | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'dict' | 'str-items' | 'str' | 'repr';
   fieldResult?: [Tree, Tree];
   /** Strings supplied by the assertion for a substring or alternative-output check. */
   textOperands?: readonly string[];
@@ -8593,6 +8677,12 @@ function autoAdapter(c: Case): Adapter | undefined {
     if (!(self instanceof sj.Rational)) throw new Unsupported('rational attribute');
     return sj.Rational.of(c.fn === '.numerator' ? self.p : self.q);
   };
+  // dict(density(X).items()): a finite distribution's items are those of its dict
+  if (c.self?.t === 'Stats' && c.fn === '.items' && c.post === 'dict') return (args, kw, self) => {
+    noKw(kw);
+    if (args.length || !(self instanceof sj.SingleFiniteDistribution)) throw new Unsupported('finite distribution items');
+    return self.dict;
+  };
   if (c.self?.t === 'Dict' && (['.get', '.has'].includes(c.fn) || (c.fn === '.items' && c.post === 'set'))) return (args, kw, self) => {
     noKw(kw);
     if (!(self instanceof JsDict)) throw new Unsupported('dictionary');
@@ -9792,6 +9882,19 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
     return sj.isInstance(value, post.slice('isinstance:'.length));
   }
   if (post === 'matrix-cols' && value instanceof Matrix) return value.cols;
+  if (post === 'dict') {
+    // Python's dict() of a mapping SymPy object: the terms of a ring element, the rows of a sparse matrix, the pairs of a Dict
+    if (value instanceof sj.PolyElement) return new JsDict([...value.toDict()].map(([monom, coeff]) => [new JsTuple([...monom]), coeff]));
+    if (value instanceof sj.SDM) return value.toDod();
+    if (value instanceof sj.Dict) return new JsDict(value.items());
+    if (value instanceof Map) return new JsDict([...value]);
+    if (value instanceof JsDict) return value;
+    return new JsDict(resultItems(value, post).map((pair) => {
+      const items = pair instanceof JsTuple || pair instanceof JsList ? pair.items : Array.isArray(pair) ? pair : pair instanceof Expr ? pair.args : [];
+      if (items.length !== 2) throw new TypeError('dict: an item is not a key and value pair');
+      return [items[0], items[1]] as const;
+    }));
+  }
   if (post === 'iterated-length') return resultItems(value, post).length;
   if (post === 'positive-length') return intArg(projectResult(value, 'len')) > 0;
   if (post === 'len') {

@@ -1625,8 +1625,10 @@ def _ser(o):
         return {"t": "OmegaPower", "exp": ser(o.exp), "mult": str(o.mult)}
     if isinstance(o, sympy.PowerSet):
         return {"t": "PowerSet", "set": ser(o.args[0])}
-    from sympy.physics.quantum.trace import Tr
-    if type(o) is Tr:
+    # Importing sympy.physics.quantum renames adjoint to Dagger for every printer, so the serializer only
+    # recognizes a quantum trace when its module has already been imported.
+    trace = sys.modules.get("sympy.physics.quantum.trace")
+    if trace is not None and type(o) is trace.Tr:
         return {"t": "QuantumTrace", "operand": ser(o.args[0]), "indices": [ser(i) for i in o.args[1]]}
     if type(o) is Basic:
         # a bare Basic node (the strategies and unify doctests build trees of them)
