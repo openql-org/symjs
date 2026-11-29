@@ -958,3 +958,9 @@ it('preserves an unknown argument and evaluates a negative Bessel value', () => 
   expect(String(arg(f))).toBe('arg(f(x))');
   expect(arg(parse('besselj(0, 3)'))).toBe(pi);
 });
+
+it('keeps the logarithm of a sum with a polar number (SymPy log(1 - exp_polar(4*I*pi/3)/2))', () => {
+  const w = sj.expPolar(mul(rational(4, 3), I, pi));
+  expect(String(sj.log(add(1, mul(rational(-1, 2), w))))).toBe('log(1 - exp_polar(4*I*pi/3)/2)');
+  expect(String(sj.log(add(1, mul(rational(-1, 2), sj.polarLift(I)))))).toBe('log(1 - exp_polar(I*pi/2)/2)');
+});

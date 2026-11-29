@@ -21,7 +21,7 @@ import { add, exp, mul, pow, sqrt, sympify } from '../core/ops';
 import { at, cast, defined, expectType, first, pair } from '../core/guard';
 import { Lt, Gt, piecewise } from '../core/logic';
 import { mapBottomUp, some, xreplace } from '../core/traverse';
-import { coeff, asNumerDenom } from '../core/methods';
+import { coeff, asCoeffExponent, asIndependent, asNumerDenom } from '../core/methods';
 import { countOps } from '../core/match';
 import { Tuple } from '../core/containers';
 import { NoMatch, type NoMatchResult } from '../core/truth';
@@ -35,9 +35,11 @@ import { abs, asin, atan, cos, cosh, fn, log, re, sin, sinh } from '../functions
 import { Ci, Chi, Ei, Shi, Si, erf, expandFunc, expandFuncRules, expint, factorial, fresnelc, fresnels, gamma, lowergamma, uppergamma } from '../functions/special/special';
 import { rf } from '../functions/combinatorial/factorials';
 import { besseli, besselj } from '../functions/special/bessel';
+import { ellipticE, ellipticK } from '../functions/special/ellipticintegrals';
 import { Hyper, MeijerG, gaussAtOne, hyper, meijerg } from '../functions/special/hyper';
 import { expPolar, extractBranchFactor, polarify, polarLift, unpolarify } from '../functions/elementary/complexes';
 import { expand } from './expand';
+import { apart } from '../polys/partfrac';
 import { cancel } from './rational';
 import { signsimp } from './exprtools';
 import { combinePhases, powdenest } from './powsimp';
@@ -544,6 +546,13 @@ function addFormulae(): FormulaData[] {
     [div(sub(z, half), omz), div(pow(omz, -1), 2)],
     [0, 0],
   ]);
+  // the complete elliptic integrals K(z) and E(z), both a 2F1 function
+  const ellipticM = [
+    [R(-1, 2), neg(div(1, sub(mul(2, z), 2)))],
+    [R(-1, 2), half],
+  ];
+  addb([half, half], [1], [ellipticK(z), ellipticE(z)], [div(2, pi), 0], ellipticM);
+  addb([R(-1, 2), half], [1], [ellipticK(z), ellipticE(z)], [0, div(2, pi)], ellipticM);
   // 3F2
   addb([R(-1, 2), 1, 1], [half, 2], [mul(z, hrep('atanh', z)), hrep('log1', z), S.One], [R(-2, 3), neg(div(1, mul(3, z))), R(2, 3)], [
     [half, 0, div(div(z, omz), 2)],
@@ -1187,33 +1196,99 @@ function hyperexpandFunc(func0: HyperFunc, zIn: Expr, ops0: readonly OpPoly[] = 
     const r = replaceHyperSpecial(carryout(buildHypergeometricFormula(func), ops));
     if (!some(r, (n) => n instanceof Hyper)) return add(r, p);
   }
-  const formula = lookupOrigin(func) ?? repeatedPoleFormula(func) ?? buildHypergeometricFormula(func);
+  const formula = lookupOrigin(func) ?? tryLerchphi(func) ?? buildHypergeometricFormula(func);
   ops.push(...devisePlanInternal(func, formula.func, z0));
   const r = add(carryout(formula, ops), p);
   return combinePhases(replaceHyperSpecial(powdenestPolar(r)));
 }
 
-/** A rational series coefficient a^m/(n+a)^m gives a single Lerch transcendent. */
-function repeatedPoleFormula(func: HyperFunc): FormulaData | undefined {
-  const m = func.bq.length;
-  if (!m || func.ap.length !== m + 1) return undefined;
-  const ap = [...func.ap];
-  const unit = ap.findIndex((a) => a.key === S.One.key);
-  if (unit < 0) return undefined;
-  ap.splice(unit, 1);
-  const a = first(ap);
-  const b = add(a, 1);
-  if (ap.some((v) => v.key !== a.key) || func.bq.some((v) => v.key !== b.key)) return undefined;
+/**
+ * A formula for `func` in Lerch transcendents (SymPy try_lerchphi, Roach section 18): the summation
+ * coefficient is a rational function of the index, and its partial fractions give the basis.
+ */
+function tryLerchphi(func: HyperFunc): FormulaData | undefined {
+  const abuckets = buckets(func.ap);
+  const bbuckets = buckets(func.bq);
+  const paired = new Map<string, [Expr[], Expr[]]>();
+  for (const [key, { mod, items }] of abuckets) {
+    const zero = mod.key === S.Zero.key;
+    const bvalue = bbuckets.get(key)?.items;
+    if (bvalue === undefined && !zero) return undefined;
+    // the additional n! of the series coefficient
+    paired.set(key, [[...items], [...(bvalue ?? []), ...(zero ? [S.One] : [])]]);
+    bbuckets.delete(key);
+  }
+  if (bbuckets.size || !paired.has(S.Zero.key)) return undefined;
+  const t = new Dummy('t');
+  let numer: Expr = S.One;
+  let denom: Expr = S.One;
+  for (const [avalue, bvalue] of paired.values()) {
+    if (avalue.length !== bvalue.length) return undefined;
+    avalue.forEach((a, i) => {
+      const b = at(bvalue, i);
+      const k = sub(a, b);
+      if (isPositive(k) === true) {
+        numer = mul(numer, rf(add(b, t), k));
+        denom = mul(denom, rf(b, k));
+      } else {
+        numer = mul(numer, rf(a, neg(k)));
+        denom = mul(denom, rf(add(a, t), neg(k)));
+      }
+    });
+  }
+  // the partial fractions: monomials c*t**n, and terms[a] of c/(t - a)**n
+  const part = apart(div(numer, denom), t);
+  const monomials: [Expr, number][] = [];
+  const terms = new ExprMap<[Expr, number][]>();
+  for (const arg of part instanceof Add ? part.args : [part]) {
+    const [nu, de] = asNumerDenom(arg);
+    if (!de.has(t)) {
+      const [c, n] = asCoeffExponent(nu, t);
+      monomials.push([div(c, de), Number(cast(n, Rational).p)]);
+      continue;
+    }
+    // c/(b*t + a)**n with the pole -a/b
+    let [indep, dep] = asIndependent(de, t, { asAdd: false });
+    let n = 1;
+    if (dep instanceof Pow) {
+      n = Number(cast(dep.exp, Rational).p);
+      dep = dep.base;
+    }
+    const [a0, tmp] = asIndependent(cast(dep, Add), t, { asAdd: true });
+    const b = first(asIndependent(tmp, t, { asAdd: false }));
+    const a = div(a0, b);
+    indep = mul(indep, pow(b, n));
+    const list = terms.get(a) ?? [];
+    terms.set(a, list);
+    list.push([div(nu, indep), n]);
+  }
   const z = new Dummy('z');
-  const B = [S.One, ...ap.map((_, i) => expandFunc(fn('lerchphi', [z, i + 1, a])))];
-  const C = [...ap.map(() => S.Zero), pow(a, m)];
-  // D Phi(z,k,a) = Phi(z,k-1,a) - a Phi(z,k,a), and Phi(z,0,a) = 1/(1-z).
-  const M = B.map((_, i) => B.map((__, j) => {
-    if (i === 0) return S.Zero;
-    if (i === j) return neg(a);
-    if (j === i - 1) return i === 1 ? div(1, sub(1, z)) : S.One;
-    return S.Zero;
-  }));
+  monomials.sort((u, v) => u[1] - v[1]);
+  const mon: Expr[] = [div(1, sub(1, z))];
+  const top = monomials.length ? at(monomials, -1)[1] : 0;
+  for (let k = 0; k < top; k++) mon.push(mul(z, diff(at(mon, k), z)));
+  const phi = (k: number, a: Expr): Expr => fn('lerchphi', [z, k, a]);
+  const coeffs = new ExprMap<Expr[]>();
+  const addCoeff = (b: Expr, c: Expr): void => {
+    const list = coeffs.get(b) ?? [];
+    coeffs.set(b, list);
+    list.push(c);
+  };
+  for (const [a, n] of monomials) addCoeff(S.One, mul(a, at(mon, n)));
+  const deriv = new ExprMap<[Expr, Expr][]>();
+  for (const [a, l] of terms) {
+    for (const [c, k] of l) addCoeff(phi(k, a), c);
+    const kmax = Math.max(...l.map((x) => x[1]));
+    for (let k = 2; k <= kmax; k++) deriv.set(phi(k, a), [[neg(a), phi(k, a)], [S.One, phi(k - 1, a)]]);
+    deriv.set(phi(1, a), [[neg(a), phi(1, a)], [div(1, sub(1, z)), S.One]]);
+  }
+  const keys = [S.One, ...[...deriv].map(([b]) => b)];
+  const index = (b: Expr): number => keys.findIndex((x) => x.key === b.key);
+  const B = keys.map((b) => expandFunc(b));
+  const C: Expr[] = keys.map(() => S.Zero);
+  for (const [b, c] of coeffs) C[index(b)] = sum(c);
+  const M: Expr[][] = keys.map(() => keys.map(() => S.Zero));
+  for (const [b, l] of deriv) for (const [c, b2] of l) at(M, index(b))[index(b2)] = c;
   return { func, z, symbols: [], B, C, M };
 }
 

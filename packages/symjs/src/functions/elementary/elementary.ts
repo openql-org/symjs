@@ -305,6 +305,8 @@ const evalTanh: Evaluator = (x) => {
 
 /** Does e contain a function call (an angle that did not evaluate to a multiple of pi)? */
 const hasFn = (e: Expr): boolean => e instanceof Fn || e.args.some(hasFn);
+/** A polar number (exp_polar, polar_lift) among the subexpressions: its Abs and arg do not reduce it. */
+const hasPolar = (e: Expr): boolean => (e instanceof Fn && (e.name === 'exp_polar' || e.name === 'polar_lift')) || e.args.some(hasPolar);
 
 const evalLog: Evaluator = (x, ...more) => {
   // log(x, base) written as a call with two arguments (parsed SymPy source)
@@ -347,7 +349,7 @@ const evalLog: Evaluator = (x, ...more) => {
     if (isNegative(coefficient) === true) return add(log(neg(coefficient)), mul(S.NegHalf, S.I, S.Pi));
   }
   // a + b*I whose argument is a rational multiple of pi
-  if (x instanceof Add && x.freeSymbols().size === 0 && !isReal(x) && !x.args.some((a) => a instanceof Float)) {
+  if (x instanceof Add && x.freeSymbols().size === 0 && !isReal(x) && !x.args.some((a) => a instanceof Float) && !hasPolar(x)) {
     const t = arg(x);
     if (!hasFn(t)) return add(log(abs(x)), mul(S.I, t));
   }

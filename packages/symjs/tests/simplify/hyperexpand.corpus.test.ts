@@ -125,11 +125,11 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-3, 2)], [rational(-1, 2), rational(1, 2)], z, [], new Add([Float.fromPrec({ man: 6548488053058525n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 10553861056369n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_roach:89", () => {
+  it("test_roach:89", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-3, 2), rational(-1, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 5138242032879201n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 144004964815285n, exp: -48n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_roach_fail:96", () => {
+  it("test_roach_fail:96", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(1, 2), rational(1)], [rational(3, 2), rational(5, 2)], z, [], new Add([Float.fromPrec({ man: 5086628317440181n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 101553661908743n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8312,131 +8312,131 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([], [rational(2), rational(3, 2), rational(3, 2)], z, [], new Add([Float.fromPrec({ man: 3021897258910695n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -62729028153357n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941", () => {
+  it("test_prudnikov_2F1:941", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(1, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 400316787206647n, exp: -47n }, 53), new Mul([Float.fromPrec({ man: 1161723352960525n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (2)", () => {
+  it("test_prudnikov_2F1:941 (2)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(1, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 5450642634726703n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -2171484867091757n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (3)", () => {
+  it("test_prudnikov_2F1:941 (3)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(1, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 2827443974845153n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -428138583153969n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (4)", () => {
+  it("test_prudnikov_2F1:941 (4)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(1, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 6268557144125757n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -885800733539461n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (5)", () => {
+  it("test_prudnikov_2F1:941 (5)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(3, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 174275017497929n, exp: -46n }, 53), new Mul([Float.fromPrec({ man: 751038643638141n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (6)", () => {
+  it("test_prudnikov_2F1:941 (6)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(3, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 6548488053058525n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 10553861056369n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (7)", () => {
+  it("test_prudnikov_2F1:941 (7)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(3, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 5138242032879201n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 144004964815285n, exp: -48n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (8)", () => {
+  it("test_prudnikov_2F1:941 (8)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(3, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 2948021409436371n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -2247239096142829n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (9)", () => {
+  it("test_prudnikov_2F1:941 (9)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(5, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 6552166077060631n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1087136244991531n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (10)", () => {
+  it("test_prudnikov_2F1:941 (10)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(5, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 6328046648432193n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 905597212270403n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (11)", () => {
+  it("test_prudnikov_2F1:941 (11)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(5, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 2600994933089351n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 1035070175822225n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (12)", () => {
+  it("test_prudnikov_2F1:941 (12)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(5, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 6527603516749991n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 207147491804135n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (13)", () => {
+  it("test_prudnikov_2F1:941 (13)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(7, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 5566770506059763n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -1798281890552797n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (14)", () => {
+  it("test_prudnikov_2F1:941 (14)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(7, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 1370316921388177n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 499390532281747n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (15)", () => {
+  it("test_prudnikov_2F1:941 (15)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(7, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 6559517746944167n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1050704132010545n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (16)", () => {
+  it("test_prudnikov_2F1:941 (16)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(7, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 2788865076668973n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 1645209654587101n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (17)", () => {
+  it("test_prudnikov_2F1:941 (17)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(1, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 2545088081688775n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 2747446416146959n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (18)", () => {
+  it("test_prudnikov_2F1:941 (18)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(1, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 5739160617516701n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -547140404514731n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (19)", () => {
+  it("test_prudnikov_2F1:941 (19)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(1, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 765528813265415n, exp: -48n }, 53), new Mul([Float.fromPrec({ man: -227829128768725n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (20)", () => {
+  it("test_prudnikov_2F1:941 (20)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(1, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 1590246348308025n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 1514589388817839n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (21)", () => {
+  it("test_prudnikov_2F1:941 (21)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(3, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 2253086513844901n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -57845436387375n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (22)", () => {
+  it("test_prudnikov_2F1:941 (22)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(3, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 807158424447243n, exp: -48n }, 53), new Mul([Float.fromPrec({ man: -2306645758849499n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (23)", () => {
+  it("test_prudnikov_2F1:941 (23)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(3, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 5235894750814699n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 3336908205752051n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (24)", () => {
+  it("test_prudnikov_2F1:941 (24)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(3, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 4933844468416961n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 76010336575691n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (25)", () => {
+  it("test_prudnikov_2F1:941 (25)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(5, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 5040914930968581n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1052807048493699n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (26)", () => {
+  it("test_prudnikov_2F1:941 (26)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(5, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 1578049751662681n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: -468648437389385n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (27)", () => {
+  it("test_prudnikov_2F1:941 (27)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(5, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 1171186876649713n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: -1620804030687519n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (28)", () => {
+  it("test_prudnikov_2F1:941 (28)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(5, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 2823690135780745n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 487327562375411n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (29)", () => {
+  it("test_prudnikov_2F1:941 (29)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(7, 2)], [rational(1)], z, [], new Add([Float.fromPrec({ man: 2374588032259535n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 115443575194859n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (30)", () => {
+  it("test_prudnikov_2F1:941 (30)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(7, 2)], [rational(2)], z, [], new Add([Float.fromPrec({ man: 761829309808243n, exp: -48n }, 53), new Mul([Float.fromPrec({ man: 106827435290403n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (31)", () => {
+  it("test_prudnikov_2F1:941 (31)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(7, 2)], [rational(3)], z, [], new Add([Float.fromPrec({ man: 6337615958382735n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 362842474681381n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_2F1:941 (32)", () => {
+  it("test_prudnikov_2F1:941 (32)", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 2), rational(7, 2)], [rational(4)], z, [], new Add([Float.fromPrec({ man: 6673971085616961n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 464706755636875n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8452,7 +8452,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 6), rational(1)], [rational(7, 6)], z, [], new Add([Float.fromPrec({ man: 2593299583721695n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -105397948558785n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:975", () => {
+  it("test_prudnikov_fail_2F1:975", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 6), rational(1)], [rational(13, 6)], z, [], new Add([Float.fromPrec({ man: 6548488053058525n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 10553861056369n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8460,7 +8460,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 5), rational(1)], [rational(6, 5)], z, [], new Add([Float.fromPrec({ man: 5138242032879201n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 144004964815285n, exp: -48n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:977", () => {
+  it("test_prudnikov_fail_2F1:977", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 5), rational(1)], [rational(11, 5)], z, [], new Add([Float.fromPrec({ man: 5067689760177413n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 922666542847511n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8468,7 +8468,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 4), rational(1)], [rational(5, 4)], z, [], new Add([Float.fromPrec({ man: 6716635779204651n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 698547114219073n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:979", () => {
+  it("test_prudnikov_fail_2F1:979", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 4), rational(1)], [rational(9, 4)], z, [], new Add([Float.fromPrec({ man: 2600994933089351n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 1035070175822225n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8476,7 +8476,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 3), rational(1)], [rational(4, 3)], z, [], new Add([Float.fromPrec({ man: 6527603516749991n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 207147491804135n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:981", () => {
+  it("test_prudnikov_fail_2F1:981", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 3), rational(1)], [rational(7, 3)], z, [], new Add([Float.fromPrec({ man: 2365179294468361n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -592927394641647n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8488,7 +8488,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(2, 5), rational(1)], [rational(7, 5)], z, [], new Add([Float.fromPrec({ man: 6680203666223665n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -25884690437587n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:984", () => {
+  it("test_prudnikov_fail_2F1:984", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(2, 5), rational(1)], [rational(12, 5)], z, [], new Add([Float.fromPrec({ man: 2545088081688775n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: 2747446416146959n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8496,7 +8496,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(3, 5), rational(1)], [rational(8, 5)], z, [], new Add([Float.fromPrec({ man: 5739160617516701n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: -547140404514731n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:986", () => {
+  it("test_prudnikov_fail_2F1:986", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(3, 5), rational(1)], [rational(13, 5)], z, [], new Add([Float.fromPrec({ man: 5401670405444395n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 2925943436075919n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8508,7 +8508,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(3, 4), rational(1)], [rational(7, 4)], z, [], new Add([Float.fromPrec({ man: 1403759543779069n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 103470982670603n, exp: -47n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:989", () => {
+  it("test_prudnikov_fail_2F1:989", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(3, 4), rational(1)], [rational(11, 4)], z, [], new Add([Float.fromPrec({ man: 4933844468416961n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 76010336575691n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8516,7 +8516,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(2, 3), rational(1)], [rational(5, 3)], z, [], new Add([Float.fromPrec({ man: 5040914930968581n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1052807048493699n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:991", () => {
+  it("test_prudnikov_fail_2F1:991", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(2, 3), rational(1)], [rational(8, 3)], z, [], new Add([Float.fromPrec({ man: 2756168712432887n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -1889504055228535n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8524,7 +8524,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(4, 5), rational(1)], [rational(9, 5)], z, [], new Add([Float.fromPrec({ man: 653037315817655n, exp: -48n }, 53), new Mul([Float.fromPrec({ man: 35761474696739n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:993", () => {
+  it("test_prudnikov_fail_2F1:993", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(4, 5), rational(1)], [rational(14, 5)], z, [], new Add([Float.fromPrec({ man: 5744943109407979n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1860539777011297n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8532,7 +8532,7 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(5, 6), rational(1)], [rational(11, 6)], z, [], new Add([Float.fromPrec({ man: 5736326969503523n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 2832465696678459n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_2F1:995", () => {
+  it("test_prudnikov_fail_2F1:995", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(5, 6), rational(1)], [rational(17, 6)], z, [], new Add([Float.fromPrec({ man: 6673971085616961n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 464706755636875n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
@@ -8540,31 +8540,31 @@ describe("sympy/simplify/tests/test_hyperexpand.py", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(7, 8), rational(1)], [rational(15, 8)], z, [], new Add([Float.fromPrec({ man: 728349452874877n, exp: -48n }, 53), new Mul([Float.fromPrec({ man: -495494801533747n, exp: -52n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1010", () => {
+  it("test_prudnikov_fail_3F2:1010", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(-1, 2), rational(1, 2), rational(1)], [rational(3, 2), rational(3, 2)], z, [], new Add([Float.fromPrec({ man: 3105180605346691n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -178856899486417n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1014", () => {
+  it("test_prudnikov_fail_3F2:1014", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 8), rational(3, 8), rational(1)], [rational(9, 8), rational(11, 8)], z, [], new Add([Float.fromPrec({ man: 2827443974845153n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -428138583153969n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1015", () => {
+  it("test_prudnikov_fail_3F2:1015", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 8), rational(5, 8), rational(1)], [rational(9, 8), rational(13, 8)], z, [], new Add([Float.fromPrec({ man: 2593299583721695n, exp: -50n }, 53), new Mul([Float.fromPrec({ man: -105397948558785n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1016", () => {
+  it("test_prudnikov_fail_3F2:1016", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 8), rational(7, 8), rational(1)], [rational(9, 8), rational(15, 8)], z, [], new Add([Float.fromPrec({ man: 1551379848368565n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 533086569319243n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1017", () => {
+  it("test_prudnikov_fail_3F2:1017", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 6), rational(1, 3), rational(1)], [rational(7, 6), rational(4, 3)], z, [], new Add([Float.fromPrec({ man: 6552166077060631n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 1087136244991531n, exp: -50n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1018", () => {
+  it("test_prudnikov_fail_3F2:1018", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 6), rational(2, 3), rational(1)], [rational(7, 6), rational(5, 3)], z, [], new Add([Float.fromPrec({ man: 6527603516749991n, exp: -51n }, 53), new Mul([Float.fromPrec({ man: 207147491804135n, exp: -49n }, 53), I])]), 0.000001))).toBe('True');
   });
-  it.fails("test_prudnikov_fail_3F2:1019", () => {
+  it("test_prudnikov_fail_3F2:1019", () => {
     const z = new Sym('z');
     expect(sympyStr(hyperexpandNumerically([rational(1, 6), rational(2, 3), rational(1)], [rational(5, 3), rational(13, 6)], z, [], new Add([Float.fromPrec({ man: 1370316921388177n, exp: -49n }, 53), new Mul([Float.fromPrec({ man: 499390532281747n, exp: -51n }, 53), I])]), 0.000001))).toBe('True');
   });

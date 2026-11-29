@@ -86,8 +86,8 @@ export { Relational, isEq, isNeq, isGe, isLe, isGt, isLt, reversed, reversedSign
 export { disambiguate, uniquelyNamedSymbol } from './core/symbol';
 export type { UniqueSymbolOptions } from './core/symbol';
 export { unchanged } from './core/expr';
-export { isTrue, isFalse, isUnknown, truthNot, truthAnd, truthOr, fuzzyBool, fuzzyAnd, fuzzyOr, fuzzyNot, fuzzyXor, fuzzyNand, NoMatch, NoMatchResult, isNoMatch, Unsolved, UnsolvedResult, isUnsolved } from './core/truth';
-export type { Truth, FuzzyLike } from './core/truth';
+export { isTrue, isFalse, isUnknown, truthNot, truthAnd, truthOr, fuzzyBool, fuzzyAnd, fuzzyOr, fuzzyNot, fuzzyXor, fuzzyNand, Logic, LogicAnd, LogicOr, LogicNot, NoMatch, NoMatchResult, isNoMatch, Unsolved, UnsolvedResult, isUnsolved } from './core/truth';
+export type { Truth, FuzzyLike, LogicTerm } from './core/truth';
 export { classKey } from './printing/sortkey';
 export { expand_power_base as separate } from './simplify/expand';
 export { Q, ask, refine, AppliedPredicate, Predicate, AskHandler, registerHandler, removeHandler, AssumptionsContext, globalAssumptions, assuming } from './core/refine';
