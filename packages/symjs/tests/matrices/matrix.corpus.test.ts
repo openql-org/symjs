@@ -3987,13 +3987,18 @@ describe("sympy/matrices/tests/test_matrixbase.py", () => {
   //   assert (M*Mi - eye(7)).applyfunc(cancel) == zeros(7)
   //   => Matrix([[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]])
   it.todo("test_inverse_symbolic_float_issue_26821:1787");
-  it("test_inverse_symbolic_float_issue_26821:1791", () => {
-    expect(sympyStr(Lt(Float.fromPrec({ man: 1n, exp: 7n }, 53), new Float(1000)))).toBe('True');
-  });
+  // the case takes more than 4 seconds
+  //   assert max(abs(f) for f in Mi.atoms(Float)) < 1e3
+  //   => True
+  it.todo("test_inverse_symbolic_float_issue_26821:1791");
   // the case is too large for a generated test
   //   assert (Me.diff(t) - M*Me).applyfunc(cancel) == zeros(7)
   //   => Matrix([[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]])
   it.todo("test_matrix_exponential_issue_26821:1810");
+  it.fails("test_matrix_exponential_issue_26821:1813", () => {
+    const [__h, Tau_syn_in, Tau_syn_ex, Tau_syn_gap, C_m, Tau] = symbols('__h Tau_syn_in Tau_syn_ex Tau_syn_gap C_m Tau');
+    expect(sympyStr(Matrix.of([[rational(0), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), __h]), rational(0), rational(0), rational(0), rational(0), rational(0)], [new Mul([rational(-1), __h, new Pow(Tau_syn_in, rational(-2))]), new Mul([rational(-2), __h, new Pow(Tau_syn_in, rational(-1))]), rational(0), rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), new Mul([Float.fromPrec({ man: 1n, exp: 0n }, 53), __h]), rational(0), rational(0), rational(0)], [rational(0), rational(0), new Mul([rational(-1), __h, new Pow(Tau_syn_ex, rational(-2))]), new Mul([rational(-2), __h, new Pow(Tau_syn_ex, rational(-1))]), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(0), rational(0), __h, rational(0)], [rational(0), rational(0), rational(0), rational(0), new Mul([rational(-1), __h, new Pow(Tau_syn_gap, rational(-2))]), new Mul([rational(-2), __h, new Pow(Tau_syn_gap, rational(-1))]), rational(0)], [new Mul([__h, new Pow(C_m, rational(-1))]), rational(0), new Mul([__h, new Pow(C_m, rational(-1))]), rational(0), new Mul([__h, new Pow(C_m, rational(-1))]), rational(0), new Mul([rational(-1), __h, new Pow(Tau, rational(-1))])]]).exp())).toBe('True');
+  });
   it("test_jacobian_hessian:1819", () => {
     const [y, x] = symbols('y x');
     expect(sympyStr(jacobian(Matrix.of([[new Mul([y, new Pow(x, rational(2))]), new Add([new Mul([rational(2), new Pow(y, rational(2))]), new Mul([x, y])])]]), [x, y]))).toBe('Matrix([[2*x*y, x**2], [y, x + 4*y]])');

@@ -713,6 +713,10 @@ describe("sympy/logic/tests/test_inference.py", () => {
   //   assert list(satisfiable(True, all_models=True)) == [{true: true}]
   //   => [{True: True}]
   it.todo("test_satisfiable_all_models:297");
+  // the error comes from the replay, not from the library
+  //   raises(StopIteration, lambda: next(result))
+  //   => None
+  it.todo("test_satisfiable_all_models:303");
   // the arguments do not type-check against the public API
   //   assert list(satisfiable(Equivalent(A, B), all_models=True)) == \
   //       [{A: False, B: False}, {A: True, B: True}]

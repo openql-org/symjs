@@ -353,6 +353,14 @@ describe("sympy/utilities/tests/test_iterables.py", () => {
   //   assert list(iproduct([1,2,3])) == [(1,),(2,),(3,)]
   //   => [(1,), (2,), (3,)]
   it.todo("test_iproduct:82");
+  // an error for a passing case
+  //   assert iterable(iproduct(S.Integers)) is True
+  //   => True
+  it.todo("test_iproduct:87");
+  // an error for a passing case
+  //   assert iterable(iproduct(S.Integers, S.Integers)) is True
+  //   => True
+  it.todo("test_iproduct:88");
   it("test_group:102", () => {
     expect(sympyStr([])).toBe('[]');
   });

@@ -204,6 +204,8 @@
  "sympy.polys.matrices.tests.test_inverse:test_dense_ddm_iinv:140 #fc6494cbfe10148c61b4",
  "sympy.polys.matrices.tests.test_sdm:test_SDM_applyfunc:336 #f46fdaa6122f8a140551",
  "sympy.polys.matrices.tests.test_xxm:test_XXM_applyfunc:751 #e0a61204db707f06701a",
+ "sympy.polys.numberfields.tests.test_modules:test_ModuleElement_compatibility:549 #644c42a5396ca80e668f",
+ "sympy.polys.numberfields.tests.test_modules:test_ModuleElement_compatibility:549 #da7004df0d9851bfe88e",
  "sympy.polys.numberfields.tests.test_utilities:test_AlgIntPowers_02:38 #6345c1f206fb0348aa26",
  "sympy.polys.numberfields.tests.test_utilities:test_AlgIntPowers_02:38 #83fecc7f6c637bc835d0",
  "sympy.polys.numberfields.tests.test_utilities:test_AlgIntPowers_02:38 #87c34911b281a8dce04f",

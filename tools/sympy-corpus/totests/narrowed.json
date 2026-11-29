@@ -2397,6 +2397,7 @@
   "sympy.solvers.tests.test_solveset:test_linsolve:1714 #de49b9654b04ac3907b6",
   "sympy.solvers.tests.test_solveset:test_linsolve:1717 #652fe349959fe9c3778f",
   "sympy.solvers.tests.test_solveset:test_linsolve:1720 #14d854740a056e24ad8d",
+  "sympy.solvers.tests.test_solveset:test_linsolve:1724 #c771f54346d4d7e81383",
   "sympy.solvers.tests.test_solveset:test_linsolve:1735 #6181304fb1918577b1fd",
   "sympy.solvers.tests.test_solveset:test_linsolve:1746 #816ea0c519da0bb08fbc",
   "sympy.solvers.tests.test_solveset:test_linsolve:1747 #5aad25026a9b9deced89",

@@ -888,6 +888,10 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //   assert isinstance(a, NonElementaryIntegral)
   //   => True
   it.todo("test_xtothex:721");
+  it("test_DifferentialExtension_equality:726", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new DifferentialExtension(fn('log', [x], { evaluate: false }), x))).toBe('DifferentialExtension({fa=Poly(t0, t0, domain=\'ZZ\'), fd=Poly(1, t0, domain=\'ZZ\'), D=[Poly(1, x, domain=\'ZZ\'), Poly(1/x, t0, domain=\'ZZ(x)\')]})');
+  });
   // the printed result differs (DifferentialExtension({fa=Poly(t1 + t0**)
   //   assert repr(DE) == ("DifferentialExtension(dict([('f', exp(2*x**2) + log(exp(x**2) + 1)), "
   //           "('x', x), ('T', [x, t0, t1]), ('D', [Poly(1, x, domain='ZZ'), Poly(2*x*t0, t0, domain='ZZ[x]'), "

@@ -44,6 +44,10 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_FiniteExtension:20", () => {
+    const x = new Sym('x');
+    expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), [x], { domain: 'ZZ', pure: false })).generator.parent())).toBe('ZZ[x]/(x**2 + 1)');
+  });
   it("test_FiniteExtension:22", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(x, [])).mul(new FiniteExtension(Poly.from(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(x, []))))).toBe('-1');

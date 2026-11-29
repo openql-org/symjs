@@ -155,6 +155,10 @@ describe("sympy/solvers/tests/test_simplex.py", () => {
     const [x1, x4, x3, x2] = symbols('x1 x4 x3 x2');
     expect(sympyStr(lpmax(new Add([x1, new Mul([rational(-1), x4]), new Mul([rational(-3), x3]), new Mul([rational(-2), x2])]), [Relational(new Add([x1, new Mul([rational(-1), x2]), new Mul([rational(-1), x4]), new Mul([rational(-2), x3])]), rational(4), '<=', { evaluate: false }), Relational(new Add([x3, new Mul([rational(-4), x4]), new Mul([rational(2), x1])]), rational(2), '<=', { evaluate: false }), Relational(new Add([x2, x4, new Mul([rational(-2), x1])]), rational(1), '<=', { evaluate: false }), Relational(x1, rational(0), '>=', { evaluate: false }), Relational(x2, rational(0), '>=', { evaluate: false }), Relational(x3, rational(0), '>=', { evaluate: false }), Relational(x4, rational(0), '>=', { evaluate: false })]), 't')).toBe('(4, {x1: 7, x2: 0, x3: 0, x4: 3})');
   });
+  it("test_lp:72", () => {
+    const [x1, x4, x3, x2] = symbols('x1 x4 x3 x2');
+    expect(sympyStr(lpmax(new Add([x1, new Mul([rational(-1), x4]), new Mul([rational(-3), x3]), new Mul([rational(-2), x2])]), [Relational(new Add([x1, new Mul([rational(-1), x2]), new Mul([rational(-1), x4]), new Mul([rational(-2), x3])]), rational(4), '<=', { evaluate: false }), Relational(new Add([x3, new Mul([rational(-4), x4]), new Mul([rational(2), x1])]), rational(2), '<=', { evaluate: false }), Relational(new Add([x2, x4, new Mul([rational(-2), x1])]), rational(1), '<=', { evaluate: false }), Relational(x1, rational(0), '>=', { evaluate: false }), Relational(x2, rational(0), '>=', { evaluate: false }), Relational(x3, rational(0), '>=', { evaluate: false }), Relational(x4, rational(0), '>=', { evaluate: false })]), 't')).toBe('(4, {x1: 7, x2: 0, x3: 0, x4: 3})');
+  });
   it("test_lp:81", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(subs(new Add([new Mul([rational(-1), x]), new Mul([rational(-1), y]), new Mul([rational(-5), z])]), new Map<Sym, Rational>([[x, rational(0)], [y, rational(4)], [z, rational(0)]])))).toBe('-4');

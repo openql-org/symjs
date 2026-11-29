@@ -478,6 +478,22 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const theta = new Sym('theta', { real: true });
     expect(sympyStr(new ImageSet(Tuple(r, theta), Tuple(new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])), ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), pi, false, false))).isIterable)).toBe('False');
   });
+  // a value without provenance ([object Object] Rational)
+  //   assert (next(i), next(i), next(i), next(i)) == (0, 2, 4, 6)
+  //   => 0
+  it.todo("test_ImageSet_iterator_not_injective:188");
+  // a value without provenance ([object Object] Rational)
+  //   assert (next(i), next(i), next(i), next(i)) == (0, 2, 4, 6)
+  //   => 2
+  it.todo("test_ImageSet_iterator_not_injective:188 (2)");
+  // a value without provenance ([object Object] Rational)
+  //   assert (next(i), next(i), next(i), next(i)) == (0, 2, 4, 6)
+  //   => 4
+  it.todo("test_ImageSet_iterator_not_injective:188 (3)");
+  // a value without provenance ([object Object] Rational)
+  //   assert (next(i), next(i), next(i), next(i)) == (0, 2, 4, 6)
+  //   => 6
+  it.todo("test_ImageSet_iterator_not_injective:188 (4)");
   it("test_inf_Range_len:193", () => {
     expect(sympyStr(oo)).toBe('oo');
   });

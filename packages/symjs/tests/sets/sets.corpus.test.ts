@@ -4296,6 +4296,10 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_DisjointUnion_iter:1630", () => {
     expect(sympyStr(rational(0).equals(0))).toBe('True');
   });
+  // next() of iter(S): DisjointUnionNode has no iteration
+  //   raises(StopIteration, lambda: next(it))
+  //   => None
+  it.todo("test_DisjointUnion_iter:1632");
   it("test_DisjointUnion_len:1637", () => {
     const [x, y, z] = symbols('x y z');
     expect(pyLen(DisjointUnion(finiteSet(rational(3), rational(5), rational(7), rational(9)), finiteSet(x, y, z)))).toBe(7);

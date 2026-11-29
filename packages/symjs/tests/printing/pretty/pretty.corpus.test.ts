@@ -1945,6 +1945,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_EulerGamma:1147 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.EulerGamma, {}))).toBe('EulerGamma');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_EulerGamma:1148", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -1957,6 +1965,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(S.GoldenRatio, { useUnicode: false, wrapLine: false }))).toBe('GoldenRatio');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
+  it("test_GoldenRatio:1152 (2)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(sstr(S.GoldenRatio, {}))).toBe('GoldenRatio');
     } finally {
       pprintUseUnicode(unicode);
     }

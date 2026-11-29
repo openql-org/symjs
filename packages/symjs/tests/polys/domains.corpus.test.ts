@@ -10434,6 +10434,10 @@ describe("sympy/polys/domains/tests/test_domains.py", () => {
       pprintUseUnicode(unicode);
     }
   });
+  it("test_AlgebraicField_alias:1372", () => {
+    const alpha = new Sym('alpha');
+    expect(sympyStr(new AlgebraicField(QQ, new AlgebraicNumber(alpha, [1, 0], { minpoly: Poly.from(new Add([rational(-2), new Pow(new Dummy('x', {}, 1000000), rational(2))]), [new Dummy('x', {}, 1000000)], { domain: 'QQ', pure: true }), alias: 'alpha' })).toAlgNum(new ANP([new PythonMPQ(1n, 1n), new PythonMPQ(2n, 1n), new PythonMPQ(3n, 1n)], [new PythonMPQ(1n, 1n), new PythonMPQ(0n, 1n), new PythonMPQ(-2n, 1n)], QQ)).alias)).toBe('alpha');
+  });
   it("test_exsqrt:1376", () => {
     expect(sympyStr(ZZ.isSquare(rational(4)))).toBe('True');
   });

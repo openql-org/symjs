@@ -56,33 +56,33 @@ Fails: translated, the result differs. Todo: not translated yet.
 | codegen | 97.18% | 91.55% | 65 | 4 | 0 | 2 | 0 |
 | combinatorics | 91.14% | 91.14% | 2632 | 0 | 4 | 252 | 0 |
 | concrete | 93.72% | 88.26% | 970 | 60 | 41 | 28 | 0 |
-| core | 92.68% | 91.75% | 21077 | 214 | 321 | 1360 | 0 |
-| crypto | 99.84% | 99.84% | 5062 | 0 | 0 | 8 | 0 |
+| core | 89.46% | 87.86% | 11731 | 214 | 321 | 1086 | 0 |
+| crypto | 99.70% | 99.70% | 2674 | 0 | 0 | 8 | 0 |
 | diffgeom | 91.93% | 89.24% | 199 | 6 | 0 | 18 | 0 |
 | discrete | 100.00% | 99.62% | 261 | 1 | 0 | 0 | 0 |
 | functions | 78.44% | 66.35% | 9703 | 1769 | 129 | 3024 | 0 |
-| geometry | 93.97% | 93.50% | 1381 | 7 | 14 | 75 | 0 |
+| geometry | 93.72% | 93.25% | 1381 | 7 | 14 | 79 | 0 |
 | holonomic | 95.26% | 95.26% | 181 | 0 | 0 | 9 | 0 |
-| integrals | 82.49% | 77.83% | 1836 | 110 | 76 | 337 | 0 |
+| integrals | 82.46% | 77.80% | 1836 | 110 | 76 | 338 | 0 |
 | liealgebras | 94.74% | 93.68% | 89 | 1 | 0 | 5 | 0 |
-| logic | 98.97% | 98.96% | 15170 | 2 | 45 | 113 | 0 |
-| matrices | 91.83% | 91.38% | 5324 | 26 | 28 | 448 | 0 |
-| ntheory | 99.33% | 99.33% | 130471 | 0 | 783 | 102 | 0 |
-| parsing | 70.22% | 69.76% | 745 | 5 | 6 | 312 | 0 |
+| logic | 97.03% | 96.98% | 3820 | 2 | 3 | 114 | 0 |
+| matrices | 91.80% | 91.35% | 5324 | 26 | 29 | 449 | 0 |
+| ntheory | 90.73% | 90.73% | 18440 | 0 | 783 | 1102 | 0 |
+| parsing | 69.66% | 69.22% | 785 | 5 | 6 | 338 | 0 |
 | plotting | 39.49% | 39.30% | 402 | 2 | 26 | 593 | 0 |
-| polys | 89.60% | 88.99% | 13456 | 92 | 100 | 1472 | 0 |
-| printing | 89.76% | 89.74% | 3682 | 1 | 27 | 393 | 0 |
+| polys | 89.58% | 88.97% | 13462 | 92 | 100 | 1477 | 0 |
+| printing | 89.77% | 89.74% | 3684 | 1 | 27 | 393 | 0 |
 | series | 94.01% | 92.85% | 1845 | 23 | 21 | 98 | 0 |
-| sets | 95.13% | 94.95% | 2162 | 4 | 42 | 69 | 0 |
+| sets | 94.92% | 94.74% | 2162 | 4 | 42 | 74 | 0 |
 | simplify | 43.50% | 42.47% | 1601 | 39 | 19 | 2111 | 0 |
-| solvers | 85.39% | 83.71% | 4876 | 98 | 265 | 586 | 0 |
+| solvers | 85.40% | 83.71% | 4878 | 98 | 265 | 586 | 0 |
 | stats | 95.58% | 94.33% | 2113 | 28 | 3 | 96 | 0 |
 | strategies | 90.00% | 90.00% | 9 | 0 | 0 | 1 | 0 |
 | tensor | 88.58% | 88.50% | 2247 | 2 | 51 | 239 | 0 |
 | unify | 76.92% | 76.92% | 30 | 0 | 1 | 8 | 0 |
-| utilities | 70.84% | 69.25% | 653 | 15 | 63 | 212 | 0 |
+| utilities | 70.69% | 69.10% | 653 | 15 | 63 | 214 | 0 |
 | vector | 87.68% | 87.68% | 676 | 0 | 4 | 91 | 0 |
-| **all** | **94.29%** | **93.28%** | 232203 | 2512 | 2093 | 12122 | 0 |
+| **all** | **86.96%** | **84.77%** | 97138 | 2512 | 2052 | 12893 | 0 |
 
 ## Unit-test extraction by source site
 
@@ -91,26 +91,25 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Sites | Count |
 | --- | ---: |
 | in the test source | 63763 |
-| with extracted cases | 59617 |
-| to extract | 22 |
+| with extracted cases | 59638 |
+| to extract | 0 |
 | waiting for a symjs API | 121 |
-| out of scope | 4003 |
-| partly omitted | 1753 |
+| out of scope | 4004 |
+| partly omitted | 1767 |
 | unrecorded | 0 |
 
 | Omission reason | To extract | Waiting for a symjs API | Out of scope | Partly omitted |
 | --- | ---: | ---: | ---: | ---: |
-| stateful-iterator-input | 11 | 0 | 72 | 3 |
-| unsupported-assertion | 6 | 5 | 16 | 5 |
-| non-call-expression | 3 | 0 | 313 | 27 |
-| python-runtime-api | 1 | 9 | 409 | 33 |
-| deprecated-api | 1 | 0 | 4 | 0 |
-| not-exported-api | 0 | 93 | 745 | 78 |
+| not-exported-api | 0 | 93 | 744 | 74 |
 | unserializable-input | 0 | 11 | 663 | 3 |
+| python-runtime-api | 0 | 9 | 409 | 33 |
+| unsupported-assertion | 0 | 5 | 16 | 3 |
 | optional-dependency | 0 | 3 | 385 | 0 |
 | private-api | 0 | 0 | 766 | 8 |
+| non-call-expression | 0 | 0 | 313 | 29 |
 | not-executed | 0 | 0 | 87 | 257 |
 | marked-xfail | 0 | 0 | 86 | 0 |
+| stateful-iterator-input | 0 | 0 | 73 | 3 |
 | reference-exception | 0 | 0 | 53 | 1 |
 | test-utility | 0 | 0 | 51 | 1 |
 | reference-assertion-failed | 0 | 0 | 39 | 2 |
@@ -133,6 +132,7 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | reference-did-not-raise | 0 | 0 | 5 | 0 |
 | test-exception:AttributeError | 0 | 0 | 5 | 0 |
 | test-timeout | 0 | 0 | 5 | 0 |
+| deprecated-api | 0 | 0 | 4 | 0 |
 | Python test class sympy.core.tests.test_relational.test_is_ge_le.<locals>.PowTest requires Python method execution | 0 | 0 | 4 | 0 |
 | Python test class sympy.utilities.tests.test_decorator.deprecated.<locals>.deprecated_decorator.<locals>.wrapper requires Python method execution | 0 | 0 | 4 | 0 |
 | test-exception:NotImplementedError | 0 | 0 | 4 | 0 |
@@ -193,12 +193,14 @@ A site is a line of SymPy's test source with assertions (65828 assertions on 637
 | Python test class sympy.utilities.tests.test_iterables.test_iterable.<locals>.Test6 requires Python method execution | 0 | 0 | 1 | 0 |
 | Python test class sympy.utilities.tests.test_lambdify.test_lambdify_Derivative_custom_printer.<locals>.MyPrinter requires Python method execution | 0 | 0 | 1 | 0 |
 | test-exception:RecursionError | 0 | 0 | 1 | 0 |
-| duplicate | 0 | 0 | 0 | 1347 |
+| duplicate | 0 | 0 | 0 | 1346 |
+| case-limit | 0 | 0 | 0 | 19 |
 | Python test class sympy.combinatorics.tests.test_permutations.test_Permutation_subclassing.<locals>.CustomPermutation requires Python method execution | 0 | 0 | 0 | 7 |
+| completed | 0 | 0 | 0 | 2 |
 
 | Out-of-scope group | Sites | Why |
 | --- | ---: | --- |
-| Python builtins and protocols | 1242 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
+| Python builtins and protocols | 1241 | The input is Python code or a Python runtime object that only the Python interpreter can execute |
 | SymPy internals that symjs does not port | 484 | The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it |
 | Outside the base package | 404 | sympy.physics and sympy.codegen are outside the base package |
 | No SymPy reference | 357 | SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which) |

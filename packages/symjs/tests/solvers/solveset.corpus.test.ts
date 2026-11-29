@@ -2383,6 +2383,14 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const v6 = asInstance(xreplace(asInstance(at(v2, 2), Dummy), [[asInstance(at(v2, 0), Dummy), v5], [asInstance(at(v2, 2), Dummy), v3], [asInstance(at(v2, 4), Dummy), v4]]), Sym);
     expect(sympyStr(new Set([[v5, asInstance(xreplace(asInstance(at(v2, 1), Rational), [[asInstance(at(v2, 0), Dummy), v5], [asInstance(at(v2, 2), Dummy), v3], [asInstance(at(v2, 4), Dummy), v4]]), Rational), v6, asInstance(xreplace(asInstance(at(asItems(v1.data), 11), Sym), [[asInstance(at(v2, 0), Dummy), v5], [asInstance(at(v2, 2), Dummy), v6], [asInstance(at(v2, 4), Dummy), v4]]), Sym), asInstance(xreplace(asInstance(at(v2, 4), Dummy), [[asInstance(at(v2, 0), Dummy), v5], [asInstance(at(v2, 2), Dummy), v6], [asInstance(at(v2, 4), Dummy), v4]]), Sym)]]), 't')).toBe('{(tau00, 0, tau01, tau1, tau02)}');
   });
+  it("test_linsolve:1724", () => {
+    const [x0, x1, x2, x3, x4] = symbols('x0 x1 x2 x3 x4');
+    const v1 = x0;
+    const v2 = x2;
+    const v3 = x4;
+    const v4 = asItems(linsolveAugmented(asInstance(Matrix.of([[rational(0), rational(1), rational(0), rational(0), rational(0), rational(0)], [rational(0), rational(0), rational(0), rational(1), rational(0), rational(0)]]), Matrix), [v1, x1, v2, x3, v3]));
+    expect(sympyStr(new Set([[v1, asInstance(at(v4, 1), Rational), v2, asInstance(at(v4, 3), Rational), v3]]), 't')).toBe('{(x0, 0, x2, 0, x4)}');
+  });
   it("test_linsolve:1730", () => {
     const _x0 = new Sym('_x0');
     expect(pyLen(freeSymbols(finiteSet(Tuple(new Dummy('x0', {}, 1000000), rational(0), new Dummy('x2', {}, 1000001), _x0, new Dummy('x4', {}, 1000002)))))).toBe(4);

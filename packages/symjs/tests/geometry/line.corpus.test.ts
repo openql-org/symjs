@@ -868,6 +868,22 @@ describe("sympy/geometry/tests/test_line.py", () => {
   it("test_basic_properties_2d:243", () => {
     expect(sympyStr(Le(rational(-446507251138849, 1125899906842624), 1))).toBe('True');
   });
+  // the printed result differs (false)
+  //   assert p1.x <= p_s1.x <= p10.x and p1.y <= p_s1.y <= p10.y
+  //   => True
+  it.todo("test_basic_properties_2d:244");
+  // the printed result differs (false)
+  //   assert p1.x <= p_s1.x <= p10.x and p1.y <= p_s1.y <= p10.y
+  //   => True
+  it.todo("test_basic_properties_2d:244 (2)");
+  // the printed result differs (false)
+  //   assert p1.x <= p_s1.x <= p10.x and p1.y <= p_s1.y <= p10.y
+  //   => True
+  it.todo("test_basic_properties_2d:244 (3)");
+  // the printed result differs (false)
+  //   assert p1.x <= p_s1.x <= p10.x and p1.y <= p_s1.y <= p10.y
+  //   => True
+  it.todo("test_basic_properties_2d:244 (4)");
   it("test_basic_properties_2d:247", () => {
     expect(sympyStr(asItems(asInstance(Segment2D(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), asInstance(Point2D(rational(2000), rational(2000), { evaluate: false }), Point2D)), Segment2D).plotInterval()))).toBe('[t, 0, 1]');
   });

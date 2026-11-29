@@ -568,6 +568,14 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false).isSubmodule(rational(0)))).toBe('False');
   });
+  it("test_SubModulePolyRing_global:129", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3))).toBe('QQ[x,y]**3');
+  });
+  it("test_SubModulePolyRing_global:130", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false))).toBe('<[x**2 + y**2, 1, 0], [x, y, 1]>');
+  });
   it("test_SubModulePolyRing_global:132", () => {
     const [x, y] = symbols('x y');
     expect(() => new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false).submodule([1, 0, 0])).toThrow(RangeError);

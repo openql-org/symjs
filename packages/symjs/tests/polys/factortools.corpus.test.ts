@@ -338,7 +338,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   });
   // printed with set
   //   assert set(factors) == {(x - 3, 1), (x - 2, 1), (x - 1, 1)}
-  //   => {(x - 1, 1), (x - 3, 1), (x - 2, 1)}
+  //   => {(x - 3, 1), (x - 2, 1), (x - 1, 1)}
   it.todo("test_dup_zz_factor:186");
   it("test_dup_zz_factor:188", () => {
     const x = new Sym('x');
@@ -358,7 +358,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   });
   // printed with set
   //   assert set(factors) == {(x, 2), (x - 1, 1), (x + 1, 1), (x**2 + 1, 1)}
-  //   => {(x, 2), (x**2 + 1, 1), (x + 1, 1), (x - 1, 1)}
+  //   => {(x + 1, 1), (x, 2), (x**2 + 1, 1), (x - 1, 1)}
   it.todo("test_dup_zz_factor:203");
   it("test_dup_zz_factor:207", () => {
     const x = new Sym('x');
@@ -376,7 +376,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   //           (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2),
   //           (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2),
   //       }
-  //   => {(100*x**2 + 10*x - 1, 2), (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2), (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (5*x - 1, 1), (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1)}
+  //   => {(5*x - 1, 1), (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1), (100*x**2 + 10*x - 1, 2), (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2)}
   it.todo("test_dup_zz_factor:220");
   it("test_dup_zz_factor:236", () => {
     const x = new Sym('x');

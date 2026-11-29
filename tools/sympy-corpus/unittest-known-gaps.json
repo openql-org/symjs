@@ -19,6 +19,7 @@
   "sympy.sets.tests.test_fancysets:test_SetKind_fancySet:1153 #e671bba5646a98b4ef26",
   "sympy.sets.tests.test_fancysets:test_halfcircle:171 #f4918c15ae0e44ea634c",
   "sympy.sets.tests.test_fancysets:test_issue_16871b:1240 #d4dea4cc4f714bff76df",
+  "sympy.sets.tests.test_sets:test_DisjointUnion_iter:1632 #02ed53800593007faa05",
   "sympy.sets.tests.test_sets:test_SetKind_DisjointUnion:1666 #9ea36b25624fc52fa0c1",
   "sympy.sets.tests.test_sets:test_SetKind_EmptySet_UniversalSet:1652 #86b3d74ce52f0fc1e2a3",
   "sympy.sets.tests.test_sets:test_SetKind_EmptySet_UniversalSet:1653 #d45fc577cd4bedbf27a5",
