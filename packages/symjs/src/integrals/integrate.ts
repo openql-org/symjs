@@ -49,7 +49,7 @@ import { singularityIntegral } from './singularityfunctions';
 import { cancelFraction, isRationalIn, ratint } from './rationaltools';
 import { trigintegrate } from './trigonometry';
 import { heurisch, heurischTrig, heurischWrapper } from './heurisch';
-import { manualintegrate, sqrtQuadraticRule } from './manualintegrate';
+import { elementaryRules, manualintegrate, sqrtQuadraticRule } from './manualintegrate';
 import { floor, Max, Min, sign } from '../functions/special/special';
 import { and, or, BoolOp } from '../core/boolalg';
 import { ordered } from '../core/match';
@@ -1388,12 +1388,15 @@ function otherMethods(f: Expr, x: Sym): Expr | undefined {
       const elementary = heurisch(f, x, { retries: 0 });
       if (elementary !== undefined) return elementary;
     }
-    const manual = manualintegrate(f, x);
-    if (!some(manual, (e) => e instanceof Integral)) return manual;
+    // SymPy rewrites with G functions (meijerint_indefinite) before the manual rules
     if (some(f, t => t instanceof Pow && t.base.equals(x) && !(t.exp instanceof Rational) && !t.exp.has(x))) {
       const result = meijerintIndefinite(f, x);
-      return result && isNonZero(x) === true ? expandFull(result) : result;
+      if (result !== undefined) return isNonZero(x) === true ? expandFull(result) : result;
     }
+    const manual = manualintegrate(f, x);
+    if (!some(manual, (e) => e instanceof Integral)) return manual;
+    const heuristic = elementaryRules(f, x);
+    if (!some(heuristic, (e) => e instanceof Integral)) return heuristic;
     return undefined;
   } finally {
     activeMethods.delete(key);
@@ -1441,8 +1444,14 @@ function risch(f: Expr, x: Sym): Expr | undefined {
   if (some(result, (e) => e instanceof Integral)) return undefined;
   if (!(i instanceof NonElementaryIntegral)) return result;
   if (isZeroR(result)) return undefined;
-  const rest = new Integrator(x).integrate(i.integrand) ?? manualintegrate(i.integrand, x);
+  const rest = new Integrator(x).integrate(i.integrand) ?? manualOrElementary(i.integrand, x);
   return add(result, some(rest, e => e instanceof Integral) ? new Integral([i.integrand, x]) : rest);
+}
+
+/** The manual rules, then the heuristic rules when the manual ones leave an integral. */
+function manualOrElementary(f: Expr, x: Sym): Expr {
+  const manual = manualintegrate(f, x);
+  return some(manual, (e) => e instanceof Integral) ? elementaryRules(f, x) : manual;
 }
 
 rischHooks.integrate = (f, x) => new Integrator(x).integrate(f) ?? new Integral([f, x]);

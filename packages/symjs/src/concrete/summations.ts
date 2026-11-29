@@ -1019,6 +1019,12 @@ function seqLimit(e: Expr, n: Sym): Expr | undefined {
   }
 }
 
+/** The set of values where a condition holds (SymPy as_set). */
+const asSetOf = (cond: Expr): Expr => {
+  if (impl.asSet === undefined) throw new NotImplementedError('as_set is not loaded');
+  return impl.asSet(cond);
+};
+
 /** An accumulation interval of positive width. */
 const oscillates = (e: Expr): boolean => {
   const ab = defined(impl.accumBounds, 'accumBounds');
@@ -1060,7 +1066,7 @@ function sumTestsConvergence(f: Expr, k: Sym, a: Expr, b: Expr): boolean | undef
   const iv = interval(a, b);
   if (f instanceof Piecewise) {
     for (const [func, cond] of f.pairs) {
-      if (cond.key === S.true.key || sup(cast(defined(impl.asSet, 'impl.asSet')(cond), SetExpr, 'set')).key === S.Infinity.key) return sumTestsConvergence(func, k, a, b);
+      if (cond.key === S.true.key || sup(cast(asSetOf(cond), SetExpr, 'set')).key === S.Infinity.key) return sumTestsConvergence(func, k, a, b);
     }
     return true;
   }
