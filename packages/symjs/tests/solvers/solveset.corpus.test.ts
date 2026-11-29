@@ -1092,15 +1092,15 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(rational(2), x))).toBe('EmptySet');
   });
-  it.fails("test_no_sol:674", () => {
+  it("test_no_sol:674", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(1), new Mul([S.NegativeInfinity, x])]), undefined, Complexes))).toBe('EmptySet');
   });
-  it.fails("test_no_sol:675", () => {
+  it("test_no_sol:675", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Mul([oo, x]), x, Complexes))).toBe('EmptySet');
   });
-  it.fails("test_no_sol:676", () => {
+  it("test_no_sol:676", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([S.NegativeInfinity, new Mul([oo, x])]), x, Complexes))).toBe('EmptySet');
   });
@@ -1140,11 +1140,11 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Add([rational(-1), new Pow(new Add([rational(1), x]), rational(2)), new Mul([rational(-1), new Pow(x, rational(2))]), new Mul([rational(-2), x])]), x))).toBe('Reals');
   });
-  it.fails("test_no_sol_rational_extragenous:693", () => {
+  it("test_no_sol_rational_extragenous:693", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Pow(new Add([rational(3), new Mul([x, new Pow(new Add([rational(1), x]), rational(-1))])]), rational(-2)), x))).toBe('EmptySet');
   });
-  it.fails("test_no_sol_rational_extragenous:694", () => {
+  it("test_no_sol_rational_extragenous:694", () => {
     const x = new Sym('x');
     expect(sympyStr(solvesetReal(new Mul([new Pow(new Add([rational(1), new Pow(new Add([rational(-1), x]), rational(-1))]), rational(-1)), new Add([rational(-1), x])]), x))).toBe('EmptySet');
   });
@@ -2107,11 +2107,11 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([new Pow(E, x), fn('sin', [x], { evaluate: false })]), rational(0), '==', { evaluate: false }), Reals).asDummy(), new ConditionSet(x, Relational(new Add([new Pow(E, x), fn('sin', [x], { evaluate: false })]), rational(0), '==', { evaluate: false }), Reals).asDummy()))).toBe('True');
   });
-  it.fails("test_issue_9522:1550", () => {
+  it("test_issue_9522:1550", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(Relational(new Add([x, new Pow(new Add([rational(-4), new Pow(x, rational(2))]), rational(-1))]), new Add([rational(2), new Pow(new Add([rational(-4), new Pow(x, rational(2))]), rational(-1))]), '==', { evaluate: false }), x, Reals))).toBe('EmptySet');
   });
-  it.fails("test_issue_9522:1551", () => {
+  it("test_issue_9522:1551", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(Relational(new Add([x, new Pow(x, rational(-1))]), new Pow(x, rational(-1)), '==', { evaluate: false }), x, Reals))).toBe('EmptySet');
   });

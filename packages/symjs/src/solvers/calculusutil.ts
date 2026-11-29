@@ -12,6 +12,7 @@ import type { Expr, ExprLike, Sym } from '../core/nodes';
 import { Fn, Pow, Rational, S, Special } from '../core/nodes';
 import { add, mul, splitCoeff, sympify } from '../core/ops';
 import { at, expectType } from '../core/guard';
+import { isNegative } from '../core/assumptions';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
 import type { NoMatchResult } from '../core/truth';
 import { NoMatch } from '../core/truth';
@@ -89,6 +90,14 @@ export function continuousDomain(fIn: ExprLike, symbol: Sym, domain: SetExpr): S
     const den = fraction(p.exp)[1];
     if (p.exp instanceof Rational && !(den instanceof Rational && den.p % 2n === 0n)) continue;
     dom = intersection(solveIneq(Ge(p.base, 0), symbol), dom);
+    // a zero of the base where the exponent is negative is a pole, 0**(-1)
+    if (!(p.exp instanceof Rational) && p.exp.has(symbol)) {
+      const zeros = solveset(p.base, symbol, Reals);
+      if (zeros instanceof FiniteSet) {
+        const poles = zeros.args.filter((z) => isNegative(subs(p.exp, [[symbol, z]])) === true);
+        if (poles.length) dom = complement(dom, finiteSet(...poles));
+      }
+    }
   }
   for (const g of fnAtoms(f)) {
     const u = at(g.args, 0);
