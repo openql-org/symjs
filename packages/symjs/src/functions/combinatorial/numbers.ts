@@ -27,6 +27,7 @@ import { bernoulliNumber, ceiling as ceilingFn, floor as floorFn, gamma } from '
 import { Eq, piecewise, rel } from '../../core/logic';
 import { fnPartials } from '../../calculus/diff';
 import { Mod } from '../mod';
+import { partitionInt } from '../../ntheory/partitions';
 import { mpExprFns, mpFns } from '../../numeric/mpeval';
 import * as F from '../../numeric/mpf';
 import * as M from '../../numeric/mpfun';
@@ -173,23 +174,6 @@ function tribPoly(n: number, x: Expr): Expr {
   if (n < 3) return at([a, b, c], n);
   for (let i = 3; i <= n; i++) [a, b, c] = [b, c, expandMul(add(mul(pow(x, 2), c), mul(x, b), a))];
   return c;
-}
-
-function partitionNumber(n: number): bigint {
-  const p: bigint[] = [1n];
-  for (let i = 1; i <= n; i++) {
-    let s = 0n;
-    for (let k = 1; ; k++) {
-      const g1 = (k * (3 * k - 1)) / 2;
-      const g2 = (k * (3 * k + 1)) / 2;
-      if (g1 > i) break;
-      const sign = k % 2 === 1 ? 1n : -1n;
-      s += sign * at(p, i - g1);
-      if (g2 <= i) s += sign * at(p, i - g2);
-    }
-    p.push(s);
-  }
-  return at(p, n);
 }
 
 /**
@@ -448,7 +432,7 @@ const EVAL: Partial<Record<FnName, (...a: Expr[]) => Expr | undefined>> = {
     const k = asInt(n);
     if (k === undefined) return isIntegerQ(n) === true && isNegative(n) === true ? S.Zero : undefined;
     if (k < 0n) return S.Zero;
-    return R(partitionNumber(Number(k)));
+    return R(partitionInt(k));
   },
   totient: (n) => {
     positiveInteger(n);
