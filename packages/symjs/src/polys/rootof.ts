@@ -18,6 +18,7 @@ import { add, mul, pow, sympify } from '../core/ops';
 import { freeSymbols } from '../core/traverse';
 import { callableClass } from '../core/callable';
 import { asRealImag } from '../core/methods';
+import type { Truth } from '../core/truth';
 import { toRational } from '../numeric/mpf';
 import { nroots } from './nroots';
 import type { ComplexInterval } from './rootisolation';
@@ -216,12 +217,12 @@ class CRootOfNode extends ExtensionExpr {
    * the root being real or imaginary, and lie in the isolating interval.
    *
    * @param rhs - The other side of the equality.
-   * @returns The truth of the equality, or undefined when it is not decided.
+   * @returns The truth of the equality, `'unknown'` when it is not decided.
    * @see SymPy `sympy.polys.rootoftools._eval_is_eq`
    */
-  evalIsEq(rhs: Expr): boolean | undefined {
+  evalIsEq(rhs: Expr): Truth {
     if (rhs instanceof CRootOfNode) return this.key === rhs.key;
-    if (!rhs.isNumber) return undefined;
+    if (!rhs.isNumber) return 'unknown';
     if (isFinite(rhs) !== true) return false;
     if (isZero(this.poly.subs(this.gen, rhs)) === false) return false;
     // the realness of a number decided in both directions must agree with the root's
@@ -240,15 +241,15 @@ class CRootOfNode extends ExtensionExpr {
       const i = this.getInterval();
       tests = [le(i.ax, re), le(re, i.bx), le(i.ay, im), le(im, i.by)];
     }
-    return tests.includes(false) ? false : tests.includes(undefined) ? undefined : true;
+    return tests.includes(false) ? false : tests.includes(undefined) ? 'unknown' : true;
   }
 }
 
 const previousRelation = impl.relational?.bind(impl);
 impl.relational = (op, a, b) => {
   if (op === 'Eq' || op === 'Ne') {
-    const v = a instanceof CRootOfNode ? a.evalIsEq(b) : b instanceof CRootOfNode ? b.evalIsEq(a) : undefined;
-    if (v !== undefined) return v === (op === 'Eq') ? S.true : S.false;
+    const v = a instanceof CRootOfNode ? a.evalIsEq(b) : b instanceof CRootOfNode ? b.evalIsEq(a) : 'unknown';
+    if (v !== 'unknown') return v === (op === 'Eq') ? S.true : S.false;
   }
   return previousRelation?.(op, a, b);
 };
