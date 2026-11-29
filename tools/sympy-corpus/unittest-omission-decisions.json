@@ -794,6 +794,12 @@
    "reason": "^reference-assertion-failed$",
    "detail": "^XFAIL closed-form expectation",
    "why": "SymPy keeps the hypergeometric function unexpanded, so the XFAIL check names no closed form to verify"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^not-exported-api$",
+   "detail": "a Python function of the test decorated with|Python item assignment|Python attribute assignment|a test driver that calls a Python callback|Python eval\\(\\)|a Python binary operator .* between a Set|Python integer arithmetic|pure-Python|a Python TypeError for a keyword|a Python value of the test",
+   "why": "The helper is Python code of the test: decorated Python functions, Python assignments, eval, Python operators on non-SymPy operands or pure-Python expected values"
   }
  ]
 }

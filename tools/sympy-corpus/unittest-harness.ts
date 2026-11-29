@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Dict, Dyadic, ECMPoint, EmptySet, Expr, FiniteSet, Float, Ge, Gt, Id, ImmutableMatrix, Le, Lt, Matrix, Point, PythonMPQ as JsMPQ, Rational, S, SetExpr, Subset, TupleNode, capture, sympify, sympifyMethod, Vector } from '../../packages/symjs/src';
-import { ADAPTERS, JsDict, JsFloat, JsFrozenSet, JsList, JsSet, JsTuple, deserialize, equalsSerializedOperand, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
+import { ADAPTERS, JsDict, JsFloat, JsFrozenSet, JsList, JsSet, JsTuple, deserialize, equalsSerializedOperand, expressionContainer, fmt, matchesSympyErratum, pyEquals, runCase } from './harness';
 import { intervalmath } from '../../packages/symjs/src/plotting';
 import { Dummy, atoms, expand, neg, subs } from '../../packages/symjs/src';
 import { capturedIterable, withQueryFixture } from './ports';
@@ -139,7 +139,9 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
     if (!observation || !('value' in observation)) {
       return outcome.status === 'error' || outcome.status === 'unsupported' ? outcome : { status: 'error', reason: 'missing comparison input' };
     }
-    const compare = (left: unknown, right: unknown): boolean => {
+    const compare = (left: unknown, operand: unknown): boolean => {
+      // a Python set on the right is sympified by SymPy's == and dummy_eq
+      const right = operand instanceof JsSet ? expressionContainer(operand) : operand;
       if (left instanceof JsTuple || left instanceof JsList || Array.isArray(left)) {
         const xs = Array.isArray(left) ? left : left.items;
         if (!(right instanceof JsList || right instanceof JsTuple)) return false;

@@ -641,6 +641,21 @@ class Instrument(ast.NodeTransformer):
                 if observed is not None:
                     tested = call_hook("text_membership", site, ast.Constant(True), value, observed)
                     return call_hook("check", site, ast.Constant(op), tested, rhs)
+        if (op in ("truthy", "falsy", "==", "!=") and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name)
+                and (self.module, lhs.func.id) in helper_check_names() and not lhs.keywords
+                and not any(isinstance(a, ast.Starred) for a in lhs.args)):
+            positions = {spec[1] for o, spec in HELPER_CHECKS.items() if o.endswith("." + lhs.func.id) and o.startswith(self.module + ".")}
+            allowed = [p for p in (positions.pop() if len(positions) == 1 else ()) if p < len(lhs.args)]
+            position = next((p for p in allowed if isinstance(lhs.args[p], ast.Call)), allowed[0] if allowed else None)
+            if position is not None:
+                # eq([f(x).evalf(10)], [value]): the one call of a list literal is the measured operand
+                node = lhs.args[position]
+                listed = isinstance(node, ast.List) and len(node.elts) == 1 and isinstance(node.elts[0], ast.Call)
+                producer = self.observed(node.elts[0] if listed else node, site)
+                if producer is not None:
+                    operands = [producer if i == position else a for i, a in enumerate(lhs.args)]
+                    checked = call_hook("helper_check", site, lhs.func, ast.Constant(position), ast.Constant(listed), *operands)
+                    return call_hook("check", site, ast.Constant(op), checked, rhs)
         if (op in ("truthy", "falsy") and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name)
                 and (lhs.func.id in ("dumeq", "dummy_eq", "iterdicteq")
                      or lhs.func.id == "check" and self.module == "sympy.solvers.tests.test_solvers")
@@ -1246,6 +1261,58 @@ def observed_numeric_check(helper, origin, record):
     record["args"] += json_numbers([extract.ser(pairs), extract.ser(point), extract.ser(tol)])
 
 
+@contextlib.contextmanager
+def observed_randomness(helper):
+    """Record the random values a test helper draws, in the order it draws them.
+
+    Each event is a tuple: ("verify", reps, tol) for a verify_numerically call (its points paired with
+    the symbols), ("derivative", z0, tol) for test_derivative_numerically, ("complex", value),
+    ("uniform", value) and ("randint", value) for a draw outside those checks, and ("subs", pairs) for the
+    helper's own substitution dictionary when it returns. The replay evaluates the port at these values.
+    """
+    import random as stdlib_random
+    from sympy.core import random as random_api
+    kinds = {random_api.verify_numerically.__code__: "verify",
+             random_api.test_derivative_numerically.__code__: "derivative",
+             random_api.random_complex_number.__code__: "complex",
+             stdlib_random.Random.uniform.__code__: "uniform",
+             stdlib_random.Random.randint.__code__: "randint"}
+    events, active = [], []
+
+    def profile(frame, event, arg):
+        if event == "call" and frame.f_code in kinds:
+            active.append(kinds[frame.f_code])
+        elif event == "return" and frame.f_code in kinds:
+            kind = active.pop()
+            values = frame.f_locals
+            if kind == "verify" and "reps" in values:
+                events.append(("verify", tuple(tuple(pair) for pair in values["reps"]), values["tol"]))
+            elif kind == "derivative" and "z0" in values:
+                events.append(("derivative", values["z0"], values["tol"]))
+            elif kind not in ("verify", "derivative") and arg is not None and not {"verify", "derivative", "complex"} & set(active):
+                events.append((kind, arg))
+        elif event == "return" and frame.f_code is helper.__code__ and isinstance(frame.f_locals.get("subs"), dict):
+            events.append(("subs", tuple(frame.f_locals["subs"].items())))
+    previous = sys.getprofile()
+    sys.setprofile(profile)
+    try:
+        yield events
+    finally:
+        sys.setprofile(previous)
+
+
+@contextlib.contextmanager
+def observed_helper_draws(helper, origin, record):
+    """Append the random values of a replayed helper call to its arguments (see observed_randomness)."""
+    with observed_randomness(helper) as events:
+        yield
+    try:
+        record["args"] += json_numbers([extract.ser(tuple(events))])
+    except (extract.Unsupported, extract.PythonRuntime):
+        record.clear()
+        record.update(reason="not-exported-api", detail=origin + ": random values not serializable")
+
+
 # Why an assertion whose call is not public SymPy API stays omitted, by the callable it observed.
 NOT_EXPORTED_EXPLANATIONS = {
     "builtins.type": "Python type() of an object: CPython class identity, which the port's classes do not reproduce",
@@ -1293,10 +1360,102 @@ NOT_EXPORTED_EXPLANATIONS = {
 }
 
 
+# Test-local helpers that the harness does not replay, with the reason. A key ending in "<lambda>@"
+# names every lambda of that test.
+HELPER_OMISSIONS = {
+    "sympy.core.tests.test_facts.test_deduce_alpha_implications.<locals>.D":
+        "deduce_alpha_implications and rules_2prereq, SymPy-internal steps that compile FactRules, are not in the port",
+    "sympy.core.tests.test_function.test_sort_variable.<locals>.vsort0":
+        "Derivative._sort_variable_count, the SymPy-internal canonical order of derivative variables, is not in the port",
+    "sympy.solvers.diophantine.tests.test_diophantine.is_normal_transformation_ok":
+        "transformation_to_normal, public in sympy.solvers.diophantine, has no symjs counterpart",
+    "sympy.solvers.diophantine.tests.test_diophantine.test_fail_holzer.<locals>.eq":
+        "a test lambda of Python integer arithmetic (a*x**2 + b*y**2 - c*z**2 of Python ints), not a SymPy operation",
+    "sympy.core.tests.test_cache.test_cacheit_unhashable.<locals>.testit":
+        "a Python function of the test decorated with cacheit: the cache of Python callables",
+    "sympy.core.tests.test_cache.test_cachit_exception.<locals>.testf":
+        "a Python function of the test decorated with cacheit: the cache of Python callables",
+    "sympy.core.tests.test_cache.test_cachit_exception.<locals>.testf2":
+        "a Python function of the test decorated with cacheit: the cache of Python callables",
+    "sympy.core.tests.test_sympify.test_sympifyit.<locals>.add":
+        "a Python function of the test decorated with _sympifyit: Python operator-method decoration",
+    "sympy.core.tests.test_sympify.test_sympifyit.<locals>.add_raises":
+        "a Python function of the test decorated with _sympifyit: Python operator-method decoration",
+    "sympy.utilities.tests.test_decorator.test_threaded.<locals>.function":
+        "a Python function of the test decorated with threaded",
+    "sympy.utilities.tests.test_decorator.test_xthreaded.<locals>.function":
+        "a Python function of the test decorated with xthreaded",
+    "sympy.utilities.tests.test_decorator.test_deprecated.<locals>.deprecated_function":
+        "a Python function of the test decorated with deprecated: Python warning machinery",
+    "sympy.core.tests.test_multidimensional.test_vectorize.<locals>.vsin":
+        "a Python function of the test decorated with vectorize",
+    "sympy.core.tests.test_multidimensional.test_vectorize.<locals>.vdiff":
+        "a Python function of the test decorated with vectorize",
+    "sympy.core.tests.test_expr.dotest":
+        "a test driver that calls a Python callback of the test on every pair of objects",
+    "sympy.core.tests.test_truediv.dotest":
+        "a test driver that calls a Python callback of the test on every pair of objects",
+    "sympy.core.tests.test_args._test_args_PIDController":
+        "physics is outside the base package (sympy.physics.control.lti.PIDController)",
+    "sympy.solvers.ode.tests.test_single.test_nth_order_reducible.<locals>.F":
+        "NthOrderReducible(SingleODEProblem(...))._matches(), a SymPy-internal match of an ODE solver class, is not in the port",
+    "sympy.logic.tests.test_inference.test_minisat22_satisfiable.<locals>.minisat22_satisfiable":
+        "satisfiable(algorithm='minisat22') runs the python-sat backend, which is not part of the port",
+    "sympy.logic.tests.test_inference.test_minisat22_minimal_satisfiable.<locals>.minisat22_satisfiable":
+        "satisfiable(algorithm='minisat22') runs the python-sat backend, which is not part of the port",
+    "sympy.series.tests.test_gruntz.mrewrite":
+        "rewrite(e, Omega, x, w) of the Gruntz algorithm on an mrv result: the SubsSet of Omega is SymPy-internal and not serializable",
+    "sympy.integrals.tests.test_meijerint.test_inflate.<locals>.t":
+        "_inflate_g, a private helper of meijerint, is not in the port",
+    "sympy.tensor.tests.test_tensor.test_valued_components_with_wrong_symmetry.<locals>.assign":
+        "Python attribute assignment of the deprecated .data of a tensor head",
+    "sympy.tensor.tests.test_tensor._get_valued_base_test_variables":
+        "Python attribute assignment of the deprecated .data of tensor heads and index types",
+    "sympy.utilities.tests.test_enumerative.compare_multiset_states":
+        "the state of MultisetPartitionTraverser (SymPy-internal: f, lpart, pstack) is not in the port",
+    "sympy.utilities.tests.test_enumerative.multiset_partitions_baseline":
+        "a pure-Python baseline enumeration of the test compared with another Python enumeration",
+    "sympy.utilities.tests.test_lambdify.<lambda>@":
+        "Python eval() of the source text produced by lambdastr",
+    "sympy.parsing.tests.test_mathematica.test_parser_mathematica_exp_alt.<locals>.convert_chain2":
+        "private stages of MathematicaParser (SymPy-internal _from_fullform_to_fullformlist and _from_fullformlist_to_fullformsympy)",
+    "sympy.parsing.tests.test_mathematica.test_parser_mathematica_exp_alt.<locals>.convert_chain3":
+        "private stages of MathematicaParser (SymPy-internal _from_fullformsympy_to_sympy and the stages before it)",
+    "sympy.polys.matrices.tests.test_domainmatrix.test_DomainMatrix_setitem.<locals>.setitem":
+        "Python item assignment (dM[i, j] = val) on a DomainMatrix: the Python __setitem__ protocol",
+    "sympy.polys.tests.test_rootoftools.test_pure_key_dict.<locals>.dont":
+        "Python item assignment (p[k] = 2) on a PurePoly-keyed dict: the Python __setitem__ protocol",
+    "sympy.tensor.array.tests.test_immutable_ndim_array.test_sparse.<locals>.sparse_assignment":
+        "Python item assignment on an immutable array: the Python __setitem__ protocol",
+    "sympy.tensor.array.tests.test_immutable_ndim_array.test_equality.<locals>.assignment_attempt":
+        "Python item assignment on an immutable array: the Python __setitem__ protocol",
+    "sympy.sets.tests.test_sets.test_set_operations_nonsets.<locals>.<lambda>@":
+        "a Python binary operator (+, -, *, /, //, |, &, ^) between a Set and a non-set: Python operator dispatch",
+    "sympy.printing.pretty.tests.test_pretty.pretty":
+        "a Python TypeError for a keyword argument that the test's own helper does not accept",
+    "sympy.unify.tests.test_unify.unify":
+        "sympy.unify.core.unify with the test's Python predicates is_associative and is_commutative; symjs exports Compound and Variable but not the core unify",
+    "sympy.unify.tests.test_unify.is_commutative":
+        "a Python predicate of the test on unify Compound terms, passed to sympy.unify.core.unify",
+    "sympy.integrals.tests.test_integrals.NS":
+        "evalf(quad='osc'), the oscillatory quadrature of mpmath, has no symjs counterpart",
+    "sympy.solvers.tests.test_solveset.dumeq":
+        "dumeq(*eq) of operands unpacked from a Python tuple of the test, not a measured call",
+    "sympy.ntheory.tests.test_factor_.fac_multiplicity":
+        "a pure-Python integer helper of the test that computes the expected value",
+}
+
+
 def not_exported_detail(detail):
     """The observed callable with the reason no public symjs call verifies the assertion."""
     if ": " in detail:
         return detail
+    lambdas = detail.rsplit("<lambda>@", 1)[0] + "<lambda>@" if "<lambda>@" in detail else None
+    if (reason := HELPER_OMISSIONS.get(detail) or HELPER_OMISSIONS.get(lambdas)) is not None:
+        return detail + ": " + reason
+    if detail in HELPER_CHECKS:
+        return detail + (": the operand that the helper checks is a Python value of the test (a Python sum, an item of a"
+                         " comprehension or a literal), not the result of a measured call")
     if detail in NOT_EXPORTED_EXPLANATIONS:
         return detail + ": " + NOT_EXPORTED_EXPLANATIONS[detail]
     if detail.startswith("numpy."):
@@ -1733,7 +1892,81 @@ REPLAY_CALLS = {
     "sympy.functions.special.tests.test_gamma_functions.test_digamma.<locals>.t": "digamma_closed_form",
     "sympy.functions.special.tests.test_bessel.mjn": "expand_jn",
     "sympy.functions.special.tests.test_bessel.myn": "expand_yn",
+    "sympy.polys.tests.test_rootoftools.test__imag_count.<locals>.imag_count": "imaginary_root_count",
+    "sympy.functions.special.tests.test_error_functions.mytd": "derivative_agrees_numerically",
+    "sympy.functions.special.tests.test_error_functions.tn_branch": "branch_jump",
+    "sympy.functions.special.tests.test_error_functions.tn_arg": "polar_argument_agrees",
+    "sympy.functions.special.tests.test_gamma_functions.tn_branch": "parameter_branch_jump",
+    "sympy.functions.special.tests.test_bessel.test_branching.<locals>.tn": "parameter_branch_jump",
+    "sympy.core.tests.test_expand.test_issues_5919_6830.<locals>.ok": "multinomial_expansion_agrees",
+    "sympy.core.tests.test_relational.rel_check": "relational_consistency",
+    "sympy.combinatorics.tests.test_perm_groups.test_presentation.<locals>._test": "presentation_order",
+    "sympy.combinatorics.tests.test_perm_groups.test_presentation.<locals>._strong_test": "strong_presentation_order",
+    "sympy.ntheory.tests.test_egyptian_fraction.test_egyptian_fraction.<locals>.test_equality": "egyptian_fraction_sum",
+    "sympy.functions.elementary.tests.test_trigonometric._check_no_rewrite": "argument_unchanged",
+    "sympy.functions.elementary.tests.test_trigonometric._check_even_rewrite": "argument_negated",
+    "sympy.functions.elementary.tests.test_trigonometric._check_odd_rewrite": "odd_rewrite_is_mul",
+    "sympy.solvers.diophantine.tests.test_diophantine.is_pell_transformation_ok": "pell_transformation_ok",
+    "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILTF": "inverse_laplace_correspondence",
+    "sympy.functions.special.tests.test_hyper.test_hyperrep.<locals>.t": "hyperrep_valid",
+    "sympy.matrices.tests.test_sparse.test_sparse_matrix.<locals>.sparse_zeros": "sparse_zeros",
+    "sympy.matrices.tests.test_sparse.test_sparse_matrix.<locals>.sparse_eye": "sparse_eye",
+    "sympy.integrals.tests.test_meijerint.test_probability.<locals>.E": "probability_expectation",
 }
+
+# Names of the test that a replayed helper reads (its closure or module globals): their values follow its arguments.
+REPLAY_CONTEXT = {
+    "sympy.solvers.diophantine.tests.test_diophantine.is_pell_transformation_ok": ("x", "y", "X", "Y"),
+    "sympy.integrals.tests.test_laplace.test_inverse_laplace_transform.<locals>.ILTF": ("s", "t", "f", "F"),
+    "sympy.integrals.tests.test_meijerint.test_probability.<locals>.E": ("x", "y", "rate", "mu1", "sigma1"),
+}
+
+# Replayed helpers that draw random values: the values are recorded with the call (observed_randomness).
+RANDOM_REPLAY_NAMES = {"derivative_agrees_numerically", "branch_jump", "polar_argument_agrees", "parameter_branch_jump",
+                       "multinomial_expansion_agrees", "expansion_agrees_numerically", "hyperrep_valid"}
+
+# Test-local helpers applied to the result of a measured call: origin -> (adapter, positions of that
+# operand[, constants of the helper's body]). The case is the measured call; the harness applies the
+# helper's own check to its result with the helper's other arguments (defaults included), the constants
+# and the random values it drew when it draws any. A helper with two positions is symmetric: the
+# measured operand is the first one that is a call.
+HELPER_CHECKS = {
+    "sympy.functions.special.tests.test_error_functions.mytn": ("rewrite_agrees_numerically", (1,)),
+    "sympy.functions.elementary.tests.test_complexes.N_equals": ("numerically_close", (0,)),
+    "sympy.core.tests.test_function.test_function_evalf.<locals>.eq": ("abs_difference_below", (0,)),
+    "sympy.core.tests.test_power.test_negative_real.<locals>.feq": ("abs_difference_below", (0,), (1e-10,)),
+    "sympy.geometry.tests.test_polygon.feq": ("strictly_within", (0,), (sympy.Float("1.0E-10"),)),
+    "sympy.geometry.tests.test_line.feq": ("strictly_within", (0,), (sympy.Float("1.0E-10"),)),
+    "sympy.core.tests.test_numbers.test_Float.<locals>.eq": ("strictly_within", (0,), (sympy.Float("1.0E-15"),)),
+    "sympy.functions.special.tests.test_bessel.eq": ("all_within_tolerance", (0,)),
+    "sympy.polys.tests.test_polytools._epsilon_eq": ("none_beyond_tolerance", (0,)),
+    "sympy.core.tests.test_numbers._strictly_equal": ("strictly_equal_rationals", (1, 0)),
+    "sympy.polys.tests.test_polyroots._check": ("all_roots_invariant", (0,)),
+    "sympy.integrals.tests.test_transforms.test_inverse_mellin_transform.<locals>.simp_pows": ("simp_pows", (0,)),
+    "sympy.integrals.tests.test_meijerint.test_probability.<locals>.mysimp": ("simplify_rewritten_exp", (0,)),
+    "sympy.ntheory.tests.test_factor_.multiproduct": ("factor_product", (0,)),
+    "sympy.logic.tests.test_boolalg.test_to_int_repr.<locals>.sorted_recursive": ("sorted_recursive", (0,)),
+    "sympy.polys.tests.test_polytools._strict_eq": ("strict_poly_equal", (0,)),
+    "sympy.simplify.tests.test_trigsimp.test_exptrigsimp.<locals>.valid": ("equal_and_agrees_numerically", (0,)),
+    "sympy.functions.special.tests.test_bessel.test_slow_expand.<locals>.check": ("equal_and_agrees_numerically", (0,)),
+    "sympy.stats.tests.test_compound_rv.streq": ("same_text_without_spaces", (0,)),
+    "sympy.geometry.tests.test_ellipse.test_ellipse_geom.<locals>.line_list_close": ("lines_close_all", (0,)),
+}
+RANDOM_HELPER_CHECKS = {
+    "sympy.functions.special.tests.test_error_functions.mytn",
+    "sympy.simplify.tests.test_trigsimp.test_exptrigsimp.<locals>.valid",
+    "sympy.functions.special.tests.test_bessel.test_slow_expand.<locals>.check",
+}
+
+
+def helper_check_names():
+    """(module, name) of each helper in HELPER_CHECKS, as the assertion's source names it."""
+    names = set()
+    for origin in HELPER_CHECKS:
+        parts = origin.split(".")
+        test_module = next(i for i, part in enumerate(parts) if part.startswith("test_") and parts[i - 1] == "tests")
+        names.add((".".join(parts[:test_module + 1]), parts[-1]))
+    return names
 
 
 # The polynomial membership helpers close over a particular parent or generator
@@ -1763,12 +1996,21 @@ def captured_fact_rules(binding, function, facts):
     if rule_tree["t"] != "Tuple" or any(v["t"] != "Str" for v in rule_tree["items"]):
         return None
     statements = [v["v"] for v in rule_tree["items"]]
-    return "\n".join(statements) if vars(FactRules(statements)) == vars(rules) else None
+
+    # Deduction reads the defaultdict tables of the rules, which adds empty entries to them.
+    def table(value):
+        return {k: v for k, v in value.items() if v} if isinstance(value, dict) else value
+    compiled = FactRules(statements)
+    same = vars(compiled).keys() == vars(rules).keys() and all(
+        table(vars(compiled)[key]) == table(vars(rules)[key]) for key in vars(rules))
+    return "\n".join(statements) if same else None
 
 
 def replay_name(function, detail, args, kwargs):
     name = REPLAY_CALLS.get(detail)
-    if name == "expanded_equals" and (len(args) != 2 or args[1] is None or kwargs):
+    if name == "expanded_equals" and len(args) == 2 and args[1] is None and not kwargs:
+        return "expansion_agrees_numerically"
+    if name == "expanded_equals" and (len(args) != 2 or kwargs):
         return None
     if name == "expand_kronecker_piecewise" and inspect.getclosurevars(function).nonlocals.get("K") is not sympy.KroneckerDelta:
         return None
@@ -2206,7 +2448,7 @@ class Capture:
 
     def snapshot(self, site, name, receiver, args, kwargs, *, function=None, synthetic=False):
         origin = None
-        numeric_check = None
+        numeric_check, numeric_observer = None, observed_numeric_check
         if name == ".__call__" and isinstance(receiver, sympy.core.function.UndefinedFunction):
             if getattr(receiver, "_imp_", None) is not None:
                 return {"reason": "python-runtime-api", "detail": "implemented function requires its Python callback"}
@@ -2346,6 +2588,9 @@ class Capture:
                         args = (*args, captured)
                     elif origin in FACT_HELPERS and len(args) == 1 and not kwargs:
                         rules = captured_fact_rules(self.bindings.get("f"), function, args[0])
+                        if rules is None and isinstance(args[0], dict) and None in args[0].values():
+                            return {"reason": "not-exported-api", "detail": origin + ": a fact with the value None "
+                                    "(unknown); symjs FactRules.deduce takes facts that are true or false"}
                         if rules is None:
                             return {"reason": "not-exported-api", "detail": origin}
                         name, args = "deduce_facts", (rules, args[0])
@@ -2378,6 +2623,12 @@ class Capture:
                             numeric_check = function
                     else:
                         name = replay_name(function, origin, args, kwargs)
+                        if name is not None and origin in REPLAY_CONTEXT:
+                            context = inspect.getclosurevars(function)
+                            names = {**context.globals, **context.nonlocals}
+                            args = (*args, *[names[n] for n in REPLAY_CONTEXT[origin]])
+                        if name in RANDOM_REPLAY_NAMES:
+                            numeric_check, numeric_observer = function, observed_helper_draws
                     if name == ".from_dict_sympy":
                         from sympy.polys.matrices import DomainMatrix
                         receiver = function.__self__
@@ -2490,7 +2741,7 @@ class Capture:
             # Shared serializer constructors can include mutable Python lists.
             snapshot = {**json_numbers(copy.deepcopy(record)), '_dummyIds': extract.DUMMY_IDS.copy()}
             if numeric_check is not None:
-                snapshot["_numericCheck"] = functools.partial(observed_numeric_check, numeric_check, origin)
+                snapshot["_numericCheck"] = functools.partial(numeric_observer, numeric_check, origin)
             return snapshot
         except (extract.Timeout, TestDeadline):
             raise
@@ -3293,6 +3544,55 @@ class Capture:
             return value in container
         return self.synthetic(site, "__contains__", container, value)
 
+    def helper_check(self, site, function, position, listed, *operands):
+        """Apply a test helper of HELPER_CHECKS to a measured result: the harness repeats its check.
+
+        With `listed`, the helper's operand is a list of that one result (the step has listed=True).
+        """
+        origin = callable_detail(function)
+        spec = HELPER_CHECKS.get(origin)
+        record = self.pending[site]
+        if listed:
+            operands = [[a] if i == position else a for i, a in enumerate(operands)]
+        if spec is not None and "reason" in record and record["reason"] != "non-call-expression":
+            # the measured call itself is omitted: its reason stands for the assertion
+            return function(*operands)
+        if spec is None or position not in spec[1] or "reason" in record or record.get("exclusion"):
+            return self.function(site, function)(*operands)
+        try:
+            bound = inspect.signature(function).bind(*operands)
+        except TypeError:
+            return self.function(site, function)(*operands)
+        bound.apply_defaults()
+        others = []
+        for index, (name, value) in enumerate(bound.arguments.items()):
+            if bound.signature.parameters[name].kind is inspect.Parameter.VAR_POSITIONAL:
+                others += [v for i, v in enumerate(value, index) if i != position]
+            elif index != position:
+                others.append(value)
+        others += list(spec[2] if len(spec) > 2 else ())
+        with observed_randomness(function) if origin in RANDOM_HELPER_CHECKS else contextlib.nullcontext([]) as events:
+            result = function(*operands)
+        try:
+            extract.DUMMY_IDS.clear()
+            extract.DUMMY_IDS.update(record.get("_dummyIds", {}))
+            arguments = [extract.ser(a) for a in others]
+            if origin in RANDOM_HELPER_CHECKS:
+                arguments.append(extract.ser(tuple(events)))
+            step = {"fn": spec[0], "args": arguments, "kwargs": {"listed": extract.ser(True)} if listed else {}}
+            if custom_reason(step) or contains_iterator(others):
+                raise extract.Unsupported("helper operand")
+            checked = record.copy()
+            for key in ("pick", "post", "brackets", "textOperands"):
+                if key in checked:
+                    step[key] = checked.pop(key)
+            checked["resultOperations"] = [*checked.get("resultOperations", []), json_numbers(step)]
+            checked["_dummyIds"] = extract.DUMMY_IDS.copy()
+            self.pending[site] = checked
+        except (extract.Unsupported, extract.PythonRuntime):
+            self.pending[site] = {"reason": "not-exported-api", "detail": origin + ": an operand of the helper is not serializable"}
+        return result
+
     def helper_comparison(self, site, function, value, expected):
         """Retain the measured producer and the operand used by the upstream comparison helper."""
         origin = callable_detail(function)
@@ -3321,7 +3621,10 @@ class Capture:
                                              "sympy.polys.tests.test_partfrac.test_apart_list.<locals>.dummy_eq"):
             return self.function(site, function)(value, expected)
         record = self.pending[site]
-        if ("reason" in record or record.get("exclusion") or contains_iterator(expected) or not isinstance(expected, (list, tuple, sympy.Basic))
+        if "reason" in record and record["reason"] != "non-call-expression" and not membership:
+            # the compared call itself is omitted: its reason stands for the assertion
+            return function(value, expected)
+        if ("reason" in record or record.get("exclusion") or contains_iterator(expected) or not isinstance(expected, (list, tuple, set, sympy.Basic))
                 or membership and (record["fn"] != "unify" or type(expected) not in (list, tuple))):
             self.pending[site] = {"reason": "not-exported-api", "detail": origin}
         else:

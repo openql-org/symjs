@@ -1579,7 +1579,8 @@ def _ser(o):
     if isinstance(o, _UF):
         return {"t": "UFnClass", "name": o.__name__, **({"nargs": sorted(int(n) for n in o.nargs)} if o.nargs != sympy.S.Naturals0 else {})}
     if isinstance(o, sympy.polys.polytools.GroebnerBasis):
-        return {"t": "Groebner", "exprs": [ser(e) for e in o.exprs], "gens": [ser(g) for g in o.gens], "order": str(o.order)}
+        return {"t": "Groebner", "exprs": [ser(e) for e in o.exprs], "gens": [ser(g) for g in o.gens], "order": str(o.order),
+                **({"polys": True} if o._options.polys else {})}
     if isinstance(o, sympy.Poly):
         return {"t": "Poly", "expr": ser(o.as_expr()), "gens": [ser(g) for g in o.gens], "domain": str(o.get_domain()), "pure": isinstance(o, sympy.PurePoly)}
     if isinstance(o, type) and issubclass(o, Basic) and not isinstance(o, sympy.FunctionClass):

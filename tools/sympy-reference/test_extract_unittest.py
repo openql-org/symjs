@@ -253,6 +253,103 @@ class UnitTestExtractorTests(unittest.TestCase):
         self.assertEqual((case["fn"], case["op"]), ("solveset", "truthy"))
         self.assertEqual(case["dummyComparison"]["t"], "FiniteSet")
 
+    def test_dummy_comparison_sympifies_a_python_set(self):
+        corpus = self.extract("""
+            from sympy.solvers.tests.test_solveset import dumeq
+            def test_solver():
+                x, y = symbols("x y")
+                assert dumeq(nonlinsolve([x - 1, y - 2], [x, y]), {(1, 2)})
+        """)
+        case, = corpus["cases"]
+        self.assertEqual((case["fn"], case["dummyComparison"]["t"]), ("nonlinsolve", "JsSet"))
+
+    def test_helper_check_applies_the_helper_to_the_measured_call_with_its_random_values(self):
+        source = textwrap.dedent('''
+            from sympy import Symbol, sin, exp, I
+            from sympy.core.random import verify_numerically, random_complex_number
+            x, y = Symbol('x'), Symbol('y')
+            def mytn(expr1, expr2, expr3, x, d=0):
+                subs = {}
+                for a in expr1.free_symbols:
+                    if a != x:
+                        subs[a] = random_complex_number()
+                return expr2 == expr3 and verify_numerically(expr1.subs(subs), expr2.subs(subs), x, d=d)
+            def test_rewrite():
+                assert mytn(y*sin(x), (y*sin(x)).rewrite(exp), -I*y*(exp(I*x) - exp(-I*x))/2, x)
+        ''')
+        events, _, _ = unit.execute_source(source, "sympy.functions.special.tests.test_error_functions", "functions", "test_fixture.py", 10)
+        case, = events
+        self.assertEqual(case["fn"], ".rewrite")
+        step, = case["resultOperations"]
+        self.assertEqual(step["fn"], "rewrite_agrees_numerically")
+        expr1, expr3, variable, d, draws = step["args"]
+        self.assertEqual((variable["name"], d["p"]), ("x", "0"))
+        kinds = [event["items"][0]["v"] for event in draws["items"]]
+        self.assertEqual(kinds, ["complex", "verify", "subs"])
+        verify = draws["items"][1]["items"]
+        self.assertEqual(verify[1]["items"][0]["items"][0]["name"], "x")
+        substitution = draws["items"][2]["items"][1]["items"][0]["items"]
+        self.assertEqual(substitution[0]["name"], "y")
+
+    def test_replayed_helper_records_its_uniform_draws(self):
+        source = textwrap.dedent('''
+            from sympy import exp_polar, I, pi, Ei
+            def tn_branch(func, s=None):
+                from sympy.core.random import uniform
+                def fn(x):
+                    if s is None:
+                        return func(x)
+                    return func(s, x)
+                c = uniform(1, 5)
+                expr = fn(c*exp_polar(I*pi)) - fn(c*exp_polar(-I*pi))
+                eps = 1e-15
+                expr2 = fn(-c + eps*I) - fn(-c - eps*I)
+                return abs(expr.n() - expr2.n()).n() < 1e-10
+            def test_ei():
+                assert tn_branch(Ei)
+        ''')
+        events, _, _ = unit.execute_source(source, "sympy.functions.special.tests.test_error_functions", "functions", "test_fixture.py", 10)
+        case, = events
+        self.assertEqual(case["fn"], "branch_jump")
+        func, draws = case["args"]
+        self.assertEqual(func["t"], "FnClass")
+        (kind, value), = [event["items"] for event in draws["items"]]
+        self.assertEqual(kind["v"], "uniform")
+        self.assertTrue(1 <= value["v"] <= 5)
+
+    def test_helper_without_a_replay_names_its_reason(self):
+        source = textwrap.dedent('''
+            from sympy import Symbol, Derivative
+            def test_sort_variable():
+                x, y = Symbol('x'), Symbol('y')
+                vsort = Derivative._sort_variable_count
+                def vsort0(*v, reverse=False):
+                    return [i[0] for i in vsort([(i, 0) for i in (reversed(v) if reverse else v)])]
+                assert vsort0(y, x) == [x, y]
+        ''')
+        events, _, _ = unit.execute_source(source, "sympy.core.tests.test_function", "core", "test_fixture.py", 10)
+        omitted, = events
+        self.assertEqual(omitted["reason"], "not-exported-api")
+        self.assertIn("Derivative._sort_variable_count", omitted["detail"])
+
+    def test_fact_helper_tolerates_the_entries_that_deduction_adds(self):
+        source = textwrap.dedent('''
+            from sympy.core.facts import FactRules, FactKB
+            def test_FactRules_deduce():
+                f = FactRules(['a -> b', 'b -> c', 'b -> d', 'c -> e'])
+                def D(facts):
+                    kb = FactKB(f)
+                    kb.deduce_all_facts(facts)
+                    return kb
+                assert D({'d': True}) == {'d': True}
+                assert D({'e': True}) == {'e': True}
+                assert D({'a': None}) == {'a': None}
+        ''')
+        events, _, _ = unit.execute_source(source, "sympy.core.tests.test_facts", "core", "test_fixture.py", 10)
+        first, second, unknown = events
+        self.assertEqual((first["fn"], second["fn"]), ("deduce_facts", "deduce_facts"))
+        self.assertIn("the value None", unknown["detail"])
+
     def test_fact_helper_preserves_the_original_compiled_rules(self):
         source = textwrap.dedent('''
             from sympy.core.facts import FactRules, FactKB
