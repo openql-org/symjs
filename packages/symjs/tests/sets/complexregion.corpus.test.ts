@@ -3009,27 +3009,27 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
   it("test_union_RealSubSet:1139", () => {
     expect(sympyStr(Union(Complexes, Integers))).toBe('Complexes');
   });
-  it.fails("test_SetKind_fancySet:1144", () => {
+  it("test_SetKind_fancySet:1144", () => {
     const x = new Sym('x');
     expect(sympyStr(kindOf(new ImageSet(x, new Pow(x, rational(2)), interval(rational(1), rational(4), false, false))))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_fancySet:1145", () => {
+  it("test_SetKind_fancySet:1145", () => {
     const x = new Sym('x');
     expect(sympyStr(kindOf(new ImageSet(x, new Pow(x, rational(2)), finiteSet(rational(1), rational(4)))))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_fancySet:1146", () => {
+  it("test_SetKind_fancySet:1146", () => {
     expect(sympyStr(kindOf(Rationals))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_fancySet:1147", () => {
+  it("test_SetKind_fancySet:1147", () => {
     expect(sympyStr(kindOf(Naturals))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_fancySet:1148", () => {
+  it("test_SetKind_fancySet:1148", () => {
     expect(sympyStr(kindOf(Integers))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_fancySet:1149", () => {
+  it("test_SetKind_fancySet:1149", () => {
     expect(sympyStr(kindOf(Range.of(rational(0), rational(3), rational(1))))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_fancySet:1153", () => {
+  it("test_SetKind_fancySet:1153", () => {
     expect(sympyStr(kindOf(new CartesianComplexRegion(ProductSet(interval(rational(2), rational(3), false, false), interval(rational(4), rational(6), false, false)))))).toBe('SetKind(TupleKind(NumberKind, NumberKind))');
   });
   it("test_issue_9980:1160", () => {
@@ -3126,7 +3126,7 @@ describe("sympy/sets/tests/test_fancysets.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Intersection(new ImageSet(x, new Add([rational(-3), x]), Integers), Integers))).toBe('Integers');
   });
-  it.fails("test_issue_16871b:1240", () => {
+  it("test_issue_16871b:1240", () => {
     const x = new Sym('x');
     expect(sympyStr(isSubset(new ImageSet(x, new Add([rational(-3), x]), Integers), Integers))).toBe('True');
   });

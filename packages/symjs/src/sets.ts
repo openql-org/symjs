@@ -44,6 +44,8 @@ export {
   SymmetricDifference,
   SymmetricDifferenceNode,
   symmetricDifference,
+  SetKind,
+  SetKindNode,
 } from './sets/sets';
 export { OmegaPower, OmegaPowerNode, Ordinal, OrdinalNode, convertOrdinal, omega, ord0 } from './sets/ordinals';
 export type { OrdinalLike } from './sets/ordinals';

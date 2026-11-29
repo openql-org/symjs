@@ -46,6 +46,8 @@ import { evalf as evalfExpr } from '../numeric/evalf';
 import { expand as expandExpr } from '../simplify/expand';
 import { simplify as simplifyExpr } from '../simplify/simplify';
 import { IdxNode } from './idx';
+import { SetExpr, setKindOf } from '../sets/sets';
+import { ComplexRegionNode } from '../sets/complexregion';
 import type { Kind } from '../core/kind';
 import { ArrayKindNode, BooleanKind, NumberKind, UndefinedKind } from '../core/kind';
 
@@ -1654,6 +1656,8 @@ export class Flatten implements Iterable<Expr> {
  */
 export function kindOf(e: Expr | Matrix): Kind {
   if (e instanceof ImmutableMatrixNode) return kindOf(e.matrix);
+  if (e instanceof ComplexRegionNode) return kindOf(e.sets);
+  if (e instanceof SetExpr) return setKindOf(e, kindOf);
   if (e instanceof Matrix) {
     const elementKind = e.data.length ? kindOf(at(e.data, 0)) : NumberKind;
     return MatrixKind(e.data.some((entry) => kindOf(entry) !== elementKind) ? UndefinedKind : elementKind);
