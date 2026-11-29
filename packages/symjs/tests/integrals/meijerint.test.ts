@@ -114,7 +114,7 @@ describe('meijerint_definite: the same values in other forms than SymPy', () => 
     // (SymPy's result)
     ["exp(-a*x)*sin(k*x)/x", "0", "oo", ["k*atan(sqrt(k**2/a**2))/(a*sqrt(k**2/a**2))", "(Eq(Abs(arg(k)), 0) & (Abs(arg(a)) < pi/2)) | (Eq(Abs(arg(k)), 0) & Eq(Abs(arg(a)), pi/2) & Ne(k**2/a**2, -1))"]],
     // SymPy: pi/(2*a) with (Abs(arg(a)) < pi/2) | (Ne(a**(-2), 0) & (Abs(arg(a)) < pi/2) & Ne(Abs(arg(a)), pi/2)), the same
-    ["1/(x**2+a**2)", "0", "oo", ["pi/(2*a)", "(Abs(arg(a)) < pi/2) | (Ne(a**(-2), 0) & (Abs(arg(a)) < pi/2) & Ne(Abs(arg(a)), -pi/2) & Ne(Abs(arg(a)), pi/2))"]],
+    ["1/(x**2+a**2)", "0", "oo", ["pi/(2*a)", "(Abs(arg(a)) < pi/2) | (Ne(a**(-2), 0) & (Abs(arg(a)) < pi/2) & Ne(Abs(arg(a)), pi/2))"]],
   ];
   it.each(symbolic)('%s over (%s, %s)', (f, lo, hi, want) => expect(run(f, lo, hi)).toEqual(want));
 });

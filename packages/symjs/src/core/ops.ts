@@ -857,7 +857,21 @@ export function pow(bx: ExprLike, ex: ExprLike): Expr {
     if (e.isZero) return S.One;
     if (e.isOne) return b;
   }
-  if (b instanceof Rational && b.isOne && !(e instanceof Special)) return S.One;
+  if (b instanceof Rational && b.isOne && !(e instanceof Special)) {
+    // 1 to an infinite power is undefined (SymPy: abs(exp).is_infinite)
+    return mayBeInfinite(e) || e instanceof Add && e.args.some(mayBeInfinite) ? S.NaN : S.One;
+  }
+  // SymPy Pow: a symbolic base to the power oo, by its position against 1 and -1
+  if (e === S.Infinity && !isNum(b) && !(b instanceof Special) && impl.fact !== undefined) {
+    const positive = (x: Expr): boolean => impl.fact?.(x, 'extended_positive') === true;
+    if (positive(add(b, -1))) return S.Infinity;
+    if (positive(add(b, 1)) && positive(sub(1, b))) return S.Zero;
+    if (positive(sub(-1, b))) {
+      const finite = impl.fact(b, 'finite');
+      if (finite === true) return S.ComplexInfinity;
+      if (finite === false) return S.NaN;
+    }
+  }
   if (isE(b) && e instanceof Float) return impl.evalf(new Pow(b, e), precToDps(e.prec));
   if (b instanceof Fn && b.name === 'exp_polar') return new Fn('exp_polar', [mul(at(b.args, 0), e)]);
   // SymPy KroneckerDelta._eval_power: a positive power is the delta, a negative one (other than -1) its reciprocal

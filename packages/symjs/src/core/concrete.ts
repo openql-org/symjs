@@ -6,7 +6,7 @@
  */
 
 import type { ExprLike } from './nodes';
-import { Derivative, Dummy, Expr, ExtensionExpr, Mul, Rel, Sym, UndefFn, impl, registerHeadResolver } from './nodes';
+import { Derivative, Dummy, Expr, ExtensionExpr, Mul, Rel, S, Sym, UndefFn, impl, registerHeadResolver } from './nodes';
 import { add, mul, pow, sub, sympify } from './ops';
 import { at, getOrThrow } from './guard';
 import { ReorderError } from './errors';
@@ -217,6 +217,8 @@ function withProcessedLimits(kind: 'Sum' | 'Product', fIn: ExprLike, limits: rea
   if (limits.length === 0) throw new RangeError(`${kind} requires a definite limit`);
   let f = sympify(fIn);
   if (f instanceof Rel && f.op === 'Eq') return impl.rebuild(f, [withProcessedLimits(kind, f.lhs, limits), withProcessedLimits(kind, f.rhs, limits)]);
+  // (SymPy ExprWithLimits.__new__: a sum or product of nan is nan)
+  if (f === S.NaN) return S.NaN;
   const args: Expr[] = [];
   for (const limit of limits) {
     if (limit instanceof Rel) throw new TypeError(`A relational expression cannot be used as a ${kind} limit`);

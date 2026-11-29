@@ -1031,6 +1031,8 @@ export function fn(name: FnName, args: readonly ExprLike[], opts: { evaluate?: b
   const form = lim && x0 !== undefined ? infiniteForm(x0) : undefined;
   const l = lim && form ? lim(form) : undefined;
   if (l !== undefined) return l;
+  // the empty Min and Max are their identities (SymPy MinMaxBase)
+  if (xs.length === 0 && (name === 'Min' || name === 'Max')) return name === 'Min' ? S.Infinity : S.NegativeInfinity;
   // (SymPy: these functions of nan are nan)
   if (x0 === S.NaN && rest.length === 0 && NAN_TO_NAN.has(name)) return S.NaN;
   const ev = evaluators[name];

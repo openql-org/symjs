@@ -1456,6 +1456,8 @@ export function integral(ex: ExprLike, ...limits: readonly (ExprLike | readonly 
     return integral(f, at(variables, 0));
   }
   if (f instanceof Rel && f.op === 'Eq') return Eq(integral(f.lhs, ...limits), integral(f.rhs, ...limits));
+  // (SymPy Integral.__new__: the integral of nan is nan)
+  if (f === S.NaN) return S.NaN;
   const isLimit = (v: ExprLike | readonly ExprLike[]): v is readonly ExprLike[] => Array.isArray(v);
   let result = f;
   for (const input of limits) {
@@ -1582,7 +1584,44 @@ function integrationLimits(args: readonly (IntegrateLimitArg | IntegrateOptions)
 const isExprLike = (v: unknown): v is ExprLike => v instanceof Expr || typeof v === 'number' || typeof v === 'bigint';
 
 function integrateSym(ex: ExprLike, x: Sym, limits: readonly [ExprLike, ExprLike] | undefined, opts: IntegrateOptions): Expr {
-  let f = sympify(ex);
+  const f = sympify(ex);
+  // (SymPy Integral of nan is nan)
+  if (f === S.NaN) return S.NaN;
+  const result = integrateSymbolic(f, x, limits, opts);
+  return limits !== undefined && f.has(S.I) && !acceptsNumerically(f, x, limits, result) ? new Integral([f, x, ...limits.map(sympify)]) : result;
+}
+
+/** Set while a quadrature checks a result (the evaluation may integrate again). */
+let checkingNumerically = false;
+
+/**
+ * A closed complex definite integral evaluated through an antiderivative agrees with its
+ * quadrature (an antiderivative such as Ei(exp(I*x)) has a branch cut that the path can
+ * cross, where F(b) - F(a) is not the integral); true when the quadrature gives no value.
+ */
+function acceptsNumerically(f: Expr, x: Sym, limits: readonly [ExprLike, ExprLike], result: Expr): boolean {
+  const [a, b] = limits.map(sympify);
+  if (a === undefined || b === undefined || !a.isComparable || !b.isComparable || f.freeSymbols().size !== 1 || !result.isNumber || some(result, (e) => e instanceof Integral)) return true;
+  if (checkingNumerically) return true;
+  let quadrature: Expr;
+  checkingNumerically = true;
+  try {
+    quadrature = impl.evalf(new Integral([f, x, a, b]), 15);
+  } finally {
+    checkingNumerically = false;
+  }
+  const value = impl.evalf(result, 15);
+  if (!quadrature.isNumber || some(quadrature, (e) => e instanceof Integral)) return true;
+  try {
+    const [p, q] = [value.toComplex(), quadrature.toComplex()];
+    return Math.hypot(p.re - q.re, p.im - q.im) <= 1e-8 * Math.max(1, Math.hypot(q.re, q.im));
+  } catch {
+    return true;
+  }
+}
+
+function integrateSymbolic(ex: Expr, x: Sym, limits: readonly [ExprLike, ExprLike] | undefined, opts: IntegrateOptions): Expr {
+  let f = ex;
   if (f instanceof Integral && impl.doit) {
     // On an interval with nonnegative endpoints its interior variable is positive.
     // Carry that fact into inner integrals before deciding where their poles lie.

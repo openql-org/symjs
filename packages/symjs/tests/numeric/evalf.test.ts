@@ -31,7 +31,8 @@ it('evaluates closed definite integrals before converting to Float', () => {
   const saved = { ...impl };
   try {
     delete impl.doit;
-    expect(evalf(exact)).toBeInstanceOf(sj.Integral);
+    // (the quadrature does not need the integrator)
+    expect(String(evalf(exact))).toBe('0.333333333333333');
   } finally {
     Object.assign(impl, saved);
   }
@@ -79,7 +80,7 @@ it('is_comparable requires a real value with significant bits', () => {
   const registry = { ...impl };
   delete impl.doit;
   try {
-    expect(sj.isComparable(new sj.Integral([sj.sympify(2), x, sj.S.One, sj.sympify(2)]))).toBe(false);
+    expect(sj.isComparable(new sj.Integral([sj.sympify(2), x, sj.S.One, sj.sympify(2)]))).toBe(true);
   } finally { Object.assign(impl, registry); }
 });
 
