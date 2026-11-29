@@ -1182,3 +1182,36 @@ it('expand distributes a matrix product over matrix sums (SymPy MatMul._eval_exp
   expect(sstr(sj.expand(product))).toBe('A*C + A*D + B*C + B*D');
   expect(sstr(sj.expand(product, { mul: false }))).toBe('(A + B)*(C + D)');
 });
+
+describe('dimension checks and matrix-scalar relations', () => {
+  it('rejects dimensions known not to be nonnegative integers (SymPy _check_dim)', () => {
+    const twoI = mul(2.0, ImagUnit);
+    expect(() => MatrixSymbol('A', twoI, 2)).toThrow(RangeError);
+    expect(() => ZeroMatrix(2, twoI)).toThrow(RangeError);
+    expect(() => Identity(twoI)).toThrow(RangeError);
+    expect(() => OneMatrix(symbol('n', { nonnegative: false }), 2)).toThrow(RangeError);
+    expect(s(MatrixSymbol('A', symbol('n'), 2))).toBe('A');
+  });
+  it('a matrix never equals a scalar (SymPy _eval_is_eq(MatrixExpr, Expr))', () => {
+    const M = ImmutableMatrix(Matrix.of([[1, 2], [3, 4]]));
+    expect(Eq(M, 2)).toBe(S.false);
+    expect(Eq(2, MatrixSymbol('A', 2, 2))).toBe(S.false);
+    expect(sj.Ne(M, symbol('x'))).toBe(S.true);
+  });
+  it('keeps exp(A)*exp(B) apart for noncommuting exponents', () => {
+    const [A, B] = [MatrixSymbol('A', 2, 2), MatrixSymbol('B', 2, 2)];
+    expect(s(mul(exp(A), exp(B)))).toBe('exp(A)*exp(B)');
+    expect(sj.isInstance(mul(exp(A), exp(B)), 'exp')).toBe(false);
+  });
+  it('MatAdd and MatMul are instances of Add and Mul', () => {
+    const [A, B] = [MatrixSymbol('A', 2, 2), MatrixSymbol('B', 2, 2)];
+    expect(sj.isInstance(MatAdd(A, B), 'Add')).toBe(true);
+    expect(sj.isInstance(MatMul(A, B), 'Mul')).toBe(true);
+  });
+});
+
+it('interpolates explicit matrices into parsed expressions and rejects other objects', () => {
+  const M = Matrix.of([[1, 2], [3, 4]]);
+  expect(s(sj.ex`${M}`)).toBe('Matrix([[1, 2], [3, 4]])');
+  expect(() => sj.ex`${{} as never} + 1`).toThrow(sj.SympifyError);
+});

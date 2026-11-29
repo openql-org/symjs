@@ -13,14 +13,13 @@
 
 import { Add, Constant, type Expr, ExtensionExpr, Float, Mul, Pow, Rational, S, Sym } from '../core/nodes';
 import { at, defined, first } from '../core/guard';
-import { asRealImag } from '../core/methods';
+import { asNumerDenom, asRealImag } from '../core/methods';
 import type { ExprLike } from '../core/nodes';
 import { mul, pow, sympify } from '../core/ops';
 import { freeSymbols } from '../core/traverse';
 import { ordered } from '../core/match';
 import { fact } from '../core/exprfacts';
 import { expand } from '../simplify/expand';
-import { fraction } from '../simplify/rational';
 import { CC } from './domains/complexfield';
 import { QQ_I, ZZ_I } from './domains/gaussiandomains';
 import { AlgebraicField } from './domains/algebraicfield';
@@ -124,7 +123,7 @@ const coefficientsOf = (e: Expr): Expr[] => (e instanceof Add ? e.args : [e]).ma
 
 /** A polynomial ring or fraction field of the generators; null when none applies (SymPy _construct_composite). */
 function constructComposite(coeffs: readonly Expr[], opt: Options): Construction | null {
-  const parts = coeffs.map((c) => fraction(c)).map(([n, d]) => [expand(n), expand(d)] as const);
+  const parts = coeffs.map((c) => asNumerDenom(c)).map(([n, d]) => [expand(n), expand(d)] as const);
   const gens = generators(parts.flat());
   if (opt.composite === null) {
     if (gens.some((g) => freeSymbols(g).size === 0)) return null;

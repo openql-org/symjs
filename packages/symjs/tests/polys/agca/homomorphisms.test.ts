@@ -88,3 +88,11 @@ it('adds, subtracts, scales, divides and compares linear maps', () => {
   expect(id.equals(column)).toBe(false);
   expect(id.equals(row)).toBe(false);
 });
+
+it('rejects a source or target that is not a module', () => {
+  const x = new Sym('x');
+  const F = new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2);
+  const fake = { ring: F.ring } as unknown as typeof F;
+  expect(() => homomorphism(F, fake, [[1, 0], [0, 1]])).toThrow(TypeError);
+  expect(() => homomorphism(fake, F, [[1, 0], [0, 1]])).toThrow(TypeError);
+});

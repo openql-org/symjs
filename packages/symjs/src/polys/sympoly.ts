@@ -15,7 +15,7 @@ import { Concrete, factorConcreteSum } from '../core/concrete';
 import { parse } from '../parsing/parser';
 import type { NoMatchResult } from '../core/truth';
 import { NoMatch, isNoMatch } from '../core/truth';
-import { asContentPrimitive, asRealImag, isPolynomial } from '../core/methods';
+import { asContentPrimitive, asNumerDenom, asRealImag, isPolynomial } from '../core/methods';
 import { at, defined, expectType, first, getOrThrow, pair } from '../core/guard';
 import { isExpr, splitVariadic, type Variadic } from '../core/variadic';
 import { isIntegerQ, isPositive, isReal } from '../core/assumptions';
@@ -261,17 +261,12 @@ export function inferDomain(cs: Expr[]): string {
   });
   const names = gens.map((g) => str(g)).join(',');
   if (polyOk) return `${rational ? 'QQ' : 'ZZ'}[${names}]`;
-  const fracOk = cs.every((c) =>
-    (c instanceof Mul ? c.args : [c]).every((f) => {
-      if (f instanceof Rational) {
-        if (!f.isInteger) rational = true;
-        return true;
-      }
-      const b = f instanceof Pow && f.exp instanceof Rational && f.exp.isInteger ? f.base : f;
-      return b instanceof Sym || (b instanceof Add && b.args.every((a) => a instanceof Sym || a instanceof Rational));
-    }),
-  );
-  if (fracOk) return `${rational ? 'QQ' : 'ZZ'}(${names})`;
+  // SymPy _construct_composite: the numerators and denominators (as_numer_denom, with integer coefficients)
+  // are polynomials in the symbols
+  const polynomialIn = (e: Expr): boolean => (e instanceof Add ? e.args : [e]).every((t) => (t instanceof Mul ? t.args : [t]).every((f) =>
+    f instanceof Rational || (f instanceof Pow && f.exp instanceof Rational && f.exp.isInteger && f.exp.isPositive ? f.base : f) instanceof Sym));
+  const fracOk = cs.every((c) => asNumerDenom(c).every((part) => polynomialIn(expand(part))));
+  if (fracOk) return `ZZ(${names})`;
   return 'EX';
 }
 
@@ -755,6 +750,8 @@ export class Poly {
     }
     const inferred = requestedDomain ?? inferDomain(list.length ? list.map((t) => t.coeff) : [S.Zero]);
     const domain = opts.field === true && requestedDomain === undefined ? fieldDomainName(inferred) : inferred;
+    // an element of a fraction field is a quotient of polynomials in lowest terms
+    if (requestedDomain === undefined && /^(ZZ|QQ)\(/.test(domain)) for (const t of list) t.coeff = cancel(t.coeff);
     const nonzero = list.filter(({ coeff }) => !(coeff instanceof Add && mapBottomUp(coeff, combineRationalRadicals).equals(S.Zero)));
     return new Poly(gs, nonzero, domain, opts.pure ?? false);
   }

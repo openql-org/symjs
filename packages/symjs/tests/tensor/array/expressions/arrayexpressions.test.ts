@@ -271,3 +271,18 @@ it('parenthesizes additive array element parents in both printers', () => {
   expect(str(element)).toBe('(x + y)[0]');
   expect(latex(element)).toBe('{{\\left(x + y\\right)}_{0}}');
 });
+
+describe('ArrayContraction canonicalization (SymPy _canonicalize)', () => {
+  const k = new Sym('k');
+  it('drops single-index contractions of axes of length one', () => {
+    const a = new ArraySymbol('a', [k, 1]), b = new ArraySymbol('b', [k, 1]);
+    expect(String(new C(a, [1]).doit())).toBe('a');
+    expect(String(new C(new TP(a, b), [0, 2], [1], [3]).doit())).toBe('ArrayContraction(ArrayTensorProduct(a, b), (0, 2))');
+  });
+  it('lowers contractions into the summand factors (SymPy _lower_contraction_to_addends)', () => {
+    const Pm = MatrixSymbol('P', k, k), M = MatrixSymbol('M', k, k), N = MatrixSymbol('N', k, k), Q = MatrixSymbol('Q', k, k);
+    const sum = new ArrayAdd(new TP(M, N), new TP(N, M));
+    expect(String(new C(new TP(Pm, sum, Q), [3, 4]).doit())).toBe('ArrayTensorProduct(P, ArrayAdd(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), ArrayContraction(ArrayTensorProduct(N, M), (1, 2))), Q)');
+    expect(String(new C(new TP(Pm, sum, Q), [1, 2], [3, 4], [5, 6]).doit())).toBe('ArrayContraction(ArrayTensorProduct(ArrayAdd(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), ArrayContraction(ArrayTensorProduct(N, M), (1, 2))), P, Q), (0, 3), (1, 4))');
+  });
+});

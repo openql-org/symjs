@@ -262,3 +262,13 @@ describe('eval_rational keeps the refinement state of a real root (SymPy test_ev
     expect(sj.sstr(new sj.CRootOf(parse('x**3 - x'), 1).evalRational())).toBe('0');
   });
 });
+
+describe('conjugate of CRootOf (SymPy ComplexRootOf._eval_conjugate)', () => {
+  it('pairs the nonreal roots and keeps the real ones', () => {
+    const f = parse('x**6 - x + 1');
+    const rs = Poly.from(f).allRoots();
+    expect(rs.map((r) => sj.str(sj.conjugate(r)))).toEqual([1, 0, 3, 2, 5, 4].map((i) => `CRootOf(x**6 - x + 1, ${i})`));
+    const real = rootOf(parse('x**3 - x - 1'), 0);
+    expect(sj.conjugate(real)).toBe(real);
+  });
+});

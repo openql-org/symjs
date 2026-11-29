@@ -48,3 +48,10 @@ for (const [index, fixture] of upstream.factories.entries()) it(`SymPy ${fixture
     numericEqual(actual.getData(), expected.data);
   });
 });
+
+it('plotted expressions without tuples share one free symbol (SymPy _check_arguments)', () => {
+  const [x, y] = [symbol('x'), symbol('y')];
+  expect(() => plot(x, y)).toThrow(RangeError);
+  const p = plot(x, parse('x**2'));
+  expect(p.length).toBe(2);
+});

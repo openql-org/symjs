@@ -2025,3 +2025,9 @@ describe('generators found by decompose_power and the dense representation (SymP
     expect(sj.Poly.from(parse('x**2 - 1')).rep.equals(new sj.DMPJs([1n, 0n, -1n], sj.ZZ))).toBe(true);
   });
 });
+
+it('factor takes the generators as positional arguments', () => {
+  const [x, y] = symbols('x y');
+  expect(str(sj.factor(parse('x**2*y - y'), x))).toBe(str(sj.factor(parse('x**2*y - y'), { gens: [x] })));
+  expect(y).toBeDefined();
+});

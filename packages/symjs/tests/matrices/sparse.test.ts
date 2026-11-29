@@ -139,3 +139,11 @@ it('preserves matrix class priority and rejects partially specified dimensions',
   // @ts-expect-error Both dimensions must be supplied together.
   expect(() => new MutableSparseMatrix(null, 1, [[1, 2]])).toThrow(RangeError);
 });
+
+it('a scalar multiple of a sparse matrix is sparse (SymPy MutableSparseMatrix.__mul__)', () => {
+  const [x] = symbols('x');
+  const c = new MutableSparseMatrix(2, 2, [[1, 2], [3, 0]]).mul(x);
+  expect(c instanceof MutableSparseMatrix).toBe(true);
+  expect(str(c.get(0, 1))).toBe('2*x');
+  expect(new MutableSparseMatrix(2, 2, [[1, 2], [3, 0]]).scale(5) instanceof MutableSparseMatrix).toBe(true);
+});

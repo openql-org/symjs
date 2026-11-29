@@ -129,3 +129,30 @@ it('propagates errors unrelated to the availability of a root-sum formula', () =
     invert.mockRestore();
   }
 });
+
+describe('RootSum.evalf (SymPy RootSum._eval_evalf)', () => {
+  it('adds the function values at the numerical roots', () => {
+    const x = sj.symbol('x');
+    const r = sj.apart(sj.parse('1/(x**4 + 0.5*x + 1)'), x, { full: true });
+    expect(r).toBeInstanceOf(RootSumNode);
+    const v = sj.evalf(r);
+    expect(v).not.toBeInstanceOf(RootSumNode);
+    expect(sj.str(sj.evalf(sj.subs(v, [[x, 0]]))).startsWith('1.00000000000')).toBe(true);
+  });
+  it('stays unevaluated when the roots cannot be computed numerically', () => {
+    const [w, b] = sj.symbols('w b');
+    const r = new RootSumNode([sj.parse('w**3 + a*w + 1'), sj.Lambda([b], b), w]);
+    expect(sj.evalf(r)).toBeInstanceOf(RootSumNode);
+  });
+});
+
+it('RootSum.evalf passes on unexpected errors of the root finder', async () => {
+  const nrootsModule = await import('../../src/polys/nroots');
+  const spy = vi.spyOn(nrootsModule, 'nroots').mockImplementation(() => { throw new TypeError('boom'); });
+  try {
+    const [w, b] = sj.symbols('w b');
+    expect(() => sj.evalf(new RootSumNode([sj.parse('w**3 + 2*w + 1'), sj.Lambda([b], b), w]))).toThrow(TypeError);
+  } finally {
+    spy.mockRestore();
+  }
+});

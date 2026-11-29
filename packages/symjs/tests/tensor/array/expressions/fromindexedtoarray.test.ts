@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { ArraySymbol, ArrayElement, MatrixSymbol, Sum, Sym, S, add, mul, sin, pow, str, convertIndexedToArray } from '../../../../src/index';
+import { ArraySymbol, ArrayElement, KroneckerDelta, MatrixSymbol, Sum, Sym, S, add, mul, sin, pow, str, convertIndexedToArray } from '../../../../src/index';
 import { NotImplementedError } from '../../../../src/core/errors';
 const refs: Record<string, string> = JSON.parse(readFileSync(new URL('./references.json', import.meta.url), 'utf8'));
 const A = new ArraySymbol('A', [2, 2]), B = new ArraySymbol('B', [2, 2]);
@@ -68,4 +68,19 @@ it('returns the index labels of converted axes before fixed-coordinate selection
   expect(converted.expression.equals(convertIndexedToArray(product))).toBe(true);
   expect(convertIndexedToArray(M.at(0, j), { returnIndices: true })).toEqual({ expression: M, indices: [S.Zero, j] });
   expect(() => convertIndexedToArray(M.at(add(i, 1), j), { returnIndices: true })).toThrow(NotImplementedError);
+});
+
+it('identifies the indices of Kronecker deltas (SymPy kronecker_delta_repl)', () => {
+  const l = new Sym('l'), m = new Sym('m'), n = new Sym('n');
+  const K = MatrixSymbol('K', k, k), L = MatrixSymbol('L', k, k);
+  const delta = (a: Sym, b: Sym) => KroneckerDelta(a, b);
+  const r1 = convertIndexedToArray(mul(delta(i, j), K.at(i, k)), { returnIndices: true });
+  expect([str(r1.expression), r1.indices.map(str).join(' ')]).toEqual(['K', '{i, j} k']);
+  const r2 = convertIndexedToArray(mul(delta(i, j), delta(j, k), K.at(i, l)), { returnIndices: true });
+  expect(r2.indices.map(str).join(' ')).toBe('{i, j, k} l');
+  const e = mul(add(mul(K.at(i, j), L.at(k, l)), mul(K.at(k, l), L.at(i, j))), delta(j, k));
+  expect(str(convertIndexedToArray(e))).toBe('ArrayAdd(ArrayDiagonal(ArrayTensorProduct(K, L), (1, 2)), ArrayDiagonal(ArrayTensorProduct(L, K), (1, 2)))');
+  expect(str(convertIndexedToArray(mul(delta(i, j), K.at(i, k)), [k, j]))).toBe('PermuteDims(K, (0 1))');
+  expect(str(convertIndexedToArray(Sum(mul(delta(i, j), K.at(i, m)), [j, 0, add(k, -1)])))).toBe(str(convertIndexedToArray(Sum(K.at(i, m), [i, 0, add(k, -1)]))));
+  expect(str(convertIndexedToArray(mul(delta(m, n), K.at(m, 0))))).toBe('K[{m, n}, 0]');
 });

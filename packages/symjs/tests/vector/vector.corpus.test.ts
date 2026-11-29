@@ -204,7 +204,7 @@ describe("sympy/vector/tests/test_vector.py", () => {
   it("test_kind:74", () => {
     expect(sympyStr(kindOf(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 2)))).toBe('NumberKind');
   });
-  it.fails("test_kind:77", () => {
+  it("test_kind:77", () => {
     expect(sympyStr(kindOf(new Mul([rational(2), at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)])))).toBe('VectorKind(NumberKind)');
   });
   it("test_kind:81", () => {

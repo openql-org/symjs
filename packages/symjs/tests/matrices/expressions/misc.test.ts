@@ -160,3 +160,8 @@ describe('remaining branches (SymPy 1.14)', () => {
     expect(latex(CompanionMatrix(Poly.from(x, [x])))).toBe('\\operatorname{CompanionMatrix}\\left(\\operatorname{Poly}{\\left( x, x, domain=\\mathbb{Z} \\right)}\\right)');
   });
 });
+
+it('MatrixSet contains a matrix symbol of its symbolic shape (no entries to test)', () => {
+  const [n, m] = [symbol('n', { integer: true }), symbol('m', { integer: true })];
+  expect(MatrixSet(n, m, Reals).contains(MatrixSymbol('A', n, m))).toBe(true);
+});

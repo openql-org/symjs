@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { Expr } from '../../src';
+import { MutableSparseMatrix, Rational } from '../../src';
 import {
   I,
   Integral,
@@ -827,4 +828,33 @@ it('substitutes a symbol given by name in every element', async () => {
   const sj = await import('../../src');
   const x = new sj.Sym('x');
   expect(String(sj.ImmutableDenseNDimArray.fromiter([[x, x.pow(2)]]).subs('x', 3))).toBe('[3, 9]');
+});
+
+describe('sparse tomatrix and the kind of numbers times vectors', () => {
+  it('converts a sparse array to a sparse matrix (SymPy SparseNDimArray.tomatrix)', () => {
+    expect(MutableSparseNDimArray([1, 2, 3, 4], [2, 2]).tomatrix()).toBeInstanceOf(MutableSparseMatrix);
+    expect(ImmutableSparseNDimArray([1, 2, 3, 4], [2, 2]).tomatrix()).toBeInstanceOf(MutableSparseMatrix);
+  });
+});
+
+it('differentiates with [variable, count] pairs and rejects invalid counts', () => {
+  const x = new Sym('x');
+  const a = ImmutableDenseNDimArray([mul(x, x, x), x], [2]);
+  expect(String(a.diff([x, 2]))).toBe(String(a.diff(x, x)));
+  expect(String(a.diff([x, 1n]))).toBe(String(a.diff(x)));
+  expect(String(a.diff(x, 2n))).toBe(String(a.diff(x, x)));
+  expect(String(a.diff([x, Rational.of(2)]))).toBe(String(a.diff(x, 2)));
+  expect(() => a.diff([x, -1])).toThrow(RangeError);
+  expect(() => a.diff([x, Rational.of(1, 2)])).toThrow(RangeError);
+});
+
+it('gives the kinds of explicit matrices, matrix sets, complex regions and products', async () => {
+  const sj = await import('../../src');
+  const [x, y] = [new Sym('x'), new Sym('y')];
+  expect(String(sj.kindOf(sj.ImmutableMatrix(sj.Matrix.of([[1]]))))).toBe('MatrixKind(NumberKind)');
+  expect(String(sj.kindOf(sj.MatrixSet(2, 2, sj.Reals)))).toBe('SetKind(MatrixKind(NumberKind))');
+  expect(String(sj.kindOf(sj.ComplexRegion(sj.ProductSet(sj.interval(0, 1), sj.interval(0, 1)))))).toBe('SetKind(TupleKind(NumberKind, NumberKind))');
+  expect(sj.kindOf(mul(x, y))).toBe(sj.NumberKind);
+  expect(sj.kindOf(new sj.Mul([new Sym('A', { commutative: false }), x]))).toBe(sj.UndefinedKind);
+  expect(sj.kindOf(new sj.Mul([new Sym('A', { commutative: false }), new Sym('B', { commutative: false })]))).toBe(sj.UndefinedKind);
 });

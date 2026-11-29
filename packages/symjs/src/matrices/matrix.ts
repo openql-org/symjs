@@ -6,7 +6,7 @@
  */
 
 import { at, defined, first } from '../core/guard';
-import { NonInvertibleMatrixError, NonSquareMatrixError, ShapeError } from '../core/errors';
+import { NonInvertibleMatrixError, NonSquareMatrixError, NotImplementedError, ShapeError } from '../core/errors';
 import type { ComplexValue, EvalfOptions, ExprLike, NumericValues, Substitution } from '../core/nodes';
 import { Expr, Float, Rational, S, Sym, impl, isNum } from '../core/nodes';
 import { add, mul, pow, sqrt, sympify } from '../core/ops';
@@ -23,6 +23,7 @@ import { evalf, lambdify, toComplex } from '../numeric/evalf';
 import { asInt } from '../ntheory/intutil';
 import { linrecCoeffs } from '../discrete/recurrences';
 import { roots } from '../polys/poly';
+import { Poly } from '../polys/sympoly';
 import { latex } from '../printing/latex';
 import { str } from '../printing/str';
 import { expand as expandExpr, expandMul as expand, type ExpandHints } from '../simplify/expand';
@@ -929,7 +930,15 @@ export class Matrix {
     const above = this.data.filter((_, k) => Math.floor(k / this.cols) < k % this.cols);
     if (this.isSquare && (below.every(isZero) || above.every(isZero))) return Array.from({ length: n }, (_, i) => this.get(i, i));
     const lam = new Sym('lambda_');
-    const values = roots(this.charpoly(lam), lam, { skipQuintic: !errorWhenIncomplete });
+    const cp = this.charpoly(lam);
+    let values: Expr[];
+    try {
+      values = roots(cp, lam, { skipQuintic: !errorWhenIncomplete });
+    } catch (error) {
+      // SymPy _eigenvals_dict: the roots that radicals do not give are taken from Poly.all_roots
+      if (!(error instanceof NotImplementedError)) throw error;
+      values = Poly.from(cp, [lam]).allRoots();
+    }
     return simplifyRoots ? values.map(simplify) : values;
   }
 

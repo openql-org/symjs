@@ -52,6 +52,15 @@ export class VectorKindNode extends Kind {
     return k;
   }
   /**
+   * The kind of a number times a vector: a vector of the same component kind.
+   *
+   * @returns This vector kind.
+   * @see SymPy `sympy.vector.kind.num_vec_mul`
+   */
+  override timesNumber(): VectorKindNode {
+    return this;
+  }
+  /**
    * Formats this vector kind as text.
    *
    * @returns The formatted text.

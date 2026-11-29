@@ -105,3 +105,19 @@ it('constructs algebraic fields of complex roots of unity', () => {
   expect(repr(coefficients)).toBe('[ANP([MPQ(-1,1), MPQ(-1,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)], QQ), ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)], QQ), ANP([MPQ(1,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)], QQ)]');
   expect(String(constructDomain([P('exp(x)')], { extension: true })[0])).toBe('EX');
 });
+
+describe('composite domains of sums of fractions (SymPy _construct_composite: as_numer_denom)', () => {
+  it('finds a fraction field and cancels the Poly coefficients', () => {
+    const a = new Sym('a'), b = new Sym('b'), c = new Sym('c'), x = new Sym('x');
+    expect(String(constructDomain([P('a/(a+b) + b/(a+b)'), P('1')])[0])).toBe('ZZ(a,b)');
+    const p = Poly.from(P('x**2 + (2*a*b/(a+b) + a*c/(a+b))*x + 1'), [x]);
+    expect(p.domain).toBe('ZZ(a,b,c)');
+    expect(String(p.coeffs()[1])).toBe('(2*a*b + a*c)/(a + b)');
+    expect(Poly.from(P('x**2 + a*x/(a+b) + b*x/(a+b)'), [x]).coeffs().map(String)).toEqual(['1', '1']);
+    expect(Poly.from(P('x + sin(a)/(a+b)'), [x]).domain).toBe('EX');
+    expect(Poly.from(P('x + a/(2*(a+b))'), [x]).domain).toBe('ZZ(a,b)');
+    const q = Poly.from(P('a/2*x + 1/(a+b)'), [x]);
+    expect([q.domain, q.coeffs().map(String).join(' ; ')]).toEqual(['ZZ(a,b)', 'a/2 ; 1/(a + b)']);
+    expect([a, b, c].length).toBe(3);
+  });
+});

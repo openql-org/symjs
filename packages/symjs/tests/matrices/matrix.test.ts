@@ -567,3 +567,18 @@ it('inserts rows at exact symbolic integer indices', () => {
   expect(column.rowInsert(Rational.of(1), Matrix.col(2)).equals(Matrix.col(1, 2, 3))).toBe(true);
   expect(() => column.rowInsert(Rational.of(1, 2), Matrix.col(2))).toThrow(RangeError);
 });
+
+describe('eigenvalues beyond radicals (SymPy _eigenvals_dict)', () => {
+  it('takes the roots from Poly.all_roots when radicals do not give them', () => {
+    const m = Matrix.of([[3, 0, 0, 0, -3], [0, -3, -3, 0, 3], [0, 3, 0, 3, 0], [0, 0, 3, 0, 3], [3, 0, 0, 3, 0]]);
+    const vals = m.eigenvals(true, true);
+    expect(vals.map(String)).toEqual([0, 1, 2, 3, 4].map((i) => `3*CRootOf(x**5 - x**3 + 1, ${i})`));
+    expect(() => Matrix.of([[0, parse('sqrt(2)')], [1, 0]]).eigenvals(false, true)).not.toThrow();
+  });
+});
+
+it('counts eigenvalue multiplicities in the map form', () => {
+  const m = Matrix.of([[2, 1], [0, 2]]);
+  expect([...m.eigenvals({})].map(([k, v]) => `${String(k)}:${v}`)).toEqual(['2:2']);
+  expect([...Matrix.of([[0, 1], [1, 0]]).eigenvals({ simplify: false, errorWhenIncomplete: false })].length).toBe(2);
+});

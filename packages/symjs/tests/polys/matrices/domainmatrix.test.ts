@@ -277,3 +277,14 @@ it('unifies domain matrices using a trailing format option', () => {
   expect(dense.unify(dense.toSparse(), { fmt: 'sparse' }).map((m) => m.rep.fmt)).toEqual(['sparse', 'sparse']);
   expect(() => dense.unify({ fmt: 'invalid' })).toThrow(RangeError);
 });
+
+it('rejects a DDM or SDM given with a shape (SymPy: use from_rep)', () => {
+  const ddm = new DDM([[ZZ.one, ZZ.fromSympy(Rational.of(2))]], [1, 2], ZZ);
+  expect(() => new DomainMatrix(ddm, [1, 2], ZZ)).toThrow(TypeError);
+  expect(() => new DomainMatrix(ddm.toSdm(), [1, 2], ZZ)).toThrow(TypeError);
+  expect(new DomainMatrix(ddm).shape).toEqual([1, 2]);
+});
+
+it('fromRep rejects a value that is not a representation', () => {
+  expect(() => DomainMatrix.fromRep([[ZZ.one]] as never)).toThrow(TypeError);
+});

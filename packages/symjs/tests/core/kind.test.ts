@@ -11,3 +11,9 @@ it('retains ordered element kinds, including nested and empty tuples', () => {
   expect(String(new TupleKind(kind))).toBe('TupleKind(TupleKind(NumberKind, BooleanKind))');
   expect(String(new TupleKind())).toBe('TupleKind()');
 });
+
+it('inspects as its name and registers no product with numbers by default', async () => {
+  const { inspect } = await import('node:util');
+  expect(inspect(NumberKind)).toBe('NumberKind');
+  expect(NumberKind.timesNumber()).toBeUndefined();
+});

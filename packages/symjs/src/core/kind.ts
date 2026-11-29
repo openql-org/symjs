@@ -20,6 +20,14 @@ export abstract class Kind {
    * @returns The formatted string.
    */
   abstract toString(): string;
+  /**
+   * The kind of a product of an object of this kind with numbers (SymPy `Mul._kind_dispatcher`).
+   *
+   * @returns The kind of the product, or `undefined` when this kind registers no such rule.
+   */
+  timesNumber(): Kind | undefined {
+    return undefined;
+  }
   [Symbol.for('nodejs.util.inspect.custom')](): string {
     return this.toString();
   }

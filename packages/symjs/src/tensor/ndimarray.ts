@@ -16,7 +16,7 @@
  * their structural key follows their current contents.
  */
 
-import { at, cast, defined, expectType } from '../core/guard';
+import { at, cast, defined, expectType, first } from '../core/guard';
 import type { Key } from '../printing/sortkey';
 import { classKey as classKeyExpr, sortKey as sortKeyExpr } from '../printing/sortkey';
 import type { Query, Replacement } from '../core/match';
@@ -30,7 +30,7 @@ import { rcall as rcallExpr, type AtomFilter } from '../core/methods';
 import { xreplace as xreplaceExpr } from '../core/traverse';
 import { isHypergeometric as isHypergeometricExpr } from '../simplify/gammasimp';
 import type { EvalfOptions, ExprLike, NumericValues, Substitution } from '../core/nodes';
-import { BoolAtom, Derivative, Expr, ExtensionExpr, Integral, Rational, Rel, S, UndefFn, compareExpr } from '../core/nodes';
+import { BoolAtom, Derivative, Expr, ExtensionExpr, Integral, Mul, Rational, Rel, S, UndefFn, compareExpr } from '../core/nodes';
 import type { Sym } from '../core/nodes';
 import { add, couldExtractMinusSign as couldExtractMinusSignExpr, mul, pow, sympify } from '../core/ops';
 import { isNegative, isNonNegative } from '../core/assumptions';
@@ -1684,6 +1684,12 @@ export function kindOf(e: Expr | Matrix): Kind {
   const own = e instanceof ExtensionExpr ? e.kindSelf() : undefined;
   if (own !== undefined) return own;
   if (e instanceof ExtensionExpr && !(e instanceof Indexed) && e.isScalar === false) return UndefinedKind;
+  if (e instanceof Mul) {
+    // SymPy Mul._kind_dispatcher: numbers times one factor of a kind with a product rule
+    const kinds = e.args.map(kindOf), other = kinds.filter((k) => k !== NumberKind);
+    const product = other.length === 1 ? first(other).timesNumber() : undefined;
+    if (product !== undefined) return product;
+  }
   return e.isCommutative ? NumberKind : UndefinedKind;
 }
 

@@ -5,7 +5,7 @@
 // are those of SymPy 1.14.
 
 import { describe, expect, it } from 'vitest';
-import { BooleanKind, NumberKind, add, kindOf, mul } from '../../src';
+import { BooleanKind, Mul, NumberKind, Rational, add, kindOf, mul } from '../../src';
 import { CoordSys3D, VectorKind } from '../../src/vector';
 
 describe('VectorKind', () => {
@@ -18,4 +18,11 @@ describe('VectorKind', () => {
     expect(VectorKind(BooleanKind).elementKind).toBe(BooleanKind);
     expect(String(VectorKind(BooleanKind))).toBe('VectorKind(BooleanKind)');
   });
+});
+
+it('a product of numbers and a vector has the vector kind (SymPy num_vec_mul)', () => {
+  const C = CoordSys3D('C');
+  expect(kindOf(new Mul([Rational.of(2), C.i]))).toBe(VectorKind(NumberKind));
+  expect(VectorKind(NumberKind).timesNumber()).toBe(VectorKind(NumberKind));
+  expect(NumberKind.timesNumber()).toBeUndefined();
 });
