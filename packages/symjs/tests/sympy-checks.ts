@@ -1,0 +1,480 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
+
+/**
+ * @file The helper functions of SymPy's test modules, written with the public symjs API, for the tests
+ * generated from SymPy's unit tests (`*.corpus.test.ts`).
+ *
+ * A SymPy test often checks a result through a function of its own test module (`can_do` of
+ * test_hyperexpand, `_pivots` of test_rref). The replay calls these functions, so the generated test
+ * makes the same check. Random draws of a helper are passed in as the values SymPy drew.
+ */
+
+import * as sj from '../src';
+import * as plotting from '../src/plotting';
+
+/** Substitution pairs, as SymPy's `subs({a: v, ...})`. */
+export type Pairs = readonly (readonly [sj.Expr, sj.Expr])[];
+
+/** The expression or one of its subexpressions is an instance of the class (SymPy `expr.has(cls)`). */
+function hasInstance(e: sj.Expr, cls: abstract new (...args: never[]) => unknown): boolean {
+  return e instanceof cls || e.args.some((a) => hasInstance(a, cls));
+}
+
+/** Python's `isinstance(value, classes)` (SymPy `expr.func == Mul`, `expr.is_Piecewise`, `isinstance(r, Piecewise)`). */
+export function isInstanceOf(value: unknown, ...classes: Function[]): boolean {
+  return classes.some((cls) => value instanceof cls);
+}
+
+/** Python's `a == b` of two expressions: structural equality, or the same tree (`srepr`). */
+export function sameTree(a: sj.Expr, b: sj.Expr): boolean {
+  return a.equals(b) || sj.srepr(a) === sj.srepr(b);
+}
+
+/** A pattern of `pyHas` that selects the nodes of a class (SymPy `expr.has(ImageSet)`). */
+export interface ClassPattern {
+  readonly instanceOf: abstract new (...args: never[]) => unknown;
+}
+
+/**
+ * SymPy `expr.has(*patterns)` of one or more expressions (the entries of a matrix, a polynomial and its
+ * generators): a pattern expression occurs in one of them, or a node that the query (a function name, a
+ * node type) or the class selects.
+ */
+export function pyHas(exprs: readonly sj.Expr[], patterns: readonly (sj.Query | ClassPattern)[]): boolean {
+  return patterns.some((p) => exprs.some((e) => {
+    if (p instanceof sj.Expr) return e.has(p);
+    if (typeof p === 'object' && 'instanceOf' in p) return hasInstance(e, p.instanceOf);
+    return sj.find(e, p).length > 0;
+  }));
+}
+
+/** `f` and `g` agree at `z = point` after the substitutions (SymPy `verify_numerically` at a recorded point). */
+export function agreeAt(f: sj.Expr, g: sj.Expr, z: sj.Expr, values: Pairs, point: sj.Expr, tol: number): boolean {
+  const valueAt = (e: sj.Expr): sj.Expr => sj.evalf(sj.subs(sj.subs(e, values), [[z, point]]));
+  return sj.comp(valueAt(f), valueAt(g), tol);
+}
+
+/**
+ * test_hyperexpand's `can_do(ap, bq)`: hyperexpand removes the hypergeometric function, and the
+ * expansion (with `exp_polar` read as `exp`) agrees with `hyper(ap, bq, z)` at the point that SymPy drew,
+ * after its random parameters take the values it drew.
+ */
+export function hyperexpandNumerically(ap: readonly sj.ExprLike[], bq: readonly sj.ExprLike[], z: sj.Expr, values: Pairs, point: sj.Expr, tol: number): boolean {
+  const h = sj.hyper(ap, bq, z);
+  const expanded = sj.hyperexpand(h);
+  if (hasInstance(expanded, sj.Hyper)) return false;
+  const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(x ?? sj.S.Zero) });
+  if (!(unbranched instanceof sj.Expr)) return false;
+  return agreeAt(h, unbranched, z, values, point, tol);
+}
+
+/** test_hyperexpand's `can_do(ap, bq, numerical=False)`: hyperexpand removes the hypergeometric function. */
+export function hyperexpandsWithoutHyper(ap: readonly sj.ExprLike[], bq: readonly sj.ExprLike[], z: sj.Expr): boolean {
+  return !hasInstance(sj.hyperexpand(sj.hyper(ap, bq, z)), sj.Hyper);
+}
+
+/** test_hyperexpand's `can_do_meijer(a1, a2, b1, b2, numeric=False)`: hyperexpand removes the Meijer G-function. */
+export function meijergExpandsWithoutMeijerg(a1: readonly sj.ExprLike[], a2: readonly sj.ExprLike[], b1: readonly sj.ExprLike[], b2: readonly sj.ExprLike[], z: sj.Expr): boolean {
+  return !hasInstance(sj.hyperexpand(sj.meijerg(a1, a2, b1, b2, z)), sj.MeijerG);
+}
+
+/**
+ * test_hyperexpand's `can_do_meijer(a1, a2, b1, b2)`: hyperexpand removes the Meijer G-function, and the
+ * expansion, unpolarified as the helper does, agrees with `meijerg(a1, a2, b1, b2, z)` at the point that
+ * SymPy drew, after its random parameters take the values it drew.
+ */
+export function meijergExpandNumerically(a1: readonly sj.ExprLike[], a2: readonly sj.ExprLike[], b1: readonly sj.ExprLike[], b2: readonly sj.ExprLike[], z: sj.Expr, values: Pairs, point: sj.Expr, tol: number): boolean {
+  const g = sj.meijerg(a1, a2, b1, b2, z);
+  const expanded = sj.hyperexpand(g);
+  if (hasInstance(expanded, sj.MeijerG)) return false;
+  const r = sj.unpolarify(sj.expand(expanded, { force: true, power_base: true, power_exp: false, mul: false, log: false, multinomial: false, basic: false }));
+  return agreeAt(g, r, z, values, point, tol);
+}
+
+/**
+ * test_hyperexpand's `u(an, ap, bm, bq)` of test_meijerg_confluence: the partial expansion (allowing hyper)
+ * leaves no Meijer G-function, or is the three-branch Piecewise, and agrees with G at the drawn point.
+ */
+export function meijergConfluenceNumerically(an: readonly sj.ExprLike[], ap: readonly sj.ExprLike[], bm: readonly sj.ExprLike[], bq: readonly sj.ExprLike[], z: sj.Expr, values: Pairs, point: sj.Expr, tol: number): boolean {
+  const g = sj.meijerg(an, ap, bm, bq, z);
+  const expanded = sj.hyperexpand(g, { allowHyper: true });
+  if (hasInstance(expanded, sj.MeijerG) && !(expanded instanceof sj.Piecewise && expanded.pairs.length === 3)) return false;
+  return agreeAt(g, expanded, z, values, point, tol);
+}
+
+/**
+ * test_hyperexpand's `t(m, a, b)` of test_meijerg_confluence: the expansion of `g` is
+ * `Piecewise((a, |z| < 1), (b, |1/z| < 1), (g, True))` (compared by printed form, as the operands keep their
+ * unevaluated trees), and its branches agree with `a` and `b` at the drawn point `z0` and at `1/z0`.
+ */
+export function meijergConfluenceBranches(g: sj.Expr, a: sj.Expr, b: sj.Expr, z: sj.Expr, z0: sj.Expr): boolean {
+  const expanded = sj.hyperexpand(g);
+  const expected = sj.Piecewise([a, sj.Lt(sj.Abs(z), 1)], [b, sj.Lt(sj.Abs(sj.pow(z, -1)), 1)], [g, sj.S.true]);
+  const same = (p: unknown, q: unknown): boolean => String(p) === String(q);
+  if (!(expanded instanceof sj.Piecewise) || !same(expanded, expected)) return false;
+  if (!(same(expanded.pairs[0]?.[0], a) && same(expanded.pairs[1]?.[0], b))) return false;
+  const distance = (p: sj.Expr, q: sj.Expr, value: sj.Expr): number =>
+    sj.evalf(sj.Abs(sj.evalf(sj.subs(p, [[z, value]])).sub(sj.evalf(sj.subs(q, [[z, value]]))))).toNumber();
+  return distance(expanded, a, z0) <= 1e-10 && distance(expanded, b, sj.pow(z0, -1)) <= 1e-10;
+}
+
+/**
+ * The complex value a lambdified function returned lies within `tolerance` of the reference `[re, im]`
+ * (SymPy's tests compare the numerical results of `lambdify` with `abs(f(x) - reference) < tolerance`).
+ */
+export function complexClose(value: { readonly re: number; readonly im: number }, reference: readonly [number, number], tolerance: number): boolean {
+  return Math.hypot(value.re - reference[0], value.im - reference[1]) < tolerance;
+}
+
+/**
+ * test_polyroots' `_check(roots)`, the invariant of `Poly.all_roots()`: the real roots come first and in
+ * order, and each further root is followed by itself or its conjugate.
+ */
+export function allRootsInvariant(roots: readonly sj.Expr[]): boolean {
+  const nreal = roots.filter((r) => sj.isReal(r) === true).length;
+  for (let i = 1; i < nreal; i++) {
+    const out = sj.Lt(at(roots, i), at(roots, i - 1));
+    if (out !== sj.S.false && out !== sj.S.true) throw new TypeError('cannot determine truth value of Relational');
+    if (out === sj.S.true) throw new RangeError('the real roots are not sorted');
+  }
+  for (let i = nreal; i < roots.length; i += 2) {
+    const r = at(roots, i), next = roots[i + 1];
+    if (next === undefined) throw new RangeError('list index out of range');
+    if (!(sameTree(next, r) || sameTree(next, sj.conjugate(r)))) return false;
+  }
+  return true;
+}
+
+/**
+ * SymPy `all_close(a, b, rtol, atol)` (sympy.core.numbers): the expressions have the same structure and
+ * their numbers agree within `atol + rtol*|b|`.
+ */
+export function allClose(a: sj.Expr, b: sj.Expr, rtol = 1e-5, atol = 1e-8): boolean {
+  const numeric = (v: sj.Expr): v is sj.Rational | sj.Float => v instanceof sj.Rational || v instanceof sj.Float;
+  const close = (x: sj.Expr, y: sj.Expr) => numeric(x) && numeric(y) && Math.abs(x.toNumber() - y.toNumber()) <= atol + rtol * Math.abs(y.toNumber());
+  const recur = (x: sj.Expr, y: sj.Expr) => allClose(x, y, rtol, atol);
+  if (a.equals(b)) return true;
+  if (numeric(a) || numeric(b)) return close(a, b);
+  if (a instanceof sj.Mul || b instanceof sj.Mul) {
+    const [ac, af] = sj.asCoeffMul(a, [], false), [bc, bf] = sj.asCoeffMul(b, [], false);
+    if (!close(ac, bc)) return false;
+    const unmatched = bf.filter(y => !af.some(x => x.equals(y)));
+    for (const x of af.filter(v => !bf.some(y => v.equals(y)))) {
+      const [base, power] = x.asBaseExp();
+      const i = unmatched.findIndex(y => {
+        const [other, exponent] = y.asBaseExp();
+        return recur(base, other) && recur(power, exponent);
+      });
+      if (i < 0) return false;
+      unmatched.splice(i, 1);
+    }
+    return unmatched.length === 0;
+  }
+  if (a instanceof sj.Add || b instanceof sj.Add) {
+    const left = sj.asCoefficientsDict(a), right = sj.asCoefficientsDict(b);
+    if (!close(left.get(sj.S.One) ?? sj.S.Zero, right.get(sj.S.One) ?? sj.S.Zero)) return false;
+    const residual = [...right].filter(([key]) => !key.equals(sj.S.One));
+    for (const [key, coeff] of left) {
+      if (key.equals(sj.S.One)) continue;
+      const i = residual.findIndex(([k]) => key.equals(k) || recur(key, k));
+      if (i < 0 || !close(coeff, at(residual, i)[1])) return false;
+      residual.splice(i, 1);
+    }
+    return residual.length === 0;
+  }
+  return a.args.length > 0 && sj.funcName(a) === sj.funcName(b) && a.args.length === b.args.length
+    && a.args.every((arg, i) => recur(arg, at(b.args, i)));
+}
+
+/** test_solvers' `guess_solve_strategy(eq, x)`: `solve(eq, x)` returns without TypeError or NotImplementedError. */
+export function guessSolveStrategy(eq: sj.ExprLike, x: sj.Expr): boolean {
+  try {
+    sj.solve(eq, x);
+    return true;
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof sj.NotImplementedError) return false;
+    throw error;
+  }
+}
+
+/**
+ * test_distributedmodules' `contains(I, f)`: the normal form of `f` with respect to a Groebner basis (in the
+ * order) of the submodule generated by `generators` is zero.
+ */
+export function sdmContains(generators: readonly sj.ExprLike[], element: sj.ExprLike, gens: readonly sj.Expr[], order: sj.SdmOrder): boolean {
+  const opts = { gens: [...gens] };
+  const vectors = generators.map((g) => sj.sdmFromVector([g], order, sj.QQ, opts));
+  const basis = sj.sdmGroebner(vectors, sj.sdmNfMora, order, sj.QQ);
+  const candidate = sj.sdmFromVector([element], sj.lex, sj.QQ, opts);
+  return sj.sdmNfMora(candidate, basis, sj.lex, sj.QQ).length === 0;
+}
+
+/** test_rref's `_pivots(A_rref)`: the sorted first nonzero column of each nonzero row. */
+export function rrefPivots(rref: sj.DomainMatrix): number[] {
+  return [...rref.toSdm().toDod().values()].map((row) => Math.min(...row.keys())).sort((a, b) => a - b);
+}
+
+/** A field of a node read through xml.dom.minidom, as test_mathml reads the printed MathML. */
+export type DomField = 'length' | 'nodeName' | 'nodeValue' | 'hasChildNodes';
+
+/**
+ * test_mathml's DOM reads of a printed node (`mml.childNodes[i].childNodes[j].nodeName`): the field of the
+ * node at the child path. A text node is named `#text` and has the text as its value; an element has no value.
+ */
+export function mathmlDom(node: sj.MathMLElement, path: readonly number[], field: 'nodeName'): string;
+export function mathmlDom(node: sj.MathMLElement, path: readonly number[], field: 'nodeValue'): string | null;
+export function mathmlDom(node: sj.MathMLElement, path: readonly number[], field: 'length'): number;
+export function mathmlDom(node: sj.MathMLElement, path: readonly number[], field: 'hasChildNodes'): boolean;
+export function mathmlDom(node: sj.MathMLElement, path: readonly number[], field: DomField): string | number | boolean | null;
+export function mathmlDom(node: sj.MathMLElement, path: readonly number[], field: DomField): string | number | boolean | null {
+  const target = mathmlChild(node, path);
+  if (field === 'nodeName') return typeof target === 'string' ? '#text' : target.tag;
+  if (field === 'nodeValue') return typeof target === 'string' ? target : null;
+  if (typeof target === 'string') throw new TypeError('mathmlDom: a text node has no child nodes');
+  return field === 'length' ? target.children.length : target.children.length > 0;
+}
+
+/** test_mathml's `mml.childNodes[i].toxml() == other.toxml()`: the node at the child path prints as `other`. */
+export function mathmlSameXml(node: sj.MathMLElement, path: readonly number[], other: sj.MathMLElement): boolean {
+  const target = mathmlChild(node, path);
+  if (typeof target === 'string') throw new TypeError('mathmlSameXml: a text node has no XML form');
+  return target.toxml() === other.toxml();
+}
+
+function mathmlChild(node: sj.MathMLElement, path: readonly number[]): sj.MathMLElement | string {
+  let target: sj.MathMLElement | string = node;
+  for (const index of path) {
+    if (typeof target === 'string') throw new TypeError('mathmlDom: a text node has no child nodes');
+    const child: sj.MathMLElement | string | undefined = target.children[index];
+    if (child === undefined) throw new RangeError(`mathmlDom: no child node ${index}`);
+    target = child;
+  }
+  return target;
+}
+
+const at = <T>(xs: readonly T[], i: number): T => {
+  const x = xs.at(i);
+  if (x === undefined) throw new RangeError(`index ${i} out of range (length ${xs.length})`);
+  return x;
+};
+
+const defined = <T>(v: T | undefined, what: string): T => {
+  if (v === undefined) throw new TypeError(`missing ${what}`);
+  return v;
+};
+
+/**
+ * A NumPy expression of test_series and test_plot over the arrays that plot series sample (`np.allclose(xx1, xx2)`,
+ * `np.any(np.isnan(yy))`): `{ data: k, path }` is an item of `series[k].get_data()`.
+ */
+export type SampleExpr =
+  | { literal: SampleValue }
+  | { data: number; path: number[] }
+  | { op: 'poles'; series: number }
+  | { op: 'evalColorFunc'; series: number; args: SampleExpr[] }
+  | { op: 'index'; args: [SampleExpr]; index: (number | { slice: (number | null)[] })[] }
+  | { op: 'Eq' | 'Ne' | 'Lt' | 'Gt' | 'Le' | 'Ge'; elementwise: boolean; args: [SampleExpr, SampleExpr] }
+  | { op: 'allclose' | 'isclose'; args: [SampleExpr, SampleExpr]; rtol: number; atol: number; equal_nan: boolean }
+  | { op: string; args: SampleExpr[] };
+/** A NumPy array or scalar of a sample expression. */
+export type SampleValue = number | boolean | SampleValue[];
+
+/** NumPy's broadcasting of an elementwise operation over nested arrays. */
+function broadcastSample(a: SampleValue, b: SampleValue, f: (x: number | boolean, y: number | boolean) => SampleValue): SampleValue {
+  const rank = (v: SampleValue): number => Array.isArray(v) ? 1 + (v.length ? rank(at(v, 0)) : 0) : 0;
+  if (!Array.isArray(a) && !Array.isArray(b)) return f(a, b);
+  const ra = rank(a), rb = rank(b);
+  if (Array.isArray(a) && ra > rb) return a.map((x) => broadcastSample(x, b, f));
+  if (Array.isArray(b) && rb > ra) return b.map((y) => broadcastSample(a, y, f));
+  if (!Array.isArray(a) || !Array.isArray(b)) throw new TypeError('sample rank');
+  if (a.length === b.length) return a.map((x, i) => broadcastSample(x, at(b, i), f));
+  if (a.length === 1) return b.map((y) => broadcastSample(at(a, 0), y, f));
+  if (b.length === 1) return a.map((x) => broadcastSample(x, at(b, 0), f));
+  throw new TypeError('operands could not be broadcast together');
+}
+
+function mapSample(v: SampleValue, f: (x: number | boolean) => SampleValue): SampleValue {
+  return Array.isArray(v) ? v.map((x) => mapSample(x, f)) : f(v);
+}
+
+function flatSample(v: SampleValue): (number | boolean)[] {
+  return Array.isArray(v) ? v.flatMap(flatSample) : [v];
+}
+
+/** The value of a NumPy expression of SymPy's plotting tests on the arrays that the series sample. */
+export function numpySample(root: SampleExpr, series: readonly plotting.BaseSeries[]): SampleValue {
+  const cache = new Map<number, SampleValue>();
+  const sampled = (k: number): SampleValue => {
+    const cached = cache.get(k);
+    if (cached !== undefined) return cached;
+    const s = defined(series[k], 'sampled series');
+    if (s instanceof plotting.Line2DBaseSeries) s.polesLocations = [];
+    const data = s.getData();
+    cache.set(k, data as SampleValue);
+    return data as SampleValue;
+  };
+  const num = (x: number | boolean): number => {
+    if (typeof x === 'boolean') return Number(x);
+    if (typeof x !== 'number') throw new TypeError('non-numeric sample value');
+    return x;
+  };
+  const truthy = (v: SampleValue): boolean => {
+    if (Array.isArray(v)) {
+      if (v.length !== 1) throw new TypeError('the truth value of an array with more than one element is ambiguous');
+      return truthy(at(v, 0));
+    }
+    return typeof v === 'boolean' ? v : v !== 0;
+  };
+  const close = (rtol: number, atol: number, equalNaN: boolean) => (x: number | boolean, y: number | boolean): boolean => {
+    const a = num(x), b = num(y);
+    if (Number.isNaN(a) || Number.isNaN(b)) return equalNaN && Number.isNaN(a) && Number.isNaN(b);
+    if (a === b) return true;
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+    return Math.abs(a - b) <= atol + rtol * Math.abs(b);
+  };
+  const deepEqual = (a: SampleValue, b: SampleValue): boolean => Array.isArray(a) || Array.isArray(b)
+    ? Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => deepEqual(x, at(b, i)))
+    : num(a) === num(b);
+  const compare = (op: string) => (x: number | boolean, y: number | boolean): boolean => {
+    const a = num(x), b = num(y);
+    switch (op) {
+      case 'Eq': return a === b;
+      case 'Ne': return a !== b;
+      case 'Lt': return a < b;
+      case 'Gt': return a > b;
+      case 'Le': return a <= b;
+      default: return a >= b;
+    }
+  };
+  const index = (v: SampleValue, items: (number | { slice: (number | null)[] })[]): SampleValue => {
+    if (!items.length) return v;
+    if (!Array.isArray(v)) throw new TypeError('too many indices for sample array');
+    const [item, ...rest] = items;
+    if (typeof item === 'number') return index(defined(v.at(item), 'sample index'), rest);
+    const [start, stop, step] = defined(item, 'sample index').slice;
+    if (step !== null && step !== undefined && step !== 1) throw new TypeError('strided sample slice');
+    return v.slice(start ?? 0, stop ?? v.length).map((x) => index(x, rest));
+  };
+  const evaluate = (node: SampleExpr): SampleValue => {
+    if ('literal' in node) return node.literal;
+    if ('data' in node) return node.path.reduce<SampleValue>((v, i) => {
+      if (!Array.isArray(v)) throw new TypeError('expected sample array');
+      return defined(v.at(i), 'sample');
+    }, sampled(node.data));
+    const args = 'args' in node ? node.args : [];
+    const [a, b] = args;
+    switch (node.op) {
+      case 'poles': {
+        sampled((node as { series: number }).series);
+        const s = defined(series[(node as { series: number }).series], 'sampled series');
+        if (!(s instanceof plotting.Line2DBaseSeries)) throw new TypeError('poles of a line series');
+        return [...s.polesLocations];
+      }
+      case 'evalColorFunc': {
+        const s = defined(series[(node as { series: number }).series], 'sampled series');
+        return s.evalColorFunc(...args.map((x) => evaluate(x) as plotting.NumericArray)) as SampleValue;
+      }
+      case 'index': return index(evaluate(defined(a, 'operand')), (node as { index: (number | { slice: (number | null)[] })[] }).index);
+      case 'shape': {
+        const shape: number[] = [];
+        for (let v = evaluate(defined(a, 'operand')); Array.isArray(v); v = v.length ? at(v, 0) : 0) shape.push(v.length);
+        return shape;
+      }
+      case 'len': {
+        const v = evaluate(defined(a, 'operand'));
+        if (!Array.isArray(v)) throw new TypeError('len() of a scalar');
+        return v.length;
+      }
+      case 'add': case 'sub': case 'mul': case 'div': {
+        const f = { add: (x: number, y: number) => x + y, sub: (x: number, y: number) => x - y, mul: (x: number, y: number) => x * y, div: (x: number, y: number) => x / y }[node.op];
+        return broadcastSample(evaluate(defined(a, 'operand')), evaluate(defined(b, 'operand')), (x, y) => f(num(x), num(y)));
+      }
+      case 'neg': return mapSample(evaluate(defined(a, 'operand')), (x) => -num(x));
+      case 'abs': return mapSample(evaluate(defined(a, 'operand')), (x) => Math.abs(num(x)));
+      case 'deg2rad': return mapSample(evaluate(defined(a, 'operand')), (x) => num(x) * Math.PI / 180);
+      case 'isnan': return mapSample(evaluate(defined(a, 'operand')), (x) => Number.isNaN(num(x)));
+      case 'ones': {
+        const shape = evaluate(defined(a, 'operand'));
+        const dims = Array.isArray(shape) ? shape.map((d) => num(d as number)) : [num(shape)];
+        const build = (k: number): SampleValue => k === dims.length ? 1 : Array.from({ length: at(dims, k) }, () => build(k + 1));
+        return build(0);
+      }
+      case 'min': case 'max': {
+        const values = flatSample(evaluate(defined(a, 'operand'))).map(num);
+        if (!values.length) throw new TypeError('zero-size array reduction');
+        return values.some(Number.isNaN) ? NaN : node.op === 'min' ? Math.min(...values) : Math.max(...values);
+      }
+      case 'all': return flatSample(evaluate(defined(a, 'operand'))).every((x) => num(x) !== 0);
+      case 'any': return flatSample(evaluate(defined(a, 'operand'))).some((x) => num(x) !== 0);
+      case 'count_nonzero': return flatSample(evaluate(defined(a, 'operand'))).filter((x) => num(x) !== 0).length;
+      case 'isclose': case 'allclose': {
+        const { rtol, atol, equal_nan: equalNaN } = node as { rtol: number; atol: number; equal_nan: boolean };
+        const result = broadcastSample(evaluate(defined(a, 'operand')), evaluate(defined(b, 'operand')), close(rtol, atol, equalNaN));
+        return node.op === 'isclose' ? result : flatSample(result).every((x) => x === true);
+      }
+      case 'not': return !truthy(evaluate(defined(a, 'operand')));
+      case 'bool': return truthy(evaluate(defined(a, 'operand')));
+      case 'and': {
+        let value: SampleValue = true;
+        for (const operand of args) if (!truthy(value = evaluate(operand))) return value;
+        return value;
+      }
+      case 'or': {
+        let value: SampleValue = false;
+        for (const operand of args) if (truthy(value = evaluate(operand))) return value;
+        return value;
+      }
+      case 'Eq': case 'Ne': case 'Lt': case 'Gt': case 'Le': case 'Ge': {
+        const left = evaluate(defined(a, 'operand')), right = evaluate(defined(b, 'operand'));
+        if ((node as { elementwise: boolean }).elementwise) return broadcastSample(left, right, compare(node.op));
+        if (node.op === 'Eq' || node.op === 'Ne') return deepEqual(left, right) === (node.op === 'Eq');
+        if (Array.isArray(left) || Array.isArray(right)) throw new TypeError('ordered comparison of sequences');
+        return compare(node.op)(left, right);
+      }
+      default: throw new TypeError(`unported sampling operation ${node.op}`);
+    }
+  };
+  return evaluate(root);
+}
+
+
+/** A view of the sampled arrays of a series (`xx.shape`, `np.isnan(yy).any()`, `xx[0]`), or a literal. */
+export type SampleView = { literal: number | boolean | number[] } | { path: number[]; view: 'value' | 'min' | 'max' | 'shape' | 'hasNaN' | 'length' };
+
+/** A comparison of two views of the sampled arrays. */
+export type SampleCheck = ['Lt' | 'Gt' | 'Eq', SampleView, SampleView];
+
+/**
+ * test_series' comparisons of the arrays that `series.get_data()` samples (`xx.shape == yy.shape`,
+ * `xx[0] == -5 and xx[-1] == 4`): every comparison holds.
+ */
+export function sampleChecks(series: plotting.BaseSeries, checks: readonly SampleCheck[]): boolean {
+  const data = series.getData();
+  const read = (query: SampleView): unknown => {
+    if ('literal' in query) return query.literal;
+    let value: unknown = data;
+    for (const index of query.path) {
+      if (!Array.isArray(value)) throw new TypeError('expected sample array');
+      value = defined(value.at(index), 'sample');
+    }
+    if (query.view === 'value') return value;
+    if (!Array.isArray(value)) throw new TypeError('expected sample array');
+    if (query.view === 'length') return value.length;
+    if (query.view === 'shape') {
+      const shape: number[] = [];
+      for (let a: unknown = value; Array.isArray(a); a = a[0]) shape.push(a.length);
+      return shape;
+    }
+    const samples: unknown[] = value.flat(Infinity);
+    if (query.view === 'hasNaN') return samples.some(Number.isNaN);
+    const numbers = samples.map(Number);
+    return query.view === 'min' ? Math.min(...numbers) : Math.max(...numbers);
+  };
+  return checks.every(([op, a, b]) => {
+    const left = read(a), right = read(b);
+    if (op === 'Eq') return Array.isArray(left) && Array.isArray(right)
+      ? left.length === right.length && left.every((x, i) => x === right[i]) : left === right;
+    return typeof left === 'number' && typeof right === 'number' && (op === 'Lt' ? left < right : left > right);
+  });
+}

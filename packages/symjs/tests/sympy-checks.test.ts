@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
+
+/** The helper functions of SymPy's test modules that the generated corpus tests call (tests/sympy-checks.ts). */
+
+import { describe, expect, it } from 'vitest';
+import { Add, DM, Float, I, MathMLContentPrinter, Mul, QQ, ZZ, add, cos, exp, fn, lambdify, log, mul, pi, pow, rational, sin, sqrt, symbols } from '../src';
+import { LineOver1DRangeSeries } from '../src/plotting';
+import {
+  agreeAt, allClose, allRootsInvariant, complexClose, hyperexpandNumerically, hyperexpandsWithoutHyper, isInstanceOf, mathmlDom, mathmlSameXml,
+  meijergExpandNumerically, meijergExpandsWithoutMeijerg, numpySample, pyHas, rrefPivots, sameTree, sampleChecks,
+} from './sympy-checks';
+
+const [x, y, z] = symbols('x y z');
+const point = add(rational(1, 3), mul(rational(1, 5), I));
+
+describe('sympy-checks', () => {
+  it('tests occurrence like has() of expressions, function names and classes', () => {
+    expect(pyHas([add(sin(x), y)], [{ fn: 'sin' }])).toBe(true);
+    expect(pyHas([add(sin(x), y)], [{ fn: 'cos' }, y])).toBe(true);
+    expect(pyHas([cos(x)], [{ fn: 'sin' }, z])).toBe(false);
+    expect(pyHas([mul(2, x)], [{ instanceOf: Mul }])).toBe(true);
+    expect(pyHas([x], [{ instanceOf: Add }])).toBe(false);
+  });
+
+  it('compares classes and trees', () => {
+    expect(isInstanceOf(mul(2, x), Mul)).toBe(true);
+    expect(isInstanceOf(x, Mul)).toBe(false);
+    expect(sameTree(add(x, 1), add(1, x))).toBe(true);
+    expect(sameTree(x, y)).toBe(false);
+  });
+
+  it('agrees numerically at a drawn point', () => {
+    expect(agreeAt(pow(sin(x), 2), add(1, mul(-1, pow(cos(x), 2))), x, [], point, 1e-6)).toBe(true);
+    expect(agreeAt(sin(x), cos(x), x, [], point, 1e-6)).toBe(false);
+    expect(agreeAt(mul(y, x), mul(x, rational(2)), x, [[y, rational(2)]], point, 1e-6)).toBe(true);
+  });
+
+  it('expands hypergeometric functions and Meijer G-functions as can_do and can_do_meijer check', () => {
+    expect(hyperexpandsWithoutHyper([], [], z)).toBe(true);
+    expect(hyperexpandsWithoutHyper([rational(1, 3)], [rational(1, 7)], z)).toBe(false);
+    expect(hyperexpandNumerically([rational(1, 2)], [rational(3, 2)], z, [], point, 1e-6)).toBe(true);
+    expect(meijergExpandsWithoutMeijerg([], [], [0], [], z)).toBe(true);
+    expect(meijergExpandNumerically([], [], [0], [], z, [], point, 1e-6)).toBe(true);
+  });
+
+  it('compares complex values and structures within tolerances', () => {
+    expect(complexClose(lambdify(sqrt(x), [x])(2), [1.414, 0], 0.001)).toBe(true);
+    expect(complexClose({ re: 1, im: 1 }, [1, 0], 0.5)).toBe(false);
+    expect(allClose(add(mul(new Float(1.0000001), x), new Float(2)), add(x, 2))).toBe(true);
+    expect(allClose(add(mul(new Float(1.1), x), 2), add(x, 2))).toBe(false);
+    expect(allClose(log(x), exp(x))).toBe(false);
+  });
+
+  it('checks the order of all_roots', () => {
+    const r = [rational(-1), rational(1), add(1, I), add(1, mul(-1, I))];
+    expect(allRootsInvariant(r)).toBe(true);
+    expect(allRootsInvariant([rational(-1), rational(1), add(1, I), add(2, mul(-1, I))])).toBe(false);
+    expect(() => allRootsInvariant([rational(1), rational(-1)])).toThrow(RangeError);
+  });
+
+  it('reads the pivots of a reduced row echelon form', () => {
+    const [rref] = DM([[1, 2], [2, 4]], ZZ).convertTo(QQ).rref();
+    expect(rrefPivots(rref)).toEqual([0]);
+  });
+
+  it('reads printed MathML like xml.dom.minidom', () => {
+    const printer = new MathMLContentPrinter({});
+    const node = printer.print(add(x, 1));
+    expect(mathmlDom(node, [], 'nodeName')).toBe('apply');
+    expect(mathmlDom(node, [], 'length')).toBe(3);
+    expect(mathmlDom(node, [0], 'nodeName')).toBe('plus');
+    expect(mathmlDom(node, [0], 'hasChildNodes')).toBe(false);
+    expect(mathmlDom(node, [], 'nodeValue')).toBe(null);
+    expect(mathmlSameXml(node, [], printer.print(add(x, 1)))).toBe(true);
+    expect(mathmlSameXml(node, [0], printer.print(x))).toBe(false);
+    expect(() => mathmlDom(node, [9], 'nodeName')).toThrow(RangeError);
+  });
+
+  it('evaluates NumPy expressions of sampled series', () => {
+    const series = new LineOver1DRangeSeries(fn('sin', [x]), [x, mul(-1, pi), pi], '', { n: 11, adaptive: false });
+    expect(numpySample({ op: 'len', args: [{ data: 0, path: [0] }] }, [series])).toBe(11);
+    expect(numpySample({ op: 'not', args: [{ op: 'any', args: [{ op: 'isnan', args: [{ data: 0, path: [1] }] }] }] }, [series])).toBe(true);
+    expect(numpySample({ op: 'allclose', args: [{ data: 0, path: [1] }, { data: 0, path: [1] }], rtol: 1e-5, atol: 1e-8, equal_nan: false }, [series])).toBe(true);
+    expect(sampleChecks(series, [['Eq', { path: [0], view: 'shape' }, { path: [1], view: 'shape' }], ['Lt', { path: [0], view: 'min' }, { literal: 0 }]])).toBe(true);
+    expect(sampleChecks(series, [['Gt', { path: [0], view: 'max' }, { literal: 4 }]])).toBe(false);
+  });
+});

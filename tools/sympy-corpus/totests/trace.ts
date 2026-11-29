@@ -310,7 +310,10 @@ const handler: ProxyHandler<object> = {
     const self = nodeOf.get(target);
     if (self === undefined || depth > 0 || !Reflect.has(target, prop) || prop === 'then' || typeof prop === 'symbol' || prop === 'prototype' || prop === 'constructor') return v;
     if (typeof v === 'function') {
-      if (proxyOf.has(v as object) || targetOf.has(v as object)) return v;
+      // an export reached as a member of a namespace (intpoly.polytopeIntegrate) is the traced export
+      const exported = proxyOf.get(v as object);
+      if (exported !== undefined && nodeOf.get(exported)?.k === 'ref') return exported;
+      if (exported !== undefined || targetOf.has(v as object)) return v;
       const method = v as (...a: unknown[]) => unknown;
       // classes stored as properties (S.Integers is an object, Q.even a function) keep their identity
       const bound = function (this: unknown, ...args: unknown[]): unknown {

@@ -26,6 +26,7 @@ import { Commutator as SecondQuantCommutator } from '../../packages/physics-quan
 // Category dispatch selects diffgeom.Point; the root geometry Point keeps its name.
 export const publicApi: Record<string, unknown> = { ...dg, ...sj, ...parsing };
 import { equivalent } from '../../packages/symjs/tests/sympy-equivalent';
+import * as sympyChecks from '../../packages/symjs/tests/sympy-checks';
 import * as risch from '../../packages/symjs/src/integrals/risch';
 import * as rischBase from '../../packages/symjs/src/integrals/rischbase';
 import * as rde from '../../packages/symjs/src/integrals/rde';
@@ -1126,14 +1127,14 @@ function closedFormAgrees(f: (x: Expr) => Expr, x: Expr): boolean {
 }
 
 /** verify_numerically(f.subs(values), g.subs(values), z) at the recorded point: comp of both evaluations. */
-function numericallyEqual(f: Expr, g: Expr, z: unknown, values: unknown, point: unknown, tol: unknown): boolean {
+/** The recorded substitution pairs and tolerance of a numerical check, as the public test helpers take them. */
+function numericalOperands(values: unknown, tol: unknown): [sympyChecks.Pairs, number] {
   const items = (v: unknown): readonly unknown[] => v instanceof JsTuple || v instanceof JsList ? v.items : v instanceof Expr ? v.args : [];
   const pairs = items(values).map((pair) => {
     const [k, v] = items(pair);
     return [asExpr(k), asExpr(v)] as const;
   });
-  const at = (e: Expr) => sj.evalf(sj.subs(sj.subs(e, pairs), [[asExpr(z), asExpr(point)]]));
-  return sj.comp(at(f), at(g), tol instanceof JsFloat ? tol.v : asExpr(tol).toNumber());
+  return [pairs, tol instanceof JsFloat ? tol.v : asExpr(tol).toNumber()];
 }
 
 /** A Python number of a recorded operand (an int, a float or a SymPy number). */
@@ -1283,43 +1284,6 @@ function pythonOperand(v: unknown): Expr {
   if (typeof v === 'bigint') return sj.Rational.of(v);
   if (v instanceof JsFloat) return new sj.Float(v.v);
   return asExpr(v);
-}
-
-function structurallyClose(a: Expr, b: Expr, rtol: number, atol: number): boolean {
-  const numeric = (v: Expr): v is sj.Rational | sj.Float => v instanceof sj.Rational || v instanceof sj.Float;
-  const close = (x: Expr, y: Expr) => numeric(x) && numeric(y) && Math.abs(x.toNumber() - y.toNumber()) <= atol + rtol * Math.abs(y.toNumber());
-  const recur = (x: Expr, y: Expr) => structurallyClose(x, y, rtol, atol);
-  if (a.equals(b)) return true;
-  if (numeric(a) || numeric(b)) return close(a, b);
-  if (a instanceof sj.Mul || b instanceof sj.Mul) {
-    const [ac, af] = sj.asCoeffMul(a, [], false), [bc, bf] = sj.asCoeffMul(b, [], false);
-    if (!close(ac, bc)) return false;
-    const unmatched = bf.filter(y => !af.some(x => x.equals(y)));
-    for (const x of af.filter(v => !bf.some(y => v.equals(y)))) {
-      const [base, power] = x.asBaseExp();
-      const i = unmatched.findIndex(y => {
-        const [other, exponent] = y.asBaseExp();
-        return recur(base, other) && recur(power, exponent);
-      });
-      if (i < 0) return false;
-      unmatched.splice(i, 1);
-    }
-    return unmatched.length === 0;
-  }
-  if (a instanceof sj.Add || b instanceof sj.Add) {
-    const left = sj.asCoefficientsDict(a), right = sj.asCoefficientsDict(b);
-    if (!close(left.get(S.One) ?? S.Zero, right.get(S.One) ?? S.Zero)) return false;
-    const residual = [...right].filter(([key]) => !key.equals(S.One));
-    for (const [key, coeff] of left) {
-      if (key.equals(S.One)) continue;
-      const i = residual.findIndex(([k]) => key.equals(k) || recur(key, k));
-      if (i < 0 || !close(coeff, at(residual, i)[1])) return false;
-      residual.splice(i, 1);
-    }
-    return residual.length === 0;
-  }
-  return a.args.length > 0 && sj.funcName(a) === sj.funcName(b) && a.args.length === b.args.length
-    && a.args.every((arg, i) => recur(arg, at(b.args, i)));
 }
 
 /** Evaluate the two sides of a captured numerical identity before applying its substitutions. */
@@ -3122,11 +3086,7 @@ function diopSimplify(expr: Expr): Expr {
 
 function sparseModuleContains([generators, element, variables]: unknown[], kw: Record<string, unknown>, order: sj.SdmOrder): boolean {
   noKw(kw);
-  const opts = { gens: asExprList(variables) };
-  const vectors = asExprList(generators).map(g => sj.sdmFromVector([g], order, sj.QQ, opts));
-  const basis = sj.sdmGroebner(vectors, sj.sdmNfMora, order, sj.QQ);
-  const candidate = sj.sdmFromVector([asExpr(element)], sj.lex, sj.QQ, opts);
-  return sj.sdmNfMora(candidate, basis, sj.lex, sj.QQ).length === 0;
+  return sympyChecks.sdmContains(asExprList(generators), asExpr(element), asExprList(variables), order);
 }
 
 function numericString(args: unknown[], kw: Record<string, unknown>, fullPrec: boolean): string {
@@ -3539,24 +3499,17 @@ export const ADAPTERS: Record<string, Adapter> = {
       return entry !== undefined && sj.Abs(asExpr(value).sub(asExpr(entry[1]))).toNumber() < asExpr(eps).toNumber();
     });
   },
-  structural_close: ([a, b, relative, absolute]) => structurallyClose(expressionContainer(a), expressionContainer(b),
+  structural_close: ([a, b, relative, absolute]) => sympyChecks.allClose(expressionContainer(a), expressionContainer(b),
     asExpr(relative).toNumber(), asExpr(absolute).toNumber()),
-  hyperexpanded_without_hyper: ([ap, bq, z], kw) => {
-    noKw(kw);
-    const expanded = sj.hyperexpand(sj.hyper(asExprList(ap), asExprList(bq), asExpr(z)));
-    return sj.atoms(expanded, node => node instanceof sj.Hyper).length === 0;
-  },
+  hyperexpanded_without_hyper: ([ap, bq, z], kw) => (noKw(kw), sympyChecks.hyperexpandsWithoutHyper(asExprList(ap), asExprList(bq), asExpr(z))),
   // test_polygamma's and test_digamma's t(m, n): the value at m/n evaluates in closed form and agrees numerically
   polygamma_closed_form: ([m, n], kw) => (noKw(kw), closedFormAgrees(x => sj.polygamma(0, x), asExpr(m).div(asExpr(n)))),
   digamma_closed_form: ([m, n], kw) => (noKw(kw), closedFormAgrees(x => sj.digamma(x), asExpr(m).div(asExpr(n)))),
   // can_do(ap, bq): hyperexpand removes the hypergeometric function and agrees with it at the recorded values
   hyperexpand_numerically: ([ap, bq, z, values, point, tol], kw) => {
     noKw(kw);
-    const h = sj.hyper(asExprList(ap), asExprList(bq), asExpr(z));
-    const expanded = sj.hyperexpand(h);
-    if (sj.atoms(expanded, node => node instanceof sj.Hyper).length) return false;
-    const unbranched = sj.replace(expanded, { fn: 'exp_polar' }, { fn: 'exp' }, { apply: (_name, [x]) => sj.exp(definedOr(x, 'exp_polar argument')) }) as Expr;
-    return numericallyEqual(h, unbranched, z, values, point, tol);
+    const [pairs, tolerance] = numericalOperands(values, tol);
+    return sympyChecks.hyperexpandNumerically(asExprList(ap), asExprList(bq), asExpr(z), pairs, asExpr(point), tolerance);
   },
   // test__imag_count's imag_count(p): the factors f**m of p count m times the real roots of f(I*x) when f has only
   // even powers (SymPy _imag_count_of_factor), and none otherwise
@@ -3686,22 +3639,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     return typeof a.p === 'bigint' && typeof b.p === 'bigint' && a.p === b.p && a.q === b.q;
   },
   // test_polyroots' _check(roots): the real roots come first in sorted order and the others in conjugate pairs
-  all_roots_invariant: (_args, kw, roots) => {
-    noKw(kw);
-    const xs = pythonItems(roots).map(asExpr);
-    const nreal = xs.filter((r) => sj.isReal(r) === true).length;
-    for (let i = 1; i < nreal; i++) {
-      const out = sj.Lt(at(xs, i), at(xs, i - 1));
-      if (out !== S.false && out !== S.true) throw new TypeError('cannot determine truth value of Relational');
-      if (out === S.true) throw new RangeError('the real roots are not sorted');
-    }
-    for (let i = nreal; i < xs.length; i += 2) {
-      const r = at(xs, i), next = xs[i + 1];
-      if (next === undefined) throw new RangeError('list index out of range');
-      if (!(sameTree(next, r) || sameTree(next, sj.conjugate(r)))) return false;
-    }
-    return true;
-  },
+  all_roots_invariant: (_args, kw, roots) => (noKw(kw), sympyChecks.allRootsInvariant(pythonItems(roots).map(asExpr))),
   // test_relational's rel_check(a, b): both are numbers, and in both orders == and != disagree, and the four order
   // relations are one of the three consistent patterns (with == required for a <= b and b <= a unless exactly one is a Float)
   relational_consistency: ([a0, b0], kw) => {
@@ -3747,9 +3685,9 @@ export const ADAPTERS: Record<string, Adapter> = {
     return sameTree(asExpr(r), sj.add(...sj.egyptianFraction(asExpr(r), algorithm).map((d) => sj.Rational.of(1n, d))));
   },
   // test_trigonometric's _check_no_rewrite(func, arg), _check_even_rewrite and _check_odd_rewrite
-  argument_unchanged: ([func, arg], kw) => (noKw(kw), sameTree(functionOf(func, arg).args[0], arg)),
-  argument_negated: ([func, arg], kw) => (noKw(kw), sameTree(functionOf(func, arg).args[0], sj.neg(asExpr(arg)))),
-  odd_rewrite_is_mul: ([func, arg], kw) => (noKw(kw), functionOf(func, arg) instanceof sj.Mul),
+  argument_unchanged: ([func, arg], kw) => (noKw(kw), sympyChecks.sameTree(definedOr(functionOf(func, arg).args[0], 'argument'), asExpr(arg))),
+  argument_negated: ([func, arg], kw) => (noKw(kw), sympyChecks.sameTree(definedOr(functionOf(func, arg).args[0], 'argument'), sj.neg(asExpr(arg)))),
+  odd_rewrite_is_mul: ([func, arg], kw) => (noKw(kw), sympyChecks.isInstanceOf(functionOf(func, arg), sj.Mul)),
   // test_transforms' simp_pows(expr): simplify(powsimp(expand_mul(expr, deep=False), force=True)) with exp_polar read as exp
   simp_pows: (_args, kw, expr) => {
     noKw(kw);
@@ -3775,43 +3713,22 @@ export const ADAPTERS: Record<string, Adapter> = {
     const flat = (v: unknown) => (typeof v === 'string' ? v : fmt(v)).split(/\s+/).join('');
     return new Set([value, ...others].map(flat)).size === 1;
   },
-  meijerg_expanded_without_meijerg: ([a1, a2, b1, b2, z], kw) => {
-    noKw(kw);
-    const g = sj.meijerg(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z));
-    return sj.atoms(sj.hyperexpand(g), node => node instanceof sj.MeijerG).length === 0;
-  },
+  meijerg_expanded_without_meijerg: ([a1, a2, b1, b2, z], kw) => (noKw(kw), sympyChecks.meijergExpandsWithoutMeijerg(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z))),
   // can_do_meijer(a1, a2, b1, b2): the expansion, unpolarified as the helper does, agrees with G at the recorded values
   meijerg_expand_numerically: ([a1, a2, b1, b2, z, values, point, tol], kw) => {
     noKw(kw);
-    const g = sj.meijerg(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z));
-    const expanded = sj.hyperexpand(g);
-    if (sj.atoms(expanded, node => node instanceof sj.MeijerG).length) return false;
-    const r = sj.unpolarify(sj.expand(expanded, { force: true, power_base: true, power_exp: false, mul: false, log: false, multinomial: false, basic: false }));
-    return numericallyEqual(g, r, z, values, point, tol);
+    const [pairs, tolerance] = numericalOperands(values, tol);
+    return sympyChecks.meijergExpandNumerically(asExprList(a1), asExprList(a2), asExprList(b1), asExprList(b2), asExpr(z), pairs, asExpr(point), tolerance);
   },
   // test_meijerg_confluence's u: a partial expansion (allow_hyper) agrees with G at the recorded point
   meijerg_confluence_numerically: ([an, ap, bm, bq, z, values, point, tol], kw) => {
     noKw(kw);
-    const g = sj.meijerg(asExprList(an), asExprList(ap), asExprList(bm), asExprList(bq), asExpr(z));
-    const expanded = sj.hyperexpand(g, { allowHyper: true });
-    if (sj.atoms(expanded, node => node instanceof sj.MeijerG).length && !(expanded instanceof sj.Piecewise && expanded.pairs.length === 3)) return false;
-    return numericallyEqual(g, expanded, z, values, point, tol);
+    const [pairs, tolerance] = numericalOperands(values, tol);
+    return sympyChecks.meijergConfluenceNumerically(asExprList(an), asExprList(ap), asExprList(bm), asExprList(bq), asExpr(z), pairs, asExpr(point), tolerance);
   },
   // test_meijerg_confluence's t: the expansion is Piecewise((a, |z| < 1), (b, |1/z| < 1), (G, True)) and its
   // branches agree with a and b at the recorded point and its reciprocal
-  meijerg_confluence_branches: ([g, a, b, z, point], kw) => {
-    noKw(kw);
-    const original = asExpr(g), left = asExpr(a), right = asExpr(b), x = asExpr(z), z0 = asExpr(point);
-    const expanded = sj.hyperexpand(original);
-    const expected = sj.Piecewise([left, sj.Lt(sj.Abs(x), 1)], [right, sj.Lt(sj.Abs(sj.pow(x, -1)), 1)], [original, S.true]);
-    // Python's structural ==, through the printed forms: the recorded operands keep their unevaluated trees
-    const same = (p: Expr, q: Expr) => String(p) === String(q);
-    if (!(expanded instanceof sj.Piecewise) || !same(expanded, expected)) return false;
-    if (!(same(at(expanded.pairs, 0)[0], left) && same(at(expanded.pairs, 1)[0], right))) return false;
-    const distance = (p: Expr, q: Expr, value: Expr) =>
-      sj.evalf(sj.Abs(sj.evalf(sj.subs(p, [[x, value]])).sub(sj.evalf(sj.subs(q, [[x, value]]))))).toNumber();
-    return distance(expanded, left, z0) <= 1e-10 && distance(expanded, right, sj.pow(z0, -1)) <= 1e-10;
-  },
+  meijerg_confluence_branches: ([g, a, b, z, point], kw) => (noKw(kw), sympyChecks.meijergConfluenceBranches(asExpr(g), asExpr(a), asExpr(b), asExpr(z), asExpr(point))),
   check_integral_derivatives: ([value], kw) => {
     noKw(kw);
     const integral = asExpr(value);
@@ -3888,7 +3805,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   rref_pivots: ([matrix], kw) => {
     noKw(kw);
     if (!(matrix instanceof sj.DomainMatrix)) throw new Unsupported('expected a domain matrix');
-    return new JsTuple([...matrix.toSdm().toDod().values()].map(row => Math.min(...row.keys())).sort((a, b) => a - b));
+    return new JsTuple(sympyChecks.rrefPivots(matrix));
   },
   // _DMZ(lol, typ) of test_xxm: DM(lol, ZZ).to_ddm() or .to_sdm()
   integer_domain_matrix_rep: ([rows, typ], kw) => {
@@ -3908,18 +3825,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     throw new Unsupported('domain matrix conversion');
   },
   tensor_args_are_basic: ([obj], kw) => (noKw(kw), expressionContainer(obj).args.every(arg => arg instanceof Expr)),
-  guess_solve_strategy: ([equation, variable], kw) => {
-    noKw(kw);
-    const eq = asExpr(equation);
-    const x = asExpr(variable);
-    try {
-      sj.solve(eq, x);
-      return true;
-    } catch (error) {
-      if (error instanceof TypeError || error instanceof sj.NotImplementedError) return false;
-      throw error;
-    }
-  },
+  guess_solve_strategy: ([equation, variable], kw) => (noKw(kw), sympyChecks.guessSolveStrategy(asExpr(equation), asExpr(variable))),
   mmrv: ([expression, variable], kw) => {
     noKw(kw);
     const [set] = new sj.Gruntz().mrv(asExpr(expression), asSym(variable));
@@ -4444,7 +4350,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     }
     return callMethod(self, ['inverse', 'inv'], args)?.value ?? unsupportedOp('.inverse');
   },
-  '.is_Order': (_args, kw, self) => (noKw(kw), self instanceof sj.Order),
+  '.is_Order': (_args, kw, self) => (noKw(kw), sympyChecks.isInstanceOf(self, sj.Order)),
   '.epsilon_eq': (args, kw, self) => (noKw(kw), none(sj.epsilonEq(asExpr(self), asExpr(args[0]), args[1] === undefined ? 1e-15 : asExpr(args[1])))),
   PurePoly: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'domain') throw new Unsupported(`kwargs ${k}`);
@@ -4453,7 +4359,9 @@ export const ADAPTERS: Record<string, Adapter> = {
   GroebnerBasis: (args, kw) => ADAPTERS['groebner']!([new JsList(args[0] instanceof JsList || args[0] instanceof JsTuple ? args[0].items : [args[0]]), ...args.slice(1)], kw),
   nth_power_roots_poly: (args, kw) => {
     noKw(kw);
-    const result = polyOf([args[0]]).nthPowerRootsPoly(asExpr(args[1]).toNumber());
+    // a noninteger n (a symbol) is passed as it is: the method rejects it as SymPy's does
+    const n = asExpr(args[1]);
+    const result = polyOf([args[0]]).nthPowerRootsPoly(n instanceof sj.Rational && n.isInteger ? n.toNumber() : n as unknown as number);
     return args[0] instanceof sj.Poly ? result : result.asExpr();
   },
   det_quick: (args, kw) => (noKw(kw), (args[0] as Matrix).det()),
@@ -4675,7 +4583,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.intersect': (args, kw, self) => (noKw(kw), sj.Intersection(asSet(self), asSet(args[0]))),
   '.union': (args, kw, self) => (noKw(kw), sj.union(asSet(self), asSet(args[0]))),
   '.issubset': (args, kw, self) => (noKw(kw), none(sj.isSubset(asSet(self), asSet(args[0])))),
-  '.is_Boolean': (_args, kw, self) => (noKw(kw), typeof self === 'boolean' || self instanceof sj.BoolAtom || self instanceof sj.BoolOp || self instanceof sj.LogicGate),
+  '.is_Boolean': (_args, kw, self) => (noKw(kw), typeof self === 'boolean' || sympyChecks.isInstanceOf(self, sj.BoolAtom, sj.BoolOp, sj.LogicGate)),
   '.is_subset': (args, kw, self) => (noKw(kw), none(sj.isSubset(asSet(self), asSet(args[0])))),
   // SymPy defines these by is_subset and intersect
   '.issuperset': (args, kw, self) => (noKw(kw), none(sj.isSubset(asSet(args[0]), asSet(self)))),
@@ -4810,7 +4718,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     return sj.isConvex(asExpr(args[0]), asSym(args[1]), (kw['domain'] as sj.SetExpr | undefined) ?? sj.Reals);
   },
   isprime: (args, kw) => (noKw(kw), sj.isprime(asExpr(args[0]))),
-  '.is_Function': (_args, kw, self) => (noKw(kw), self instanceof sj.Fn || self instanceof sj.UndefFn || self instanceof sj.DefinedFunctionCall),
+  '.is_Function': (_args, kw, self) => (noKw(kw), sympyChecks.isInstanceOf(self, sj.Fn, sj.UndefFn, sj.DefinedFunctionCall)),
   '.piecewise_integrate': (args, kw, self) => (noKw(kw), sj.piecewiseIntegrate(self as sj.Piecewise, asSym(args[0]))),
   '.as_expr_set_pairs': (args, kw, self) =>
     (noKw(kw), new JsList(sj.asExprSetPairs(asExpr(self), (args[0] as sj.SetExpr | undefined) ?? sj.Reals).map(([e, st]) => new JsTuple([e, st])))),
@@ -6208,7 +6116,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   '.flat': matrixMethod((m) => new JsList(m.data)),
   '.values': (args, kw, self) => self instanceof JsDict ? (noKw(kw), new JsList(self.entries.map(([, value]) => value))) : matrixMethod((m) => new JsList(m.data.filter((x) => !(x instanceof sj.Rational && x.isZero))))(args, kw, self),
   '.is_Identity': (_a, kw, self) => (noKw(kw), self instanceof sj.ImmutableMatrix ? self.isIdentity : (self as Matrix).isIdentity),
-  '.is_symbolic': matrixMethod((m) => m.data.some((x) => sj.freeSymbols(x).size > 0)),
+  '.is_symbolic': matrixMethod((m) => m.isSymbolic()),
   '.hat': matrixMethod((m) => {
     const [a, b, c] = m.data as Expr[];
     return Matrix.of([[0, sj.mul(-1, c!), b!], [c!, 0, sj.mul(-1, a!)], [sj.mul(-1, b!), a!, 0]]);
@@ -6670,20 +6578,19 @@ export const ADAPTERS: Record<string, Adapter> = {
     if (self instanceof sj.Hyper_Function) return args.some((a) => self.has(expressionContainer(a)));
     const e = self instanceof Matrix ? self.data : self instanceof sj.Poly ? [self.asExpr(), ...self.gens] : self instanceof JsTuple ? self.items.map(expressionContainer) : [asExpr(self)];
     // a set class (sol.has(ImageSet)): a node of that class anywhere in the tree
-    const setClass = (a: unknown): (abstract new (...xs: never[]) => Expr) | undefined => a instanceof TypeRef && ['ImageSet', 'ConditionSet', 'FiniteSet', 'Interval', 'Range'].includes(a.name)
-      ? (sj as unknown as Record<string, abstract new (...xs: never[]) => Expr>)[a.name] : undefined;
-    const hasNode = (x: Expr, cls: abstract new (...xs: never[]) => Expr): boolean => {
-      const isInstance: boolean = x instanceof cls;
-      return isInstance || x.args.some((y) => hasNode(y, cls));
+    const setClass = (a: unknown): sympyChecks.ClassPattern | undefined => {
+      if (!(a instanceof TypeRef && ['ImageSet', 'ConditionSet', 'FiniteSet', 'Interval', 'Range'].includes(a.name))) return undefined;
+      const cls: unknown = Reflect.get(sj, a.name);
+      return typeof cls === 'function' ? { instanceOf: cls as abstract new (...xs: never[]) => unknown } : undefined;
     };
-    if (args.some((a) => { const cls = setClass(a); return cls !== undefined && e.some((x) => hasNode(x, cls)); })) return true;
-    return args.some((a) =>
-      a instanceof JsFunc
-        ? false
-        : a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass
-        ? e.some((x) => sj.find(x, toQuery(a)).length > 0)
-        : e.some((x) => x.has(asExpr(a))),
-    );
+    // a Python function argument is no node of the tree
+    const patterns = args.filter((a) => !(a instanceof JsFunc));
+    if (!patterns.length) return false;
+    // the library's own has() when the patterns are expressions
+    const exprs = patterns.every((a) => a instanceof Expr) ? patterns as Expr[] : undefined;
+    if (exprs !== undefined && self instanceof Matrix) return self.has(...exprs);
+    if (exprs?.length === 1 && e.length === 1 && self instanceof Expr) return asExpr(self).has(exprs[0]!);
+    return sympyChecks.pyHas(e, patterns.map((a) => setClass(a) ?? (a instanceof FnClass || a instanceof TypeRef || a instanceof UFnClass ? toQuery(a) : asExpr(a))));
   },
   '.match': (args, kw, self) => {
     for (const k of Object.keys(kw)) if (k !== 'old') throw new Unsupported(`kwargs ${k}`);
@@ -6758,7 +6665,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     const value = (v: unknown): unknown => v instanceof JsFloat ? v.v : v;
     return domain.context.almosteq(value(args[0]), value(args[1]), { relEps: value(args[2]), absEps: value(args[3]) });
   },
-  '.is_Piecewise': (_args, kw, self) => (noKw(kw), self instanceof sj.Piecewise),
+  '.is_Piecewise': (_args, kw, self) => (noKw(kw), sympyChecks.isInstanceOf(self, sj.Piecewise)),
   '.rewrite': (args, kw, self) => {
     const hints: Record<string, Expr> = {};
     for (const [key, value] of Object.entries(kw)) {
@@ -7120,6 +7027,8 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   resultant: (args, kw) => {
     for (const k of Object.keys(kw)) if (!['polys', 'includePRS'].includes(k)) throw new Unsupported(`kwargs ${k}`);
+    // constants without generators: the public function raises ComputationFailed as SymPy's does
+    if (args.length === 2 && !Object.keys(kw).length && args.every((a) => !(a instanceof sj.Poly) && asExpr(a).freeSymbols().size === 0)) return sj.resultant(asExpr(args[0]), asExpr(args[1]));
     const { ps, asPolys } = parallelPolys(args, 2);
     const [p, q] = ps[0]!.unify(ps[1]!);
     const K = new sj.PolyRing([], p.domain).domain;
@@ -7134,6 +7043,7 @@ export const ADAPTERS: Record<string, Adapter> = {
   },
   discriminant: (args, kw) => {
     for (const k of Object.keys(kw)) if (k !== 'polys') throw new Unsupported(`kwargs ${k}`);
+    if (args.length === 1 && !Object.keys(kw).length && !(args[0] instanceof sj.Poly) && asExpr(args[0]).freeSymbols().size === 0) return sj.discriminant(asExpr(args[0]));
     const p = polyOf(args), K = new sj.PolyRing([], p.domain).domain;
     const f = densePoly(p, K);
     const result = f.discriminant();
@@ -7284,7 +7194,7 @@ export const ADAPTERS: Record<string, Adapter> = {
     const [m, q] = p.deflate();
     return new JsTuple([new JsTuple(m), q]);
   }),
-  '.is_Poly': (_args, kw, self) => (noKw(kw), self instanceof sj.Poly),
+  '.is_Poly': (_args, kw, self) => (noKw(kw), sympyChecks.isInstanceOf(self, sj.Poly)),
   '.is_ZZ': (_args, kw, self) => (noKw(kw), asPoly(self).domain === 'ZZ'),
   '.is_Frac': (_args, kw, self) => (noKw(kw), /\(.*\)$/.test(asPoly(self).domain)),
   '.zero': (_args, kw, self) => (noKw(kw), sj.Poly.from(0, asPoly(self).gens, { domain: asPoly(self).domain, pure: asPoly(self).pure })),
@@ -7878,8 +7788,6 @@ Object.assign(ADAPTERS, {
 // Runner
 // ---------------------------------------------------------------------------
 
-type SampleView = { literal: number | boolean | number[] } | { path: number[]; view: 'value' | 'min' | 'max' | 'shape' | 'hasNaN' | 'length' };
-
 export interface Case {
   /** Public methods applied in order to the producing call before comparing its result. */
   resultOperations?: (Pick<Case, 'fn' | 'args' | 'kwargs' | 'pick' | 'post' | 'brackets' | 'textOperands'> & { inPlace?: boolean })[];
@@ -7916,9 +7824,9 @@ export interface Case {
   kwargs?: Record<string, Tree>;
   self?: Tree;
   /** Index or nested index path selected by unpacking a call result into named targets. */
-  sampleChecks?: ['Lt' | 'Gt' | 'Eq', SampleView, SampleView][];
+  sampleChecks?: sympyChecks.SampleCheck[];
   /** A NumPy assertion over the arrays sampled by `self` (series 0) and the series in `args`. */
-  sampleExpr?: SampleExpr;
+  sampleExpr?: sympyChecks.SampleExpr;
   ddmEdits?: [number, number, Tree][];
   coordinateReference?: number[];
   intervalBound?: ['start' | 'end', number, number];
@@ -8961,177 +8869,15 @@ function rischAdapter(c: Case): Adapter | undefined {
   };
 }
 
-/** Python receiver protocols whose public TypeScript representation has a different shape. */
-type SampleExpr =
-  | { literal: SampleValue }
-  | { data: number; path: number[] }
-  | { op: 'poles'; series: number }
-  | { op: 'evalColorFunc'; series: number; args: SampleExpr[] }
-  | { op: 'index'; args: [SampleExpr]; index: (number | { slice: (number | null)[] })[] }
-  | { op: 'Eq' | 'Ne' | 'Lt' | 'Gt' | 'Le' | 'Ge'; elementwise: boolean; args: [SampleExpr, SampleExpr] }
-  | { op: 'allclose' | 'isclose'; args: [SampleExpr, SampleExpr]; rtol: number; atol: number; equal_nan: boolean }
-  | { op: string; args: SampleExpr[] };
-type SampleValue = number | boolean | SampleValue[];
-
-/** NumPy's broadcasting of an elementwise operation over nested arrays. */
-function broadcastSample(a: SampleValue, b: SampleValue, f: (x: number | boolean, y: number | boolean) => SampleValue): SampleValue {
-  const rank = (v: SampleValue): number => Array.isArray(v) ? 1 + (v.length ? rank(at(v, 0)) : 0) : 0;
-  if (!Array.isArray(a) && !Array.isArray(b)) return f(a, b);
-  const ra = rank(a), rb = rank(b);
-  if (Array.isArray(a) && ra > rb) return a.map((x) => broadcastSample(x, b, f));
-  if (Array.isArray(b) && rb > ra) return b.map((y) => broadcastSample(a, y, f));
-  if (!Array.isArray(a) || !Array.isArray(b)) throw new TypeError('sample rank');
-  if (a.length === b.length) return a.map((x, i) => broadcastSample(x, at(b, i), f));
-  if (a.length === 1) return b.map((y) => broadcastSample(at(a, 0), y, f));
-  if (b.length === 1) return a.map((x) => broadcastSample(x, at(b, 0), f));
-  throw new TypeError('operands could not be broadcast together');
-}
-
-function mapSample(v: SampleValue, f: (x: number | boolean) => SampleValue): SampleValue {
-  return Array.isArray(v) ? v.map((x) => mapSample(x, f)) : f(v);
-}
-
-function flatSample(v: SampleValue): (number | boolean)[] {
-  return Array.isArray(v) ? v.flatMap(flatSample) : [v];
-}
-
-/** Evaluates a NumPy assertion of the unit-test corpus on arrays sampled by the series. */
-function evaluateSampleExpr(root: SampleExpr, series: plotting.BaseSeries[]): SampleValue {
-  const cache = new Map<number, SampleValue>();
-  const sampled = (k: number): SampleValue => {
-    const cached = cache.get(k);
-    if (cached !== undefined) return cached;
-    const s = definedOr(series[k], 'sampled series');
-    if (s instanceof plotting.Line2DBaseSeries) s.polesLocations = [];
-    const data = s.getData();
-    cache.set(k, data as SampleValue);
-    return data as SampleValue;
-  };
-  const num = (x: number | boolean): number => {
-    if (typeof x === 'boolean') return Number(x);
-    if (typeof x !== 'number') throw new TypeError('non-numeric sample value');
-    return x;
-  };
-  const truthy = (v: SampleValue): boolean => {
-    if (Array.isArray(v)) {
-      if (v.length !== 1) throw new TypeError('the truth value of an array with more than one element is ambiguous');
-      return truthy(at(v, 0));
-    }
-    return typeof v === 'boolean' ? v : v !== 0;
-  };
-  const close = (rtol: number, atol: number, equalNaN: boolean) => (x: number | boolean, y: number | boolean): boolean => {
-    const a = num(x), b = num(y);
-    if (Number.isNaN(a) || Number.isNaN(b)) return equalNaN && Number.isNaN(a) && Number.isNaN(b);
-    if (a === b) return true;
-    if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
-    return Math.abs(a - b) <= atol + rtol * Math.abs(b);
-  };
-  const deepEqual = (a: SampleValue, b: SampleValue): boolean => Array.isArray(a) || Array.isArray(b)
-    ? Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => deepEqual(x, at(b, i)))
-    : num(a) === num(b);
-  const compare = (op: string) => (x: number | boolean, y: number | boolean): boolean => {
-    const a = num(x), b = num(y);
-    switch (op) {
-      case 'Eq': return a === b;
-      case 'Ne': return a !== b;
-      case 'Lt': return a < b;
-      case 'Gt': return a > b;
-      case 'Le': return a <= b;
-      default: return a >= b;
-    }
-  };
-  const index = (v: SampleValue, items: (number | { slice: (number | null)[] })[]): SampleValue => {
-    if (!items.length) return v;
-    if (!Array.isArray(v)) throw new TypeError('too many indices for sample array');
-    const [item, ...rest] = items;
-    if (typeof item === 'number') return index(definedOr(v.at(item), 'sample index'), rest);
-    const [start, stop, step] = definedOr(item, 'sample index').slice;
-    if (step !== null && step !== undefined && step !== 1) throw new TypeError('strided sample slice');
-    return v.slice(start ?? 0, stop ?? v.length).map((x) => index(x, rest));
-  };
-  const evaluate = (node: SampleExpr): SampleValue => {
-    if ('literal' in node) return node.literal;
-    if ('data' in node) return node.path.reduce<SampleValue>((v, i) => {
-      if (!Array.isArray(v)) throw new TypeError('expected sample array');
-      return definedOr(v.at(i), 'sample');
-    }, sampled(node.data));
-    const args = 'args' in node ? node.args : [];
-    const [a, b] = args;
-    switch (node.op) {
-      case 'poles': {
-        sampled((node as { series: number }).series);
-        const s = definedOr(series[(node as { series: number }).series], 'sampled series');
-        if (!(s instanceof plotting.Line2DBaseSeries)) throw new TypeError('poles of a line series');
-        return [...s.polesLocations];
-      }
-      case 'evalColorFunc': {
-        const s = definedOr(series[(node as { series: number }).series], 'sampled series');
-        return s.evalColorFunc(...args.map((x) => evaluate(x) as plotting.NumericArray)) as SampleValue;
-      }
-      case 'index': return index(evaluate(definedOr(a, 'operand')), (node as { index: (number | { slice: (number | null)[] })[] }).index);
-      case 'shape': {
-        const shape: number[] = [];
-        for (let v = evaluate(definedOr(a, 'operand')); Array.isArray(v); v = v.length ? at(v, 0) : 0) shape.push(v.length);
-        return shape;
-      }
-      case 'len': {
-        const v = evaluate(definedOr(a, 'operand'));
-        if (!Array.isArray(v)) throw new TypeError('len() of a scalar');
-        return v.length;
-      }
-      case 'add': case 'sub': case 'mul': case 'div': {
-        const f = { add: (x: number, y: number) => x + y, sub: (x: number, y: number) => x - y, mul: (x: number, y: number) => x * y, div: (x: number, y: number) => x / y }[node.op];
-        return broadcastSample(evaluate(definedOr(a, 'operand')), evaluate(definedOr(b, 'operand')), (x, y) => f(num(x), num(y)));
-      }
-      case 'neg': return mapSample(evaluate(definedOr(a, 'operand')), (x) => -num(x));
-      case 'abs': return mapSample(evaluate(definedOr(a, 'operand')), (x) => Math.abs(num(x)));
-      case 'deg2rad': return mapSample(evaluate(definedOr(a, 'operand')), (x) => num(x) * Math.PI / 180);
-      case 'isnan': return mapSample(evaluate(definedOr(a, 'operand')), (x) => Number.isNaN(num(x)));
-      case 'ones': {
-        const shape = evaluate(definedOr(a, 'operand'));
-        const dims = Array.isArray(shape) ? shape.map((d) => num(d as number)) : [num(shape)];
-        const build = (k: number): SampleValue => k === dims.length ? 1 : Array.from({ length: at(dims, k) }, () => build(k + 1));
-        return build(0);
-      }
-      case 'min': case 'max': {
-        const values = flatSample(evaluate(definedOr(a, 'operand'))).map(num);
-        if (!values.length) throw new TypeError('zero-size array reduction');
-        return values.some(Number.isNaN) ? NaN : node.op === 'min' ? Math.min(...values) : Math.max(...values);
-      }
-      case 'all': return flatSample(evaluate(definedOr(a, 'operand'))).every((x) => num(x) !== 0);
-      case 'any': return flatSample(evaluate(definedOr(a, 'operand'))).some((x) => num(x) !== 0);
-      case 'count_nonzero': return flatSample(evaluate(definedOr(a, 'operand'))).filter((x) => num(x) !== 0).length;
-      case 'isclose': case 'allclose': {
-        const { rtol, atol, equal_nan: equalNaN } = node as { rtol: number; atol: number; equal_nan: boolean };
-        const result = broadcastSample(evaluate(definedOr(a, 'operand')), evaluate(definedOr(b, 'operand')), close(rtol, atol, equalNaN));
-        return node.op === 'isclose' ? result : flatSample(result).every((x) => x === true);
-      }
-      case 'not': return !truthy(evaluate(definedOr(a, 'operand')));
-      case 'bool': return truthy(evaluate(definedOr(a, 'operand')));
-      case 'and': {
-        let value: SampleValue = true;
-        for (const operand of args) if (!truthy(value = evaluate(operand))) return value;
-        return value;
-      }
-      case 'or': {
-        let value: SampleValue = false;
-        for (const operand of args) if (truthy(value = evaluate(operand))) return value;
-        return value;
-      }
-      case 'Eq': case 'Ne': case 'Lt': case 'Gt': case 'Le': case 'Ge': {
-        const left = evaluate(definedOr(a, 'operand')), right = evaluate(definedOr(b, 'operand'));
-        if ((node as { elementwise: boolean }).elementwise) return broadcastSample(left, right, compare(node.op));
-        if (node.op === 'Eq' || node.op === 'Ne') return deepEqual(left, right) === (node.op === 'Eq');
-        if (Array.isArray(left) || Array.isArray(right)) throw new TypeError('ordered comparison of sequences');
-        return compare(node.op)(left, right);
-      }
-      default: throw new TypeError(`unported sampling operation ${node.op}`);
-    }
-  };
-  return evaluate(root);
-}
-
 function serializedReceiverAdapter(c: Case): Adapter | undefined {
+  // K.of_type(n) of a Python int (an element of ZZ.map(...)): the int is ZZ's native element, a bigint
+  const pyInt = c.args?.[0];
+  if (c.self?.t === 'Domain' && c.fn === '.of_type' && c.args?.length === 1 && pyInt?.t === 'Rational' && pyInt['py'] === true && pyInt['q'] === '1') return (_args, kw, self) => {
+    noKw(kw);
+    const domain = toJs(self, false);
+    if (!(domain instanceof sj.Domain)) throw new Unsupported('no adapter for .of_type');
+    return domain.ofType(BigInt(String(pyInt['p'])));
+  };
   if (c.fieldResult && c.fn !== '.__call__') {
     return (args, kw, self) => {
       noKw(kw);
@@ -9290,32 +9036,7 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
     const checks = c.sampleChecks;
     return (_args, _kw, series) => {
       if (!(series instanceof plotting.BaseSeries)) throw new TypeError('expected plot series');
-      const data = series.getData();
-      const read = (query: SampleView): unknown => {
-        if ('literal' in query) return query.literal;
-        let value: unknown = data;
-        for (const index of query.path) {
-          if (!Array.isArray(value)) throw new TypeError('expected sample array');
-          value = definedOr(value.at(index), 'sample');
-        }
-        if (query.view === 'value') return value;
-        if (!Array.isArray(value)) throw new TypeError('expected sample array');
-        if (query.view === 'length') return value.length;
-        if (query.view === 'shape') {
-          const shape: number[] = [];
-          for (let a: unknown = value; Array.isArray(a); a = a[0]) shape.push(a.length);
-          return shape;
-        }
-        const samples = value.flat(Infinity);
-        if (query.view === 'hasNaN') return samples.some(Number.isNaN);
-        return query.view === 'min' ? Math.min(...samples) : Math.max(...samples);
-      };
-      return checks.every(([op, a, b]) => {
-        const left = read(a), right = read(b);
-        if (op === 'Eq') return Array.isArray(left) && Array.isArray(right)
-          ? left.length === right.length && left.every((x, i) => x === right[i]) : left === right;
-        return typeof left === 'number' && typeof right === 'number' && (op === 'Lt' ? left < right : left > right);
-      });
+      return sympyChecks.sampleChecks(series, checks);
     };
   }
   if (c.sampleExpr) {
@@ -9325,7 +9046,7 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
         if (!(s instanceof plotting.BaseSeries)) throw new TypeError('expected plot series');
         return s;
       });
-      return evaluateSampleExpr(tree, series);
+      return sympyChecks.numpySample(tree, series);
     };
   }
   if (c.intervalBound) {
@@ -9341,7 +9062,7 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
       const params = vars instanceof Sym ? [vars] : asExprList(vars).map(asSym);
       const f = sj.lambdify(asExpr(body), params);
       const value = f(...values.map(v => typeof v === 'number' ? v : { re: v[0], im: v[1] }));
-      return Math.hypot(value.re - reference[0], value.im - reference[1]) < tolerance;
+      return sympyChecks.complexClose(value, reference, tolerance);
     };
   }
   if (c.mathmlNode && c.fn === '.print') {
@@ -9351,17 +9072,9 @@ function serializedReceiverAdapter(c: Case): Adapter | undefined {
         if (!(p instanceof sj.MathMLContentPrinter || p instanceof sj.MathMLPresentationPrinter)) throw new TypeError('MathML printer required');
         return p.print(printable(v) as sj.MathMLPrintable);
       };
-      let node: sj.MathMLElement | string = print(printer, value);
-      for (const index of path) {
-        if (typeof node === 'string') throw new TypeError('MathML text has no children');
-        node = definedOr(node.children[index], 'MathML child');
-      }
-      if (field === 'nodeName') return typeof node === 'string' ? '#text' : node.tag;
-      if (field === 'nodeValue') return typeof node === 'string' ? node : null;
-      if (typeof node === 'string') throw new TypeError('MathML element required');
-      if (field === 'length') return node.children.length;
-      if (field === 'hasChildNodes') return node.children.length > 0;
-      return node.toxml() === print(deserialize(definedOr(compare, 'comparison tree').printer), deserialize(definedOr(compare, 'comparison tree').expr)).toxml();
+      const node = print(printer, value);
+      if (field !== 'toxml') return sympyChecks.mathmlDom(node, path, field);
+      return sympyChecks.mathmlSameXml(node, path, print(deserialize(definedOr(compare, 'comparison tree').printer), deserialize(definedOr(compare, 'comparison tree').expr)));
     };
   }
   if (c.self?.t === 'MathMLPrinter' && c.fn === '.doprint') return ([value], _kw, printer) =>
@@ -9877,7 +9590,16 @@ function autoAdapter(c: Case): Adapter | undefined {
     return fromJs(opts.generator ? fn(asExpr(args[0]), { generator: true }) : fn(asExpr(args[0])));
   };
   if (c.fn === 'factorint' || c.fn === 'factorrat') return (args, kw) => {
-    const opts = Object.fromEntries(Object.entries(kw).map(([k, v]) => [camel(k), ['visual', 'multiple'].includes(k) ? v === true || v instanceof sj.Rational && !v.isZero : toJs(v, true)]));
+    // factorint's visual: a true value gives the product, False the map, and None or 0 (which `is not False`)
+    // the default of the input (the product for a dict)
+    const visual = (v: unknown): boolean | undefined => v === true || v instanceof sj.Rational && !v.isZero ? true : v === false ? false : undefined;
+    const opts = Object.fromEntries(Object.entries(kw).flatMap(([k, v]) => {
+      if (k === 'visual') {
+        const flag = visual(v);
+        return flag === undefined ? [] : [['visual', flag]];
+      }
+      return [[camel(k), k === 'multiple' ? v === true || v instanceof sj.Rational && !v.isZero : toJs(v, true)]];
+    }));
     const input = args[0] instanceof JsDict ? toJs(args[0], true) as Map<number, number> : asExpr(args[0]);
     return fromJs(c.fn === 'factorint' ? input instanceof Map ? sj.factorint(input, opts) : sj.factorint(input, opts) : sj.factorrat(asExpr(args[0]), opts));
   };
@@ -9982,9 +9704,15 @@ function autoAdapter(c: Case): Adapter | undefined {
     const flag = (v: unknown): boolean => v === true || (v instanceof sj.Rational && !v.isZero);
     const opts = { ...(kw['m'] === undefined ? {} : { m: intArg(kw['m']) }), power: flag(kw['power']) };
     const input = toJs(args[0], true) as Parameters<typeof sj.smoothnessP>[0];
-    if (flag(kw['visual'])) return sj.smoothnessP(input, { ...opts, visual: true });
-    const result = sj.smoothnessP(input, { ...opts, visual: false });
-    return new JsTuple([result[0], new JsList(result[1].map(([p, row]) => new JsTuple([p, new JsTuple(row)])))]);
+    // smoothness_p's visual: 1 (True) and 0 (False) are flags, any other value (None, 2) is None
+    const v = kw['visual'];
+    const visual = v === true || v instanceof sj.Rational && v.equals(S.One) ? true : v === false || v instanceof sj.Rational && v.isZero ? false : undefined;
+    if (visual === true) return sj.smoothnessP(input, { ...opts, visual: true });
+    type Tuple = Exclude<ReturnType<typeof sj.smoothnessP>, string | Map<bigint, bigint>>;
+    const tuple = (result: Tuple): JsTuple => new JsTuple([result[0], new JsList(result[1].map(([p, row]) => new JsTuple([p, new JsTuple(row)])))]);
+    if (visual === false) return tuple(sj.smoothnessP(input, { ...opts, visual: false }));
+    const result = sj.smoothnessP(input, opts);
+    return typeof result === 'string' || result instanceof Map ? fromJs(result) : tuple(result);
   };
   if (c.fn === '.div' && c.self?.t === 'ANP') return (args, kw, self) => {
     noKw(kw);
@@ -10123,7 +9851,7 @@ function autoAdapter(c: Case): Adapter | undefined {
   if (c.fn === '.is_MatMul') return (_args, kw, self) => (noKw(kw), self instanceof sj.MatMul);
   if (c.fn === '.is_MatAdd') return (_args, kw, self) => (noKw(kw), self instanceof sj.MatAdd);
   // SymPy's class flag is_Relational is an instance test of the relation class
-  if (c.fn === '.is_Relational') return (_args, kw, self) => (noKw(kw), self instanceof sj.Rel);
+  if (c.fn === '.is_Relational') return (_args, kw, self) => (noKw(kw), sympyChecks.isInstanceOf(self, sj.Rel));
   if (c.fn === '.kind') return (_args, kw, self) => (noKw(kw), sj.kindOf(self instanceof Matrix ? self : self instanceof JsTuple ? expressionContainer(self) : asExpr(self)));
   if (c.fn === 'TensMul' && c.post === 'class:TensMul') return args => new sj.TensMul(args.map(asExpr));
   if (c.fn === 'SeqExpr' && c.post === 'class:SeqExpr') return ([gen, limits]) =>
@@ -10255,7 +9983,11 @@ function autoAdapter(c: Case): Adapter | undefined {
     if (['.__add__', '.__sub__', '.__mul__', '.__truediv__'].includes(c.fn) && (self0 instanceof sj.FracElement || args[0] instanceof sj.FracElement)) {
       const element = self0 instanceof sj.FracElement ? self0 : args[0];
       if (!(element instanceof sj.FracElement)) throw new TypeError('expected a fraction-field element');
-      const normalize = (v: unknown): sj.FracElement => {
+      const normalize = (v: unknown): sj.FracElement | sj.PolyElement => {
+        // an element of the field is the operand itself; a polynomial of another ring (one over this field, as in
+        // u + x) is Python's reflected operand, which the library combines itself
+        if (v instanceof sj.FracElement && v.field.equals(element.field)) return v;
+        if (v instanceof sj.PolyElement && !v.ring.equals(element.field.ring)) return v;
         if (v instanceof sj.GaussianElement) return element.field.groundNew(v.parent().toSympy(v));
         if (v instanceof sj.PythonMPQ) return element.field.fieldNew(sj.Rational.of(v.numerator, v.denominator));
         if (v instanceof sj.FracElement || v instanceof sj.PolyElement || v instanceof Expr || typeof v === 'number' || typeof v === 'bigint') return element.field.fieldNew(v);

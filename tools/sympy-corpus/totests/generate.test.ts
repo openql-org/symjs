@@ -33,6 +33,8 @@ vi.mock('../../../packages/symjs/src/diffgeom', async (orig) => (await import('.
 vi.mock('../../../packages/symjs/src/parsing', async (orig) => (await import('./trace')).traceModule(await orig(), 'parsing'));
 vi.mock('../../../packages/symjs/src/categories', async (orig) => (await import('./trace')).traceModule(await orig(), 'categories'));
 vi.mock('../../../packages/symjs/src/plotting', async (orig) => (await import('./trace')).traceModule(await orig(), 'plotting'));
+// the helper functions of SymPy's test modules: a generated test calls them as the replay does
+vi.mock('../../../packages/symjs/tests/sympy-checks', async (orig) => (await import('./trace')).traceModule(await orig(), 'checks'));
 
 interface CorpusCase {
   module: string;
@@ -806,7 +808,7 @@ function render(file: string, cases: Generated[]): { text: string; lines: [numbe
     `/** SymPy's doctests and unit tests of this module with SymPy's printed results. ${HEADER} */`,
     '',
     `import { describe, ${hasTests ? 'expect, ' : ''}it } from 'vitest';`,
-    ...[...imports].sort().map(([m, names]) => `import { ${[...names].sort().join(', ')} } from '${up}src${MODULE_PATHS[m] ?? `/${m}`}';`),
+    ...[...imports].sort().map(([m, names]) => `import { ${[...names].sort().join(', ')} } from '${m === 'checks' ? `${here}sympy-checks` : `${up}src${MODULE_PATHS[m] ?? `/${m}`}`}';`),
     ...(helpers.size > (helpers.has('equivalent') ? 1 : 0) ? [`import { ${[...helpers].filter((h) => h !== 'equivalent').sort().join(', ')} } from '${here}sympy-str';`] : []),
     ...(helpers.has('equivalent') ? [`import { equivalent } from '${here}sympy-equivalent';`] : []),
   ];
