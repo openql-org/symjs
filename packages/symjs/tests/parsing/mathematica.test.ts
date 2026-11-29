@@ -240,3 +240,13 @@ describe('parse_mathematica', () => {
     expect(sj.str(m.parse('x^2'))).toBe('x**2');
   });
 });
+
+describe('FullForm text (SymPy test_parser_mathematica_exp_alt)', () => {
+  it('parses into nested lists', () => {
+    const parser = new MathematicaParser();
+    expect(parser.fromFullformToFullformlist('Sin[Times[x, y]]')).toEqual(['Sin', ['Times', 'x', 'y']]);
+    expect(parser.fromFullformToFullformlist('Plus[Times[x, y], z]')).toEqual(['Plus', ['Times', 'x', 'y'], 'z']);
+    expect(parser.fromFullformToFullformlist('Sin[Times[x, Plus[y, z], Power[w, n]]]]')).toEqual(['Sin', ['Times', 'x', ['Plus', 'y', 'z'], ['Power', 'w', 'n']]]);
+    expect(parser.fromFullformToFullformlist('Rational[Rational[x, y], z]')).toEqual(['Rational', ['Rational', 'x', 'y'], 'z']);
+  });
+});

@@ -207,6 +207,36 @@ export class MathematicaParser {
   }
 
   /**
+   * Parses the FullForm text that Mathematica prints (`Sin[Times[x, y]]`) into its nested lists; a closing
+   * bracket without an opening one is ignored.
+   *
+   * @internal
+   * @param wmexpr - The FullForm text.
+   * @returns The FullForm syntax tree.
+   * @see SymPy `sympy.parsing.mathematica.MathematicaParser._from_fullform_to_fullformlist`
+   */
+  fromFullformToFullformlist(wmexpr: string): FullForm {
+    const out: FullForm[] = [];
+    const stack: FullForm[][] = [out];
+    let lastPos = 0;
+    for (const match of wmexpr.matchAll(/[[\],]/g)) {
+      const position = match.index;
+      const lastExpr = wmexpr.slice(lastPos, position).replace(/[,[\]]/g, '').trim();
+      const top = at(stack, -1);
+      if (match[0] === '[') {
+        const node: FullForm[] = [lastExpr];
+        top.push(node);
+        stack.push(node);
+      } else {
+        if (lastExpr !== '') top.push(lastExpr);
+        if (match[0] === ']' && stack.length > 1) stack.pop();
+      }
+      lastPos = position + 1;
+    }
+    return at(out, 0);
+  }
+
+  /**
    * Parses the token sequence into Mathematica FullForm.
    *
    * @internal

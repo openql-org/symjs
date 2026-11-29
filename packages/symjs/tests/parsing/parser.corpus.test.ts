@@ -108,16 +108,16 @@ describe("sympy/parsing/tests/test_implicit_multiplication_application.py", () =
   it("test_implicit_multiplication:40 (14)", () => {
     expect(sympyStr(parse('pi sin(x)', { transformations: ['splitSymbols', 'implicitMultiplication'] }))).toBe('pi*sin(x)');
   });
-  it.fails("test_implicit_multiplication:44", () => {
+  it("test_implicit_multiplication:44", () => {
     expect(() => parse('sin x', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(SyntaxError);
   });
-  it.fails("test_implicit_multiplication:44 (2)", () => {
+  it("test_implicit_multiplication:44 (2)", () => {
     expect(() => parse('cos 2*x', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(SyntaxError);
   });
-  it.fails("test_implicit_multiplication:44 (3)", () => {
+  it("test_implicit_multiplication:44 (3)", () => {
     expect(() => parse('sin cos x', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(SyntaxError);
   });
-  it.fails("test_implicit_multiplication:46", () => {
+  it("test_implicit_multiplication:46", () => {
     expect(() => parse('sin**2(x)', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(TypeError);
   });
   it("test_implicit_application:64", () => {
@@ -2302,10 +2302,10 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_split_symbols:229", () => {
     expect(sympyStr(parse('xy', { transformations: ['splitSymbols', 'implicitMultiplication'] }))).toBe('x*y');
   });
-  it.fails("test_split_symbols_function:241", () => {
+  it("test_split_symbols_function:241", () => {
     expect(sympyStr(parse('ay(x+1)', { transformations: ['splitSymbols', 'implicitMultiplication'] }))).toBe('a*y*(x + 1)');
   });
-  it.fails("test_split_symbols_function:242", () => {
+  it("test_split_symbols_function:242", () => {
     expect(sympyStr(parse('af(x+1)', { transformations: ['splitSymbols', 'implicitMultiplication'], locals: { f: SymFunction('f') } }))).toBe('a*f(x + 1)');
   });
   it("test_functional_exponent:252", () => {

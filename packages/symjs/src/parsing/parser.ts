@@ -875,8 +875,18 @@ class Parser {
         // the argument of an implicit application is the whole product that follows (sin 2x y is sin(2*x*y))
         if (this.enabled('implicitApplication') && knownFn && !this.isOp('(') && this.startsFactor()) return knownFn([this.product()]);
         // split_symbols: an unknown name of several letters is a product of one-letter symbols
-        if ((this.enabled('splitSymbols') || this.opts.splitSymbols !== undefined) && !knownFn && !this.isOp('(') && (this.opts.splitSymbols ?? tokenSplittable)(t.v) && !this.symbols.has(t.v) && CONSTANTS[t.v] === undefined) {
-          return t.v.split('').map((c) => this.symbolOf(c)).reduce((a, b) => this.mul2(a, b));
+        const splits = (this.enabled('splitSymbols') || this.opts.splitSymbols !== undefined) && !knownFn && (this.opts.splitSymbols ?? tokenSplittable)(t.v) && !this.symbols.has(t.v) && CONSTANTS[t.v] === undefined;
+        if (splits && !this.isOp('(')) return t.v.split('').map((c) => this.symbolOf(c)).reduce((a, b) => this.mul2(a, b));
+        // before a parenthesis the letters are multiplied implicitly and the last one applies (ay(x) is a*y*(x), af(x) a*f(x))
+        if (splits && this.enabled('implicitMultiplication') && !this.localFns.has(t.v) && TUPLE_FUNCTIONS[t.v] === undefined) {
+          this.tokens.splice(this.i - 1, 1, ...t.v.split('').map((c): Token => ({ t: 'name', v: c, pos: t.pos })));
+          this.i--;
+          return this.atom();
+        }
+        // a function that is not applied: Python multiplies or raises the function class (sin x, sin**2(x))
+        if (knownFn && this.enabled('implicitMultiplication') && !this.isOp('(')) {
+          if (this.isOp('**') || this.isOp('^')) throw new TypeError(`unsupported operand: the function ${t.v} raised to a power`);
+          if (this.startsFactor()) throw new SyntaxError(`the function ${t.v} is not applied at ${t.pos}`);
         }
         // with implicit multiplication a known symbol before '(' multiplies (x(y + 1))
         const tupleFn = this.localFns.has(t.v) ? undefined : TUPLE_FUNCTIONS[t.v] ?? parserHooks.tupleConstructors.get(t.v);
