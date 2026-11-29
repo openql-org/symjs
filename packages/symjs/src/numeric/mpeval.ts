@@ -11,7 +11,8 @@
  */
 
 import type { ConstantName, Expr } from '../core/nodes';
-import { Add, Constant, ExtensionExpr, Float, Fn, Mul, Pow, Rational, S, Special, Sym, isNum } from '../core/nodes';
+import { Add, Constant, ExtensionExpr, Float, Fn, Integral, Mul, Pow, Rational, S, Special, Sym, isNum } from '../core/nodes';
+import { quad } from './mpquad';
 import { add, mul } from '../core/ops';
 import { at } from '../core/guard';
 import * as F from './mpf';
@@ -400,9 +401,44 @@ export function evalMp(e: Expr, wp: number, lookup: SymbolLookup = noValue, canc
       const v = x.numericValue(Math.ceil(wp / 3.32) + 5);
       if (v !== undefined) return ev(v);
     }
+    if (x instanceof Integral && x.args.length === 4) return integralValue(x, wp, lookup);
     throw new TypeError(`cannot evaluate ${x.kind}`);
   };
   return ev(e);
+}
+
+/**
+ * A definite integral over a finite path or a half line to oo by tanh-sinh quadrature (SymPy
+ * evalf_integral with mpmath quad); the integrand sees its variable at the quadrature points.
+ */
+function integralValue(x: Integral, wp: number, lookup: SymbolLookup): Mpc {
+  const [f, v, a, b] = x.args;
+  if (!(v instanceof Sym) || f === undefined || a === undefined || b === undefined) throw new TypeError('cannot evaluate the integral');
+  // (the quadrature is not refined beyond about 200 digits)
+  if (wp > 700) throw new TypeError('the quadrature needs too high a precision');
+  const at = (t: Mpc, p: number): Mpc => evalMp(f, p, (s, q) => (s.key === v.key ? t : lookup(s, q)));
+  const neg = (t: Mpc): Mpc => [F.neg(t[0]), F.neg(t[1])];
+  const toInfinity = b === S.Infinity;
+  let integrand = at;
+  let points: Mpc[];
+  if (a === S.NegativeInfinity) {
+    // (-oo, b) as (0, oo) in t = b - x, and (-oo, oo) as (0, oo) with f(t) + f(-t)
+    if (toInfinity) integrand = (t, p) => M.cadd(at(t, p), at(neg(t), p), p);
+    else if (b instanceof Special) throw new TypeError('cannot evaluate the integral');
+    else {
+      const end = evalMp(b, wp, lookup);
+      integrand = (t, p) => at(M.csub(end, t, p), p);
+    }
+    points = [M.C0];
+  } else {
+    if (a instanceof Special || b instanceof Special && !toInfinity) throw new TypeError('cannot evaluate the integral');
+    const start = evalMp(a, wp, lookup);
+    points = toInfinity ? [start] : [start, evalMp(b, wp, lookup)];
+  }
+  const [value, error] = quad(integrand, points, toInfinity || a === S.NegativeInfinity, wp);
+  // (a quadrature that has not converged is no value)
+  if (F.cmp(error, F.ldexp(ONE, 30 - wp)) > 0) throw new TypeError('the quadrature did not converge');
+  return value;
 }
 
 function sameAt(a: Mpf, b: Mpf, prec: number): boolean {

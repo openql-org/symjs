@@ -1346,13 +1346,13 @@ describe("sympy/core/tests/test_power.py", () => {
   it("test_issue_8582:418", () => {
     expect(sympyStr(rational(1).pow(zoo))).toBe('nan');
   });
-  it.fails("test_issue_8582:419", () => {
+  it("test_issue_8582:419", () => {
     expect(sympyStr(rational(1).pow(new Add([oo, I])))).toBe('nan');
   });
-  it.fails("test_issue_8582:420", () => {
+  it("test_issue_8582:420", () => {
     expect(sympyStr(rational(1).pow(new Add([rational(1), new Mul([oo, I])])))).toBe('nan');
   });
-  it.fails("test_issue_8582:421", () => {
+  it("test_issue_8582:421", () => {
     expect(sympyStr(rational(1).pow(new Add([oo, new Mul([oo, I])])))).toBe('nan');
   });
   it("test_issue_8650:426", () => {
@@ -1619,7 +1619,7 @@ describe("sympy/core/tests/test_power.py", () => {
   it("test_issue_14815:560", () => {
     expect(sympyStr(isExtendedNegative(new Pow(nan, rational(1, 2))))).toBe('None');
   });
-  it.fails("test_issue_18509:565", () => {
+  it("test_issue_18509:565", () => {
     const x = new Sym('x', { prime: true });
     expect(sympyStr(x.pow(oo))).toBe('oo');
   });
@@ -1631,7 +1631,7 @@ describe("sympy/core/tests/test_power.py", () => {
     const x = new Sym('x', { prime: true });
     expect(equivalent(sympyStr(new Mul([rational(-1), new Pow(x, rational(-1))]).pow(oo)), '0', [x], { fn: '.__pow__', input: '-1/x' })).toBe(true);
   });
-  it.fails("test_issue_18509:568", () => {
+  it("test_issue_18509:568", () => {
     const x = new Sym('x', { prime: true });
     expect(sympyStr(new Mul([rational(-1), x]).pow(oo))).toBe('zoo');
   });
@@ -2719,7 +2719,7 @@ describe("sympy/functions/elementary/tests/test_miscellaneous.py", () => {
   //   assert Min(p, p_).func is Min
   //   => Min
   it.todo("test_Min:86");
-  it.fails("test_Min:89", () => {
+  it("test_Min:89", () => {
     expect(sympyStr(fn('Min', [], { evaluate: true }))).toBe('oo');
   });
   it("test_Min:90", () => {
@@ -2895,7 +2895,7 @@ describe("sympy/functions/elementary/tests/test_miscellaneous.py", () => {
   it("test_Max:154", () => {
     expect(sympyStr(fn('Max', [rational(5), rational(4)], { evaluate: true }))).toBe('5');
   });
-  it.fails("test_Max:158", () => {
+  it("test_Max:158", () => {
     expect(sympyStr(fn('Max', [], { evaluate: true }))).toBe('-oo');
   });
   it("test_Max:159", () => {

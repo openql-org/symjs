@@ -500,11 +500,11 @@ describe("doctests of sympy.ntheory.residue_ntheory", () => {
 });
 
 describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
-  it.fails("test_rf_eval_apply:30", () => {
+  it("test_rf_eval_apply:30", () => {
     const y = new Sym('y');
     expect(sympyStr(fn('rf', [nan, y]))).toBe('nan');
   });
-  it.fails("test_rf_eval_apply:31", () => {
+  it("test_rf_eval_apply:31", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('rf', [x, nan]))).toBe('nan');
   });
@@ -1002,11 +1002,11 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_rf_eval_apply:112 (4)", () => {
     expect(sympyStr(new MPContext(53).mpf({ man: 1n, exp: -1587n }).lt(new Float(1e-15)))).toBe('True');
   });
-  it.fails("test_ff_eval_apply:120", () => {
+  it("test_ff_eval_apply:120", () => {
     const y = new Sym('y');
     expect(sympyStr(fn('ff', [nan, y]))).toBe('nan');
   });
-  it.fails("test_ff_eval_apply:121", () => {
+  it("test_ff_eval_apply:121", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('ff', [x, nan]))).toBe('nan');
   });
@@ -2670,10 +2670,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_factorials.py", () => {
   it("test_subfactorial:611 (10)", () => {
     expect(sympyStr(fn('subfactorial', [rational(9)], { evaluate: true }))).toBe('133496');
   });
-  it.fails("test_subfactorial:613", () => {
+  it("test_subfactorial:613", () => {
     expect(sympyStr(fn('subfactorial', [oo], { evaluate: true }))).toBe('oo');
   });
-  it.fails("test_subfactorial:614", () => {
+  it("test_subfactorial:614", () => {
     expect(sympyStr(fn('subfactorial', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_subfactorial:615", () => {
@@ -3021,10 +3021,10 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('fibonacci', [rational(4), x], { evaluate: true }))).toBe('x**3 + 2*x');
   });
-  it.fails("test_fibonacci:110", () => {
+  it("test_fibonacci:110", () => {
     expect(sympyStr(limit(fn('fibonacci', [new Dummy('n', {}, 1000000)]), new Dummy('n', {}, 1000000), oo, '+'))).toBe('oo');
   });
-  it.fails("test_fibonacci:111", () => {
+  it("test_fibonacci:111", () => {
     expect(sympyStr(limit(fn('lucas', [new Dummy('n', {}, 1000000)]), new Dummy('n', {}, 1000000), oo, '+'))).toBe('oo');
   });
   it("test_fibonacci:113", () => {
@@ -3301,7 +3301,7 @@ describe("sympy/functions/combinatorial/tests/test_comb_numbers.py", () => {
   it("test_harmonic:236", () => {
     expect(sympyStr(fn('harmonic', [oo, new Dummy('Dummy_67706865689663', { negative: true }, 1000000)], { evaluate: true }))).toBe('nan');
   });
-  it.fails("test_harmonic:241", () => {
+  it("test_harmonic:241", () => {
     expect(sympyStr(fn('harmonic', [oo, new Pow(new Dummy('Dummy_67706865689679', { even: true, positive: true }, 1000000), rational(-1))], { evaluate: true }))).toBe('oo');
   });
   it("test_harmonic:242", () => {

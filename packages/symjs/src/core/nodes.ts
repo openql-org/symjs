@@ -372,6 +372,27 @@ export interface Impl {
   sin?(e: Expr): Expr;
   sign?(e: Expr): Expr;
   isReal?(e: Expr): boolean | undefined;
+  /** A named assumption of an expression as SymPy's `expr.is_<fact>` gives it (registered by core/exprfacts). */
+  fact?(e: Expr, name: string): boolean | undefined;
+  /**
+   * Splits an expression into its numerator and denominator (registered by core/methods).
+   *
+   * @see SymPy `sympy.core.expr.Expr.as_numer_denom`
+   */
+  asNumerDenom?(this: void, e: Expr): [Expr, Expr];
+  /**
+   * The canonical form of a relation (registered by core/logic).
+   *
+   * @see SymPy `sympy.core.relational.Relational.canonical`
+   */
+  canonicalRelation?(this: void, r: Rel): Expr;
+  /**
+   * The series of an inverse function about a point on its branch cut, approached from the direction
+   * cdir (registered by series/series); undefined when no correction applies.
+   *
+   * @see SymPy `sympy.functions.elementary.hyperbolic.atanh._eval_nseries`
+   */
+  nseriesBranch?(e: Expr, x: Sym, series: Expr, cdir: number): Expr | undefined;
   rationalFromFloat?(f: Float): Rational;
   couldExtractMinusSign?(e: Expr): boolean;
   /**

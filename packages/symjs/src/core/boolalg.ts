@@ -177,6 +177,8 @@ const boolArg = (x0: ExprLike | boolean): Expr => {
 const isTrue = (e: Expr) => e instanceof BoolAtom && e.value;
 const isFalse = (e: Expr) => e instanceof BoolAtom && !e.value;
 
+const NEGATED_OP = { Eq: 'Ne', Ne: 'Eq', Lt: 'Ge', Ge: 'Lt', Le: 'Gt', Gt: 'Le' } as const;
+
 function lattice(op: 'And' | 'Or', xs: readonly (ExprLike | boolean)[]): Expr {
   const identity = op === 'And' ? S.true : S.false;
   const zero = op === 'And' ? S.false : S.true;
@@ -190,6 +192,27 @@ function lattice(op: 'And' | 'Or', xs: readonly (ExprLike | boolean)[]): Expr {
     if (x.key === zero.key) return zero;
     if (x.key === identity.key) continue;
     visit(x);
+  }
+  // SymPy And/Or._new_args_filter: a relation and its negation give False (And) or True (Or), and
+  // relations with the same canonical form are one
+  // (And looks at the flattened arguments in sorted order, Or at its own arguments in the given order)
+  const canonical = impl.canonicalRelation;
+  if (canonical !== undefined && 'freeSymbols' in impl) {
+    // canonical form -> the key of the relation kept for it
+    const seen = new Map<string, string>();
+    const given = xs.map(boolArg);
+    for (const x of op === 'And' ? sortArgs([...out.values()]) : given) {
+      if (!(x instanceof Rel)) continue;
+      const c = canonical(x);
+      const kept = seen.get(c.key);
+      if (kept !== undefined) {
+        if (kept !== x.key) out.delete(x.key);
+        continue;
+      }
+      const negated = canonical(new Rel(NEGATED_OP[x.op], x.lhs, x.rhs));
+      if (seen.has(negated.key)) return zero;
+      seen.set(c.key, x.key);
+    }
   }
   if (out.size === 0) return identity;
   if (out.size === 1) return at([...out.values()], 0);

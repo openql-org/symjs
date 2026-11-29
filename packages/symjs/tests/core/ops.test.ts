@@ -792,3 +792,13 @@ it('raises zero to bounded exponents and inverts a complex square root', () => {
   expect(pow(0, sj.AccumBounds(1, 2))).toBe(S.Zero);
   expect(String(pow(add(3, mul(4, I)), rational(-1, 2)))).toBe('(2 - I)/5');
 });
+
+describe('powers with an infinite exponent of a symbolic base (SymPy Pow)', () => {
+  it('compares the base with 1 and -1', () => {
+    const xn = symbol('xn', { extendedNegative: true, infinite: true });
+    const u = symbol('u', { extendedNegative: true });
+    expect(String(pow(xn, sj.oo))).toBe('nan');
+    expect(pow(add(u, -1), sj.oo)).toBeInstanceOf(Pow);
+    expect(String(pow(mul(-1, symbol('p', { prime: true })), sj.oo))).toBe('zoo');
+  });
+});

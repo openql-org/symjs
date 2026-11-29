@@ -14,7 +14,7 @@
  */
 
 import type { Expr } from '../core/nodes';
-import { Add, Fn, Float, Mul, Pow, Rational, S, Sym, impl, isNum } from '../core/nodes';
+import { Add, Fn, Float, Mul, Pow, Rational, S, Special, Sym, impl, isNum } from '../core/nodes';
 import { extractMultiplicatively } from '../core/methods';
 import { add, couldExtractMinusSign, mul, pow, splitCoeff } from '../core/ops';
 import { isqrt, powmod } from '../ntheory/intutil';
@@ -30,11 +30,17 @@ import { ratMod } from '../core/num';
 import { rationalFromFloat } from '../core/numberutils';
 import { fromRational } from '../numeric/mpf';
 
+/** An infinity or a symbol assumed infinite in the expression (the cheap test before asking is_finite). */
+const mayBeInfinite = (e: Expr): boolean =>
+  e instanceof Special || e instanceof Sym && (e.assumptions.infinite === true || e.assumptions.finite === false) || e.args.some(mayBeInfinite);
+
 /** Closed assumptions supplied by a symbol, without loading the full predicate engine. */
 const symbolFact = (e: Expr, name: string): boolean | undefined => e instanceof Sym ? e.assumptions0.get(name) : undefined;
 
 function evalMod(p: Expr, q: Expr): Expr | undefined {
   if (q instanceof Rational && q.isZero) throw new RangeError('Modulo by zero');
+  // an infinite or undefined operand (SymPy Mod.eval)
+  if ([p, q].some((e) => e === S.NaN || mayBeInfinite(e) && impl.fact?.(e, 'finite') === false)) return S.NaN;
   if (p instanceof Rational && q instanceof Rational) return ratMod(p, q);
   const exactFloat = p instanceof Float && q instanceof Rational && !q.isInteger ? p
     : q instanceof Float && p instanceof Rational ? q : undefined;

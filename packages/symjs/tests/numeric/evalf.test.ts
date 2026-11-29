@@ -31,7 +31,8 @@ it('evaluates closed definite integrals before converting to Float', () => {
   const saved = { ...impl };
   try {
     delete impl.doit;
-    expect(evalf(exact)).toBeInstanceOf(sj.Integral);
+    // (the quadrature does not need the integrator)
+    expect(String(evalf(exact))).toBe('0.333333333333333');
   } finally {
     Object.assign(impl, saved);
   }
@@ -79,7 +80,7 @@ it('is_comparable requires a real value with significant bits', () => {
   const registry = { ...impl };
   delete impl.doit;
   try {
-    expect(sj.isComparable(new sj.Integral([sj.sympify(2), x, sj.S.One, sj.sympify(2)]))).toBe(false);
+    expect(sj.isComparable(new sj.Integral([sj.sympify(2), x, sj.S.One, sj.sympify(2)]))).toBe(true);
   } finally { Object.assign(impl, registry); }
 });
 
@@ -419,4 +420,18 @@ it('rejects a concrete sum with no numerical implementation', () => {
   } finally {
     hook.mockRestore();
   }
+});
+
+describe('definite integrals by quadrature (SymPy evalf_integral)', () => {
+  const x = symbol('x');
+  const y = symbol('y');
+  it('evaluates finite, half-infinite and nested integrals', () => {
+    expect(String(new sj.Integral([exp(x), x, S.NegativeInfinity, S.Zero]).evalf(15))).toBe('1.00000000000000');
+    expect(String(new sj.Integral([mul(x, y), x, S.Zero, S.One]).evalf(15, { subs: new Map([[y, 2]]) }))).toBe('1.00000000000000');
+    const inner = new sj.Integral([x, x, S.Zero, S.One]);
+    expect(String(new sj.Integral([inner, x, S.Zero, S.One]).evalf(15))).toBe('0.500000000000000');
+    // a limit at the wrong infinity is no quadrature
+    expect(new sj.Integral([exp(x), x, S.NegativeInfinity, S.NegativeInfinity]).evalf(15)).toBeDefined();
+    expect(new sj.Integral([exp(x), x, S.Infinity, S.One]).evalf(15)).toBeDefined();
+  });
 });

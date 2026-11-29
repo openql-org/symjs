@@ -405,3 +405,19 @@ it('rewrites special functions in unevaluated form', () => {
     ['zeta', [-2], 'bernoulli', '0'],
   ] as const) expect(String(rewrite(fn(name, args, { evaluate: false }), target))).toBe(expected);
 });
+
+describe('rewrites of Piecewise as ITE and of the exponential integrals', () => {
+  const x = symbol('x');
+  it('stops at a condition that covers the reals', () => {
+    expect(sstr(rewrite(parse('Piecewise((a, x < 1), (b, (x < oo) | (y < 1)))'), 'ITE'))).toBe('ITE(x < 1, a, b)');
+    // conditions without a symbol and conditions that do not cover the reals
+    expect(sstr(rewrite(parse('Piecewise((a, x < 1), (b, x > 3))'), 'ITE'))).toBe('Piecewise((a, x < 1), (b, x > 3))');
+    expect(sstr(rewrite(parse('Piecewise((a, x < y), (b, True))'), 'ITE'))).toBe('ITE(x < y, a, b)');
+    expect(sstr(rewrite(parse('Piecewise((a, sin(x) < x), (b, True))'), 'ITE'))).toBe('ITE(x > sin(x), a, b)');
+  });
+  it('writes expint of integer order in terms of Ei', () => {
+    expect(sstr(rewrite(fn('expint', [2, x]), 'Ei'))).toBe('-x*(-Ei(x*exp_polar(I*pi)) + I*pi) + exp(-x)');
+    expect(sstr(rewrite(fn('expint', [symbol('n'), x]), 'Ei'))).toBe('expint(n, x)');
+    expect(sstr(rewrite(fn('expint', [2, x]), 'Si'))).toBe('expint(2, x)');
+  });
+});

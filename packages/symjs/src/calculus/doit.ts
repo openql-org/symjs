@@ -7,7 +7,7 @@
  */
 
 import type { Expr, ExprLike } from '../core/nodes';
-import { Add, Derivative, ExtensionExpr, Fn, Integral, Limit, Mul, Rational, S, Sym, impl } from '../core/nodes';
+import { Add, Derivative, ExtensionExpr, Fn, Integral, Limit, Mul, Piecewise, Rational, S, Sym, impl } from '../core/nodes';
 import { at, cast } from '../core/guard';
 import { add, mul, pow, sympify } from '../core/ops';
 import { isZero } from '../core/assumptions';
@@ -61,7 +61,11 @@ export function doit(ex: ExprLike | Matrix, options: { manual?: boolean } = {}):
       return a && b ? integrate(f, v, [a, b], options) : integrate(f, v, options);
     }
     if (y instanceof Limit) return limit(at(y.args, 0), cast(y.args[1], Sym, 'limit variable'), at(y.args, 2), y.dir);
-    if (y instanceof Concrete) return doitConcrete(y);
+    if (y instanceof Concrete) {
+      // SymPy Sum.doit: the terms of the result are evaluated (derivatives of a substituted order)
+      const result = doitConcrete(y);
+      return result.key !== y.key && !(result instanceof Piecewise) && some(result, (t) => t instanceof Derivative) ? go(result) : result;
+    }
     if (y instanceof ExtensionExpr) return y.doitSelf() ?? y;
     // SymPy sign.doit: the sign of a nonzero argument is the argument over its absolute value
     if (y instanceof Fn && y.name === 'sign' && isZero(at(y.args, 0)) === false) {

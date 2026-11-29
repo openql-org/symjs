@@ -10,6 +10,7 @@ import type { ExprLike, RelOp } from './nodes';
 import { Expr } from './nodes';
 import { Add, BoolAtom, ExtensionExpr, Float, Fn, Mul, Piecewise, Pow, Rational, Rel, S, Sym, impl, isNum, registerHeadResolver } from './nodes';
 import { numCmp } from './num';
+import { mag } from '../numeric/mpf';
 import { add, couldExtractMinusSign, knownNonreal, mul, sympify } from './ops';
 import { BoolOp, and, or } from './boolalg';
 import { compareKeys, sortKey } from '../printing/sortkey';
@@ -108,15 +109,22 @@ export function rel(op: RelOp, a: ExprLike, b: ExprLike): Expr {
       if (rel(op, lower ? lo : hi, lower ? rhi : rlo) === S.false) return S.false;
     }
   }
+  // only Booleans can equal Booleans (SymPy is_eq; a symbol may stand for either)
+  if (equality && !(lhs instanceof Sym || rhs instanceof Sym) && isBoolean(lhs) !== isBoolean(rhs)) return op === 'Eq' ? S.false : S.true;
   // a relation is not a number: Eq(Eq(F, G), C1) of the exact ODE solution stays unevaluated (SymPy)
   if (equality && (isBoolean(lhs) || isBoolean(rhs))) return new Rel(op, lhs, rhs);
+  if (equality) {
+    const infinite = infiniteEquality(lhs, rhs);
+    if (infinite !== 'skip') return infinite === undefined ? new Rel(op, lhs, rhs) : (op === 'Eq') === infinite ? S.true : S.false;
+  } else {
+    // SymPy is_ge: an infinite positive left side or an infinite negative right side
+    const [ge, gl, gr] = op === 'Ge' || op === 'Lt' ? [op === 'Ge', lhs, rhs] : [op === 'Le', rhs, lhs];
+    const v = infiniteGe(gl, gr);
+    if (v !== undefined) return v === ge ? S.true : S.false;
+  }
   const d = add(lhs, mul(-1, rhs));
   if (d instanceof Rational) return byCmp(numCmp(d, S.Zero));
   if (d instanceof Float) return byCmp(numCmp(d, S.Zero));
-  // the difference is oo or -oo for oo against a finite number (SymPy Lt(-oo, oo) is True)
-  if (isSpecial('oo')(d) || isSpecial('-oo')(d)) return byCmp(isSpecial('oo')(d) ? 1 : -1);
-  // zoo differs from every finite number and from oo (the difference is zoo or nan)
-  if (equality && d instanceof Special) return op === 'Eq' ? S.false : S.true;
   // numeric expressions that are clearly different
   if (equality && d.freeSymbols().size === 0) {
     try {
@@ -136,8 +144,11 @@ export function rel(op: RelOp, a: ExprLike, b: ExprLike): Expr {
   }
   // SymPy is_eq: a difference whose is_zero is known decides the equality (Eq(a, 0) is False for a positive a)
   if (equality) {
-    const z = isZero(d) ?? (isNonZero(d) === true ? false : undefined);
+    const z = isZero(d) ?? (isNonZero(d) === true ? false : undefined) ?? (hasAssumedSymbol(d) || d.freeSymbols().size === 0 ? factOf(d, 'zero') : undefined);
     if (z === true || (z === false && d.isCommutative)) return (op === 'Eq') === z ? S.true : S.false;
+    if (ratioEquality(d) === false) return op === 'Eq' ? S.false : S.true;
+    const sign = comparable(lhs) && comparable(rhs) ? numericSign(d) : undefined;
+    if (sign !== undefined) return byCmp(sign);
   }
   if (!equality) {
     const decided = orderTruth(op, d);
@@ -147,8 +158,120 @@ export function rel(op: RelOp, a: ExprLike, b: ExprLike): Expr {
       if (isNum(numeric) && !numeric.isZero) return byCmp(numCmp(numeric, S.Zero));
     }
     if (d instanceof Add && isRadicalExpression(d) && impl.equalsZero?.(d)) return byCmp(0);
+    // (a difference that only evaluates to zero leaves the order undecided)
+    const sign = comparable(lhs) && comparable(rhs) ? numericSign(d) : undefined;
+    if (sign !== undefined && sign !== 0) return byCmp(sign);
   }
   return new Rel(op, lhs, rhs);
+}
+
+const fuzzyXor = (vs: readonly (boolean | undefined)[]): boolean | undefined =>
+  vs.some((v) => v === undefined) ? undefined : vs.filter(Boolean).length % 2 === 1;
+
+/** SymPy is_comparable, false while numerical evaluation is not loaded. */
+const comparable = (e: Expr): boolean => 'isComparable' in impl && e.isComparable;
+
+/** An infinity or a symbol assumed infinite (the cheap test before asking is_infinite). */
+const mayBeInfinite = (e: Expr): boolean =>
+  e instanceof Special && e.name !== 'nan' || e instanceof Sym && (e.assumptions.infinite === true || e.assumptions.finite === false) || e.args.some(mayBeInfinite);
+
+/** Assumptions that only place a symbol in a domain (they decide no zero or finite facts here). */
+const DOMAIN_ONLY = new Set(['commutative', 'real', 'extendedReal', 'complex', 'hermitian', 'imaginary', 'antihermitian', 'algebraic', 'transcendental', 'rational', 'irrational']);
+
+/** A symbol with assumptions beyond its domain (finite, zero, a sign, ...). */
+const hasAssumedSymbol = (e: Expr): boolean =>
+  e instanceof Sym && Object.keys(e.assumptions).some((k) => !DOMAIN_ONLY.has(k)) || e.args.some(hasAssumedSymbol);
+
+const factOf = (e: Expr, name: string): boolean | undefined => impl.fact?.(e, name);
+
+/**
+ * SymPy is_ge for an infinite operand of two extended real sides: true when
+ * the left side is infinite and positive or the right side infinite and
+ * negative, else the sign of the difference; undefined when no side is
+ * known to be infinite or the sign is unknown.
+ */
+function infiniteGe(lhs: Expr, rhs: Expr): boolean | undefined {
+  if (!mayBeInfinite(lhs) && !mayBeInfinite(rhs)) return undefined;
+  const li = factOf(lhs, 'infinite'), ri = factOf(rhs, 'infinite');
+  if (factOf(lhs, 'extended_real') !== true || factOf(rhs, 'extended_real') !== true) return undefined;
+  if (li === true && factOf(lhs, 'extended_positive') === true || ri === true && factOf(rhs, 'extended_negative') === true) return true;
+  return factOf(add(lhs, mul(-1, rhs)), 'extended_nonnegative');
+}
+
+/**
+ * SymPy is_eq when a side is infinite: the truth value (undefined when it
+ * cannot be decided), or 'skip' when neither side is known to be infinite.
+ */
+function infiniteEquality(lhs: Expr, rhs: Expr): boolean | undefined | 'skip' {
+  if (!mayBeInfinite(lhs) && !mayBeInfinite(rhs)) return 'skip';
+  const li = factOf(lhs, 'infinite'), ri = factOf(rhs, 'infinite');
+  if (li !== true && ri !== true) return 'skip';
+  if (fuzzyXor([li, ri]) === true) return false;
+  const lr = factOf(lhs, 'extended_real'), rr = factOf(rhs, 'extended_real');
+  if (fuzzyXor([lr, rr]) === true) return false;
+  if (lr === true && rr === true) {
+    const rp = factOf(rhs, 'extended_positive');
+    return fuzzyXor([factOf(lhs, 'extended_positive'), rp === undefined ? undefined : !rp]);
+  }
+  // equate the real and the imaginary parts
+  const split = (e: Expr): [Expr[], Expr[]] | undefined => {
+    const re: Expr[] = [], im: Expr[] = [];
+    for (const t of e instanceof Add ? e.args : [e]) {
+      if (factOf(t, 'extended_real') === true) re.push(t);
+      else if (factOf(mul(S.I, t), 'extended_real') === true) im.push(t);
+      else return undefined;
+    }
+    return [re, im];
+  };
+  const truth = (e: Expr): boolean | undefined => (e === S.true ? true : e === S.false ? false : undefined);
+  const ls = split(lhs), rs = ls && split(rhs);
+  if (ls !== undefined && rs !== undefined) {
+    const real = truth(rel('Eq', add(...ls[0]), add(...rs[0])));
+    const imag = truth(rel('Eq', mul(S.I, add(...ls[1])), mul(S.I, add(...rs[1]))));
+    return real === false || imag === false ? false : real === true && imag === true ? true : undefined;
+  }
+  // compare the arguments (zoo against 1 + I*oo)
+  const arg = (e: Expr): Expr | undefined => impl.fn?.('arg', [e]);
+  const la = arg(lhs), ra = arg(rhs);
+  if (la === undefined || ra === undefined || isSpecial('nan')(la) && isSpecial('nan')(ra)) return undefined;
+  return truth(rel('Eq', la, ra));
+}
+
+/**
+ * SymPy is_eq from the numerator and denominator of the difference: false for
+ * a finite nonzero numerator over a finite denominator, or a numerator with an
+ * infinite term; undefined otherwise.
+ */
+function ratioEquality(d: Expr): false | undefined {
+  // (the facts of an expression in symbols without assumptions decide nothing here)
+  const parts = hasAssumedSymbol(d) ? impl.asNumerDenom?.(d) : undefined;
+  if (parts === undefined) return undefined;
+  const [n, den] = parts;
+  if (factOf(n, 'finite') === true && factOf(n, 'zero') === false && factOf(den, 'infinite') === false) return false;
+  return (n instanceof Add ? n.args : [n]).some((a) => factOf(a, 'infinite') === true) ? false : undefined;
+}
+
+/**
+ * The sign of a real number found by evaluating it at increasing precision
+ * (up to about 100 digits, as SymPy's evalf of a difference): a nonzero value
+ * that two precisions agree on, or 0 when every evaluation gives exactly zero;
+ * undefined otherwise.
+ */
+export function numericSign(d: Expr): 1 | -1 | 0 | undefined {
+  let previous: Float | undefined;
+  for (const dps of [15, 30, 60, 120]) {
+    const v = impl.evalf(d, dps);
+    // (a value that is not a Float is exactly zero: the difference is real)
+    if (!(v instanceof Float)) {
+      if (dps === 120 && previous === undefined) return 0;
+      continue;
+    }
+    if (previous !== undefined && previous.isPositive === v.isPositive) {
+      if (Math.abs(mag(v.mpf) - mag(previous.mpf)) <= 1) return v.isPositive ? 1 : -1;
+    }
+    previous = v;
+  }
+  return undefined;
 }
 
 /** Exact arithmetic expressions over rationals and their radicals. */
@@ -418,3 +541,5 @@ export function piecewise(...args: (PiecewisePair | PiecewiseOptions)[]): Expr {
   if (out.length === 2 && isTrue(at(out, 1))) return at(out, 0);
   return new Piecewise(out);
 }
+
+impl.canonicalRelation = canonicalRelation;

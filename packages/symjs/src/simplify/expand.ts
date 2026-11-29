@@ -113,7 +113,12 @@ function expandProductDenominator(node: Mul): Expr {
 }
 
 function expandProduct(e: Mul): Expr {
-  if (e.args.some((a) => a instanceof Add)) return e.args.reduce<Expr>(distribute, S.One);
+  // SymPy Mul._eval_expand_mul: the sums are multiplied out first, then each term by the other factors
+  if (e.args.some((a) => a instanceof Add)) {
+    if (!e.isCommutative) return e.args.reduce<Expr>(distribute, S.One);
+    const sums = e.args.filter((a) => a instanceof Add).reduce<Expr>(distribute, S.One);
+    return distribute(mul(...e.args.filter((a) => !(a instanceof Add))), sums);
+  }
   const inverse = e.args.filter((factor): factor is Pow => factor instanceof Pow && factor.exp.equals(S.NegOne) && factor.base instanceof Add);
   if (inverse.length === 2) {
     const denominator = distribute(first(inverse).base, at(inverse, 1).base);
@@ -308,6 +313,10 @@ function expandLogNode(e: Expr, force: boolean, factor: boolean): Expr {
       return mul(exponent, add(...terms));
     }
     return pp ? mul(exponent, log(Rational.of(base))) : e;
+  }
+  // the log of a product of positive terms is the sum of their logs
+  if (a instanceof Concrete && a.kind2 === 'Product' && (force || isPositive(a.function) === true)) {
+    return new Concrete('Sum', [expandLogNode(log(a.function), force, factor), ...a.args.slice(1)]);
   }
   if (a instanceof Mul) {
     // positive (or polar) factors are split off, negative ones as log(-f) with -1 left inside

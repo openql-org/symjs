@@ -481,7 +481,8 @@ const TABLE: readonly (readonly [string, string])[] = [
   ['cot(x + pi/2)', '..T.....................F......'],
   ['cot(r + pi/4)', '..T........T..F................'],
   ['tan(3*pi/4 + y)', '..T.....................F......'],
-  ['tan(-3*pi/4 + z)', '..T........T..F................'],
+  // (SymPy leaves these undecided; z is zero, so this is tan(-3*pi/4) = 1)
+  ['tan(-3*pi/4 + z)', 'T.TTFFFTFTTTTTFFTFFFTFTT.TFTTFF'],
   ['x + pi*y', '..T............................'],
   ['-4/e', '..T.....................F.....F'],
   ['-2/o', 'T.TT.....T.TTTFF.F....T.F..TTFF'],
@@ -813,7 +814,7 @@ const TABLE: readonly (readonly [string, string])[] = [
   ['exp_polar(pinf)', 'F.TFFF...T.TF.FTFFFTFFFFTFFFFFF'],
   ['exp(pinf)', 'F.TFFFFTFTTTF.FTFFFTFFFF.FFFFFF'],
   ['raw:exp(oo)', 'F.TFFFFTFTTTF.FTFFFTFFFF.FFFFFF'],
-  ['k*(k + 1)*o', 'T.TT.......TTTFFTF.F....F..TTF.'],
+  ['k*(k + 1)*o', 'T.TT.T.....TTTFFTF.F...FF..TTF.'],
   ['sqrt(2)*p + q - 1', '..TT.......TTTFF............T..'],
   ['1/(m*pi_) + 1', 'T.TT.......TTTFF.F.........TTF.'],
   ['raw:r + I*(x + I)', '..T............................'],

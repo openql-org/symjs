@@ -60,7 +60,7 @@ describe('relations (SymPy test_relational)', () => {
     expect(Eq(root, complex)).toBe(S.false);
     expect(Ne(complex, root)).toBe(S.true);
     const close = new Add([S.One, mul(R(1, 10 ** 12), S.I)]);
-    expect(String(Eq(root, close))).toBe('Eq(CRootOf(x**3 + x + 1, 0), 1 + I/1000000000000)');
+    expect(Eq(root, close)).toBe(S.false);
     const complexPower = new sj.Pow(new Add([R(3), mul(-1, S.I)]), S.Two);
     expect(Eq(new Add([S.I, mul(S.Half, complexPower)]), 0)).toBeInstanceOf(sj.Rel);
     expect(Eq(x.add(S.I.div(10 ** 12)), x)).toBe(S.false);
@@ -410,4 +410,78 @@ it('keeps undecided integral Float comparisons and evaluates Cartesian numeric i
   expect(Ne(new sj.Float(1), integer)).toBeInstanceOf(sj.Rel);
   expect(Eq(sj.add(1, sj.I), 0)).toBe(S.false);
   expect(Eq(new sj.Add([sj.I, sj.mul(sj.S.Half, new sj.Pow(sj.add(3, sj.neg(sj.I)), sj.S.Two))]), 0)).toBeInstanceOf(sj.Rel);
+});
+
+describe('relations of infinite and assumed symbols (SymPy is_eq, is_ge)', () => {
+  const xp = sj.symbol('xp', { extendedPositive: true, infinite: true });
+  const xn = sj.symbol('xn', { extendedNegative: true, infinite: true });
+  const xr = sj.symbol('xr', { extendedReal: true, infinite: true });
+  const xi = sj.symbol('xi', { infinite: true });
+  const xc = sj.symbol('xc', { infinite: true, extendedReal: false });
+  const f = sj.symbol('f', { finite: true });
+  it('orders infinite symbols against numbers and each other', () => {
+    expect(Ge(xp, 1)).toBe(S.true);
+    expect(Gt(1, xp)).toBe(S.false);
+    expect(Lt(xn, xp)).toBe(S.true);
+    expect(Le(xp, oo)).toBe(S.true);
+    // the difference decides it, or nothing does
+    expect(Ge(xr, 1)).toBeInstanceOf(sj.Rel);
+    expect(Ge(xi, 1)).toBeInstanceOf(sj.Rel);
+    expect(Ge(xr, x)).toBeInstanceOf(sj.Rel);
+  });
+  it('equates infinite symbols by their realness and sign', () => {
+    expect(Eq(xp, oo)).toBe(S.true);
+    expect(Eq(xp, xn)).toBe(S.false);
+    expect(Eq(f, xi)).toBe(S.false);
+    expect(Eq(xr, xc)).toBe(S.false);
+    expect(Eq(xr, xp)).toBeInstanceOf(sj.Rel);
+    expect(Eq(xp, xr)).toBeInstanceOf(sj.Rel);
+    expect(Eq(add(1, mul(sj.I, oo)), add(1, mul(sj.I, xp)))).toBe(S.true);
+    expect(Eq(add(1, mul(sj.I, oo)), add(1, mul(sj.I, xn)))).toBe(S.false);
+    expect(Eq(add(1, mul(sj.I, oo)), add(1, mul(sj.I, xr)))).toBe(S.false);
+    expect(Ge(new sj.Fn('atan', [xp]), 2)).toBeDefined();
+    // the real and imaginary parts, then the arguments
+    expect(Eq(add(1, mul(oo, sj.I)), add(2, mul(sj.I, xr)))).toBe(S.false);
+    expect(Eq(zoo, add(sj.sqrt(2), mul(oo, sj.I)))).toBe(S.false);
+    expect(Eq(xi, x)).toBeInstanceOf(sj.Rel);
+    expect(Eq(xi, zoo)).toBe(S.false);
+    const saved = impl.fn;
+    try {
+      delete impl.fn;
+      expect(Eq(xi, xc)).toBeInstanceOf(sj.Rel);
+    } finally {
+      impl.fn = saved;
+    }
+  });
+  it('decides an equality from the numerator and the denominator of the difference', () => {
+    const p = sj.symbol('p', { positive: true });
+    const zero = sj.symbol('z0', { zero: true });
+    const nz = sj.symbol('nz', { zero: false, finite: true });
+    expect(Eq(pow(add(1, pow(f, -1)), -1), 1)).toBe(S.false);
+    expect(Eq(mul(zero, pow(nz, -1)), 0)).toBe(S.true);
+    expect(Eq(mul(f, pow(xi, -1)), 0)).toBe(S.true);
+    expect(Eq(mul(p, pow(add(p, -1), -1)), 1)).toBe(S.false);
+    expect(Eq(add(xi, p), p)).toBe(S.false);
+    expect(Eq(mul(zero, pow(add(x, 1), -1)), 0)).toBeInstanceOf(sj.Rel);
+    expect(Eq(mul(xi, pow(x, -1)), 1)).toBe(S.false);
+    expect(Ne(mul(xi, pow(x, -1)), 1)).toBe(S.true);
+    expect(Eq(mul(f, pow(add(xp, x), -1)), 0)).toBeDefined();
+    expect(Eq(mul(p, x), 1)).toBeInstanceOf(sj.Rel);
+    expect(Eq(mul(f, pow(sj.symbol('g', { finite: true }), -1)), 1)).toBeInstanceOf(sj.Rel);
+    expect(Eq(add(sj.symbol('r', { real: true }), mul(sj.I, oo)), add(1, mul(sj.I, oo)))).toBeInstanceOf(sj.Rel);
+    const saved = impl.asNumerDenom;
+    try {
+      delete impl.asNumerDenom;
+      expect(Eq(mul(p, x), 1)).toBeInstanceOf(sj.Rel);
+    } finally {
+      impl.asNumerDenom = saved;
+    }
+  });
+  it('compares close numbers at higher precision and only Booleans with Booleans', () => {
+    expect(Lt(sj.rational(905502432259640373n, 288230376151711744n), pi)).toBe(S.false);
+    expect(Eq(sj.log(add(pow(sj.cos(2), 2), pow(sj.sin(2), 2))), 0)).toBe(S.true);
+    expect(Eq(S.true, 1)).toBe(S.false);
+    expect(Ne(sj.not(x), 0)).toBe(S.true);
+    expect(Eq(x, S.true)).toBeInstanceOf(sj.Rel);
+  });
 });

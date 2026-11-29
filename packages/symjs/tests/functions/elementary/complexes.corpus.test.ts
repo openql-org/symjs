@@ -216,7 +216,7 @@ describe("doctests of sympy.functions.elementary.complexes", () => {
 });
 
 describe("sympy/functions/elementary/tests/test_complexes.py", () => {
-  it.fails("test_re:38", () => {
+  it("test_re:38", () => {
     expect(sympyStr(fn('re', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_re:40", () => {
@@ -381,7 +381,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const [n, m] = symbols('n m');
     expect(sympyStr(at(FunctionMatrix(rational(3), rational(3), Lambda([n, m], new Add([n, new Mul([I, m])]))).asExplicit().asRealImag(), 0))).toBe('Matrix([[0, 0, 0], [1, 1, 1], [2, 2, 2]])');
   });
-  it.fails("test_im:134", () => {
+  it("test_im:134", () => {
     expect(sympyStr(fn('im', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_im:136", () => {
@@ -569,7 +569,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   it("test_sign:223", () => {
     expect(sympyStr(doit(fn('sign', [oo])))).toBe('1');
   });
-  it.fails("test_sign:224", () => {
+  it("test_sign:224", () => {
     expect(sympyStr(fn('sign', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_sign:225", () => {

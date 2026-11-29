@@ -791,19 +791,20 @@ function mulOdd(e: Expr): V {
   if (d instanceof Rational && d.q === 1n && is(d, 'even')) {
     return is(sub(evenExponents(mulArgs(n)), trailing(d.p)), 'positive') ? false : undefined;
   }
+  // (two factors with an odd sum include an even one, whatever their order in the product)
   let r: V = true;
-  let acc: Expr | undefined;
+  const seen: Expr[] = [];
   for (const t of e.args) {
     if (isAbsOne(t)) continue;
     if (is(t, 'even')) return false;
     if (r === false) {
       // stays false
-    } else if (acc !== undefined && is(add(acc, t), 'odd')) {
+    } else if (seen.some((s) => is(add(s, t), 'odd'))) {
       r = false;
     } else if (fact(t, 'even') === undefined) {
       r = undefined;
     }
-    acc = t;
+    seen.push(t);
   }
   return r;
 }
@@ -1387,3 +1388,5 @@ const EXP: Readonly<Partial<Record<string, PowHandler>>> = {
   },
   extended_negative: (e) => numberSign(e, -1),
 };
+
+impl.fact = fact;

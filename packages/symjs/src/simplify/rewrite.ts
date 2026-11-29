@@ -7,9 +7,9 @@
  */
 
 import type { Expr, ExprLike, RewriteRule } from '../core/nodes';
-import { Add, Constant, Dummy, ExtensionExpr, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, UndefFn, impl, registerRewrite as addRewrite, rewriteRules } from '../core/nodes';
+import { Add, Constant, Dummy, ExtensionExpr, Fn, Integral, Mul, Pow, Rational, Rel, S, Sym, UndefFn, impl, registerRewrite as addRewrite, rewriteRules } from '../core/nodes';
 import { Eq, Ge, Gt, Lt, Ne, piecewise, rel } from '../core/logic';
-import { BoolOp, and } from '../core/boolalg';
+import { BoolOp, and, or } from '../core/boolalg';
 import { Mod } from '../functions/mod';
 import { isIntegerQ, isNegative, isNonNegative, isNonZero, isPositive, isReal, isZero } from '../core/assumptions';
 import { add, exp, mul, pow, sqrt, sympify } from '../core/ops';
@@ -20,7 +20,8 @@ import { acot, acsc, asec, asinh, atanh, acosh, cot, coth, csc, sec } from '../f
 import { Chi, Ci, Ei, Li, Shi, Si, binomial, factorial, gamma, harmonic, li, polygamma, sign, uppergamma, zeta } from '../functions/special/special';
 import { factorial2Gamma, factorialRewrites, ff } from '../functions/combinatorial/factorials';
 import { Sum } from '../core/concrete';
-import { at, first, pair } from '../core/guard';
+import { at, cast, defined, first, pair } from '../core/guard';
+import { unpolarify } from '../functions/elementary/complexes';
 
 export type { RewriteRule };
 export { rewriteRules };
@@ -459,17 +460,48 @@ reg2('atan2', 'arg', (y, x) => {
 });
 // complex functions
 reg1('arg', 'atan2', (a) => fn('atan2', [im(a), re(a)]));
-registerRewrite('Piecewise', 'ITE', (args, self) => {
-  if (!(self instanceof Piecewise) || args.at(-1) !== S.true) return undefined;
-  const boolean = (value: Expr): boolean => value === S.true || value === S.false || value.kind === 'Rel' || value.kind === 'BoolOp';
-  let result = at(args, -2);
-  if (!boolean(result)) return undefined;
-  for (let i = args.length - 4; i >= 0; i -= 2) {
-    const value = at(args, i);
-    if (!boolean(value)) return undefined;
-    result = new BoolOp('ITE', [at(args, i + 1), value, result]);
+// SymPy Piecewise._eval_rewrite_as_ITE: the conditions up to the first one that is True or
+// completes the covering of the reals by the conditions on its symbol
+registerRewrite('Piecewise', 'ITE', (args) => {
+  const boolean = (value: Expr): boolean => value instanceof Sym || value === S.true || value === S.false || value.kind === 'Rel' || value.kind === 'BoolOp';
+  const pairs: [Expr, Expr][] = [];
+  for (let i = 0; i + 1 < args.length; i += 2) pairs.push([at(args, i), at(args, i + 1)]);
+  if (pairs.some(([value]) => !boolean(value))) return undefined;
+  const byFree = new Map<string, Expr[]>();
+  const covers = (conditions: readonly Expr[]): boolean => {
+    try {
+      const set = impl.asSet?.(or(...conditions));
+      return set !== undefined && (String(set) === 'Reals' || String(set) === 'UniversalSet');
+    } catch {
+      return false;
+    }
+  };
+  let last: Expr | undefined;
+  let end = 0;
+  for (const [i, [value, condition]] of pairs.entries()) {
+    if (condition === S.true) {
+      [last, end] = [value, i];
+      break;
+    }
+    for (const c of condition instanceof BoolOp && condition.op === 'Or' ? condition.args : [condition]) {
+      // (the conditions on one symbol are collected under its key)
+      const free = [...c.freeSymbols()].map((s) => s.key);
+      const key = String(free[0]);
+      const known = byFree.get(key) ?? [];
+      byFree.set(key, [...known, c]);
+      if (free.length === 1 && covers([...known, c])) {
+        [last, end] = [value, i];
+        break;
+      }
+    }
+    if (last !== undefined) break;
   }
-  return result;
+  if (last === undefined) return undefined;
+  for (let i = end - 1; i >= 0; i--) {
+    const [value, condition] = at(pairs, i);
+    last = new BoolOp('ITE', [condition, value, last]);
+  }
+  return last;
 });
 reg1('re', 'im', (a) => add(a, mul(-1, I, im(a))));
 reg1('im', 're', (a) => mul(neg(I), add(a, neg(re(a)))));
@@ -605,6 +637,22 @@ reg1('Ci', 'expint', (z) => neg(div(add(E1(mul(plI(), z)), E1(mul(plNegI(), z)))
 reg1('Si', 'expint', (z) => add(div(pi, 2), div(div(add(E1(mul(plI(), z)), neg(E1(mul(plNegI(), z)))), 2), I)));
 reg1('Shi', 'expint', (z) => add(div(add(E1(z), neg(E1(mul(ePi(), z)))), 2), neg(div(mul(I, pi), 2))));
 reg1('Chi', 'expint', (z) => add(neg(div(mul(I, pi), 2)), neg(div(add(E1(z), E1(mul(ePi(), z))), 2))));
+// SymPy Ei._eval_rewrite_as_uppergamma
+reg1('Ei', 'uppergamma', (z) => add(neg(uppergamma(0, mul(fn('polar_lift', [-1]), z))), neg(mul(I, pi))));
+// SymPy expint._eval_rewrite_as_Si (and Ci, Shi, Chi): E1(z) = Shi(z) - Chi(z)
+for (const t of ['Si', 'Ci', 'Shi', 'Chi']) reg2('expint', t, (nu, z) => (nu instanceof Rational && nu.isOne ? add(Shi(z), neg(Chi(z))) : undefined));
+// SymPy expint._eval_rewrite_as_Ei: E1(z) = -Ei(z*exp_polar(-I*pi)) - I*pi, and DLMF 8.19.7 for an integer order above 1
+const expintEi = (nu: Expr, z: Expr): Expr | undefined => {
+  if (nu instanceof Rational && nu.isOne) return add(neg(Ei(mul(z, fn('exp_polar', [mul(-1, I, pi)])))), neg(mul(I, pi)));
+  if (!(nu instanceof Rational && nu.isInteger && nu.p > 1n)) return undefined;
+  const x = neg(unpolarify(z));
+  const n = Number(nu.p);
+  const terms = Array.from({ length: n - 1 }, (_, k) => mul(factorial(n - k - 2), pow(x, k)));
+  return add(mul(pow(x, n - 1), pow(factorial(n - 1), -1), defined(expintEi(S.One, z), 'E1 in terms of Ei')), mul(exp(x), pow(factorial(n - 1), -1), add(...terms)));
+};
+reg2('expint', 'Ei', expintEi);
+// SymPy Si, Ci, Shi and Chi in terms of Ei: through expint
+for (const t of ['Si', 'Ci', 'Shi', 'Chi']) registerRewrite(t, 'Ei', (args, self) => rewrite(rewrite(new Fn(cast(self, Fn).name, [first(args)]), 'expint'), 'Ei'));
 
 // floor / ceiling / frac (SymPy _eval_rewrite_as_*)
 reg1('frac', 'floor', (x) => add(x, neg(raw('floor', x))));

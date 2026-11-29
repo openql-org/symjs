@@ -907,7 +907,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x');
     expect(sympyStr(taylorTerm(new Pow(E, x), 4, x))).toBe('x**4/24');
   });
-  it.fails("test_exp_taylor_term:220", () => {
+  it("test_exp_taylor_term:220", () => {
     const x = new Sym('x');
     expect(sympyStr(taylorTerm(new Pow(E, x), -1, x))).toBe('0');
   });
@@ -923,7 +923,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
     const x = new Sym('x');
     expect(sympyStr(taylorTerm(new Pow(E, x), 4, x))).toBe('x**4/24');
   });
-  it.fails("test_exp_taylor_term:220 (2)", () => {
+  it("test_exp_taylor_term:220 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(taylorTerm(new Pow(E, x), -1, x))).toBe('0');
   });
@@ -989,10 +989,10 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   it("test_log_values:260", () => {
     expect(sympyStr(expand(new Add([new Mul([rational(-1, 2), pi, I]), fn('log', [rational(17)], { evaluate: false })]), {}))).toBe('log(17) - I*pi/2');
   });
-  it.fails("test_log_values:262", () => {
+  it("test_log_values:262", () => {
     expect(sympyStr(log(new Mul([oo, I])))).toBe('oo');
   });
-  it.fails("test_log_values:263", () => {
+  it("test_log_values:263", () => {
     expect(sympyStr(log(new Mul([S.NegativeInfinity, I])))).toBe('oo');
   });
   it("test_log_values:264", () => {
@@ -1916,10 +1916,10 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
   it("test_lambertw:610", () => {
     expect(sympyStr(LambertW(oo))).toBe('oo');
   });
-  it.fails("test_lambertw:611", () => {
+  it("test_lambertw:611", () => {
     expect(sympyStr(LambertW(rational(0), rational(1)))).toBe('-oo');
   });
-  it.fails("test_lambertw:612", () => {
+  it("test_lambertw:612", () => {
     expect(sympyStr(LambertW(rational(0), rational(42)))).toBe('-oo');
   });
   it("test_lambertw:613", () => {
@@ -2365,7 +2365,7 @@ describe("sympy/functions/elementary/tests/test_exponential.py", () => {
 });
 
 describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
-  it.fails("test_sinh:23", () => {
+  it("test_sinh:23", () => {
     expect(sympyStr(fn('sinh', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_sinh:24", () => {
@@ -2528,7 +2528,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(() => fdiff(fn('sinh', [x], { evaluate: false }), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_cosh:111", () => {
+  it("test_cosh:111", () => {
     expect(sympyStr(fn('cosh', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_cosh:112", () => {
@@ -2682,7 +2682,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(() => fdiff(fn('cosh', [x], { evaluate: false }), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_tanh:195", () => {
+  it("test_tanh:195", () => {
     expect(sympyStr(fn('tanh', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_tanh:196", () => {
@@ -3463,11 +3463,11 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asinh', [new Add([x, new Mul([rational(2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('I*asin(2) - sqrt(3)*I*x/3 + sqrt(3)*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)');
   });
-  it.fails("test_asinh_nseries:615", () => {
+  it("test_asinh_nseries:615", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asinh', [new Add([x, new Mul([rational(2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('I*pi - I*asin(2) + sqrt(3)*I*x/3 - sqrt(3)*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
   });
-  it.fails("test_asinh_nseries:617", () => {
+  it("test_asinh_nseries:617", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asinh', [new Add([x, new Mul([rational(-2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('I*asin(2) - I*pi + sqrt(3)*I*x/3 + sqrt(3)*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
   });
@@ -3745,11 +3745,11 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acosh', [new Add([rational(-2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('acosh(-2) - sqrt(3)*I*x/3 + sqrt(3)*x**2/9 + sqrt(3)*I*x**3/18 + O(x**4)');
   });
-  it.fails("test_acosh_nseries:754", () => {
+  it("test_acosh_nseries:754", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acosh', [new Add([rational(-2), new Mul([rational(-1), I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('acosh(-2) - 2*I*pi + sqrt(3)*I*x/3 + sqrt(3)*x**2/9 - sqrt(3)*I*x**3/18 + O(x**4)');
   });
-  it.fails("test_acosh_nseries:756", () => {
+  it("test_acosh_nseries:756", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acosh', [new Pow(new Add([rational(-3), new Mul([I, x])]), rational(-1))], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-acosh(-1/3) + sqrt(2)*x/12 + 17*sqrt(2)*I*x**2/576 - 443*sqrt(2)*x**3/41472 + O(x**4)');
   });
@@ -3985,7 +3985,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asech', [new Add([rational(-1), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('I*pi + sqrt(2)*sqrt(x) + 5*sqrt(2)*x**(3/2)/12 + 43*sqrt(2)*x**(5/2)/160 + 177*sqrt(2)*x**(7/2)/896 + O(x**4)');
   });
-  it.fails("test_asech_nseries:876", () => {
+  it("test_asech_nseries:876", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asech', [new Add([rational(3), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('-asech(3) + sqrt(2)*x/12 - 17*sqrt(2)*I*x**2/576 - 443*sqrt(2)*x**3/41472 + O(x**4)');
   });
@@ -3993,7 +3993,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asech', [new Add([rational(3), new Mul([rational(-1), I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('asech(3) + sqrt(2)*x/12 + 17*sqrt(2)*I*x**2/576 - 443*sqrt(2)*x**3/41472 + O(x**4)');
   });
-  it.fails("test_asech_nseries:880", () => {
+  it("test_asech_nseries:880", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('asech', [new Add([rational(-3), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('-asech(-3) - sqrt(2)*x/12 - 17*sqrt(2)*I*x**2/576 + 443*sqrt(2)*x**3/41472 + O(x**4)');
   });
@@ -4258,7 +4258,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acsch', [new Add([x, new Mul([rational(-1), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('I*pi/2 - sqrt(2)*sqrt(I)*I*sqrt(x) - 5*x**(3/2)*(1 + I)/12 + 43*sqrt(2)*sqrt(I)*I*x**(5/2)/160 + 177*x**(7/2)*(1 + I)/896 + O(x**4)');
   });
-  it.fails("test_acsch_nseries:1015", () => {
+  it("test_acsch_nseries:1015", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acsch', [new Add([x, new Mul([rational(1, 2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-acsch(I/2) - I*pi + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)');
   });
@@ -4270,7 +4270,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acsch', [new Add([x, new Mul([rational(-1, 2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-acsch(I/2) - 4*sqrt(3)*I*x/3 - 8*sqrt(3)*x**2/9 + 16*sqrt(3)*I*x**3/9 + O(x**4)');
   });
-  it.fails("test_acsch_nseries:1021", () => {
+  it("test_acsch_nseries:1021", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acsch', [new Add([x, new Mul([rational(-1, 2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('I*pi + acsch(I/2) + 4*sqrt(3)*I*x/3 + 8*sqrt(3)*x**2/9 - 16*sqrt(3)*I*x**3/9 + O(x**4)');
   });
@@ -4515,7 +4515,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atanh', [new Add([rational(-1), x])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('-log(2)/2 + log(x)/2 + x/4 + x**2/16 + x**3/48 + O(x**4)');
   });
-  it.fails("test_atanh_nseries:1156", () => {
+  it("test_atanh_nseries:1156", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atanh', [new Add([rational(2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('I*pi + atanh(2) - I*x/3 - 2*x**2/9 + 13*I*x**3/81 + O(x**4)');
   });
@@ -4527,7 +4527,7 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atanh', [new Add([rational(-2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-atanh(2) - I*x/3 + 2*x**2/9 + 13*I*x**3/81 + O(x**4)');
   });
-  it.fails("test_atanh_nseries:1162", () => {
+  it("test_atanh_nseries:1162", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atanh', [new Add([rational(-2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('-atanh(2) - I*pi - I*x/3 + 2*x**2/9 + 13*I*x**3/81 + O(x**4)');
   });
@@ -4726,11 +4726,11 @@ describe("sympy/functions/elementary/tests/test_hyperbolic.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acoth', [new Add([rational(1, 2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('acoth(1/2) + 4*I*x/3 - 8*x**2/9 - 112*I*x**3/81 + O(x**4)');
   });
-  it.fails("test_acoth_nseries:1269", () => {
+  it("test_acoth_nseries:1269", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acoth', [new Add([rational(1, 2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('I*pi + acoth(1/2) + 4*I*x/3 - 8*x**2/9 - 112*I*x**3/81 + O(x**4)');
   });
-  it.fails("test_acoth_nseries:1271", () => {
+  it("test_acoth_nseries:1271", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acoth', [new Add([rational(-1, 2), new Mul([I, x])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-acoth(1/2) - I*pi + 4*I*x/3 + 8*x**2/9 - 112*I*x**3/81 + O(x**4)');
   });
@@ -12097,7 +12097,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
   //   assert isinstance(sinc(x), sinc)
   //   => True
   it.todo("test_sinc:847");
-  it.fails("test_sinc:850", () => {
+  it("test_sinc:850", () => {
     const s = new Sym('s', { zero: true });
     expect(sympyStr(fn('sinc', [s], { evaluate: true }))).toBe('1');
   });
@@ -12210,7 +12210,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const xr = new Sym('xr', { real: true, nonzero: true });
     expect(sympyStr(isFinite(fn('sinc', [xr], { evaluate: false })))).toBe('True');
   });
-  it.fails("test_asin:899", () => {
+  it("test_asin:899", () => {
     expect(sympyStr(fn('asin', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_asin:901", () => {
@@ -12455,7 +12455,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(() => fdiff(fn('asin', [x], { evaluate: false }), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_acos:987", () => {
+  it("test_acos:987", () => {
     expect(sympyStr(fn('acos', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_acos:988", () => {
@@ -13010,7 +13010,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(() => fdiff(fn('acos', [x], { evaluate: false }), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_atan:1078", () => {
+  it("test_atan:1078", () => {
     expect(sympyStr(fn('atan', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_atan:1080", () => {
@@ -15812,7 +15812,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x', { real: true });
     expect(() => fdiff(fn('csc', [x], { evaluate: false }), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_asec:1806", () => {
+  it("test_asec:1806", () => {
     const z = new Sym('z', { zero: true });
     expect(sympyStr(fn('asec', [z], { evaluate: true }))).toBe('zoo');
   });
@@ -16291,11 +16291,11 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atan', [new Add([x, new Mul([rational(2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('I*atanh(2) - x/3 - 2*I*x**2/9 + 13*x**3/81 + O(x**4)');
   });
-  it.fails("test_atan_nseries:2005", () => {
+  it("test_atan_nseries:2005", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atan', [new Add([x, new Mul([rational(2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('I*atanh(2) - pi - x/3 - 2*I*x**2/9 + 13*x**3/81 + O(x**4)');
   });
-  it.fails("test_atan_nseries:2007", () => {
+  it("test_atan_nseries:2007", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atan', [new Add([x, new Mul([rational(-2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-I*atanh(2) + pi - x/3 + 2*I*x**2/9 + 13*x**3/81 + O(x**4)');
   });
@@ -16319,7 +16319,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('atan', [new Add([x, new Mul([rational(-1), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 0 }))).toBe('-I*log(2)/2 + pi/4 + I*log(x)/2 + x/4 - I*x**2/16 - x**3/48 + O(x**4)');
   });
-  it.fails("test_acot_nseries:2021", () => {
+  it("test_acot_nseries:2021", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acot', [new Add([x, new Mul([rational(1, 2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('-I*acoth(1/2) + pi - 4*x/3 + 8*I*x**2/9 + 112*x**3/81 + O(x**4)');
   });
@@ -16331,7 +16331,7 @@ describe("sympy/functions/elementary/tests/test_trigonometric.py", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acot', [new Add([x, new Mul([rational(-1, 2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: 1 }))).toBe('I*acoth(1/2) - 4*x/3 - 8*I*x**2/9 + 112*x**3/81 + O(x**4)');
   });
-  it.fails("test_acot_nseries:2027", () => {
+  it("test_acot_nseries:2027", () => {
     const x = new Sym('x');
     expect(sympyStr(nseries(fn('acot', [new Add([x, new Mul([rational(-1, 2), I])])], { evaluate: false }), x, rational(0), 4, { dir: '+', cdir: -1 }))).toBe('I*acoth(1/2) - pi - 4*x/3 - 8*I*x**2/9 + 112*x**3/81 + O(x**4)');
   });

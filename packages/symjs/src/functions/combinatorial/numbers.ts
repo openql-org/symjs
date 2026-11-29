@@ -417,6 +417,7 @@ const EVAL: Partial<Record<FnName, (...a: Expr[]) => Expr | undefined>> = {
     return incompleteBell(Number(k), Number(kk), rest);
   },
   fibonacci: (n, x?: Expr) => {
+    if (n === S.Infinity && x === undefined) return S.Infinity;
     const k = asInt(n);
     if (k === undefined) return undefined;
     if (x !== undefined) {
@@ -427,6 +428,7 @@ const EVAL: Partial<Record<FnName, (...a: Expr[]) => Expr | undefined>> = {
     return R(fibNumber(k));
   },
   lucas: (n) => {
+    if (n === S.Infinity) return S.Infinity;
     const k = asInt(n);
     if (k === undefined) return undefined;
     return R(fibNumber(k + 1n) + fibNumber(k - 1n));

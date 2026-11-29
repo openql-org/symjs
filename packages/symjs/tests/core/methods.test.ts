@@ -918,3 +918,18 @@ it('returns all independent additive orders', () => {
   const orders = sj.add(sj.O(a), sj.O(b));
   expect(sj.getO(sj.add(1, orders))).toEqual(orders);
 });
+
+describe('isMeromorphic of lowergamma (SymPy lowergamma._eval_is_meromorphic)', () => {
+  const x = sj.symbol('x');
+  const lg = (s: sj.ExprLike, z: sj.ExprLike) => sj.fn('lowergamma', [s, z], { evaluate: false });
+  it('decides by the order and the argument at the point', () => {
+    expect(sj.isMeromorphic(lg(1, x), x, 0)).toBe(true);
+    expect(sj.isMeromorphic(lg(-1, sj.add(x, 1)), x, 0)).toBe(false);
+    expect(sj.isMeromorphic(lg(sj.symbol('n', { integer: true }), sj.add(x, 1)), x, 0)).toBe('unknown');
+    expect(sj.isMeromorphic(lg(1, sj.pow(x, -1)), x, 0)).toBe(false);
+    expect(sj.isMeromorphic(lg(1, sj.add(x, sj.symbol('y'))), x, 0)).toBe('unknown');
+    expect(sj.isMeromorphic(lg(sj.rational(1, 3), sj.add(x, sj.symbol('y'))), x, 0)).toBe('unknown');
+    expect(sj.isMeromorphic(lg(1, sj.abs(x)), x, 0)).toBe(false);
+    expect(sj.isMeromorphic(lg(1, sj.fn('f' as sj.FnName, [x], { evaluate: false })), x, 0)).toBe('unknown');
+  });
+});

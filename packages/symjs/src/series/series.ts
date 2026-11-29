@@ -1006,6 +1006,8 @@ const SERIES_TERMS: Readonly<Record<string, (n: number, x: Expr) => Expr>> = {
  */
 export function taylorTerm(eIn: ExprLike, n: number, x: Sym): Expr {
   const e = sympify(eIn);
+  // (SymPy taylor_term: the terms of negative order are 0)
+  if (n < 0) return S.Zero;
   const special = e instanceof Fn && e.args.length === 1 && first(e.args).key === x.key ? SERIES_TERMS[e.name] : undefined;
   if (special !== undefined) return special(n, x);
   return mul(subs(impl.diff(e, x, n), [[x, S.Zero]]), pow(x, n), Rational.of(1n, factorialOf(n)));
@@ -1272,3 +1274,90 @@ registerArithmetic((op, args) => {
   const variables = [...new Map(orders.flatMap(orderVariables).map((v) => [v.key, v])).values()];
   return O(mul(...args.map((a) => a instanceof Order ? a.expr : a)), variables, p);
 });
+
+/**
+ * SymPy Expr.dir: the direction of arg - arg(0) as x -> 0 along cdir, the
+ * first nonzero derivative at 0 times cdir to its order (undefined after ten).
+ */
+function approachDirection(arg: Expr, x: Sym, cdir: number): Expr | undefined {
+  let d = arg;
+  for (let k = 1; k <= 10; k++) {
+    d = impl.diff(d, x, 1);
+    const c = subs(d, [[x, S.Zero]]);
+    if (!(c instanceof Rational && c.isZero)) return c.isNumber ? mul(c, pow(cdir, k)) : undefined;
+  }
+  return undefined;
+}
+
+type BranchRule = (arg0: Expr, re: number, im: number, res: Expr) => Expr | undefined;
+const sgn = (v: number): number => (Math.abs(v) < 1e-12 ? 0 : Math.sign(v));
+const numberOf = (e: Expr): { re: number; im: number } | undefined => (e.isNumber ? e.toComplex() : undefined);
+const iPi = (k: number): Expr => mul(k, S.I, S.Pi);
+/** The value at 0 as a complex number (NaN parts when it is not a number, which no rule accepts). */
+const valueOf = (e: Expr): { re: number; im: number } => numberOf(e) ?? { re: NaN, im: NaN };
+/** The corrections of SymPy's _eval_nseries on a branch cut, by the value at 0 and the direction. */
+const BRANCH_RULES: Readonly<Record<string, BranchRule>> = {
+  atanh: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 >= 0) return undefined;
+    if (i < 0 && v.re < 0) return add(res, iPi(-1));
+    if (i > 0 && v.re > 0) return add(res, iPi(1));
+    return undefined;
+  },
+  acoth: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || 1 - v.re ** 2 <= 0) return undefined;
+    if (i < 0 && v.re > 0) return add(res, iPi(1));
+    if (i > 0 && v.re < 0) return add(res, iPi(-1));
+    return undefined;
+  },
+  atan: (a, r, _i, res) => {
+    const v = valueOf(a);
+    if (v.re !== 0 || 1 - v.im ** 2 >= 0) return undefined;
+    if (r < 0 && v.im > 0) return add(res, mul(-1, S.Pi));
+    if (r > 0 && v.im < 0) return add(res, S.Pi);
+    return undefined;
+  },
+  acot: (a, r, _i, res) => {
+    const v = valueOf(a);
+    if (v.re !== 0 || v.im === 0 || 1 - v.im ** 2 <= 0) return undefined;
+    if (r > 0 && v.im > 0) return add(res, S.Pi);
+    if (r < 0 && v.im < 0) return add(res, mul(-1, S.Pi));
+    return undefined;
+  },
+  asinh: (a, r, _i, res) => {
+    const v = valueOf(a);
+    if (v.re !== 0 || 1 - v.im ** 2 >= 0) return undefined;
+    if (r > 0 && v.im < 0) return add(mul(-1, res), iPi(-1));
+    if (r < 0 && v.im > 0) return add(mul(-1, res), iPi(1));
+    return undefined;
+  },
+  acsch: (a, r, _i, res) => {
+    const v = valueOf(a);
+    if (v.re !== 0 || v.im === 0 || 1 - v.im ** 2 <= 0) return undefined;
+    if (r > 0 && v.im > 0) return add(mul(-1, res), iPi(-1));
+    if (r < 0 && v.im < 0) return add(mul(-1, res), iPi(1));
+    return undefined;
+  },
+  acosh: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || v.re - 1 >= 0 || i >= 0) return undefined;
+    return v.re + 1 < 0 ? add(res, iPi(-2)) : mul(-1, res);
+  },
+  asech: (a, _r, i, res) => {
+    const v = valueOf(a);
+    if (v.im !== 0 || !(v.re < 0 || 1 - v.re < 0) || i <= 0) return undefined;
+    return v.re > 0 || v.re + 1 < 0 ? mul(-1, res) : add(res, iPi(-2));
+  },
+};
+
+impl.nseriesBranch = (e, x, series, cdir) => {
+  if (!(e instanceof Fn) || e.args.length !== 1) return undefined;
+  const rule = BRANCH_RULES[e.name];
+  if (rule === undefined) return undefined;
+  const arg = first(e.args);
+  const arg0 = subs(arg, [[x, S.Zero]]);
+  const direction = approachDirection(arg, x, cdir === 0 ? 1 : cdir);
+  const d = direction === undefined ? undefined : numberOf(direction);
+  return d === undefined ? undefined : rule(arg0, sgn(d.re), sgn(d.im), series);
+};

@@ -52,7 +52,16 @@ export function rebuild(e: Expr, args?: readonly Expr[]): Expr {
   if (e instanceof UndefFn) return new UndefFn(e.name, args, e.givenFacts);
   if (e instanceof Concrete) return new Concrete(e.kind2, args);
   // SymPy keeps a rebuilt derivative unevaluated: Derivative(f(x), x).subs(f(x), x**2) = Derivative(x**2, x)
-  if (e instanceof Derivative) return e.withArgs(args);
+  if (e instanceof Derivative) {
+    // a zero count drops its variable (SymPy Derivative(f, (x, 0)) is f)
+    const kept: Expr[] = [];
+    for (let i = 1; i + 1 < args.length; i += 2) {
+      const n = at(args, i + 1);
+      if (!(n instanceof Rational && n.isZero)) kept.push(at(args, i), n);
+    }
+    if (kept.length === 0) return first(args);
+    return e.withArgs(kept.length === args.length - 1 ? args : [first(args), ...kept]);
+  }
   // a set node (sets/ is a higher layer, which registers its constructors)
   if (e.kind === 'Set') return defined(impl.rebuildSet, 'sets')(e, args);
   // atoms (and nodes of higher layers without withArgs) are returned as they are
@@ -516,6 +525,11 @@ function subsOne(e: Expr, old: Expr, nw: Expr, hack2 = false): Expr {
   if (e instanceof Derivative && old instanceof Sym) {
     const variables = e.variableOrders.map(([v]) => v);
     const changingVariable = variables.some((v) => v.key === old.key);
+    if (changingVariable) {
+      // the counts are substituted first (SymPy Derivative._eval_subs)
+      const counted = rebuild(e, [e.expr, ...e.variableOrders.flatMap(([v, n]) => [v, subsOne(n, old, nw, hack2)])]);
+      if (counted.key !== e.key) return subsOne(counted, old, nw, hack2);
+    }
     const validVariable = nw instanceof Sym || nw instanceof UndefFn;
     if (changingVariable && !validVariable) return new SubsNode([e, old, nw]);
     if (changingVariable && nw.key !== old.key && e.expr.has(nw)) return new SubsNode([e, old, nw]);

@@ -508,7 +508,7 @@ describe("doctests of sympy.functions.special.error_functions", () => {
 });
 
 describe("sympy/functions/special/tests/test_error_functions.py", () => {
-  it.fails("test_erf:30", () => {
+  it("test_erf:30", () => {
     expect(sympyStr(fn('erf', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_erf:32", () => {
@@ -744,7 +744,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const z = new Sym('z');
     expect(() => fdiff(fn('_erfs', [z]), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_erfc:140", () => {
+  it("test_erfc:140", () => {
     expect(sympyStr(fn('erfc', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_erfc:142", () => {
@@ -839,7 +839,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const z = new Sym('z');
     expect(sympyStr(rewrite(fn('erfc', [z]), 'tractable', { pattern: [], deep: true, hints: {} }))).toBe('exp(-z**2)*_erfs(z)');
   });
-  it.fails("test_erfc:179", () => {
+  it("test_erfc:179", () => {
     const x = new Sym('x');
     expect(sympyStr(expandFunc(new Add([fn('erf', [x]), fn('erfc', [x])])))).toBe('1');
   });
@@ -878,7 +878,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_erfc_evalf:205", () => {
     expect(sympyStr(Lt(Float.fromPrec({ man: 5742756509n, exp: -60n }, 53), new Float(1e-8)))).toBe('True');
   });
-  it.fails("test_erfi:209", () => {
+  it("test_erfi:209", () => {
     expect(sympyStr(fn('erfi', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_erfi:211", () => {
@@ -1023,7 +1023,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fn('erf2', [x, x], { evaluate: true }))).toBe('0');
   });
-  it.fails("test_erf2:280", () => {
+  it("test_erf2:280", () => {
     expect(sympyStr(fn('erf2', [nan, rational(0)], { evaluate: true }))).toBe('nan');
   });
   it("test_erf2:282", () => {
@@ -1154,7 +1154,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_erfinv:325", () => {
     expect(sympyStr(fn('erfinv', [rational(1)], { evaluate: true }))).toBe('oo');
   });
-  it.fails("test_erfinv:326", () => {
+  it("test_erfinv:326", () => {
     expect(sympyStr(fn('erfinv', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_erfinv:327", () => {
@@ -1200,7 +1200,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_erfcinv:347", () => {
     expect(sympyStr(isInfinite(fn('erfcinv', [rational(2)])))).toBe('True');
   });
-  it.fails("test_erfcinv:348", () => {
+  it("test_erfcinv:348", () => {
     expect(sympyStr(fn('erfcinv', [nan], { evaluate: true }))).toBe('nan');
   });
   it("test_erfcinv:350", () => {
@@ -1452,7 +1452,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(rewrite(fn('expint', [x, y]), 'Ci', { pattern: [], deep: true, hints: {} }))).toBe('expint(x, y)');
   });
-  it.fails("test_expint:479", () => {
+  it("test_expint:479", () => {
     const x = new Sym('x');
     expect(sympyStr(rewrite(fn('expint', [rational(1), x]), 'Shi', { pattern: [], deep: true, hints: {} }).equals(new Add([new Mul([rational(-1), fn('Chi', [x])]), fn('Shi', [x])])))).toBe('True');
   });
@@ -1610,7 +1610,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const z = new Sym('z');
     expect(sympyStr(rewrite(fn('li', [z]), 'meijerg', { pattern: [], deep: true, hints: {} }))).toBe('-meijerg(((), (1,)), ((0, 0), ()), -log(z)) - log(1/log(z))/2 - log(-log(z)) + log(log(z))/2');
   });
-  it.fails("test_li:584", () => {
+  it("test_li:584", () => {
     const z = new Sym('z');
     expect(sympyStr(gruntz(new Pow(fn('li', [z]), rational(-1)), z, oo))).toBe('0');
   });
@@ -1625,7 +1625,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
   it("test_Li:591", () => {
     expect(sympyStr(fn('Li', [rational(2)], { evaluate: true }))).toBe('0');
   });
-  it.fails("test_Li:592", () => {
+  it("test_Li:592", () => {
     expect(sympyStr(fn('Li', [oo], { evaluate: true }))).toBe('oo');
   });
   // printed with head:Li
@@ -1636,7 +1636,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const z = new Sym('z');
     expect(sympyStr(diff(fn('Li', [z]), z, 1))).toBe('1/log(z)');
   });
-  it.fails("test_Li:598", () => {
+  it("test_Li:598", () => {
     const z = new Sym('z');
     expect(sympyStr(gruntz(new Pow(fn('Li', [z]), rational(-1)), z, oo))).toBe('0');
   });
@@ -2102,7 +2102,7 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const z = new Sym('z');
     expect(() => fdiff(fn('fresnelc', [z]), 2)).toThrow(ArgumentIndexError);
   });
-  it.fails("test_fresnel:828", () => {
+  it("test_fresnel:828", () => {
     const x = new Sym('x');
     expect(sympyStr(taylorTerm(fn('fresnels', [x]), -1, x))).toBe('0');
   });

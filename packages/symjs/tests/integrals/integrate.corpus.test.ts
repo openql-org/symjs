@@ -441,7 +441,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(oo, x))).not.toBe('oo');
   });
-  it.fails("test_basics:137", () => {
+  it("test_basics:137", () => {
     const x = new Sym('x');
     expect(sympyStr(integral(nan, x))).toBe('nan');
   });
@@ -1067,7 +1067,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   //           1, 10**20), 15) in ('2.71828182845904e-20', '2.71828182845905e-20')
   //   => True
   it.todo("test_evalf_integrals:532");
-  it.fails("test_evalf_integrals:541", () => {
+  it("test_evalf_integrals:541", () => {
     const t = new Sym('t');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1076,7 +1076,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:544", () => {
+  it("test_evalf_integrals:544", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1085,7 +1085,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:547", () => {
+  it("test_evalf_integrals:547", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1094,7 +1094,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:550", () => {
+  it("test_evalf_integrals:550", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1103,7 +1103,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:554", () => {
+  it("test_evalf_integrals:554", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1112,7 +1112,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:558", () => {
+  it("test_evalf_integrals:558", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1121,7 +1121,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:560", () => {
+  it("test_evalf_integrals:560", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1130,7 +1130,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_evalf_integrals:562", () => {
+  it("test_evalf_integrals:562", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {
@@ -1175,7 +1175,7 @@ describe("sympy/integrals/tests/test_integrals.py", () => {
   //           ['-0.000976138910649103', '0.965906660135753', '1.93278945918216']
   //   => True
   it.todo("test_evalf_issue_939:586");
-  it.fails("test_evalf_issue_939:589", () => {
+  it("test_evalf_issue_939:589", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
     try {

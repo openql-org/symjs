@@ -4,7 +4,7 @@
 // Tests of src/integrals/integrate.ts.
 // Indefinite and definite integration. Expected values are those of SymPy 1.14.
 
-import { assert, describe, expect, it } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import * as sj from '../../src';
 import { Sym, parse, integrate, symbols, diff, doit, latex, sstr } from '../../src';
 import { Expr, impl } from '../../src/core/nodes';
@@ -1066,4 +1066,23 @@ it('uses iterated integration outside the convergent positive quadratic family',
     const f = P(source);
     expect(String(integrate(f, X, Y))).toBe(String(integrate(integrate(f, X), Y)));
   }
+});
+
+describe('complex definite integrals checked by quadrature', () => {
+  const x = new Sym('x');
+  it('keeps an integral whose antiderivative crosses a branch cut', () => {
+    const f = parse('exp(exp(I*x))');
+    expect(sstr(integrate(f, x, [0, sj.mul(2, sj.pi)]))).toBe('Integral(exp(exp(I*x)), (x, 0, 2*pi))');
+    expect(sstr(integrate(parse('exp(I*x)'), x, [0, sj.pi]))).toBe('2*I');
+    expect(sstr(integrate(parse('I/x'), x, [1, 2]))).toBe('I*log(2)');
+    expect(sstr(integrate(sj.nan, x))).toBe('nan');
+    // a quadrature without a value decides nothing
+    const evalf = sj.evalf;
+    const spy = vi.spyOn(impl, 'evalf').mockImplementation((e, ...rest) => (e instanceof sj.Integral ? e : evalf(e, ...rest)));
+    try {
+      expect(sstr(integrate(parse('exp(I*x)'), x, [0, sj.pi]))).toBe('2*I');
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });

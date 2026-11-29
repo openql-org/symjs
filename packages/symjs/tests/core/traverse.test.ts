@@ -686,3 +686,12 @@ it('substitutes independent expressions in bounded sums and keeps the first dupl
   expect(String(piecewiseFold(repeated, { evaluate: null }))).toBe('Piecewise((2, x > 0), (1, True))');
   expect(piecewiseFold(repeated, { evaluate: false })).toBe(repeated);
 });
+
+describe('derivatives with a zero order after a substitution', () => {
+  it('drops the variable of a zero order', () => {
+    const [x, y, n] = sj.symbols('x y n');
+    const f = sj.fn('f' as sj.FnName, [x, y], { evaluate: false });
+    const d = new sj.Derivative([f, x, n, y, sj.S.One]);
+    expect(String(sj.subs(d, [[n, 0]]))).toBe('Derivative(f(x, y), y)');
+  });
+});

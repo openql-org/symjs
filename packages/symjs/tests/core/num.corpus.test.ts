@@ -446,13 +446,13 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   assert oo % oo is nan
   //   => nan
   it.todo("test_mod:82");
-  it.fails("test_mod:83", () => {
+  it("test_mod:83", () => {
     expect(sympyStr(Mod(zoo, oo))).toBe('nan');
   });
   it("test_mod:84", () => {
     expect(sympyStr(Mod(rational(5), oo))).toBe('nan');
   });
-  it.fails("test_mod:85", () => {
+  it("test_mod:85", () => {
     const p = new Sym('p', { infinite: true });
     expect(sympyStr(Mod(p, rational(5)))).toBe('nan');
   });
@@ -784,10 +784,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const v2 = rational(2);
     expect(sympyStr([floor(mul(-3, pow(2, -1))), Mod(v1, v2)], 't')).toBe('(-2, 1)');
   });
-  it.fails("test_divmod:196", () => {
+  it("test_divmod:196", () => {
     expect(sympyStr([simplify(nan), Mod(nan, rational(1))], 't')).toBe('(nan, nan)');
   });
-  it.fails("test_divmod:197", () => {
+  it("test_divmod:197", () => {
     expect(sympyStr([simplify(nan), Mod(rational(1), nan)], 't')).toBe('(nan, nan)');
   });
   it("test_divmod:211", () => {
@@ -1364,19 +1364,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Number_new:403", () => {
     expect(sympyStr(SymNumber(rational(3, 5)))).toBe('3/5');
   });
-  it.fails("test_Number_new:407", () => {
+  it("test_Number_new:407", () => {
     expect(sympyStr(SymNumber('inf'))).toBe('oo');
   });
-  it.fails("test_Number_new:407 (2)", () => {
+  it("test_Number_new:407 (2)", () => {
     expect(sympyStr(SymNumber('-inf'))).toBe('-oo');
   });
-  it.fails("test_Number_new:407 (3)", () => {
+  it("test_Number_new:407 (3)", () => {
     expect(sympyStr(SymNumber('nan'))).toBe('nan');
   });
-  it.fails("test_Number_new:407 (4)", () => {
+  it("test_Number_new:407 (4)", () => {
     expect(sympyStr(SymNumber('iNF'))).toBe('oo');
   });
-  it.fails("test_Number_new:407 (5)", () => {
+  it("test_Number_new:407 (5)", () => {
     expect(sympyStr(SymNumber('+inf'))).toBe('oo');
   });
   it("test_Number_cmp:415", () => {
@@ -1922,7 +1922,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_Infinity:729", () => {
     expect(sympyStr(rational(8).div(oo))).toBe('0');
   });
-  it.fails("test_Infinity:730", () => {
+  it("test_Infinity:730", () => {
     expect(sympyStr(Mod(oo, rational(2)))).toBe('nan');
   });
   it("test_Infinity:731", () => {
@@ -4315,19 +4315,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const b = new Sym('b', { finite: true });
     expect(sympyStr(isMul(new Mul([zoo, new Pow(b, rational(-1))])))).toBe('True');
   });
-  it.fails("test_zoo:1727 (8)", () => {
+  it("test_zoo:1727 (8)", () => {
     const nz = new Sym('nz', { nonzero: true });
     expect(sympyStr(nz.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (8)", () => {
+  it("test_zoo:1728 (8)", () => {
     const nz = new Sym('nz', { nonzero: true });
     expect(sympyStr(nz.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (8)", () => {
+  it("test_zoo:1729 (8)", () => {
     const nz = new Sym('nz', { nonzero: true });
     expect(sympyStr(zoo.add(nz))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (8)", () => {
+  it("test_zoo:1730 (8)", () => {
     const nz = new Sym('nz', { nonzero: true });
     expect(sympyStr(zoo.sub(nz))).toBe('zoo');
   });
@@ -4343,19 +4343,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const nz = new Sym('nz', { nonzero: true });
     expect(sympyStr(zoo.div(nz))).toBe('zoo');
   });
-  it.fails("test_zoo:1727 (9)", () => {
+  it("test_zoo:1727 (9)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(p.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (9)", () => {
+  it("test_zoo:1728 (9)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(p.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (9)", () => {
+  it("test_zoo:1729 (9)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(zoo.add(p))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (9)", () => {
+  it("test_zoo:1730 (9)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(zoo.sub(p))).toBe('zoo');
   });
@@ -4371,19 +4371,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(zoo.div(p))).toBe('zoo');
   });
-  it.fails("test_zoo:1727 (10)", () => {
+  it("test_zoo:1727 (10)", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(n.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (10)", () => {
+  it("test_zoo:1728 (10)", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(n.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (10)", () => {
+  it("test_zoo:1729 (10)", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(zoo.add(n))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (10)", () => {
+  it("test_zoo:1730 (10)", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(zoo.sub(n))).toBe('zoo');
   });
@@ -4399,19 +4399,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const n = new Sym('n', { negative: true });
     expect(sympyStr(zoo.div(n))).toBe('zoo');
   });
-  it.fails("test_zoo:1727 (11)", () => {
+  it("test_zoo:1727 (11)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(i.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (11)", () => {
+  it("test_zoo:1728 (11)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(i.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (11)", () => {
+  it("test_zoo:1729 (11)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(zoo.add(i))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (11)", () => {
+  it("test_zoo:1730 (11)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(zoo.sub(i))).toBe('zoo');
   });
@@ -4423,23 +4423,23 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(zoo.mul(i))).toBe('zoo');
   });
-  it.fails("test_zoo:1753 (11)", () => {
+  it("test_zoo:1753 (11)", () => {
     const i = new Sym('i', { imaginary: true });
     expect(sympyStr(zoo.div(i))).toBe('zoo');
   });
-  it.fails("test_zoo:1727 (12)", () => {
+  it("test_zoo:1727 (12)", () => {
     const pb = new Sym('pb', { positive: true });
     expect(sympyStr(pb.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (12)", () => {
+  it("test_zoo:1728 (12)", () => {
     const pb = new Sym('pb', { positive: true });
     expect(sympyStr(pb.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (12)", () => {
+  it("test_zoo:1729 (12)", () => {
     const pb = new Sym('pb', { positive: true });
     expect(sympyStr(zoo.add(pb))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (12)", () => {
+  it("test_zoo:1730 (12)", () => {
     const pb = new Sym('pb', { positive: true });
     expect(sympyStr(zoo.sub(pb))).toBe('zoo');
   });
@@ -4455,19 +4455,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const pb = new Sym('pb', { positive: true });
     expect(sympyStr(zoo.div(pb))).toBe('zoo');
   });
-  it.fails("test_zoo:1727 (13)", () => {
+  it("test_zoo:1727 (13)", () => {
     const nb = new Sym('nb', { negative: true });
     expect(sympyStr(nb.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (13)", () => {
+  it("test_zoo:1728 (13)", () => {
     const nb = new Sym('nb', { negative: true });
     expect(sympyStr(nb.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (13)", () => {
+  it("test_zoo:1729 (13)", () => {
     const nb = new Sym('nb', { negative: true });
     expect(sympyStr(zoo.add(nb))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (13)", () => {
+  it("test_zoo:1730 (13)", () => {
     const nb = new Sym('nb', { negative: true });
     expect(sympyStr(zoo.sub(nb))).toBe('zoo');
   });
@@ -4483,19 +4483,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const nb = new Sym('nb', { negative: true });
     expect(sympyStr(zoo.div(nb))).toBe('zoo');
   });
-  it.fails("test_zoo:1727 (14)", () => {
+  it("test_zoo:1727 (14)", () => {
     const ib = new Sym('ib', { imaginary: true, finite: true });
     expect(sympyStr(ib.add(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1728 (14)", () => {
+  it("test_zoo:1728 (14)", () => {
     const ib = new Sym('ib', { imaginary: true, finite: true });
     expect(sympyStr(ib.sub(zoo))).toBe('zoo');
   });
-  it.fails("test_zoo:1729 (14)", () => {
+  it("test_zoo:1729 (14)", () => {
     const ib = new Sym('ib', { imaginary: true, finite: true });
     expect(sympyStr(zoo.add(ib))).toBe('zoo');
   });
-  it.fails("test_zoo:1730 (14)", () => {
+  it("test_zoo:1730 (14)", () => {
     const ib = new Sym('ib', { imaginary: true, finite: true });
     expect(sympyStr(zoo.sub(ib))).toBe('zoo');
   });
@@ -4507,7 +4507,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const ib = new Sym('ib', { imaginary: true, finite: true });
     expect(sympyStr(zoo.mul(ib))).toBe('zoo');
   });
-  it.fails("test_zoo:1753 (14)", () => {
+  it("test_zoo:1753 (14)", () => {
     const ib = new Sym('ib', { imaginary: true, finite: true });
     expect(sympyStr(zoo.div(ib))).toBe('zoo');
   });
@@ -4570,7 +4570,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   assert Mul.flatten([S.NegativeOne, oo, S(0)]) == ([S.NaN], [], None)
   //   => ([nan], [], None)
   it.todo("test_zoo:1771");
-  it.fails("test_issue_4122:1776", () => {
+  it("test_issue_4122:1776", () => {
     const x = new Sym('x', { nonpositive: true });
     expect(sympyStr(oo.add(x))).toBe('oo');
   });
@@ -4582,19 +4582,19 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const x = new Sym('x', { finite: true });
     expect(sympyStr(isAdd(new Add([oo, x])))).toBe('True');
   });
-  it.fails("test_issue_4122:1782", () => {
+  it("test_issue_4122:1782", () => {
     const x = new Sym('x', { nonnegative: true });
     expect(sympyStr(oo.add(x))).toBe('oo');
   });
-  it.fails("test_issue_4122:1784", () => {
+  it("test_issue_4122:1784", () => {
     const x = new Sym('x', { extendedNonnegative: true });
     expect(sympyStr(oo.add(x))).toBe('oo');
   });
-  it.fails("test_issue_4122:1786", () => {
+  it("test_issue_4122:1786", () => {
     const x = new Sym('x', { finite: true, real: true });
     expect(sympyStr(oo.add(x))).toBe('oo');
   });
-  it.fails("test_issue_4122:1790", () => {
+  it("test_issue_4122:1790", () => {
     const x = new Sym('x', { nonnegative: true });
     expect(sympyStr(S.NegativeInfinity.add(x))).toBe('-oo');
   });
@@ -4606,15 +4606,15 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const x = new Sym('x', { finite: true });
     expect(sympyStr(isAdd(new Add([S.NegativeInfinity, x])))).toBe('True');
   });
-  it.fails("test_issue_4122:1796", () => {
+  it("test_issue_4122:1796", () => {
     const x = new Sym('x', { nonpositive: true });
     expect(sympyStr(S.NegativeInfinity.add(x))).toBe('-oo');
   });
-  it.fails("test_issue_4122:1798", () => {
+  it("test_issue_4122:1798", () => {
     const x = new Sym('x', { extendedNonpositive: true });
     expect(sympyStr(S.NegativeInfinity.add(x))).toBe('-oo');
   });
-  it.fails("test_issue_4122:1800", () => {
+  it("test_issue_4122:1800", () => {
     const x = new Sym('x', { finite: true, real: true });
     expect(sympyStr(S.NegativeInfinity.add(x))).toBe('-oo');
   });
@@ -4866,7 +4866,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_issue_7742:1958", () => {
+  it("test_issue_7742:1958", () => {
     expect(sympyStr(Mod(S.NegativeInfinity, rational(1)))).toBe('nan');
   });
   it("test_simplify_AlgebraicNumber:1964", () => {

@@ -404,8 +404,19 @@ export function evalfPrec(e: Expr, prec: number, values?: NumericValues, chop?: 
   /** The value of x when it is a number (every symbol having a value), or undefined. */
   const numeric = (x: Expr, look: (s: Sym, wp: number) => Mpc | undefined): Expr | undefined => {
     let ok = true as boolean; // set inside visit
+    const bound = new Set<string>();
     const visit = (y: Expr) => {
       if (y instanceof ExtensionExpr && y.numericValue(5) !== undefined) return;
+      // the variable of a definite integral takes the values of the quadrature points
+      if (y instanceof Integral && y.args.length === 4 && y.variable instanceof Sym) {
+        y.args.slice(2).forEach(visit);
+        const wasBound = bound.has(y.variable.key);
+        bound.add(y.variable.key);
+        visit(y.integrand);
+        if (!wasBound) bound.delete(y.variable.key);
+        return;
+      }
+      if (y instanceof Sym && bound.has(y.key)) return;
       if (y instanceof Sym && look(y, prec) === undefined) ok = false;
       else if ((y instanceof Special && y.name === 'zoo') || y instanceof Rel || y instanceof BoolAtom) ok = false;
       else y.args.forEach(visit);
