@@ -677,7 +677,7 @@ describe("sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
     const [k, i, j, m, n] = symbols('k i j m n');
     expect(sympyStr(convertArrayToMatrix(new ArrayElement(new ArrayTensorProduct(new MatrixSymbol('M', k, k), new MatrixSymbol('N', k, k)), [i, j, m, n])))).toBe('ArrayTensorProduct(M, N)[i, j, m, n]');
   });
-  it.fails("test_convert_array_elementwise_function_to_matrix:658", () => {
+  it("test_convert_array_elementwise_function_to_matrix:658", () => {
     const k = new Sym('k');
     expect(sympyStr(convertArrayToMatrix(new ArrayElementwiseApplyFunc(Lambda([new Dummy('d', {}, 1000000)], fn('sin', [new Dummy('d', {}, 1000000)], { evaluate: false })), MatMul(Transpose(new MatrixSymbol('x', k, rational(1))), new MatrixSymbol('y', k, rational(1))))))).toBe('sin(x.T*y)');
   });

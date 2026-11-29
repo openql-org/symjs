@@ -10,7 +10,7 @@ import { at, cast, first } from '../../../core/guard';
 import { add, mul, sub, sympify } from '../../../core/ops';
 import { isNegative, isNonNegative, isReal } from '../../../core/assumptions';
 import { NotImplementedError } from '../../../core/errors';
-import { MatrixExpr, checkDim, strPrecedence, latexPrecedence } from '../../../matrices/expressions/matexpr';
+import { MatrixExpr, ZeroMatrixNode, checkDim, strPrecedence, latexPrecedence } from '../../../matrices/expressions/matexpr';
 import { ImmutableDenseNDimArray, NDimArray } from '../../ndimarray';
 import { tensorproduct, tensorcontraction, tensordiagonal, permutedims, type PermutationLike } from '../../arrayop';
 import { Permutation } from '../../../combinatorics/permutations';
@@ -32,6 +32,10 @@ const integer = (e: Expr): number => {
 };
 const indices = (n: number): number[] => Array.from({ length: n }, (_, i) => i);
 const sameShape = (a: readonly Expr[], b: readonly Expr[]): boolean => a.length === b.length && a.every((s, i) => s.key === at(b, i).key);
+/** SymPy ZeroArray or ZeroMatrix operands make the whole operation a zero array. */
+const isZeroArray = (e: Expr): boolean => e instanceof ZeroArray || e instanceof ZeroMatrixNode;
+/** A zero array of the shape; a scalar zero for rank 0 (SymPy ZeroArray()). */
+const zeroArray = (shape: readonly Expr[]): Expr => shape.length ? new ZeroArray(...shape) : S.Zero;
 const isExpressionShape = (value: unknown): value is readonly (Expr | number)[] => Array.isArray(value) && value.every((d: unknown) => d instanceof Expr || typeof d === 'number');
 
 /**
@@ -299,6 +303,7 @@ export class ArrayTensorProduct extends ArrayExpr {
     const args = this.args.flatMap((a) => a instanceof ArrayTensorProduct ? a.args : [a]);
     if (args.length === 0) return S.One;
     if (args.length === 1) return first(args);
+    if (args.some(isZeroArray)) return zeroArray(args.flatMap((a) => [...getShape(a)]));
     if (args.some((arg) => arg instanceof PermuteDims)) {
       let offset = 0;
       const permutation = args.flatMap((arg) => {
@@ -348,7 +353,8 @@ function validateGroups(expr: Expr, groups: ArrayAxes, diagonal: boolean): numbe
       used.add(i);
     }
   }
-  return sortContractionIndices(groups);
+  // a diagonal keeps the order of its groups (SymPy ArrayDiagonal sorts only within each group)
+  return diagonal ? groups.map((g) => [...g].sort((a, b) => a - b)) : sortContractionIndices(groups);
 }
 /** Surviving axes in the original coordinate order. @internal */
 export function remainingAxes(rank: number, groups: ArrayAxes): number[] {
@@ -422,6 +428,7 @@ export class ArrayContraction extends ArrayExpr {
    */
   override doit(): Expr {
     if (!this.contractionIndices.length) return this.expr;
+    if (isZeroArray(this.expr)) return zeroArray(this.shape);
     if (this.expr instanceof ArrayAdd) return new ArrayAdd(...this.expr.args.map((a) => new ArrayContraction(a, ...this.contractionIndices).doit()));
     if (this.expr instanceof ArrayContraction) {
       const inner = this.expr, remaining = remainingAxes(getRank(inner.expr), inner.contractionIndices);
@@ -579,6 +586,8 @@ export class ArrayDiagonal extends ArrayExpr {
    */
   override doit(): Expr {
     if (!this.diagonalIndices.length) return this.expr;
+    if (isZeroArray(this.expr)) return zeroArray(this.shape);
+    if (this.expr instanceof ArrayAdd) return new ArrayAdd(...this.expr.args.map((arg) => new ArrayDiagonal(arg, ...this.diagonalIndices).doit()));
     if (!(this.expr instanceof ArrayDiagonal || this.expr instanceof PermuteDims)) return this;
     const inner = this.expr, base = inner.expr;
     const coordinates = inner instanceof ArrayDiagonal
@@ -635,10 +644,8 @@ export class ArrayAdd extends ArrayExpr {
    * @see SymPy `sympy.tensor.array.expressions.array_expressions.ArrayAdd.doit`
    */
   override doit(): Expr {
-    const args = this.args.flatMap((arg) => {
-      const value = arg instanceof ArrayAdd ? arg.doit() : arg;
-      return value instanceof ArrayAdd ? value.args : [value];
-    }).filter((arg) => !(arg instanceof ZeroArray));
+    // one level of nesting is flattened (SymPy ArrayAdd._flatten_args)
+    const args = this.args.flatMap((arg) => arg instanceof ArrayAdd ? arg.args : [arg]).filter((arg) => !isZeroArray(arg));
     if (!args.length) return new ZeroArray(...this.shape);
     return args.length === 1 ? first(args) : new ArrayAdd(...args);
   }
@@ -756,6 +763,7 @@ export class PermuteDims extends ArrayExpr {
    */
   override doit(): Expr {
     const p = this.permutation.arrayForm;
+    if (isZeroArray(this.expr)) return zeroArray(this.shape);
     if (this.expr instanceof ArrayAdd) return new ArrayAdd(...this.expr.args.map((arg) => new PermuteDims(arg, p).doit())).doit();
     if (this.expr instanceof ArrayDiagonal) {
       const inner = this.expr.doit();

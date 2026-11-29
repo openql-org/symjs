@@ -247,7 +247,9 @@ const product = (xs: readonly number[]): number => xs.reduce((a, b) => a * b, 1)
 type Parsed = { shape: number[]; flat: Expr[]; sparse?: undefined } | { shape: number[]; sparse: Map<number, Expr>; flat?: undefined };
 
 /** SymPy _handle_ndarray_creation_inputs. */
-function parseInput(iterable: ArrayInput, shapeIn: ShapeInput | undefined): Parsed {
+function parseInput(iterableIn: ArrayInput, shapeIn: ShapeInput | undefined): Parsed {
+  // an immutable matrix converts like its explicit matrix
+  const iterable = iterableIn instanceof ImmutableMatrixNode ? iterableIn.matrix : iterableIn;
   if (shapeIn === undefined) {
     if (iterable instanceof SparseNDimArray) return { shape: [...iterable.shape], sparse: new Map(iterable.sparseArray) };
     if (iterable instanceof NDimArray) return { shape: [...iterable.shape], flat: iterable.flatElements() };

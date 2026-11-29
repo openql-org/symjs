@@ -212,7 +212,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
   //   assert isinstance(cg, type(cg4))
   //   => True
   it.todo("test_arrayexpr_array_flatten:185");
-  it.fails("test_arrayexpr_array_flatten:194", () => {
+  it("test_arrayexpr_array_flatten:194", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new ArrayDiagonal(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k])), [1, 2]), [0, 1]).doit())).toBe('ArrayDiagonal(ArrayTensorProduct(M, N), (1, 2), (0, 3))');
   });
@@ -220,7 +220,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new ArrayDiagonal(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k]), new ArraySymbol('Q', [k, k])), [1, 3], [2, 4]), [1, 2]).doit())).toBe('ArrayDiagonal(ArrayTensorProduct(M, N, P, Q), (1, 3), (2, 4), (5, 6))');
   });
-  it.fails("test_arrayexpr_array_flatten:200", () => {
+  it("test_arrayexpr_array_flatten:200", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new ArrayDiagonal(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k]), new ArraySymbol('Q', [k, k])), [1, 5], [3, 7]), [1, 2]).doit())).toBe('ArrayDiagonal(ArrayTensorProduct(M, N, P, Q), (1, 5), (3, 7), (2, 4))');
   });
@@ -260,7 +260,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new ArraySymbol('M', [k, k]), [1, 0]).doit())).toBe('ArrayDiagonal(M, (0, 1))');
   });
-  it.fails("test_arrayexpr_array_diagonal:229", () => {
+  it("test_arrayexpr_array_diagonal:229", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k])), [4, 1], [2, 0]).doit())).toBe('ArrayDiagonal(ArrayTensorProduct(M, N, P), (1, 4), (0, 2))');
   });
@@ -451,11 +451,11 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayContraction(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('Q', [k, k]), new ArraySymbol('Q', [k, k])), [0, 3, 5], [1, 4, 7], [2]), [0]).doit())).toBe('ArrayContraction(ArrayTensorProduct(M, N, Q, Q), (0, 3, 5), (1, 4, 7), (2,), (6,))');
   });
-  it.fails("test_arrayexpr_canonicalize_diagonal__permute_dims:483", () => {
+  it("test_arrayexpr_canonicalize_diagonal__permute_dims:483", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new PermuteDims(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('Q', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('P', [k, k])), [0, 1, 2, 4, 7, 6, 3, 5]), [2, 4, 5], [6, 7], [0, 3]).doit())).toBe('ArrayDiagonal(ArrayTensorProduct(M, Q, N, P), (2, 6, 7), (3, 5), (0, 4))');
   });
-  it.fails("test_arrayexpr_canonicalize_diagonal__permute_dims:488", () => {
+  it("test_arrayexpr_canonicalize_diagonal__permute_dims:488", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new PermuteDims(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('P', [k, k]), new ArraySymbol('N', [k, k]), new ArraySymbol('Q', [k, k])), [0, 3, 4, 2, 1, 6, 5, 7]), [1, 2, 6], [3, 4]).doit())).toBe('ArrayDiagonal(ArrayTensorProduct(M, P, N, Q), (3, 4, 5), (1, 2))');
   });
@@ -487,47 +487,47 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const k = new Sym('k');
     expect(sympyStr(new ArrayContraction(new ArrayAdd(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k])), new ArrayTensorProduct(new ArraySymbol('N', [k, k]), new ArraySymbol('M', [k, k]))), [1, 2]).doit())).toBe('ArrayAdd(ArrayContraction(ArrayTensorProduct(M, N), (1, 2)), ArrayContraction(ArrayTensorProduct(N, M), (1, 2)))');
   });
-  it.fails("test_arrayexpr_nested_array_elementwise_add:536", () => {
+  it("test_arrayexpr_nested_array_elementwise_add:536", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayDiagonal(new ArrayAdd(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k])), new ArrayTensorProduct(new ArraySymbol('N', [k, k]), new ArraySymbol('M', [k, k]))), [1, 2]).doit())).toBe('ArrayAdd(ArrayDiagonal(ArrayTensorProduct(M, N), (1, 2)), ArrayDiagonal(ArrayTensorProduct(N, M), (1, 2)))');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:547", () => {
+  it("test_arrayexpr_array_expr_zero_array:547", () => {
     const [k, l, m, n] = symbols('k l m n');
     expect(sympyStr(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), new ZeroArray(k, l, m, n)).doit())).toBe('ZeroArray(k, k, k, k, k, l, m, n)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:548", () => {
+  it("test_arrayexpr_array_expr_zero_array:548", () => {
     const [k, m, n] = symbols('k m n');
     expect(sympyStr(new ArrayTensorProduct(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), ZeroMatrix(m, n)).doit())).toBe('ZeroArray(k, k, k, k, m, n)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:550", () => {
+  it("test_arrayexpr_array_expr_zero_array:550", () => {
     const [k, l, m, n] = symbols('k l m n');
     expect(sympyStr(new ArrayContraction(new ZeroArray(k, l, m, n), [3]).doit())).toBe('ZeroArray(k, l, m)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:551", () => {
+  it("test_arrayexpr_array_expr_zero_array:551", () => {
     const [m, n] = symbols('m n');
     expect(sympyStr(new ArrayContraction(ZeroMatrix(m, n), [1]).doit())).toBe('ZeroArray(m)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:552", () => {
+  it("test_arrayexpr_array_expr_zero_array:552", () => {
     const [k, m, n] = symbols('k m n');
     expect(sympyStr(new ArrayContraction(new ZeroArray(k, m, m, n), [1, 2]).doit())).toBe('ZeroArray(k, n)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:553", () => {
+  it("test_arrayexpr_array_expr_zero_array:553", () => {
     const m = new Sym('m');
     expect(sympyStr(new ArrayContraction(ZeroMatrix(m, m), [0, 1]).doit())).toBe('0');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:555", () => {
+  it("test_arrayexpr_array_expr_zero_array:555", () => {
     const [k, m, n] = symbols('k m n');
     expect(sympyStr(new ArrayDiagonal(new ZeroArray(k, m, m, n), [1, 2]).doit())).toBe('ZeroArray(k, n, m)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:556", () => {
+  it("test_arrayexpr_array_expr_zero_array:556", () => {
     const m = new Sym('m');
     expect(sympyStr(new ArrayDiagonal(ZeroMatrix(m, m), [0, 1]).doit())).toBe('ZeroArray(m)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:558", () => {
+  it("test_arrayexpr_array_expr_zero_array:558", () => {
     const [k, l, m, n] = symbols('k l m n');
     expect(sympyStr(new PermuteDims(new ZeroArray(k, l, m, n), [2, 1, 3, 0]).doit())).toBe('ZeroArray(m, l, n, k)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:559", () => {
+  it("test_arrayexpr_array_expr_zero_array:559", () => {
     const [m, n] = symbols('m n');
     expect(sympyStr(new PermuteDims(ZeroMatrix(m, n), [1, 0]).doit())).toBe('ZeroArray(n, m)');
   });
@@ -535,7 +535,7 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const [k, l, m, n] = symbols('k l m n');
     expect(sympyStr(new ArrayAdd(new ZeroArray(k, l, m, n)).doit())).toBe('ZeroArray(k, l, m, n)');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:562", () => {
+  it("test_arrayexpr_array_expr_zero_array:562", () => {
     const [m, n] = symbols('m n');
     expect(sympyStr(new ArrayAdd(ZeroMatrix(m, n)).doit())).toBe('ZeroArray(m, n)');
   });
@@ -547,11 +547,11 @@ describe("sympy/tensor/array/expressions/tests/test_array_expressions.py", () =>
     const [k, l, m, n] = symbols('k l m n');
     expect(sympyStr(new ArrayAdd(new ArrayTensorProduct(new MatrixSymbol('A', k, l), new MatrixSymbol('B', m, n)), new ZeroArray(k, l, m, n), new ArrayTensorProduct(new MatrixSymbol('C', k, l), new MatrixSymbol('D', m, n))).doit())).toBe('ArrayAdd(ArrayTensorProduct(A, B), ArrayTensorProduct(C, D))');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:567", () => {
+  it("test_arrayexpr_array_expr_zero_array:567", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayAdd(new ArraySymbol('M', [k, k]), ZeroMatrix(k, k)).doit())).toBe('M');
   });
-  it.fails("test_arrayexpr_array_expr_zero_array:568", () => {
+  it("test_arrayexpr_array_expr_zero_array:568", () => {
     const k = new Sym('k');
     expect(sympyStr(new ArrayAdd(new ArraySymbol('M', [k, k]), new ArraySymbol('N', [k, k]), ZeroMatrix(k, k)).doit())).toBe('ArrayAdd(M, N)');
   });

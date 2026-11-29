@@ -7,7 +7,7 @@ import { at, getOrThrow, first } from '../../../core/guard';
 import { HadamardPower, hadamardProduct } from '../../../matrices/expressions/hadamard';
 import { DiagonalMatrixNode, DiagMatrixNode, diagonalizeVector } from '../../../matrices/expressions/diagonal';
 import { mul } from '../../../core/ops';
-import { ElementwiseApplyFunction, IdentityNode, OneMatrix, MatAdd, MatMulNode, MatrixElementNode, MatrixExpr, Trace, Transpose, ZeroMatrix } from '../../../matrices/expressions/matexpr';
+import { ElementwiseApplyFunction, ElementwiseApplyFunctionNode, IdentityNode, OneMatrix, MatAdd, MatMulNode, MatrixElementNode, MatrixExpr, Trace, Transpose, ZeroMatrix } from '../../../matrices/expressions/matexpr';
 import { ArrayExpr, ArraySymbol, ArrayAdd, ArrayContraction, ArrayDiagonal, ArrayElement, ArrayElementwiseApplyFunc, ArrayTensorProduct, PermuteDims, ZeroArray, OneArray, factorBlocks, getRank, remainingAxes } from './arrayexpressions';
 
 type Factor = { value: Expr; axes: number[] };
@@ -320,6 +320,12 @@ function squeeze(expr: Expr): [Expr, number[]] {
       const kept = free.filter((v) => !removed.includes(v));
       return [recognizeMatrix(assemble(factors.filter((f) => !dropped.includes(f)), kept)), kept.map((v) => free.indexOf(v))];
     }
+  }
+  if (expr instanceof ElementwiseApplyFunctionNode) {
+    // a function of a 1 x 1 matrix is the function of its single entry
+    const [inner, kept] = squeeze(expr.expr);
+    if (inner instanceof MatrixExpr && inner.rows.equals(1) && inner.cols.equals(1)) return [expr.function.call(inner), []];
+    return [ElementwiseApplyFunction(expr.function, inner), kept];
   }
   if (expr instanceof PermuteDims) {
     const [inner, kept] = squeeze(expr.expr);
