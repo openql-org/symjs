@@ -10611,7 +10611,7 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_TensorProduct_printing:2706", () => {
+  it("test_TensorProduct_printing:2706", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(latex(TensorProduct(new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3))), {}))).toBe('A \\otimes B');

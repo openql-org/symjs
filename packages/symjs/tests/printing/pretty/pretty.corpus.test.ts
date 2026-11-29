@@ -4220,7 +4220,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_tensor_TensorProduct:3700", () => {
+  it("test_tensor_TensorProduct:3700", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(TensorProduct(new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3))), { useUnicode: true, wrapLine: false }))).toBe('A\u2297B');
@@ -4228,7 +4228,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_tensor_TensorProduct:3701", () => {
+  it("test_tensor_TensorProduct:3701", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(TensorProduct(new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('B', rational(3), rational(3)), new MatrixSymbol('A', rational(3), rational(3))), { useUnicode: true, wrapLine: false }))).toBe('A\u2297B\u2297A');
@@ -9034,7 +9034,7 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_SymmetricDifference:6919", () => {
+  it("test_pretty_SymmetricDifference:6919", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(new SymmetricDifferenceNode([interval(rational(2), rational(3), false, false), interval(rational(3), rational(5), false, false)]), { useUnicode: true, wrapLine: false }))).toBe('[2, 3] \u2206 [3, 5]');
