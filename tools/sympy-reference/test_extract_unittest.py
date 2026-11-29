@@ -465,7 +465,7 @@ class UnitTestExtractorTests(unittest.TestCase):
                           for c in corpus["cases"]],
                          [("Integer", "__gt__", "1"), ("Integer", "__le__", "3")])
         self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"],
-                         {"computed-coordinate-bounds": 2})
+                         {unit.COORDINATE_BOUNDS: 2})
 
     def test_chained_membership_replays_the_middle_call(self):
         corpus = self.extract('''
@@ -534,7 +534,7 @@ class UnitTestExtractorTests(unittest.TestCase):
         case, = corpus["cases"]
         self.assertEqual((case["fn"], case["self"]["name"], case["raises"]),
                          (".from_list_flat", "DomainMatrix", "DMBadInputError"))
-        self.assertEqual(corpus["extraction"]["details"]["unsupported-raises"], {"assignment:Subscript": 1})
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-raises"], {unit.RAISING_STATEMENTS["assignment:Subscript"]: 1})
 
     def test_symbolic_orders_empty_cycles_and_large_integers_are_lossless(self):
         import sympy
@@ -1478,7 +1478,8 @@ def test_print():
             (15, "dup_degree", "==", "-inf")])
         self.assertEqual([[a.get("p") for a in c["args"]] for c in cases if c["line"] == 9], [["0", "0"], ["1", "0"], ["1", "1"]])
         self.assertEqual([c["fn"] for c in cases if c["line"] == 16], [".__neg__"])
-        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"], {"comprehension over no items": 1})
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"], {"comprehension over no items: all() of an empty iterable holds for any element check, so the assertion"
+                          " verifies only that producing the items does not raise": 1})
         self.assertNotIn(14, [c["line"] for c in cases])
 
     def test_comprehension_limits_and_mismatches_are_omitted(self):
@@ -1494,6 +1495,85 @@ def test_print():
             "from sympy import *\nall = lambda xs: True\ndef test_shadowed():\n assert all(isprime(n) for n in (4,))\n",
             "sympy.core.tests.test_fixture", "core", "test_fixture.py")
         self.assertEqual([(e["reason"], e["detail"]) for e in events], [("non-call-expression", "shadowed-builtin")])
+
+    def test_pseudoprime_sweeps_are_integer_bitmaps(self):
+        with patch.object(unit, "MAX_COMPREHENSION_ITEMS", 5):
+            corpus = self.extract("""
+                from sympy.ntheory.primetest import mr, is_extra_strong_lucas_prp
+                def test_sweep():
+                    odd = [n for n in range(1, 3000) if n % 2 and not isprime(n)]
+                    assert [n for n in odd if mr(n, [2])] == [2047]
+                    assert not any(mr(n, [5, 7]) for n in odd[:40])
+                    assert [n for n in odd if is_extra_strong_lucas_prp(n)] == [989]
+            """)
+        rows = sorted((c["line"], c["fn"], c["expected"], c["integerInputs"]["position"]) for c in corpus["cases"])
+        self.assertEqual(rows, [(7, "mr", "False", 0), (7, "mr", "True", 0), (8, "mr", "False", 0),
+                                (9, "is_extra_strong_lucas_prp", "False", 0), (9, "is_extra_strong_lucas_prp", "True", 0)])
+        sweep = next(c for c in corpus["cases"] if c["line"] == 7 and c["expected"] == "True")
+        bits = base64.b64decode(sweep["integerInputs"]["bits"])
+        self.assertEqual([i for i in range(len(bits) * 8) if bits[i // 8] >> (i % 8) & 1], [2047])
+        self.assertEqual(sweep["args"][1], {"t": "Tuple", "items": [{"t": "Rational", "p": "2", "q": "1", "py": True}], "list": True})
+        self.assertNotIn("unsupported-assertion", corpus["extraction"]["reasons"])
+
+    def test_empty_map_comprehension_is_an_empty_list_of_the_iterable(self):
+        corpus = self.extract("""
+            from sympy.utilities.iterables import multiset_combinations
+            def test_empty():
+                assert [''.join(i) for i in multiset_combinations('aab', 5)] == []
+        """)
+        self.assertEqual([(c["fn"], c.get("post"), c["expected"]) for c in corpus["cases"]], [("multiset_combinations", "list", "[]")])
+
+    def test_raises_as_value_and_cached_identity(self):
+        corpus = self.extract("""
+            def test_forms():
+                x = Symbol('x')
+                assert raises(TypeError, lambda: I < 1)
+                assert count_ops(x) is not S.Zero
+                n = Symbol("n", integer=True, positive=True)
+                assert harmonic(oo, 1 + n) is zeta(1 + n)
+                from sympy.polys.agca.extensions import FiniteExtension
+                A = FiniteExtension(Poly(x**2 + 1, x))
+                i = A.generator
+                assert i.parent() is A
+        """)
+        rows = [(c["line"], c["op"], c.get("raises"), c.get("singleton")) for c in corpus["cases"]]
+        self.assertEqual(rows, [(6, "is", "TypeError", None), (7, "is not", None, "Zero"), (9, "==", None, None)])
+        self.assertEqual(list(corpus["extraction"]["details"]["unsupported-assertion"]), [unit.IDENTITY_OF_STATE[".parent"]])
+
+    def test_lambdified_tolerance_bounds(self):
+        corpus = self.extract("""
+            def test_bounds():
+                x = Symbol('x')
+                f = lambdify(x, sin(x), 'math')
+                assert -1e-15 < f(0.2) - 0.19866933079506122 < 1e-15
+                g = lambdify(x, sin(x), 'sympy')
+                assert -1e-15 < g(Rational(1, 5)).evalf() - Float('0.19866933079506122') < 1e-15
+        """)
+        lambdified = [c for c in corpus["cases"] if c["fn"] == "lambdify_at"]
+        self.assertEqual([(c["line"], c["lambdified"]["values"], c["lambdified"]["tolerance"]) for c in lambdified], [(7, [0.2], 1e-15)])
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"], {"computed-tolerance-bounds": 1})
+
+    def test_raising_statements_name_their_python_protocol(self):
+        corpus = self.extract("""
+            def test_statements():
+                with raises(AttributeError):
+                    S.true.is_real = 1
+                with raises(ImportError):
+                    from sympy import Pi
+        """)
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-raises"], {
+            unit.RAISING_STATEMENTS["assignment:Attribute"]: 1, unit.RAISING_STATEMENTS["ImportFrom"]: 1})
+
+    def test_non_finite_lambdified_inputs_are_json_safe(self):
+        corpus = self.extract("""
+            def test_inf():
+                x = Symbol('x')
+                f = lambdify(x, Piecewise((7.0, x > 0), (3.0, True)), 'math')
+                assert f(float('inf')) == 7.0
+        """)
+        self.assertNotIn("serialization-error", corpus["extraction"]["reasons"])
+        self.assertEqual([c["args"][-1] for c in corpus["cases"] if c["line"] == 7],
+                         [{"t": "Tuple", "items": [{"t": "Float", "v": "Infinity", "py": True}]}])
 
     def test_comprehension_items_are_drawn_one_at_a_time(self):
         corpus = self.extract("""
@@ -1829,7 +1909,7 @@ class PublicCounterpartTests(unittest.TestCase):
         case, nested, option = events
         self.assertEqual((case["fn"], case["args"][2]["t"]), ("lambdify_call", "Tuple"))
         self.assertIn("lambdify arguments other than a flat list of symbols", nested["detail"])
-        self.assertTrue(option["detail"].endswith("lambdify options dummify are not in the port"))
+        self.assertTrue(option["detail"].endswith("symjs has no lambdify options dummify"))
 
     def test_an_inline_lambdify_call_complex_result_and_arity_error_are_replayed(self):
         events = self.run_module("""

@@ -184,7 +184,7 @@ def plot_observation(test):
 # subclass with the same short name must still go through the ordinary exclusion.
 def fixture_tree(value, serialize):
     cls = value if isinstance(value, type) else type(value)
-    module, name = cls.__module__, cls.__qualname__
+    module, name = cls.__module__ or "", cls.__qualname__
     if value is object:
         return {"t": "NativeObjectConstructor"}
     if module == "sympy.core.tests.test_sympify":

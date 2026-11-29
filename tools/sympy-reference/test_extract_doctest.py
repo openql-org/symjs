@@ -175,6 +175,24 @@ class ExtractTests(unittest.TestCase):
         system.make_confluent()
         self.assertEqual(extract.ser(system), {"t": "RewritingSystem", "group": extract.ser(G), "completed": True, "max": 32767})
         system.add_rule(a**2, b)
+        # without the recorded calls, the rules added by add_rule cannot be rebuilt
+        system.__dict__.pop("_symjs_history", None)
+        with self.assertRaisesRegex(extract.Unsupported, "add_rule"):
+            extract.ser(system)
+        extract.record_rewriting_history()
+        G = FpGroup(F, [a**2, b**3, (a*b)**4])
+        system = G._rewriting_system
+        system.add_rule(a**2, b)
+        system.set_max(15)
+        with self.assertRaises(RuntimeError):
+            system.add_rule(a**-3, b)
+        tree = extract.ser(system)
+        self.assertEqual(tree["t"], "RewritingSystem")
+        self.assertEqual([(s["method"], s["raises"]) for s in tree["steps"]],
+                         [("add_rule", False), ("set_max", False), ("add_rule", True)])
+        self.assertEqual(tree["steps"][0]["args"], [extract.ser(a**2), extract.ser(b)])
+        # a change the recorded calls do not explain leaves the system unserializable
+        system.rules[a**5] = b
         with self.assertRaisesRegex(extract.Unsupported, "add_rule"):
             extract.ser(system)
         from sympy.polys.agca.modules import ModuleOrder

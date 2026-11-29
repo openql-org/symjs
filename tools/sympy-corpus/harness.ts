@@ -2277,6 +2277,27 @@ export function deserialize(tree: Tree): unknown {
       const group = deserialize(tree['group'] as Tree);
       if (!(group instanceof sj.FpGroup)) throw new Unsupported('rewriting system group');
       const system = group.rewritingSystem;
+      if (tree['steps'] !== undefined) {
+        // the recorded add_rule, set_max and make_confluent calls, in order
+        for (const step of tree['steps'] as Tree[]) {
+          const args = (step['args'] as Tree[]).map(deserialize);
+          const call = (): unknown => {
+            switch (step['method']) {
+              case 'add_rule': return system.addRule(args[0] as sj.FreeGroupElement, args[1] as sj.FreeGroupElement, args[2] === undefined ? false : Boolean(toJs(args[2], true)));
+              case 'set_max': return system.setMax(Number(toJs(args[0], true)));
+              case 'make_confluent': return system.makeConfluent(args[0] === undefined ? false : Boolean(toJs(args[0], true)));
+              default: throw new Unsupported(`rewriting system step ${String(step['method'])}`);
+            }
+          };
+          if (!step['raises']) { call(); continue; }
+          try { call(); } catch (error) {
+            if (error instanceof sj.RewritingRulesExceeded) continue;
+            throw error;
+          }
+          throw new Unsupported('a recorded rewriting step that raised in SymPy did not raise');
+        }
+        return system;
+      }
       if (tree['completed']) system.makeConfluent();
       system.setMax(Number(tree['max']));
       return system;
@@ -2292,6 +2313,8 @@ export function deserialize(tree: Tree): unknown {
       if (tree['computedTable'] === true) module.computeMultTab();
       return typeof tree['discardBefore'] === 'number' ? module.discardBefore(tree['discardBefore']) : module;
     }
+    case 'InnerEndomorphism': return new sj.InnerEndomorphism(deserialize(tree['domain'] as Tree) as sj.NumberFieldModule, deserialize(tree['multiplier'] as Tree) as sj.NumberFieldModuleElement);
+    case 'EndomorphismRing': return new sj.EndomorphismRing(deserialize(tree['domain'] as Tree) as sj.NumberFieldModule);
     case 'ModuleElement': return sj.makeModElt(deserialize(tree['module'] as Tree) as sj.NumberFieldModule, sj.toCol((tree['col'] as string[]).map(BigInt)), BigInt(tree['denom'] as string));
     case 'PrimeIdeal':
       return new sj.PrimeIdeal(deserialize(tree['ZK'] as Tree) as sj.Submodule, BigInt(tree['p'] as string), deserialize(tree['alpha'] as Tree) as sj.PowerBasisElement, Number(tree['f']), Number(tree['e']));
@@ -3866,6 +3889,16 @@ export const ADAPTERS: Record<string, Adapter> = {
     noKw(kw);
     if (!(matrix instanceof sj.DomainMatrix)) throw new Unsupported('expected a domain matrix');
     return new JsTuple([...matrix.toSdm().toDod().values()].map(row => Math.min(...row.keys())).sort((a, b) => a - b));
+  },
+  // _DMZ(lol, typ) of test_xxm: DM(lol, ZZ).to_ddm() or .to_sdm()
+  integer_domain_matrix_rep: ([rows, typ], kw) => {
+    noKw(kw);
+    if (!(rows instanceof JsList || rows instanceof JsTuple)) throw new Unsupported('domain matrix rows');
+    const matrix = sj.DM(rows.items.map(asExprList), sj.ZZ);
+    const rep = toJs(typ, true);
+    if (rep === 'DDM') return matrix.toDdm();
+    if (rep === 'SDM') return matrix.toSdm();
+    throw new Unsupported(`domain matrix representation ${String(rep)}`);
   },
   dense_domain_matrix: ([matrix, answer], kw) => {
     noKw(kw);
@@ -7848,7 +7881,7 @@ export interface Case {
   cosetResult?: 'table' | 'index';
   identityInput?: [number | 'self', number?];
   /** Bitmap of observed final integer arguments sharing the same predicate and expected answer. */
-  integerInputs?: { start: number; bits: string };
+  integerInputs?: { start: number; bits: string; position?: number };
   /** Structural reference value for arrays too large to print densely. */
   sparseExpected?: Tree;
   memberLookup?: boolean;
@@ -10533,6 +10566,28 @@ function diophantineStateAdapter(c: Case): Adapter | undefined {
 }
 
 export function runCase(recorded: Case, observe?: (event: CaseObservation) => void): Outcome {
+  if (recorded.integerInputs?.position !== undefined) {
+    // function(...args) with each integer of the bitmap at args[position] returns the expected value
+    const { start, bits, position } = recorded.integerInputs;
+    for (const [byte, mask] of Buffer.from(bits, 'base64').entries()) {
+      for (let bit = 0; bit < 8; bit++) {
+        if (!(mask & (1 << bit))) continue;
+        const input = start + 8 * byte + bit;
+        const args = [...recorded.args ?? []];
+        args[position] = { t: 'Rational', p: String(input), q: '1', py: true };
+        const single: Case = { ...recorded, args };
+        delete single.integerInputs;
+        let event: CaseObservation | undefined;
+        const outcome = runCase(single, (e) => { event = e; });
+        if (outcome.status === 'pass') continue;
+        if (event) observe?.(event);
+        if (outcome.status === 'unsupported' || outcome.status === 'error') return { ...outcome, reason: `at ${input}: ${outcome.reason}` };
+        return { status: 'fail', got: `${outcome.got} at ${input}` };
+      }
+    }
+    observe?.({ value: recorded.expected === 'True' });
+    return { status: 'pass' };
+  }
   if (recorded.integerInputs) {
     const { start, bits } = recorded.integerInputs;
     const prefix = recorded.args?.[0];

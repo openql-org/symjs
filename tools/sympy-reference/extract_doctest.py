@@ -24,6 +24,7 @@ import re
 import doctest
 import signal
 import importlib
+import functools
 import inspect
 import json
 import math
@@ -787,6 +788,73 @@ def large_sparse_array(value):
     return isinstance(value, sympy.tensor.array.SparseNDimArray) and len(value) > MAX_RANGE_ITEMS
 
 
+def record_rewriting_history():
+    """Record the public calls that change a RewritingSystem (add_rule, set_max, make_confluent).
+
+    Each system keeps the calls made on it from outside its own methods, in order, as
+    [name, args, kwargs, raised]: the serializer replays them on a fresh system of the same group.
+    """
+    from sympy.combinatorics.rewritingsystem import RewritingSystem
+    if getattr(RewritingSystem, "_symjs_recorded", False):
+        return
+    RewritingSystem._symjs_recorded = True
+
+    def wrap(name, recorded):
+        method = getattr(RewritingSystem, name)
+
+        @functools.wraps(method)
+        def wrapper(self, *args, **kwargs):
+            depth = self.__dict__.get("_symjs_depth", 0)
+            entry = None
+            if recorded and depth == 0:
+                entry = [name, args, kwargs, None]
+                self.__dict__.setdefault("_symjs_history", []).append(entry)
+            self.__dict__["_symjs_depth"] = depth + 1
+            try:
+                return method(self, *args, **kwargs)
+            except Exception as error:
+                if entry is not None:
+                    entry[3] = type(error).__name__
+                raise
+            finally:
+                self.__dict__["_symjs_depth"] = depth
+        setattr(RewritingSystem, name, wrapper)
+
+    wrap("__init__", False)
+    for name in ("add_rule", "set_max", "make_confluent"):
+        wrap(name, True)
+    # reductions and the confluence property read the rules, but run the methods that change them
+    for name in ("reduce", "reduce_using_automaton", "construct_automaton", "_check_confluence"):
+        wrap(name, False)
+
+
+def rewriting_state(system):
+    return (system.rules, system.maxeqns, system._is_confluent, system._max_exceeded)
+
+
+def rewriting_steps(system):
+    """The recorded calls on system as replayable steps, or None when they do not rebuild its state."""
+    from sympy.combinatorics.rewritingsystem import RewritingSystem
+    history = system.__dict__.get("_symjs_history")
+    if not history:
+        return None
+    rebuilt, steps = RewritingSystem(system.group), []
+    for name, args, kwargs, raised in history:
+        if raised not in (None, "RuntimeError") or set(kwargs) - {"check"}:
+            return None
+        try:
+            getattr(rebuilt, name)(*args, **kwargs)
+        except RuntimeError:
+            if raised is None:
+                return None
+        else:
+            if raised is not None:
+                return None
+        values = [*args, *kwargs.values()]
+        steps.append({"method": name, "args": [ser(v) for v in values], "raises": raised is not None})
+    return steps if rewriting_state(rebuilt) == rewriting_state(system) else None
+
+
 # An optional, dynamically scoped encoder for the unit-test fixtures. Recursive
 # operands use the same encoder, including classes nested inside sums or tuples.
 FIXTURE_ENCODER = ContextVar("fixture_encoder", default=None)
@@ -1317,7 +1385,11 @@ def _ser(o):
             rebuilt.make_confluent()
             completed = True
         if rebuilt.rules != o.rules:
-            raise Unsupported("RewritingSystem with rules added by add_rule")
+            steps = rewriting_steps(o)
+            if steps is None:
+                raise Unsupported("RewritingSystem with rules added by add_rule")
+            # the calls on the group's fresh system, in order, rebuild the same rules
+            return {"t": "RewritingSystem", "group": ser(o.group), "steps": steps}
         return {"t": "RewritingSystem", "group": ser(o.group), "completed": completed, "max": int(o.maxeqns)}
     if isinstance(o, _FpSubgroup):
         return {"t": "FpSubgroup", "parent": ser(o.parent), "generators": [ser(g) for g in o.generators], "normal": bool(o.normal)}
@@ -1352,6 +1424,12 @@ def _ser(o):
     if isinstance(o, _ME):
         # integers as strings (they may exceed the double range)
         return {"t": "ModuleElement", "module": ser(o.module), "col": [str(c) for c in o.coeffs], "denom": str(o.denom)}
+    from sympy.polys.numberfields.modules import InnerEndomorphism as _IE, EndomorphismRing as _ER
+    if type(o) is _IE:
+        # multiplication by an element on a module (EndomorphismRing.inner_endomorphism)
+        return {"t": "InnerEndomorphism", "domain": ser(o.domain), "multiplier": ser(o.multiplier)}
+    if type(o) is _ER:
+        return {"t": "EndomorphismRing", "domain": ser(o.domain)}
     if isinstance(o, _PI):
         return {"t": "PrimeIdeal", "ZK": ser(o.ZK), "p": str(o.p), "alpha": ser(o.alpha), "f": int(o.f), "e": int(o.e)}
     if isinstance(o, _GroupHom):

@@ -176,15 +176,105 @@ def detail(module, lines, reason, text):
 RUNTIME = "python-runtime-api"
 UNSERIALIZABLE = "unserializable-input"
 detail("utilities.tests.test_lambdify", (149,), RUNTIME,
-       "lambdify of the list [ae, ae], whose results the test pairs with zip; the port's lambdify takes one scalar"
-       " expression")
+       "symjs has no lambdify of a list of expressions: the test lambdifies the list [ae, ae] and pairs its results"
+       " with zip; symjs lambdify takes one scalar expression")
 detail("utilities.tests.test_lambdify", (602, 603, 609, 610), RUNTIME,
-       "lambdify of the list [cos(x), sin(x)]; the port's lambdify takes one scalar expression")
+       "symjs has no lambdify of a list of expressions: the test lambdifies the list [cos(x), sin(x)]; symjs"
+       " lambdify takes one scalar expression")
+detail("core.tests.test_subs", (629, 630), "not-exported-api",
+       "sympy.core.basic.Basic.is_same: _aresame of Python objects (the class cos with itself, the Python int 1 with"
+       " S.One): Python type identity, which symjs values do not carry")
+detail("core.tests.test_function", (973, 978), "not-exported-api",
+       "sympy.core.basic.Basic.is_same: symjs has no isSame for matrices (nfloat(A) against a matrix of Floats);"
+       " symjs isSame compares expressions")
+detail("core.tests.test_function", (951, 956), "not-exported-api",
+       "sympy.core.basic.Basic.is_same: _aresame of a Python tuple taken from list(n.items()).pop() of a Python dict"
+       " or Dict: Python list and dict operations on the nfloat result, and a Python tuple that the corpus cannot"
+       " tell from a Tuple")
+detail("core.tests.test_function", (854,), "not-exported-api",
+       "sympy.core.basic.Basic.is_same: _aresame of vsort([(x, 1)]) of test_sort_variable, a helper over"
+       " Derivative._sort_variable_count, the SymPy-internal canonical order of derivative variables")
+detail("core.tests.test_basic", (32,), "not-exported-api",
+       "sympy.core.basic.Basic.is_same: _aresame of Basic(Tuple()) and Basic(): the corpus serializes an empty Tuple"
+       " argument and a Python tuple alike, so the replay cannot keep the difference the assertion is about")
+detail("core.tests.test_args", (576,), UNSERIALIZABLE,
+       "symjs has no Polyhedron whose faces are tuples of corner symbols (faces (w, x, y), ...); symjs Polyhedron"
+       " takes faces as lists of corner indices")
+detail("core.tests.test_args", (1935, 1940, 1945), UNSERIALIZABLE,
+       "WildDot, WildPlus and WildStar of sympy.utilities.matchpy_connector need the optional matchpy package;"
+       " symjs has no matchpy connector")
+detail("core.tests.test_args", (5020,), UNSERIALIZABLE,
+       "symjs has no CategoryClass without an object set (Class() with no arguments); symjs CategoryClass takes"
+       " the set of its objects")
+detail("core.tests.test_args", (5266,), UNSERIALIZABLE,
+       "TypeCast of sympy.printing.rust: code generation is outside the base package")
+detail("core.tests.test_expr", (2239,), UNSERIALIZABLE,
+       "ExprBuilder, a SymPy-internal builder of unevaluated expressions (sympy.core.expr) that symjs does not have")
+detail("core.tests.test_singleton", (13,), UNSERIALIZABLE,
+       "Python test class MySingleton registered in S by the Singleton metaclass: Python class machinery")
+detail("integrals.tests.test_manual", (85,), UNSERIALIZABLE,
+       "_parts_rule, a private helper of manualintegrate, returns a tuple holding a ConstantRule step object;"
+       " symjs has no manualintegrate rule objects")
+detail("integrals.tests.test_manual", (442, 607), UNSERIALIZABLE,
+       "symjs has no integral_steps and no manualintegrate rule objects (AlternativeRule, ConstantTimesRule, ...)")
+detail("plotting.tests.test_plot", (518, 521, 659), UNSERIALIZABLE,
+       "a Plot of the matplotlib backend (MatplotlibBackend, from plot(..., show=False)): symjs plotting has no"
+       " rendering backends")
+detail("plotting.tests.test_series", (198,), UNSERIALIZABLE,
+       "List2DSeries of NumPy ndarray coordinates (np.linspace): NumPy arrays as plot data")
+detail("plotting.tests.test_series", (1380, 1388), UNSERIALIZABLE,
+       "a Python callback (lambda of np.cos, np.sin) as the plotted expression of a series")
+detail("polys.numberfields.tests.test_modules", (704,), UNSERIALIZABLE,
+       "ModuleEndomorphism with a Python callback (lambda a: a ** 2) as its mapping")
+detail("printing.pretty.tests.test_pretty", (7965,), UNSERIALIZABLE,
+       "prettyForm('s', unicode='s') and its .unicode attribute, deprecated since SymPy 1.13; symjs PrettyForm"
+       " has no unicode keyword or attribute")
+detail("unify.tests.test_unify", (47,), UNSERIALIZABLE,
+       "symjs has no sympy.unify.core.unify: the membership is in the results of the test's unify, which passes"
+       " its Python predicates is_associative and is_commutative to the core unify")
+detail("plotting.tests.test_series", (1437,), "reference-assertion-failed",
+       "SymPy 1.14 gives no usable expected value: an XFAIL test whose np.allclose of two adaptive samplings fails,"
+       " because SymPy's adaptive sampling is not deterministic")
+detail("plotting.tests.test_series", (1583,), "reference-assertion-failed",
+       "SymPy 1.14 gives no usable expected value: an XFAIL test whose np.allclose of the end values of an adaptive"
+       " and a uniform sampling of abs(sqrt(x)) over a complex range fails in SymPy")
+detail("combinatorics.tests.test_partitions", (118,), "non-boolean-assertion",
+       "list(ordered([a, b], Set._infimum_key)): the truth of a non-empty Python list, with the private sort key"
+       " Set._infimum_key; the assertion verifies only that ordered() returns items")
+detail("simplify.tests.test_cse", (606,), "non-boolean-assertion",
+       "assert r, e == (...) asserts only the truth of r (the comma makes the comparison the assertion message), and"
+       " r comes from cse with the postprocess callback cse_release_variables, which symjs does not export")
+detail("strategies.tests.test_tree", (47,), "unstable-result-representation",
+       "treeapply(inc, join) == inc: identity of the Python function inc of the test returned unchanged; a"
+       " Python callable")
+RAISES = "unsupported-raises"
+detail("core.tests.test_basic", (191,), RAISES,
+       "AttributeError of x._sorted_args, a SymPy-internal attribute that only some classes define")
+detail("logic.tests.test_boolalg", (962,), RAISES,
+       "TypeError of unary plus (+t) on a Boolean: Python's operator protocol, which JS objects do not have")
+detail("utilities.tests.test_iterables", (724, 726), RAISES,
+       "RuntimeError of uniq() when the test removes items from the Python list that uniq iterates: Python list"
+       " mutation during iteration")
+detail("utilities.tests.test_lambdify", (1522,), RAISES,
+       "Python eval() of the source text produced by lambdastr with dummify=False")
+detail("parsing.tests.test_custom_latex", (43, 60), RAISES,
+       "a custom lark LaTeX grammar (LarkLaTeXParser, parse_latex_lark): the LaTeX parser is outside the base package")
+detail("utilities.tests.test_wester", (1770,), RAISES,
+       "SymPy 1.14 gives no usable expected value: the XFAIL block expects M**S.Half to succeed (assert None then"
+       " raises AssertionError), but SymPy raises ValueError for the nilpotent matrix, which has a square root"
+       " (the square of a 3x3 Jordan block)")
+detail("utilities.tests.test_lambdify", (178,), "unsupported-assertion",
+       "symjs has no lambdify backend 'sympy': the bounds are on f(Rational(1, 5)).evalf() of lambdify(x, sin(x),"
+       " 'sympy'), whose functions return SymPy expressions; symjs lambdified functions return numbers")
+detail("utilities.tests.test_lambdify", (541, 542, 545, 546), "unsupported-assertion",
+       "symjs has no lambdify of a list of expressions: the bounds are on the items of the lambdified list"
+       " [cos(x), sin(x)]; symjs lambdify takes one scalar expression")
 detail("utilities.tests.test_lambdify", (1126,), RUNTIME,
-       "lambdify over the CoordSys3D base scalars; the port's lambdify takes a flat list of symbols")
+       "symjs has no lambdify over vector base scalars: the test lambdifies over the CoordSys3D base scalars;"
+       " symjs lambdify takes a flat list of symbols")
 detail("utilities.tests.test_lambdify", (1580, 1585, 1586), RUNTIME,
-       "lambdify with the cse and dummify options over Derivative and applied-function arguments, which the port's"
-       " lambdify does not take")
+       "symjs has no lambdify options cse and dummify and no Derivative or applied-function arguments: the test"
+       " lambdifies over Derivative and applied-function arguments with these options")
 detail("utilities.tests.test_lambdify", (631, 633), RUNTIME,
        "isinstance(f(2), float): Python type introspection of the lambdified result")
 detail("utilities.tests.test_lambdify", (1198, 1199, 1200), RUNTIME,
@@ -218,7 +308,25 @@ detail("ntheory.tests.test_qs", (95,), RUNTIME,
 detail("ntheory.tests.test_residue", (109, 111), RUNTIME, "entries of a Python defaultdict filled by the test's loop")
 detail("ntheory.tests.test_residue", (203, 236), RUNTIME,
        "pow(b, n, p) == a on Python ints, combined with membership by a Python xor")
-detail("ntheory.tests.test_residue", (241,), RUNTIME, "membership of one nthroot_mod result in another")
+detail("ntheory.tests.test_residue", (241,), RUNTIME,
+       "ans2 in ans: membership of nthroot_mod(a, n, p) in nthroot_mod(a, n, p, True); both calls are measured on"
+       " their own lines, and a relation between two results of the port needs a replay of both calls")
+detail("ntheory.tests.test_residue", (39,), RUNTIME,
+       "li[0] == min(li) of li = list(_primitive_root_prime_iter(p)), a private generator of primitive roots")
+detail("ntheory.tests.test_qs", (56,), RUNTIME,
+       "a Python slice of _gen_sieve_array, a private quadratic-sieve helper that symjs does not export")
+detail("ntheory.tests.test_qs", (76,), RUNTIME,
+       "an item of smooth_relation from _trial_division_stage, a private quadratic-sieve helper that symjs does not export")
+detail("combinatorics.tests.test_permutations", (75,), RUNTIME,
+       "the truth value of the Permutation that Permutation.rmul returns: Python's default object truth, always True")
+detail("core.tests.test_relational", (60,), RUNTIME,
+       "E[1], an item of the Python list E = [a == b, a != b] of the helper rel_check: Python's structural != of two"
+       " objects")
+detail("matrices.tests.test_eigen", (107,), RUNTIME,
+       "max over the private cache _eigenvects of a Matrix, which symjs does not expose")
+detail("solvers.tests.test_solvers", (2140,), RUNTIME,
+       "a Python sum of count_ops() over the values of the dict that solve() returns, bounded by 3270: a bound on"
+       " the size of SymPy's unsimplified solution, not a value of it")
 detail("ntheory.tests.test_factor_", (444,), RUNTIME, "a Python set union of two divisors results")
 detail("polys.numberfields.tests.test_primes", (143,), RUNTIME, "d % 8 of the Python loop variable d")
 detail("sets.tests.test_sets", (388,), RUNTIME, "a set to the power of a bare Python object()")
@@ -248,7 +356,8 @@ detail("utilities.tests.test_misc", (126,), RUNTIME, "the stderr text of a Pytho
 detail("polys.tests.test_orderings", (97,), UNSERIALIZABLE,
        "ProductOrder with the Python callback projections lambda m: m[:2] and lambda m: m[2:]")
 detail("polys.tests.test_orderings", (98, 99), UNSERIALIZABLE,
-       "ProductOrder with None projections; the port's ProductOrder takes generator positions")
+       "symjs has no ProductOrder with None projections (an order applied to all generators); symjs ProductOrder"
+       " takes generator positions")
 detail("core.tests.test_args", (883, 884), UNSERIALIZABLE,
        "IndexedIntegral (sympy.sandbox.indexed_integrals): the sandbox package is not ported")
 detail("matrices.tests.test_matrices", (966,), UNSERIALIZABLE,
@@ -267,11 +376,13 @@ detail("core.tests.test_cache", (84,), UNSERIALIZABLE, "a Python bytes argument 
 detail("core.tests.test_sympify", (474,), UNSERIALIZABLE, "sympify(None) returns Python None (Python runtime value)")
 detail("printing.tests.test_tableform", (167,), UNSERIALIZABLE, "TableForm column formats given as a Python callback")
 detail("utilities.tests.test_lambdify", (1963, 1971, 1973), "optional-dependency",
-       "the test's Case helper lambdifies lists of expressions with cse options, which the port's lambdify does not take")
+       "symjs has no lambdify of a list of expressions and no cse option: the test's Case helper lambdifies lists of"
+       " expressions with cse options and compares them with numpy.allclose")
 detail("core.tests.test_numbers", (2171, 2173), "optional-dependency",
        "Float of NumPy scalars (float16, float32, float64, longdouble): the foreign scalar type is the input")
 detail("stats.tests.test_rv", (245,), "optional-dependency",
-       "E(..., numsamples=3) draws samples through SciPy; symjs does not provide stats sampling")
+       "E(..., numsamples=3) draws samples through SciPy with the sample iterator (sample_iter); symjs does not"
+       " provide stats sampling")
 detail("matrices.tests.test_normalforms", (33,), "deprecated-api",
        "a Matrix with Poly entries, deprecated since SymPy 1.9")
 

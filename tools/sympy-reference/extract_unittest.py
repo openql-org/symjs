@@ -295,6 +295,48 @@ def assignment_targets(node):
     return target_names(node.targets[0]) if len(node.targets) == 1 else None
 
 
+COORDINATE_BOUNDS = ("computed-coordinate-bounds: bounds on the coordinates of a random_point() draw; the port draws "
+                     "its own point, so only a property replay (draw in the port, then check the bounds) would verify it")
+
+# Identity checks on an attribute or method of a serialized object, by the measured name.
+IDENTITY_OF_STATE = {
+    ".module": "identity of an element's module with the module the test built: the case reads .module from the "
+               "serialized element, which holds that module by construction; only the producing calls (F.convert, "
+               "M.convert, C(0).unify) replayed with the identity taken against their own operands would verify it",
+    ".parent": "identity of an element's parent with the extension the test built: the case reads parent() from the "
+               "serialized element, which holds that extension by construction; only A.generator replayed with the "
+               "identity taken against A would verify it",
+    ".alias": "identity of an algebraic number's alias with the field's alias: the case reads .alias from the serialized "
+              "number, which holds it by construction; only to_alg_num replayed with the identity taken against the "
+              "field's alias would verify it",
+    ".to_DM": "M.to_DM() is not M._rep: identity against the private representation _rep of a Matrix, which symjs "
+              "does not expose",
+}
+
+# Pseudoprime tests whose comprehension sweeps over native integers are recorded as bitmaps.
+SWEPT_PREDICATES = {"mr", "is_lucas_prp", "is_strong_lucas_prp", "is_extra_strong_lucas_prp"}
+
+
+# Statements of a raises() block that no public call expresses, by their form.
+RAISING_STATEMENTS = {
+    "assignment:Subscript": "assignment:Subscript: Python item assignment (target[key] = value) expected to raise; the "
+                            "Python __setitem__ protocol, which symjs objects do not have",
+    "assignment:Attribute": "assignment:Attribute: Python attribute assignment (obj.attr = value) expected to raise; "
+                            "Python's attribute protocol on an immutable SymPy object",
+    "ClassDef": "ClassDef: a Python class definition expected to raise at class creation; the Python class protocol "
+                "of the test's own Function subclass",
+    "ImportFrom": "ImportFrom: a Python import expected to raise ImportError; Python's import machinery",
+}
+
+
+def literal_operand(node):
+    try:
+        ast.literal_eval(node)
+    except ValueError:
+        return False
+    return True
+
+
 def slice_call(node):
     """slice(lower, upper, step) for the ast.Slice of a subscript."""
     parts = [part if part is not None else ast.Constant(None) for part in (node.lower, node.upper, node.step)]
@@ -795,6 +837,12 @@ class Instrument(ast.NodeTransformer):
         if form is None:
             return None
         kind, comp, operand = form
+        if (kind == "map" and isinstance(operand, ast.List) and not operand.elts and len(comp.generators) == 1
+                and not comp.generators[0].ifs and not comp.generators[0].is_async and isinstance(comp.generators[0].iter, ast.Call)):
+            # [f(i) for i in g(x)] == [] holds exactly when g(x) has no items: list(g(x)) == []
+            node.test = ast.copy_location(ast.Compare(ast.Call(ast.Name("list", ast.Load()), [comp.generators[0].iter], []),
+                                                      [ast.Eq()], [operand]), node.test)
+            return None
         checked = comp.generators[-1].ifs if kind == "filter" else [comp.elt]
         if (kind == "map" and comprehension_projection(comp) is not None
                 or not any(isinstance(n, (ast.Call, ast.Attribute, ast.Subscript, ast.BinOp, ast.UnaryOp, ast.Compare, ast.BoolOp))
@@ -860,6 +908,9 @@ class Instrument(ast.NodeTransformer):
 
     def visit_Assert(self, node):
         test = node.test
+        if raises_call(test) and not test.keywords:
+            # assert raises(E, f): raises returns its truthy exception info, so the assertion is the raises check
+            return self.visit(ast.copy_location(ast.Expr(test), node))
         group = runtime_groups().get((self.module, node.lineno))
         if group in OUT_OF_SCOPE:
             site = self.site(node)
@@ -967,6 +1018,16 @@ class Instrument(ast.NodeTransformer):
                                  for n in ast.walk(operand)))
             if not tolerance and not isinstance(test.ops[0], (ast.In, ast.NotIn)):
                 return self.chain(node)
+            middle = test.comparators[0]
+            value, ref = (middle.left, middle.right) if isinstance(middle, ast.BinOp) and isinstance(middle.op, ast.Sub) else (middle, ast.Constant(0))
+            if (tolerance and len(test.ops) == 2 and all(isinstance(o, ast.Lt) for o in test.ops)
+                    and isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and not value.keywords
+                    and not any(isinstance(a, ast.Starred) for a in value.args)
+                    and not any(isinstance(n, ast.Call) for n in ast.walk(ref))):
+                # -prec < f(a) - ref < prec of a lambdified f is abs(f(a) - ref) < prec
+                node.test = call_hook("lambdified_check", self.site(node), value.func, ast.Constant(value.func.id),
+                                      ast.Tuple(value.args, ast.Load()), ref, test.comparators[1])
+                return node
         site = self.site(node)
         row = self.review.get(node.lineno)
         if row and row[2] and row[0].startswith("Matplotlib guard on"):
@@ -1026,6 +1087,13 @@ class Instrument(ast.NodeTransformer):
             return node
         # The prime tests compare exhaustive sweeps of native integers. Keep every
         # observed input while sharing the invariant operands and source metadata.
+        if (op in ("truthy", "falsy") and isinstance(lhs, ast.Call) and isinstance(lhs.func, ast.Name)
+                and lhs.func.id in SWEPT_PREDICATES and not lhs.keywords
+                and len(items := [i for i, a in enumerate(lhs.args) if isinstance(a, ast.Name) and a.id.startswith("@item")]) == 1
+                and all(i in items or literal_operand(a) for i, a in enumerate(lhs.args))):
+            # pseudoprime tests of each item of a comprehension over native integers: mr(n, [2]) for n in ...
+            node.test = call_hook("swept_predicate", site, ast.Constant(op == "truthy"), lhs.func, ast.Constant(items[0]), *lhs.args)
+            return node
         reversed_membership = (op == "==" and isinstance(lhs, ast.Compare)
                                and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In))
         predicate, expected = (rhs, lhs) if reversed_membership else (lhs, rhs)
@@ -1175,6 +1243,7 @@ class Instrument(ast.NodeTransformer):
             form = type(statement).__name__ if statement is not None else "multiple-statements"
             if isinstance(statement, ast.Assign):
                 form = "assignment:" + type(statement.targets[0]).__name__
+            form = RAISING_STATEMENTS.get(form, form)
             omitted = call_hook("omit", site, ast.Constant("unsupported-raises"), ast.Constant(form))
             return [ast.copy_location(ast.Expr(omitted), node), node]
         return self.generic_visit(node)
@@ -1434,13 +1503,13 @@ HELPER_OMISSIONS = {
     "sympy.printing.pretty.tests.test_pretty.pretty":
         "a Python TypeError for a keyword argument that the test's own helper does not accept",
     "sympy.unify.tests.test_unify.unify":
-        "sympy.unify.core.unify with the test's Python predicates is_associative and is_commutative; symjs exports Compound and Variable but not the core unify",
+        "symjs has no sympy.unify.core.unify: the test's unify passes its Python predicates is_associative and is_commutative to it; symjs exports Compound and Variable but not the core unify",
     "sympy.unify.tests.test_unify.is_commutative":
-        "a Python predicate of the test on unify Compound terms, passed to sympy.unify.core.unify",
+        "a Python predicate defined by the test (isinstance of Compound and the op name in ('CAdd', 'CMul')), not a SymPy function; Python code of the test",
     "sympy.integrals.tests.test_integrals.NS":
         "evalf(quad='osc'), the oscillatory quadrature of mpmath, has no symjs counterpart",
     "sympy.solvers.tests.test_solveset.dumeq":
-        "dumeq(*eq) of operands unpacked from a Python tuple of the test, not a measured call",
+        "dumeq(*eq) of operands unpacked from a Python list of the test, built by replace() with Python lambda callbacks (Floats rationalized by limit_denominator), not a measured call",
     "sympy.ntheory.tests.test_factor_.fac_multiplicity":
         "a pure-Python integer helper of the test that computes the expected value",
 }
@@ -1864,6 +1933,7 @@ REPLAY_CALLS = {
     "sympy.polys.matrices.tests.test_rref._pivots": "rref_pivots",
     "sympy.polys.matrices.tests.test_rref._to_DM": "dense_domain_matrix",
     "sympy.polys.matrices.tests.test_nullspace._to_DM": "dense_domain_matrix",
+    "sympy.polys.matrices.tests.test_xxm._DMZ": "integer_domain_matrix_rep",
     "sympy.integrals.tests.test_heurisch.test_pmint_rat.<locals>.drop_const": "drop_const",
     "sympy.integrals.tests.test_transforms.test_fourier_transform.<locals>.simp": "simplify_fourier_transform",
     "sympy.matrices.expressions.tests.test_indexing.test_matrix_expression_to_indices.<locals>.replace_dummies": "replace_named_dummies",
@@ -2020,6 +2090,9 @@ def replay_name(function, detail, args, kwargs):
             any(not isinstance(v, sympy.Basic) or isinstance(v, sympy.Tuple)
                 for a in args for v in sympy.preorder_traversal(a))):
         return None
+    if name == "integer_domain_matrix_rep" and (len(args) != 2 or kwargs or args[1] not in ("DDM", "SDM")):
+        # _DMZ(lol, typ) is DM(lol, ZZ).to_ddm() or .to_sdm(); DFM needs python-flint
+        return None
     if name == "dense_domain_matrix":
         from sympy.polys.matrices import DomainMatrix
         from sympy.polys.matrices.ddm import DDM
@@ -2167,6 +2240,7 @@ class Capture:
         self.identity_inputs = {}
         self.transaction_start = 0
         self.integer_inputs = {}
+        self.integer_templates = {}
         self.expanded = set()
         self.in_place_calls = {}
         self.iterator_positions = {}
@@ -2189,34 +2263,34 @@ class Capture:
         supported = [extract.ser(v) for v in ("math", "cmath", ["cmath", "math"], "mpmath", "numpy", ["numpy"])]
         params, expression = record["args"][:2] if len(record["args"]) >= 2 else (None, None)
         if options or len(record["args"]) not in (2, 3):
-            return {"reason": "not-exported-api", "detail": origin + ": lambdify options " + ", ".join(sorted(options)) + " are not in the port"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify options " + ", ".join(sorted(options))}
         if modules is not None and modules not in supported:
-            return {"reason": "not-exported-api", "detail": origin + ": lambdify backend " + lambdify_backend(modules) + " is not in the port"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify backend " + lambdify_backend(modules)}
         names = params["items"] if params.get("t") == "Tuple" else [params]
         if any(p.get("t") not in ("Symbol", "Dummy") for p in names):
-            return {"reason": "not-exported-api", "detail": origin + ": lambdify arguments other than a flat list of symbols (nested lists, strings, "
-                    "applied functions or indexed objects) are not in the port"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify arguments other than a flat list of symbols "
+                    "(nested lists, strings, applied functions or indexed objects)"}
         if expression.get("t") in ("Tuple", "Matrix", "Dict", "Str", "BooleanAtom"):
-            return {"reason": "not-exported-api", "detail": origin + ": lambdified " + expression["t"] + " result; the port's lambdify "
-                    "returns one number, other results are not in the port"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified " + expression["t"] + " result; symjs "
+                    "lambdify returns one number"}
         if kwargs or any(type(a) not in (int, float, complex) for a in args):
-            return {"reason": "not-exported-api", "detail": origin + ": call with symbolic or non-numeric arguments; the port's lambdified "
-                    "functions take numbers, other arguments are not in the port"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified call with symbolic or non-numeric "
+                    "arguments; symjs lambdified functions take numbers"}
         if len(args) == len(names):
             try:
                 value = function(*args)
             except Exception:
                 value = None
             if isinstance(value, bool) or not isinstance(value, numbers.Number) and type(value).__module__ != "mpmath.ctx_mp_python":
-                return {"reason": "not-exported-api", "detail": origin + ": lambdified result other than a number (symbolic or boolean); "
-                        "the port's lambdify returns one number, other results are not in the port"}
+                return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdified result other than a number (symbolic "
+                        "or boolean); symjs lambdify returns one number"}
         live = inputs[1] if len(inputs) > 1 else None
         if modules == extract.ser("mpmath") and mpmath.mp.prec != 53:
-            return {"reason": "not-exported-api", "detail": origin + ": mpmath evaluation at mp.dps " + str(mpmath.mp.dps)
-                    + "; the port's lambdified functions evaluate in double precision"}
+            return {"reason": "not-exported-api", "detail": origin + ": symjs has no lambdify evaluation at mpmath precision mp.dps "
+                    + str(mpmath.mp.dps) + "; symjs lambdified functions evaluate in double precision"}
         if isinstance(live, sympy.Basic) and any(getattr(type(f), "_imp_", None) for f in live.atoms(sympy.core.function.AppliedUndef)):
             return {"reason": "not-exported-api", "detail": origin + ": implemented function requires its Python callback"}
-        return {**copy.deepcopy(record), "fn": "lambdify_call", "args": copy.deepcopy([params, expression]) + [extract.ser(tuple(args))], "kwargs": {}}
+        return {**copy.deepcopy(record), "fn": "lambdify_call", "args": copy.deepcopy([params, expression]) + json_numbers([extract.ser(tuple(args))]), "kwargs": {}}
 
     def lambdified_check(self, site, function, label, args, reference, tolerance):
         value = function(*args)
@@ -2229,9 +2303,15 @@ class Capture:
         else:
             modules = record["args"][2] if len(record["args"]) == 3 else record["kwargs"].get("modules")
             supported = [extract.ser(v) for v in ("math", "cmath", ["cmath", "math"])]
-            if (len(record["args"]) not in (2, 3) or set(record["kwargs"]) - {"modules"}
-                    or modules is not None and modules not in supported):
-                self.omit(site, "python-runtime-api", "unported lambdify backend or options")
+            options = sorted(set(record["kwargs"]) - {"modules"})
+            if modules == extract.ser("mpmath") and mpmath.mp.prec != 53 and not options:
+                self.omit(site, "not-exported-api", "sympy.utilities.lambdify.lambdify: symjs has no lambdify evaluation at "
+                          "mpmath precision mp.dps " + str(mpmath.mp.dps) + "; symjs lambdified functions evaluate in double precision")
+            elif len(record["args"]) not in (2, 3) or options or modules is not None and modules not in supported:
+                missing = (["options " + ", ".join(options)] if options else []) + (
+                    ["backend " + lambdify_backend(modules)] if modules is not None and modules not in supported else [])
+                self.omit(site, "not-exported-api", "sympy.utilities.lambdify.lambdify: symjs has no lambdify "
+                          + (" and ".join(missing) or "call form with these arguments") + " for this numerical check")
             else:
                 values = [[x.real, x.imag] if isinstance(x, complex) else float(x) for x in args]
                 self.finish(site, {**record, "fn": "lambdify_at", "lambdified": {
@@ -2410,15 +2490,44 @@ class Capture:
             self.omit(site, "unsupported-assertion", "non-native integer predicate")
         return result
 
+    def swept_predicate(self, site, expected, function, position, *args):
+        """function(*args) is expected (True or False) for the native integer at args[position]."""
+        actual = function(*args)
+        value = args[position]
+        if bool(actual) != expected:
+            self.omit(site, "reference-assertion-failed")
+        elif type(actual) is not bool or type(value) is not int or not 0 <= value < 2**53:
+            self.omit(site, "unsupported-assertion", "non-native integer predicate")
+        else:
+            others = tuple(a for i, a in enumerate(args) if i != position)
+            block, offset = divmod(value, 65536)
+            key = (site, function, repr(others), position, expected, block)
+            self.integer_templates[key] = others
+            bits = self.integer_inputs.setdefault(key, bytearray())
+            byte, bit = divmod(offset, 8)
+            if byte >= len(bits):
+                bits.extend(bytes(byte + 1 - len(bits)))
+            if bits[byte] & (1 << bit):
+                self.omit(site, "duplicate")
+            bits[byte] |= 1 << bit
+        return bool(actual) == expected
+
     def finish_integer_inputs(self):
-        for (site, function, prefix, expected, block), bits in self.integer_inputs.items():
+        for key, bits in self.integer_inputs.items():
             first = next(i * 8 + (v & -v).bit_length() - 1 for i, v in enumerate(bits) if v)
-            start = block * 65536
-            args = (*prefix, start + first)
+            if len(key) == 5:
+                site, function, prefix, expected, block = key
+                start = block * 65536
+                args, sweep = (*prefix, start + first), {}
+            else:
+                site, function, _, position, expected, block = key
+                start, others = block * 65536, list(self.integer_templates[key])
+                args, sweep = tuple([*others[:position], start + first, *others[position:]]), {"position": position}
             record = self.snapshot(site, function.__name__, None, args, {}, function=function)
             self.finish(site, record, "==", expected, integerInputs={
-                "start": start, "bits": base64.b64encode(bits).decode("ascii")})
+                "start": start, "bits": base64.b64encode(bits).decode("ascii"), **sweep})
         self.integer_inputs.clear()
+        self.integer_templates.clear()
 
     def metadata(self, site):
         return {"module": self.module, "category": self.category, "test": self.test,
@@ -2495,7 +2604,7 @@ class Capture:
                     return {"reason": "optional-dependency", "detail": "external numeric backend repetition"}
                 for record, _, previous, _ in self.bindings.values():
                     if previous() is function and record.get("fn") == "scalar_lambdify_call":
-                        return {**record, "args": record["args"] + [extract.ser(v) for v in args]}
+                        return {**record, "args": record["args"] + json_numbers([extract.ser(v) for v in args])}
             if groups:
                 token = extract.FIXTURE_ENCODER.set(fixture_tree)
                 if name == "sympify" and len(args) == 1 and fixture_tree(args[0], extract.ser):
@@ -2510,6 +2619,10 @@ class Capture:
             if groups and any(group.endswith("OnlyMatrix") for group in groups):
                 if isinstance(function, type) and matrix_operand(function) is sympy.Matrix:
                     function, name = sympy.Matrix, "MutableDenseMatrix"
+                if (name == ".replace" and matrix_operand(receiver) is not receiver
+                        and (len(args) > 2 and args[2] or kwargs.get("map"))):
+                    raise extract.Unsupported("Python test class " + type(receiver).__qualname__ + ": its replace with map=True"
+                                              " maps each entry to a (value, mapping) pair, unlike Matrix.replace")
                 receiver, args = matrix_operand(receiver), matrix_operand(args)
             if groups and (witness := public_call(name, receiver, args, kwargs, function)) is not None:
                 name, receiver, args, kwargs = witness
@@ -3099,7 +3212,7 @@ class Capture:
         if names and len(args) == 1 and all(isinstance(x, (int, float, sympy.Number, PythonMPQ)) for x in (receiver, args[0])):
             if any(name in self.bindings and self.bindings[name][0].get("fn") == ".random_point"
                    for name in self.sites[site]["coordinate_owners"]):
-                self.pending[site] = {"reason": "unsupported-assertion", "detail": "computed-coordinate-bounds"}
+                self.pending[site] = {"reason": "unsupported-assertion", "detail": COORDINATE_BOUNDS}
                 return function(*args)
             for index, label in enumerate(names):
                 if label is None:
@@ -3842,10 +3955,20 @@ class Capture:
             self.finish(site, record, "==" if op == "is" else "!=", rhs)
         elif op == "is not" and record["fn"] == ".func" and isinstance(rhs, sympy.FunctionClass) and rhs.__name__ in extract.PUBLIC:
             self.finish(site, record, op, rhs)
-        elif (op == "is not" and isinstance(projected, sympy.Basic)
+        elif (op == "is not" and (isinstance(projected, sympy.Basic) or type(projected) is int)
               and any(rhs is atom for atom in (sympy.S.Zero, sympy.S.One, sympy.nan, sympy.true, sympy.false,
                                                sympy.S.EmptySet, sympy.S.IdentityFunction))):
+            # count_ops(x) is not S.Zero: a native integer result is not the singleton either
             self.finish(site, record, op, rhs, singleton=type(rhs).__name__)
+        elif op == "is" and not identity and isinstance(rhs, sympy.Function) and isinstance(projected, sympy.Basic):
+            # harmonic(oo, 1 + ip) is zeta(1 + ip): SymPy's cache makes applied functions of equal
+            # arguments the same object, so the identity is their equality
+            self.finish(site, record, "==", rhs)
+        elif (op in ("is", "is not") and record.get("fn") in IDENTITY_OF_STATE
+              and not any(rhs is v for v in (True, False, None))):
+            # m.module is F, i.parent() is A, M.to_DM() is not M._rep: the identity of a parent or
+            # internal object with one the test built is decided by how the objects were produced
+            self.omit(site, "unsupported-assertion", IDENTITY_OF_STATE[record["fn"]])
         elif op == "is" and type(rhs) is float and math.isinf(rhs) and type(projected) is float:
             # degree(0) is ninf: the module's -inf float, a number that has no identity of its own in JS
             self.finish(site, record, "==", rhs)
@@ -3871,8 +3994,13 @@ class Capture:
             self.events[start:] = [event for event in self.events[start:] if event[0] not in inner]
             self.omit(site, reason, detail)
 
+        def swept():
+            # every item so far went into an integer bitmap (swept_predicate), which grows by one bit per item
+            return (all(event[0] not in inner for event in self.events[start:])
+                    and any(key[0] in inner for key in self.integer_inputs))
+
         for item in items:
-            if count == MAX_COMPREHENSION_ITEMS:
+            if count == MAX_COMPREHENSION_ITEMS and not swept():
                 withdraw("unsupported-assertion", f"comprehension over more than {MAX_COMPREHENSION_ITEMS} items")
                 return
             if kind == "map" and count == len(expected):
@@ -3881,7 +4009,9 @@ class Capture:
             yield count, item
             count += 1
         if not count:
-            self.omit(site, "unsupported-assertion", "comprehension over no items")
+            self.omit(site, "unsupported-assertion", "comprehension over no items" + (
+                ": all() of an empty iterable holds for any element check, so the assertion verifies only that"
+                " producing the items does not raise" if kind in ("all", "none") else ""))
         elif kind == "map" and count != len(expected):
             withdraw("reference-assertion-failed")
 
@@ -4040,6 +4170,7 @@ def sampling_patches(capture):
 
 def execute_source(source, module, category, filename, timeout=extract.ALARM_SECONDS, *, tests=None, selected_tests=None):
     original = ast.parse(source, filename)
+    extract.record_rewriting_history()
     functions = {n.name: n for n in original.body if isinstance(n, ast.FunctionDef)}
     optional = OPTIONAL - ALLOWED_OPTIONAL.get(category, set())
     aliases = optional_aliases(original, optional)
@@ -4278,6 +4409,8 @@ def execute_source(source, module, category, filename, timeout=extract.ALARM_SEC
         elif event["test"] in originally_optional and (not review or review[1] != "optional-dependency"):
             event = {k: event[k] for k in ("module", "category", "test", "line", "src", "count") if k in event}
             event.update(reason="optional-dependency")
+            if (precise := DETAILS.get((module, event["line"]))) and precise[0] == "optional-dependency":
+                event["detail"] = precise[1]
         elif review and event.get("exclusion"):
             event = {k: event[k] for k in ("module", "category", "test", "line", "src")} | {
                 "reason": "unserializable-input", "detail": event["exclusion"]}
