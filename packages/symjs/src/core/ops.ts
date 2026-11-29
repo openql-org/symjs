@@ -1069,7 +1069,7 @@ export function pow(bx: ExprLike, ex: ExprLike): Expr {
 /** A term oo, -oo or a product with oo (oo*I). */
 /** A term built from an infinity or an infinite symbol (the cheap test before asking is_infinite). */
 const mayBeInfinite = (t: Expr): boolean =>
-  t instanceof Special || t instanceof Sym && t.assumptions0.get('infinite') === true || t instanceof Mul && t.args.some(mayBeInfinite);
+  t instanceof Special || t instanceof Sym && (t.assumptions.infinite === true || t.assumptions.finite === false) || t instanceof Mul && t.args.some(mayBeInfinite);
 const hasInfinity = (t: Expr): boolean => t instanceof Special || (t instanceof Mul && t.args.includes(S.Infinity));
 
 /**
