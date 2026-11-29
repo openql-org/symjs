@@ -4847,6 +4847,19 @@ export const ADAPTERS: Record<string, Adapter> = {
     const hint = (v: unknown): unknown => v instanceof FnClass ? v.name : v instanceof JsTuple || v instanceof JsList ? v.items.map(hint) : toJs(v, true);
     return sj.trigsimpGroebner(asExpr(args[0]), Object.fromEntries(Object.entries(kw).map(([k, v]) => [camel(k), hint(v)])));
   },
+  // SymPy keeps a Float's binary precision in _prec and its mpmath value (sign, man, exp, bc) in _mpf_
+  '._prec': (args, kw, self) => {
+    noKw(kw);
+    if (args.length || !(self instanceof sj.Float)) throw new Unsupported('Float precision receiver');
+    return self.prec;
+  },
+  '._mpf_': (args, kw, self) => {
+    noKw(kw);
+    if (args.length || !(self instanceof sj.Float)) throw new Unsupported('Float value receiver');
+    const { man, exp } = self.mpf;
+    const magnitude = man < 0n ? -man : man;
+    return new JsTuple([man < 0n ? 1 : 0, magnitude, exp, magnitude === 0n ? 0 : magnitude.toString(2).length]);
+  },
   '.limits': (_args, kw, self) => {
     noKw(kw);
     const limits = (e: unknown): readonly (readonly Expr[])[] => e instanceof sj.Concrete ? e.limits : e instanceof Integral ? [...(e.integrand instanceof Integral ? limits(e.integrand) : []), e.args.slice(1)] : [];
