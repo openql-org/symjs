@@ -2715,7 +2715,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(invertEquation(new Add([rational(-3), new Pow(E, new Pow(x, rational(-1)))]), [x], { integerPower: false }), 't')).toBe('(1/log(3), x)');
   });
-  it.fails("test__invert:1462", () => {
+  it("test__invert:1462", () => {
     const [x, a] = symbols('x a');
     expect(sympyStr(invertEquation(new Add([rational(-3), new Pow(E, new Add([new Pow(x, rational(-1)), new Mul([a, new Pow(x, rational(-1))])]))]), [x], { integerPower: false }), 't')).toBe('((a + 1)/log(3), x)');
   });
