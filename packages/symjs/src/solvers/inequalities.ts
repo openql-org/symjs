@@ -13,10 +13,16 @@ import type { Expr, ExprLike, FnName, RelOp } from '../core/nodes';
 import { Sym } from '../core/nodes';
 import { Add, BoolAtom, Constant, Dummy, ExtensionExpr, Fn, Mul, Piecewise, Pow, Rational, Rel, S, Special, impl } from '../core/nodes';
 import { at, cast, defined, expectType, first } from '../core/guard';
-import { isNegative, isNonNegative, isNonZero, isPositive, isReal, isZero } from '../core/assumptions';
+import { isIntegerQ, isNegative, isNonNegative, isNonZero, isPositive, isReal, isZero } from '../core/assumptions';
 import { add, couldExtractMinusSign, mul, pow, sympify } from '../core/ops';
 import { isReal as realFact } from '../core/public';
-import { asNumerDenom, asRealImag, coeff } from '../core/methods';
+import { asIndependent, asNumerDenom, asRealImag, coeff } from '../core/methods';
+import { LambdaNode } from '../core/lambda';
+import { gcd } from '../core/numbers';
+import { Mod } from '../functions/mod';
+import { divisors, factorint } from '../ntheory/factor';
+import { invert, powmod } from '../ntheory/intutil';
+import { discreteLog, nthrootMod } from '../ntheory/residue';
 import { expand_log, expandMul } from '../simplify/expand';
 import { factorTerms, signsimp } from '../simplify/exprtools';
 import { BoolOp, and, not as notB, or as orB } from '../core/boolalg';
@@ -34,14 +40,17 @@ import { trigsimp } from '../simplify/trigsimp';
 import { polyCoefficients } from '../polys/poly';
 import { cancel, fraction } from '../simplify/rational';
 import { simplify } from '../simplify/simplify';
-import { igcdex, integerLog, limitDenominator, rationalFromFloat } from '../core/numberutils';
+import { integerLog, limitDenominator, rationalFromFloat } from '../core/numberutils';
 import { checksol, denoms, polynomialInGenerator, solve } from './solve';
 import { compareKeys, sortKey } from '../printing/sortkey';
 import {
   SetExpr,
   SetOp,
   ConditionSet,
+  ImageSet,
+  conditionSet as conditionSetOf,
   imageSet,
+  Naturals0,
   Integers,
   Complexes,
   EmptySet,
@@ -881,8 +890,7 @@ function solvesetUnchecked(f: Expr, symbol: ExprLike | undefined, domain: SetExp
       const absolute = invertAbsolute(g, x, domain);
       if (absolute !== undefined) return absolute;
     }
-    const modular = solveModular(g, x, domain);
-    if (modular !== undefined) return modular;
+    if (isModular(g, x) && isSubset(domain, Integers) === true) return solveModular(g, x, domain);
     if (domain instanceof Interval) {
       const preimage = boundedCosinePreimage(g, x, domain);
       if (preimage !== undefined) return preimage;
@@ -917,31 +925,116 @@ function solvesetUnchecked(f: Expr, symbol: ExprLike | undefined, domain: SetExp
   return algebraic ?? new ConditionSet(x, Eq(g, 0), domain);
 }
 
-/** Solve an affine integer congruence with a constant modulus and residue. */
-function solveModular(g: Expr, x: Sym, domain: SetExpr): SetExpr | undefined {
-  if (domain !== Integers && !(domain instanceof Range)) return undefined;
-  const terms = g instanceof Add ? g.args : [g];
-  const dependent = terms.filter((t) => t.has(x));
-  if (dependent.length !== 1) return undefined;
-  const term = first(dependent);
-  const factors = term instanceof Mul ? term.args : [term];
-  const modulusTerm = factors.find((a) => a instanceof ExtensionExpr && a.name === 'Mod' && a.has(x));
-  if (!modulusTerm || factors.filter((a) => a.has(x)).length !== 1) return undefined;
-  const [argument, modulus] = [first(modulusTerm.args), at(modulusTerm.args, 1)];
-  if (!(modulus instanceof Rational) || !modulus.isInteger || modulus.isZero) return undefined;
-  const residue = mul(-1, add(...terms.filter((t) => t !== term)), pow(mul(...factors.filter((a) => a !== modulusTerm)), -1));
-  const p = Poly.from(argument, [x]);
-  const [a, b] = [p.LC(), p.TC()];
-  if (p.degree() !== 1 || !(a instanceof Rational) || !a.isInteger || !(b instanceof Rational) || !b.isInteger) return undefined;
-  if (!(residue instanceof Rational)) return residue.freeSymbols().size === 0 && isReal(residue) === false ? EmptySet : undefined;
-  if (!residue.isInteger || (modulus.p > 0n ? residue.p < 0n || residue.p >= modulus.p : residue.p > 0n || residue.p <= modulus.p)) return EmptySet;
-  const [inverse, , gcd] = igcdex(a.p, modulus.p);
-  const target = residue.p - b.p;
-  if (target % gcd !== 0n) return EmptySet;
-  const step = (modulus.p < 0n ? -modulus.p : modulus.p) / gcd;
-  const solution = inverse * (target / gcd) % step;
+const isModTerm = (e: Expr): e is ExtensionExpr => e instanceof ExtensionExpr && e.name === 'Mod';
+const modTerms = (f: Expr): Expr[] => {
+  const found = new Map<string, Expr>();
+  some(f, (e) => {
+    if (isModTerm(e)) found.set(e.key, e);
+    return false;
+  });
+  return [...found.values()];
+};
+/** SymPy `_term_factors`: the factors of every term of the expression. */
+const termFactors = (f: Expr): Expr[] => (f instanceof Add ? f.args : [f]).flatMap((t) => t instanceof Mul ? t.args : [t]);
+const integerValue = (e: Expr): bigint | undefined => e instanceof Rational && e.isInteger ? e.p : undefined;
+
+/** SymPy `_is_modular`: f is A - Mod(B, C) with B depending on the symbol and an integer C. */
+function isModular(f: Expr, symbol: Sym): boolean {
+  const terms = modTerms(f);
+  if (terms.length !== 1) return false;
+  const [b, c] = at(terms, 0).args;
+  return defined(b, 'Mod argument').has(symbol) && isIntegerQ(defined(c, 'Mod modulus')) === true && termFactors(f).some(isModTerm);
+}
+
+/** Euler's totient of a positive integer. */
+function totientOf(m: bigint): bigint {
+  let phi = 1n;
+  for (const [p, e] of factorint(m)) phi *= (p - 1n) * p ** (e - 1n);
+  return phi;
+}
+
+/** SymPy `_invert_modular`: Mod(a, m) = rhs reduced to a simpler expression of the symbol and its set of values. */
+function invertModular(modterm: Expr, rhs: Expr, n: Dummy, symbol: Sym): [Expr, Expr | SetExpr] {
+  const [a, m] = [at(modterm.args, 0), at(modterm.args, 1)];
+  if (isIntegerQ(rhs) === false) return [symbol, EmptySet];
+  if (isReal(rhs) === false || termFactors(a).some((term) => isReal(term) === false)) return [modterm, rhs];
+  const r = integerValue(rhs), mm = integerValue(m);
+  if (r === undefined || mm === undefined) return [modterm, rhs];
+  const absolute = (v: bigint): bigint => v < 0n ? -v : v;
+  // Mod(a, m) lies in [0, m) for m > 0 and in (m, 0] for m < 0
+  if (absolute(r) >= absolute(mm) || (mm > 0n ? r < 0n : r > 0n)) return [symbol, EmptySet];
+  if (a.equals(symbol)) return [symbol, ImageSet.of(new LambdaNode([n, add(mul(m, n), rhs)]), Integers)];
+  if (a instanceof Add) {
+    const [g, h] = asIndependent(a, symbol);
+    if (!g.equals(S.Zero)) return invertModular(Mod(h, m), Mod(add(rhs, mul(-1, Mod(g, m))), m), n, symbol);
+  }
+  if (a instanceof Mul) {
+    const [g, h] = asIndependent(a, symbol);
+    if (!g.equals(S.One)) {
+      const gv = integerValue(g);
+      if (gv === undefined) return [modterm, rhs];
+      // g*h = r (mod m) holds when d = gcd(g, m) divides r and (g/d)*h = r/d (mod m/d)
+      const d = gcd(gv, mm);
+      if (r % d !== 0n) return [symbol, EmptySet];
+      const reduced = Rational.of(mm / d);
+      return invertModular(Mod(h, reduced), Mod(mul(Rational.of(r / d), Rational.of(invert(gv / d, mm / d))), reduced), n, symbol);
+    }
+  }
+  if (a instanceof Pow) {
+    const { base, exp: expo } = a;
+    if (expo.has(symbol) && !base.has(symbol)) {
+      const b = integerValue(base);
+      if (b === undefined) return [modterm, rhs];
+      const mdiv = mm / gcd(mm, r);
+      let remainder: bigint;
+      try {
+        remainder = discreteLog(mdiv, r, b);
+      } catch {
+        return [modterm, rhs];
+      }
+      let period = totientOf(mm);
+      const reduced = mm / gcd(mm, b);
+      for (const p of divisors(period)) {
+        if (powmod(b, p, reduced) === 1n % reduced) {
+          period = p;
+          break;
+        }
+      }
+      return [expo, ImageSet.of(new LambdaNode([n, add(mul(Rational.of(period), n), Rational.of(remainder))]), Naturals0)];
+    }
+    if (base.has(symbol) && !expo.has(symbol)) {
+      const e = integerValue(expo);
+      if (e === undefined || e < 1n || mm < 1n) return [modterm, rhs];
+      const remainders = nthrootMod(r, e, mm, true);
+      if (remainders.length === 0) return [symbol, EmptySet];
+      return [base, union(...remainders.map((rem) => ImageSet.of(new LambdaNode([n, add(mul(m, n), Rational.of(rem))]), Integers)))];
+    }
+  }
+  return [modterm, rhs];
+}
+
+/** SymPy `_solve_modular`: the integer solutions of A - Mod(B, C) = 0 with A free of the symbol. */
+function solveModular(f: Expr, symbol: Sym, domain: SetExpr): SetExpr {
+  const unsolved = conditionSetOf(symbol, Eq(f, 0), domain);
+  const modterm = at(modTerms(f), 0);
+  // f = c*Mod(B, C) + d gives Mod(B, C) = -d/c
+  const coefficient = coeff(f, modterm);
+  const rhs = mul(-1, subs(f, [[modterm, S.Zero]]), pow(coefficient, -1));
+  if (isSubset(domain, Integers) !== true || rhs.has(symbol) || coefficient.has(symbol) || coefficient.equals(S.Zero)) return unsolved;
   const n = new Dummy('n', { integer: true });
-  return intersection(imageSet(n, add((solution + step) % step, mul(step, n)), Integers), domain);
+  const [fX, gN] = invertModular(modterm, rhs, n, symbol);
+  if (fX.equals(modterm) && gN.equals(rhs)) return unsolved;
+  if (!(gN instanceof SetExpr)) return unsolved;
+  if (fX.equals(symbol)) return domain === Integers ? gN : intersection(domain, gN);
+  if (gN instanceof ImageSet) {
+    const solutions = solveset(add(fX, mul(-1, gN.expr)), symbol, Integers);
+    const lambdaOf = (e: Expr): LambdaNode => new LambdaNode([gN.variable, e]);
+    const solSet = solutions instanceof FiniteSet
+      ? union(...solutions.args.map((sol) => ImageSet.of(lambdaOf(sol), ...gN.baseSets)))
+      : ImageSet.of(lambdaOf(solutions), ...gN.baseSets);
+    return intersection(domain, solSet);
+  }
+  return unsolved;
 }
 
 /** Clear real radicals and check the resulting candidates in the input equation. */

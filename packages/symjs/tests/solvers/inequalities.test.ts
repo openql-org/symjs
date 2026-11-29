@@ -800,10 +800,11 @@ it('handles affine congruence domain and residue restrictions', () => {
   for (const equation of [mod(x, 3).sub(3), mod(x, -3).sub(1), mod(x, -3).add(3), mod(x, 3).sub(SS.Half)]) {
     expect(solveset(equation, x, Integers)).toBe(sj.EmptySet);
   }
-  expect(String(solveset(mod(x, -3).add(2), x, Integers))).toMatch(/3\*.* \+ 1/);
-  for (const equation of [mod(x, y).sub(1), mod(x.pow(2), 3).sub(1), mod(x, 3).sub(y), mod(x, 3).sub(x)]) {
+  expect(String(solveset(mod(x, -3).add(2), x, Integers))).toBe('ImageSet(Lambda(_n, -3*_n - 2), Integers)');
+  for (const equation of [mod(x, y).sub(1), mod(x, 3).sub(y), mod(x, 3).sub(x)]) {
     expect(solveset(equation, x, Integers)).toBeInstanceOf(ConditionSet);
   }
+  expect(String(solveset(mod(x.pow(2), 3).sub(1), x, Integers))).toBe('Union(ImageSet(Lambda(_n, 3*_n + 1), Integers), ImageSet(Lambda(_n, 3*_n + 2), Integers))');
 });
 
 it('retains unresolved outer functions and filters radical candidates by interval', () => {

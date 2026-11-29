@@ -407,91 +407,91 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const y = new Sym('y', { positive: true });
     expect(sympyStr(invertReal(fn('abs', [new Add([rational(1), x, new Pow(x, rational(31))])], { evaluate: false }), y, x), 't')).toBe('(x**31 + x, {-y - 1, y - 1})');
   });
-  it.fails("test_invert_real:133", () => {
+  it("test_invert_real:133", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('sin', [x], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(y, rational(1), '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, new Add([new Mul([rational(2), pi, n]), fn('asin', [y], { evaluate: false })]), Integers), new ImageSet(n, new Add([pi, new Mul([rational(-1), fn('asin', [y], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:138", () => {
+  it("test_invert_real:138", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('sin', [new Pow(E, x)], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(y, rational(1), '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, fn('log', [new Add([new Mul([rational(2), pi, n]), fn('asin', [y], { evaluate: false })])], { evaluate: false }), Integers), new ImageSet(n, fn('log', [new Add([pi, new Mul([rational(-1), fn('asin', [y], { evaluate: false })]), new Mul([rational(2), pi, n])])], { evaluate: false }), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:143", () => {
+  it("test_invert_real:143", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('csc', [x], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(rational(1), y, '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, new Add([new Mul([rational(2), pi, n]), fn('acsc', [y], { evaluate: false })]), Integers), new ImageSet(n, new Add([pi, new Mul([rational(-1), fn('acsc', [y], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:148", () => {
+  it("test_invert_real:148", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('csc', [new Pow(E, x)], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(rational(1), y, '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, fn('log', [new Add([new Mul([rational(2), pi, n]), fn('acsc', [y], { evaluate: false })])], { evaluate: false }), Integers), new ImageSet(n, fn('log', [new Add([pi, new Mul([rational(-1), fn('acsc', [y], { evaluate: false })]), new Mul([rational(2), pi, n])])], { evaluate: false }), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:153", () => {
+  it("test_invert_real:153", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('cos', [x], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(y, rational(1), '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, new Add([new Mul([rational(2), pi, n]), fn('acos', [y], { evaluate: false })]), Integers), new ImageSet(n, new Add([new Mul([rational(-1), fn('acos', [y], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:158", () => {
+  it("test_invert_real:158", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('cos', [new Pow(E, x)], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(y, rational(1), '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, fn('log', [new Add([new Mul([rational(2), pi, n]), fn('acos', [y], { evaluate: false })])], { evaluate: false }), Integers), new ImageSet(n, fn('log', [new Add([new Mul([rational(-1), fn('acos', [y], { evaluate: false })]), new Mul([rational(2), pi, n])])], { evaluate: false }), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:163", () => {
+  it("test_invert_real:163", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('sec', [x], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(rational(1), y, '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, new Add([new Mul([rational(2), pi, n]), fn('asec', [y], { evaluate: false })]), Integers), new ImageSet(n, new Add([new Mul([rational(-1), fn('asec', [y], { evaluate: false })]), new Mul([rational(2), pi, n])]), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:168", () => {
+  it("test_invert_real:168", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('sec', [new Pow(E, x)], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, Relational(rational(1), y, '<=', { evaluate: false }), new SetOp('Union', [new ImageSet(n, fn('log', [new Add([new Mul([rational(2), pi, n]), fn('asec', [y], { evaluate: false })])], { evaluate: false }), Integers), new ImageSet(n, fn('log', [new Add([new Mul([rational(-1), fn('asec', [y], { evaluate: false })]), new Mul([rational(2), pi, n])])], { evaluate: false }), Integers)]))]))).toBe('True');
   });
-  it.fails("test_invert_real:173", () => {
+  it("test_invert_real:173", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('tan', [x], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ImageSet(n, new Add([new Mul([pi, n]), fn('atan', [y], { evaluate: false })]), Integers)]))).toBe('True');
   });
-  it.fails("test_invert_real:177", () => {
+  it("test_invert_real:177", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('tan', [new Pow(E, x)], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ImageSet(n, fn('log', [new Add([new Mul([pi, n]), fn('atan', [y], { evaluate: false })])], { evaluate: false }), Integers)]))).toBe('True');
   });
-  it.fails("test_invert_real:181", () => {
+  it("test_invert_real:181", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('cot', [x], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ImageSet(n, new Add([new Mul([pi, n]), fn('acot', [y], { evaluate: false })]), Integers)]))).toBe('True');
   });
-  it.fails("test_invert_real:185", () => {
+  it("test_invert_real:185", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const n = new Sym('n', { real: true });
     const v1 = invertReal(fn('cot', [new Pow(E, x)], { evaluate: false }), y, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ImageSet(n, fn('log', [new Add([new Mul([pi, n]), fn('acot', [y], { evaluate: false })])], { evaluate: false }), Integers)]))).toBe('True');
   });
-  it.fails("test_invert_real:189", () => {
+  it("test_invert_real:189", () => {
     const x = new Sym('x', { real: true });
     const y = new Sym('y', { positive: true });
     const v1 = invertReal(fn('tan', [fn('tan', [x], { evaluate: false })], { evaluate: false }), y, x);
@@ -542,7 +542,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(invertReal(fn('csch', [x], { evaluate: false }), p, x), 't')).toBe('(x, {acsch(p)})');
   });
-  it.fails("test_invert_real:213", () => {
+  it("test_invert_real:213", () => {
     const x = new Sym('x', { positive: true });
     const r = new Sym('r', { real: true });
     const n = new Sym('n', { real: true });
@@ -616,7 +616,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(invertComplex(fn('tanh', [x], { evaluate: false }), rational(1), x), 't')).toBe('(x, EmptySet)');
   });
-  it.fails("test_invert_complex:267", () => {
+  it("test_invert_complex:267", () => {
     const [x, a, n] = symbols('x a n');
     const v1 = invertComplex(fn('tanh', [x], { evaluate: false }), a, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, And(Relational(a, rational(-1), '!=', { evaluate: false }), Relational(a, rational(1), '!=', { evaluate: false })), new ImageSet(n, new Add([new Mul([pi, I, n]), fn('atanh', [a], { evaluate: false })]), Integers))]))).toBe('True');
@@ -625,7 +625,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(invertComplex(fn('coth', [x], { evaluate: false }), rational(1), x), 't')).toBe('(x, EmptySet)');
   });
-  it.fails("test_invert_complex:271", () => {
+  it("test_invert_complex:271", () => {
     const [x, a, n] = symbols('x a n');
     const v1 = invertComplex(fn('coth', [x], { evaluate: false }), a, x);
     expect(sympyStr(dumeq([at(v1, 0), at(v1, 1)], [x, new ConditionSet(x, And(Relational(a, rational(-1), '!=', { evaluate: false }), Relational(a, rational(1), '!=', { evaluate: false })), new ImageSet(n, new Add([new Mul([pi, I, n]), fn('acoth', [a], { evaluate: false })]), Integers))]))).toBe('True');
@@ -3485,7 +3485,7 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(5), new Mul([rational(-1), Mod(x, rational(5))])]), x, Integers))).toBe('EmptySet');
   });
-  it.fails("test_solve_modular:3147", () => {
+  it("test_solve_modular:3147", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(2), Mod(x, rational(-3))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(-2), new Mul([rational(-3), new Dummy('n', { integer: true }, 1000000)])]), Integers)))).toBe('True');
   });
@@ -3505,51 +3505,51 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(3), new Mul([rational(-1), Mod(new Mul([rational(5), x]), rational(7))])]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(2), new Mul([rational(7), new Dummy('n', { integer: true }, 1000000)])]), Integers)))).toBe('True');
   });
-  it.fails("test_solve_modular:3158", () => {
+  it("test_solve_modular:3158", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-9), Mod(new Pow(x, rational(2)), rational(160))]), x, Integers), new SetOp('Union', [new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(3), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(13), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(67), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(77), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(83), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(93), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(147), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(157), new Mul([rational(160), new Dummy('n', { integer: true }, 1000000)])]), Integers)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3167", () => {
+  it("test_solve_modular:3167", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(3), new Mul([rational(-1), Mod(new Pow(x, rational(4)), rational(7))])]), x, Integers))).toBe('EmptySet');
   });
-  it.fails("test_solve_modular:3168", () => {
+  it("test_solve_modular:3168", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-13), Mod(new Pow(x, rational(4)), rational(17))]), x, Integers), new SetOp('Union', [new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(3), new Mul([rational(17), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(5), new Mul([rational(17), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(12), new Mul([rational(17), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(14), new Mul([rational(17), new Dummy('n', { integer: true }, 1000000)])]), Integers)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3174", () => {
+  it("test_solve_modular:3174", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-15), Mod(new Pow(rational(7), x), rational(41))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(3), new Mul([rational(40), new Dummy('n', { integer: true }, 1000000)])]), Naturals0)))).toBe('True');
   });
-  it.fails("test_solve_modular:3176", () => {
+  it("test_solve_modular:3176", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-18), Mod(new Pow(rational(12), x), rational(21))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(2), new Mul([rational(6), new Dummy('n', { integer: true }, 1000000)])]), Naturals0)))).toBe('True');
   });
-  it.fails("test_solve_modular:3178", () => {
+  it("test_solve_modular:3178", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-3), Mod(new Pow(rational(3), x), rational(4))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(1), new Mul([rational(2), new Dummy('n', { integer: true }, 1000000)])]), Naturals0)))).toBe('True');
   });
-  it.fails("test_solve_modular:3180", () => {
+  it("test_solve_modular:3180", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-2), Mod(new Pow(rational(2), x), rational(7))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(1), new Mul([rational(3), new Dummy('n', { integer: true }, 1000000)])]), Naturals0)))).toBe('True');
   });
-  it.fails("test_solve_modular:3182", () => {
+  it("test_solve_modular:3182", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-3), Mod(new Pow(rational(3), new Pow(rational(3), x)), rational(4))]), x, Integers), new SetOp('Intersection', [Integers, new ImageSet(new Dummy('n', { integer: true }, 1000000), new SetOp('Intersection', [Integers, finiteSet(new Mul([new Pow(fn('log', [rational(3)], { evaluate: false }), rational(-1)), fn('log', [new Add([rational(1), new Mul([rational(2), new Dummy('n', { integer: true }, 1000000)])])], { evaluate: false })]))]), Naturals0)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3186", () => {
+  it("test_solve_modular:3186", () => {
     const x = new Sym('x');
     expect(sympyStr(solveset(new Add([rational(-2), Mod(new Pow(x, rational(3)), rational(7))]), x, Integers))).toBe('EmptySet');
   });
-  it.fails("test_solve_modular:3187", () => {
+  it("test_solve_modular:3187", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-1), Mod(new Pow(x, rational(3)), rational(8))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(1), new Mul([rational(8), new Dummy('n', { integer: true }, 1000000)])]), Integers)))).toBe('True');
   });
-  it.fails("test_solve_modular:3189", () => {
+  it("test_solve_modular:3189", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-4), Mod(new Pow(x, rational(4)), rational(9))]), x, Integers), new SetOp('Union', [new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(4), new Mul([rational(9), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(5), new Mul([rational(9), new Dummy('n', { integer: true }, 1000000)])]), Integers)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3193", () => {
+  it("test_solve_modular:3193", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(3), new Mul([rational(-1), Mod(new Add([rational(6), new Mul([rational(5), x])]), rational(7))])]), x, Naturals0), new SetOp('Intersection', [Naturals0, new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(5), new Mul([rational(7), new Dummy('n', { integer: true }, 1000000)])]), Integers)])))).toBe('True');
   });
@@ -3565,31 +3565,31 @@ describe("sympy/solvers/tests/test_solveset.py", () => {
     const x = new Sym('x');
     expect(sympyStr(dummyEq(new ConditionSet(x, Relational(new Add([rational(-2), Mod(new Add([I, x]), rational(3))]), rational(0), '==', { evaluate: false }), Integers).asDummy(), new ConditionSet(x, Relational(new Add([rational(-2), Mod(new Add([I, x]), rational(3))]), rational(0), '==', { evaluate: false }), Integers).asDummy()))).toBe('True');
   });
-  it.fails("test_solve_modular:3206", () => {
+  it("test_solve_modular:3206", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-11), Mod(new Pow(x, rational(4)), rational(14))]), x, Integers), new SetOp('Union', [new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(3), new Mul([rational(14), new Dummy('n', { integer: true }, 1000000)])]), Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(11), new Mul([rational(14), new Dummy('n', { integer: true }, 1000000)])]), Integers)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3209", () => {
+  it("test_solve_modular:3209", () => {
     const x = new Sym('x');
     expect(sympyStr(dumeq(solveset(new Add([rational(-43), Mod(new Pow(x, rational(31)), rational(74))]), x, Integers), new ImageSet(new Dummy('n', { integer: true }, 1000000), new Add([rational(31), new Mul([rational(74), new Dummy('n', { integer: true }, 1000000)])]), Integers)))).toBe('True');
   });
-  it.fails("test_solve_modular:3218", () => {
+  it("test_solve_modular:3218", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(dumeq(solveset(new Add([rational(20170816), new Mul([rational(-1), Mod(new Mul([rational(1898888478), new Pow(rational(742938285), n)]), rational(2147483647))])]), n, Integers), new ImageSet(n, new Add([rational(100), new Mul([rational(2147483646), n])]), Naturals0)))).toBe('True');
   });
-  it.fails("test_solve_modular:3220", () => {
+  it("test_solve_modular:3220", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(dumeq(solveset(new Add([rational(20170816), new Mul([rational(-1), Mod(new Mul([rational(1898888478), new Pow(rational(742938285), n)]), rational(2147483647))])]), n, Naturals0), new SetOp('Intersection', [Naturals0, new ImageSet(n, new Add([rational(100), new Mul([rational(2147483646), n])]), Naturals0)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3223", () => {
+  it("test_solve_modular:3223", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(dumeq(solveset(new Add([rational(20170816), new Mul([rational(-1), Mod(new Mul([rational(1898888478), new Pow(rational(742938285), new Mul([rational(2), n]))]), rational(2147483647))])]), n, Integers), new SetOp('Intersection', [Integers, new ImageSet(n, new Add([rational(50), new Mul([rational(1073741823), n])]), Naturals0)])))).toBe('True');
   });
-  it.fails("test_solve_modular:3226", () => {
+  it("test_solve_modular:3226", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(solveset(new Add([rational(20170816), new Mul([rational(-1), Mod(new Mul([rational(1898888478), new Pow(rational(742938285), new Add([rational(7), new Mul([rational(2), n])]))]), rational(2147483647))])]), n, Integers))).toBe('EmptySet');
   });
-  it.fails("test_solve_modular:3227", () => {
+  it("test_solve_modular:3227", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(dumeq(solveset(new Add([rational(20170816), new Mul([rational(-1), Mod(new Mul([rational(1898888478), new Pow(rational(742938285), new Add([rational(-4), n]))]), rational(2147483647))])]), n, Integers), new SetOp('Intersection', [Integers, new ImageSet(n, new Add([rational(104), new Mul([rational(2147483646), n])]), Naturals0)])))).toBe('True');
   });
