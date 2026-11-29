@@ -7,7 +7,7 @@
  */
 
 import type { Expr, ExprLike, RewriteRule } from '../core/nodes';
-import { Add, Constant, Dummy, ExtensionExpr, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, Sym, UndefFn, impl, registerRewrite as addRewrite, rewriteRules } from '../core/nodes';
+import { Add, Constant, Dummy, ExtensionExpr, Fn, Integral, Mul, Pow, Rational, Rel, S, Sym, UndefFn, impl, registerRewrite as addRewrite, rewriteRules } from '../core/nodes';
 import { Eq, Ge, Gt, Lt, Ne, piecewise, rel } from '../core/logic';
 import { BoolOp, and, or } from '../core/boolalg';
 import { Mod } from '../functions/mod';
@@ -462,8 +462,7 @@ reg2('atan2', 'arg', (y, x) => {
 reg1('arg', 'atan2', (a) => fn('atan2', [im(a), re(a)]));
 // SymPy Piecewise._eval_rewrite_as_ITE: the conditions up to the first one that is True or
 // completes the covering of the reals by the conditions on its symbol
-registerRewrite('Piecewise', 'ITE', (args, self) => {
-  if (!(self instanceof Piecewise)) return undefined;
+registerRewrite('Piecewise', 'ITE', (args) => {
   const boolean = (value: Expr): boolean => value instanceof Sym || value === S.true || value === S.false || value.kind === 'Rel' || value.kind === 'BoolOp';
   const pairs: [Expr, Expr][] = [];
   for (let i = 0; i + 1 < args.length; i += 2) pairs.push([at(args, i), at(args, i + 1)]);
@@ -485,9 +484,9 @@ registerRewrite('Piecewise', 'ITE', (args, self) => {
       break;
     }
     for (const c of condition instanceof BoolOp && condition.op === 'Or' ? condition.args : [condition]) {
-      const free = [...c.freeSymbols()];
-      if (free.length === 0) continue;
-      const key = at(free, 0).key;
+      // (the conditions on one symbol are collected under its key)
+      const free = [...c.freeSymbols()].map((s) => s.key);
+      const key = String(free[0]);
       const known = byFree.get(key) ?? [];
       byFree.set(key, [...known, c]);
       if (free.length === 1 && covers([...known, c])) {

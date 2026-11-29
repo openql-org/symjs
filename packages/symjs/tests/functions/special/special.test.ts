@@ -1205,3 +1205,10 @@ it('rounds both components of a held complex floor', () => {
   const argument = sj.add(1, sj.I);
   expect(String(sj.fn('floor', [argument], { evaluate: false }).evalf())).toBe('1.0 + 1.0*I');
 });
+
+describe('LambertW on its other branches', () => {
+  it('evaluates W_-1(-log(2)/2) and the branches at 0', () => {
+    expect(String(sj.LambertW(sj.mul(-1, sj.log(2), sj.S.Half), -1))).toBe('-2*log(2)');
+    expect(String(sj.LambertW(0, 3))).toBe('-oo');
+  });
+});

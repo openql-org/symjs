@@ -379,13 +379,13 @@ export interface Impl {
    *
    * @see SymPy `sympy.core.expr.Expr.as_numer_denom`
    */
-  asNumerDenom?(e: Expr): [Expr, Expr];
+  asNumerDenom?(this: void, e: Expr): [Expr, Expr];
   /**
    * The canonical form of a relation (registered by core/logic).
    *
    * @see SymPy `sympy.core.relational.Relational.canonical`
    */
-  canonicalRelation?(r: Rel): Expr;
+  canonicalRelation?(this: void, r: Rel): Expr;
   /**
    * The series of an inverse function about a point on its branch cut, approached from the direction
    * cdir (registered by series/series); undefined when no correction applies.

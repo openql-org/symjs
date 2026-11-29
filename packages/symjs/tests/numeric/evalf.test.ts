@@ -421,3 +421,17 @@ it('rejects a concrete sum with no numerical implementation', () => {
     hook.mockRestore();
   }
 });
+
+describe('definite integrals by quadrature (SymPy evalf_integral)', () => {
+  const x = symbol('x');
+  const y = symbol('y');
+  it('evaluates finite, half-infinite and nested integrals', () => {
+    expect(String(new sj.Integral([exp(x), x, S.NegativeInfinity, S.Zero]).evalf(15))).toBe('1.00000000000000');
+    expect(String(new sj.Integral([mul(x, y), x, S.Zero, S.One]).evalf(15, { subs: new Map([[y, 2]]) }))).toBe('1.00000000000000');
+    const inner = new sj.Integral([x, x, S.Zero, S.One]);
+    expect(String(new sj.Integral([inner, x, S.Zero, S.One]).evalf(15))).toBe('0.500000000000000');
+    // a limit at the wrong infinity is no quadrature
+    expect(new sj.Integral([exp(x), x, S.NegativeInfinity, S.NegativeInfinity]).evalf(15)).toBeDefined();
+    expect(new sj.Integral([exp(x), x, S.Infinity, S.One]).evalf(15)).toBeDefined();
+  });
+});

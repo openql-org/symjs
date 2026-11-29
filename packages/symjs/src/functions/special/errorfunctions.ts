@@ -102,11 +102,6 @@ registerRewrite('Ci', 'uppergamma', (args) => {
   const z = first(args);
   return mul(S.NegHalf, add(...[1, -1].map((sign) => fn('expint', [1, mul(z, fn('exp_polar', [mul(sign, S.I, S.Pi, S.Half)]))]))));
 });
-registerRewrite('expint', 'Ei', (args) => {
-  const [nu, z] = pair(args);
-  if (!nu.equals(1)) return undefined;
-  return add(neg(fn('Ei', [mul(z, fn('exp_polar', [mul(-1, S.I, S.Pi)]))])), mul(-1, S.I, S.Pi));
-});
 conjugateCommutes.delete('li');
 conjugateRules.li = (args) => {
   const z = first(args);

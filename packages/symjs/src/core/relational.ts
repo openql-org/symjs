@@ -211,7 +211,6 @@ export function simplifyRelation(relation: Rel, simplify: (e: Expr) => Expr): Ex
   difference = impl.expand(difference);
   // SymPy linear_coeffs: a symbol whose (numeric) coefficient vanishes drops out
   for (const x of difference.freeSymbols()) {
-    if (!(x instanceof Sym)) continue;
     const c = coeff(difference, x);
     if (c.isNumber && !(c instanceof Rational) && numericSign(c) === 0) difference = impl.expand(add(difference, mul(-1, c, x)));
   }

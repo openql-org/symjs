@@ -1133,7 +1133,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(asInstance(doitConcrete(asInstance(Sum(rational(1), [n, a, b]), Concrete)), Add))).toBe('-a + b + 1');
   });
-  it.fails("test_arithmetic_sums:235", () => {
+  it("test_arithmetic_sums:235", () => {
     const [a, b] = symbols('a b');
     const n = new Sym('n', { integer: true });
     expect(sympyStr(Sum(nan, [n, a, b]))).toBe('nan');
@@ -1760,7 +1760,7 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
     const k = new Sym('k');
     expect(sympyStr(Sum(rational(0), [k, rational(1), oo]).evalf(15, {}))).toBe('0');
   });
-  it.fails("test_simple_products:497", () => {
+  it("test_simple_products:497", () => {
     const x = new Sym('x');
     expect(sympyStr(Product(nan, [x, rational(1), rational(3)]))).toBe('nan');
   });
@@ -2201,11 +2201,11 @@ describe("sympy/concrete/tests/test_sums_products.py", () => {
   //   assert isinstance(Sum(0, (n, 0, 2)), Sum)
   //   => True
   it.todo("test_Sum_interface:685");
-  it.fails("test_Sum_interface:686", () => {
+  it("test_Sum_interface:686", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(Sum(nan, [n, rational(0), rational(2)]))).toBe('nan');
   });
-  it.fails("test_Sum_interface:687", () => {
+  it("test_Sum_interface:687", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(Sum(nan, [n, rational(0), oo]))).toBe('nan');
   });

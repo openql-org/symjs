@@ -1610,14 +1610,10 @@ function acceptsNumerically(f: Expr, x: Sym, limits: readonly [ExprLike, ExprLik
   } finally {
     checkingNumerically = false;
   }
-  const value = impl.evalf(result, 15);
-  if (!quadrature.isNumber || some(quadrature, (e) => e instanceof Integral)) return true;
-  try {
-    const [p, q] = [value.toComplex(), quadrature.toComplex()];
-    return Math.hypot(p.re - q.re, p.im - q.im) <= 1e-8 * Math.max(1, Math.hypot(q.re, q.im));
-  } catch {
-    return true;
-  }
+  // (a quadrature that gives no number, or a value that is not finite, decides nothing)
+  const complex = (v: Expr): { re: number; im: number } => (v.isNumber && !some(v, (e) => e instanceof Integral) ? v.toComplex() : { re: NaN, im: NaN });
+  const [p, q] = [complex(impl.evalf(result, 15)), complex(quadrature)];
+  return !(Math.hypot(p.re - q.re, p.im - q.im) > 1e-8 * Math.max(1, Math.hypot(q.re, q.im)));
 }
 
 function integrateSymbolic(ex: Expr, x: Sym, limits: readonly [ExprLike, ExprLike] | undefined, opts: IntegrateOptions): Expr {

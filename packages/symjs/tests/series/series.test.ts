@@ -1039,3 +1039,18 @@ it('requires an integral expansion order', () => {
   const x = symbol('x');
   expect(() => series(x, x, 0, 1.5)).toThrow(TypeError);
 });
+
+describe('series of inverse functions on a branch cut (SymPy _eval_nseries)', () => {
+  const x = symbol('x');
+  const ns = (src: string, cdir: number) => sstr(sj.nseries(parse(src), x, 0, 3, { cdir }));
+  it('adds the jump of the branch for the side of approach', () => {
+    expect(ns('atanh(2 + I*x)', 1)).toBe('I*pi + atanh(2) - I*x/3 - 2*x**2/9 + O(x**3)');
+    expect(ns('asech(-1/2 + I*x)', 1)).toBe('asech(-1/2) - 2*I*pi + 4*sqrt(3)*I*x/3 - 8*sqrt(3)*x**2/9 + O(x**3)');
+    // the direction of an argument constant in x, or whose derivative at 0 is not a number
+    expect(ns('atanh(2 + y)', 1)).toBe(sstr(sj.nseries(parse('atanh(2 + y)'), x, 0, 3)));
+    expect(ns('atanh(2 + I*x**11)', 1)).toBe(sstr(sj.nseries(parse('atanh(2 + I*x**11)'), x, 0, 3)));
+    expect(ns('atanh(y + I*x)', 1)).toBe(sstr(sj.nseries(parse('atanh(y + I*x)'), x, 0, 3)));
+    expect(ns('atanh(2 + I*y*x)', 1)).toBe(sstr(sj.nseries(parse('atanh(2 + I*y*x)'), x, 0, 3)));
+    expect(() => ns('atanh(2 + 1/x)', 1)).not.toThrow(TypeError);
+  });
+});

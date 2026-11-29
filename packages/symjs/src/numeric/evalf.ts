@@ -409,12 +409,10 @@ export function evalfPrec(e: Expr, prec: number, values?: NumericValues, chop?: 
       if (y instanceof ExtensionExpr && y.numericValue(5) !== undefined) return;
       // the variable of a definite integral takes the values of the quadrature points
       if (y instanceof Integral && y.args.length === 4 && y.variable instanceof Sym) {
-        const [f, , a, b] = y.args;
-        if (a !== undefined) visit(a);
-        if (b !== undefined) visit(b);
+        y.args.slice(2).forEach(visit);
         const wasBound = bound.has(y.variable.key);
         bound.add(y.variable.key);
-        if (f !== undefined) visit(f);
+        visit(y.integrand);
         if (!wasBound) bound.delete(y.variable.key);
         return;
       }
