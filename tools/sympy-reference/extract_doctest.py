@@ -861,6 +861,38 @@ def tensor_state(values):
     return entries
 
 
+UNPORTED_MODULES = {
+    "sympy.physics.": "physics is outside the base package",
+    "sympy.codegen.": "code generation is outside the base package",
+    "sympy.logic.algorithms.lra_theory": "its simplex solver state is not ported",
+}
+
+
+UNPORTED_CLASSES = {
+    ("sympy.ntheory.factor_", "FactorCache"): "a global cache filled by earlier add or factorint calls",
+    ("sympy.core.facts", "FactRules"): "keeps only the tables derived from its rules, so the public constructor cannot rebuild it",
+    ("sympy.ntheory.qs", "SievePolynomial"): "internal to the quadratic sieve and not exported by symjs",
+    ("sympy.polys.rootisolation", "RealInterval"): "an isolating interval held by the private root cache",
+    ("sympy.polys.numberfields.modules", "Module"): "the abstract base class has no instances in symjs",
+    ("sympy.tensor.array.expressions.array_expressions", "_EditArrayContraction"): "a private editing helper with no public counterpart",
+    ("sympy.tensor.tensor", "_TensorManager"): "the global registry, mutated by earlier set_comm calls",
+}
+
+
+def unported_type(o):
+    """The detail of a value whose class has no counterpart the replay could build."""
+    cls = o if isinstance(o, type) else type(o)
+    module = getattr(cls, "__module__", "") or ""
+    if cls is not o and (why := UNPORTED_CLASSES.get((module, cls.__name__))):
+        return f"{cls.__name__} ({module}): {why}"
+    for prefix, why in UNPORTED_MODULES.items():
+        if module.startswith(prefix) and not module.startswith("sympy.codegen.cfunctions"):
+            return f"{'class ' if cls is o else ''}{cls.__name__} ({module}): {why}"
+    if cls is not o and (module in ("decimal", "fractions", "_frozen_importlib_external") or cls.__name__ == "dict_items"):
+        return f"{cls.__name__} ({module}): a Python runtime value with no symjs counterpart"
+    return type(o).__name__
+
+
 def _ser(o):
     """Serialize a SymPy object (or Python value) into a JSON tree."""
     from sympy import Float, Integer, Rational, Symbol, Tuple
@@ -928,6 +960,19 @@ def _ser(o):
     from sympy.plotting.series import (LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries,
                                        List2DSeries, SurfaceOver2DRangeSeries, ParametricSurfaceSeries, ContourSeries)
     surfaces = (SurfaceOver2DRangeSeries, ParametricSurfaceSeries, ContourSeries)
+    from sympy.plotting.series import ImplicitSeries
+    if type(o) is ImplicitSeries:
+        # The constructor turns an expression into Eq(expr, 0); an automatic label names the given form.
+        relation, expr = o._adaptive_expr, o._non_adaptive_expr
+        given = expr if o._label == str(expr) and o._label != str(relation) else relation
+        options = {k: ser(getattr(o, k)) for k in ("n", "adaptive", "line_color", "show_in_legend")
+                   if getattr(o, k, None) is not None}
+        # the constructor adds 4 to the given depth
+        options["depth"] = ser(o.depth - 4)
+        return {"t": "PlotSurfaceSeries", "cls": "ImplicitSeries", "exprs": [ser(given)],
+                "ranges": [[ser(v) for v in r] for r in o.ranges],
+                "label": None if o._label == str(given) and o._latex_label == sympy.latex(given) else o._label,
+                "options": options}
     if type(o) in (LineOver1DRangeSeries, Parametric2DLineSeries, Parametric3DLineSeries, List2DSeries, *surfaces):
         if type(o) in (List2DSeries, *surfaces) and o.modules is not None:
             raise Unsupported("custom plotting evaluation modules")
@@ -1009,6 +1054,21 @@ def _ser(o):
         S3TransitiveSubgroups, S4TransitiveSubgroups, S5TransitiveSubgroups, S6TransitiveSubgroups)
     if isinstance(o, PartialDerivative):
         return public_object("PartialDerivative", *o.args)
+    from sympy.combinatorics.permutations import AppliedPermutation as _AppliedPermutation
+    from sympy.solvers.diophantine.diophantine import DiophantineEquationType as _DiophantineType
+    from sympy.polys.numberfields.utilities import AlgIntPowers as _AlgIntPowers
+    if type(o) is _AlgIntPowers:
+        # the table of powers grows on demand from T and the modulus
+        return public_object("AlgIntPowers", o.T, *([] if o.modulus is None else [o.modulus]))
+    if type(o) is _AppliedPermutation:
+        return public_object("AppliedPermutation", *o.args)
+    if isinstance(o, _DiophantineType) and type(o).__module__ == _DiophantineType.__module__:
+        # the equation class built from the expanded equation and its ordered unknowns
+        return public_object(type(o).__name__, o.equation, list(o.free_symbols))
+    from sympy.tensor.functions import TensorProduct as _TensorProduct
+    if type(o) is _TensorProduct:
+        # an unevaluated product keeps its factors as given
+        return {"t": "TensorProduct", "args": [ser(a) for a in o.args], "evaluate": _TensorProduct(*o.args) == o}
     if isinstance(o, MutablePolyDenseMatrix):
         return {"t": "PolyMatrix", "rows": o.rows, "cols": o.cols, "entries": ser(o.to_Matrix().tolist()), "ring": ser(o.ring)}
     if isinstance(o, (DixonResultant, MacaulayResultant)):
@@ -1176,6 +1236,20 @@ def _ser(o):
         return {"t": "Partition", "blocks": [[ser(e) for e in block] for block in o.args]}
     if isinstance(o, _StrPrinter):
         return {"t": "StrPrinter", "settings": ser(o._settings)}
+    from sympy.printing.tableform import TableForm as _TableForm
+    if type(o) is _TableForm:
+        # rebuilt by the constructor from its padded entries, numbered headings and per-column alignments
+        def column_format(f):
+            if f is None:
+                return None
+            if isinstance(f, str) and f.count("%") == 1 and "%s" in f:
+                return ser(f)
+            raise Unsupported("TableForm column format callback")
+        alignments = ([o._head_align] if o._headings[0] else []) + list(o._alignments)
+        return {"t": "TableForm", "rows": [[ser(x) for x in line] for line in o._lines],
+                "headings": [None if not h else [str(v) for v in h] for h in o._headings],
+                "alignments": "".join(alignments), "formats": [column_format(f) for f in o._column_formats],
+                "wipeZeros": bool(o._wipe_zeros)}
     from sympy.combinatorics import Permutation as _Perm
     from sympy.combinatorics.perm_groups import PermutationGroup as _PermGroup
     from sympy.combinatorics.permutations import Cycle as _Cycle
@@ -1224,6 +1298,16 @@ def _ser(o):
         return {"t": "FreeGroupElement", "group": ser(o.group), "array": [[ser(sym), int(e)] for sym, e in o.array_form]}
     if isinstance(o, _FpGroup):
         return {"t": "FpGroup", "free": ser(o.free_group), "relators": [ser(r) for r in o.relators]}
+    from sympy.combinatorics.rewritingsystem import RewritingSystem as _RewritingSystem
+    if type(o) is _RewritingSystem:
+        # the system of the group's relators, completed by make_confluent when its rules are the completed ones
+        rebuilt, completed = _RewritingSystem(o.group), False
+        if rebuilt.rules != o.rules:
+            rebuilt.make_confluent()
+            completed = True
+        if rebuilt.rules != o.rules:
+            raise Unsupported("RewritingSystem with rules added by add_rule")
+        return {"t": "RewritingSystem", "group": ser(o.group), "completed": completed, "max": int(o.maxeqns)}
     if isinstance(o, _FpSubgroup):
         return {"t": "FpSubgroup", "parent": ser(o.parent), "generators": [ser(g) for g in o.generators], "normal": bool(o.normal)}
     if isinstance(o, _CosetTable):
@@ -1613,7 +1697,7 @@ def _ser(o):
                 return {"t": "UnificationCompound", "expr": ser(expr)}
         raise Unsupported("Compound")
     if not isinstance(o, Basic):
-        raise Unsupported(type(o).__name__)
+        raise Unsupported(unported_type(o))
     from sympy.algebras.quaternion import Quaternion as _Q
     if isinstance(o, _Q):
         return {"t": "Quaternion", "args": [ser(a) for a in o.args], "realField": bool(o.real_field),
@@ -1633,6 +1717,16 @@ def _ser(o):
         return {"t": "Basic", "args": [ser(a) for a in o.args]}
     from sympy.series.fourier import FourierSeries as _FS
     from sympy.series.formal import FormalPowerSeries as _FPS
+    from sympy.series import formal as _formal, fourier as _fourier
+    if type(o) in (_formal.FormalPowerSeriesProduct, _formal.FormalPowerSeriesCompose, _formal.FormalPowerSeriesInverse):
+        # rebuilt by the product, compose or inverse method of its operand series
+        return {"t": "CompoundFormalSeries", "operation": type(o).__name__, "series": [ser(s) for s in o.args]}
+    if type(o) is _fourier.FiniteFourierSeries:
+        # rebuilt by fourier_series(f, (x, a, b)), which finds the same finite expansion
+        x, a, b = o.args[1]
+        if sympy.fourier_series(o.function, (x, a, b)) != o:
+            raise Unsupported("FiniteFourierSeries")
+        return {"t": "FourierSeries", "f": ser(o.function), "x": ser(x), "a": ser(a), "b": ser(b)}
     if type(o) is _FS:
         x, a, b = o.args[1]
         return {"t": "FourierSeries", "f": ser(o.function), "x": ser(x), "a": ser(a), "b": ser(b),
@@ -1747,7 +1841,7 @@ def _ser(o):
         return {"t": "Fn", "name": name, "args": [ser(o.function)] + [ser(tuple(l)) for l in o.limits]}
     if o.is_Function or name in ("Piecewise", "Integral", "NonElementaryIntegral", "Derivative", "Limit", "Order", "Sum", "Product"):
         return {"t": "Fn", "name": name, "args": [ser(a) for a in o.args]}
-    raise Unsupported(name)
+    raise Unsupported(unported_type(o))
 
 
 def ser_vector(o):
@@ -1876,7 +1970,7 @@ def forwarded_callback(function):
         target = {**bindings.globals, **bindings.nonlocals}.get(name)
         if isinstance(target, sympy.FunctionClass) and getattr(sympy, target.__name__, None) is target:
             return ser_lambda(function)
-    raise Unsupported("function closure")
+    raise Unsupported(f"function closure {function.__qualname__}: Python code, not a public symbolic call")
 
 
 def ser_lambda(function):

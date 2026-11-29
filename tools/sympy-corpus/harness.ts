@@ -1342,9 +1342,9 @@ export function deserialize(tree: Tree): unknown {
       }));
       const args = (tree['exprs'] as Tree[]).map(argument);
       if (tree.t === 'PlotSurfaceSeries') {
-        const surfaces = { SurfaceOver2DRangeSeries: plotting.SurfaceOver2DRangeSeries, ParametricSurfaceSeries: plotting.ParametricSurfaceSeries, ContourSeries: plotting.ContourSeries };
+        const surfaces = { SurfaceOver2DRangeSeries: plotting.SurfaceOver2DRangeSeries, ParametricSurfaceSeries: plotting.ParametricSurfaceSeries, ContourSeries: plotting.ContourSeries, ImplicitSeries: plotting.ImplicitSeries };
         const ranges = (tree['ranges'] as Tree[][]).map(range => range.map(argument));
-        return Reflect.construct(surfaces[tree['cls'] as keyof typeof surfaces], [...args, ...ranges, tree['label'], options]);
+        return Reflect.construct(surfaces[tree['cls'] as keyof typeof surfaces], [...args, ...ranges, tree['label'] ?? sj.NoMatch, options]);
       }
       if (tree['cls'] === 'List2DSeries') {
         const series = new plotting.List2DSeries(args[0] as plotting.PlotBound[], args[1] as plotting.PlotBound[], String(tree['label']), options);
@@ -2079,6 +2079,29 @@ export function deserialize(tree: Tree): unknown {
     case 'FreeGroup': return new sj.FreeGroup((tree['symbols'] as Tree[]).map((t) => deserialize(t) as Expr));
     case 'FreeGroupElement': return (deserialize(tree['group'] as Tree) as sj.FreeGroup).dtype((tree['array'] as [Tree, number][]).map(([s, e]) => [deserialize(s) as Expr, e]));
     case 'FpGroup': return new sj.FpGroup(deserialize(tree['free'] as Tree) as sj.FreeGroup, (tree['relators'] as Tree[]).map((t) => deserialize(t) as sj.FreeGroupElement));
+    case 'TensorProduct': {
+      const factors = (tree['args'] as Tree[]).map((a) => toJs(deserialize(a), true) as Parameters<typeof sj.TensorProduct>[0]);
+      return tree['evaluate'] ? sj.TensorProduct(...factors) : sj.TensorProduct(...factors, { evaluate: false });
+    }
+    case 'TableForm': {
+      const rows = (tree['rows'] as Tree[][]).map((row) => row.map((cell) => deserialize(cell) as sj.TableEntry));
+      const [rowHeadings, colHeadings] = tree['headings'] as [string[] | null, string[] | null];
+      // A Python %-format with one %s substitutes the printed entry.
+      const formats = (tree['formats'] as (Tree | null)[]).map((f): sj.TableColumnFormat => {
+        if (f === null) return null;
+        const pattern = String(f['v']);
+        return (x) => pattern.replace('%s', sj.sstr(x));
+      });
+      return new sj.TableForm(rows, { headings: [rowHeadings, colHeadings], alignments: String(tree['alignments']), formats, wipeZeros: Boolean(tree['wipeZeros']) });
+    }
+    case 'RewritingSystem': {
+      const group = deserialize(tree['group'] as Tree);
+      if (!(group instanceof sj.FpGroup)) throw new Unsupported('rewriting system group');
+      const system = group.rewritingSystem;
+      if (tree['completed']) system.makeConfluent();
+      system.setMax(Number(tree['max']));
+      return system;
+    }
     case 'FpSubgroup': return new sj.FpSubgroup(deserialize(tree['parent'] as Tree) as sj.FpGroup, (tree['generators'] as Tree[]).map((t) => deserialize(t) as sj.FreeGroupElement), Boolean(tree['normal']));
     case 'CosetTable': return replayCosetTable(tree);
     case 'PowerBasis': {
@@ -5630,7 +5653,16 @@ export const ADAPTERS: Record<string, Adapter> = {
     for (const k of Object.keys(kw)) if (k !== 'zero') throw new Unsupported(`kwargs ${k}`);
     return sj.casoratian((args[0] as JsList).items.map(asExpr), asExpr(args[1]), kw['zero'] === undefined ? true : Boolean(kw['zero']));
   },
-  '.solve': matrixMethod((m, [b]) => sj.matrixSolve(m, b as Matrix)),
+  '.solve': (args, kw, self) => {
+    if (self instanceof sj.DiophantineEquationType) {
+      // A DiophantineSolutionSet is a Python set of solution tuples.
+      for (const k of Object.keys(kw)) if (!['parameters', 'limit'].includes(k)) throw new Unsupported(`kwargs ${k}`);
+      const [parameters = kw['parameters'], limit = kw['limit']] = args;
+      const options = { ...(parameters == null ? {} : { parameters: asExprList(parameters) }), ...(limit == null ? {} : { limit: intArg(limit) }) };
+      return new JsSet([...self.solve(options)].map((t) => new JsTuple(t)));
+    }
+    return matrixMethod((m, [b]) => sj.matrixSolve(m, b as Matrix))(args, kw, self);
+  },
   '.LUsolve': matrixMethod((m, [b]) => sj.matrixSolve(m, b as Matrix)),
   '.QRsolve': matrixMethod((m, [b]) => sj.matrixSolve(m, b as Matrix)),
   '.LDLsolve': matrixMethod((m, [b]) => sj.matrixSolve(m, b as Matrix)),

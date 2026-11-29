@@ -42,7 +42,7 @@ def public_call(name, receiver, args, kw, function):
     if name == "._eval_nseries":
         params = inspect.signature(function).bind(*args, **kw).arguments
         cdir = params.get("cdir", 0)
-        if cdir in (-1, 0, 1):
+        if cdir in (-1, 0, 1, sympy.I, -sympy.I):
             return ".nseries", receiver, [params["x"], 0, params["n"]], {"logx": params["logx"], "cdir": cdir}
     if name == "._eval_as_leading_term":
         params = dict(inspect.signature(function).bind(*args, **kw).arguments)
@@ -187,8 +187,6 @@ def fixture_tree(value, serialize):
     module, name = cls.__module__, cls.__qualname__
     if value is object:
         return {"t": "NativeObjectConstructor"}
-    if module == "sympy.series.formal" and name in ("FormalPowerSeriesProduct", "FormalPowerSeriesCompose", "FormalPowerSeriesInverse"):
-        return {"t": "CompoundFormalSeries", "operation": name, "series": [serialize(s) for s in value.args]}
     if module == "sympy.core.tests.test_sympify":
         test, _, local = name.partition(".<locals>.")
         if test in ("test_sympify_mro", "test_sympify_converter") and local in ("a", "b", "c"):
