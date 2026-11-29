@@ -1136,3 +1136,18 @@ it('prints polynomial domains and modules using the selected alphabet', () => {
   expect(ascii(basis).split('\n')[0]?.trimStart()).toMatch(/^\/\[ 2\]/);
   expect(ascii(new sj.GroebnerBasis([x.add(1), x], [x], 'QQ', 'lex'))).toBe('GroebnerBasis([x + 1, x], x, domain=QQ, order=lex)');
 });
+
+it('prints tensor products, symmetric differences and Fourier series with explicit coefficients', () => {
+  const [x, k, n] = sj.symbols('x k n');
+  const A = sj.MatrixSymbol('A', 3, 3), B = sj.MatrixSymbol('B', 3, 3);
+  expect(pretty(sj.TensorProduct(sj.MatAdd(A, B), A), { useUnicode: true, wrapLine: false })).toBe('(A + B)⊗A');
+  expect(pretty(sj.TensorProduct(A, B), { useUnicode: false })).toBe('A.*B');
+  const d = new sj.SymmetricDifferenceNode([sj.interval(2, 3), sj.interval(3, 5)]);
+  expect(pretty(d, { useUnicode: true, wrapLine: false })).toBe('[2, 3] ∆ [3, 5]');
+  // SymPy: ASCII pretty printing of SymmetricDifference is not implemented
+  expect(() => pretty(d, { useUnicode: false })).toThrow(sj.NotImplementedError);
+  const series = (a: Expr, b: Expr) => new sj.FourierSeries(x, x, sj.mul(-1, sj.pi), sj.pi, { coefficients: [S.Zero, sj.SeqFormula(a, [k, 1, sj.oo]), sj.SeqFormula(b, [n, 1, sj.oo])] });
+  expect(pretty(series(S.Zero, S.Zero), { useUnicode: false })).toBe('0');
+  expect(pretty(series(sj.pow(k, -1), S.Zero), { useUnicode: false })).toContain('...');
+  expect(pretty(series(S.Zero, sj.pow(n, -1)), { useUnicode: false })).toContain('...');
+});

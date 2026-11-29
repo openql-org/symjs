@@ -991,7 +991,30 @@ export type ArrayReplacements = ReadonlyMap<Expr, ArrayInput>;
  *
  * @see SymPy `sympy.tensor.tensor.TensExpr`
  */
+/** Set while `TensExpr.equals` compares canonical forms, so that nested comparisons stay structural. */
+let comparingCanonical = false;
+
 export abstract class TensExpr extends ExtensionExpr {
+  /**
+   * Tests whether two tensor expressions are equal, also when they differ only by the symmetries
+   * and dummy names that `canonBp` removes.
+   *
+   * @param other - The expression to compare with.
+   * @returns Whether both sides have the same canonical form.
+   * @see SymPy `sympy.tensor.tensor.TensExpr.equals`
+   */
+  override equals(other: ExprLike): boolean {
+    if (super.equals(other)) return true;
+    if (comparingCanonical) return false;
+    const o = sympify(other);
+    if (!isTens(o)) return false;
+    comparingCanonical = true;
+    try {
+      return this.canonBp().key === o.canonBp().key;
+    } finally {
+      comparingCanonical = false;
+    }
+  }
   /**
    * Lists all indices in slot order, including contracted indices.
    *
@@ -1605,7 +1628,7 @@ export class Tensor extends TensExpr {
    * @returns The extended bindings, or `NoMatch` if matching fails.
    */
   override matchInternal(expr: Expr, repl: ExprMap<Expr>): ExprMap<Expr> | NoMatchResult {
-    if (this.equals(expr)) return repl;
+    if (this.key === expr.key) return repl;
     if (!(expr instanceof Tensor) || !this.head.equals(expr.head)) return NoMatch;
     for (const form of expr.symmetrizedForms()) {
       const m = this.matchesForm(form, repl);

@@ -978,3 +978,16 @@ it('keeps an undecided parameter sign and checks extrema across zero', () => {
   expect(() => Q.maximum(f, x, interval(y, 2))).toThrow(NotImplementedError);
   expect(() => Q.maximum(f, x, interval(-1, y))).toThrow(NotImplementedError);
 });
+
+it('checks solveset candidates and prefilters reduce_inequalities like SymPy', () => {
+  const [x] = symbols('x');
+  // SymPy domain_check: no candidate where a part of the equation is infinite or undefined
+  expect(String(solveset(p('(x/(x + 1) + 3)**(-2)'), x, Reals))).toBe('EmptySet');
+  expect(String(solveset(p('(x - 1)/(1 + 1/(x - 1))'), x, Reals))).toBe('EmptySet');
+  expect(String(solveset(p('Piecewise((0, Eq(x, 0)), (x**2/Abs(x), True))'), x, Reals))).toBe('{0}');
+  expect(String(solveset(SS.Zero, undefined, finiteSet(1, 2)))).toBe('{1, 2}');
+  // relations decided for real symbols
+  expect(String(sj.reduceInequalities([p('x**2 >= 0')]))).toBe('True');
+  expect(String(sj.reduceInequalities([p('x**2 < 0')]))).toBe('False');
+  expect(String(sj.reduceInequalities([p('x**2 >= 0'), p('x < 1')]))).toBe('(-oo < x) & (x < 1)');
+});

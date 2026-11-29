@@ -855,22 +855,44 @@ const secondPowerSeriesOrdinary: Solver = (p) => {
   const m = powerSeriesMatch(p);
   if (m?.kind !== 'ordinary') return undefined;
   const x = p.x;
+  const x0 = p.series?.point ?? S.Zero;
+  const terms = p.series?.terms ?? SERIES_TERMS;
+  // the coefficients as polynomials in t = x - x0
+  const t = new Dummy('t');
+  const shifted = [0, 1, 2].map((d) => expand(xreplace(getOrThrow(m.r, d), [[x, add(t, x0)]])));
+  const polys: Map<number, Expr>[] = [];
+  for (const c of shifted) {
+    const pc = polyCoefficients(c, t);
+    if (!pc) return undefined;
+    polys.push(pc);
+  }
+  // SymPy's recurrence relates r(n + d - j) for the terms t**j of the coefficient of the d-th derivative
+  const offsets = polys.flatMap((c, d) => [...c.entries()].filter(([, v]) => !isZero(v)).map(([j]) => d - j));
+  const maxOffset = Math.max(...offsets);
+  const startiter = -Math.min(...offsets);
   const [C0, C1] = [C(1), C(2)];
   const coeffs: Expr[] = [C0, C1];
-  for (let k = 2; k < SERIES_TERMS - 1; k++) {
-    // the coefficient of x**(k - 2) in a3*f'' + b3*f' + c3*f with f = sum a_j*x**j, a_k unknown
-    const a = new Dummy('a');
-    const f = add(...[...coeffs, a].map((c, j) => mul(c, pow(x, j))));
-    const lhs = expand(add(...[0, 1, 2].map((d) => mul(getOrThrow(m.r, d), diff(f, x, d)))));
-    const pc = defined(polyCoefficients(lhs, x), 'polynomial in x');
-    // a_k occurs in this coefficient
-    const eq = getOrThrow(pc, k - 2);
-    const ca = diff(eq, a);
-    // x = 0 is an ordinary point, so a_k occurs
-    coeffs.push(expand(mul(-1, xreplace(eq, [[a, S.Zero]]), pow(ca, -1))));
-  }
-  const series = add(...coeffs.map((c, j) => mul(c, pow(x, j))));
-  return [Eq(p.fx, add(collect(expandMul(series), [C0, C1]), new Order([pow(x, SERIES_TERMS)])))];
+  const coefficient = (k: number): Expr => {
+    while (coeffs.length <= k) {
+      const n = coeffs.length;
+      // the coefficient of t**(n - 2) in a3*f'' + b3*f' + c3*f with f = sum a_j*t**j, a_n unknown
+      const a = new Dummy('a');
+      const f = add(...[...coeffs, a].map((c, j) => mul(c, pow(t, j))));
+      const lhs = expand(add(...[0, 1, 2].map((d) => mul(at(shifted, d), diff(f, t, d)))));
+      const eq = getOrThrow(defined(polyCoefficients(lhs, t), 'polynomial in t'), n - 2);
+      coeffs.push(expand(mul(-1, xreplace(eq, [[a, S.Zero]]), pow(diff(eq, a), -1))));
+    }
+    return at(coeffs, k);
+  };
+  // the coefficient fixed before the recurrence starts, then terms - 3 steps of the recurrence
+  const prefilled = maxOffset + startiter - 1;
+  const counted = startiter > 0 && prefilled >= 2 && !isZero(coefficient(prefilled)) ? 1 : 0;
+  const steps = terms - 3 - counted;
+  const highest = Math.max(counted ? prefilled : 1, steps > 0 ? maxOffset + startiter + steps - 1 : 1);
+  for (let k = 2; k <= highest; k++) coefficient(k);
+  const series = add(...coeffs.slice(0, highest + 1).map((c, j) => mul(c, pow(t, j))));
+  const collected = subs(collect(expandMul(series), [C0, C1]), [[t, add(x, mul(-1, x0))]]);
+  return [Eq(p.fx, add(collected, new Order([pow(x, terms)])))];
 };
 
 /** The Taylor coefficients c_0, ..., c_n of e at x = 0. */

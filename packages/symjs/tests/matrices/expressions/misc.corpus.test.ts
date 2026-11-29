@@ -254,7 +254,7 @@ describe("sympy/matrices/expressions/tests/test_sets.py", () => {
   //   raises(TypeError, lambda: MatrixSet(2, 2, (1, 2, 3)))
   //   => None
   it.todo("test_MatrixSet:38");
-  it.fails("test_SetKind_MatrixSet:42", () => {
+  it("test_SetKind_MatrixSet:42", () => {
     expect(sympyStr(kindOf(MatrixSet(rational(2), rational(2), Reals)))).toBe('SetKind(MatrixKind(NumberKind))');
   });
 });

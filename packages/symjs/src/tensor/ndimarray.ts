@@ -46,6 +46,9 @@ import { evalf as evalfExpr } from '../numeric/evalf';
 import { expand as expandExpr } from '../simplify/expand';
 import { simplify as simplifyExpr } from '../simplify/simplify';
 import { IdxNode } from './idx';
+import { SetExpr, SetKind, setKindOf } from '../sets/sets';
+import { MatrixSetNode } from '../matrices/expressions/misc';
+import { ComplexRegionNode } from '../sets/complexregion';
 import type { Kind } from '../core/kind';
 import { ArrayKindNode, BooleanKind, NumberKind, UndefinedKind } from '../core/kind';
 
@@ -245,7 +248,9 @@ const product = (xs: readonly number[]): number => xs.reduce((a, b) => a * b, 1)
 type Parsed = { shape: number[]; flat: Expr[]; sparse?: undefined } | { shape: number[]; sparse: Map<number, Expr>; flat?: undefined };
 
 /** SymPy _handle_ndarray_creation_inputs. */
-function parseInput(iterable: ArrayInput, shapeIn: ShapeInput | undefined): Parsed {
+function parseInput(iterableIn: ArrayInput, shapeIn: ShapeInput | undefined): Parsed {
+  // an immutable matrix converts like its explicit matrix
+  const iterable = iterableIn instanceof ImmutableMatrixNode ? iterableIn.matrix : iterableIn;
   if (shapeIn === undefined) {
     if (iterable instanceof SparseNDimArray) return { shape: [...iterable.shape], sparse: new Map(iterable.sparseArray) };
     if (iterable instanceof NDimArray) return { shape: [...iterable.shape], flat: iterable.flatElements() };
@@ -1654,6 +1659,9 @@ export class Flatten implements Iterable<Expr> {
  */
 export function kindOf(e: Expr | Matrix): Kind {
   if (e instanceof ImmutableMatrixNode) return kindOf(e.matrix);
+  if (e instanceof ComplexRegionNode) return kindOf(e.sets);
+  if (e instanceof MatrixSetNode) return SetKind(MatrixKind(NumberKind));
+  if (e instanceof SetExpr) return setKindOf(e, kindOf);
   if (e instanceof Matrix) {
     const elementKind = e.data.length ? kindOf(at(e.data, 0)) : NumberKind;
     return MatrixKind(e.data.some((entry) => kindOf(entry) !== elementKind) ? UndefinedKind : elementKind);

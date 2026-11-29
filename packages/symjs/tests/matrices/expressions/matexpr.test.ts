@@ -1174,3 +1174,11 @@ it('compares explicit matrices using zero tests on their entry differences', () 
   expect(sj.Ne(a, ImmutableMatrix([[x, 2]]))).toBe(S.true);
   expect(sj.Eq(a, ImmutableMatrix([[2, 1]]))).toBeInstanceOf(sj.Rel);
 });
+
+it('expand distributes a matrix product over matrix sums (SymPy MatMul._eval_expand_mul)', () => {
+  const n = symbol('n');
+  const [A, B, C, D] = ['A', 'B', 'C', 'D'].map((s) => MatrixSymbol(s, n, n));
+  const product = MatMul(MatAdd(A!, B!), MatAdd(C!, D!));
+  expect(sstr(sj.expand(product))).toBe('A*C + A*D + B*C + B*D');
+  expect(sstr(sj.expand(product, { mul: false }))).toBe('(A + B)*(C + D)');
+});

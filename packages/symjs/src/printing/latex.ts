@@ -393,6 +393,8 @@ function printNamedFunction(name: string, args: readonly Expr[], exp?: string): 
       return `SetExpr\\left(${a}\\right)`;
     case 'WedgeProduct':
       return l.join(' \\wedge ');
+    case 'TensorProduct':
+      return l.join(' \\otimes ');
     case 'SingularityFunction': {
       const shift = texOf(impl.add(at(args, 0), impl.mul(-1, at(args, 1))));
       const power = texOf(at(args, 2));

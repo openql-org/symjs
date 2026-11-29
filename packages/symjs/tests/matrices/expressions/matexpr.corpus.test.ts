@@ -1308,7 +1308,7 @@ describe("sympy/matrices/expressions/tests/test_matexpr.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(MatAdd(new MatrixSymbol('A', n, n), new MatrixSymbol('B', n, n)).mul(MatAdd(new MatrixSymbol('C', n, n), new MatrixSymbol('D', n, n))))).not.toBe('A*C + A*D + B*C + B*D');
   });
-  it.fails("test_factor_expand:365", () => {
+  it("test_factor_expand:365", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(expand(MatMul(MatAdd(new MatrixSymbol('A', n, n), new MatrixSymbol('B', n, n)), MatAdd(new MatrixSymbol('C', n, n), new MatrixSymbol('D', n, n)))))).toBe('A*C + A*D + B*C + B*D');
   });

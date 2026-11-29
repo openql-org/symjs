@@ -612,7 +612,7 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
   it("test_ndim_array_converting:218", () => {
     expect(sympyStr(new MutableDenseNDimArray(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))))).toBe('[[1, 2], [3, 4]]');
   });
-  it.fails("test_ndim_array_converting:219", () => {
+  it("test_ndim_array_converting:219", () => {
     expect(sympyStr(MutableDenseNDimArray(ImmutableDenseMatrix(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]))))).toBe('[[1, 2], [3, 4]]');
   });
   it("test_ndim_array_converting:220", () => {
@@ -643,7 +643,7 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
   it("test_ndim_array_converting:234", () => {
     expect(sympyStr(new MutableSparseNDimArray(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]])))).toBe('[[1, 2], [3, 4]]');
   });
-  it.fails("test_ndim_array_converting:235", () => {
+  it("test_ndim_array_converting:235", () => {
     expect(sympyStr(MutableSparseNDimArray(new ImmutableSparseMatrix(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]]))))).toBe('[[1, 2], [3, 4]]');
   });
   it("test_ndim_array_converting:236", () => {

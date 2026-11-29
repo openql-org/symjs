@@ -655,7 +655,7 @@ export function reduceRationalInequalities(exprs: readonly (readonly (ExprLike |
     if (make === undefined) throw new TypeError(`reduceRationalInequalities: invalid relation ${op}`);
     return make(f, 0);
   };
-  const result = orB(...exprs.map((group) => reduceInequalities(group.map(relation), [gen])));
+  const result = orB(...exprs.map((group) => reduceSystem(group.map(relation), [gen], false)));
   return relational ? result : asSet(result);
 }
 
@@ -674,6 +674,11 @@ export function reduceRationalInequalities(exprs: readonly (readonly (ExprLike |
  * ```
  */
 export function reduceInequalities(ineqsIn: readonly ExprLike[] | ExprLike, symbols: readonly Sym[] = []): Expr {
+  return reduceSystem(ineqsIn, symbols, true);
+}
+
+/** reduce_inequalities; `prefilter` drops the relations that hold for every real value of their symbols. */
+function reduceSystem(ineqsIn: readonly ExprLike[] | ExprLike, symbols: readonly Sym[], prefilter: boolean): Expr {
   const ineqs = (isExprList(ineqsIn) ? ineqsIn : [ineqsIn]).map((e) => sympify(e));
   const rels: Expr[] = ineqs.map((e) => (e instanceof Rel || e instanceof BoolAtom || e instanceof BoolOp ? e : Eq(e, 0)));
   const gens = symbols.length ? symbols : ([...new Map(rels.flatMap((r) => [...r.freeSymbols()].filter((s) => s instanceof Sym)).map((s) => [s.key, s])).values()] as Sym[]);
@@ -683,6 +688,13 @@ export function reduceInequalities(ineqsIn: readonly ExprLike[] | ExprLike, symb
     if (!(r instanceof Rel)) {
       parts.push(r);
       continue;
+    }
+    // SymPy's prefilter: with the symbols recast as real, a relation may already decide (x**2 >= 0)
+    if (prefilter) {
+      const recast = [...r.freeSymbols()].filter((s) => s instanceof Sym && isReal(s) === undefined).map((s): [Expr, Expr] => [s, new Dummy(cast(s, Sym).name, { real: true })]);
+      const decided = { Eq, Ne, Ge, Gt, Le, Lt }[r.op](xreplace(r.lhs, recast), xreplace(r.rhs, recast));
+      if (decided === S.true) continue;
+      if (decided === S.false) return S.false;
     }
     const fs = [...r.freeSymbols()].filter((s) => s instanceof Sym).filter((s) => gens.some((g) => g.key === s.key));
     if (fs.length !== 1) throw new NotImplementedError('reduce_inequalities: multivariate inequality');
@@ -762,6 +774,23 @@ function linearInequality(r: Rel, x: Sym): Expr {
  */
 export function solveset(fIn: ExprLike, symbol?: ExprLike, domain: SetExpr = Complexes): SetExpr {
   const f = sympify(fIn);
+  const result = solvesetUnchecked(f, symbol, domain);
+  if (!(result instanceof FiniteSet) || !(symbol instanceof Sym) && symbol !== undefined) return result;
+  const x = symbol ?? [...f.freeSymbols()].find((s) => s instanceof Sym);
+  if (!(x instanceof Sym)) return result;
+  // SymPy _solveset with _check: a candidate where a part of the equation is infinite or undefined is not a solution
+  const parts = f instanceof Rel ? (f.op === 'Eq' ? [f.lhs, f.rhs] : []) : [f];
+  const defined = (e: Expr, v: Expr): boolean => {
+    if (!e.has(x)) return true;
+    // the pieces of a Piecewise that do not apply there may be undefined (Piecewise((0, Eq(x, 0)), (1/x, True)))
+    if (e instanceof Piecewise) return true;
+    return !(subs(e, [[x, v]]) instanceof Special) && e.args.every((a) => defined(a, v));
+  };
+  const kept = result.args.filter((v) => v instanceof CRootOf || v.freeSymbols().size > 0 || (!(v instanceof Special) && parts.every((e) => defined(e, v))));
+  return kept.length === result.args.length ? result : finiteSet(...kept);
+}
+
+function solvesetUnchecked(f: Expr, symbol: ExprLike | undefined, domain: SetExpr): SetExpr {
   if (!(domain instanceof SetExpr)) throw new TypeError('solveset: a set domain is required');
   if (symbol instanceof SetExpr) throw new RangeError('solveset: expected a scalar unknown');
   const free = [...f.freeSymbols()];
@@ -1204,7 +1233,10 @@ function solvesetAlgebraic(gIn: Expr, x: Sym, domain: SetExpr): SetExpr {
     if (inv !== undefined) return solveset(inv, x, domain);
     const pw = domain === Reals ? invertRealPower(gIn, x) : undefined;
     if (pw) return pw;
-    if (some(gIn, (term) => term instanceof Pow && term.base.has(x) && !term.exp.has(x) && term.exp.freeSymbols().size > 0)) {
+    // a symbolic exponent of x, or b**x = c with a base of unknown sign (its real solutions are not the
+    // real ones of its complex solutions)
+    const constantTerm = gIn instanceof Add && gIn.args.some((t) => !t.has(x));
+    if (some(gIn, (term) => term instanceof Pow && (term.base.has(x) ? !term.exp.has(x) && term.exp.freeSymbols().size > 0 : constantTerm && term.exp.has(x) && isPositive(term.base) !== true))) {
       return new ConditionSet(x, Eq(gIn, 0), domain);
     }
     const g = gIn;

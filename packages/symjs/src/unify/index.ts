@@ -11,7 +11,8 @@
 export { unify } from './usympy';
 export { rewriterule } from './rewrite';
 export type { RewriteRule } from './rewrite';
-export { Compound, CondVariable, Variable, index } from './core';
+export { Compound, CondVariable, Variable, index, unify as coreUnify } from './core';
+export type { Term as UnifyTerm, UnifyFns } from './core';
 /**
  * Structural unification and reconstruction of symbolic expressions.
  *

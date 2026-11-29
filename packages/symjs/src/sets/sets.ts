@@ -18,10 +18,11 @@ import type { Truth } from '../core/truth';
 import type { ExprLike } from '../core/nodes';
 import { Add, BoolAtom, Constant, Expr, ExtensionExpr, Float, Fn, Dummy, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, WildFunction, impl } from '../core/nodes';
 import type { UndefinedFunction } from '../core/undef';
-import { isNoMatch, truthAnd, truthNot } from '../core/truth';
+import { NoMatch, isNoMatch, truthAnd, truthNot, type NoMatchResult } from '../core/truth';
+import { Kind, NumberKind, TupleKind, UndefinedKind } from '../core/kind';
 import { add, div, mul, neg, pow, sympify } from '../core/ops';
 import { Eq, Ge, Gt, Le, Lt } from '../core/logic';
-import { and, not, or } from '../core/boolalg';
+import { and, not, or, xor } from '../core/boolalg';
 import { compareKeys, sortKey } from '../printing/sortkey';
 import { at, cast, expectType, first, getOrThrow } from '../core/guard';
 import { Max, Min } from '../functions/special/special';
@@ -2019,6 +2020,9 @@ class SetOp extends SetExpr {
   }
   override get boundary(): SetExpr {
     if (this.op !== 'Union') return super.boundary;
+    // joining sets: the boundary of the evaluated union drops the points where the operands meet
+    const joined = union(...this.args);
+    if (!(joined instanceof SetOp && joined.op === 'Union')) return joined.boundary;
     return complement(union(...this.args.map((s) => s.boundary)), union(...this.args.map((s) => s.interior)));
   }
   override get isFiniteSet(): Truth {
@@ -2572,6 +2576,23 @@ export class SymmetricDifferenceNode extends SetExpr {
   override elementOf(x: Expr): Truth {
     const [a, b] = this.args.map((s) => containsQ(s, x));
     return a === undefined || b === undefined ? 'unknown' : a !== b;
+  }
+  /**
+   * Indicates whether the elements can be enumerated: every operand must be iterable.
+   *
+   * @see SymPy `sympy.sets.sets.SymmetricDifference.is_iterable`
+   */
+  override get isIterable(): boolean { return this.args.every((s) => s.isIterable); }
+  /**
+   * Enumerates the elements that lie in an odd number of the operands.
+   *
+   * @returns The elements in round-robin order of the operands.
+   * @see SymPy `sympy.sets.sets.SymmetricDifference.__iter__`
+   */
+  *[Symbol.iterator](): Generator<Expr> {
+    for (const item of roundrobin(...this.args.map(elements))) {
+      if (this.args.filter((s) => containsQ(s, item) === true).length % 2 === 1) yield item;
+    }
   }
 }
 
@@ -3553,6 +3574,19 @@ export function isSubset(a: SetExpr, b: SetExpr): boolean | undefined {
     const p = polyCoefficients(a.expr, a.variable);
     if (p && [...p.values()].every((c) => isReal(c) === true)) return true;
   }
+  if (a instanceof ImageSet && a.variable instanceof Sym) {
+    // the image of a point lies in the product of the images of its components
+    if (a.expr instanceof TupleNode && b instanceof ProductSetNode && b.args.length === a.expr.args.length) {
+      const variable = a.variable;
+      const parts = a.expr.args.map((c, i) => isSubset(new ImageSet(variable, c, a.base), cast(at(b.args, i), SetExpr)));
+      if (parts.every((c) => c === true)) return true;
+    }
+    // an integer polynomial maps integers to integers
+    if ([Integers, Rationals, Reals, Complexes].some((t) => t === b) && isSubset(a.base, Integers) === true) {
+      const p = polyCoefficients(a.expr, a.variable);
+      if (p && [...p.values()].every((c) => c instanceof Rational && c.isInteger)) return true;
+    }
+  }
   if (a instanceof ProductSetNode && b instanceof FiniteSet && a.args.every((s) => s instanceof FiniteSet)) {
     if (a.length > b.args.length) return false;
     const points = b.args.filter((p) => a.elementOf(p) === true);
@@ -3632,6 +3666,7 @@ export function asRelational(s: SetExpr, x: Expr): Expr {
     ? and(contains(s.base, x), new LambdaNode([s.variable, s.condition]).call(x)) : S.false;
   if (s instanceof SetOp && s.op === 'Complement') return and(asRelational(at(s.args, 0), x), not(asRelational(at(s.args, 1), x)));
   if (s instanceof Range) return rangeAsRelational(s, x);
+  if (s instanceof SymmetricDifferenceNode) return xor(...s.args.map((a) => asRelational(a, x)));
   throw new NotImplementedError('as_relational: unsupported set');
 }
 
@@ -3755,3 +3790,99 @@ impl.setIntersection = (a, b) => intersection(cast(a, SetExpr, 'intersection ope
 registerRewrite('Set', 'FiniteSet', (_args, e) => (e instanceof PowerSetNode ? e.rewriteAsFiniteSet() : undefined));
 registerRewrite('Set', 'PowerSet', (_args, e) => e instanceof FiniteSet ? e.rewriteAsPowerSet() : undefined);
 registerRewrite('Set', 'Union', (_args, e) => (e instanceof DisjointUnionNode ? e.rewriteAsUnion() : undefined));
+
+// ---------------------------------------------------------------------------
+// SetKind
+// ---------------------------------------------------------------------------
+
+const setKinds = new Map<string, SetKindNode>();
+
+/**
+ * The kind of every set, parametrised by the kind of its elements.
+ *
+ * @see SymPy `sympy.sets.sets.SetKind`
+ */
+export class SetKindNode extends Kind {
+  /**
+   * Creates a `SetKind`.
+   *
+   * @param elementKind - The kind of the elements, or `NoMatch` for the kind of the empty set.
+   */
+  constructor(
+    /**
+     * The kind of the elements, `NoMatch` for the empty set.
+     *
+     * @see SymPy `sympy.sets.sets.SetKind.element_kind`
+     */
+    readonly elementKind: Kind | NoMatchResult = NoMatch,
+  ) { super(); }
+  /**
+   * The cached `SetKind` of the given element kind.
+   *
+   * @param elementKind - The kind of the elements, `NoMatch` for the empty set.
+   * @returns The shared `SetKind` instance.
+   */
+  static of(elementKind: Kind | NoMatchResult = NoMatch): SetKindNode {
+    const key = elementKind.toString();
+    let kind = setKinds.get(key);
+    if (kind === undefined) {
+      kind = new SetKindNode(elementKind);
+      setKinds.set(key, kind);
+    }
+    return kind;
+  }
+  /**
+   * Formats the kind as SymPy prints it.
+   *
+   * @returns `SetKind(<element kind>)`, or `SetKind()` for the empty set.
+   */
+  toString(): string { return isNoMatch(this.elementKind) ? 'SetKind()' : `SetKind(${this.elementKind.toString()})`; }
+}
+
+/**
+ * Builds the shared `SetKind` of an element kind.
+ *
+ * @param elementKind - The kind of the elements; omitted for the kind of the empty set.
+ * @returns The `SetKind` instance.
+ * @see SymPy `sympy.sets.sets.SetKind`
+ * @example
+ * ```ts
+ * import { NumberKind, SetKind } from '@symjs/symjs';
+ * SetKind(NumberKind).toString(); // => SetKind(NumberKind)
+ * ```
+ */
+export const SetKind = /* @__PURE__ */ callableClass(SetKindNode, (elementKind?: Kind): SetKindNode => SetKindNode.of(elementKind));
+
+const sameKinds = (kinds: readonly Kind[]): boolean => kinds.every((k) => k.toString() === at(kinds, 0).toString());
+
+/**
+ * The kind of a set (SymPy `Set.kind`), given the kind of a single element expression.
+ *
+ * @internal
+ * @param s - The set.
+ * @param kindOf - The kind of an element expression.
+ * @returns The `SetKind` of the set.
+ */
+export function setKindOf(s: SetExpr, kindOf: (e: Expr) => Kind): Kind {
+  const recurse = (t: Expr): Kind => setKindOf(cast(t, SetExpr), kindOf);
+  // the kind shared by all, else the given kind (SymPy compares the kinds of the operands)
+  const common = (kinds: readonly Kind[], none: Kind, mixed: Kind): Kind => (!kinds.length ? none : sameKinds(kinds) ? at(kinds, 0) : mixed);
+  if (s === EmptySet) return SetKind();
+  if (s === UniversalSet) return SetKind(UndefinedKind);
+  if (s instanceof NamedSet || s instanceof Interval || s instanceof Range) return SetKind(NumberKind);
+  // a finite set has elements (an empty one is EmptySet)
+  if (s instanceof FiniteSet) return SetKind(common(s.args.map(kindOf), UndefinedKind, UndefinedKind));
+  if (s instanceof ImageSet) return SetKind(kindOf(s.expr));
+  if (s instanceof ConditionSet) return SetKind(s.variable instanceof TupleNode ? new TupleKind(...s.variable.args.map(kindOf)) : kindOf(s.variable));
+  // the factors of a product are not empty
+  if (s instanceof ProductSetNode) return SetKind(new TupleKind(...s.args.map((a) => cast(recurse(a), SetKindNode).elementKind).filter((k): k is Kind => k instanceof Kind)));
+  if (s instanceof PowerSetNode) return SetKind(recurse(s.arg));
+  if (s instanceof SetOp) {
+    if (s.op === 'Complement') return recurse(first(s.args));
+    const union = s.op === 'Union';
+    const kinds = s.args.filter((a) => a !== (union ? EmptySet : UniversalSet)).map(recurse);
+    return union ? common(kinds, SetKind(), SetKind(UndefinedKind)) : common(kinds, SetKind(UndefinedKind), SetKind());
+  }
+  if (s instanceof DisjointUnionNode) return common(s.args.map(recurse), SetKind(), SetKind(UndefinedKind));
+  return SetKind(UndefinedKind);
+}

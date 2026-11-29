@@ -26,11 +26,12 @@ import { cos, im, log, re, sin, sinh, fn } from '../functions/elementary/element
 import { factor } from '../polys/sympoly';
 import { cancel } from '../simplify/rational';
 import { separatevars } from '../simplify/separatevars';
-import { powsimp } from '../simplify/powsimp';
 import { expand, expandMul, expandMulOnly } from '../simplify/expand';
 import { collect } from '../simplify/radsimp';
 import { sqrtdenest } from '../simplify/sqrtdenest';
 import { simplify } from '../simplify/simplify';
+import { trigsimp } from '../simplify/trigsimp';
+import { posify, powsimp } from '../simplify/powsimp';
 import { integrate } from '../integrals/integrate';
 import { Matrix } from '../matrices/matrix';
 import { analyticFunc, jordanForm, stronglyConnectedComponents } from '../matrices/linalg';
@@ -802,14 +803,72 @@ function solvedFor(solIn: Expr, func?: Expr): [Expr, Expr] {
   return [f, rhs];
 }
 
+/** A single checkodesol result, not the list of the results of several solutions. */
+const isCheckPair = (r: [boolean, Expr] | [boolean, Expr][]): r is [boolean, Expr] => typeof r[0] === 'boolean';
+
+/** The highest order of a derivative of f in e. */
+const derivativeOrder = (e: Expr, f: Expr): number =>
+  Math.max(0, ...subexprs(e, (d) => d instanceof Derivative && d.expr.equals(f)).map((d) => cast(d, Derivative).variableCount.reduce((a, [, k]) => a + k, 0)));
+
+/**
+ * SymPy checkodesol for a solution that is not solved for its function: the solutions of the
+ * equation for the function are checked when it can be solved, otherwise the derivatives of the
+ * implicit solution are compared with the ODE (SymPy's second and third tests).
+ */
+function checkImplicit(eq: Expr, sol: Expr, dependent: Expr | undefined): [boolean, Expr] | [boolean, Expr][] | undefined {
+  const fs = dependent ? [dependent] : subexprs(sol, (x) => x instanceof UndefFn);
+  if (fs.length !== 1) return undefined;
+  const f = cast(first(fs), UndefFn, 'the unknown function');
+  if (f.args.length !== 1) throw new RangeError(`func must be a function of one variable, not ${f.toString()}`);
+  const [l, r] = sol instanceof Rel && sol.op === 'Eq' ? [sol.lhs, sol.rhs] : [f, sol];
+  const [lhs, rhs] = r.key === f.key ? [r, l] : [l, r];
+  if (lhs.key === f.key && !rhs.has(f)) return undefined;
+  const x = cast(first(f.args), Sym);
+  const residual = add(lhs, mul(-1, rhs));
+  let solutions: Expr[] = [];
+  try {
+    solutions = solve(residual, f);
+  } catch {
+    // not solvable for the function: its derivatives are checked
+  }
+  if (solutions.length === 1) return checkExplicit(eq, f, first(solutions));
+  if (solutions.length > 1) return solutions.map((s) => checkExplicit(eq, f, s));
+  const order = derivativeOrder(eq, f);
+  // the nth derivative of an exact solution is the ODE itself
+  let s = simplify(add(trigsimp(add(diff(lhs, x, order), mul(-1, diff(rhs, x, order)))), mul(-1, trigsimp(eq))));
+  if (isZero(s)) return [true, S.Zero];
+  // solve the first derivative of the solution for f' and substitute the derivatives in decreasing order
+  const first1 = diff(residual, x);
+  const fp = derivativeOf(f, x, 1);
+  let slopes: Expr[] = [];
+  try {
+    slopes = solve(first1, fp);
+  } catch {
+    // no slope: the residual of the second test stands
+  }
+  if (!slopes.length || order < 1) return [false, s];
+  const derivatives = [first(slopes)];
+  for (let i = 2; i <= order; i++) derivatives.push(diff(at(derivatives, -1), x));
+  let current = eq;
+  for (let i = order; i >= 1; i--) {
+    current = subFuncDoit(current, derivativeOf(f, x, i), at(derivatives, i - 1));
+    current = simplify(current);
+  }
+  const num = trigsimp(asNumerDenom(current)[0]);
+  const g = new Dummy('func');
+  const [positive, reps] = posify(xreplace(num, [[f, g]]));
+  s = xreplace(xreplace(simplify(positive), [...reps]), [[g, f]]);
+  return [isZero(s), s];
+}
+
 /**
  * Substitutes the solution into the ODE and
  * checks that the result is 0. For a system (arrays of equations and of
  * solutions, one per function) the result is `[true, [0, 0, ...]]` when every
  * equation vanishes, else `[false, residuals]`; for one equation
- * `[true, 0]` or `[false, residual]`. Solutions must be explicit (solved for
- * the function); SymPy's further methods for implicit solutions are not
- * ported.
+ * `[true, 0]` or `[false, residual]`. A solution that is not solved for the
+ * function is solved for it, or checked through its derivatives; several
+ * solutions of it give one result each.
  *
  * @remarks SymPy returns `(False, 2)`.
  *
@@ -855,7 +914,7 @@ export function checkodesol(ode: ExprLike, sol: readonly ExprLike[], func?: Expr
  * @returns The verification flag and the residual after substitution.
  * @see SymPy `sympy.solvers.ode.subscheck.checkodesol`
  */
-export function checkodesol(ode: ExprLike, sol: ExprLike, func?: Expr): [boolean, Expr];
+export function checkodesol(ode: ExprLike, sol: ExprLike, func?: Expr): [boolean, Expr] | [boolean, Expr][];
 /**
  * Substitutes the solution into the ODE and
  * checks that the result is 0. For a system (arrays of equations and of
@@ -892,7 +951,12 @@ export function checkodesol(ode: ExprLike | readonly ExprLike[], sol: ExprLike |
     });
     return [checks.every(isZero), checks];
   }
-  if (isList(sol)) return sol.map((s) => checkodesol(ode, s, func));
+  if (isList(sol)) {
+    return sol.flatMap((s) => {
+      const r = checkodesol(ode, s, func);
+      return isCheckPair(r) ? [r] : r;
+    });
+  }
   const eq = residual(sympify(ode));
   const s0 = sympify(sol);
   // the function: the one differentiated in the equation, else the one in the solution
@@ -915,7 +979,14 @@ export function checkodesol(ode: ExprLike | readonly ExprLike[], sol: ExprLike |
       return [isZero(r), r];
     }
   }
+  const implicit = checkImplicit(eq, s0, dependent);
+  if (implicit !== undefined) return implicit;
   const [f, rhs] = solvedFor(s0, dependent);
+  return checkExplicit(eq, f, rhs);
+}
+
+/** SymPy checkodesol for a solution solved for its function: substitution, also of a truncated series. */
+function checkExplicit(eq: Expr, f: Expr, rhs: Expr): [boolean, Expr] {
   const order = getO(rhs);
   if (order instanceof Order && f instanceof UndefFn && f.args.length === 1) {
     const x = first(f.args);

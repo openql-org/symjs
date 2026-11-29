@@ -649,7 +649,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
   it("test_point:159", () => {
     expect(() => Point2D(rational(1), rational(1), { evaluate: false }).transform(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]))).toThrow(RangeError);
   });
-  it.fails("test_point:162", () => {
+  it("test_point:162", () => {
     expect(sympyStr(Point(rational(0), rational(0), rational(0), rational(0), { evaluate: false }).contains(0))).toBe('True');
   });
   it("test_point:163", () => {

@@ -115,7 +115,7 @@ describe("sympy/matrices/tests/test_sparse.py", () => {
   it("test_sparse_matrix:41", () => {
     expect(sympyStr(new MutableSparseMatrix(0, 0, []).colJoin(MutableDenseMatrix.from(Matrix.of([[rational(1)], [rational(2)]]))))).toBe('Matrix([[1], [2]])');
   });
-  it.fails("test_sparse_matrix:47", () => {
+  it("test_sparse_matrix:47", () => {
     expect(sympyStr(new MutableSparseMatrix(0, 0, []).hstack(new MutableSparseMatrix(0, 1, []), new MutableSparseMatrix(0, 2, []), new MutableSparseMatrix(0, 3, [])))).toBe('Matrix(0, 6, [])');
   });
   it("test_sparse_matrix:49", () => {

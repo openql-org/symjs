@@ -138,8 +138,9 @@ export class PointNode extends GeometryEntity {
    * @returns Whether the operand belongs to the entity.
    */
   override contains(item: unknown): boolean {
-    if (this instanceof Point2DNode || this instanceof Point3DNode) return item instanceof Expr && item.key === this.key;
-    return item instanceof Expr && this.args.some((a) => a.key === item.key);
+    const e = typeof item === 'number' || typeof item === 'bigint' ? sympify(item) : item;
+    if (this instanceof Point2DNode || this instanceof Point3DNode) return e instanceof Expr && e.key === this.key;
+    return e instanceof Expr && this.args.some((a) => a.key === e.key);
   }
 
   /**

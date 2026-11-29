@@ -374,7 +374,7 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(continuousDomain(new Add([x, fn('gamma', [pi])]), x, Reals))).toBe('Reals');
   });
-  it.fails("test_continuous_domain_neg_power:149", () => {
+  it("test_continuous_domain_neg_power:149", () => {
     const x = new Sym('x');
     expect(sympyStr(continuousDomain(new Pow(new Add([rational(-2), x]), new Add([rational(1), new Mul([rational(-1), x])])), x, Reals))).toBe('Interval.open(2, oo)');
   });
@@ -818,7 +818,7 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(stationaryPoints(fn('sin', [x], { evaluate: false }), x, interval(rational(0), new Mul([rational(1, 4), pi]), false, true)))).toBe('EmptySet');
   });
-  it.fails("test_stationary_points:290", () => {
+  it("test_stationary_points:290", () => {
     const x = new Sym('x');
     expect(sympyStr(stationaryPoints(fn('tan', [x], { evaluate: false }), x, Reals))).toBe('EmptySet');
   });

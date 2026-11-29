@@ -11,7 +11,7 @@ import { solvePolySystem } from './polysys';
 import { ask, Q } from '../core/refine';
 import type { ExprLike } from '../core/nodes';
 import { Expr, Add, BoolAtom, Constant, Dummy, Float, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, UndefFn, impl, isNum } from '../core/nodes';
-import { add, couldExtractMinusSign, exp, mul, pow, sympify } from '../core/ops';
+import { add, asBaseExp, couldExtractMinusSign, exp, mul, pow, splitCoeff, sympify } from '../core/ops';
 import { freeSymbols, mapBottomUp, piecewiseFold, rebuild, some, subs, xreplace, xreplace as xreplaceS } from '../core/traverse';
 import { and, not, or } from '../core/boolalg';
 import { Lt, Ne, piecewise } from '../core/logic';
@@ -22,7 +22,7 @@ import { evalf } from '../numeric/evalf';
 import { evalMp, fromMpc } from '../numeric/mpeval';
 import { cmp as compareMpf, fromNumber } from '../numeric/mpf';
 import { cabs } from '../numeric/mpfun';
-import { rationalFromString } from '../core/numberutils';
+import { integerLog, rationalFromString } from '../core/numberutils';
 import { diff } from '../calculus/diff';
 import { Concrete } from '../core/concrete';
 import { acos, asin, atan, cosh, sinh, tanh, tan, sin, cos, fn, log } from '../functions/elementary/elementary';
@@ -47,7 +47,8 @@ import { simplify } from '../simplify/simplify';
 import { factorTerms } from '../simplify/exprtools';
 import { asNumerDenom, asRealImag, isConstantTruth, isPolynomial } from '../core/methods';
 import { expandFunc } from '../functions/special/special';
-import { perfectPower } from '../ntheory/factor';
+import { divisors, perfectPower } from '../ntheory/factor';
+import { sqrtDepth, sqrtdenest } from '../simplify/sqrtdenest';
 import { powdenest } from '../simplify/powsimp';
 import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
@@ -227,39 +228,268 @@ export function denoms(expr: ExprLike, ...symbols: Sym[]): Set<Expr> {
  * unrad(ex`x**(5/6) + 2`); // => [x**5 - 64, []]
  * ```
  */
+/** The number of solves running inside unrad. */
+let unradNesting = 0;
+
+/** The state SymPy's unrad passes to its recursive calls. */
+interface UnradState {
+  cov: Expr[];
+  n?: number;
+  rpt: number;
+}
+
+/** SymPy _mexpand(e, recursive=True): products and integer powers of sums expanded until nothing changes. */
+function mexpand(e: Expr): Expr {
+  let was: Expr | undefined;
+  let r = e;
+  for (let i = 0; i < 20 && (was === undefined || !was.equals(r)); i++) {
+    was = r;
+    r = expandMul(r);
+  }
+  return r;
+}
+
+/** The leading rational denominator of the exponent of a power (SymPy unrad._Q), else 1. */
+function radicalOrder(p: Expr): bigint {
+  const e = asBaseExp(p)[1];
+  if (e instanceof Rational) return e.q;
+  const c = e instanceof Mul ? first(e.args) : undefined;
+  return c instanceof Rational ? c.q : 1n;
+}
+
+/** The expression as a polynomial in the generators, or undefined when it is not one. */
+function polyGens(e: Expr, gens: readonly Expr[]): Poly | undefined {
+  try {
+    return Poly.fromExpr(e, gens);
+  } catch {
+    return undefined;
+  }
+}
+
+const gcdLcm = (a: bigint, b: bigint): bigint => a / gcdBig(a, b) * b;
+
+/**
+ * A port of SymPy's unrad: the radical-free equation and the change of variable [p, p**q - b] when one is
+ * used; undefined when there are no radicals of the unknowns.
+ */
+function unradSympy(eqIn: Expr, symsIn: readonly Sym[], state: UnradState): [Expr, Expr[]] | undefined {
+  const uflags = { check: false, simplify: false } as const;
+  // the inner solves of unrad do not remove radicals themselves
+  const vsolve = (e: Expr, s: Expr): Expr[] => {
+    unradNesting++;
+    try {
+      return solve(e, s, uflags);
+    } finally {
+      unradNesting--;
+    }
+  };
+  let syms = [...symsIn];
+  const has = (e: Expr): boolean => syms.some((s) => e.has(s));
+  const take = (d: Expr): boolean => (d instanceof Mul ? d.args : [d]).some((p) => p instanceof Pow && radicalOrder(p) !== 1n && has(p));
+  const cov = state.cov;
+  // (SymPy's composition with an earlier change of variable is never reached: each change of variable
+  // is the last step of its unrad call)
+  const setCov = (p: Expr, e: Expr): void => {
+    cov.splice(0, 2, p, e);
+  };
+  const canonical = (eq0: Expr, cv: Expr[]): [Expr, Expr[]] => {
+    let eq = eq0;
+    let c = cv;
+    if (c.length) {
+      const p = cast(at(c, 0), Sym);
+      const vanilla = new Dummy(p.name);
+      eq = xreplace(eq, [[p, vanilla]]);
+      c = [vanilla, xreplace(at(c, 1), [[p, vanilla]])];
+    }
+    eq = factorTerms(mexpand(asNumerDenom(eq)[0]), { clear: true });
+    if (eq instanceof Mul) eq = mul(...eq.args.filter((f) => !f.isNumber).map((f) => (f instanceof Pow ? f.base : f)));
+    const margs = eq instanceof Mul ? [...eq.args] : [eq];
+    let changed = false;
+    for (let i = 0; i < margs.length; i++) {
+      if (couldExtractMinusSign(at(margs, i))) {
+        margs[i] = mul(-1, at(margs, i));
+        changed = true;
+      }
+    }
+    if (changed) eq = margs.length === 1 ? first(margs) : new Mul(margs);
+    return [eq, c];
+  };
+
+  let eq = mexpand(asNumerDenom(powdenest(factorTerms(eqIn, { radical: true, clear: true })))[0]);
+  if (eq.isNumber) return undefined;
+  if (!syms.length) syms = [...eq.freeSymbols()].filter((s): s is Sym => s instanceof Sym);
+  // the radical generators b**(r/q) of the powers b**(c*r) with rational c = p/q (x**(3/2) is sqrt(x)**3,
+  // as in SymPy's Poly generators)
+  const radicalGens = (e0: Expr): [Expr, Expr, bigint][] => {
+    const byBase = new Map<string, [Expr, Expr, bigint]>();
+    // generators are the radicals of the sums, products and integer powers (not those inside functions)
+    const visit = (e: Expr): void => {
+      if (!(e instanceof Add || e instanceof Mul || e instanceof Pow)) return;
+      if (e instanceof Pow && take(e)) {
+        const [b, ex] = asBaseExp(e);
+        // a radical exponent is its rational coefficient times the rest
+        const rest = splitCoeff(ex)[1];
+        const key = `${b.key}|${rest.key}`;
+        const prior = byBase.get(key);
+        byBase.set(key, [b, rest, prior ? gcdLcm(prior[2], radicalOrder(e)) : radicalOrder(e)]);
+        // a radical inside the base of another is not a generator of its own
+        return;
+      }
+      e.args.forEach(visit);
+    };
+    visit(e0);
+    return [...byBase.values()];
+  };
+  const radsBasesLcm = (e: Expr): [Expr[], Expr[], bigint] => {
+    const info = radicalGens(e);
+    const bases = new Map(info.map(([b]) => [b.key, b]));
+    return [info.map(([b, rest, q]) => pow(b, mul(rest, Rational.of(1n, q)))), [...bases.values()], info.reduce((l, [, , q]) => gcdLcm(l, q), 1n)];
+  };
+  const info = radicalGens(eq);
+  if (!info.length) return undefined;
+  if (info.some(([, rest]) => has(rest))) return undefined;
+  // the equation as a polynomial in one dummy per generator
+  const dummies = info.map(() => new Dummy('g'));
+  // a radical is replaced as a whole (a nested radical keeps its base)
+  const toDummies = (t: Expr): Expr => {
+    if (!(t instanceof Pow) || !take(t)) return t.args.length ? rebuild(t, t.args.map(toDummies)) : t;
+    const [b, ex] = asBaseExp(t);
+    const i = info.findIndex(([bi, rest]) => bi.equals(b) && cancel(mul(ex, pow(rest, -1))) instanceof Rational);
+    if (i < 0) return t;
+    const [, rest, q] = at(info, i);
+    return pow(at(dummies, i), mul(cancel(mul(ex, pow(rest, -1))), Rational.of(q)));
+  };
+  const eqD = expandMul(toDummies(eq));
+  const polyD = polyGens(eqD, dummies);
+  // not a polynomial in them, e.g. 1 + sqrt(x)*exp(sqrt(x))
+  if (!polyD || polyD.coeffs().some((c) => take(c) || dummies.some((d) => c.has(d)))) return undefined;
+  const [rads, bases, lcm] = radsBasesLcm(eq);
+  const fromDummies = (e: Expr): Expr => subs(e, dummies.map((d, i): [Expr, Expr] => [d, at(rads, i)]));
+  const covsym = new Dummy('p', { nonnegative: true });
+  const newsyms = syms.filter((s) => rads.some((r) => r.has(s)));
+  if (newsyms.length !== syms.length) syms = newsyms;
+  const groups = new Map<string, Expr[]>([['', []]]);
+  const exprD = polyD.asExpr();
+  for (const t of exprD instanceof Add ? exprD.args : [exprD]) {
+    const key = dummies.flatMap((d, i) => (t.has(d) ? [i] : [])).join(',');
+    const list = groups.get(key);
+    const term = fromDummies(t);
+    if (list) list.push(term);
+    else groups.set(key, [term]);
+  }
+  const others = add(...getOrThrow(groups, ''));
+  groups.delete('');
+  let rterms = ordered([...groups.values()].map((ts) => add(...ts))).reverse();
+  let ok = false;
+  const depth = sqrtDepth(eq);
+  const L = Rational.of(lcm);
+  if (rterms.length === 1 && !(first(rterms) instanceof Add && lcm > 2n)) {
+    eq = add(pow(first(rterms), L), mul(-1, pow(mul(-1, others), L)));
+    ok = true;
+  } else {
+    if (rterms.length === 1 && first(rterms) instanceof Add) rterms = [...first(rterms).args];
+    if (bases.length === 1) {
+      const b = first(bases);
+      const x = first(ordered(syms.length > 1 ? [...b.freeSymbols()].filter((s) => s instanceof Sym) : syms));
+      try {
+        const inv = vsolve(add(pow(covsym, L), mul(-1, b)), x);
+        if (!inv.length) throw new NotImplementedError('unrad: no inverse');
+        const replaced = subs(subs(fromDummies(exprD), [[b, pow(covsym, L)]]), [[x, first(inv)]]);
+        setCov(covsym, add(pow(covsym, L), mul(-1, b)));
+        return canonical(replaced, cov);
+      } catch {
+        // no inverse of the change of variable: the other methods follow
+      }
+    }
+    if (rterms.length === 2) {
+      if (isZeroE(others)) {
+        eq = add(pow(at(rterms, 0), L), mul(-1, pow(mul(-1, at(rterms, 1)), L)));
+        ok = true;
+      } else if ((lcm & (lcm - 1n)) !== 0n) {
+        let [r0, r1] = [at(rterms, 0), at(rterms, 1)];
+        let i0 = radsBasesLcm(r0);
+        let i1 = radsBasesLcm(r1);
+        for (let reverse = 0; reverse < 2 && !ok; reverse++) {
+          if (reverse) {
+            [i0, i1] = [i1, i0];
+            [r0, r1] = [r1, r0];
+          }
+          const rads1 = mul(...i1[0]);
+          const c = add(pow(covsym, Rational.of(i1[2])), mul(-1, pow(rads1, Rational.of(i1[2]))));
+          for (const x of syms) {
+            try {
+              const sol = vsolve(c, x);
+              const neweq = add(subs(r0, [[x, first(sol)]]), mul(covsym, r1, pow(rads1, -1)), others);
+              const tmp = unradSympy(neweq, [covsym], { cov: [], rpt: 0 });
+              if (tmp) {
+                [eq] = tmp;
+                const newcov = tmp[1];
+                if (newcov.length) setCov(at(newcov, 0), subs(c, [[covsym, first(vsolve(at(newcov, 1), covsym))]]));
+                else setCov(covsym, c);
+              } else {
+                eq = neweq;
+                setCov(covsym, c);
+              }
+              ok = true;
+              break;
+            } catch {
+              if (reverse) throw new NotImplementedError('no successful change of variable found');
+            }
+          }
+        }
+      }
+    }
+    if (!ok && (lcm & (lcm - 1n)) === 0n && ((isZeroE(others) && rterms.length === 4) || rterms.length < 4)) {
+      const norm2 = (a: Expr, b: Expr): Expr => add(pow(a, 2), pow(b, 2), mul(2, a, b));
+      if (rterms.length === 4) {
+        const [r0, r1, r2, r3] = [at(rterms, 0), at(rterms, 1), at(rterms, 2), at(rterms, 3)];
+        eq = add(norm2(r0, r1), mul(-1, norm2(r2, r3)));
+        ok = true;
+      } else if (rterms.length === 3) {
+        const [r0, r1, r2] = [at(rterms, 0), at(rterms, 1), at(rterms, 2)];
+        eq = add(norm2(r1, r2), mul(-1, norm2(r0, others)));
+        ok = true;
+      } else {
+        const [r0, r1] = [at(rterms, 0), at(rterms, 1)];
+        eq = add(pow(r0, 2), mul(-1, norm2(r1, others)));
+        ok = true;
+      }
+    }
+  }
+  const newDepth = ok ? sqrtDepth(eq) : depth;
+  const rpt = state.rpt + 1;
+  if (!ok || (state.n !== undefined && rterms.length === state.n && newDepth === depth && rpt > 3)) throw new NotImplementedError('Cannot remove all radicals');
+  const next = unradSympy(eq, syms, { cov, n: rterms.length, rpt });
+  let outCov = cov;
+  if (next) [eq, outCov] = next;
+  return canonical(eq, outCov);
+}
+
 export function unrad(expr: ExprLike, ...symbols: Sym[]): [Expr, Expr[]] | NoMatchResult {
-  const e = expandMul(asNumerDenom(powdenest(factorTerms(asEquation(expr), { radical: true, clear: true })))[0]);
-  const syms = symbols.length ? symbols : [...e.freeSymbols()].filter((s) => s instanceof Sym);
-  const radicals = new Map<string, [Pow, Rational]>();
-  const visit = (a: Expr): void => {
-    if (a instanceof Pow && a.exp instanceof Rational && !a.exp.isInteger && syms.some((s) => a.base.has(s))) radicals.set(a.key, [a, a.exp]);
-    a.args.forEach(visit);
-  };
-  visit(e);
-  if (!radicals.size) return NoMatch;
-  const rads = [...radicals.values()];
-  const L = rads.reduce((l, [, p]) => l * p.q / gcdBig(l, p.q), 1n);
-  const canonical = (a: Expr): Expr => {
-    const b = expandMul(a);
-    return couldExtractMinusSign(b) ? mul(-1, b) : b;
-  };
-  const single = unradOnce(e, syms);
-  if (single !== undefined) return [canonical(single), []];
-  const base = first(rads)[0].base;
-  if (base instanceof Sym && rads.every(([r]) => r.base.equals(base))) {
-    const p = new Dummy('p');
-    const replaced = xreplace(e, rads.map(([r, exponent]): [Expr, Expr] => [r, pow(p, mul(exponent, Rational.of(L)))]));
-    return [canonical(xreplace(replaced, [[base, pow(p, Rational.of(L))]])), [p, add(pow(p, Rational.of(L)), mul(-1, base))]];
+  return unradSympy(asEquation(expr), symbols, { cov: [], rpt: 0 }) ?? NoMatch;
+}
+
+/** Solutions through unrad (SymPy _solve): the radical-free equation, mapped back through its change of variable. */
+function solveByUnrad(num: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
+  if (unradNesting > 0) return undefined;
+  let u: [Expr, Expr[]] | undefined;
+  try {
+    u = unradSympy(num, [x], { cov: [], rpt: 0 });
+  } catch {
+    return undefined;
   }
-  const terms = e instanceof Add ? e.args : [e];
-  if (terms.length === 2 && terms.every((t) => rads.some(([r]) => t.has(r)))) {
-    const [a, b] = [at(sortExprs([...terms]), 1), at(sortExprs([...terms]), 0)];
-    const cleared = canonical(add(pow(a, Rational.of(L)), mul(-1, pow(mul(-1, b), Rational.of(L)))));
-    radicals.clear();
-    visit(cleared);
-    if (!radicals.size) return [cleared, []];
-  }
-  throw new NotImplementedError('unrad: cannot remove these coupled radicals');
+  if (!u) return undefined;
+  const [eq, cov] = u;
+  const target = cov.length ? cast(at(cov, 0), Sym) : x;
+  // the radical-free equation must be a polynomial of moderate degree in its unknown alone
+  const poly = polyGens(eq, [target]);
+  if (!poly || (cov.length && eq.has(x)) || poly.degree(target) > 12) return undefined;
+  // beyond quartics only rational coefficients (irreducible factors then have CRootOf roots)
+  const irrational = poly.allCoeffs().some((c) => some(c, (t) => t === S.I || radicalOrder(t) !== 1n));
+  if (poly.degree(target) > 4 && irrational) return undefined;
+  if (!cov.length) return recurse(eq, x);
+  const inv = first(recurse(at(cov, 1), x));
+  return uniqueKeys(recurse(eq, target).map((xi) => subs(inv, [[target, xi]])));
 }
 
 /** Does the candidate solution satisfy the assumptions of x and keep denominators nonzero? */
@@ -285,10 +515,12 @@ function checkSolution(f: Expr, x: Sym, v: Expr): boolean {
   const fv = xreplace(f, [[x, v]]);
   if (fv instanceof Special) return false;
   // a numeric residual must vanish (SymPy checksol), e.g. sqrt(x) + 1 at x = 1
-  if (freeSymbols(fv).size === 0 && !hasExtension(fv)) {
+  // indexed roots are checked at their numerical values
+  const numeric = freeSymbols(f).size === 1 && hasExtension(v) ? xreplace(f, [[x, mapBottomUp(v, (t) => (t instanceof CRootOf ? t.evalApprox(40) : t))]]) : fv;
+  if (freeSymbols(numeric).size === 0 && !hasExtension(numeric)) {
     try {
       // at a fixed working precision: the adaptive evalf of an exact zero raises the precision a long way
-      const c = fromMpc(evalMp(fv, 200), 200).toComplex();
+      const c = fromMpc(evalMp(numeric, 200), 200).toComplex();
       if (Number.isFinite(c.re) && Number.isFinite(c.im) && Math.hypot(c.re, c.im) > 1e-12) return false;
     } catch {
       // not evaluable: keep the candidate
@@ -300,6 +532,34 @@ function checkSolution(f: Expr, x: Sym, v: Expr): boolean {
 const hasExtension = (e: Expr): boolean => e.kind === 'Extension' || e.args.some(hasExtension);
 
 /** Inverse images of y under a function application f(u) (principal branches like SymPy). */
+/**
+ * SymPy _tsolve for b**u = y with a constant base b that is not known to be positive: u is the exponent of
+ * y over the same base, else log(y)/log(b), joined by a rational exponent
+ * p/q when b**p = y**q exactly.
+ */
+function constantBasePower(b: Expr, y: Expr): Expr[] {
+  if (isZeroE(y) || isZeroE(b)) return [];
+  const [yb, ye] = asBaseExp(y);
+  if (yb.equals(b)) return [ye];
+  const general = mul(log(y), pow(log(b), -1));
+  const sols = [general];
+  if (b.freeSymbols().size || y.freeSymbols().size) return sols;
+  // guess a rational exponent from the moduli and keep it when it is exact
+  const modulus = (e: Expr): number => {
+    const c = fromMpc(evalMp(e, 64), 64).toComplex();
+    return Math.hypot(c.re, c.im);
+  };
+  const ratio = Math.log(modulus(y)) / Math.log(modulus(b));
+  if (!Number.isFinite(ratio)) return sols;
+  const guess = rationalFromString(ratio.toPrecision(12));
+  const small = guess.q <= 12n && guess.p * guess.p <= 1000000n;
+  if (!small || !isZeroE(expandMul(add(pow(b, Rational.of(guess.p)), mul(-1, pow(y, Rational.of(guess.q))))))) return sols;
+  const value = Rational.of(guess.p, guess.q);
+  // the general solution is dropped when it is the same number
+  const same = (e: Expr): boolean => modulus(add(e, mul(-1, value))) < 1e-12;
+  return [...sols.filter((s) => !same(s)), value];
+}
+
 function invertFn(f: Fn | Pow, y: Expr, x: Sym): [Expr, Expr[]] | undefined {
   if (f instanceof Pow) {
     const [b, n] = f.args;
@@ -332,6 +592,7 @@ function invertFn(f: Fn | Pow, y: Expr, x: Sym): [Expr, Expr[]] | undefined {
     if (b instanceof Pow && !b.base.has(x) && ask(Q.positive(b.base)) === true) {
       return [mul(b.exp, n), isZeroE(y) ? [] : [mul(log(y), pow(log(b.base), -1))]];
     }
+    if (!b.has(x) && n.has(x) && !y.has(x)) return [n, constantBasePower(b, y)];
     // b**n = y with n free of x  ->  b = y**(1/n) (SymPy solve(x**y - 2, x) = [2**(1/y)])
     if (!(n instanceof Rational)) return n.has(x) ? undefined : [b, [pow(y, pow(n, -1))]];
     if (n.isInteger) {
@@ -533,6 +794,7 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
       if (F instanceof Pow && y.equals(S.One) && F.base.has(x) && F.exp.has(x)) {
         return [F.exp, add(F.base, -1), add(F.base, 1)].flatMap((g) => recurse(g, x)).filter((v) => checksol(f, x, v) === true);
       }
+      if (F instanceof Pow && F.base.has(x) && F.exp.has(x) && !y.has(x) && !isZeroE(y) && invertFn(F, y, x) === undefined) return powerOfFunction(f, F, y, x, recurse);
       if (F instanceof Fn || (F instanceof Pow && !isExpPower(F))) {
         const inv = invertFn(F, y, x);
         if (inv) {
@@ -588,7 +850,7 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
   if (multi) return multi;
   const pair = clearSquareRootPair(num, x);
   if (pair) return recurse(pair, x);
-  const lw = lambertSolve(num, x) ?? tsolveLambert(num, x, recurse);
+  const lw = lambertSolve(num, x) ?? tsolveLambert(num, x);
   if (lw) return lw;
   // sum_i c_i*log(g_i) + b = 0 with rational c_i: prod_i g_i**(L*c_i) = exp(-L*b) (SymPy logcombine with force)
   const lg = logSum(terms, x, force);
@@ -608,7 +870,48 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
     const expanded = expand_log(num);
     if (!expanded.equals(num)) return recurse(expanded, x);
   }
+  const viaUnrad = solveByUnrad(num, x, recurse);
+  if (viaUnrad) return viaUnrad;
   throw new NotImplementedError(`solve: cannot solve ${f.toString()} for ${x.name}`);
+}
+
+/**
+ * SymPy _tsolve for f(x)**g(x) = c: the solutions of the logarithmic form, and the candidates where the
+ * base is a root of c (or its negative) or the exponent is the matching power, kept when they check.
+ */
+function powerOfFunction(eq: Expr, F: Pow, c: Expr, x: Sym, recurse: SolveStep): Expr[] {
+  const attempt = (g: Expr): Expr[] => {
+    try {
+      return recurse(g, x);
+    } catch {
+      return [];
+    }
+  };
+  const sol = attempt(add(mul(F.exp, log(F.base)), mul(-1, log(c))));
+  const check: Expr[] = [];
+  if (c instanceof Rational) {
+    const p = c.p < 0n ? -c.p : c.p;
+    for (const d of divisors(p)) {
+      if (d === 1n) continue;
+      const [e, exact] = integerLog(c.p, d);
+      if (!exact) continue;
+      for (const s of divisors(c.q)) {
+        if (s ** e !== c.q) continue;
+        const r = Rational.of(d, s);
+        check.push(...attempt(add(F.base, mul(-1, r))), ...attempt(add(F.base, r)), ...attempt(add(F.exp, Rational.of(-e))));
+      }
+    }
+  } else if (c.freeSymbols().size === 0 && ask(Q.irrational(c)) === true) {
+    const [bl, el] = asBaseExp(F.base);
+    const [n, d] = asNumerDenom(mul(el, F.exp));
+    const [b, e] = asBaseExp(sqrtdenest(c));
+    check.push(...attempt(add(F.base, mul(-1, b))).map((v) => sqrtdenest(v)), ...attempt(add(F.exp, mul(-1, e))).map((v) => sqrtdenest(v)));
+    if (!mul(el, d).equals(S.One)) check.push(...attempt(add(pow(bl, n), mul(-1, pow(c, mul(el, d))))));
+  }
+  for (const s of check) {
+    if (checksol(eq, x, s) === true) sol.push(s);
+  }
+  return uniqueKeys(sol);
 }
 
 /** Rewrite powers and hyperbolic functions with compatible exponential generators. */
@@ -1057,28 +1360,18 @@ function xLogForm(eq: Expr, x: Sym): Expr[] | undefined {
 /**
  * The Lambert forms SymPy reaches by taking logarithms (bivariate._solve_lambert)
  * of lhs = rhs (rhs free of x and nonzero):
- *   B**B = R                    ->  B = exp(W(log(R)))
  *   a product                   ->  the sum of the logarithms of the factors, x**(2*n) giving
  *                                   2*n*log(x) and 2*n*log(-x)
  *   g*p**u + R(x) = rhs         ->  log(g) + u*log(p) - log(rhs - R(x)) = 0
  * and a*log(b*x + c) + d*x + f = 0 itself.
  */
-function tsolveLambert(num: Expr, x: Sym, recurse: SolveStep): Expr[] | undefined {
+function tsolveLambert(num: Expr, x: Sym): Expr[] | undefined {
   const direct = lambertLogForm(num, x) ?? xLogForm(num, x);
   if (direct) return direct;
   const terms = num instanceof Add ? num.args : [num];
   const rhs = mul(-1, add(...terms.filter((t) => !t.has(x))));
   const lhs = add(...terms.filter((t) => t.has(x)));
   if (isZeroE(rhs)) return undefined;
-  // lhs = k*B**B
-  const lfs = lhs instanceof Mul ? lhs.args : [lhs];
-  const BB = lfs.filter((g) => g.has(x));
-  const B0 = first(BB);
-  if (BB.length === 1 && B0 instanceof Pow && B0.base.key === B0.exp.key) {
-    const B = B0.base;
-    const lr = log(mul(rhs, pow(mul(...lfs.filter((g) => !g.has(x))), -1)));
-    return lambertBranches(lr, (k) => exp(lambertW(lr, k))).flatMap((v) => recurse(add(B, mul(-1, v)), x));
-  }
   // the logarithm of a power factor: an exponent free of x times the log of the base, or the exponent times log(p)
   const t = new Dummy('t');
   let evenBase: Expr | undefined;

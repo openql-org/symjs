@@ -45,6 +45,7 @@ import {
   isNum,
 } from '../../core/nodes';
 import { at, cast, defined, getOrThrow, last, pair } from '../../core/guard';
+import { NotImplementedError } from '../../core/errors';
 import { couldExtractMinusSign, splitCoeff } from '../../core/ops';
 import { numNeg } from '../../core/num';
 import { BoolOp } from '../../core/boolalg';
@@ -1283,6 +1284,9 @@ export class PrettyPrinter {
         return this.printSeq(setArgsOrdered(e.args), undefined, undefined, ` ${defined(prettyAtom('Intersection', 'n'))} `, (s) => isSet(s, 'ProductSet', 'Union', 'Complement'));
       case 'Complement':
         return this.printSeq(e.args, undefined, undefined, ' \\ ', (s) => isSet(s, 'ProductSet', 'Intersection', 'Union'));
+      case 'SymmetricDifference':
+        if (!u) throw new NotImplementedError('ASCII pretty printing of SymmetricDifference is not implemented');
+        return this.printSeq(e.args, undefined, undefined, ` ${defined(prettyAtom('SymmetricDifference'))} `);
       case 'Reals':
         return u ? new PrettyForm(defined(prettyAtom('Reals'))) : this.printSeq(['-oo', 'oo'], '(', ')');
       case 'UniversalSet':
@@ -1540,6 +1544,8 @@ export class PrettyPrinter {
     if (e.name === 'FourierSeries' && 'truncate' in e && typeof e.truncate === 'function') {
       const [fn, variable] = pair(e.args);
       if (!fn.has(variable)) return this.print(fn);
+      // explicit coefficients (a0, an, bn) with zero cosine and sine formulas print as the constant term
+      if (e.args.length === 11 && last(at(e.args, 9).args).equals(0) && last(at(e.args, 10).args).equals(0)) return this.print(at(e.args, 8));
       return PrettyForm.add(this.print(e.truncate()), new PrettyForm(u ? '…' : '...'));
     }
     if (e.name === 'FormalPowerSeries' && 'infinite' in e) return this.print(cast(e.infinite, Expr));
@@ -1632,6 +1638,8 @@ export class PrettyPrinter {
       }
       case 'WedgeProduct':
         return this.printSeq(e.args, undefined, undefined, u ? '∧' : '/\\', (a) => a instanceof Expr && precedence(a) <= PREC.MUL);
+      case 'TensorProduct':
+        return this.printSeq(e.args, undefined, undefined, u ? '⊗' : '.*', (a) => precedence(cast(a, Expr)) <= PREC.MUL);
       case 'Probability':
         return this.printFunction('P', e.args);
       case 'Expectation':

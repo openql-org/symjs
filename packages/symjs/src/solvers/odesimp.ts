@@ -196,6 +196,13 @@ function removeLinearRedundancies(expr: Expr, CsIn: readonly Sym[]): Expr {
   return Eq(lhs, rhs);
 }
 
+/** Sums and products rebuilt with the evaluating constructors (terms_gcd may leave a factor 1 in a product). */
+const canonical = (e: Expr): Expr => {
+  if (e instanceof Add) return add(...e.args.map(canonical));
+  if (e instanceof Mul) return mul(...e.args.map(canonical));
+  return e;
+};
+
 /** terms_gcd unless it would put exp both outside and inside a sum (SymPy _conditional_term_factoring). */
 function conditionalTermFactoring(expr: Expr): Expr {
   // An Order term is an asymptotic remainder, so extracting a numerical
@@ -203,7 +210,7 @@ function conditionalTermFactoring(expr: Expr): Expr {
   const apply = (e: Expr): Expr => {
     if (e instanceof Order) return e;
     if (some(e, (a) => a instanceof Order)) return rebuild(e, e.args.map(apply));
-    return termsGcd(e, { clear: false, deep: true, expand: false });
+    return canonical(termsGcd(e, { clear: false, deep: true, expand: false }));
   };
   // SymPy applies terms_gcd to the whole Equality, so the exp check below never fires for equations
   if (expr instanceof Rel) return Eq(apply(expr.lhs), apply(expr.rhs));

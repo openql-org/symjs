@@ -384,7 +384,7 @@ export class Matrix {
    * @see SymPy `sympy.matrices.dense.MutableDenseMatrix.is_upper_hessenberg`
    */
   get isUpperHessenberg(): boolean {
-    return this.data.every((e, k) => Math.floor(k / this.cols) <= k % this.cols + 1 || isZeroEntry(e));
+    return this.data.every((e, k) => Math.floor(k / this.cols) <= k % this.cols + 1 || isZeroEntry(e) || isZero(e) === true || (e.isNumber && isZeroEntry(simplify(e))));
   }
 
   /**
@@ -717,6 +717,7 @@ export class Matrix {
   hstack(...others: Matrix[]): Matrix {
     const all = [this, ...others];
     if (all.some((m) => m.rows !== this.rows)) throw new ShapeError('hstack: row count mismatch');
+    if (this.rows === 0) return new Matrix(0, all.reduce((n, m) => n + m.cols, 0), []);
     return Matrix.of(Array.from({ length: this.rows }, (_, i) => all.flatMap((m) => m.row(i).data)));
   }
 
@@ -730,6 +731,7 @@ export class Matrix {
   vstack(...others: Matrix[]): Matrix {
     const all = [this, ...others];
     if (all.some((m) => m.cols !== this.cols)) throw new ShapeError('vstack: column count mismatch');
+    if (this.cols === 0) return new Matrix(all.reduce((n, m) => n + m.rows, 0), 0, []);
     return Matrix.of(all.flatMap((m) => m.toArray()));
   }
 

@@ -755,11 +755,11 @@ describe("sympy/sets/tests/test_conditionset.py", () => {
     const [a, x] = symbols('a x');
     expect(() => ConditionSet.of(Tuple(a, a), Relational(x, rational(0), '<', { evaluate: false }), UniversalSet)).toThrow(BadSignatureError);
   });
-  it.fails("test_SetKind_ConditionSet:293", () => {
+  it("test_SetKind_ConditionSet:293", () => {
     const x = new Sym('x');
     expect(sympyStr(kindOf(new ConditionSet(x, Relational(fn('sin', [x], { evaluate: false }), rational(0), '==', { evaluate: false }), interval(rational(0), new Mul([rational(2), pi]), false, false))))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_ConditionSet:294", () => {
+  it("test_SetKind_ConditionSet:294", () => {
     const x = new Sym('x');
     expect(sympyStr(kindOf(new ConditionSet(x, Relational(x, rational(0), '<', { evaluate: false }), UniversalSet)))).toBe('SetKind(NumberKind)');
   });
@@ -3299,7 +3299,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const x = new Sym('x');
     expect(equivalent(sympyStr(asRelational(new SetOp('Complement', [interval(rational(0), rational(1), false, false), finiteSet(rational(2))]), x)), '(x >= 0) & (x <= 1) & Ne(x, 2)', [x], { fn: '.as_relational', input: 'Complement(Interval(0, 1), {2})' })).toBe(true);
   });
-  it.fails("test_SymmetricDifference_as_relational:1008", () => {
+  it("test_SymmetricDifference_as_relational:1008", () => {
     const x = new Sym('x');
     expect(sympyStr(asRelational(new SymmetricDifferenceNode([interval(rational(0), rational(1), false, false), finiteSet(rational(2))]), x))).toBe('Eq(x, 2) ^ ((0 <= x) & (x <= 1))');
   });
@@ -3752,7 +3752,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_boundary_Union:1236", () => {
     expect(sympyStr(new SetOp('Union', [interval(rational(0), rational(10), true, true), interval(rational(10), rational(15), true, true)]).boundary)).toBe('{0, 10, 15}');
   });
-  it.fails("test_union_boundary_of_joining_sets:1244", () => {
+  it("test_union_boundary_of_joining_sets:1244", () => {
     expect(sympyStr(new SetOp('Union', [interval(rational(0), rational(10), false, false), interval(rational(10), rational(15), false, false)]).boundary)).toBe('{0, 15}');
   });
   it("test_boundary_ProductSet:1250", () => {
@@ -3849,7 +3849,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(unchanged(Eq, ProductSet(interval(rational(0), rational(1), false, false), interval(rational(0), rational(1), false, false)), ProductSet(interval(x, y, false, false), interval(x, y, false, false))))).toBe('True');
   });
-  it.fails("test_SymmetricDifference:1326", () => {
+  it("test_SymmetricDifference:1326", () => {
     expect(sympyStr(new SymmetricDifferenceNode([finiteSet(rational(0), rational(1), rational(2), rational(3), rational(4), rational(5)), finiteSet(rational(2), rational(4), rational(6), rational(8), rational(10))]).isIterable)).toBe('True');
   });
   it.fails("test_SymmetricDifference:1327", () => {
@@ -4148,7 +4148,7 @@ describe("sympy/sets/tests/test_sets.py", () => {
   it("test_Union_contains:1545", () => {
     expect(sympyStr(new SetOp('Union', [interval(S.NegativeInfinity, rational(0), true, true), interval(rational(0), oo, true, true)]).hasElement(zoo))).toBe('False');
   });
-  it.fails("test_issue_16878b:1554", () => {
+  it("test_issue_16878b:1554", () => {
     const x = new Sym('x');
     expect(sympyStr(isSubset(new ImageSet(x, Tuple(x, x), Reals), ProductSet(Reals, Reals)))).toBe('True');
   });
@@ -4308,72 +4308,72 @@ describe("sympy/sets/tests/test_sets.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(pyLen(DisjointUnion(EmptySet, EmptySet, finiteSet(x, y, z), EmptySet))).toBe(3);
   });
-  it.fails("test_SetKind_ProductSet:1645", () => {
+  it("test_SetKind_ProductSet:1645", () => {
     expect(sympyStr(kindOf(ProductSet(finiteSet(ImmutableDenseMatrix(Matrix.of([[rational(1)], [rational(2)]]))), finiteSet(ImmutableDenseMatrix(Matrix.of([[rational(1)], [rational(2)]]))))))).toBe('SetKind(TupleKind(MatrixKind(NumberKind), MatrixKind(NumberKind)))');
   });
-  it.fails("test_SetKind_ProductSet:1646", () => {
+  it("test_SetKind_ProductSet:1646", () => {
     expect(sympyStr(kindOf(ProductSet(interval(rational(1), rational(2), false, false), finiteSet(ImmutableDenseMatrix(Matrix.of([[rational(1)], [rational(2)]]))))))).toBe('SetKind(TupleKind(NumberKind, MatrixKind(NumberKind)))');
   });
-  it.fails("test_SetKind_Interval:1649", () => {
+  it("test_SetKind_Interval:1649", () => {
     expect(sympyStr(kindOf(interval(rational(1), rational(2), false, false)))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_EmptySet_UniversalSet:1652", () => {
+  it("test_SetKind_EmptySet_UniversalSet:1652", () => {
     expect(sympyStr(kindOf(UniversalSet))).toBe('SetKind(UndefinedKind)');
   });
-  it.fails("test_SetKind_EmptySet_UniversalSet:1653", () => {
+  it("test_SetKind_EmptySet_UniversalSet:1653", () => {
     expect(sympyStr(kindOf(EmptySet))).toBe('SetKind()');
   });
-  it.fails("test_SetKind_FiniteSet:1656", () => {
+  it("test_SetKind_FiniteSet:1656", () => {
     expect(sympyStr(kindOf(finiteSet(rational(1), ImmutableDenseMatrix(Matrix.of([[rational(1)], [rational(2)]])))))).toBe('SetKind(UndefinedKind)');
   });
-  it.fails("test_SetKind_FiniteSet:1657", () => {
+  it("test_SetKind_FiniteSet:1657", () => {
     expect(sympyStr(kindOf(finiteSet(rational(1), rational(2))))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_Unions:1660", () => {
+  it("test_SetKind_Unions:1660", () => {
     expect(sympyStr(kindOf(new SetOp('Union', [interval(rational(1), rational(2), false, false), finiteSet(ImmutableDenseMatrix(Matrix.of([[rational(1)], [rational(2)]])))])))).toBe('SetKind(UndefinedKind)');
   });
-  it.fails("test_SetKind_Unions:1661", () => {
+  it("test_SetKind_Unions:1661", () => {
     expect(sympyStr(kindOf(interval(rational(1), rational(7), false, false)))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_DisjointUnion:1666", () => {
+  it("test_SetKind_DisjointUnion:1666", () => {
     expect(sympyStr(kindOf(DisjointUnion(finiteSet(rational(1), rational(2), rational(3)), interval(rational(0), rational(5), false, false))))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1670", () => {
+  it("test_SetKind_evaluate_False:1670", () => {
     expect(sympyStr(kindOf(new SetOp('Union', [finiteSet(rational(1)), EmptySet])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1671", () => {
+  it("test_SetKind_evaluate_False:1671", () => {
     expect(sympyStr(kindOf(new SetOp('Union', [interval(rational(1), rational(2), false, false), EmptySet])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1672", () => {
+  it("test_SetKind_evaluate_False:1672", () => {
     expect(sympyStr(kindOf(new SetOp('Union', [finiteSet(rational(1)), UniversalSet])))).toBe('SetKind(UndefinedKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1673", () => {
+  it("test_SetKind_evaluate_False:1673", () => {
     expect(sympyStr(kindOf(new SetOp('Union', [finiteSet(rational(1)), interval(rational(1), rational(2), false, false), interval(rational(4), rational(5), false, false)])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1676", () => {
+  it("test_SetKind_evaluate_False:1676", () => {
     expect(sympyStr(kindOf(new SetOp('Intersection', [finiteSet(rational(1)), UniversalSet])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1677", () => {
+  it("test_SetKind_evaluate_False:1677", () => {
     expect(sympyStr(kindOf(new SetOp('Intersection', [finiteSet(rational(1)), EmptySet])))).toBe('SetKind()');
   });
-  it.fails("test_SetKind_evaluate_False:1679", () => {
+  it("test_SetKind_evaluate_False:1679", () => {
     expect(sympyStr(kindOf(new SetOp('Complement', [UniversalSet, finiteSet(rational(1), rational(2), rational(4), rational(5))])))).toBe('SetKind(UndefinedKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1680", () => {
+  it("test_SetKind_evaluate_False:1680", () => {
     expect(sympyStr(kindOf(new SetOp('Complement', [finiteSet(rational(1), rational(2), rational(3), rational(4), rational(5)), EmptySet])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_evaluate_False:1681", () => {
+  it("test_SetKind_evaluate_False:1681", () => {
     expect(sympyStr(kindOf(new SetOp('Complement', [EmptySet, finiteSet(rational(1), rational(2), rational(3), rational(4), rational(5))])))).toBe('SetKind()');
   });
-  it.fails("test_SetKind_ImageSet_Special:1685", () => {
+  it("test_SetKind_ImageSet_Special:1685", () => {
     const n = new Sym('n');
     expect(sympyStr(kindOf(new SetOp('Complement', [new ImageSet(n, new Pow(n, rational(2)), interval(rational(1), rational(4), false, false)), finiteSet(rational(3))])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_ImageSet_Special:1686", () => {
+  it("test_SetKind_ImageSet_Special:1686", () => {
     const n = new Sym('n');
     expect(sympyStr(kindOf(new SetOp('Union', [interval(rational(16), rational(17), false, false), new ImageSet(n, new Pow(n, rational(2)), interval(rational(1), rational(4), false, false))])))).toBe('SetKind(NumberKind)');
   });
-  it.fails("test_SetKind_ImageSet_Special:1687", () => {
+  it("test_SetKind_ImageSet_Special:1687", () => {
     const n = new Sym('n');
     expect(sympyStr(kindOf(new SetOp('Union', [finiteSet(rational(17)), new ImageSet(n, new Pow(n, rational(2)), interval(rational(1), rational(4), false, false))])))).toBe('SetKind(NumberKind)');
   });

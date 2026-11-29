@@ -709,7 +709,7 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceInequalities([Relational(new Pow(x, rational(2)), rational(0), '==', { evaluate: false }), S['false']], []))).toBe('False');
   });
-  it.fails("test_reduce_inequalities_boolean:221", () => {
+  it("test_reduce_inequalities_boolean:221", () => {
     const x = new Sym('x');
     expect(sympyStr(reduceInequalities([Relational(new Pow(x, rational(2)), rational(0), '>=', { evaluate: false })], []))).toBe('True');
   });

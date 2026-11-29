@@ -1381,7 +1381,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [y, a, x, b] = symbols('y a x b');
     expect(sympyStr(solve(new Add([y, new Mul([rational(-1), a, new Pow(x, b)])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[(y/a)**(1/b)]');
   });
-  it.fails("test_solve_transcendental:596", () => {
+  it("test_solve_transcendental:596", () => {
     const [z, x, y] = symbols('z x y');
     expect(sympyStr(solve(new Add([new Pow(z, x), new Mul([rational(-1), y])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[log(y)/log(z)]');
   });
@@ -1486,7 +1486,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_solve_transcendental:638", () => {
+  it("test_solve_transcendental:638", () => {
     const [y, x, z] = symbols('y x z');
     expect(sympyStr(solve(new Add([new Pow(y, new Pow(x, rational(-1))), new Mul([rational(-1), z])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[log(y)/log(z)]');
   });
@@ -2377,7 +2377,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(x, rational(1, 2)), new Pow(new Add([rational(1), x]), rational(1, 2)), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(v1, rational(1, 2))])]), rational(1, 2))]), v1, { check: false, implicit: false, simplify: true, cubics: true }))).toBe('{0, 9/16}');
   });
-  it.fails("test_unrad1:1168", () => {
+  it("test_unrad1:1168", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(x, rational(1, 2)), new Pow(new Add([rational(1), x]), rational(1, 2)), new Pow(new Add([rational(1), new Mul([rational(-1), new Pow(v1, rational(1, 2))])]), rational(1, 2))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
@@ -2444,17 +2444,17 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   //   assert set(solve(sqrt(2*x**2 - 7) - (3 - x))) == {-S(8), S(2)}
   //   => {-8, 2}
   it.todo("test_unrad1:1194");
-  it.fails("test_unrad1:1195", () => {
+  it("test_unrad1:1195", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(new Add([rational(9), new Mul([rational(2), x])]), rational(1, 2)), new Mul([rational(-1), new Pow(new Add([rational(1), x]), rational(1, 2))]), new Mul([rational(-1), new Pow(new Add([rational(4), v1]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[0]');
   });
-  it.fails("test_unrad1:1196", () => {
+  it("test_unrad1:1196", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(new Add([rational(-1), new Mul([rational(2), x])]), rational(1, 2)), new Pow(new Add([rational(4), x]), rational(1, 2)), new Mul([rational(-3), new Pow(new Add([rational(-1), v1]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[5]');
   });
-  it.fails("test_unrad1:1197", () => {
+  it("test_unrad1:1197", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-12), new Mul([new Pow(x, rational(1, 2)), new Pow(new Add([rational(-7), v1]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[16]');
@@ -2492,7 +2492,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-7), new Pow(new Add([new Mul([rational(-1), new Pow(new Add([rational(-5), new Pow(x, rational(2))]), rational(1, 2))]), new Mul([rational(17), v1])]), rational(1, 2))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[3]');
   });
-  it.fails("test_unrad1:1205", () => {
+  it("test_unrad1:1205", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(x, rational(1, 2)), new Pow(x, rational(1, 4)), new Mul([rational(-1), new Pow(new Add([rational(-1), v1]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
@@ -2500,12 +2500,12 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
   it("test_unrad1:1210", () => {
     expect(sympyStr([])).toBe('[]');
   });
-  it.fails("test_unrad1:1211", () => {
+  it("test_unrad1:1211", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Mul([rational(-1), new Pow(new Add([rational(2), new Pow(x, rational(-1))]), rational(1, 2))]), new Mul([new Pow(x, rational(-1, 2)), new Pow(new Add([rational(1), new Mul([rational(2), v1])]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[]');
   });
-  it.fails("test_unrad1:1212", () => {
+  it("test_unrad1:1212", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Mul([rational(-1), new Pow(new Add([rational(2), new Pow(x, rational(-1))]), rational(1, 2))]), new Mul([rational(6), I]), new Mul([new Pow(x, rational(-1, 2)), new Pow(new Add([rational(1), new Mul([rational(2), v1])]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-1/11]');
@@ -2631,7 +2631,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(unrad(new Add([rational(-1), new Mul([new Pow(x, rational(-1)), new Pow(new Add([rational(1), x]), rational(1, 5)), new Pow(fn('cosh', [x], { evaluate: false }), rational(1, 3))])])))).toBe('(-x**15 + x**3*cosh(x)**5 + 3*x**2*cosh(x)**5 + 3*x*cosh(x)**5 + cosh(x)**5, [])');
   });
-  it.fails("test_unrad1:1299", () => {
+  it("test_unrad1:1299", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(unrad(new Add([rational(1), new Pow(new Add([x, y]), rational(1, 3)), new Pow(new Add([x, y]), new Mul([rational(2, 3), y]))])))).toBe('None');
   });
@@ -2685,12 +2685,12 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(x, rational(1, 2)), new Pow(new Add([rational(1), x]), rational(1, 2)), new Mul([rational(-1), new Pow(new Add([rational(1), new Mul([rational(-1), x])]), rational(1, 2))]), new Mul([rational(-1), new Pow(new Add([rational(2), v1]), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('1');
   });
-  it.fails("test_unrad1:1359", () => {
+  it("test_unrad1:1359", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-2), new Pow(x, rational(1, 3)), new Pow(new Add([rational(1), v1]), rational(1, 2))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[(-11/(9*(47/54 + sqrt(93)/6)**(1/3)) + 1/3 + (47/54 + sqrt(93)/6)**(1/3))**3]');
   });
-  it.fails("test_unrad1:1362", () => {
+  it("test_unrad1:1362", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-2), new Pow(x, rational(1, 3)), new Pow(new Add([rational(1), v1]), rational(1, 4))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[(-sqrt(-2*(-1/16 + sqrt(6913)/16)**(1/3) + 6/(-1/16 + sqrt(6913)/16)**(1/3) + 17/2 + 121/(4*sqrt(-6/(-1/16 + sqrt(6913)/16)**(1/3) + 2*(-1/16 + sqrt(6913)/16)**(1/3) + 17/4)))/2 + sqrt(-6/(-1/16 + sqrt(6913)/16)**(1/3) + 2*(-1/16 + sqrt(6913)/16)**(1/3) + 17/4)/2 + 9/4)**3]');
@@ -2738,7 +2738,7 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const [t, x, y] = symbols('t x y');
     expect(sympyStr(solve(new Add([new Mul([rational(-1), new Pow(E, new Mul([t, new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2))]))]), new Mul([new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2)), new Pow(E, new Mul([t, new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2))]))])]), y, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[x - 1]');
   });
-  it.fails("test_unrad1:1409", () => {
+  it("test_unrad1:1409", () => {
     const [t, x, y] = symbols('t x y');
     expect(sympyStr(unrad(new Add([new Mul([rational(-1), new Pow(E, new Mul([t, new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2))]))]), new Mul([new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2)), new Pow(E, new Mul([t, new Pow(new Add([x, new Mul([rational(-1), y])]), rational(1, 2))]))])])))).toBe('None');
   });
@@ -3966,32 +3966,32 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(Relational(new Pow(new Add([rational(11), new Pow(x, rational(2)), new Mul([rational(-7), x])]), new Add([rational(42), new Pow(x, rational(2)), new Mul([rational(-13), v1])])), rational(1), '==', { evaluate: false }), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2, 3, 4, 5, 6, 7]');
   });
-  it.fails("test_issue_15731:2445", () => {
+  it("test_issue_15731:2445", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-4), new Pow(x, new Add([rational(4), v1]))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-2]');
   });
-  it.fails("test_issue_15731:2446", () => {
+  it("test_issue_15731:2446", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-4), new Pow(new Mul([rational(-1), x]), new Add([rational(4), new Mul([rational(-1), v1])]))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2]');
   });
-  it.fails("test_issue_15731:2447", () => {
+  it("test_issue_15731:2447", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-4), new Pow(new Add([rational(-6), new Pow(x, rational(2))]), new Add([rational(-2), new Pow(v1, rational(2))]))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-2, 2]');
   });
-  it.fails("test_issue_15731:2448", () => {
+  it("test_issue_15731:2448", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(new Add([rational(-1), new Pow(x, rational(2)), new Mul([rational(-2), x])]), new Add([rational(-3), new Pow(v1, rational(2))])), new Mul([rational(-1), new Pow(new Add([rational(1), new Mul([rational(-2), new Pow(rational(2), rational(1, 2))])]), rational(-1))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[sqrt(2)]');
   });
-  it.fails("test_issue_15731:2449", () => {
+  it("test_issue_15731:2449", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(x, new Add([rational(1, 2), v1])), new Mul([rational(-4), new Pow(rational(2), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2]');
   });
-  it.fails("test_issue_15731:2450", () => {
+  it("test_issue_15731:2450", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-25), new Pow(new Add([rational(1), new Pow(x, rational(2))]), v1)]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2]');
@@ -4006,12 +4006,12 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(new Mul([rational(1, 2), x]), new Mul([rational(2), new Pow(v1, rational(-1))])), new Mul([rational(-1), new Pow(rational(2), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[4, 8]');
   });
-  it.fails("test_issue_15731:2453", () => {
+  it("test_issue_15731:2453", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-9, 4), new Pow(x, new Add([rational(1, 2), v1]))]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[3/2]');
   });
-  it.fails("test_issue_15731:2455", () => {
+  it("test_issue_15731:2455", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(-2), new Pow(new Mul([rational(-1), new Pow(rational(2), rational(1, 4))]), v1)]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[4, log(2)/(log(2**(1/4)) + I*pi)]');
@@ -4031,12 +4031,12 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(rational(2), new Mul([rational(1, 2), v1])), new Mul([rational(-2), new Pow(rational(2), rational(1, 2))])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[3]');
   });
-  it.fails("test_issue_15731:2460", () => {
+  it("test_issue_15731:2460", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([rational(1), new Pow(I, v1)]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2]');
   });
-  it.fails("test_issue_15731:2461", () => {
+  it("test_issue_15731:2461", () => {
     const x = new Sym('x');
     const v1 = x;
     expect(sympyStr(solve(new Add([new Pow(new Add([rational(1), I]), v1), new Mul([rational(-2), I])]), v1, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2]');
@@ -4046,15 +4046,15 @@ describe("sympy/solvers/tests/test_solvers.py", () => {
     const v1 = x;
     expect(equivalent(sympyStr(solve(new Add([new Pow(new Add([new Pow(rational(2), rational(1, 2)), new Pow(rational(3), rational(1, 2))]), v1), new Mul([rational(-1), new Pow(new Add([rational(5), new Mul([rational(2), new Pow(rational(6), rational(1, 2))])]), rational(1, 3))])]), v1, { check: true, implicit: false, simplify: true, cubics: true })), '[2/3]', [x], { fn: 'solve', input: '(sqrt(2) + sqrt(3))**x - (2*sqrt(6) + 5)**(1/3)' })).toBe(true);
   });
-  it.fails("test_issue_15731:2465", () => {
+  it("test_issue_15731:2465", () => {
     const [b, x] = symbols('b x');
     expect(sympyStr(solve(new Add([new Pow(b, x), new Mul([rational(-1), new Pow(b, rational(2))])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[2]');
   });
-  it.fails("test_issue_15731:2466", () => {
+  it("test_issue_15731:2466", () => {
     const [b, x] = symbols('b x');
     expect(sympyStr(solve(new Add([new Pow(b, x), new Mul([rational(-1), new Pow(b, rational(-1))])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[-1]');
   });
-  it.fails("test_issue_15731:2467", () => {
+  it("test_issue_15731:2467", () => {
     const [b, x] = symbols('b x');
     expect(sympyStr(solve(new Add([new Pow(b, x), new Mul([rational(-1), b])]), x, { check: true, implicit: false, simplify: true, cubics: true }))).toBe('[1]');
   });
