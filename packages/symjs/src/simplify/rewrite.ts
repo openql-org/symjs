@@ -20,7 +20,8 @@ import { acot, acsc, asec, asinh, atanh, acosh, cot, coth, csc, sec } from '../f
 import { Chi, Ci, Ei, Li, Shi, Si, binomial, factorial, gamma, harmonic, li, polygamma, sign, uppergamma, zeta } from '../functions/special/special';
 import { factorial2Gamma, factorialRewrites, ff } from '../functions/combinatorial/factorials';
 import { Sum } from '../core/concrete';
-import { at, first, pair } from '../core/guard';
+import { at, cast, defined, first, pair } from '../core/guard';
+import { unpolarify } from '../functions/elementary/complexes';
 
 export type { RewriteRule };
 export { rewriteRules };
@@ -637,6 +638,22 @@ reg1('Ci', 'expint', (z) => neg(div(add(E1(mul(plI(), z)), E1(mul(plNegI(), z)))
 reg1('Si', 'expint', (z) => add(div(pi, 2), div(div(add(E1(mul(plI(), z)), neg(E1(mul(plNegI(), z)))), 2), I)));
 reg1('Shi', 'expint', (z) => add(div(add(E1(z), neg(E1(mul(ePi(), z)))), 2), neg(div(mul(I, pi), 2))));
 reg1('Chi', 'expint', (z) => add(neg(div(mul(I, pi), 2)), neg(div(add(E1(z), E1(mul(ePi(), z))), 2))));
+// SymPy Ei._eval_rewrite_as_uppergamma
+reg1('Ei', 'uppergamma', (z) => add(neg(uppergamma(0, mul(fn('polar_lift', [-1]), z))), neg(mul(I, pi))));
+// SymPy expint._eval_rewrite_as_Si (and Ci, Shi, Chi): E1(z) = Shi(z) - Chi(z)
+for (const t of ['Si', 'Ci', 'Shi', 'Chi']) reg2('expint', t, (nu, z) => (nu instanceof Rational && nu.isOne ? add(Shi(z), neg(Chi(z))) : undefined));
+// SymPy expint._eval_rewrite_as_Ei: E1(z) = -Ei(z*exp_polar(-I*pi)) - I*pi, and DLMF 8.19.7 for an integer order above 1
+const expintEi = (nu: Expr, z: Expr): Expr | undefined => {
+  if (nu instanceof Rational && nu.isOne) return add(neg(Ei(mul(z, fn('exp_polar', [mul(-1, I, pi)])))), neg(mul(I, pi)));
+  if (!(nu instanceof Rational && nu.isInteger && nu.p > 1n)) return undefined;
+  const x = neg(unpolarify(z));
+  const n = Number(nu.p);
+  const terms = Array.from({ length: n - 1 }, (_, k) => mul(factorial(n - k - 2), pow(x, k)));
+  return add(mul(pow(x, n - 1), pow(factorial(n - 1), -1), defined(expintEi(S.One, z), 'E1 in terms of Ei')), mul(exp(x), pow(factorial(n - 1), -1), add(...terms)));
+};
+reg2('expint', 'Ei', expintEi);
+// SymPy Si, Ci, Shi and Chi in terms of Ei: through expint
+for (const t of ['Si', 'Ci', 'Shi', 'Chi']) registerRewrite(t, 'Ei', (args, self) => rewrite(rewrite(new Fn(cast(self, Fn).name, [first(args)]), 'expint'), 'Ei'));
 
 // floor / ceiling / frac (SymPy _eval_rewrite_as_*)
 reg1('frac', 'floor', (x) => add(x, neg(raw('floor', x))));

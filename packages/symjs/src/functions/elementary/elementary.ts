@@ -1035,6 +1035,9 @@ export function fn(name: FnName, args: readonly ExprLike[], opts: { evaluate?: b
   if (xs.length === 0 && (name === 'Min' || name === 'Max')) return name === 'Min' ? S.Infinity : S.NegativeInfinity;
   // (SymPy: these functions of nan are nan)
   if (x0 === S.NaN && rest.length === 0 && NAN_TO_NAN.has(name)) return S.NaN;
+  if (name === 'erf2' && xs.includes(S.NaN)) return S.NaN;
+  // (SymPy Li.eval)
+  if (name === 'Li' && x0 === S.Infinity) return S.Infinity;
   const ev = evaluators[name];
   const v = ev && x0 !== undefined ? ev(x0, ...rest) : undefined;
   if (v !== undefined) return v;
@@ -1048,7 +1051,7 @@ export function fn(name: FnName, args: readonly ExprLike[], opts: { evaluate?: b
   return f;
 }
 
-const NAN_TO_NAN: ReadonlySet<string> = new Set(['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'asin', 'acos', 'atan', 'acot', 'asinh', 'acosh', 'atanh', 'acoth']);
+const NAN_TO_NAN: ReadonlySet<string> = new Set(['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'asin', 'acos', 'atan', 'acot', 'asinh', 'acosh', 'atanh', 'acoth', 'erf', 'erfc', 'erfi', 'erfinv', 'erfcinv']);
 
 /** SymPy Function._should_evalf: the precision of a Float (or pure complex Float) argument, else -1. */
 function shouldEvalf(a: Expr): number {

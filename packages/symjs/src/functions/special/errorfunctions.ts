@@ -12,7 +12,8 @@ import { isNegative } from '../../core/assumptions';
 import { conjugate, conjugateCommutes, conjugateRules, fn, log } from '../elementary/elementary';
 import { hyper, meijerg } from './hyper';
 import { expandMul } from '../../simplify/expand';
-import { registerRewrite } from '../../simplify/rewrite';
+import { registerRewrite, rewrite } from '../../simplify/rewrite';
+import { expandFuncRules } from './special';
 import { fnPartials, fnTaylorAtZero } from '../../calculus/diff';
 
 const R = (p: number, q: number): Rational => Rational.of(p, q);
@@ -134,3 +135,6 @@ for (const name of ['Si', 'Shi'] as const) fnTaylorAtZero[name] = (j) => {
   const sign = name === 'Si' && (j - 1) % 4 === 2 ? -1n : 1n;
   return Rational.of(sign, BigInt(j) * factorial);
 };
+
+// SymPy erfc, erfi and erf2 _eval_expand_func: the rewrite in terms of erf
+for (const name of ['erfc', 'erfi', 'erf2']) expandFuncRules[name] = (e) => rewrite(e, 'erf');

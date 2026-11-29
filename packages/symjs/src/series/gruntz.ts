@@ -551,6 +551,12 @@ function rewriteTractable(e: Expr, x: Sym, limitinf: (g: Expr) => Expr | undefin
         const tail = mul(exp(mul(-1, pow(g, 2))), fn('_erfs', [g]));
         return a.name === 'erfc' ? tail : add(1, mul(-1, tail));
       }
+      // li(z) = Ei(log(z)) = z*_eis(log(z)) and Li(z) = li(z) - li(2) (SymPy li._eval_rewrite_as_tractable)
+      if ((a.name === 'li' || a.name === 'Li') && limitinf(first(a.args)) === S.Infinity) {
+        const g = first(a.args);
+        const value = mul(g, fn('_eis', [log(g)]));
+        return a.name === 'li' ? value : add(value, mul(-2, fn('_eis', [log(2)])));
+      }
       if (a.name === 'factorial') return exp(fn('loggamma', [add(first(a.args), 1)]));
       if (a.name === 'gamma') {
         const g = first(a.args);
