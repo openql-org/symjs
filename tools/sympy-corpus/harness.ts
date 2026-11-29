@@ -1811,6 +1811,10 @@ export function deserialize(tree: Tree): unknown {
       return sj.homomorphism(deserialize(tree['domain'] as Tree) as sj.Module, deserialize(tree['codomain'] as Tree) as sj.Module, (tree['matrix'] as Tree[]).map((g) => deserialize(g) as sj.ModuleElement));
     case 'MonomialOrder':
       return (sj as Record<string, unknown>)[tree['name'] as string];
+    case 'ModuleOrder':
+      return new sj.ModuleOrder(deserialize(tree['o1'] as Tree) as sj.MonomialOrdering, deserialize(tree['o2'] as Tree) as sj.MonomialOrdering, tree['TOP'] === true);
+    case 'ProductOrder':
+      return new sj.ProductOrder(...(tree['parts'] as [Tree, number[]][]).map(([order, positions]) => [deserialize(order) as sj.MonomialOrdering, positions] as const));
     case 'PolyRing':
     case 'FracField': {
       // a polynomial ring or field of fractions: generators, domain (or its name) and order
@@ -7892,6 +7896,8 @@ const DUNDER: Readonly<Record<string, (self: unknown, args: unknown[]) => unknow
     return callMethod(a, ['ge'], [b])?.value ?? (isScalar(a) && isScalar(b) ? sj.Ge(a, b) : unsupportedOp('>='));
   },
   '.__contains__': (a, [b]) => {
+    // substring membership in a returned text
+    if (typeof a === 'string' && typeof b === 'string') return a.includes(b);
     if (a instanceof sj.Order) {
       const result = a.contains(asExpr(b));
       if (result === 'unknown') throw new TypeError('Order containment is undecidable');

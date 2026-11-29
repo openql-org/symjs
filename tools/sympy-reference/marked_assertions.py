@@ -165,6 +165,117 @@ exclude("solvers.tests.test_solveset", (2881,), "xfail",
 exclude("utilities.tests.test_wester", (1214,), "xfail",
         "x**4 - x + 1 > 1 holds at x = 2 and fails at x = 1/2, so the answer is unknown")
 
+# The precise detail of an omitted assertion, used when it is omitted for the given reason.
+DETAILS = {}
+
+
+def detail(module, lines, reason, text):
+    DETAILS.update({("sympy." + module, line): (reason, text) for line in lines})
+
+
+RUNTIME = "python-runtime-api"
+UNSERIALIZABLE = "unserializable-input"
+detail("utilities.tests.test_lambdify", (149,), RUNTIME,
+       "lambdify of the list [ae, ae], whose results the test pairs with zip; the port's lambdify takes one scalar"
+       " expression")
+detail("utilities.tests.test_lambdify", (602, 603, 609, 610), RUNTIME,
+       "lambdify of the list [cos(x), sin(x)]; the port's lambdify takes one scalar expression")
+detail("utilities.tests.test_lambdify", (1126,), RUNTIME,
+       "lambdify over the CoordSys3D base scalars; the port's lambdify takes a flat list of symbols")
+detail("utilities.tests.test_lambdify", (1580, 1585, 1586), RUNTIME,
+       "lambdify with the cse and dummify options over Derivative and applied-function arguments, which the port's"
+       " lambdify does not take")
+detail("utilities.tests.test_lambdify", (631, 633), RUNTIME,
+       "isinstance(f(2), float): Python type introspection of the lambdified result")
+detail("utilities.tests.test_lambdify", (1198, 1199, 1200), RUNTIME,
+       "isinstance with the mpmath interval type: Python type introspection of a lambdified mpmath result")
+detail("utilities.tests.test_lambdify", (1174,), RUNTIME,
+       "inspect.getsourcefile of the generated function: Python's registration of the lambdified source")
+detail("utilities.tests.test_lambdify", (1244,), RUNTIME,
+       "LambdaPrinter text of a sympy.codegen.ast Variable; code generation is outside the base package")
+detail("core.tests.test_facts", (309, 310, 311, 312), RUNTIME,
+       "full_implications of FactRules, which keeps only the tables derived from its rules")
+detail("polys.tests.test_rings", (194, 198, 201, 204, 208, 212, 215), RUNTIME,
+       "an int on the left of == or != with a PolyElement: Python's reflected operator dispatch")
+detail("polys.matrices.tests.test_ddm", (134, 148), RUNTIME,
+       "ZZ(1) + DDM and ZZ(1) - DDM raise TypeError through Python's reflected operator dispatch")
+detail("polys.matrices.tests.test_ddm", (171,), RUNTIME,
+       "[[1]] * DDM: Python list repetition and reflected operator dispatch")
+detail("polys.matrices.tests.test_lll", (43,), RUNTIME, "_ddm_lll is a private function of sympy.polys.matrices.lll")
+detail("combinatorics.tests.test_coset_table", (712,), RUNTIME,
+       "a Python slice of the table list of a coset table mutated by compress() and standardize()")
+detail("combinatorics.tests.test_perm_groups", (437,), RUNTIME,
+       "_random_gens after the private _random_pr_init: private state of the product replacement algorithm")
+detail("combinatorics.tests.test_subsets", (45, 51), RUNTIME,
+       "a Python loop counter of next_lexicographic and prev_lexicographic steps")
+detail("combinatorics.tests.test_polyhedron", (57,), RUNTIME,
+       "Euler's formula from Python int arithmetic of the lengths of three attributes in a test helper")
+detail("discrete.tests.test_recurrences", (17, 18), RUNTIME, "the Python truth value of the int that linrec returns")
+detail("ntheory.tests.test_qs", (27, 28), RUNTIME,
+       "SievePolynomial (sympy.ntheory.qs): internal to the quadratic sieve and not exported by symjs")
+detail("ntheory.tests.test_qs", (95,), RUNTIME,
+       "N % factor with Python ints for each factor of qs(N), N reduced by the loop")
+detail("ntheory.tests.test_residue", (109, 111), RUNTIME, "entries of a Python defaultdict filled by the test's loop")
+detail("ntheory.tests.test_residue", (203, 236), RUNTIME,
+       "pow(b, n, p) == a on Python ints, combined with membership by a Python xor")
+detail("ntheory.tests.test_residue", (241,), RUNTIME, "membership of one nthroot_mod result in another")
+detail("ntheory.tests.test_factor_", (444,), RUNTIME, "a Python set union of two divisors results")
+detail("polys.numberfields.tests.test_primes", (143,), RUNTIME, "d % 8 of the Python loop variable d")
+detail("sets.tests.test_sets", (388,), RUNTIME, "a set to the power of a bare Python object()")
+detail("simplify.tests.test_cse", (578,), RUNTIME,
+       "a Python sum over a generator of count_ops of the substitutions, added to further counts")
+detail("solvers.diophantine.tests.test_diophantine", (712,), RUNTIME,
+       "a Python running sum of the powers of the parts of each representation")
+detail("tensor.tests.test_indexed", (195,), RUNTIME,
+       "C[1] of a Python dict literal on the left; the substitution on the right is the measured call")
+detail("core.tests.test_assumptions", (733,), RUNTIME,
+       "z.is_real in [True, None]: membership of a fuzzy truth value among Python's True and None")
+detail("core.tests.test_numbers", (1704,), RUNTIME, "Python string slicing through Integer.__index__")
+detail("core.tests.test_truediv", (8,), RUNTIME, "1/2 != 0 on Python numbers, with no SymPy operation")
+detail("crypto.tests.test_crypto", (240,), RUNTIME,
+       "Python int arithmetic with true division of the decipher_rsa result")
+detail("crypto.tests.test_crypto", (458,), RUNTIME,
+       "the ElGamal keys are drawn from Python's random generator, and P - 1 is Python int arithmetic on a key")
+detail("geometry.tests.test_util", (29,), RUNTIME,
+       "True in a Python list of equals() results over the solutions of solve")
+detail("logic.tests.test_lra_theory", (313,), RUNTIME,
+       "LRASolver (sympy.logic.algorithms.lra_theory): its simplex solver state is not ported")
+detail("matrices.tests.test_subspaces", (109,), RUNTIME,
+       "rank-nullity: Python int arithmetic of the lengths of nullspace and columnspace, two measured results")
+detail("matrices.tests.test_sparse", (577,), RUNTIME,
+       "Python int arithmetic of the todok lengths of three measured matrices")
+detail("utilities.tests.test_misc", (126,), RUNTIME, "the stderr text of a Python subprocess")
+detail("polys.tests.test_orderings", (97,), UNSERIALIZABLE,
+       "ProductOrder with the Python callback projections lambda m: m[:2] and lambda m: m[2:]")
+detail("polys.tests.test_orderings", (98, 99), UNSERIALIZABLE,
+       "ProductOrder with None projections; the port's ProductOrder takes generator positions")
+detail("core.tests.test_args", (883, 884), UNSERIALIZABLE,
+       "IndexedIntegral (sympy.sandbox.indexed_integrals): the sandbox package is not ported")
+detail("matrices.tests.test_matrices", (966,), UNSERIALIZABLE,
+       "a Python random.Random generator passed as prng (Python runtime value)")
+detail("matrices.tests.test_matrixbase", (1702,), UNSERIALIZABLE,
+       "a Python random.Random generator passed as prng (Python runtime value)")
+detail("matrices.tests.test_matrices", (3086,), UNSERIALIZABLE,
+       "_dotprodsimp_state: a private thread-local flag of SymPy's matrix arithmetic")
+detail("matrices.tests.test_matrixbase", (3775,), UNSERIALIZABLE,
+       "_dotprodsimp_state: a private thread-local flag of SymPy's matrix arithmetic")
+detail("series.tests.test_formal", (238, 241), UNSERIALIZABLE,
+       "fps(atan(x), x, 2, full=True) differs from the series without full, an fps option that is not in the port")
+detail("sets.tests.test_fancysets", (349, 350), UNSERIALIZABLE, "sympify of a Python range object (Python runtime value)")
+detail("core.tests.test_basic", (132,), UNSERIALIZABLE, "a collections.ChainMap mapping (Python runtime value)")
+detail("core.tests.test_cache", (84,), UNSERIALIZABLE, "a Python bytes argument (Python runtime value)")
+detail("core.tests.test_sympify", (474,), UNSERIALIZABLE, "sympify(None) returns Python None (Python runtime value)")
+detail("printing.tests.test_tableform", (167,), UNSERIALIZABLE, "TableForm column formats given as a Python callback")
+detail("utilities.tests.test_lambdify", (1963, 1971, 1973), "optional-dependency",
+       "the test's Case helper lambdifies lists of expressions with cse options, which the port's lambdify does not take")
+detail("core.tests.test_numbers", (2171, 2173), "optional-dependency",
+       "Float of NumPy scalars (float16, float32, float64, longdouble): the foreign scalar type is the input")
+detail("stats.tests.test_rv", (245,), "optional-dependency",
+       "E(..., numsamples=3) draws samples through SciPy; symjs does not provide stats sampling")
+detail("matrices.tests.test_normalforms", (33,), "deprecated-api",
+       "a Matrix with Poly entries, deprecated since SymPy 1.9")
+
+
 # Statements of expected-failure tests that the extractor does not run.
 UNRUN = {("sympy.series.tests.test_limitseq", 165): "limit_seq does not return within the deadline"}
 
@@ -235,8 +346,9 @@ for module, lines in {
     "sympy.core.tests.test_expr": {2168},  # 0.0*x is 0.0 for finite x.
     # rational=True converts each decimal string to its exact rational.
     "sympy.core.tests.test_sympify": {197, 670},
-    # pi**1000 is irrational, so pi**1000 - int(pi**1000) > 0; cos(x)**2 + sin(x)**2 = 1.
-    "sympy.functions.elementary.tests.test_complexes": {374, 378, 977, 987},
+    # pi**1000 is irrational, so pi**1000 - int(pi**1000) > 0 and equals its absolute value;
+    # cos(x)**2 + sin(x)**2 = 1.
+    "sympy.functions.elementary.tests.test_complexes": {374, 378, 977, 978, 987},
     "sympy.functions.elementary.tests.test_exponential": {759, 760},  # log(x**i) = i*log(x) for x > 0.
     "sympy.functions.elementary.tests.test_integers": {642, 643, 644},  # y is real and 5 < 3 + E < 6.
     "sympy.functions.elementary.tests.test_trigonometric": {754, 755},  # tan = sin/cos.
