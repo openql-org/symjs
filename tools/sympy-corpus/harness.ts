@@ -4957,11 +4957,21 @@ export const ADAPTERS: Record<string, Adapter> = {
     return sj.apart(sj.mul(p.asExpr(), sj.pow(q.asExpr(), -1)), asSym(q.gen));
   },
   apart_list: (args, kw) => {
-    noKw(kw);
+    const { dummies, ...rest } = kw;
+    noKw(rest);
     const e = asExpr(args[0]);
     const x = args[1] === undefined ? ([...sj.freeSymbols(e)].filter((s) => s instanceof Sym)[0] as Sym) : asSym(args[1]);
     const [common, poly, terms, w] = sj.apartList(e, x);
-    return new JsTuple([common, poly, new JsList(terms.map(([r, nf, df, ex]) => new JsTuple([Array.isArray(r) ? new JsList(r) : sj.Poly.from(r, [w]), nf, df, sj.Rational.of(ex)])))]);
+    if (dummies !== undefined && !(dummies instanceof JsIterator)) throw new Unsupported('apart_list dummies other than an iterator');
+    // SymPy writes the polynomial of term i in the i-th symbol drawn from dummies; the port writes every
+    // term in its returned variable w, which names the same polynomial in another variable
+    const generator = (i: number): Sym => {
+      if (!(dummies instanceof JsIterator)) return w;
+      if (i >= dummies.items.length) throw new Unsupported('read beyond the observed iterator prefix');
+      return asSym(dummies.items[i]);
+    };
+    return new JsTuple([common, poly, new JsList(terms.map(([r, nf, df, ex], i) => new JsTuple([Array.isArray(r) ? new JsList(r)
+      : sj.Poly.from(sj.xreplace(r, [[w, generator(i)]]), [generator(i)]), nf, df, sj.Rational.of(ex)])))]);
   },
   assemble_partfrac_list: (args, kw) => {
     noKw(kw);
@@ -5962,7 +5972,8 @@ export const ADAPTERS: Record<string, Adapter> = {
   linsolve: (args, kw) => {
     noKw(kw);
     const first = args[0];
-    const syms = args[1] instanceof JsTuple || args[1] instanceof JsList ? args[1].items.map(asExpr) : args.slice(1).map(asExpr);
+    const drawn = args[1] instanceof JsIterator ? linsolveDrawnSymbols(first, args[1]) : undefined;
+    const syms = drawn ?? (args[1] instanceof JsTuple || args[1] instanceof JsList ? args[1].items.map(asExpr) : args.slice(1).map(asExpr));
     let sol: Expr[] | undefined;
     if (first instanceof JsTuple && first.items.length === 2 && first.items[0] instanceof Matrix) {
       const [A, b] = first.items as [Matrix, Matrix];
@@ -7880,6 +7891,8 @@ export interface Case {
   cosetSteps?: ('compress' | 'standardize')[];
   cosetResult?: 'table' | 'index';
   identityInput?: [number | 'self', number?];
+  /** The operand of the replayed call, and the public attributes read from it, that the result must be identical to. */
+  identityPath?: { root: number | 'self'; path: string[] };
   /** Bitmap of observed final integer arguments sharing the same predicate and expected answer. */
   integerInputs?: { start: number; bits: string; position?: number };
   /** Structural reference value for arrays too large to print densely. */
@@ -7913,7 +7926,7 @@ export interface Case {
   mathmlNode?: { path: number[]; field: 'length' | 'nodeName' | 'nodeValue' | 'hasChildNodes' | 'toxml'; compare?: { printer: Tree; expr: Tree } };
   pick?: number | number[];
   /** Collection, printing, membership or symbolic type projection applied to the public call result. */
-  post?: 'sum-squares' | 'matrix-cols' | 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | 'inequality' | 'or-xor' | 'pure-poly' | `class:${string}` | `head:${string}` | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'dict' | 'str-items' | 'str' | 'repr';
+  post?: 'sum-squares' | 'matrix-cols' | 'contains-text' | 'one-of-text' | 'set' | 'sorted' | 'iterated-length' | 'positive-length' | 'inequality' | 'or-xor' | 'pure-poly' | 'iterable' | 'max-abs' | `class:${string}` | `head:${string}` | `isinstance:${string}` | 'len' | 'list' | 'tuple' | 'dict' | 'str-items' | 'str' | 'repr';
   fieldResult?: [Tree, Tree];
   /** Strings supplied by the assertion for a substring or alternative-output check. */
   textOperands?: readonly string[];
@@ -8693,9 +8706,24 @@ function toJs(v: unknown, numbers: boolean, inArray = false): unknown {
 
 /** The number of items a replayed next() needs: a generator is materialized only that far. */
 let generatorLimit: number | undefined;
+/** iterable(f(...)) reads the iterator that f returns, which can be infinite: it is not materialized. */
+let keepIterators = false;
 
 const isIterator = (v: unknown): v is Iterator<unknown> & Iterable<unknown> =>
   v !== null && typeof v === 'object' && typeof (v as { next?: unknown }).next === 'function' && typeof (v as { [Symbol.iterator]?: unknown })[Symbol.iterator] === 'function';
+
+/**
+ * The symbols linsolve(M, gen) draws from a generator: one per column of the coefficients, taken from the
+ * items the reference call drew.
+ */
+function linsolveDrawnSymbols(system: unknown, symbols: JsIterator): Expr[] {
+  const columns = system instanceof Matrix ? system.cols - 1
+    : system instanceof JsTuple && system.items.length === 2 && system.items[0] instanceof Matrix ? system.items[0].cols : undefined;
+  // a list of equations with a generator of symbols is refused by SymPy; the port's symbols are an array
+  if (columns === undefined) throw new Unsupported('linsolve with a generator of symbols for a list of equations');
+  if (symbols.items.length < columns) throw new Unsupported('read beyond the observed iterator prefix');
+  return symbols.items.slice(0, columns).map(asExpr);
+}
 
 /** The first `count` items of an iterator. */
 function takeItems(v: Iterator<unknown>, count: number): unknown[] {
@@ -8715,7 +8743,11 @@ class StopIteration extends Error {
 
 /** The item at `position` of the iterator a call returned (a sequence stands for its iterator). */
 function iteratorItem(v: unknown, position: number): unknown {
-  const items = v instanceof JsList || v instanceof JsTuple ? v.items : isIterator(v) ? takeItems(v, position + 1) : undefined;
+  // iter(S) of an iterable set draws from the set's own iteration
+  const iterated = v instanceof sj.SetExpr && Symbol.iterator in v ? (v as Iterable<unknown>)[Symbol.iterator]() : v;
+  const items = iterated instanceof JsList || iterated instanceof JsTuple ? iterated.items
+    : isIterator(iterated) ? takeItems(iterated, position + 1) : undefined;
+  if (items === undefined && v instanceof sj.SetExpr) throw new Unsupported(`next() of iter(S): ${v.constructor.name} has no iteration`);
   if (items === undefined) throw new Unsupported('next() of a result that is not iterable');
   if (items.length <= position) throw new StopIteration();
   return fromJs(items[position]);
@@ -8788,6 +8820,7 @@ function inPlaceOperation(v: unknown, fn: string, apply: (receiver: unknown) => 
 
 /** A JS result as the value the formatter compares (generators are materialized). */
 function fromJs(v: unknown): unknown {
+  if (isIterator(v) && keepIterators) return v;
   if (isIterator(v)) {
     return new JsList((generatorLimit === undefined ? [...v] : takeItems(v, generatorLimit)).map(fromJs));
   }
@@ -10731,6 +10764,10 @@ function projectResult(value: unknown, post: NonNullable<Case['post']>, brackets
   if (post === 'inequality') return value instanceof sj.Rel && !['Eq', 'Ne'].includes(value.op);
   if (post === 'or-xor') return value instanceof sj.BoolOp && ['Or', 'Xor'].includes(value.className);
   if (post === 'pure-poly') return value instanceof sj.Poly && value.pure;
+  // iterable(f(...)): the public iterable() of the call's result
+  if (post === 'iterable') return sj.iterable(value);
+  // max(abs(f) for f in items): the largest absolute value of the numbers the call returned
+  if (post === 'max-abs') return sj.Max(...resultItems(value, post).map((item) => sj.Abs(asExpr(item))));
   if (post.startsWith('class:')) {
     const name = post.slice(6);
     // Several public factories expose their node class separately.
@@ -10825,6 +10862,7 @@ function replayInput(tree: Tree, c: Case): unknown {
 
 function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome {
   generatorLimit = c.iteratorItem === undefined ? undefined : c.iteratorItem + 1;
+  keepIterators = c.post === 'iterable';
   const port = portFor(c);
   if (port) {
     // a doctest that needs Python code (classes, lambdas) runs as its JavaScript translation
@@ -11044,7 +11082,17 @@ function runCase0(c: Case, observe?: (event: CaseObservation) => void): Outcome 
       }
     }
     if (c.pyFormat !== undefined) v = pyNumberFormat(c.pyFormat, v);
-    if (c.identityInput) {
+    if (c.identityPath) {
+      const { root, path } = c.identityPath;
+      let ref: unknown = root === 'self' ? self : args[root];
+      for (const attribute of path) {
+        const value: unknown = ref !== null && typeof ref === 'object' ? Reflect.get(ref, camel(attribute)) : undefined;
+        if (value === undefined || typeof value === 'function') throw new Unsupported(`identity operand attribute ${attribute}`);
+        ref = value;
+      }
+      if (ref === undefined) throw new Unsupported('identity operand unavailable');
+      observe?.({ value: v, identityOperand: ref });
+    } else if (c.identityInput) {
       const [root, child] = c.identityInput;
       const operand = root === 'self' ? self : args[root];
       const ref = child === undefined ? operand : operand instanceof Expr ? operand.args[child] : undefined;

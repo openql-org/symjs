@@ -170,7 +170,10 @@ DETAILS = {}
 
 
 def detail(module, lines, reason, text):
-    DETAILS.update({("sympy." + module, line): (reason, text) for line in lines})
+    for line in lines:
+        # a second reason for the same line (one assertion omitted for two causes) is keyed by its reason too
+        site = ("sympy." + module, line)
+        DETAILS[site if DETAILS.get(site, (reason,))[0] == reason else (*site, reason)] = (reason, text)
 
 
 RUNTIME = "python-runtime-api"
@@ -308,9 +311,6 @@ detail("ntheory.tests.test_qs", (95,), RUNTIME,
 detail("ntheory.tests.test_residue", (109, 111), RUNTIME, "entries of a Python defaultdict filled by the test's loop")
 detail("ntheory.tests.test_residue", (203, 236), RUNTIME,
        "pow(b, n, p) == a on Python ints, combined with membership by a Python xor")
-detail("ntheory.tests.test_residue", (241,), RUNTIME,
-       "ans2 in ans: membership of nthroot_mod(a, n, p) in nthroot_mod(a, n, p, True); both calls are measured on"
-       " their own lines, and a relation between two results of the port needs a replay of both calls")
 detail("ntheory.tests.test_residue", (39,), RUNTIME,
        "li[0] == min(li) of li = list(_primitive_root_prime_iter(p)), a private generator of primitive roots")
 detail("ntheory.tests.test_qs", (56,), RUNTIME,
@@ -383,8 +383,6 @@ detail("core.tests.test_numbers", (2171, 2173), "optional-dependency",
 detail("stats.tests.test_rv", (245,), "optional-dependency",
        "E(..., numsamples=3) draws samples through SciPy with the sample iterator (sample_iter); symjs does not"
        " provide stats sampling")
-detail("matrices.tests.test_normalforms", (33,), "deprecated-api",
-       "a Matrix with Poly entries, deprecated since SymPy 1.9")
 
 # Assertions on values that no public call of the assertion produces. "Python ..." details state
 # that only the Python interpreter can verify the assertion.
@@ -452,6 +450,10 @@ detail("combinatorics.tests.test_pc_groups", (72,), NCE,
        "a product built by a Python loop over the exponent vector, compared with a loop variable")
 detail("polys.agca.tests.test_modules", (382,), NCE,
        "Python sums over zip() of the relation coefficients and the generators of a module")
+detail("polys.agca.tests.test_modules", (382,), SII,
+       "Python sum() over zip() of the relation coefficients of M1.intersect(M2, relations=True) and the generators"
+       " of M1 or M2, for each generator of a Python enumerate() loop over I1.gens; a replay would recombine the"
+       " port's own coefficients with its own generators, a property check the case form has no step for")
 # names the test binds to Python literals, Python operations or test-local helpers
 detail("combinatorics.tests.test_perm_groups", (1198,), NCE,
        "the Python len() of a literal list compared with the len() of a name bound to conjugacy_classes")
@@ -507,8 +509,6 @@ detail("solvers.ode.tests.test_systems", (1782, 1807, 1832, 1872, 1898), NCE,
        "Python sets of tuples of the items of _component_division, a private helper of sympy.solvers.ode.systems")
 detail("matrices.tests.test_matrices", (1723,), NCE, "_prec, the private precision of each Float of a jordan_form result")
 detail("matrices.tests.test_matrixbase", (2457,), NCE, "_prec, the private precision of each Float of a jordan_form result")
-detail("parsing.tests.test_sympy_parser", (206,), NCE,
-       "a loop's input string compared with str of parse_expr(..., evaluate=False) and str of its doit()")
 detail("series.tests.test_fourier", (56,), NCE,
        "items of Python enumerate() over a FourierSeries compared with its subscripts, in a helper's loop")
 detail("solvers.tests.test_solveset", (80, 2201), NCE, "the Python len() of the items of two results paired by zip()")
@@ -519,10 +519,6 @@ detail("tensor.array.tests.test_immutable_ndim_array", (138,), NCE,
 detail("tensor.array.tests.test_mutable_ndim_array", (117,), NCE,
        "the items of a Python for loop over an NDimArray compared with a Python counter")
 detail("core.tests.test_var", (23, 24, 34, 43, 44), NCE, "the value of Python eval() of var(...) in a namespace dict")
-detail("integrals.tests.test_risch", (726,), NCE,
-       "DE1 = DE2 = DifferentialExtension(...): one object under the two names of a chained assignment")
-detail("solvers.tests.test_simplex", (72,), NCE,
-       "a name of the chained assignment 'ans = optimum, argmax = lp(...)', which the extractor does not bind")
 detail("categories.tests.test_drawing", (632, 636), NCE,
        "str of an ArrowStringDescription after Python attribute assignments to it")
 detail("polys.matrices.tests.test_sdm", (48,), NCE, "A[0][0] = ZZ(2): Python item assignment into a row dict of an SDM")
@@ -599,18 +595,14 @@ detail("matrices.tests.test_matrices", (3273,), SII, "not all() of is_zero over 
 detail("matrices.tests.test_reductions", (137,), SII, "not all() of is_zero over the items of a matrix product")
 detail("solvers.tests.test_solvers", (1782, 1784), SII, "all() of the Python truth values of the values of a solve result")
 detail("ntheory.tests.test_factor_", (388, 410, 430, 483), SII, "Python type() of a generator result compared with list")
-detail("polys.tests.test_partfrac", (202, 208, 216), SII,
-       "apart_list with dummies=numbered_symbols('w'), an infinite iterator of symbols")
 detail("sets.tests.test_fancysets", (258,), SII, "next() of Python iter() over a Range with an infinite start")
-detail("sets.tests.test_sets", (1632,), SII, "next() of an iterator of a DisjointUnion after the loop consumed it")
 detail("solvers.diophantine.tests.test_diophantine", (707,), SII, "next() of a power_representation generator in a Python while loop")
-detail("logic.tests.test_inference", (303,), SII, "next() of a satisfiable generator after the test consumed it")
 detail("core.tests.test_logic", (29, 31), SII, "_torf of a Python generator: a private helper of sympy.core.logic")
 detail("matrices.tests.test_eigen", (109,), SII, "max() over the q of the entries of _eigenvects, a private cache")
-detail("matrices.tests.test_matrixbase", (1813,), SII, "max() of abs() over the Float atoms of a matrix exponential")
-detail("solvers.tests.test_solveset", (1678,), SII, "linsolve with a generator of symbols")
-detail("solvers.tests.test_solveset", (1724,), SII, "linsolve with the infinite numbered_symbols iterator as the symbols")
-detail("utilities.tests.test_iterables", (87, 88), SII, "iterable() of the iterator that iproduct returns")
+detail("solvers.tests.test_solveset", (1678,), SII,
+       "linsolve of a list of equations refuses a Python generator of symbols by its type (GeneratorType), before it"
+       " draws any; symjs linsolve takes the symbols as an array or as separate arguments, so the generator form is"
+       " a Python type distinction that its parameter types rule out")
 detail("polys.tests.test_factortools", (299,), SII, "dmp_zz_wang_lead_coeffs with a Python iterator argument")
 detail("sets.tests.test_sets", (1532, 1533), SII, "Union and Intersection of a Python generator of sets")
 detail("simplify.tests.test_cse", (173,), SII, "cse of Python reversed() of a list")
