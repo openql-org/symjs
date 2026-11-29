@@ -226,7 +226,7 @@ it('decides Eq of a root and a number (SymPy _eval_is_eq)', () => {
   expect(sj.Ne(r0, s)).toBe(sj.S.false);
   expect(sj.Eq(s, r0)).toBe(sj.S.true);
   expect(r2.evalIsEq(r2)).toBe(true);
-  expect(r2.evalIsEq(x)).toBe(undefined);
+  expect(r2.evalIsEq(x)).toBe('unknown');
   expect(String(sj.Eq(r2, x))).toBe('Eq(CRootOf(x**3 + x + 3, 2), x)');
   const i0 = new sj.CRootOf(parse('x**2 + 1'), 0);
   expect([sj.Eq(i0, parse('-I')), sj.Eq(i0, sj.I)]).toEqual([sj.S.true, sj.S.false]);
@@ -235,12 +235,30 @@ it('decides Eq of a root and a number (SymPy _eval_is_eq)', () => {
   // undecided comparisons with the isolating interval, and a number of unknown realness
   const spy = vi.spyOn(logicModule, 'rel').mockImplementation((op, a, b) => new sj.Rel(op, sj.sympify(a), sj.sympify(b)));
   try {
-    expect(new sj.CRootOf(q, 1).evalIsEq(parse('sqrt(2)'))).toBe(undefined);
-    expect(i0.evalIsEq(parse('-I'))).toBe(undefined);
+    expect(new sj.CRootOf(q, 1).evalIsEq(parse('sqrt(2)'))).toBe('unknown');
+    expect(i0.evalIsEq(parse('-I'))).toBe('unknown');
   } finally { spy.mockRestore(); }
   const real = vi.spyOn(publicModule, 'isImaginary').mockReturnValue('unknown');
   try {
     expect(new sj.CRootOf(q, 1).evalIsEq(parse('sqrt(2)'))).toBe(true);
   } finally { real.mockRestore(); }
+  // an equality without a root is left to the other relational rules
+  expect(sj.Eq(parse('sqrt(2)'), parse('sqrt(3)'))).toBe(sj.S.false);
   sj.CRootOf.clearCache();
+});
+
+describe('eval_rational keeps the refinement state of a real root (SymPy test_eval_approx_relative)', () => {
+  it('continues the continued fraction refinement of the stored interval', () => {
+    sj.CRootOf.clearCache();
+    const t = [0, 1, 2].map((i) => new sj.CRootOf(parse('x**3 + 10*x + 1'), i));
+    const run = (f: (r: sj.CRootOf) => sj.Expr): string[] => t.map((r) => sj.sstr(f(r)));
+    expect(run((r) => r.evalRational(new sj.Float(0.1)))).toEqual(['-21/220', '15/256 - 805*I/256', '15/256 + 805*I/256']);
+    expect(run((r) => r.evalRational(new sj.Float(0.1), new sj.Float(0.0001)))[0]).toBe('-21/220');
+    expect(run((r) => r.evalRational(new sj.Float(0.0001), new sj.Float(0.0001)))[0]).toBe('-2001/20020');
+    expect(run((r) => r.evalRational(undefined, undefined, { n: 2 }))).toEqual(['-202201/2024022', '104755/2097152 - 6634255*I/2097152', '104755/2097152 + 6634255*I/2097152']);
+    expect(run((r) => r.evalRational(undefined, undefined, { n: 3 }))[0]).toBe('-202201/2024022');
+  });
+  it('returns an exact rational root at once', () => {
+    expect(sj.sstr(new sj.CRootOf(parse('x**3 - x'), 1).evalRational())).toBe('0');
+  });
 });

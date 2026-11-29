@@ -33,7 +33,8 @@ import { GeneratorsError, NotAlgebraic } from './polyerrors';
 import { UPoly } from './poly';
 import { Poly, factor, factorListExpr, polyConstructionHooks, resultant } from './sympoly';
 import type { Domain } from './domains';
-import { CoercionFailed } from './domains';
+import { CoercionFailed, QQ } from './domains';
+import { DMPJs } from './polyclasses';
 
 /** Options of minimalPolynomial. */
 export interface MinimalPolynomialOptions {
@@ -639,6 +640,16 @@ export class AlgebraicNumber {
     this.rootMinpoly = opts.minpoly ?? (root instanceof AlgebraicNumber ? root.rootMinpoly : minimalPolynomial(this.root, undefined, { polys: true }));
     const p = Poly.from(expandMul(horner(cs, inner)), [t]);
     this.coeffList = p.rem(Poly.from(horner(this.rootMinpoly.allCoeffs(), t), [t])).allCoeffs();
+  }
+
+  /**
+   * The polynomial in the primitive element representing the number, with rational coefficients.
+   *
+   * @returns The dense univariate polynomial over QQ.
+   * @see SymPy `sympy.core.numbers.AlgebraicNumber.rep`
+   */
+  get rep(): DMPJs {
+    return new DMPJs(this.coeffList.map((c) => QQ.convert(c)), QQ, 0);
   }
 
   /**

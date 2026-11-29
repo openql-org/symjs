@@ -1998,3 +1998,30 @@ it('evaluates successive generators and accepts root isolation options', () => {
   expect(q.intervals(undefined, { eps })).toEqual(q.intervals(eps));
   expect(q.refineRoot(1, 2, { steps: 2, checkSqf: true })).toEqual(q.refineRoot(1, 2, undefined, 2));
 });
+
+describe('generators found by decompose_power and the dense representation (SymPy 1.14)', () => {
+  const gens = (e: string): string[] => sj.Poly.fromExpr(parse(e)).gens.map((g) => str(g));
+  it('takes the base of a rational or symbolic power as the generator', () => {
+    expect(gens('x**(3/2) + x**(5/6)')).toEqual(['sqrt(x)', 'x**(1/6)']);
+    expect(gens('x**(3/2) + sqrt(x)')).toEqual(['sqrt(x)']);
+    expect(gens('x**(3/2) + x')).toEqual(['x', 'sqrt(x)']);
+    expect(gens('x**(-3/2) + 1')).toEqual(['1/sqrt(x)']);
+    expect(gens('exp(2*x) + exp(x)')).toEqual(['exp(x)']);
+    expect(gens('2**(2*x) + 1')).toEqual(['2**x']);
+    expect(str(sj.Poly.fromExpr(parse('x**(-3/2) + 1')).asExpr())).toBe('1 + x**(-3/2)');
+    expect(sj.Poly.from(parse('x**(-2) + 1'), [parse('1/x')]).degree()).toBe(2);
+  });
+  it('gives the dense recursive polynomial over the coefficient domain (Poly.rep)', () => {
+    const [x, y] = symbols('x y');
+    const rep = (p: sj.Poly): string => String(p.rep);
+    expect(rep(sj.Poly.from(parse('2*x + 1')))).toBe('DMP_Python([2, 1], ZZ)');
+    expect(rep(sj.Poly.from(parse('2*x + 1'), [x], { domain: 'QQ' }))).toBe('DMP_Python([MPQ(2,1), MPQ(1,1)], QQ)');
+    expect(rep(sj.Poly.from(parse('2*x + 1'), [x], { modulus: 3 }))).toBe('DMP_Python([SymmetricModularIntegerMod3(2), SymmetricModularIntegerMod3(1)], GF(3))');
+    expect(rep(sj.Poly.from(parse('x*y + 1'), [x, y]))).toBe('DMP_Python([[1, 0], [1]], ZZ)');
+    expect(rep(sj.Poly.from(parse('x + y'), [y, x]))).toBe('DMP_Python([[1], [1, 0]], ZZ)');
+    expect(rep(sj.Poly.from(parse('x + 1'), [y], { domain: 'ZZ[x]' }))).toBe('DMP_Python([x + 1], ZZ[x])');
+    expect(rep(sj.Poly.from(parse('x + 1 + I'), [x], { extension: true }))).toBe('DMP_Python([ZZ_I(1, 0), ZZ_I(1, 1)], ZZ_I)');
+    expect(rep(sj.Poly.from(parse('0'), [x]))).toBe('DMP_Python([], ZZ)');
+    expect(sj.Poly.from(parse('x**2 - 1')).rep.equals(new sj.DMPJs([1n, 0n, -1n], sj.ZZ))).toBe(true);
+  });
+});

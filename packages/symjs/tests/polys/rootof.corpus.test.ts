@@ -1025,7 +1025,7 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(new Add([rational(1), new Pow(x, rational(3)), new Mul([rational(10), x])]), 2).evalRational(new Float(0.0001), new Float(0.0001)))).toBe('6545/131072 + 414645*I/131072');
   });
-  it.fails("test_eval_approx_relative:659", () => {
+  it("test_eval_approx_relative:659", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(new Add([rational(1), new Pow(x, rational(3)), new Mul([rational(10), x])]), 0).evalRational(undefined, undefined, { n: rational(2) }))).toBe('-202201/2024022');
   });
@@ -1037,7 +1037,7 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(new Add([rational(1), new Pow(x, rational(3)), new Mul([rational(10), x])]), 2).evalRational(undefined, undefined, { n: rational(2) }))).toBe('104755/2097152 + 6634255*I/2097152');
   });
-  it.fails("test_eval_approx_relative:668", () => {
+  it("test_eval_approx_relative:668", () => {
     const x = new Sym('x');
     expect(sympyStr(new CRootOf(new Add([rational(1), new Pow(x, rational(3)), new Mul([rational(10), x])]), 0).evalRational(undefined, undefined, { n: rational(3) }))).toBe('-202201/2024022');
   });

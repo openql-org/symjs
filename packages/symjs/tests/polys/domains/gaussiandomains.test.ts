@@ -89,3 +89,12 @@ it('converts an algebraic number of the ground domain through its leading coeffi
   expect(ZZ_I.convert(new ANP([], [q(1n), q(0n), q(1n)], QQ)).equals(ZZ_I.new(0n, 0n))).toBe(true);
   expect(() => ZZ_I.convert(new ANP([q(1n), q(0n)], [q(1n), q(0n), q(1n)], QQ))).toThrow(CoercionFailed);
 });
+
+it('keeps an element of the domain given to new', () => {
+  const a = ZZ_I.new(1n, 2n);
+  expect(ZZ_I.new(a)).toBe(a);
+  expect(ZZ_I.new(3n).equals(ZZ_I.new(3n, 0n))).toBe(true);
+  const b = QQ_I.new(new PythonMPQ(1n, 2n), 1n);
+  expect(QQ_I.new(b)).toBe(b);
+  expect(QQ_I.new(2n).equals(QQ_I.new(2n, 0n))).toBe(true);
+});

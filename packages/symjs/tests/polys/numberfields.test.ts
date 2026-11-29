@@ -329,3 +329,10 @@ it('selects the root corresponding to the embedded field element', () => {
   const translated = a.fieldElement([1, 3]);
   expect(translated.minpolyOfElement().sameRoot(translated.toRoot({ radicals: false }), translated.asExpr())).toBe(true);
 });
+
+it('represents an algebraic number by its rational coefficients (AlgebraicNumber.rep)', () => {
+  expect(String(new AlgebraicNumber(sqrt(2)).rep)).toBe('DMP_Python([MPQ(1,1), MPQ(0,1)], QQ)');
+  expect(String(new AlgebraicNumber(sqrt(2), []).rep)).toBe('DMP_Python([], QQ)');
+  expect(String(new AlgebraicNumber(sqrt(2), [Rational.of(8n, 3n)]).rep)).toBe('DMP_Python([MPQ(8,3)], QQ)');
+  expect(String(new AlgebraicNumber(sqrt(2), [7, 3]).rep)).toBe('DMP_Python([MPQ(7,1), MPQ(3,1)], QQ)');
+});

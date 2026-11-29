@@ -901,6 +901,141 @@ export function countComplexRoots(f0: readonly (bigint | Q)[], inf?: [Q, Q], sup
 }
 
 /**
+ * An isolating interval of a real root that keeps the continued fraction (Mobius) state of its
+ * refinement, so that later refinements continue where earlier ones stopped.
+ *
+ * @see SymPy `sympy.polys.rootisolation.RealInterval`
+ * @example
+ * ```ts
+ * import { RealInterval, Rational } from '@symjs/symjs';
+ *
+ * const i = RealInterval.fromInterval([1n, 0n, -2n], Rational.of(1n), Rational.of(2n));
+ * i.refineSize(Rational.of(1n, 100n)).asTuple(); // => [24/17, 17/12]
+ * ```
+ */
+export class RealInterval {
+  /**
+   * Construct an interval from its Mobius map and transformed polynomial.
+   *
+   * @param mobius - The map (a*x + b)/(c*x + d) whose image of (0, oo) holds the root.
+   * @param f - The polynomial transformed by the map.
+   * @param neg - Whether the root is negative (the map then describes the mirrored root).
+   */
+  constructor(
+    /** The Mobius map of the interval. @see SymPy `sympy.polys.rootisolation.RealInterval.mobius` */
+    readonly mobius: readonly [bigint, bigint, bigint, bigint],
+    /** The transformed polynomial. @see SymPy `sympy.polys.rootisolation.RealInterval.f` */
+    readonly f: readonly bigint[],
+    /** Whether the root is negative. @see SymPy `sympy.polys.rootisolation.RealInterval.neg` */
+    readonly neg: boolean,
+  ) {}
+  /**
+   * Starts from the isolating interval (s, t) of a real root of f.
+   *
+   * @param f - Polynomial coefficients over ZZ, leading coefficient first.
+   * @param s - Left endpoint.
+   * @param t - Right endpoint.
+   * @returns The interval with the Mobius map of (s, t).
+   * @throws RangeError when the interval contains zero in its interior.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.__init__`
+   */
+  static fromInterval(f: readonly bigint[], s: Q, t: Q): RealInterval {
+    let [g, u, v, neg] = [[...f], s, t, false];
+    if (u.p < 0n) {
+      if (v.p > 0n) throw new RangeError(`Cannot refine a real root in (${u.toString()}, ${v.toString()})`);
+      [g, u, v, neg] = [mirror(g), qneg(v), qneg(u), true];
+    }
+    const m: M = [u.p, v.p, u.q, v.q];
+    return new RealInterval(m, transform(g, m), neg);
+  }
+  /**
+   * Gives the left end of the interval.
+   *
+   * @returns The lower bound.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.a`
+   */
+  get a(): Q {
+    const [lo, hi] = mobiusToInterval([...this.mobius]);
+    return this.neg ? qneg(hi) : lo;
+  }
+  /**
+   * Gives the right end of the interval.
+   *
+   * @returns The upper bound.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.b`
+   */
+  get b(): Q {
+    const [lo, hi] = mobiusToInterval([...this.mobius]);
+    return this.neg ? qneg(lo) : hi;
+  }
+  /**
+   * Measures the width of the interval.
+   *
+   * @returns Its width.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.dx`
+   */
+  get dx(): Q {
+    return qsub(this.b, this.a);
+  }
+  /**
+   * Locates the middle of the interval.
+   *
+   * @returns The midpoint.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.center`
+   */
+  get center(): Q {
+    return qhalf(qadd(this.a, this.b));
+  }
+  /**
+   * Lists the two ends of the interval.
+   *
+   * @returns The left and right ends.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.as_tuple`
+   */
+  asTuple(): [Q, Q] {
+    return [this.a, this.b];
+  }
+  /**
+   * Formats this object as text.
+   *
+   * @returns The formatted text.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.__repr__`
+   */
+  toString(): string {
+    return `(${this.a.toString()}, ${this.b.toString()})`;
+  }
+  /** One step of the continued fraction refinement. */
+  private innerRefine(): RealInterval {
+    const [f, m] = innerRefine([...this.f], [...this.mobius], { steps: 1 });
+    return new RealInterval(m, f, this.neg);
+  }
+  /**
+   * Narrows the interval until it is narrower than dx.
+   *
+   * @param dx - Width bound.
+   * @returns The refined interval.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.refine_size`
+   */
+  refineSize(dx: Q): RealInterval {
+    let expr: RealInterval = this;
+    while (!qlt(expr.dx, dx)) expr = expr.innerRefine();
+    return expr;
+  }
+  /**
+   * Applies the requested number of refinement steps.
+   *
+   * @param steps - Number of refinement steps.
+   * @returns The refined interval.
+   * @see SymPy `sympy.polys.rootisolation.RealInterval.refine_step`
+   */
+  refineStep(steps = 1): RealInterval {
+    let expr: RealInterval = this;
+    for (let i = 0; i < steps; i++) expr = expr.innerRefine();
+    return expr;
+  }
+}
+
+/**
  * An isolating rectangle of a non-real root; conj selects the conjugate root below the real axis.
  *
  * @see SymPy `sympy.polys.rootisolation.ComplexInterval`

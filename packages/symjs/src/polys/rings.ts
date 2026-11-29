@@ -12,7 +12,7 @@
 
 import { ExactQuotientFailed, NotImplementedError, PolynomialError } from '../core/errors';
 import { at, defined, first } from '../core/guard';
-import type { FracField } from './fields';
+import type { FracElement, FracField } from './fields';
 import type { ExprLike } from '../core/nodes';
 import { Add, Constant, Expr, Mul, Pow, Rational, Sym } from '../core/nodes';
 import { expandSymbolNames } from '../core/numberutils';
@@ -57,7 +57,16 @@ import { Poly, sortGens } from './sympoly';
 export type { Monom } from './compatibility';
 
 /** The fraction-field constructor is registered by polys/fields to avoid an import cycle. @internal */
-export const ringHooks: { toField?: (ring: PolyRing) => FracField } = {};
+export const ringHooks: {
+  toField?: (ring: PolyRing) => FracField;
+  isFracElement?: (value: unknown) => value is FracElement;
+} = {};
+
+/** The binary operations of a polynomial with a rational function. */
+type FracOperation = 'add' | 'sub' | 'mul' | 'truediv';
+
+/** Whether a value is an element of a rational function field (none exists before the field module is loaded). */
+const isFracElement = (value: unknown): value is FracElement => ringHooks.isFracElement?.(value) ?? false;
 
 /** The generators of a ring: a string of names ('x,y' or 'x y'), a symbol or a sequence of them. */
 export type RingSymbols = string | Expr | readonly (string | Expr)[];
@@ -1086,6 +1095,20 @@ export class PolyElement {
       && this.K.gens.length === other.ring.ngens && this.K.gens.every((s, i) => s.key === at(other.ring.symbols, i).key);
   }
 
+  /**
+   * Combines the polynomial with a rational function: a ground element of this ring's fraction-field domain
+   * joins this ring, and otherwise the polynomial joins the rational function's field.
+   */
+  private withFrac(f: FracElement, op: FracOperation): PolyElement | FracElement {
+    const K = this.K;
+    if (K instanceof FractionField && K.domain.equals(f.field.domain)
+      && K.gens.length === f.field.ngens && K.gens.every((s, i) => s.key === at(f.field.symbols, i).key)) {
+      return this[op](f.asExpr());
+    }
+    const g = f.field.fieldNew(this);
+    return op === 'truediv' ? g.div(f) : g[op](f);
+  }
+
   /** The other operand as an element of this ring (a polynomial of the ring or a ground value). */
   private coerce(o: PolyElement | ExprLike): PolyElement {
     if (o instanceof PolyElement) {
@@ -1104,7 +1127,11 @@ export class PolyElement {
    * @returns The sum polynomial.
    * @see SymPy `sympy.polys.rings.PolyElement.__add__`
    */
-  add(o: PolyElement | ExprLike): PolyElement {
+  add(o: FracElement): PolyElement | FracElement;
+  add(o: PolyElement | ExprLike): PolyElement;
+  add(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement;
+  add(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement {
+    if (isFracElement(o)) return this.withFrac(o, 'add');
     // an element of the coefficient ring of the other polynomial's ring joins that ring
     if (o instanceof PolyElement && o.containsGroundRing(this)) return o.add(this);
     const g = this.coerce(o);
@@ -1124,7 +1151,11 @@ export class PolyElement {
    * @returns The difference polynomial.
    * @see SymPy `sympy.polys.rings.PolyElement.__sub__`
    */
-  sub(o: PolyElement | ExprLike): PolyElement {
+  sub(o: FracElement): PolyElement | FracElement;
+  sub(o: PolyElement | ExprLike): PolyElement;
+  sub(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement;
+  sub(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement {
+    if (isFracElement(o)) return this.withFrac(o, 'sub');
     if (o instanceof PolyElement && o.containsGroundRing(this)) return o.neg().add(this);
     return this.add(this.coerce(o).neg());
   }
@@ -1136,7 +1167,11 @@ export class PolyElement {
    * @returns The product polynomial.
    * @see SymPy `sympy.polys.rings.PolyElement.__mul__`
    */
-  mul(o: PolyElement | ExprLike): PolyElement {
+  mul(o: FracElement): PolyElement | FracElement;
+  mul(o: PolyElement | ExprLike): PolyElement;
+  mul(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement;
+  mul(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement {
+    if (isFracElement(o)) return this.withFrac(o, 'mul');
     if (o instanceof PolyElement && o.containsGroundRing(this)) return o.mul(this);
     const g = this.coerce(o);
     const K = this.K;
@@ -1361,7 +1396,11 @@ export class PolyElement {
    * @throws RangeError when the divisor is zero.
    * @see SymPy `sympy.polys.rings.PolyElement.__truediv__`
    */
-  truediv(o: PolyElement | ExprLike): PolyElement {
+  truediv(o: FracElement): PolyElement | FracElement;
+  truediv(o: PolyElement | ExprLike): PolyElement;
+  truediv(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement;
+  truediv(o: PolyElement | ExprLike | FracElement): PolyElement | FracElement {
+    if (isFracElement(o)) return this.withFrac(o, 'truediv');
     if (o instanceof PolyElement && o.containsGroundRing(this)) return o.ring.groundNew(this.asExpr()).exquo(o);
     if (o instanceof PolyElement && this.containsGroundRing(o)) return this.truediv(o.asExpr());
     if (o instanceof PolyElement && !o.isGround) return this.exquo(this.coerce(o));

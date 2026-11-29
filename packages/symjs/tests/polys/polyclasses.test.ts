@@ -222,3 +222,9 @@ it('constructs the defining polynomial from a sparse power map', () => {
 it('tells whether an algebraic number lies in the ground domain', () => {
   expect([new ANP([], [1, 0, 1]).isGround, new ANP([2], [1, 0, 1]).isGround, new ANP([1, 1], [1, 0, 1]).isGround]).toEqual([true, true, false]);
 });
+
+it('prints the coefficients of a dense polynomial by their representations', () => {
+  expect(String(new DMPJs([new PythonMPQ(1n, 2n), new PythonMPQ(3n)], QQ))).toBe('DMP_Python([MPQ(1,2), MPQ(3,1)], QQ)');
+  expect(String(new DMPJs([GF(3).convert(2n), GF(3).convert(1n)], GF(3)))).toBe('DMP_Python([SymmetricModularIntegerMod3(2), SymmetricModularIntegerMod3(1)], GF(3))');
+  expect(String(new DMPJs([2n, 1n], ZZ))).toBe('DMP_Python([2, 1], ZZ)');
+});

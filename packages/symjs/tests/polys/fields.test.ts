@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { at } from '../../src/core/guard';
 import { Expr, Pow, Rational, Sym } from '../../src/core/nodes';
-import { NotImplementedError } from '../../src/core/errors';
+import { ExactQuotientFailed, NotImplementedError } from '../../src/core/errors';
 import { parse } from '../../src/parsing/parser';
 import { str } from '../../src/printing/str';
 import { cancel } from '../../src/simplify/rational';
@@ -14,7 +14,7 @@ import { FracElement, FracField, field, sfield, vfield, xfield } from '../../src
 import { QQ, ZZ } from '../../src/polys/domains';
 import { GF } from '../../src/polys/domains/finitefield';
 import { AlgebraicField, ZZ_I } from '../../src';
-import { PolyRing } from '../../src/polys/rings';
+import { PolyElement, PolyRing } from '../../src/polys/rings';
 import refs from './fields.references.json';
 
 it('prints the Gaussian unit in fraction denominators', () => {
@@ -236,4 +236,63 @@ it('cancels multivariate factors over finite, algebraic and nested coefficient f
     expect(a.equals(F.fromExpr(p('(x+y+1)/(y+1)')))).toBe(true);
     expect(a.numer.gcd(a.denom).isOne).toBe(true);
   }
+});
+
+describe('arithmetic between nested fields and rings (SymPy __radd__ paths)', () => {
+  const [u, v, x, y] = [new Sym('u'), new Sym('v'), new Sym('x'), new Sym('y')];
+  const Fuv = new FracField([u, v], ZZ);
+  const [fu, fv] = [at(Fuv.gens, 0), at(Fuv.gens, 1)];
+  it('lifts an element of the coefficient field into a field over it', () => {
+    const F = new FracField([x, y], ZZ.fracField(u, v));
+    const [X, Y] = [at(F.gens, 0), at(F.gens, 1)];
+    const uv = fu.mul(fv);
+    const f = uv.add(X).div(Y.add(uv));
+    expect(f).toBeInstanceOf(FracElement);
+    expect(F.isElement(f)).toBe(true);
+    expect(str(f.asExpr())).toBe('(u*v + x)/(u*v + y)');
+    expect(str(uv.sub(X).asExpr())).toBe('u*v - x');
+    expect(str(fu.mul(X).asExpr())).toBe('u*x');
+    expect(str(fu.div(X).asExpr())).toBe('u/x');
+  });
+  it('lifts an element of the coefficient field into a ring over it', () => {
+    const R = new PolyRing([x, y], ZZ.fracField(u, v));
+    const X = at(R.gens, 0);
+    const cases: [PolyElement | FracElement, string][] = [
+      [fu.add(X), 'u + x'], [X.add(fu), 'u + x'], [fu.sub(X), 'u - x'], [X.sub(fu), '-u + x'],
+      [fu.mul(X), 'u*x'], [X.mul(fu), 'u*x'], [X.truediv(fu), 'x/u'],
+    ];
+    for (const [r, s] of cases) {
+      expect(r).toBeInstanceOf(PolyElement);
+      expect(R.isElement(r)).toBe(true);
+      expect(str(r.asExpr())).toBe(s);
+    }
+    expect(() => fu.div(X)).toThrow(ExactQuotientFailed);
+  });
+  it('lifts a polynomial of the coefficient ring into a field over it', () => {
+    const Ruv = new PolyRing([u, v], ZZ);
+    const [ru, rv] = [at(Ruv.gens, 0), at(Ruv.gens, 1)];
+    const F = new FracField([x, y], ZZ.polyRing(u, v));
+    const X = at(F.gens, 0);
+    const uv = ru.mul(rv);
+    const cases: [PolyElement | FracElement, string][] = [
+      [uv.add(X), 'u*v + x'], [uv.sub(X), 'u*v - x'], [ru.mul(X), 'u*x'], [ru.truediv(X), 'u/x'],
+      [X.add(uv), 'u*v + x'], [X.div(ru), 'x/u'],
+    ];
+    for (const [r, s] of cases) {
+      expect(r).toBeInstanceOf(FracElement);
+      expect(str(r.asExpr())).toBe(s);
+    }
+  });
+});
+
+it('converts powers of power and exponential generators (SymPy _rebuild_expr)', () => {
+  const F = new FracField([parse('exp(1/3)')], ZZ);
+  const t = at(F.gens, 0);
+  expect(F.fromExpr(parse('E')).equals(t.pow(3))).toBe(true);
+  expect(F.fromExpr(parse('E**2*exp(1/3)')).equals(t.pow(7))).toBe(true);
+  const G = new FracField([parse('x**2')], ZZ);
+  expect(G.fromExpr(parse('x**(-6)')).equals(at(G.gens, 0).pow(-3))).toBe(true);
+  expect(() => G.fromExpr(new Sym('x'))).toThrow(RangeError);
+  const H = new FracField([parse('2**x')], ZZ);
+  expect(H.fromExpr(parse('2**(-x)')).equals(at(H.gens, 0).pow(-1))).toBe(true);
 });

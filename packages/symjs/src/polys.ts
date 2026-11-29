@@ -112,7 +112,7 @@ export {
   rootOf as rootof,
 } from './polys/rootof';
 export type { RootOfOptions } from './polys/rootof';
-export { ComplexInterval, countComplexRoots, refineRealRoot, isolateRealRoots, isolateRealRootsSqf, isolateRealRootsList, isolateComplexRootsSqf } from './polys/rootisolation';
+export { ComplexInterval, RealInterval, countComplexRoots, refineRealRoot, isolateRealRoots, isolateRealRootsSqf, isolateRealRootsList, isolateComplexRootsSqf } from './polys/rootisolation';
 export {
   apart,
 } from './polys/partfrac';

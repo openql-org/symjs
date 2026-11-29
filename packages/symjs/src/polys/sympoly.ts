@@ -44,6 +44,7 @@ import { gfDiv, gfFactor, gfFactorSqf, gfGcd, gfLcm, gfGcdex, gfQuoGround, gfSqf
 import { isprime } from '../ntheory/primetest';
 import { fact } from '../core/exprfacts';
 import { FieldPoly } from './fieldpoly';
+import type { DMPJs } from './polyclasses';
 import { algebraicEnclosure, compareAlgebraicReal } from './numberfields/interval';
 import { MPContext } from './domains/mpelements';
 
@@ -84,6 +85,7 @@ export interface IntervalsOptions {
 export const polyConstructionHooks: {
   domain?: (coeffs: readonly Expr[], opts: PolyConstructionOptions) => Domain;
   algebraic?: (K: Domain) => { generator: Expr; minpoly: Poly; coefficients: (c: Expr) => Rational[] };
+  dense?: (terms: ReadonlyMap<number[], unknown>, lev: number, K: Domain) => DMPJs;
 } = {};
 
 /** The field a constructed domain prefers with field=True (SymPy: QQ, QQ_I, the fraction field ZZ(x) of ZZ[x] or QQ[x]). */
@@ -187,7 +189,8 @@ function detectGens(e: Expr): Expr[] {
   for (const t of e instanceof Add ? e.args : [e]) {
     for (const f of t instanceof Mul ? t.args : [t]) {
       if (isCoeffAtom(f)) continue;
-      const g = f instanceof Pow && f.exp instanceof Rational && f.exp.isInteger && f.exp.isPositive ? f.base : f;
+      const [base, power] = decomposePower(f);
+      const g = power < 0 ? pow(base, -1) : base;
       gens.set(g.key, g);
     }
   }
@@ -697,12 +700,14 @@ export class Poly {
           monom[i] = at(monom, i) + 1;
           continue;
         }
-        if (f instanceof Pow) {
-          // SymPy decompose_power: the integer part of the exponent counts the generator (3**(2*x) is (3**x)**2)
+        {
+          // SymPy decompose_power: the integer part of the exponent counts the generator (3**(2*x) is (3**x)**2,
+          // x**(-3/2) is (1/sqrt(x))**3)
           const [base, power] = decomposePower(f);
-          const j = power > 0 ? gs.findIndex((g) => g.key === base.key) : -1;
+          const g = power < 0 ? pow(base, -1) : base;
+          const j = gs.findIndex((h) => h.key === g.key);
           if (j >= 0) {
-            monom[j] = at(monom, j) + power;
+            monom[j] = at(monom, j) + Math.abs(power);
             continue;
           }
         }
@@ -801,6 +806,26 @@ export class Poly {
    */
   get isZero(): boolean {
     return this.termList.length === 0;
+  }
+
+  /**
+   * The dense recursive representation of the polynomial: its coefficients as elements of the coefficient
+   * domain, nested one list per generator.
+   *
+   * @returns The dense polynomial over the coefficient domain.
+   * @see SymPy `sympy.polys.polytools.Poly.rep`
+   * @example
+   * ```ts
+   * import { Poly, ex } from '@symjs/symjs';
+   *
+   * String(Poly.from(ex`2*x + 1`).rep); // => DMP_Python([2, 1], ZZ)
+   * ```
+   */
+  get rep(): DMPJs {
+    const K = this.getDomain();
+    const lev = this.gens.length - 1;
+    const terms = new Map(this.termList.map((t) => [t.monom, K.convert(t.coeff)]));
+    return defined(polyConstructionHooks.dense, 'dense polynomial classes')(terms, lev, K);
   }
 
   /**

@@ -534,3 +534,28 @@ describe('complex root isolation (SymPy references)', () => {
     expect(() => ComplexInterval.fromRectangle(f, [Q('-2'), Q('0')], [Q('2'), Q('2')])).toThrow(RangeError);
   });
 });
+
+describe('RealInterval (SymPy 1.14)', () => {
+  const q = (p: bigint, d = 1n): Rational => Rational.of(p, d);
+  it('refines a positive root from its Mobius state', () => {
+    const i = sj.RealInterval.fromInterval([1n, 0n, -2n], q(1n), q(2n));
+    expect(i.neg).toBe(false);
+    expect(i.asTuple().map(String)).toEqual(['1', '2']);
+    expect(String(i.center)).toBe('3/2');
+    expect(String(i.dx)).toBe('1');
+    const r = i.refineSize(q(1n, 100n));
+    expect(String(r)).toBe('(24/17, 17/12)');
+    // refining again continues from the stored state
+    expect(String(r.refineSize(q(1n, 1000n)))).toBe(String(i.refineSize(q(1n, 1000n))));
+  });
+  it('mirrors a negative root', () => {
+    const i = sj.RealInterval.fromInterval([1n, 0n, -2n], q(-2n), q(-1n));
+    expect(i.neg).toBe(true);
+    expect(String(i.refineSize(q(1n, 100n)))).toBe('(-17/12, -24/17)');
+    expect(String(i.refineStep(3))).toBe('(-3/2, -7/5)');
+    expect(String(i.refineStep(0))).toBe('(-2, -1)');
+  });
+  it('rejects an interval with zero inside', () => {
+    expect(() => sj.RealInterval.fromInterval([1n, 0n, -2n], q(-2n), q(2n))).toThrow(RangeError);
+  });
+});
