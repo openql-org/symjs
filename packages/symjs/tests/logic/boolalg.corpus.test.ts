@@ -572,7 +572,7 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     const A = new Sym('A');
     expect(() => And(rational(2), A)).toThrow(TypeError);
   });
-  it.fails("test_And:60", () => {
+  it("test_And:60", () => {
     const A = new Sym('A');
     expect(sympyStr(And(Relational(A, rational(1), '<', { evaluate: false }), Relational(A, rational(1), '>=', { evaluate: false })))).toBe('False');
   });
@@ -584,7 +584,7 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     const [A, B] = symbols('A B');
     expect(equivalent(sympyStr(And(Relational(A, B, '>', { evaluate: false }), Relational(B, A, '<', { evaluate: false }), Relational(A, B, '>=', { evaluate: false }), Relational(B, A, '<=', { evaluate: false }))), '(A >= B) & (A > B)', [A, B], { fn: 'And', input: 'A > B' })).toBe(true);
   });
-  it.fails("test_And:66", () => {
+  it("test_And:66", () => {
     const [a, b, c] = symbols('a b c');
     expect(sympyStr(And(And(Relational(a, rational(0), '==', { evaluate: false }), Relational(b, rational(0), '==', { evaluate: false })), And(Relational(c, rational(0), '==', { evaluate: false }), Relational(a, rational(0), '!=', { evaluate: false }))))).toBe('False');
   });
@@ -637,7 +637,7 @@ describe("sympy/logic/tests/test_boolalg.py", () => {
     const A = new Sym('A');
     expect(() => Or(rational(2), A)).toThrow(TypeError);
   });
-  it.fails("test_Or:84", () => {
+  it("test_Or:84", () => {
     const A = new Sym('A');
     expect(sympyStr(Or(Relational(A, rational(1), '<', { evaluate: false }), Relational(A, rational(1), '>=', { evaluate: false })))).toBe('True');
   });

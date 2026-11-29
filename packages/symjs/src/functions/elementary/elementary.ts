@@ -1051,7 +1051,7 @@ export function fn(name: FnName, args: readonly ExprLike[], opts: { evaluate?: b
   return f;
 }
 
-const NAN_TO_NAN: ReadonlySet<string> = new Set(['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'asin', 'acos', 'atan', 'acot', 'asinh', 'acosh', 'atanh', 'acoth', 'erf', 'erfc', 'erfi', 'erfinv', 'erfcinv', 'gamma', 'loggamma']);
+const NAN_TO_NAN: ReadonlySet<string> = new Set(['sinh', 'cosh', 'tanh', 'coth', 'sech', 'csch', 'asin', 'acos', 'atan', 'acot', 'asinh', 'acosh', 'atanh', 'acoth', 'erf', 'erfc', 'erfi', 'erfinv', 'erfcinv', 'gamma', 'loggamma', 're', 'im', 'sign']);
 
 /** SymPy Function._should_evalf: the precision of a Float (or pure complex Float) argument, else -1. */
 function shouldEvalf(a: Expr): number {

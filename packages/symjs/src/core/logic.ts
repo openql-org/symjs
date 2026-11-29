@@ -539,3 +539,5 @@ export function piecewise(...args: (PiecewisePair | PiecewiseOptions)[]): Expr {
   if (out.length === 2 && isTrue(at(out, 1))) return at(out, 0);
   return new Piecewise(out);
 }
+
+impl.canonicalRelation = canonicalRelation;

@@ -481,7 +481,8 @@ const TABLE: readonly (readonly [string, string])[] = [
   ['cot(x + pi/2)', '..T.....................F......'],
   ['cot(r + pi/4)', '..T........T..F................'],
   ['tan(3*pi/4 + y)', '..T.....................F......'],
-  ['tan(-3*pi/4 + z)', '..T........T..F................'],
+  // (SymPy leaves these undecided; z is zero, so this is tan(-3*pi/4) = 1)
+  ['tan(-3*pi/4 + z)', 'T.TTFFFTFTTTTTFFTFFFTFTT.TFTTFF'],
   ['x + pi*y', '..T............................'],
   ['-4/e', '..T.....................F.....F'],
   ['-2/o', 'T.TT.....T.TTTFF.F....T.F..TTFF'],
