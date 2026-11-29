@@ -550,7 +550,9 @@ export function extractMultiplicatively(eIn: ExprLike, cIn: ExprLike): Expr | un
     return quotient;
   }
   if (e instanceof Special) {
-    if (e.name === 'oo' && isPos(c)) return S.Infinity;
+    if (e.name === 'oo') return isPositive(c) === true ? S.Infinity : undefined;
+    // (zoo is not a Number in SymPy, so its quotient is not extracted)
+    if (e.name === '-oo') return isNegativeQ(c) === true ? S.Infinity : isPositive(c) === true ? S.NegativeInfinity : undefined;
     return undefined;
   }
   if (e instanceof Sym || e instanceof Constant) {
@@ -609,7 +611,6 @@ export function extractMultiplicatively(eIn: ExprLike, cIn: ExprLike): Expr | un
   return undefined;
 }
 
-const isPos = (e: Expr) => isNum(e) && e.isPositive;
 
 /**
  * Subtracts `cIn` from `eIn` when the matching numeric coefficients move toward zero without

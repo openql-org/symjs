@@ -933,3 +933,13 @@ describe('isMeromorphic of lowergamma (SymPy lowergamma._eval_is_meromorphic)', 
     expect(sj.isMeromorphic(lg(1, sj.fn('f' as sj.FnName, [x], { evaluate: false })), x, 0)).toBe('unknown');
   });
 });
+
+describe('extractMultiplicatively of the infinities (SymPy Expr.extract_multiplicatively)', () => {
+  it('extracts a positive or negative factor', () => {
+    const p = sj.symbol('p', { positive: true });
+    expect([sj.extractMultiplicatively(sj.oo, 5), sj.extractMultiplicatively(sj.oo, p), sj.extractMultiplicatively(sj.oo, -5)]).toEqual([sj.oo, sj.oo, sj.NoMatch]);
+    expect([sj.extractMultiplicatively(sj.S.NegativeInfinity, 5), sj.extractMultiplicatively(sj.S.NegativeInfinity, -5), sj.extractMultiplicatively(sj.S.NegativeInfinity, sj.symbol('w'))]).toEqual([sj.S.NegativeInfinity, sj.oo, sj.NoMatch]);
+    expect(sj.extractMultiplicatively(sj.zoo, 5)).toBe(sj.NoMatch);
+    expect(sj.extractMultiplicatively(sj.nan, 5)).toBe(sj.NoMatch);
+  });
+});

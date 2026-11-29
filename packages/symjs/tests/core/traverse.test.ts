@@ -702,7 +702,7 @@ describe('subs of an unordered mapping (SymPy test_guard_against_indeterminate_e
     const e = sj.pow(x, y);
     expect(sj.subs(e, [[x, 1], [y, sj.oo]])).toBe(sj.S.One);
     expect(sj.subs(e, [[y, sj.oo], [x, 1]])).toBe(sj.S.NaN);
-    expect(sj.subs(e, new Map([[x, 1], [y, sj.oo]]))).toBe(sj.S.NaN);
-    expect(sj.subs(e, new Map([[x, 1], [y, sj.oo]]), { simultaneous: true })).toBe(sj.S.NaN);
+    expect(sj.subs(e, new Map<sj.Expr, sj.ExprLike>([[x, 1], [y, sj.oo]]))).toBe(sj.S.NaN);
+    expect(sj.subs(e, new Map<sj.Expr, sj.ExprLike>([[x, 1], [y, sj.oo]]), { simultaneous: true })).toBe(sj.S.NaN);
   });
 });

@@ -882,6 +882,8 @@ export function asLeadingTerm(ex: ExprLike, x: Sym, opts: { cdir?: ExprLike; log
     if (evaluated.key !== e.key) return asLeadingTerm(evaluated, x, opts);
   }
   if (some(e, isSingularity)) e = singularityLocalForm(e, x, sympify(opts.cdir ?? 0).equals(-1));
+  // an infinite term dominates (SymPy (oo + x).as_leading_term(x) == oo)
+  if (e instanceof Add && e.args.some((a) => a instanceof Special && a.name !== 'nan')) return add(...e.args.filter((a) => a instanceof Special));
   if (e instanceof DefinedFunctionCall) {
     const bounded = new Order([S.One, x, S.Zero]);
     if (e.args.some((arg) => {

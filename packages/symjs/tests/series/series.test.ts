@@ -1054,3 +1054,10 @@ describe('series of inverse functions on a branch cut (SymPy _eval_nseries)', ()
     expect(() => ns('atanh(2 + 1/x)', 1)).not.toThrow(TypeError);
   });
 });
+
+describe('the leading term of a sum with an infinity (SymPy test_as_leading_term)', () => {
+  it('is the infinity', () => {
+    const x = sj.symbol('x');
+    expect(sj.asLeadingTerm(sj.add(sj.oo, x), x)).toBe(sj.oo);
+  });
+});

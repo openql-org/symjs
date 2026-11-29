@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { Expr } from '../../src';
+import { Rational as Rat, Tuple, kindOf as kindOfTuple } from '../../src';
 import {
   I,
   Integral,
@@ -827,4 +828,8 @@ it('substitutes a symbol given by name in every element', async () => {
   const sj = await import('../../src');
   const x = new sj.Sym('x');
   expect(String(sj.ImmutableDenseNDimArray.fromiter([[x, x.pow(2)]]).subs('x', 3))).toBe('[3, 9]');
+});
+
+it('gives the kinds of the elements of a Tuple (SymPy TupleKind)', () => {
+  expect(String(kindOfTuple(Tuple(Rat.of(1n), Rat.of(2n))))).toBe('TupleKind(NumberKind, NumberKind)');
 });
