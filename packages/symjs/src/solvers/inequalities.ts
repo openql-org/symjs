@@ -782,15 +782,8 @@ export function solveset(fIn: ExprLike, symbol?: ExprLike, domain: SetExpr = Com
   const parts = f instanceof Rel ? (f.op === 'Eq' ? [f.lhs, f.rhs] : []) : [f];
   const defined = (e: Expr, v: Expr): boolean => {
     if (!e.has(x)) return true;
-    if (e instanceof Piecewise) {
-      // the first piece whose condition holds there decides; an undecided condition keeps the candidate
-      for (const [value, condition] of e.pairs) {
-        const c = subs(condition, [[x, v]]);
-        if (c === S.false) continue;
-        return c === S.true ? defined(value, v) : true;
-      }
-      return true;
-    }
+    // the pieces of a Piecewise that do not apply there may be undefined (Piecewise((0, Eq(x, 0)), (1/x, True)))
+    if (e instanceof Piecewise) return true;
     return !(subs(e, [[x, v]]) instanceof Special) && e.args.every((a) => defined(a, v));
   };
   const kept = result.args.filter((v) => v instanceof CRootOf || v.freeSymbols().size > 0 || (!(v instanceof Special) && parts.every((e) => defined(e, v))));
@@ -1240,7 +1233,10 @@ function solvesetAlgebraic(gIn: Expr, x: Sym, domain: SetExpr): SetExpr {
     if (inv !== undefined) return solveset(inv, x, domain);
     const pw = domain === Reals ? invertRealPower(gIn, x) : undefined;
     if (pw) return pw;
-    if (some(gIn, (term) => term instanceof Pow && term.base.has(x) && !term.exp.has(x) && term.exp.freeSymbols().size > 0)) {
+    // a symbolic exponent of x, or b**x = c with a base of unknown sign (its real solutions are not the
+    // real ones of its complex solutions)
+    const constantTerm = gIn instanceof Add && gIn.args.some((t) => !t.has(x));
+    if (some(gIn, (term) => term instanceof Pow && (term.base.has(x) ? !term.exp.has(x) && term.exp.freeSymbols().size > 0 : constantTerm && term.exp.has(x) && isPositive(term.base) !== true))) {
       return new ConditionSet(x, Eq(gIn, 0), domain);
     }
     const g = gIn;

@@ -73,3 +73,10 @@ it('removes integer level sets of the argument of frac', () => {
   expect(continuousDomain(P('frac(x**2)'), x, domain).equals(domain)).toBe(true);
   expect(continuousDomain(P('frac(x**2)'), x, sj.finiteSet(0, 1))).toBe(EmptySet);
 });
+
+it('removes the poles of a power with a symbolic exponent', () => {
+  // (x - 2)**(1 - x) is 0**(-1) at x = 2
+  expect(s(continuousDomain(P('(x-2)**(1-x)'), x, Reals))).toBe('Interval.open(2, oo)');
+  // the zeros of sin(x) are not a finite set
+  expect(s(continuousDomain(P('sin(x)**x'), x, sj.interval(1, 2)))).toBe('Interval(1, 2)');
+});
