@@ -2530,6 +2530,15 @@ export class MatMulNode extends MatrixExpr {
     return MatAddNode.create(products.map((p) => mul(...p))).doit();
   }
   /**
+   * Distributes the product over matrix sums when the free `expand` reaches it.
+   * @param hints - The expansion hints; `mul: false` keeps the product.
+   * @returns The expanded product, or `undefined` to use the generic expansion.
+   * @see SymPy `sympy.matrices.expressions.matmul.MatMul._eval_expand_mul`
+   */
+  override expandTop(hints: Readonly<Record<string, unknown>>): Expr | undefined {
+    return hints['mul'] === false ? undefined : this.expand();
+  }
+  /**
    * Returns the binding precedence used to parenthesize expressions in plain text.
    * @returns The binding precedence used to parenthesize expressions in plain text.
    */
