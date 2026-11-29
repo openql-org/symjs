@@ -16,7 +16,9 @@ import { at, defined, first } from '../core/guard';
 import { CoercionFailed, QQ, groundRational, domainArith, domainNeg } from './domains';
 import type { Domain } from './domains';
 import { UnificationFailed } from './polyerrors';
+import { polyConstructionHooks } from './sympoly';
 import { PythonMPQ } from './domains/pythonrational';
+import { Expr } from '../core/nodes';
 
 import { dupFromRawDict, dmpFromDict, dmpValidate, dmpNormal, dmpConvert, dmpGround, dmpCopy, dmpToDict, dmpZeroP, dmpOneP, dmpDegreeIn, dmpDegreeList, dmpGroundLC, dmpGroundTC, dmpGroundNth, dmpZero, dmpExclude, groundEquals } from './densebasic';
 import type { DensePoly } from './densebasic';
@@ -983,12 +985,19 @@ export class DMPJs {
    * @returns The formatted text.
    */
   toString(): string {
-    const format = (c: unknown): string => Array.isArray(c) ? `[${c.map(format).join(', ')}]` : c instanceof PythonMPQ ? c.repr() : String(c);
+    const format = (c: unknown): string => Array.isArray(c) ? `[${c.map(format).join(', ')}]` : hasRepr(c) ? c.repr() : String(c);
     return `DMP_Python(${format(this.rep)}, ${String(this.dom)})`;
   }
+}
+
+/** Whether a coefficient is a domain element object with a constructor-style representation (MPQ(1,2), mpf('1.0')). */
+function hasRepr(c: unknown): c is { repr(): string } {
+  return typeof c === 'object' && c !== null && !(c instanceof Expr) && 'repr' in c && typeof c.repr === 'function';
 }
 
 function denseList(value: unknown): unknown[] {
   if (!Array.isArray(value)) throw new TypeError('dense polynomial coefficient must be a list');
   return value;
 }
+
+polyConstructionHooks.dense = (terms, lev, K) => new DMPJs(dmpFromDict(terms, lev, K), K, lev);

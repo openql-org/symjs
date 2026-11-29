@@ -532,3 +532,13 @@ it('keeps expression generators distinct from ground coefficients', () => {
   expect(String(nested.toSympy(terms))).toBe('a*sin(x)');
   expect([...nested.toDict(nested.toSympy(terms))].map(([m, c]) => [m, String(c)])).toEqual([[[1], 'sin(x)']]);
 });
+
+it('converts integer powers of power generators into a fraction field only (SymPy _rebuild_expr)', () => {
+  const x = new Sym('x');
+  const F = ZZ.fracField(P('x**2'));
+  expect(sstr(F.fromSympy(P("x**(-6)")))).toBe('x**(-6)');
+  expect(() => F.convert(x)).toThrow(CoercionFailed);
+  expect(sstr(ZZ.fracField(P("exp(1/3)")).fromSympy(P("E")))).toBe('E');
+  expect(sstr(ZZ.fracField(P("2**x")).fromSympy(P("2**(-x)")))).toBe('2**(-x)');
+  expect(() => ZZ.polyRing(P('x**2')).convert(P('x**6'))).toThrow(CoercionFailed);
+});

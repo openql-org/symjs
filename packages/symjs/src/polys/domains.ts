@@ -18,7 +18,7 @@ import { ExactQuotientFailed, NotImplementedError } from '../core/errors';
 import { at, defined, expectType, first } from '../core/guard';
 import type { ExprLike } from '../core/nodes';
 import { Add, Dummy, Expr, Float, Mul, Pow, Rational, S, Sym } from '../core/nodes';
-import { add, mul, neg, pow, sympify } from '../core/ops';
+import { add, asBaseExp, mul, neg, pow, sympify } from '../core/ops';
 import { freeSymbols, xreplace } from '../core/traverse';
 import { gcd as igcd, lcm as ilcm } from '../core/numbers';
 import { limitDenominator } from '../core/numberutils';
@@ -227,11 +227,24 @@ function isRationalIn(e: Expr, gens: readonly Expr[], ground: Ground, ring: bool
   if (isGenerator(e, gens, ring)) return true;
   if (ground === 'EX' && !gens.some((g) => [...freeSymbols(g)].some((s) => freeSymbols(e).has(s)))) return true;
   if (e instanceof Add || e instanceof Mul) return e.args.every((a) => isRationalIn(a, gens, ground, ring));
+  if (!ring && isGeneratorPower(e, gens)) return true;
   if (e instanceof Pow) {
     const k = e.exp;
     return k instanceof Rational && k.isInteger && (!ring || k.p >= 0n) && isRationalIn(e.base, gens, ground, ring);
   }
   return false;
+}
+
+/** Is e = b**k an integer power of a generator bg**kg of a fraction field (b = bg and k/kg an integer), as E of exp(1/3)? */
+function isGeneratorPower(e: Expr, gens: readonly Expr[]): boolean {
+  if (!(e instanceof Pow || e.key === S.E.key)) return false;
+  const [b, k] = asBaseExp(e);
+  return gens.some((g) => {
+    if (!(g instanceof Pow)) return false;
+    const [bg, kg] = asBaseExp(g);
+    const q = mul(k, pow(kg, -1));
+    return bg.key === b.key && q instanceof Rational && q.isInteger;
+  });
 }
 
 /**

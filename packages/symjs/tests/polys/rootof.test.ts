@@ -244,3 +244,19 @@ it('decides Eq of a root and a number (SymPy _eval_is_eq)', () => {
   } finally { real.mockRestore(); }
   sj.CRootOf.clearCache();
 });
+
+describe('eval_rational keeps the refinement state of a real root (SymPy test_eval_approx_relative)', () => {
+  it('continues the continued fraction refinement of the stored interval', () => {
+    sj.CRootOf.clearCache();
+    const t = [0, 1, 2].map((i) => new sj.CRootOf(parse('x**3 + 10*x + 1'), i));
+    const run = (f: (r: sj.CRootOf) => sj.Expr): string[] => t.map((r) => sj.sstr(f(r)));
+    expect(run((r) => r.evalRational(new sj.Float(0.1)))).toEqual(['-21/220', '15/256 - 805*I/256', '15/256 + 805*I/256']);
+    expect(run((r) => r.evalRational(new sj.Float(0.1), new sj.Float(0.0001)))[0]).toBe('-21/220');
+    expect(run((r) => r.evalRational(new sj.Float(0.0001), new sj.Float(0.0001)))[0]).toBe('-2001/20020');
+    expect(run((r) => r.evalRational(undefined, undefined, { n: 2 }))).toEqual(['-202201/2024022', '104755/2097152 - 6634255*I/2097152', '104755/2097152 + 6634255*I/2097152']);
+    expect(run((r) => r.evalRational(undefined, undefined, { n: 3 }))[0]).toBe('-202201/2024022');
+  });
+  it('returns an exact rational root at once', () => {
+    expect(sj.sstr(new sj.CRootOf(parse('x**3 - x'), 1).evalRational())).toBe('0');
+  });
+});

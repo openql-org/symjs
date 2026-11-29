@@ -544,13 +544,14 @@ export class GaussianIntegerRing extends GaussianDomain {
   /**
    * Builds a Gaussian element with the supplied real and imaginary parts.
    *
-   * @param x - Real component.
+   * @param x - Real component, or an element of the domain (kept as it is).
    * @param y - Imaginary component.
    * @returns The newly constructed element.
    * @see SymPy `sympy.polys.domains.gaussiandomains.GaussianIntegerRing.new`
    */
-  override new(x: unknown, y: unknown = 0n): GaussianInteger {
-    return new GaussianInteger(ZZ.convert(x), ZZ.convert(y));
+  override new(x: unknown, y?: unknown): GaussianInteger {
+    if (x instanceof GaussianInteger && y === undefined) return x;
+    return new GaussianInteger(ZZ.convert(x), ZZ.convert(y ?? 0n));
   }
   /**
    * Coerces the input into the target domain.
@@ -736,8 +737,9 @@ export class GaussianRationalField extends GaussianDomain {
    * @returns The newly constructed element.
    * @see SymPy `sympy.polys.domains.gaussiandomains.GaussianRationalField.new`
    */
-  override new(x: unknown, y: unknown = 0n): GaussianRational {
-    return new GaussianRational(QQ.convert(x), QQ.convert(y));
+  override new(x: unknown, y?: unknown): GaussianRational {
+    if (x instanceof GaussianRational && y === undefined) return x;
+    return new GaussianRational(QQ.convert(x), QQ.convert(y ?? 0n));
   }
   /**
    * Coerces the input into the target domain.

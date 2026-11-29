@@ -9,13 +9,13 @@ import { NotImplementedError } from '../core/errors';
 import { at, cast, first } from '../core/guard';
 import { asNumerDenom } from '../core/methods';
 import type { ExprLike } from '../core/nodes';
-import { Add, Expr, Mul, Pow, Rational, Sym } from '../core/nodes';
-import { mul, pow, sympify } from '../core/ops';
+import { Add, Expr, Mul, Pow, Rational, S, Sym } from '../core/nodes';
+import { asBaseExp, mul, pow, sympify } from '../core/ops';
 import type { IntLike } from '../ntheory/intutil';
 import { str } from '../printing/str';
 import { decomposePower } from '../simplify/exprtools';
 import { fraction } from '../simplify/rational';
-import { CoercionFailed, ZZ } from './domains';
+import { CoercionFailed, FractionField, ZZ } from './domains';
 import type { Domain } from './domains';
 import { GaussianDomain } from './domains/gaussiandomains';
 import { lex } from './orderings';
@@ -229,14 +229,16 @@ export class FracField {
       if (i >= 0) return at(this.gens, i);
       if (e instanceof Add) return e.args.map(rebuild).reduce((a, b) => a.add(b));
       if (e instanceof Mul) return e.args.map(rebuild).reduce((a, b) => a.mul(b));
-      if (e instanceof Pow) {
+      if (e instanceof Pow || e.key === S.E.key) {
+        const [b, k] = asBaseExp(e);
+        // an integer power of a generator bg**kg, as E of exp(1/3)
         for (const [j, g] of this.symbols.entries()) {
-          if (g instanceof Pow && g.base.key === e.base.key) {
-            const q = mul(e.exp, pow(g.exp, -1));
-            if (q instanceof Rational && q.isInteger) return at(this.gens, j).pow(q);
-          }
+          if (!(g instanceof Pow)) continue;
+          const [bg, kg] = asBaseExp(g);
+          const q = mul(k, pow(kg, -1));
+          if (bg.key === b.key && q instanceof Rational && q.isInteger) return at(this.gens, j).pow(q);
         }
-        if (e.exp instanceof Rational && e.exp.isInteger) return rebuild(e.base).pow(e.exp);
+        if (k instanceof Rational && k.isInteger && !k.isOne) return rebuild(b).pow(k);
       }
       const reciprocal = this.symbols.findIndex((s) => s.key === pow(e, -1).key);
       if (reciprocal >= 0) return at(this.gens, reciprocal).pow(-1);
@@ -270,6 +272,11 @@ export class FracField {
     return this.domain.fracField(...this.symbols);
   }
 }
+
+/** Whether a domain is the fraction field `field` (SymPy `isinstance(domain, FractionField) and domain.field == field`). */
+const isDomainOf = (domain: Domain, field: FracField): boolean => domain instanceof FractionField
+  && domain.domain.equals(field.domain) && domain.gens.length === field.ngens
+  && domain.gens.every((s, i) => s.key === at(field.symbols, i).key);
 
 /**
  * A sparse polynomial fraction. Arithmetic returns reduced fractions.
@@ -398,6 +405,17 @@ export class FracElement {
     return `${numerator}/${denominator}`;
   }
   /**
+   * This element as a ground element of the operand's field or ring when that field or ring is built over this
+   * element's field (SymPy hands such operands to their reflected operation), and false otherwise.
+   */
+  private liftedOperand(other: FracInput): FracElement | PolyElement | false {
+    if (other instanceof FracElement && !this.field.isElement(other) && isDomainOf(other.field.domain, this.field)) {
+      return other.field.groundNew(this.asExpr());
+    }
+    if (other instanceof PolyElement && isDomainOf(other.ring.domain, this.field)) return other.ring.groundNew(this.asExpr());
+    return false;
+  }
+  /**
    * Negates the element with respect to addition.
    *
    * @returns The additive inverse.
@@ -411,7 +429,13 @@ export class FracElement {
    * @returns Their sum.
    * @see SymPy `sympy.polys.fields.FracElement.__add__`
    */
-  add(other: FracInput): FracElement {
+  add(other: PolyElement): FracElement | PolyElement;
+  add(other: ExprLike | FracElement): FracElement;
+  add(other: FracInput): FracElement | PolyElement;
+  add(other: FracInput): FracElement | PolyElement {
+    const lifted = this.liftedOperand(other);
+    if (lifted instanceof FracElement) return lifted.add(other);
+    if (lifted instanceof PolyElement) return lifted.add(other);
     const g = this.field.fieldNew(other);
     return this.new(this.numer.mul(g.denom).add(g.numer.mul(this.denom)), this.denom.mul(g.denom));
   }
@@ -422,7 +446,15 @@ export class FracElement {
    * @returns Their difference.
    * @see SymPy `sympy.polys.fields.FracElement.__sub__`
    */
-  sub(other: FracInput): FracElement { return this.add(this.field.fieldNew(other).neg()); }
+  sub(other: PolyElement): FracElement | PolyElement;
+  sub(other: ExprLike | FracElement): FracElement;
+  sub(other: FracInput): FracElement | PolyElement;
+  sub(other: FracInput): FracElement | PolyElement {
+    const lifted = this.liftedOperand(other);
+    if (lifted instanceof FracElement) return lifted.sub(other);
+    if (lifted instanceof PolyElement) return lifted.sub(other);
+    return this.add(this.field.fieldNew(other).neg());
+  }
   /**
    * Multiplies the two operands.
    *
@@ -430,7 +462,13 @@ export class FracElement {
    * @returns Their product.
    * @see SymPy `sympy.polys.fields.FracElement.__mul__`
    */
-  mul(other: FracInput): FracElement {
+  mul(other: PolyElement): FracElement | PolyElement;
+  mul(other: ExprLike | FracElement): FracElement;
+  mul(other: FracInput): FracElement | PolyElement;
+  mul(other: FracInput): FracElement | PolyElement {
+    const lifted = this.liftedOperand(other);
+    if (lifted instanceof FracElement) return lifted.mul(other);
+    if (lifted instanceof PolyElement) return lifted.mul(other);
     const g = this.field.fieldNew(other);
     return this.new(this.numer.mul(g.numer), this.denom.mul(g.denom));
   }
@@ -441,7 +479,13 @@ export class FracElement {
    * @returns Their quotient.
    * @see SymPy `sympy.polys.fields.FracElement.__truediv__`
    */
-  div(other: FracInput): FracElement {
+  div(other: PolyElement): FracElement | PolyElement;
+  div(other: ExprLike | FracElement): FracElement;
+  div(other: FracInput): FracElement | PolyElement;
+  div(other: FracInput): FracElement | PolyElement {
+    const lifted = this.liftedOperand(other);
+    if (lifted instanceof FracElement) return lifted.div(other);
+    if (lifted instanceof PolyElement) return lifted.truediv(other);
     const g = this.field.fieldNew(other);
     return this.new(this.numer.mul(g.denom), this.denom.mul(g.numer));
   }
@@ -616,3 +660,4 @@ export function sfield(exprs: ExprLike | readonly ExprLike[], ...rest: (Expr | S
 }
 
 ringHooks.toField = (ring) => new FracField(ring.symbols, ring.domain, ring.order);
+ringHooks.isFracElement = (value): value is FracElement => value instanceof FracElement;

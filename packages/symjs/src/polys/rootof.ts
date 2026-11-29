@@ -21,7 +21,7 @@ import { asRealImag } from '../core/methods';
 import { toRational } from '../numeric/mpf';
 import { nroots } from './nroots';
 import type { ComplexInterval } from './rootisolation';
-import { isolateComplexRootsSqf, isolateRealRoots } from './rootisolation';
+import { RealInterval, isolateComplexRootsSqf, isolateRealRoots } from './rootisolation';
 import { GeneratorsNeeded } from './polyerrors';
 import { Poly, rootHooks } from './sympoly';
 import { cancel } from '../simplify/rational';
@@ -152,7 +152,14 @@ class CRootOfNode extends ExtensionExpr {
   private setInterval(iv: ComplexInterval): void {
     getOrThrow(complexesCache, this.rootFactor.key)[this.index - this.realCount] = iv;
   }
-  private static readonly realIntervals = new Map<string, [Rational, Rational]>();
+  private static readonly realIntervals = new Map<string, RealInterval>();
+  /** The isolating interval of a real root, with its refinement state (SymPy _get_interval). */
+  private getRealInterval(): RealInterval {
+    const cached = CRootOfNode.realIntervals.get(this.key);
+    if (cached) return cached;
+    const [a, b] = at(Poly.from(this.poly, [this.gen]).intervals(), this.index)[0];
+    return RealInterval.fromInterval(this.rootFactor.dense, a, b);
+  }
   /**
    * Rational approximation within dx of the real part and dy (default dx) of the imaginary part,
    * or else to n digits (SymPy eval_rational); the refined isolating interval is kept for later calls.
@@ -163,19 +170,16 @@ class CRootOfNode extends ExtensionExpr {
     const tx = tolerance(dx);
     const ty = dy === undefined ? tx : tolerance(dy);
     if (!this.isRealRoot) return this.evalRationalComplex(tx, ty, n);
-    const p = Poly.from(this.poly, [this.gen]);
-    let [a, b] = CRootOfNode.realIntervals.get(this.key) ?? at(p.intervals(), this.index)[0];
-    const midpoint = (): Rational => Rational.of(a.p * b.q + b.p * a.q, 2n * a.q * b.q);
-    while (a.key !== b.key) {
-      const c = midpoint();
-      const eps = tx ?? Rational.of(qabs(c).p, qabs(c).q * 10n ** BigInt(n + 2));
-      [a, b] = p.refineRoot(a, b, eps);
-      const center = qabs(midpoint());
-      const width = Rational.of(b.p * a.q - a.p * b.q, a.q * b.q);
-      if (tx !== undefined || width.p * center.q * 10n ** BigInt(n + 2) < center.p * width.q) break;
+    // the relative tolerance 10**-(n + 2) when no tolerance is given
+    const rtol = (c: Rational): Rational => qabs(Rational.of(c.p, c.q * 10n ** BigInt(n + 2)));
+    let interval = this.getRealInterval();
+    // an exact rational root has an interval of width zero
+    while (interval.dx.isPositive) {
+      interval = interval.refineSize(tx ?? rtol(interval.center));
+      if (tx !== undefined || qlt(interval.dx, rtol(interval.center))) break;
     }
-    CRootOfNode.realIntervals.set(this.key, [a, b]);
-    return midpoint();
+    CRootOfNode.realIntervals.set(this.key, interval);
+    return interval.center;
   }
   /** SymPy eval_rational for a non-real root: bisection of its isolating rectangle. */
   private evalRationalComplex(tx: Rational | undefined, ty: Rational | undefined, n: number): Expr {
@@ -230,7 +234,7 @@ class CRootOfNode extends ExtensionExpr {
     };
     let tests: (boolean | undefined)[];
     if (this.isRealRoot) {
-      const [a, b] = CRootOfNode.realIntervals.get(this.key) ?? at(Poly.from(this.poly, [this.gen]).intervals(), this.index)[0];
+      const { a, b } = this.getRealInterval();
       tests = [isZero(im), le(a, rhs), le(rhs, b)];
     } else {
       const i = this.getInterval();
