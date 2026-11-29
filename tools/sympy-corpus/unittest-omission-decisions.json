@@ -691,5 +691,79 @@
     "sympy.polys.tests.test_polytools": "3917"
    }
   }
+ ],
+ "rules": [
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^not-exported-api$",
+   "detail": "^(builtins|math|itertools|_pickle|random)\\.",
+   "why": "The assertion tests a Python builtin or protocol (type, int, hash, bool, sorted, pow, ...) applied to an object, not a SymPy operation"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^python-runtime-api$",
+   "detail": "^(?!(Computed scalar or symbolic relation|Collections observing a mathematical result|Lambdified numerical functions):)",
+   "why": "The assertion tests a method of a Python builtin type or Python introspection of the result, not a SymPy operation"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^unserializable-input$",
+   "detail": "Python test class|Python operator and construction dispatch|Python callback|function closure|Python runtime value|^(type|object|function|_T)$",
+   "why": "The input is Python code or a Python runtime object that only the Python interpreter can execute"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^Python test class ",
+   "detail": "",
+   "why": "The input is a class the test defines, whose Python methods only the Python interpreter can execute"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^non-call-expression$",
+   "detail": "^(private-attribute:__\\w+__|Constant)$",
+   "why": "The assertion compares a Python dunder attribute or a Python literal, not a SymPy result"
+  },
+  {
+   "group": "Python callables composed into rules",
+   "reason": "^not-exported-api$",
+   "detail": "a rule composed from Python callables",
+   "why": "The rule is built from Python functions of the test and called as a Python function"
+  },
+  {
+   "group": "Outside the base package",
+   "reason": "",
+   "detail": "physics is outside the base package|code generation is outside the base package",
+   "why": "sympy.physics and sympy.codegen are outside the base package"
+  },
+  {
+   "group": "SymPy internals that symjs does not port",
+   "reason": "^(not-exported-api|unserializable-input|python-runtime-api)$",
+   "detail": "is not in the port|not part of the port|SymPy-internal|not ported|internal to |private |global (cache|registry)|abstract base class|keeps only the tables|^(_MinimalMatrix|AssocOpDispatcher|ClassFactRegistry|FactorBaseElem)$|^RealInterval|^_EditArrayContraction|^_TensorManager|test utility of SymPy's test suite",
+   "why": "The assertion is about a SymPy-internal object or helper that the port does not have; a public result does not establish it"
+  },
+  {
+   "group": "SymPy internals that symjs does not port",
+   "reason": "^(private-api|test-utility)$",
+   "detail": "",
+   "why": "A private SymPy helper or a test utility with no public counterpart that verifies the same property"
+  },
+  {
+   "group": "SymPy internals that symjs does not port",
+   "reason": "^non-call-expression$",
+   "detail": "^private-attribute:_[a-z]",
+   "why": "The assertion reads a private attribute of SymPy's internal representation"
+  },
+  {
+   "group": "stats sample",
+   "reason": "^optional-dependency$",
+   "detail": "sample iterator",
+   "why": "symjs does not provide stats sample()"
+  },
+  {
+   "group": "No SymPy reference",
+   "reason": "^(reference-exception|reference-did-not-raise|marked-xfail|test-exception:.*|not-collected|not-executed|upstream-skip|marked-skip|marked-tooslow|test-timeout)$",
+   "detail": "",
+   "why": "SymPy 1.14 gives no usable expected value: the call raises or does not finish, the written XFAIL value is mathematically wrong, or the line does not run upstream (the detail says which)"
+  }
  ]
 }
