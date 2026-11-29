@@ -84,7 +84,7 @@ export function writeUnittestReport(directory: string, suiteSeconds: number): bo
     '## Out-of-scope test files', '', '| File (relative to sympy/) | Technical reason |', '|---|---|');
   for (const { file, reason } of index.excludedFiles) lines.push(`| ${file} | ${reason} |`);
   lines.push('', `Accepted exception class mismatches: **${mismatch.length}**. Their case IDs and classes are retained in unittest-report.json.`, '');
-  writeFileSync(new URL('../../../docs/unittest-compat-report.md', import.meta.url), lines.join('\n'));
+  writeFileSync(new URL('./results/unittest-report.md', import.meta.url), lines.join('\n'));
   writeEquivalentCases('unittest', results.flatMap((r) => r.equivalents ?? []));
   writeFileSync(new URL('./results/unittest-report.json', import.meta.url), JSON.stringify({
     sympy: index.sympy, suiteSeconds, seconds, total,

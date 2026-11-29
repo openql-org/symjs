@@ -283,7 +283,7 @@ export function writeDoctestReport(directory: string): boolean {
   }
   lines.push('');
   mkdirSync(new URL('./results/', import.meta.url), { recursive: true });
-  writeFileSync(new URL('../../../docs/doctest-compat-report.md', import.meta.url), lines.join('\n'));
+  writeFileSync(new URL('./results/doctest-report.md', import.meta.url), lines.join('\n'));
   writeFileSync(
     new URL('./results/doctest-report.json', import.meta.url),
     JSON.stringify(
@@ -330,9 +330,8 @@ export function refreshScopeReport(): void {
   const root = new URL('../../..', import.meta.url);
   execFileSync('python3', ['-B', 'tools/sympy-reference/inventory.py'], { cwd: root, stdio: 'pipe' });
   const inventory: ScopeInventory = JSON.parse(readFileSync(new URL('../../sympy-reference/scope-inventory.json', import.meta.url), 'utf8'));
-  const markdownFile = new URL('../../../docs/doctest-compat-report.md', import.meta.url);
-  const markdown = readFileSync(markdownFile, 'utf8');
-  writeFileSync(markdownFile, markdown.replace(/## Whole-reference scope\n[\s\S]*?(?=## Extraction audit\n)/, scopeLines(inventory).join('\n') + '\n'));
+  const markdownFile = new URL('./results/doctest-report.md', import.meta.url);
+  if (existsSync(markdownFile)) writeFileSync(markdownFile, readFileSync(markdownFile, "utf8").replace(/## Whole-reference scope\n[\s\S]*?(?=## Extraction audit\n)/, scopeLines(inventory).join('\n') + '\n'));
   const jsonFile = new URL('./results/doctest-report.json', import.meta.url);
   if (existsSync(jsonFile)) {
     const report = JSON.parse(readFileSync(jsonFile, 'utf8'));

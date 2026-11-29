@@ -193,14 +193,13 @@ To add an extend module, create `packages/<name>/` with its own `package.json` (
 Compatibility has separate measurements; none is a whole-SymPy completion percentage:
 
 - The pinned [scope inventory](tools/sympy-reference/scope-inventory.json) lists **all 825 production modules of SymPy 1.14.0**, including complete, partial, unassessed, extend (planned for an extend package such as physics) and explicitly excluded modules. Complete modules have every public export and class member except Python-specific ones (operator dunders and class type flags such as `is_Add`) and names SymPy deprecates or keeps internal (see [docs/api-policy.md](docs/api-policy.md)), passing doctest and unit-test evidence with only explicitly allowed omissions, and no recorded limitation (a module without an upstream SymPy test file has no applicable unit-test criterion and relies on the per-file 100% coverage of its own tests); partial modules list the criteria that fail.
-- **Corpus result agreement** measures extracted examples. The [extraction audit](docs/doctest-compat-report.md#extraction-audit) records omitted examples and their reasons.
+- **Corpus result agreement** measures extracted examples. The [compatibility report](docs/compat-report.md#unit-test-extraction-by-source-site) records the unit-test lines whose assertions are omitted and the reasons.
 - **Verified public-call results** count automatic public API calls and reviewed conversion adapters. Mathematical computations remaining in the harness and unreviewed translations are reported separately, even when their results match.
 - **API presence** requires an actual exported function or member, with its concrete path recorded. It does not establish behavior or completeness. An adapter alone no longer counts as an API.
 - [Capability conditions](tools/sympy-reference/capabilities.json) link direct public-API tests to their mathematical conditions and remaining limitations.
 - Unit coverage must reach 100% of statements, branches, functions and lines. This is a code-test metric, not SymPy compatibility.
 
-The [doctest compatibility report](docs/doctest-compat-report.md) gives the current counts.
-The [unit-test compatibility report](docs/unittest-compat-report.md) measures assertions extracted from SymPy's unit tests.
+The [compatibility report](docs/compat-report.md) gives the current counts of the doctests and unit-test assertions extracted from SymPy, as generated tests.
 Unmatched examples and names without a verified public counterpart are tracked in `tools/sympy-corpus/doctest-known-gaps.json`.
 The regression baseline now includes previously unmeasured mathematics and
 APIs incorrectly counted solely from adapter presence; changes within this
@@ -301,7 +300,7 @@ accepts `locals` with values and functions by name.
 
 ## Current limitations
 
-See [docs/doctest-compat-report.md](docs/doctest-compat-report.md) for the measured compatibility. Notable gaps:
+See [docs/compat-report.md](docs/compat-report.md) for the measured compatibility. Notable gaps:
 
 - `simplify` is a lighter heuristic than SymPy's; results can differ in form
 - `factor` over general algebraic extensions remains limited; number-field presentation constraints are recorded in `tools/sympy-reference/capabilities.json`.

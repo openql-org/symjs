@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: Copyright 2026 OpenQL Project
 
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 
 /** A replayed case that agreed with SymPy only by equivalence: the printed results differ. */
 export interface EquivalentCase { id: string; fn: string; got: string; expected: string }
@@ -9,7 +9,7 @@ export interface EquivalentCase { id: string; fn: string; got: string; expected:
 /** A table cell: pipes escaped, long values shortened. */
 const cell = (s: string): string => (s.length > 200 ? `${s.slice(0, 200)}…` : s).replace(/\|/g, '\\|').replace(/`/g, "'").replace(/\n/g, ' ');
 
-/** Writes docs/<corpus>-equivalent-cases.md: the cases counted as equivalent, not exact. */
+/** Writes compat/results/<corpus>-equivalent-cases.md: the cases counted as equivalent, not exact. */
 export function writeEquivalentCases(corpus: 'doctest' | 'unittest', cases: readonly EquivalentCase[]): void {
   const lines = [
     `# SymPy ${corpus === 'doctest' ? 'doctest' : 'unit-test'} cases that agree by equivalence only (\`bun run corpus:compat\`)`,
@@ -23,5 +23,6 @@ export function writeEquivalentCases(corpus: 'doctest' | 'unittest', cases: read
     '| --- | --- | --- | --- |',
     ...[...cases].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map((c) => `| ${cell(c.id)} | ${cell(c.fn)} | \`${cell(c.got)}\` | \`${cell(c.expected)}\` |`),
   ];
-  writeFileSync(new URL(`../../../docs/${corpus}-equivalent-cases.md`, import.meta.url), lines.join('\n') + '\n');
+  mkdirSync(new URL('./results/', import.meta.url), { recursive: true });
+  writeFileSync(new URL(`./results/${corpus}-equivalent-cases.md`, import.meta.url), lines.join('\n') + '\n');
 }

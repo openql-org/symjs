@@ -7,7 +7,7 @@
  * unevaluated objects, extension nodes, ...). Each check compares symjs
  * with the output of SymPy 1.14 for the same input. These complement the
  * doctest-based behavior compatibility and are reported separately in
- * docs/doctest-compat-report.md ("Base scope checks").
+ * tools/sympy-corpus/compat/results/doctest-report.md ("Base scope checks").
  */
 
 import * as sj from '../../../packages/symjs/src';

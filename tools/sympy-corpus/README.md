@@ -22,8 +22,8 @@ tests cannot yet verify through the public API.
 
 | Corpus | Replay | Ratchet | Report |
 |---|---|---|---|
-| Doctests | `compat/doctest.test.ts` | `doctest-known-gaps.json` | [Doctest agreement and API presence](../../docs/doctest-compat-report.md) |
-| Unit tests | `compat/unittest.test.ts` | `unittest-known-gaps.json` | [Unit-test agreement](../../docs/unittest-compat-report.md) |
+| Doctests | `compat/doctest.test.ts` | `doctest-known-gaps.json` | `compat/results/doctest-report.md` (not committed) |
+| Unit tests | `compat/unittest.test.ts` | `unittest-known-gaps.json` | `compat/results/unittest-report.md` (not committed) |
 
 Run both corpora or select a single category from the repository root.
 

@@ -195,7 +195,7 @@ benchmark. Every method is tested against mpmath at the table boundaries.
 The independent unit-test corpus covers the base package's 33 top-level SymPy
 areas, including their nested test directories. `tools/sympy-reference/extract_unittest.py`
 contains file-level scope rules for printing, parsing, categories and utilities;
-`docs/unittest-compat-report.md` lists excluded files and technical reasons. Optional
+`tools/sympy-corpus/unittest/index.json` lists excluded files and technical reasons. Optional
 dependencies and unsupported test constructs appear in the extraction audit.
 
 ```sh
@@ -226,7 +226,7 @@ separately under the established exception assertion convention.
 
 `tools/sympy-corpus/unittest-known-gaps.json` is the independent unit-test ratchet. Existing
 case IDs include the complete record, with its field order, and remain stable
-when records move to shards. A full run writes `docs/unittest-compat-report.md`, the
+when records move to shards. A full run writes `tools/sympy-corpus/compat/results/unittest-report.md`, the
 summary `tools/sympy-corpus/compat/results/unittest-report.json`, and per-category failure details in
 `tools/sympy-corpus/compat/results/unittest/*.jsonl`. A single coordinator updates the ratchet after
 all categories finish; partial project runs cannot replace the full report or
