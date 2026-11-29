@@ -11,7 +11,7 @@ import { solvePolySystem } from './polysys';
 import { ask, Q } from '../core/refine';
 import type { ExprLike } from '../core/nodes';
 import { Expr, Add, BoolAtom, Constant, Dummy, Float, Fn, Integral, Mul, Piecewise, Pow, Rational, Rel, S, Special, Sym, UndefFn, impl, isNum } from '../core/nodes';
-import { add, couldExtractMinusSign, exp, mul, pow, sympify } from '../core/ops';
+import { add, asBaseExp, couldExtractMinusSign, exp, mul, pow, sympify } from '../core/ops';
 import { freeSymbols, mapBottomUp, piecewiseFold, rebuild, some, subs, xreplace, xreplace as xreplaceS } from '../core/traverse';
 import { and, not, or } from '../core/boolalg';
 import { Lt, Ne, piecewise } from '../core/logic';
@@ -22,7 +22,7 @@ import { evalf } from '../numeric/evalf';
 import { evalMp, fromMpc } from '../numeric/mpeval';
 import { cmp as compareMpf, fromNumber } from '../numeric/mpf';
 import { cabs } from '../numeric/mpfun';
-import { rationalFromString } from '../core/numberutils';
+import { integerLog, rationalFromString } from '../core/numberutils';
 import { diff } from '../calculus/diff';
 import { Concrete } from '../core/concrete';
 import { acos, asin, atan, cosh, sinh, tanh, tan, sin, cos, fn, log } from '../functions/elementary/elementary';
@@ -47,7 +47,8 @@ import { simplify } from '../simplify/simplify';
 import { factorTerms } from '../simplify/exprtools';
 import { asNumerDenom, asRealImag, isConstantTruth, isPolynomial } from '../core/methods';
 import { expandFunc } from '../functions/special/special';
-import { perfectPower } from '../ntheory/factor';
+import { divisors, perfectPower } from '../ntheory/factor';
+import { sqrtdenest } from '../simplify/sqrtdenest';
 import { powdenest } from '../simplify/powsimp';
 import { isSym, splitVariadic, type Variadic } from '../core/variadic';
 
@@ -300,6 +301,46 @@ function checkSolution(f: Expr, x: Sym, v: Expr): boolean {
 const hasExtension = (e: Expr): boolean => e.kind === 'Extension' || e.args.some(hasExtension);
 
 /** Inverse images of y under a function application f(u) (principal branches like SymPy). */
+/**
+ * SymPy _tsolve for b**u = y with a constant base b that is not known to be positive: u is the exponent of
+ * y over the same base, else log(y)/log(b), joined by a rational exponent
+ * p/q when b**p = y**q exactly.
+ */
+function constantBasePower(b: Expr, y: Expr): Expr[] {
+  if (isZeroE(y) || isZeroE(b)) return [];
+  const [yb, ye] = asBaseExp(y);
+  if (yb.equals(b)) return [ye];
+  const general = mul(log(y), pow(log(b), -1));
+  const sols = [general];
+  if (b.freeSymbols().size || y.freeSymbols().size) return sols;
+  // guess a rational exponent from the moduli and keep it when it is exact
+  const modulus = (e: Expr): number => {
+    const c = fromMpc(evalMp(e, 64), 64).toComplex();
+    return Math.hypot(c.re, c.im);
+  };
+  let ratio: number;
+  try {
+    ratio = Math.log(modulus(y)) / Math.log(modulus(b));
+  } catch {
+    return sols;
+  }
+  if (!Number.isFinite(ratio)) return sols;
+  const guess = rationalFromString(ratio.toPrecision(12));
+  const small = guess.q <= 12n && (guess.p < 0n ? -guess.p : guess.p) <= 1000n;
+  if (!small || !isZeroE(expandMul(add(pow(b, Rational.of(guess.p)), mul(-1, pow(y, Rational.of(guess.q))))))) return sols;
+  const value = Rational.of(guess.p, guess.q);
+  // the general solution is dropped when it is the same number
+  const same = (e: Expr): boolean => {
+    try {
+      const c = fromMpc(evalMp(add(e, mul(-1, value)), 64), 64).toComplex();
+      return Math.hypot(c.re, c.im) < 1e-12;
+    } catch {
+      return false;
+    }
+  };
+  return [...sols.filter((s) => !same(s)), value];
+}
+
 function invertFn(f: Fn | Pow, y: Expr, x: Sym): [Expr, Expr[]] | undefined {
   if (f instanceof Pow) {
     const [b, n] = f.args;
@@ -332,6 +373,7 @@ function invertFn(f: Fn | Pow, y: Expr, x: Sym): [Expr, Expr[]] | undefined {
     if (b instanceof Pow && !b.base.has(x) && ask(Q.positive(b.base)) === true) {
       return [mul(b.exp, n), isZeroE(y) ? [] : [mul(log(y), pow(log(b.base), -1))]];
     }
+    if (!b.has(x) && n.has(x) && !y.has(x)) return [n, constantBasePower(b, y)];
     // b**n = y with n free of x  ->  b = y**(1/n) (SymPy solve(x**y - 2, x) = [2**(1/y)])
     if (!(n instanceof Rational)) return n.has(x) ? undefined : [b, [pow(y, pow(n, -1))]];
     if (n.isInteger) {
@@ -533,6 +575,7 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
       if (F instanceof Pow && y.equals(S.One) && F.base.has(x) && F.exp.has(x)) {
         return [F.exp, add(F.base, -1), add(F.base, 1)].flatMap((g) => recurse(g, x)).filter((v) => checksol(f, x, v) === true);
       }
+      if (F instanceof Pow && F.base.has(x) && F.exp.has(x) && !y.has(x) && !isZeroE(y) && invertFn(F, y, x) === undefined) return powerOfFunction(f, F, y, x, recurse);
       if (F instanceof Fn || (F instanceof Pow && !isExpPower(F))) {
         const inv = invertFn(F, y, x);
         if (inv) {
@@ -609,6 +652,47 @@ function solveRaw(f0: Expr, x: Sym, depth = 0, force = true): Expr[] {
     if (!expanded.equals(num)) return recurse(expanded, x);
   }
   throw new NotImplementedError(`solve: cannot solve ${f.toString()} for ${x.name}`);
+}
+
+/**
+ * SymPy _tsolve for f(x)**g(x) = c: the solutions of the logarithmic form, and the candidates where the
+ * base is a root of c (or its negative) or the exponent is the matching power, kept when they check.
+ */
+function powerOfFunction(eq: Expr, F: Pow, c: Expr, x: Sym, recurse: SolveStep): Expr[] {
+  const attempt = (g: Expr): Expr[] => {
+    try {
+      return recurse(g, x);
+    } catch (err) {
+      if (err instanceof NotImplementedError) return [];
+      throw err;
+    }
+  };
+  const sol = attempt(add(mul(F.exp, log(F.base)), mul(-1, log(c))));
+  const check: Expr[] = [];
+  if (c instanceof Rational) {
+    const p = c.p < 0n ? -c.p : c.p;
+    for (const d of divisors(p)) {
+      if (d === 1n) continue;
+      const [e, exact] = integerLog(c.p, d);
+      if (!exact) continue;
+      for (const s of divisors(c.q)) {
+        if (s ** e !== c.q) continue;
+        const r = Rational.of(d, s);
+        check.push(...attempt(add(F.base, mul(-1, r))), ...attempt(add(F.base, r)), ...attempt(add(F.exp, Rational.of(-e))));
+      }
+    }
+  } else if (c.freeSymbols().size === 0 && ask(Q.irrational(c)) === true) {
+    const [bl, el] = asBaseExp(F.base);
+    const [n, d] = asNumerDenom(mul(el, F.exp));
+    const [b, e] = asBaseExp(sqrtdenest(c));
+    check.push(...attempt(add(F.base, mul(-1, b))).map((v) => sqrtdenest(v)), ...attempt(add(F.exp, mul(-1, e))).map((v) => sqrtdenest(v)));
+    if (!mul(el, d).equals(S.One)) check.push(...attempt(add(pow(bl, n), mul(-1, pow(c, mul(el, d))))));
+  }
+  for (const s of check) {
+    const ok = checksol(eq, x, s);
+    if (ok === true || (ok === 'unknown' && isZeroE(xreplace(eq, [[x, s]])))) sol.push(s);
+  }
+  return uniqueKeys(sol);
 }
 
 /** Rewrite powers and hyperbolic functions with compatible exponential generators. */
