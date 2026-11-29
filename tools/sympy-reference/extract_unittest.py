@@ -4682,8 +4682,14 @@ def source_line_count(source):
     return len({site["line"] for site in transform.sites})
 
 
+# A loop can run one assertion tens of thousands of times: the first iterations are cases, the rest are recorded
+# as omitted, so the count of cases does not grow with the length of a loop.
+CASES_PER_SITE = 1000
+
+
 def corpus_from_events(events, tests, source_sites, categories=None, source_lines=None):
     cases, omitted, seen = [], [], set()
+    per_site = Counter()
     for event in events:
         if "reason" in event:
             omitted.append(event)
@@ -4697,8 +4703,12 @@ def corpus_from_events(events, tests, source_sites, categories=None, source_line
             continue
         if key in seen:
             omitted.append({k: event[k] for k in ("module", "category", "test", "line", "src")} | {"reason": "duplicate"})
+        elif per_site[(event.get("module"), event.get("line"))] >= CASES_PER_SITE:
+            omitted.append({k: event[k] for k in ("module", "category", "test", "line", "src") if k in event}
+                           | {"reason": "case-limit", "detail": f"more than {CASES_PER_SITE} cases on one source line"})
         else:
             seen.add(key)
+            per_site[(event.get("module"), event.get("line"))] += 1
             cases.append(event)
     def audit(category=None):
         cs = [c for c in cases if category is None or c["category"] == category]

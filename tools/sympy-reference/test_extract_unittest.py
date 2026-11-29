@@ -1695,6 +1695,16 @@ def test_matplotlib():
         self.assertEqual(corpus['extraction']['categories']['tensor']['examined'], 1)
         self.assertEqual(corpus['extraction']['categories']['unify']['examined'], 0)
 
+    def test_a_source_line_keeps_at_most_the_case_limit(self):
+        site = {"category": "ntheory", "module": "sympy.ntheory.tests.test_x", "test": "test_loop", "line": 3, "src": "assert f(n) == n"}
+        events = [{**site, "args": [n]} for n in range(unit.CASES_PER_SITE + 2)] + [{**site, "line": 4, "args": [0]}]
+        corpus = unit.corpus_from_events(events, [], 2, ['ntheory'])
+        self.assertEqual(sum(c["line"] == 3 for c in corpus["cases"]), unit.CASES_PER_SITE)
+        self.assertEqual(sum(c["line"] == 4 for c in corpus["cases"]), 1)
+        limited = [o for o in corpus["extraction"]["omitted"] if o["reason"] == "case-limit"]
+        self.assertEqual(len(limited), 2)
+        self.assertEqual({o["line"] for o in limited}, {3})
+
     def test_shards_round_trip_record_order_ascii_and_byte_boundaries(self):
         cases = [{"category": "sets", "expected": value} for value in ['α', '\ud800', 'x' * 60, 'z']]
         corpus = unit.corpus_from_events(cases, [], 4, ['sets'])
