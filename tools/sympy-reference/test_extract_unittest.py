@@ -452,20 +452,26 @@ class UnitTestExtractorTests(unittest.TestCase):
         ''')
         self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
 
-    def test_bounds_replay_the_bound_producer_and_exclude_a_sampled_coordinate(self):
+    def test_bounds_replay_the_bound_producer_and_draw_a_sampled_coordinate_in_the_port(self):
         corpus = self.extract('''
             def test_bounds():
                 n = Integer(2)
                 assert 1 < n <= 3
                 segment = Segment(Point(0, 0), Point(2, 2))
                 point = segment.random_point()
-                assert 0 <= point.x <= 2
+                low, high = Point(0, 0), Point(2, 2)
+                assert low.x <= point.x <= high.x
+                other = segment.random_point()
+                assert point.y <= other.y or True
+                assert other.x <= point.x <= 2
         ''')
-        self.assertEqual([(c["fn"], c["orderRelation"], c["orderBound"]["p"])
-                          for c in corpus["cases"]],
-                         [("Integer", "__gt__", "1"), ("Integer", "__le__", "3")])
-        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"],
-                         {unit.COORDINATE_BOUNDS: 2})
+        rows = [(c["fn"], c["orderRelation"], c["orderBound"]["p"], [s["fn"] for s in c.get("resultOperations", [])])
+                for c in corpus["cases"] if "orderRelation" in c]
+        self.assertEqual(rows, [("Integer", "__gt__", "1", []), ("Integer", "__le__", "3", []),
+                                (".random_point", "__ge__", "0", [".x"]), (".random_point", "__le__", "2", [".x"]),
+                                (".random_point", "__le__", "2", [".x"])])
+        # a bound by a second draw is not a value the test built
+        self.assertEqual(corpus["extraction"]["details"]["unsupported-assertion"], {unit.COORDINATE_BOUNDS: 1})
 
     def test_chained_membership_replays_the_middle_call(self):
         corpus = self.extract('''
@@ -1378,8 +1384,10 @@ def test_print():
                 assert invariant_factors(n) == (2,)
                 assert invariant_factors(Matrix([[2, 4]])) == (2,)
         ''')
-        self.assertEqual(corpus['extraction']['reasons'], {'deprecated-api': 2})
-        self.assertEqual([c['fn'] for c in corpus['cases']], ['invariant_factors'])
+        # Poly entries of a matrix over the polynomial domain are the entries' expressions over that domain
+        self.assertEqual(corpus['extraction']['reasons'], {'deprecated-api': 1})
+        self.assertEqual([c['fn'] for c in corpus['cases']], ['invariant_factors', 'invariant_factors'])
+        self.assertEqual([e['t'] for e in corpus['cases'][0]['args'][0]['rows'][0]], ['Symbol', 'Rational'])
 
     def test_nonfinite_inputs_are_valid_json_and_warnings_keep_their_call_site(self):
         corpus = self.extract('''
@@ -1537,8 +1545,12 @@ def test_print():
                 assert i.parent() is A
         """)
         rows = [(c["line"], c["op"], c.get("raises"), c.get("singleton")) for c in corpus["cases"]]
-        self.assertEqual(rows, [(6, "is", "TypeError", None), (7, "is not", None, "Zero"), (9, "==", None, None)])
-        self.assertEqual(list(corpus["extraction"]["details"]["unsupported-assertion"]), [unit.IDENTITY_OF_STATE[".parent"]])
+        self.assertEqual(rows, [(6, "is", "TypeError", None), (7, "is not", None, "Zero"), (9, "==", None, None),
+                                (13, "is", None, None)])
+        # i.parent() is A: A.generator replayed, then parent() of its result against the replayed A
+        parent = corpus["cases"][3]
+        self.assertEqual((parent["fn"], parent["resultOperations"], parent["identityPath"]),
+                         (".generator", [{"fn": ".parent", "args": [], "kwargs": {}}], {"root": "self", "path": []}))
 
     def test_lambdified_tolerance_bounds(self):
         corpus = self.extract("""
@@ -2237,6 +2249,114 @@ class UnboundValueTests(unittest.TestCase):
         """)
         rows = [(c["line"], c["fn"], c.get("pick"), c.get("post")) for c in corpus["cases"]]
         self.assertEqual(rows[0], (8, "free_group", 0, "len"))
+
+    def test_identity_of_state_follows_the_operands_of_the_producing_call(self):
+        corpus = self.extract("""
+            from sympy.polys.numberfields.modules import PowerBasis
+            from sympy.polys.matrices import DomainMatrix
+            def test_state():
+                x = Symbol('x')
+                A = PowerBasis(Poly(cyclotomic_poly(5, x)))
+                B = A.submodule_from_matrix(2 * DomainMatrix.eye(4, ZZ))
+                C = B.submodule_from_matrix(3 * DomainMatrix.eye(4, ZZ))
+                D = B.submodule_from_matrix(5 * DomainMatrix.eye(4, ZZ))
+                u, v = C(0).unify(D(0))
+                assert u.module is B and v.module is B
+                alpha = AlgebraicNumber(sqrt(2), alias='alpha')
+                k = QQ.algebraic_field(alpha)
+                beta = k.to_alg_num(k([1, 2, 3]))
+                assert beta.alias is alpha.alias
+        """)
+        rows = [(c["fn"], c["op"], c["resultOperations"], c.get("identityPath")) for c in corpus["cases"]]
+        self.assertEqual(rows, [
+            (".unify", "is", [{"fn": ".module", "args": [], "kwargs": {}, "pick": 0}], {"root": "self", "path": ["module", "parent"]}),
+            # v stands for the argument D(0): its own operand's parent
+            (".unify", "is", [{"fn": ".module", "args": [], "kwargs": {}, "pick": 1}], {"root": 0, "path": ["module", "parent"]}),
+            # cached symbols: the alias is identical exactly when it is the equal symbol
+            (".to_alg_num", "==", [{"fn": ".alias", "args": [], "kwargs": {}}], None)])
+
+    def test_chained_assignment_binds_every_name_to_the_call(self):
+        corpus = self.extract("""
+            from sympy.solvers.simplex import _lp as lp
+            def test_chained():
+                x = Symbol('x')
+                P1 = P2 = Poly(x + 1)
+                assert P1 == P2
+                ans = optimum, argmax = lp(max, x, [x <= 1, x >= 0])
+                assert ans == (1, {x: 1})
+                assert optimum == 1
+        """)
+        rows = [(c["line"], c["fn"]) for c in corpus["cases"]]
+        # _lp(max, f, constr) is the definition of the public lpmax(f, constr)
+        self.assertEqual(rows, [(8, "Poly"), (10, "lpmax")])
+
+    def test_next_items_drawn_by_statements_keep_the_iterator_position(self):
+        corpus = self.extract("""
+            def test_iter():
+                s = FiniteSet(1, 2, 3)
+                it = iter(s)
+                first = next(it)
+                seen = []
+                seen.append(next(it))
+                seen.append(next(it))
+                raises(StopIteration, lambda: next(it))
+                assert first == 1
+        """)
+        stop = [c for c in corpus["cases"] if c.get("raises") == "StopIteration"]
+        self.assertEqual([(c["fn"], c["iteratorItem"]) for c in stop], [("FiniteSet", 3)])
+
+    def test_infinite_symbol_iterators_record_the_drawn_prefix(self):
+        corpus = self.extract("""
+            def test_prefix():
+                x = Symbol('x')
+                w0 = Symbol('w0')
+                assert apart_list(2/(x**2 - 2), x, dummies=numbered_symbols('w'))
+                M = Matrix([[1, 0, 2], [0, 1, 3]])
+                assert linsolve(M, numbered_symbols('y')) == FiniteSet((2, 3))
+                raises(ValueError, lambda: linsolve([x], (i for i in (x, x))))
+        """)
+        dummies = corpus["cases"][0]["kwargs"]["dummies"]
+        self.assertEqual(([i["name"] for i in dummies["items"]], dummies["prefix"]), (["w0"], True))
+        symbols = corpus["cases"][1]["args"][1]
+        self.assertEqual(([i["name"] for i in symbols["items"]], symbols["prefix"]), (["y0", "y1"], True))
+        # the generator is refused before linsolve draws from it
+        self.assertEqual(corpus["extraction"]["reasons"], {"stateful-iterator-input": 1})
+
+    def test_projections_of_bound_and_measured_calls(self):
+        corpus = self.extract("""
+            from sympy.utilities.iterables import iproduct, iterable
+            def test_projections():
+                assert iterable(iproduct(S.Integers)) is True
+                t = Symbol('t')
+                Me = Matrix([[Float(0.5)*t]]).exp()
+                assert max(abs(f) for f in Me.atoms(Float)) < 1e3
+                for case in ['Abs(0)']:
+                    expr = Abs(0, evaluate=False)
+                    assert case == str(expr) != str(expr.doit())
+                for a in range(2, 4):
+                    ans = nthroot_mod(a, 2, 7, True)
+                    ans2 = nthroot_mod(a, 2, 7)
+                    assert ans2 in ans
+        """)
+        rows = [(c["fn"], c.get("post"), c["op"], [s["fn"] for s in c.get("resultOperations", [])]) for c in corpus["cases"]]
+        self.assertEqual(rows, [
+            ("iproduct", "iterable", "is", []), (".exp", "max-abs", "truthy", [".atoms"]),
+            ("Abs", "str", "==", []), ("Abs", "str", "!=", [".doit"]), ("nthroot_mod", None, "truthy", [])])
+        self.assertEqual((corpus["cases"][1]["orderRelation"], corpus["cases"][1]["orderBound"]["v"]), ("__lt__", 1000.0))
+        self.assertEqual(corpus["cases"][4]["memberCall"]["args"][3], {"t": "Js", "v": True})
+
+    def test_membership_of_names_in_a_set_uses_the_set_contains(self):
+        corpus = self.extract("""
+            def test_contains():
+                S1 = FiniteSet(1, 2)
+                one, three = Integer(1), Integer(3)
+                assert one in S1
+                assert three not in S1
+                assert Integer(2) == 2
+        """)
+        self.assertEqual([(c["fn"], c["op"]) for c in corpus["cases"]], [(".__contains__", "truthy"), (".__contains__", "falsy"),
+                                                                        ("Integer", "==")])
+        self.assertEqual(corpus["extraction"]["testStatuses"], {"completed": 1})
 
 
 if __name__ == '__main__':

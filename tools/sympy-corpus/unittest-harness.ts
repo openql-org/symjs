@@ -20,6 +20,8 @@ export interface TestCase extends Case {
   referenceFailed?: boolean;
   memberChoices?: Tree[];
   identityCall?: Pick<Case, 'fn' | 'pick' | 'args' | 'kwargs' | 'self'>;
+  /** The call whose list result must contain this case's result (ans2 in ans of two bound calls). */
+  memberCall?: Pick<Case, 'fn' | 'args' | 'kwargs' | 'self'>;
   orderRelation?: '__lt__' | '__gt__' | '__le__' | '__ge__';
   orderBound?: Tree;
   truthTest?: 'number' | 'length' | 'nonempty-set';
@@ -176,7 +178,7 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
   }
   const structural = c.comparisonTree?.t === 'ECMPoint' ||
     c.comparisonTree?.t === 'PublicObject' && c.comparisonTree.cls === 'Subset';
-  if (c.truthTest || c.singleton || structural || c.identityInput || c.identityCall || c.orderRelation || c.memberChoices) {
+  if (c.truthTest || c.singleton || structural || c.identityInput || c.identityPath || c.identityCall || c.memberCall || c.orderRelation || c.memberChoices) {
     if (!observation || !('value' in observation)) return outcome.status === 'error' || outcome.status === 'unsupported'
       ? outcome : { status: 'unsupported', reason: 'missing call result' };
     const value = observation.value;
@@ -196,6 +198,18 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
       const relation = { __lt__: Lt, __le__: Le, __gt__: Gt, __ge__: Ge }[c.orderRelation](left, right);
       return relation === S.true ? { status: 'pass' } : { status: 'fail', got: fmt(left) };
     }
+    if (c.memberCall) {
+      let other: CaseObservation | undefined;
+      const outcome = runCase({ module: c.module, category: c.category, src: c.src, expected: c.expected, ...c.memberCall },
+        (event) => { other = event; });
+      if (!other || !('value' in other)) return outcome.status === 'error' || outcome.status === 'unsupported'
+        ? outcome : { status: 'unsupported', reason: 'missing collection call result' };
+      const collection = other.value;
+      const items = collection instanceof JsList || collection instanceof JsTuple ? collection.items : Array.isArray(collection) ? collection : undefined;
+      if (items === undefined) return { status: 'fail', got: fmt(collection) };
+      const present = items.some((item) => pyEquals(value, item));
+      return present === (c.op === 'truthy') ? { status: 'pass' } : { status: 'fail', got: `${fmt(value)} in ${fmt(collection)}` };
+    }
     if (c.identityCall) {
       let other: CaseObservation | undefined;
       const outcome = runCase({ module: c.module, category: c.category, src: c.src, expected: c.expected, ...c.identityCall },
@@ -204,7 +218,7 @@ export function assertionOutcome(c: TestCase, outcome: Outcome, observation?: Ca
         ? outcome : { status: 'unsupported', reason: 'missing comparison call result' };
       return (value === other.value) === (c.op === 'is') ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
     }
-    if (c.identityInput) {
+    if (c.identityInput || c.identityPath) {
       if (!('identityOperand' in observation)) return { status: 'unsupported', reason: 'identity operand unavailable' };
       return (value === observation.identityOperand) === (c.op === 'is')
         ? { status: 'pass' } : { status: 'fail', got: fmt(value) };
