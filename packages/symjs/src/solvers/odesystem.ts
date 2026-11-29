@@ -819,7 +819,7 @@ function checkImplicit(eq: Expr, sol: Expr, dependent: Expr | undefined): [boole
   const fs = dependent ? [dependent] : subexprs(sol, (x) => x instanceof UndefFn);
   if (fs.length !== 1) return undefined;
   const f = first(fs);
-  if (!(f instanceof UndefFn) || f.args.length !== 1) return undefined;
+  if (f.args.length !== 1) throw new RangeError(`func must be a function of one variable, not ${f.toString()}`);
   const [l, r] = sol instanceof Rel && sol.op === 'Eq' ? [sol.lhs, sol.rhs] : [f, sol];
   const [lhs, rhs] = r.key === f.key ? [r, l] : [l, r];
   if (lhs.key === f.key && !rhs.has(f)) return undefined;
@@ -828,8 +828,8 @@ function checkImplicit(eq: Expr, sol: Expr, dependent: Expr | undefined): [boole
   let solutions: Expr[] = [];
   try {
     solutions = solve(residual, f);
-  } catch (err) {
-    if (!(err instanceof NotImplementedError)) throw err;
+  } catch {
+    // not solvable for the function: its derivatives are checked
   }
   if (solutions.length === 1) return checkExplicit(eq, f, first(solutions));
   if (solutions.length > 1) return solutions.map((s) => checkExplicit(eq, f, s));
@@ -843,8 +843,8 @@ function checkImplicit(eq: Expr, sol: Expr, dependent: Expr | undefined): [boole
   let slopes: Expr[] = [];
   try {
     slopes = solve(first1, fp);
-  } catch (err) {
-    if (!(err instanceof NotImplementedError)) throw err;
+  } catch {
+    // no slope: the residual of the second test stands
   }
   if (!slopes.length || order < 1) return [false, s];
   const derivatives = [first(slopes)];

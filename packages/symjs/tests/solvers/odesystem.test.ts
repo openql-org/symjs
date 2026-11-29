@@ -183,9 +183,14 @@ describe('checkodesol', () => {
     const fx = f(x!);
     expect(() => checkodesol(P('f(x) - g(x)'), Eq(fx, g(x!)))).toThrow('solutions should have one function only');
     expect(() => checkodesol([Eq(diff(fx, x!), fx)], [Eq(fx, g(x!))])).toThrow('solutions should have one function only');
-    expect(() => checkodesol(diff(fx, x!), P('f(x) + g(x)'))).toThrow(NotImplementedError);
-    // SymPy solves Eq(f(x) + x, C1) for f(x); here only explicit solutions are supported
-    expect(() => checkodesol(diff(fx, x!), Eq(add(fx, x!), C1!))).toThrow(NotImplementedError);
+    // SymPy: a solution not solved for f(x) is solved for it, or checked through its derivatives
+    expect(show(checkodesol(diff(fx, x!), P('f(x) + g(x)')))).toBe('(False, -Derivative(f(x), x) - Derivative(g(x), x))');
+    expect(show(checkodesol(diff(fx, x!), Eq(add(fx, x!), C1!)))).toBe('(False, -1)');
+    // a system still needs explicit solutions; the function has one variable
+    expect(() => checkodesol([Eq(diff(fx, x!), fx)], [Eq(add(fx, x!), C1!)])).toThrow(NotImplementedError);
+    expect(() => checkodesol(diff(fx, x!), Eq(P('f(x, y)'), x!), P('f(x, y)'))).toThrow('func must be a function of one variable');
+    // the two solutions of Eq(f(x)**2, x) each give a result
+    expect(checkodesol(P('Derivative(f(x), x) - 1/(2*f(x))'), [Eq(P('f(x)**2'), x!)])).toEqual([[true, sj.S.Zero], [true, sj.S.Zero]]);
     expect(() => checkodesol([Eq(diff(fx, x!), fx), Eq(diff(g(x!), x!), g(x!))], [Eq(fx, C1!)])).toThrow('number of solutions provided does not match the number of equations');
     expect(checkodesol(diff(fx, x!), [Eq(fx, C1!)])).toEqual([[true, sj.S.Zero]]);
   });
@@ -390,7 +395,9 @@ it('checks the derivative of an implicit quadrature and the order of a Taylor re
   const u = new sj.Sym('u'), ft = f(t);
   const velocity = diff(ft, t);
   expect(checkodesol(sub(velocity, 1), Eq(new Integral([sj.S.One,u,ft]),t))[0]).toBe(true);
-  expect(() => checkodesol(velocity, Eq(new Integral([t,u,ft]),t))).toThrow();
+  // SymPy: (False, 1 - f(t)) from the derivative of the implicit solution
+  const [ok, residual] = checkodesol(velocity, Eq(new Integral([t,u,ft]),t)) as [boolean, sj.Expr];
+  expect([ok, String(residual)]).toEqual([false, '1 - f(t)']);
   const remainder = new sj.Order([sj.pow(t,4),t,sj.S.Zero]);
   expect(checkodesol(sub(velocity,1),Eq(ft,add(t,remainder)))[0]).toBe(true);
 });
