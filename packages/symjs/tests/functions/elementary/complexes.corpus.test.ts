@@ -1437,7 +1437,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     const r = new Sym('r', { extendedReal: true });
     expect(sympyStr(fn('arg', [fn('arg', [r], { evaluate: false })], { evaluate: true }))).not.toBe('nan');
   });
-  it.fails("test_arg:627", () => {
+  it("test_arg:627", () => {
     const r = new Sym('r', { extendedReal: true });
     expect(sympyStr(fn('arg', [fn('arg', [fn('arg', [r], { evaluate: false })], { evaluate: false })], { evaluate: true }))).toBe('nan');
   });

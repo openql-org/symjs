@@ -319,7 +319,7 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     const v1 = rewrite(fn('dirichlet_eta', [x]), 'zeta', { pattern: [], deep: true, hints: {} });
     expect(v1 instanceof Piecewise).toBe(true);
   });
-  it.fails("test_rewriting:110", () => {
+  it("test_rewriting:110", () => {
     const x = new Sym('x');
     const v1 = rewrite(fn('dirichlet_eta', [x]), 'genocchi', { pattern: [], deep: true, hints: {} });
     expect(v1 instanceof Piecewise).toBe(true);
@@ -887,7 +887,7 @@ describe("sympy/functions/special/tests/test_zeta_functions.py", () => {
     const n = new Sym('n', { nonnegative: true, integer: true });
     expect(sympyStr(expandFunc(fn('zeta', [s, new Add([rational(1), n])])))).toBe('-harmonic(n, s) + zeta(s)');
   });
-  it.fails("test_issue_14177:281", () => {
+  it("test_issue_14177:281", () => {
     const b = new Sym('b', { negative: true });
     const n = new Sym('n', { nonnegative: true, integer: true });
     expect(sympyStr(expandFunc(fn('zeta', [new Mul([rational(-1), b]), new Mul([rational(-1), n])])))).toBe('nan');

@@ -673,7 +673,7 @@ const evalIm: Evaluator = (x) => {
 
 const evalArg: Evaluator = (x) => {
   if (x instanceof Rational && x.isZero) return S.NaN;
-  // SymPy: arg(arg(arg(...))) is nan, and so is arg(arg(r)) for real r
+  // SymPy: arg(arg(arg(...))) is nan, and so is arg(arg(r)) for extended real r
   {
     let a = x;
     let depth = 0;
@@ -681,7 +681,7 @@ const evalArg: Evaluator = (x) => {
       a = first(a.args);
       depth++;
     }
-    if (depth === 3 || (depth === 2 && isReal(a) === true)) return S.NaN;
+    if (depth === 3 || (depth === 2 && fact(a, 'extended_real') === true)) return S.NaN;
   }
   // the sign of a factor (SymPy sign(a) of 1 or -1: positive or negative, an infinite value included for a
   // function declared extended_positive or extended_negative)

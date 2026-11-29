@@ -844,6 +844,12 @@ for (const name of ['erf', 'erfc', 'erfi'] as const) leadingTermRules[name] = (e
   return undefined;
 };
 
+// SymPy Si, Ci, Shi and Chi._eval_as_leading_term: the function itself when its argument tends to infinity
+for (const name of ['Si', 'Ci', 'Shi', 'Chi'] as const) leadingTermRules[name] = (e, x) => {
+  const [, exponent] = leadterm(first(e.args), x);
+  return isNegative(exponent) === true ? e : undefined;
+};
+
 /**
  * The leading term as x -> 0 from the direction cdir (0 when
  * not given: the side does not matter, or x approaches 0 from above).

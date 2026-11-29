@@ -1779,11 +1779,11 @@ describe("sympy/functions/special/tests/test_error_functions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('Si', [new Add([rational(1), x])]), x, { cdir: rational(1) }))).toBe('Si(1)');
   });
-  it.fails("test_si:643", () => {
+  it("test_si:643", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('Si', [new Pow(x, rational(-1))]), x, { cdir: rational(1) }))).toBe('Si(1/x)');
   });
-  it.fails("test_si:643 (2)", () => {
+  it("test_si:643 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(fn('Si', [new Pow(x, rational(-1))]), x, { cdir: rational(-1) }))).toBe('Si(1/x)');
   });

@@ -589,7 +589,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //   assert t(HyperRep_sinasin(a, z), 2*a*z*hyper([1 - a, 1 + a], [Rational(3, 2)], z), z)
   //   => True
   it.todo("test_hyperrep:328");
-  it.fails("test_meijerg_eval:360", () => {
+  it("test_meijerg_eval:360", () => {
     expect(sympyStr(new Add([meijerg([Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], [rational(0), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], new Mul([rational(1, 4), fn('exp_polar', [new Mul([pi, I])])])), meijerg([Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], [rational(0), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)], [], new Mul([rational(1, 4), fn('exp_polar', [new Mul([rational(-1), pi, I])])]))]).div(new Mul([rational(2), new Pow(pi, rational(1, 2))])).sub(new Mul([pi, new Pow(E, rational(-1))])).evalf(15, { chop: true }))).toBe('0');
   });
   it("test_limits:365", () => {
