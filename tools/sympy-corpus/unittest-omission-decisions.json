@@ -1,0 +1,695 @@
+{
+ "sympy": "1.14.0",
+ "groups": [
+  {
+   "reason": "marked-slow",
+   "group": "Meijer integration lookup table",
+   "why": "A final antiderivative cannot establish coverage of the rule table",
+   "sites": {
+    "sympy.integrals.tests.test_meijerint": "359,366,368"
+   }
+  },
+  {
+   "reason": "marked-slow",
+   "group": "Root isolation state",
+   "why": "Keep the interval/cache implementation assertions separate from numerical accuracy",
+   "sites": {
+    "sympy.polys.tests.test_rootoftools": "278,280,642-646,651-655,662-666,671-675"
+   }
+  },
+  {
+   "reason": "marked-xfail",
+   "group": "Improper integrals at an interior pole",
+   "why": "Both expectations conflate distinct results",
+   "sites": {
+    "sympy.utilities.tests.test_wester": "2442,2453"
+   }
+  },
+  {
+   "reason": "marked-xfail",
+   "group": "mpmath representation",
+   "why": "These assertions target a foreign runtime representation",
+   "sites": {
+    "sympy.core.tests.test_numbers": "1841,1843,1845,1848"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Endpoint helper errors",
+   "why": "Substituting or taking a limit cannot reproduce this private method’s error conditions",
+   "sites": {
+    "sympy.core.tests.test_expr": "1818-1819,1821-1822"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Python-only strict conversion",
+   "why": "A constructed symbolic complex or Range would bypass the conversion being tested",
+   "sites": {
+    "sympy.core.tests.test_sympify": "300,317,422,424,600"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Generator ordering",
+   "why": "Exclude the standalone sorting service",
+   "sites": {
+    "sympy.polys.tests.test_polyutils": "61,63-65,67-69,71,73-75,77-79,81-84,86-89,91-94,96-99,101-103,105-107,111-112,116"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Coefficient-preserving construction",
+   "why": "Internal construction switches and their precise tree shape are the assertion",
+   "sites": {
+    "sympy.polys.tests.test_polytools": "3803-3813,3815,3817,3819"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "ODE algorithm selection and coefficient data",
+   "why": "Neither a hint nor a solution verifies the intermediate dictionary or trial set",
+   "sites": {
+    "sympy.solvers.ode.tests.test_ode": "651-652,655,658,660,662,668-670,672-673,675,678,680,682,684,690,694,696,698,702,704,706,708,710,712,714,716,718,720,722,724,726,729,731,733,735,737,739,741,744,747,752,755,757-758,868-870,884-887",
+    "sympy.solvers.ode.tests.test_single": "328-329",
+    "sympy.solvers.ode.tests.test_systems": "84,92,96,100,120,140,147,159,168,180,192,204,211,219,231,244,256,264,272,281,289,299,308,320,333,343,353,360,374,376,384,392,1783,1808,1833,1873,1899"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Equation recognition and solver bookkeeping",
+   "why": "Different valid solution algorithms can disagree on every intermediate classification",
+   "sites": {
+    "sympy.polys.tests.test_polyutils": "51,54,57",
+    "sympy.solvers.tests.test_inequalities": "479-487",
+    "sympy.solvers.tests.test_polysys": "458,462",
+    "sympy.solvers.tests.test_solvers": "1829-1831,1953,2239-2241",
+    "sympy.solvers.tests.test_solveset": "336,338,340,342,344,346,348,350,352,354,356,358,360,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,2740,2798,2962-2972,3015-3028,3043-3055,3081-3090,3396"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Simplex tableaux and dispatch",
+   "why": "An optimal objective cannot verify the asserted primal/dual basis",
+   "sites": {
+    "sympy.solvers.tests.test_simplex": "89,92,94,98,102,136-137,140"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Array converter intermediates",
+   "why": "A final matrix can agree with different intermediate index maps",
+   "sites": {
+    "sympy.tensor.array.expressions.tests.test_array_expressions": "116,123-124,128-129,133-134,300-301,303-304,307-308,310-311",
+    "sympy.tensor.array.expressions.tests.test_convert_array_to_matrix": "170,174,180,184,188,196,205,316-319,321-322,324-325,327,329,335,340,343,346,351,356,370,374,378,382,386,390,397,402,408-409,415,418,421,424,468,470,472,474-477,479-480,483,485,488,491,495,498-499,501,505,508,510,619-621,627,631,635,638,679,682,685,689",
+    "sympy.tensor.array.tests.test_immutable_ndim_array": "314-317",
+    "sympy.tensor.array.tests.test_mutable_ndim_array": "317-320"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Canonicalization machinery",
+   "why": "A correct expression does not establish the ordering or internal witness requested here",
+   "sites": {
+    "sympy.concrete.tests.test_sums_products": "1512,1515,1620,1622,1628,1630,1634",
+    "sympy.core.tests.test_basic": "261-264",
+    "sympy.core.tests.test_exprtools": "422-435,439-440,443,448,468",
+    "sympy.core.tests.test_function": "853,855-856,858-859,861,864,866,869,871,874,876-878,880-881,885-886,890,892",
+    "sympy.core.tests.test_match": "479-492",
+    "sympy.functions.elementary.tests.test_piecewise": "1187-1188,1192,1194,1199",
+    "sympy.polys.tests.test_polytools": "504,510,512-513,1277-1280,1282-1283,1285-1286,1288-1289,1291-1292",
+    "sympy.polys.tests.test_polyutils": "120,122-123,125-126,128-129,131-132,134-135,137-140,142,146-147,149-150,154-155,160,165,170,175,180,185,190"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Upstream group-test utilities",
+   "why": "The boolean oracle itself is under test",
+   "sites": {
+    "sympy.combinatorics.tests.test_testutil": "16,23,32-34,42-43,50,54-55"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Host representations and storage",
+   "why": "The assertion depends on the host object layout or display protocol",
+   "sites": {
+    "sympy.combinatorics.tests.test_free_groups": "20",
+    "sympy.core.tests.test_assumptions": "1320",
+    "sympy.core.tests.test_function": "393",
+    "sympy.core.tests.test_numbers": "1856,1862",
+    "sympy.geometry.tests.test_ellipse": "613",
+    "sympy.geometry.tests.test_entity": "35,38",
+    "sympy.geometry.tests.test_line": "91,93,95",
+    "sympy.matrices.expressions.tests.test_blockmatrix": "67,274",
+    "sympy.ntheory.tests.test_factor_": "210-214,235",
+    "sympy.vector.tests.test_coordsysrect": "86",
+    "sympy.vector.tests.test_vector": "64"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Fu rule intermediates",
+   "why": "The private step is independently selectable only inside the port",
+   "sites": {
+    "sympy.simplify.tests.test_fu": "90-94,97-98,245,247,249-251"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Orthogonality validation",
+   "why": "Successful frame construction alone cannot verify the isolated validator",
+   "sites": {
+    "sympy.vector.tests.test_coordsysrect": "440,442,444"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Core construction and predicate helpers",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.concrete.tests.test_delta": "499",
+    "sympy.core.tests.test_assumptions": "1044",
+    "sympy.core.tests.test_expr": "1618,1959-1960,1963",
+    "sympy.core.tests.test_logic": "16,23,25",
+    "sympy.core.tests.test_symbol": "373"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Function implementation details",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.functions.combinatorial.tests.test_comb_numbers": "1141"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Group and sieve internals",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.combinatorics.tests.test_group_numbers": "57-58,61,63",
+    "sympy.combinatorics.tests.test_perm_groups": "1039-1043",
+    "sympy.combinatorics.tests.test_rewriting": "28",
+    "sympy.combinatorics.tests.test_util": "15-17,42,53,87,105",
+    "sympy.ntheory.tests.test_primetest": "60-66",
+    "sympy.ntheory.tests.test_qs": "31,58-59,77",
+    "sympy.utilities.tests.test_iterables": "816,818,821"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Matrix storage and construction",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.geometry.tests.test_point": "450,452",
+    "sympy.matrices.expressions.tests.test_trace": "107-108",
+    "sympy.matrices.tests.test_commonmatrix": "172,177-181",
+    "sympy.matrices.tests.test_matrices": "1876,1891,1905",
+    "sympy.matrices.tests.test_matrixbase": "2603,2619,2634",
+    "sympy.matrices.tests.test_sparsetools": "15,17,19,21,23-24,35,37,39-40,42"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Polynomial algorithm intermediates",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.polys.tests.test_galoistools": "856-857,862",
+    "sympy.polys.tests.test_groebnertools": "472",
+    "sympy.polys.tests.test_modulargcd": "260-261,270-271,325",
+    "sympy.polys.tests.test_multivariate_resultants": "230",
+    "sympy.polys.tests.test_polytools": "3298,3305",
+    "sympy.polys.tests.test_ring_series": "26,94,96,98,289,293,448,452",
+    "sympy.polys.tests.test_rootoftools": "303",
+    "sympy.polys.matrices.tests.test_domainmatrix": "767,770,773",
+    "sympy.polys.numberfields.tests.test_minpoly": "366,474,478",
+    "sympy.polys.numberfields.tests.test_primes": "26,28,30"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Rewrite and integration machinery",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.integrals.tests.test_manual": "81-83",
+    "sympy.integrals.tests.test_meijerint": "29,34,61,68",
+    "sympy.simplify.tests.test_cse_diff": "92-93,137-139,146-148",
+    "sympy.simplify.tests.test_fu": "400-405,408,412-417",
+    "sympy.simplify.tests.test_function": "45-51,53",
+    "sympy.simplify.tests.test_sqrtdenest": "173-174"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Solver and logic internals",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.logic.tests.test_boolalg": "1251-1252,1271-1272,1276-1277",
+    "sympy.sets.tests.test_sets": "1506,1508",
+    "sympy.solvers.diophantine.tests.test_diophantine": "823-827,945-951"
+   }
+  },
+  {
+   "reason": "private-api",
+   "group": "Plot argument preprocessing and vector kind dispatch",
+   "why": "The intermediate property requires its own interface",
+   "sites": {
+    "sympy.plotting.tests.test_utils": "16,21,28,38,57",
+    "sympy.vector.tests.test_vector": "76"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "minidom object properties",
+   "why": "A DOM implementation supplies these values independently of the symbolic printer",
+   "sites": {
+    "sympy.printing.tests.test_mathml": "82"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "CPython metadata, numeric ABCs and caches",
+   "why": "Neither the module cache nor the interpreter’s class registration is a symbolic result",
+   "sites": {
+    "sympy.core.tests.test_cache": "85",
+    "sympy.core.tests.test_numbers": "625-626,2230-2232,2234,2237,2239-2243",
+    "sympy.ntheory.tests.test_generate": "106,108",
+    "sympy.printing.tests.test_latex": "3119,3125,3133",
+    "sympy.strategies.branch.tests.test_core": "52",
+    "sympy.strategies.tests.test_core": "95",
+    "sympy.utilities.tests.test_lambdify": "244,1156,1166,1175-1176,1179,1496"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "Parser transformation registry",
+   "why": "Parsing an expression cannot certify callback identity",
+   "sites": {
+    "sympy.parsing.tests.test_sympy_parser": "336-347"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "Host scalar/container classes",
+   "why": "Exclude the native-type assertion itself",
+   "sites": {
+    "sympy.core.tests.test_containers": "70",
+    "sympy.core.tests.test_numbers": "1446",
+    "sympy.logic.tests.test_boolalg": "754-755",
+    "sympy.matrices.tests.test_eigen": "138-141",
+    "sympy.ntheory.tests.test_digits": "48",
+    "sympy.ntheory.tests.test_residue": "194,233",
+    "sympy.plotting.tests.test_series": "328,331,334,337,340,343,346",
+    "sympy.plotting.tests.test_utils": "21,28,31,33,38,42,46,57,67-68,72-74,87-89",
+    "sympy.polys.tests.test_polytools": "3319,3323,3335",
+    "sympy.sets.tests.test_setexpr": "21",
+    "sympy.simplify.tests.test_cse_diff": "109,114,118,134-136,143-145",
+    "sympy.solvers.ode.tests.test_ode": "311",
+    "sympy.tensor.tests.test_tensor": "324"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "Lazy imports and tracing",
+   "why": "These assertions bind to host instrumentation",
+   "sites": {
+    "sympy.core.tests.test_cache": "86,88-89",
+    "sympy.strategies.branch.tests.test_core": "53-54",
+    "sympy.strategies.tests.test_core": "96-97",
+    "sympy.utilities.tests.test_decorator": "56,89"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "Worker-thread isolation",
+   "why": "A truthy result in a single thread would skip the isolation check",
+   "sites": {
+    "sympy.matrices.tests.test_matrices": "3094",
+    "sympy.matrices.tests.test_matrixbase": "3783"
+   }
+  },
+  {
+   "reason": "python-runtime-api",
+   "group": "Default object truth",
+   "why": "An object being truthy supplies no symbolic expected value",
+   "sites": {
+    "sympy.core.tests.test_arit": "1999",
+    "sympy.core.tests.test_expand": "151,153",
+    "sympy.core.tests.test_expr": "2302",
+    "sympy.core.tests.test_exprtools": "409",
+    "sympy.core.tests.test_function": "380-381",
+    "sympy.core.tests.test_numbers": "1178-1179",
+    "sympy.core.tests.test_power": "282,284,287",
+    "sympy.core.tests.test_subs": "231",
+    "sympy.functions.elementary.tests.test_complexes": "1000",
+    "sympy.functions.elementary.tests.test_miscellaneous": "117",
+    "sympy.functions.elementary.tests.test_trigonometric": "1222",
+    "sympy.matrices.expressions.tests.test_fourier": "15-16,22",
+    "sympy.matrices.expressions.tests.test_funcmatrix": "11-12,34",
+    "sympy.matrices.expressions.tests.test_matexpr": "35-36,45",
+    "sympy.matrices.expressions.tests.test_special": "58-59,65,95-96,106,123",
+    "sympy.simplify.tests.test_powsimp": "184,191",
+    "sympy.stats.tests.test_continuous_rv": "443,885,1017,1397,1422-1424",
+    "sympy.stats.tests.test_finite_rv": "324,340",
+    "sympy.stats.tests.test_rv": "166"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "Matplotlib axes, figure or backend lifecycle",
+   "why": "Replaying sampled coordinates cannot verify the renderer",
+   "sites": {
+    "sympy.plotting.tests.test_plot": "573,673,677,681,685,699-700,702-703,719-720,722-723,725-726,732-733,735-736,738-739,752,756,760,775,778,783,785,787,789,845-848"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "Matplotlib-guarded deprecated setters",
+   "why": "The compatibility path itself is the behavior",
+   "sites": {
+    "sympy.plotting.tests.test_plot": "859,862,865,868"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "GMPY2 and python-flint object conversion",
+   "why": "Constructing a JS rational would skip the conversion being asserted",
+   "sites": {
+    "sympy.core.tests.test_sympify": "107,110,118,121"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "NumPy coercion, arithmetic dispatch and dtype",
+   "why": "The foreign scalar/array type is the stimulus",
+   "sites": {
+    "sympy.core.tests.test_numbers": "2182,2184-2185",
+    "sympy.core.tests.test_sympify": "486,573,575,579-582,587-588,593-594,617,619,621,626-630,632-635,637-638,644,647-648,651,657,663,728-729,738-739,745,748,750,752,755-756,759-760,763-764,767-768,815-818,823-826,835-838,843-845,847-848,850-855,857-859,891-892",
+    "sympy.functions.elementary.tests.test_miscellaneous": "350"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "NumPy, SciPy sparse and mpmath matrix interchange",
+   "why": "Plain arrays would bypass the interoperability regression",
+   "sites": {
+    "sympy.matrices.expressions.tests.test_matexpr": "381-382,384",
+    "sympy.matrices.tests.test_matrices": "2772-2774,2776-2777,2779-2781,2791-2792,2796-2797,2807-2808,2818-2819,3017",
+    "sympy.matrices.tests.test_matrixbase": "362-363,365,3454-3456,3458-3459,3461-3463,3474-3475,3479-3480,3491-3492,3503-3504,3701"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "FLINT-dependent modular ordering",
+   "why": "The upstream branches deliberately require different outcomes",
+   "sites": {
+    "sympy.polys.domains.tests.test_domains": "1055,1057,1059,1061,1063-1066"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "FLINT-selected DomainMatrix storage",
+   "why": "Domain and entries cannot prove which backend was selected",
+   "sites": {
+    "sympy.polys.matrices.tests.test_domainmatrix": "21,23,36,38,43,55,57,91,93,101,103,111,113,120,122,131,133,147,168,182,190,192,278,280,1176,1178"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "FLINT/GMPY storage, conversion and repr",
+   "why": "Different storage is allowed for the same mathematical matrix",
+   "sites": {
+    "sympy.polys.matrices.tests.test_xxm": "83,87-88,90-91,93-94,112,201-202,209,217-218,220-221,255,258,260,262-263,506,508,511,513,518,520,523,525"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "GMPY/FLINT implementation repr",
+   "why": "These strings identify the Python backend",
+   "sites": {
+    "sympy.polys.matrices.tests.test_ddm": "44,46",
+    "sympy.polys.matrices.tests.test_sdm": "32,34",
+    "sympy.printing.tests.test_repr": "288-289,291-292,306"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "NumPy scalar precision in Poisson",
+   "why": "Replacing the foreign scalar loses the constructor regression",
+   "sites": {
+    "sympy.stats.tests.test_discrete_rv": "60,62"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "NumPy/SciPy and optional PyMC sampling adapters",
+   "why": "A JS draw cannot certify the selected library or its state",
+   "sites": {
+    "sympy.stats.tests.test_joint_rv": "322,324,343,346,348,384-385,398,407,409",
+    "sympy.stats.tests.test_matrix_distributions": "148,150,182-183",
+    "sympy.stats.tests.test_rv": "231-233"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "tensorflow lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "862,873,885,895,905-907,917,927,937,954-955,959,963,975"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "cupy lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "1867-1868,1880-1881,1893"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "jax lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "1906-1907,1916-1917,1930"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "numba lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "1751"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "numexpr lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "303,504-505,835,847,851"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "scipy lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "270-271,555,565,573,576,728,1409-1410,1428-1429,1479,1618,1655,1662,1689,1693,1763-1764,1774,1791,1801,1834,1840,1848,1856,1858"
+   }
+  },
+  {
+   "reason": "optional-dependency",
+   "group": "numpy lambdify backend",
+   "why": "Correct JS arithmetic would not verify compilation or execution against this library",
+   "sites": {
+    "sympy.utilities.tests.test_lambdify": "260-261,279-280,659,667,672,676,696,719,737-738,1268-1269,1272-1273,1276-1277,1280-1281,1284,1291-1292,1295-1296,1308,1336,1372,1604,1606,1633,1636,1640,1643,1671-1676,1705,1716,1729,1734,1744,1823,1826,2047-2048,2051-2052,2058,2263"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Arbitrary Python tuple return",
+   "why": "A symbolic Tuple changes the native return-type assertion",
+   "sites": {
+    "sympy.core.tests.test_function": "523"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Refine hook mock",
+   "why": "A truthy expression alone does not verify that the mock method ran",
+   "sites": {
+    "sympy.assumptions.tests.test_refine": "208"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Descriptors, decorators and metaclasses",
+   "why": "A manually cached TS value would test the fixture implementation",
+   "sites": {
+    "sympy.core.tests.test_cache": "71-75,77",
+    "sympy.core.tests.test_singleton": "12,20,26,31",
+    "sympy.utilities.tests.test_decorator": "68,101,111,126,129"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Python numeric/index protocols",
+   "why": "Calling an explicit conversion would bypass the protocol being tested",
+   "sites": {
+    "sympy.core.tests.test_expr": "729,731,733",
+    "sympy.core.tests.test_function": "786",
+    "sympy.core.tests.test_sympify": "203,412,414",
+    "sympy.matrices.tests.test_matrices": "1267,1273-1275",
+    "sympy.matrices.tests.test_matrixbase": "2044,2050-2052"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "User-defined comparisons",
+   "why": "A hand-computed boolean would bypass dispatch",
+   "sites": {
+    "sympy.core.tests.test_relational": "1181-1183,1212-1214,1232-1235"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Iterable marker and exclusion protocols",
+   "why": "The marker/dunder interaction distinguishes these cases",
+   "sites": {
+    "sympy.utilities.tests.test_iterables": "862,867,872,877,883,888"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Host printer and repr fixtures",
+   "why": "Rendering a normal symbolic expression would skip the foreign class or custom printer",
+   "sites": {
+    "sympy.printing.pretty.tests.test_pretty": "5314-5315",
+    "sympy.printing.tests.test_latex": "3110,3113",
+    "sympy.printing.tests.test_mathml": "1246",
+    "sympy.utilities.tests.test_lambdify": "1562"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Unknown-object comparison mocks",
+   "why": "Overriding a JS method would not intercept the upstream language operator",
+   "sites": {
+    "sympy.core.tests.test_basic": "75-77,97-99",
+    "sympy.core.tests.test_equal": "54,64",
+    "sympy.core.tests.test_expr": "2267-2268",
+    "sympy.core.tests.test_numbers": "2092-2102,2125-2127,2131-2133,2136-2143"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Postprocessor/dispatcher registration",
+   "why": "A hand-built product would skip the registration and precedence being tested",
+   "sites": {
+    "sympy.core.tests.test_constructor_postprocessor": "45-50,53-54,61-66,69-70",
+    "sympy.core.tests.test_operations": "90,110"
+   }
+  },
+  {
+   "reason": "Python test class",
+   "group": "Python operator and construction dispatch",
+   "why": "A TS subclass alone does not reproduce Python language dispatch",
+   "sites": {
+    "sympy.core.tests.test_arit": "1656",
+    "sympy.core.tests.test_expr": "341,347-358,361-370,744,1383",
+    "sympy.core.tests.test_operations": "61,68,70"
+   }
+  },
+  {
+   "reason": "test-utility",
+   "group": "Comparator self-tests",
+   "why": "Calling a test-local matcher would only test the matcher",
+   "sites": {
+    "sympy.core.tests.test_numbers": "2310-2316,2318-2320,2322,2324-2335"
+   }
+  },
+  {
+   "reason": "test-utility",
+   "group": "Internal Meijer rewrite oracle",
+   "why": "Testing the input against itself or a final antiderivative would lose the rule under test",
+   "sites": {
+    "sympy.integrals.tests.test_meijerint": "47"
+   }
+  },
+  {
+   "reason": "upstream-skip",
+   "group": "Z3 backend",
+   "why": "The named external solver is the subject",
+   "sites": {
+    "sympy.logic.tests.test_inference": "333-334,337-338,341,381"
+   }
+  },
+  {
+   "reason": "upstream-skip",
+   "group": "Random LRA cross-check",
+   "why": "Replaying a SAT boolean drops the conflict/minimality assertions",
+   "sites": {
+    "sympy.logic.tests.test_lra_theory": "173,194,201,205,207,210,213,217"
+   }
+  },
+  {
+   "reason": "upstream-skip",
+   "group": "PyMC sampling",
+   "why": "These checks run through the PyMC integration",
+   "sites": {
+    "sympy.stats.tests.test_joint_rv": "365,367",
+    "sympy.stats.tests.test_matrix_distributions": "165,167"
+   }
+  },
+  {
+   "reason": "marked-skip",
+   "group": "Abstract base constructor round trips",
+   "why": "Upstream explicitly marks these abstract",
+   "sites": {
+    "sympy.core.tests.test_args": "145,150,155,603-604,610-611,617-618"
+   }
+  },
+  {
+   "reason": "marked-skip",
+   "group": "Bare Set construction",
+   "why": "Upstream questions whether this instantiation is meaningful",
+   "sites": {
+    "sympy.core.tests.test_args": "943"
+   }
+  },
+  {
+   "reason": "marked-skip",
+   "group": "Unimplemented Shor gate",
+   "why": "Upstream marks the gate unimplemented",
+   "sites": {
+    "sympy.core.tests.test_args": "3961"
+   }
+  },
+  {
+   "reason": "marked-skip",
+   "group": "Hanging or recursive Wester cases",
+   "why": "The skipped assertions lack a usable reference result",
+   "sites": {
+    "sympy.utilities.tests.test_wester": "694,2765,3006"
+   }
+  },
+  {
+   "reason": "deprecated-api",
+   "group": "RawMatrix ring attribute",
+   "why": "These three sites exercise deprecated ring inference",
+   "sites": {
+    "sympy.matrices.tests.test_normalforms": "65,74,81"
+   }
+  },
+  {
+   "reason": "deprecated-api",
+   "group": "Poly as a Matrix element",
+   "why": "Replacing Poly by an expression removes the regression under test",
+   "sites": {
+    "sympy.polys.tests.test_polytools": "3917"
+   }
+  }
+ ]
+}
