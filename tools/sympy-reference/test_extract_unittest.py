@@ -878,6 +878,53 @@ def test_print():
         self.assertEqual([s["fn"] for s in case["resultOperations"]], [".rewrite", ".__contains__"])
         self.assertEqual(corpus["extraction"]["reasons"], {"marked-tooslow": 1})
 
+    def test_expected_failures_do_not_stop_the_test(self):
+        corpus = self.extract("""
+            @XFAIL
+            def test_continues():
+                assert Integer(1) == 2
+                assert sympify("1 +") == 1
+                raises(ValueError, lambda: Integer(1))
+                assert Integer(3) == 3
+                for value in (4, 5):
+                    assert sympify("(") == value
+                    assert Integer(value) == value
+            def test_unmarked():
+                assert sympify("1 +") == 1
+                assert Integer(6) == 6
+        """)
+        self.assertEqual([(c["line"], c["expected"]) for c in corpus["cases"]], [(9, "3"), (12, "4"), (12, "5")])
+        self.assertEqual([(o["reason"], o["detail"].split(":")[0]) for o in corpus["extraction"]["omitted"]
+                          if o["reason"] == "reference-exception"], [("reference-exception", "SympifyError")] * 4)
+        self.assertEqual(corpus["extraction"]["reasons"], {
+            "reference-assertion-failed": 1, "reference-exception": 4, "reference-did-not-raise": 1,
+            "test-exception:SympifyError": 1})
+
+    def test_unrun_statements_and_unreached_sites_of_a_failed_statement(self):
+        with patch.dict(unit.UNRUN, {("sympy.core.tests.test_fixture", 7): "does not return"}):
+            corpus = self.extract("""
+                @XFAIL
+                def test_unrun():
+                    assert Integer(1) == 1
+                    assert Integer(2) == 2
+                    assert Integer(1) == Integer(1).foo()
+                    assert Integer(3) == 3
+            """)
+        self.assertEqual([c["line"] for c in corpus["cases"]], [6, 9])
+        self.assertEqual([(o["line"], o["reason"], o["detail"]) for o in corpus["extraction"]["omitted"]], [
+            (7, "test-timeout", "does not return"),
+            (8, "test-exception:AttributeError", "'One' object has no attribute 'foo'")])
+
+    def test_unreplayable_expected_failures_keep_their_reason(self):
+        corpus = self.extract("""
+            @XFAIL
+            def test_helper():
+                def helper(value):
+                    return value
+                assert helper(Integer(1)) == 2
+        """)
+        self.assertEqual([o["reason"] for o in corpus["extraction"]["omitted"]], ["not-exported-api"])
+
     def test_failed_expectations_require_qualification(self):
         with patch.dict(unit.QUALIFIED, {"sympy.core.tests.test_fixture": {7}}):
             corpus = self.extract("""
