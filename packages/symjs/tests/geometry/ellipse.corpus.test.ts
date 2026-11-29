@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Circle, Ellipse, Float, GeometryError, Line2D, Line3D, Lt, Mul, NotImplementedError, Point2D, Point3D, Polygon, Pow, Rational, Ray2D, RegularPolygon, Relational, Segment2D, Sym, Triangle, add, expand, exprEquals, fn, integrate, intersection, isFloat, isRational, mul, pi, pow, pprintUseUnicode, rational, subs, symbols } from '../../src';
-import { asInstance, asItems, pyLen, pyRepr, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, asItems, pyEquals, pyLen, pyRepr, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.geometry.ellipse", () => {
@@ -24,7 +24,7 @@ describe("doctests of sympy.geometry.ellipse", () => {
     expect(sympyStr(asInstance(asInstance(Circle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(5)), Circle).equation(), Add))).toBe('x**2 + y**2 - 25');
   });
   it("c1.intersection(p2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5)).intersection(Point2D(rational(5), rational(5), { evaluate: false })))).toBe('[]');
   });
   it("c1.intersection(p4)", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5)).intersection(Point2D(rational(5), rational(0), { evaluate: false })))).toBe('[Point2D(5, 0)]');
@@ -33,7 +33,7 @@ describe("doctests of sympy.geometry.ellipse", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5)).intersection(Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(5), rational(5), { evaluate: false }))))).toBe('[Point2D(5*sqrt(2)/2, 5*sqrt(2)/2)]');
   });
   it("c1.intersection(Line(p2, p3))", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5)).intersection(Line2D(Point2D(rational(5), rational(5), { evaluate: false }), Point2D(rational(6), rational(0), { evaluate: false }))))).toBe('[]');
   });
   it("c1.radius", () => {
     expect(sympyStr(rational(6))).toBe('6');
@@ -104,7 +104,7 @@ describe("doctests of sympy.geometry.ellipse", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
   it("e.intersection(Point(0, 0))", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(5), rational(7)).intersection(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('[]');
   });
   it("e.intersection(Point(5, 0))", () => {
     expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(5), rational(7)).intersection(Point2D(rational(5), rational(0), { evaluate: false })))).toBe('[Point2D(5, 0)]');
@@ -116,7 +116,7 @@ describe("doctests of sympy.geometry.ellipse", () => {
     expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(5), rational(7)).intersection(Line2D(Point2D(rational(5), rational(0), { evaluate: false }), Point2D(rational(5), rational(1), { evaluate: false }))))).toBe('[Point2D(5, 0)]');
   });
   it("e.intersection(Line(Point(6,0), Point(6, 1)))", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(5), rational(7)).intersection(Line2D(Point2D(rational(6), rational(0), { evaluate: false }), Point2D(rational(6), rational(1), { evaluate: false }))))).toBe('[]');
   });
   it("e.intersection(Ellipse(Point(1, 0), 4, 3))", () => {
     expect(sympyStr(Ellipse(Point2D(rational(-1), rational(0), { evaluate: false }), rational(4), rational(3)).intersection(Ellipse(Point2D(rational(1), rational(0), { evaluate: false }), rational(4), rational(3))))).toBe('[Point2D(0, -3*sqrt(15)/4), Point2D(0, 3*sqrt(15)/4)]');
@@ -125,7 +125,7 @@ describe("doctests of sympy.geometry.ellipse", () => {
     expect(sympyStr(Ellipse(Point2D(rational(-1), rational(0), { evaluate: false }), rational(4), rational(3)).intersection(Ellipse(Point2D(rational(5), rational(0), { evaluate: false }), rational(4), rational(3))))).toBe('[Point2D(2, -3*sqrt(7)/4), Point2D(2, 3*sqrt(7)/4)]');
   });
   it("e.intersection(Ellipse(Point(100500, 0), 4, 3))", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Ellipse(Point2D(rational(-1), rational(0), { evaluate: false }), rational(4), rational(3)).intersection(Ellipse(Point2D(rational(100500), rational(0), { evaluate: false }), rational(4), rational(3))))).toBe('[]');
   });
   it("e.intersection(Ellipse(Point(0, 0), 3, 4))", () => {
     expect(sympyStr(Ellipse(Point2D(rational(-1), rational(0), { evaluate: false }), rational(4), rational(3)).intersection(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(3), rational(4))))).toBe('[Point2D(3, 0), Point2D(-363/175, -48*sqrt(111)/175), Point2D(-363/175, 48*sqrt(111)/175)]');
@@ -364,10 +364,10 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), 1, 1))).toBe('Circle(Point2D(0, 0), 1)');
   });
   it("test_ellipse_geom:90", () => {
-    expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), 1, 1))).not.toBe('Ellipse(Point2D(1, 1), 1/2, 1)');
+    expect(pyEquals(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), 1, 1), Ellipse(Point2D(rational(1), rational(1), { evaluate: false }), rational(1, 2), rational(1)))).toBe(false);
   });
   it("test_ellipse_geom:91", () => {
-    expect(sympyStr(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), 1, 1))).not.toBe('Line2D(Point2D(0, 0), Point2D(1, 1))');
+    expect(pyEquals(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), 1, 1), Line2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(1), { evaluate: false })))).toBe(false);
   });
   it("test_ellipse_geom:92", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).contains(Point2D(rational(0), rational(1), { evaluate: false })))).toBe('True');
@@ -495,7 +495,7 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     expect(sympyStr(asItems(asInstance(Circle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(1)), Circle).tangentLines(asInstance(Point2D(new Mul([rational(1, 2), new Pow(rational(2), rational(1, 2))]), new Mul([rational(1, 2), new Pow(rational(2), rational(1, 2))]), { evaluate: false }), Point2D))))).not.toBe('[Line2D(Point2D(sqrt(2)/2, sqrt(2)/2), Point2D(0, sqrt(2)))]');
   });
   it("test_ellipse_geom:150", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(asItems(asInstance(Circle(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(1)), Circle).tangentLines(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))))).toBe('[]');
   });
   it("test_ellipse_geom:151", () => {
     expect(sympyStr(asInstance(Ellipse(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), rational(1, 2), rational(1)), Ellipse).isTangent(asInstance(Line2D(asInstance(Point2D(rational(3, 2), rational(1), { evaluate: false }), Point2D), asInstance(Point2D(rational(3, 2), rational(2), { evaluate: false }), Point2D)), Line2D)))).toBe('True');
@@ -608,7 +608,7 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     expect(sympyStr(asInstance(asInstance(Ellipse(asInstance(Point2D(rational(1), rational(1), { evaluate: false }), Point2D), rational(3), rational(1)), Ellipse).apoapsis, Add))).toBe('2*sqrt(2) + 3');
   });
   it("test_ellipse_geom:239", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersection(Ellipse(Point2D(rational(1), rational(1), { evaluate: false }), rational(1, 2), rational(1)), Line2D(Point2D(rational(-10), rational(0), { evaluate: false }), Point2D(rational(0), rational(10), { evaluate: false }))))).toBe('[]');
   });
   it("test_ellipse_geom:240", () => {
     expect(sympyStr(intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)), Point2D(rational(1), rational(0), { evaluate: false })))).toBe('[Point2D(1, 0)]');
@@ -633,22 +633,22 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Line2D(Point2D(rational(1), rational(-5), { evaluate: false }), Point2D(rational(1), rational(5), { evaluate: false }))))).toBe('[Point2D(1, 0)]');
   });
   it("test_ellipse_geom:247", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Ellipse(Point2D(rational(1), rational(1), { evaluate: false }), rational(1, 2), rational(1)).intersection(Line2D(Point2D(rational(-10), rational(0), { evaluate: false }), Point2D(rational(0), rational(10), { evaluate: false }))))).toBe('[]');
   });
   it("test_ellipse_geom:248", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Circle(Point2D(rational(0), rational(2), { evaluate: false }), rational(1))))).toBe('[Point2D(0, 1)]');
   });
   it("test_ellipse_geom:249", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Circle(Point2D(rational(5), rational(0), { evaluate: false }), rational(1))))).toBe('[]');
   });
   it("test_ellipse_geom:250", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Circle(Point2D(rational(2), rational(0), { evaluate: false }), rational(1))))).toBe('[Point2D(1, 0)]');
   });
   it("test_ellipse_geom:251", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Circle(Point2D(rational(5), rational(0), { evaluate: false }), rational(1))))).toBe('[]');
   });
   it("test_ellipse_geom:252", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Point2D(rational(2), rational(0), { evaluate: false })))).toBe('[]');
   });
   it.fails("test_ellipse_geom:253", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1)).intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1))))).toBe('Circle(Point2D(0, 0), 1)');
@@ -660,13 +660,13 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
     expect(sympyStr(intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(2)), Circle(Point2D(rational(3), rational(0), { evaluate: false }), rational(1))))).toBe('[Point2D(2, 0)]');
   });
   it("test_ellipse_geom:256", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(2)), Circle(Point2D(rational(7), rational(0), { evaluate: false }), rational(1))))).toBe('[]');
   });
   it("test_ellipse_geom:257", () => {
     expect(equivalent(sympyStr(intersection(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(5), rational(17)), Ellipse(Point2D(rational(4), rational(0), { evaluate: false }), rational(1), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53)))), '[Point2D(5.00000000000000, 0)]', [], { fn: 'intersection', input: 'Ellipse(Point2D(0, 0), 5, 17)' })).toBe(true);
   });
   it("test_ellipse_geom:259", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersection(Ellipse(Point2D(rational(0), rational(0), { evaluate: false }), rational(5), rational(17)), Ellipse(Point2D(rational(4), rational(0), { evaluate: false }), Float.fromPrec({ man: 8998192055486251n, exp: -53n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53))))).toBe('[]');
   });
   it("test_ellipse_geom:260", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(1, 2)).intersection(Triangle(Point2D(rational(-1), rational(0), { evaluate: false }), Point2D(rational(1), rational(0), { evaluate: false }), Point2D(rational(0), rational(1), { evaluate: false }))))).toBe('[Point2D(-1/2, 0), Point2D(1/2, 0)]');
@@ -683,10 +683,10 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
   //   => None
   it.todo("test_ellipse_geom:265");
   it("test_ellipse_geom:271", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(3)).intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(5))))).toBe('[]');
   });
   it("test_ellipse_geom:273", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(3)).intersection(Circle(Point2D(rational(5), rational(5), { evaluate: false }), rational(1))))).toBe('[]');
   });
   it.fails("test_ellipse_geom:275", () => {
     expect(sympyStr(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(3)).intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(3))))).toBe('Circle(Point2D(0, 0), 3)');
@@ -716,7 +716,7 @@ describe("sympy/geometry/tests/test_ellipse.py", () => {
   //   => True
   it.todo("test_ellipse_geom:288");
   it("test_ellipse_geom:290", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(asItems(asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(5), rational(20)), Ellipse).tangentLines(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D))))).toBe('[]');
   });
   it("test_ellipse_geom:292", () => {
     expect(sympyStr(asItems(asInstance(Ellipse(asInstance(Point2D(rational(0), rational(0), { evaluate: false }), Point2D), rational(3), rational(2)), Ellipse).tangentLines(asInstance(Point2D(rational(3), rational(0), { evaluate: false }), Point2D))))).toBe('[Line2D(Point2D(3, 0), Point2D(3, -12))]');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Circle, Ellipse, Line2D, Line3D, Mul, Parabola, Point, Point2D, Point3D, Pow, Ray2D, Segment2D, fn, rational, symbols } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { pyEquals, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.geometry.parabola", () => {
   it("p1.focus", () => {
@@ -48,7 +48,7 @@ describe("doctests of sympy.geometry.parabola", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Line2D(Point2D(rational(-7), rational(3), { evaluate: false }), Point2D(rational(12), rational(3), { evaluate: false }))))).toBe('[Point2D(-4, 3), Point2D(4, 3)]');
   });
   it("parabola1.intersection(Segment((-12, -65), (14, -68)))", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Segment2D(Point2D(rational(-12), rational(-65), { evaluate: false }), Point2D(rational(14), rational(-68), { evaluate: false }))))).toBe('[]');
   });
   it("p1.p_parameter", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(5), rational(8), { evaluate: false }), Point2D(rational(7), rational(8), { evaluate: false }))).pParameter)).toBe('-4');
@@ -79,10 +79,10 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
     expect(sympyStr(Parabola(undefined, Line2D(Point2D(rational(4), rational(0), { evaluate: false }), Point2D(rational(4), rational(9), { evaluate: false }))))).toBe('Parabola(Point2D(0, 0), Line2D(Point2D(4, 0), Point2D(4, 9)))');
   });
   it("test_parabola_geom:55", () => {
-    expect(sympyStr(Parabola(Point2D(rational(3), rational(7), { evaluate: false }), Line2D(Point2D(rational(7), rational(6), { evaluate: false }), Point2D(rational(3), rational(6), { evaluate: false }))))).not.toBe('Parabola(Point2D(3, 7), Line2D(Point2D(4, 0), Point2D(4, 9)))');
+    expect(pyEquals(Parabola(Point2D(rational(3), rational(7), { evaluate: false }), Line2D(Point2D(rational(7), rational(6), { evaluate: false }), Point2D(rational(3), rational(6), { evaluate: false }))), Parabola(Point2D(rational(3), rational(7), { evaluate: false }), Line2D(Point2D(rational(4), rational(0), { evaluate: false }), Point2D(rational(4), rational(9), { evaluate: false }))))).toBe(false);
   });
   it("test_parabola_geom:56", () => {
-    expect(sympyStr(Parabola(Point2D(rational(0), rational(4), { evaluate: false }), Line2D(Point2D(rational(7), rational(6), { evaluate: false }), Point2D(rational(3), rational(6), { evaluate: false }))))).not.toBe('Parabola(Point2D(3, 7), Line2D(Point2D(4, 0), Point2D(4, 9)))');
+    expect(pyEquals(Parabola(Point2D(rational(0), rational(4), { evaluate: false }), Line2D(Point2D(rational(7), rational(6), { evaluate: false }), Point2D(rational(3), rational(6), { evaluate: false }))), Parabola(Point2D(rational(3), rational(7), { evaluate: false }), Line2D(Point2D(rational(4), rational(0), { evaluate: false }), Point2D(rational(4), rational(9), { evaluate: false }))))).toBe(false);
   });
   it("test_parabola_geom:57", () => {
     expect(sympyStr(Point2D(rational(0), rational(4), { evaluate: false }))).toBe('Point2D(0, 4)');
@@ -225,10 +225,10 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Parabola(Point2D(rational(0), rational(16), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false })))))).toBe('[Point2D(-6, 8), Point2D(6, 8)]');
   });
   it("test_parabola_intersection:115", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Parabola(Point2D(rational(120), rational(-12), { evaluate: false }), Line2D(Point2D(rational(1), rational(0), { evaluate: false }), Point2D(rational(-1), rational(0), { evaluate: false })))))).toBe('[]');
   });
   it("test_parabola_intersection:117", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('[]');
   });
   it("test_parabola_intersection:118", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Point2D(rational(0), rational(-1), { evaluate: false })))).toBe('[Point2D(0, -1)]');
@@ -255,7 +255,7 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Segment2D(Point2D(rational(0), rational(-5), { evaluate: false }), Point2D(rational(0), rational(6), { evaluate: false }))))).toBe('[Point2D(0, -1)]');
   });
   it("test_parabola_intersection:128", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Segment2D(Point2D(rational(-12), rational(-65), { evaluate: false }), Point2D(rational(14), rational(-68), { evaluate: false }))))).toBe('[]');
   });
   it("test_parabola_intersection:130", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Ray2D(Point2D(rational(-4), rational(-5), { evaluate: false }), Point2D(rational(4), rational(3), { evaluate: false }))))).toBe('[Point2D(0, -1), Point2D(4, 3)]');
@@ -264,7 +264,7 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Ray2D(Point2D(rational(0), rational(7), { evaluate: false }), Point2D(rational(1), rational(14), { evaluate: false }))))).toBe('[Point2D(14 + 2*sqrt(57), 105 + 14*sqrt(57))]');
   });
   it("test_parabola_intersection:132", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Ray2D(Point2D(rational(0), rational(7), { evaluate: false }), Point2D(rational(0), rational(14), { evaluate: false }))))).toBe('[]');
   });
   it("test_parabola_intersection:134", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Circle(Point2D(rational(0), rational(0), { evaluate: false }), rational(2))))).toBe('[Point2D(-2, 0), Point2D(2, 0)]');
@@ -276,7 +276,7 @@ describe("sympy/geometry/tests/test_parabola.py", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Ellipse(Point2D(rational(0), rational(-2), { evaluate: false }), rational(2), rational(1))))).toBe('[Point2D(0, -1)]');
   });
   it("test_parabola_intersection:137", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Ellipse(Point2D(rational(0), rational(19), { evaluate: false }), rational(5), rational(7))))).toBe('[]');
   });
   it("test_parabola_intersection:138", () => {
     expect(sympyStr(Parabola(Point2D(rational(0), rational(0), { evaluate: false }), Line2D(Point2D(rational(1), rational(-2), { evaluate: false }), Point2D(rational(-1), rational(-2), { evaluate: false }))).intersection(Ellipse(Point2D(rational(0), rational(3), { evaluate: false }), rational(12), rational(4))))).toBe('[Point2D(0, -1), Point2D(-4*sqrt(17)/3, 59/9), Point2D(4*sqrt(17)/3, 59/9)]');

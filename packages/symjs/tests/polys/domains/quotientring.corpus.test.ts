@@ -57,10 +57,10 @@ describe("sympy/polys/domains/tests/test_quotientring.py", () => {
     const v1 = new QuotientRingElement(new QuotientRing(new PolynomialRingBase(QQ, [x], 'grevlex'), new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Pow(x, rational(10)))), x);
     expect(sympyStr(new QuotientRingElement(v1.ring, new DomainScalar(v1.data, v1.ring).pow(rational(2)).element))).toBe('x**2 + <x**10>');
   });
-  it.fails("test_QuotientRingElement:22", () => {
+  it("test_QuotientRingElement:22", () => {
     const x = new Sym('x');
     const v1 = new QuotientRingElement(new QuotientRing(new PolynomialRingBase(QQ, [x], 'grevlex'), new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Pow(x, rational(10)))), new Add([rational(1), new Mul([rational(-1), x])]));
-    expect(sympyStr(v1.ring.quo(rational(1), v1.data))).toBe('x**9 + x**8 + x**7 + x**6 + x**5 + x**4 + x**3 + x**2 + x + 1 + <x**10>');
+    expect(sympyStr(new QuotientRingElement(v1.ring, v1.ring.quo(rational(1), v1.data)))).toBe('x**9 + x**8 + x**7 + x**6 + x**5 + x**4 + x**3 + x**2 + x + 1 + <x**10>');
   });
   it("test_QuotientRingElement:23", () => {
     const x = new Sym('x');
@@ -84,14 +84,14 @@ describe("sympy/polys/domains/tests/test_quotientring.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').quotientRing(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Add([rational(1), new Pow(x, rational(2))]))))).toBe('QQ[x]/<x**2 + 1>');
   });
-  it("test_QuotientRing:35", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').quotientRing(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Add([rational(1), new Pow(x, rational(2))]))))).not.toBe('QQ[x]');
-  });
-  it.fails("test_QuotientRing:37", () => {
+  // a value without provenance ([object Object] JsDomain)
+  //   assert R != QQ.old_poly_ring(x)
+  //   => QQ[x]
+  it.todo("test_QuotientRing:35");
+  it("test_QuotientRing:37", () => {
     const x = new Sym('x');
     const v1 = new QuotientRingElement(new QuotientRing(new PolynomialRingBase(QQ, [x], 'grevlex'), new PolynomialRingBase(QQ, [x], 'grevlex').ideal(new Add([rational(1), new Pow(x, rational(2))]))), rational(1));
-    expect(sympyStr(v1.ring.quo(v1.data, x))).toBe('-x + <x**2 + 1>');
+    expect(sympyStr(new QuotientRingElement(v1.ring, v1.ring.quo(v1.data, x)))).toBe('-x + <x**2 + 1>');
   });
   // a result object that did not come from the library
   //   assert -1 + I == x**2 + I

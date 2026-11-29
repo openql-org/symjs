@@ -100,7 +100,7 @@ describe("sympy/concrete/tests/test_guess.py", () => {
     expect(sympyStr(asItems(guess([1, 2, 7, 42, 429, 7436, 218348, 10850216], { niter: 4 })))).toBe('[2**(i0 - 1)*(27/16)**(i0**2/2 - 3*i0/2 + 1)*Product(RisingFactorial(5/3, i1 - 1)*RisingFactorial(7/3, i1 - 1)/(RisingFactorial(3/2, i1 - 1)*RisingFactorial(5/2, i1 - 1)), (i1, 1, i0 - 1))]');
   });
   it("test_guess:80", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(guess([1, 0, 2]))).toBe('[]');
   });
   it("test_guess:82", () => {
     const [x, y] = symbols('x y');

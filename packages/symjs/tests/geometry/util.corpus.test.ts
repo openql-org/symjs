@@ -56,7 +56,7 @@ describe("doctests of sympy.geometry.util", () => {
     expect(sympyStr(idiff(add(a, x, y), [y, a], x))).toBe('-Derivative(a, x) - 1');
   });
   it("intersection(c, c.center)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersection(Circle(Point2D(rational(0), rational(1), { evaluate: false }), rational(1)), Point2D(rational(0), rational(1), { evaluate: false })))).toBe('[]');
   });
   it("intersection(c, right, up)", () => {
     expect(sympyStr(intersection(Circle(Point2D(rational(0), rational(1), { evaluate: false }), rational(1)), Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(1), rational(0), { evaluate: false })), Ray2D(Point2D(rational(0), rational(0), { evaluate: false }), Point2D(rational(0), rational(1), { evaluate: false }))))).toBe('[Point2D(0, 0)]');
@@ -129,7 +129,7 @@ describe("sympy/geometry/tests/test_util.py", () => {
     expect(sympyStr(idiff(new Add([y, new Mul([rational(-1), new Pow(fn('tan', [x], { evaluate: false }), rational(2))]), new Mul([rational(-2), fn('cosh', [new Mul([rational(1, 10), x])], { evaluate: false })]), new Mul([rational(10), new Pow(new Add([new Pow(x, rational(-1)), new Mul([rational(-1), fn('sin', [x], { evaluate: false })])]), rational(2))])]), y, x))).toBe('-20*sin(x)*cos(x) + 2*tan(x)**3 + 2*tan(x) + sinh(x/10)/5 + 20*cos(x)/x - 20*sin(x)/x**2 + 20/x**3');
   });
   it("test_intersection:42", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersection(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('[]');
   });
   it("test_intersection:43", () => {
     // @ts-expect-error -- the public types reject the call as well

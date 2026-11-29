@@ -300,7 +300,7 @@ describe("doctests of sympy.ntheory.factor_", () => {
     expect(sympyStr(multiplicityInFactorial(rational(15511210043330985984000000n), rational(1267650600228229401496703205376n)))).toBe('52818775009509558395695966887');
   });
   it("smoothness_p(n)", () => {
-    expect(sympyStr(smoothnessP(259313, { power: false, visual: false }), 'tltttt')).toBe('(-1, [(257, (1, 2, 256)), (1009, (1, 7, 16))])');
+    expect(sympyStr(smoothnessP(259313, { power: false }), 'tltttt')).toBe('(-1, [(257, (1, 2, 256)), (1009, (1, 7, 16))])');
   });
   it("print(smoothness_p(21477639576571, visual=1))", () => {
     const unicode = pprintUseUnicode(false);
@@ -320,13 +320,13 @@ describe("doctests of sympy.ntheory.factor_", () => {
     expect(sympyMatches(smoothness(rational(2)), '(2, 2)')).toBe(true);
   });
   it("smoothness_p(10431, m=1)", () => {
-    expect(sympyStr(smoothnessP(10431, { m: 1, power: false, visual: false }), 'tltttttt')).toBe('(1, [(3, (2, 2, 4)), (19, (1, 5, 5)), (61, (1, 31, 31))])');
+    expect(sympyStr(smoothnessP(10431, { m: 1, power: false }), 'tltttttt')).toBe('(1, [(3, (2, 2, 4)), (19, (1, 5, 5)), (61, (1, 31, 31))])');
   });
   it("smoothness_p(10431)", () => {
-    expect(sympyStr(smoothnessP(10431, { power: false, visual: false }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (19, (1, 3, 9)), (61, (1, 5, 5))])');
+    expect(sympyStr(smoothnessP(10431, { power: false }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (19, (1, 3, 9)), (61, (1, 5, 5))])');
   });
   it("smoothness_p(10431, power=1)", () => {
-    expect(sympyStr(smoothnessP(10431, { power: true, visual: false }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (61, (1, 5, 5)), (19, (1, 3, 9))])');
+    expect(sympyStr(smoothnessP(10431, { power: true }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (61, (1, 5, 5)), (19, (1, 3, 9))])');
   });
   it("print(smoothness_p(21477639576571, visual=1)) (2)", () => {
     const unicode = pprintUseUnicode(false);
@@ -22513,7 +22513,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(factorint(rational(0), {}))).toBe('{0: 1}');
   });
   it("test_factorint:253", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(factorint(rational(1), {}))).toBe('{}');
   });
   it("test_factorint:254", () => {
     expect(sympyStr(factorint(rational(-1), {}))).toBe('{-1: 1}');
@@ -22558,7 +22558,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(factorint(rational(0), { multiple: true }))).toBe('[0]');
   });
   it("test_factorint:271", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(factorint(rational(1), { multiple: true }))).toBe('[]');
   });
   it("test_factorint:272", () => {
     expect(sympyStr(factorint(rational(-1), { multiple: true }))).toBe('[-1]');
@@ -22591,7 +22591,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(factorint(rational(18446744073709551617n), { multiple: true }))).toBe('[274177, 67280421310721]');
   });
   it("test_factorint:283", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(factorint(fn('factorial', [rational(1)]), {}))).toBe('{}');
   });
   it("test_factorint:284", () => {
     expect(sympyStr(factorint(fn('factorial', [rational(7)]), {}))).toBe('{2: 4, 3: 2, 5: 1, 7: 1}');
@@ -25651,7 +25651,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyMatches(factorint(rational(12345), { limit: 3 }), '{4115: 1, 3: 1}')).toBe(true);
   });
   it("test_factorint:316", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(factorint(rational(1), { limit: 1 }))).toBe('{}');
   });
   it("test_factorint:317", () => {
     expect(sympyStr(factorint(rational(0), {}))).toBe('{0: 1}');
@@ -25726,7 +25726,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(divisors(rational(-1)))).toBe('[1]');
   });
   it("test_divisors_and_divisor_count:380", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(divisors(rational(0)))).toBe('[]');
   });
   it("test_divisors_and_divisor_count:381", () => {
     expect(sympyStr(divisors(rational(1)))).toBe('[1]');
@@ -25771,13 +25771,13 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(divisorCount(rational(30), rational(7)))).toBe('0');
   });
   it("test_proper_divisors_and_proper_divisor_count:401", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(properDivisors(rational(-1)))).toBe('[]');
   });
   it("test_proper_divisors_and_proper_divisor_count:402", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(properDivisors(rational(0)))).toBe('[]');
   });
   it("test_proper_divisors_and_proper_divisor_count:403", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(properDivisors(rational(1)))).toBe('[]');
   });
   it("test_proper_divisors_and_proper_divisor_count:404", () => {
     expect(sympyStr(properDivisors(rational(2)))).toBe('[1]');
@@ -25816,7 +25816,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(udivisors(rational(-1)))).toBe('[1]');
   });
   it("test_udivisors_and_udivisor_count:421", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(udivisors(rational(0)))).toBe('[]');
   });
   it("test_udivisors_and_udivisor_count:422", () => {
     expect(sympyStr(udivisors(rational(1)))).toBe('[1]');
@@ -25870,11 +25870,10 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(divisors(rational(28)))).toBe('[1, 2, 4, 7, 14, 28]');
   });
   it("test_divisors:453", () => {
-    const v1 = divisors(rational(105), { generator: true });
-    expect(sympyStr(pyItems([v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value]))).toBe('[1, 3, 5, 15, 7, 21, 35, 105]');
+    expect(sympyStr(pyItems(divisors(rational(105), { generator: true })))).toBe('[1, 3, 5, 15, 7, 21, 35, 105]');
   });
   it("test_divisors:454", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(divisors(rational(0)))).toBe('[]');
   });
   it("test_divisor_count:458", () => {
     expect(sympyStr(divisorCount(rational(0)))).toBe('0');
@@ -25883,14 +25882,13 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(divisorCount(rational(6)))).toBe('4');
   });
   it("test_proper_divisors:463", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(properDivisors(rational(-1)))).toBe('[]');
   });
   it("test_proper_divisors:464", () => {
     expect(sympyStr(properDivisors(rational(28)))).toBe('[1, 2, 4, 7, 14]');
   });
   it("test_proper_divisors:465", () => {
-    const v1 = properDivisors(rational(105), { generator: true });
-    expect(sympyStr(pyItems([v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value, v1.next().value]))).toBe('[1, 3, 5, 15, 7, 21, 35]');
+    expect(sympyStr(pyItems(properDivisors(rational(105), { generator: true })))).toBe('[1, 3, 5, 15, 7, 21, 35]');
   });
   it("test_proper_divisor_count:469", () => {
     expect(sympyStr(properDivisorCount(rational(6)))).toBe('3');
@@ -25899,7 +25897,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(properDivisorCount(rational(108)))).toBe('11');
   });
   it("test_antidivisors:474", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(antidivisors(rational(-1)))).toBe('[]');
   });
   it("test_antidivisors:475", () => {
     expect(sympyStr(antidivisors(rational(-3)))).toBe('[2]');
@@ -25917,7 +25915,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(antidivisors(rational(393216)))).toBe('[262144]');
   });
   it("test_antidivisors:482", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(antidivisors(rational(1)))).toBe('[]');
   });
   it("test_antidivisor_count:486", () => {
     expect(sympyStr(antidivisorCount(rational(0)))).toBe('0');
@@ -25950,13 +25948,13 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyMatches(smoothness(rational(144)), '(3, 16)')).toBe(true);
   });
   it("test_smoothness_and_smoothness_p:500", () => {
-    expect(sympyStr(smoothnessP(10431, { m: 1, power: false, visual: false }), 'tltttttt')).toBe('(1, [(3, (2, 2, 4)), (19, (1, 5, 5)), (61, (1, 31, 31))])');
+    expect(sympyStr(smoothnessP(10431, { m: 1, power: false }), 'tltttttt')).toBe('(1, [(3, (2, 2, 4)), (19, (1, 5, 5)), (61, (1, 31, 31))])');
   });
   it("test_smoothness_and_smoothness_p:502", () => {
-    expect(sympyStr(smoothnessP(10431, { power: false, visual: false }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (19, (1, 3, 9)), (61, (1, 5, 5))])');
+    expect(sympyStr(smoothnessP(10431, { power: false }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (19, (1, 3, 9)), (61, (1, 5, 5))])');
   });
   it("test_smoothness_and_smoothness_p:504", () => {
-    expect(sympyStr(smoothnessP(10431, { power: true, visual: false }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (61, (1, 5, 5)), (19, (1, 3, 9))])');
+    expect(sympyStr(smoothnessP(10431, { power: true }), 'tltttttt')).toBe('(-1, [(3, (2, 2, 2)), (61, (1, 5, 5)), (19, (1, 3, 9))])');
   });
   it("test_smoothness_and_smoothness_p:506", () => {
     const unicode = pprintUseUnicode(false);
@@ -26030,7 +26028,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(factorrat(rational(12), { multiple: true }))).toBe('[2, 2, 3]');
   });
   it("test_factorrat:532", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(factorrat(rational(1), { multiple: true }))).toBe('[]');
   });
   it("test_factorrat:533", () => {
     expect(sympyStr(factorrat(rational(25, 14), { multiple: true }))).toBe('[1/7, 1/2, 5, 5]');
@@ -26139,49 +26137,55 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
   it("test_visual_io:553 (5)", () => {
     expect(sympyStr(smoothnessP(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
-  // text that is not a string
-  //   assert [sm(th, visual=None) for th in [d, s, t, n, m]] == [s, d, s, t, t]
-  //   => p**i=2**2 has p-1 B=1, B-pow=1
-  //   p**i=31**1 has p-1 B=5, B-pow=5
-  it.todo("test_visual_io:554");
-  it.fails("test_visual_io:554 (2)", () => {
-    expect(sympyStr(smoothnessP('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5', { power: false, visual: false }), 'tltttt')).toBe('{2: 2, 31: 1}');
+  it("test_visual_io:554", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(smoothnessP(new Map<number, number>([[2, 2], [31, 1]]), { power: false }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
   });
-  // text that is not a string
-  //   assert [sm(th, visual=None) for th in [d, s, t, n, m]] == [s, d, s, t, t]
-  //   => p**i=2**2 has p-1 B=1, B-pow=1
-  //   p**i=31**1 has p-1 B=5, B-pow=5
-  it.todo("test_visual_io:554 (3)");
+  it("test_visual_io:554 (2)", () => {
+    expect(sympyStr(smoothnessP('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5', { power: false }))).toBe('{2: 2, 31: 1}');
+  });
+  it("test_visual_io:554 (3)", () => {
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(smoothnessP([-1, [[2, [2, 1, 1]], [31, [1, 5, 5]]]], { power: false }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_visual_io:554 (4)", () => {
-    expect(sympyStr(smoothnessP(124, { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
+    expect(sympyStr(smoothnessP(124, { power: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
   it("test_visual_io:554 (5)", () => {
-    expect(sympyStr(smoothnessP(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { power: false, visual: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
+    expect(sympyStr(smoothnessP(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { power: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
   it("test_visual_io:555", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(smoothnessP(new Map<number, number>([[2, 2], [31, 1]]), { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+      expect(text(smoothnessP(new Map<number, number>([[2, 2], [31, 1]]), { power: false }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_visual_io:555 (2)", () => {
-    expect(sympyStr(smoothnessP('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5', { power: false, visual: true }))).toBe('{2: 2, 31: 1}');
+  it("test_visual_io:555 (2)", () => {
+    expect(sympyStr(smoothnessP('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5', { power: false }))).toBe('{2: 2, 31: 1}');
   });
   it("test_visual_io:555 (3)", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(smoothnessP([-1, [[2, [2, 1, 1]], [31, [1, 5, 5]]]], { power: false, visual: true }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
+      expect(text(smoothnessP([-1, [[2, [2, 1, 1]], [31, [1, 5, 5]]]], { power: false }))).toBe('p**i=2**2 has p-1 B=1, B-pow=1\np**i=31**1 has p-1 B=5, B-pow=5');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_visual_io:555 (4)", () => {
-    expect(sympyStr(smoothnessP(124, { power: false, visual: true }))).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
+  it("test_visual_io:555 (4)", () => {
+    expect(sympyStr(smoothnessP(124, { power: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
-  it.fails("test_visual_io:555 (5)", () => {
-    expect(sympyStr(smoothnessP(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { power: false, visual: true }))).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
+  it("test_visual_io:555 (5)", () => {
+    expect(sympyStr(smoothnessP(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { power: false }), 'tltttt')).toBe('(-1, [(2, (2, 1, 1)), (31, (1, 5, 5))])');
   });
   it("test_visual_io:559", () => {
     expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), { visual: true }))).toBe('2**2*31**1');
@@ -26210,23 +26214,23 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
   it("test_visual_io:562 (3)", () => {
     expect(sympyStr(factorint(rational(124), { visual: false }))).toBe('{2: 2, 31: 1}');
   });
-  it.fails("test_visual_io:563", () => {
-    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), { visual: false }))).toBe('2**2*31**1');
+  it("test_visual_io:563", () => {
+    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), {}))).toBe('2**2*31**1');
   });
   it("test_visual_io:563 (2)", () => {
-    expect(sympyStr(factorint(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { visual: false }))).toBe('{2: 2, 31: 1}');
+    expect(sympyStr(factorint(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), {}))).toBe('{2: 2, 31: 1}');
   });
   it("test_visual_io:563 (3)", () => {
-    expect(sympyStr(factorint(rational(124), { visual: false }))).toBe('{2: 2, 31: 1}');
+    expect(sympyStr(factorint(rational(124), {}))).toBe('{2: 2, 31: 1}');
   });
-  it.fails("test_visual_io:564", () => {
-    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), { visual: false }))).toBe('2**2*31**1');
+  it("test_visual_io:564", () => {
+    expect(sympyStr(factorint(new Map<number, number>([[2, 2], [31, 1]]), {}))).toBe('2**2*31**1');
   });
   it("test_visual_io:564 (2)", () => {
-    expect(sympyStr(factorint(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), { visual: false }))).toBe('{2: 2, 31: 1}');
+    expect(sympyStr(factorint(new Mul([new Pow(rational(2), rational(2)), new Pow(rational(31), rational(1))]), {}))).toBe('{2: 2, 31: 1}');
   });
   it("test_visual_io:564 (3)", () => {
-    expect(sympyStr(factorint(rational(124), { visual: false }))).toBe('{2: 2, 31: 1}');
+    expect(sympyStr(factorint(rational(124), {}))).toBe('{2: 2, 31: 1}');
   });
   it("test_visual_io:568", () => {
     expect(sympyStr(smoothnessP(new Map([[4, 2]]), { power: false, visual: false }), 'tltt')).toBe('(-1, [(2, (4, 1, 1))])');
@@ -29715,7 +29719,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(sympyStr(isCarmichael(rational(101101)))).toBe('True');
   });
   it("test_find_carmichael_numbers_in_range:658", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(findCarmichaelNumbersInRange(rational(0), rational(561)))).toBe('[]');
   });
   it("test_find_carmichael_numbers_in_range:659", () => {
     expect(sympyStr(findCarmichaelNumbersInRange(rational(561), rational(562)))).toBe('[561]');
@@ -29730,7 +29734,7 @@ describe("sympy/ntheory/tests/test_factor_.py", () => {
     expect(() => findCarmichaelNumbersInRange(rational(22), rational(2))).toThrow(RangeError);
   });
   it("test_find_first_n_carmichaels:666", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(asItems(findFirstNCarmichaels(0)))).toBe('[]');
   });
   it("test_find_first_n_carmichaels:667", () => {
     expect(sympyStr(asItems(findFirstNCarmichaels(1)))).toBe('[561]');

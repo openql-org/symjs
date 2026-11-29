@@ -343,18 +343,22 @@ describe("sympy/polys/tests/test_groebnertools.py", () => {
     const v1 = new PolyRing([a, b, c, d], ZZ, 'grlex');
     expect(sympyStr(groebnerInRing([new PolyRing([a, b, c, d], ZZ, 'grlex').fromExpr(xreplace(new Add([a, b, c, d]), [])).setRing(v1), new PolyRing([a, b, c, d], ZZ, 'grlex').fromExpr(xreplace(new Add([new Mul([a, b]), new Mul([a, d]), new Mul([b, c]), new Mul([b, d])]), [])).setRing(v1), new PolyRing([a, b, c, d], ZZ, 'grlex').fromExpr(xreplace(new Add([new Mul([a, b, c]), new Mul([a, b, d]), new Mul([a, c, d]), new Mul([b, c, d])]), [])).setRing(v1), new PolyRing([a, b, c, d], ZZ, 'grlex').fromExpr(xreplace(new Add([rational(-1), new Mul([a, b, c, d])]), [])).setRing(v1)], v1, 'f5b'))).toBe('[d**6 + 3*b*c - c**2 - 3*d**2, 3*c**2*d**3 - d**5 - b - c - 4*d, 3*c*d**4 + 2*d**5 - b + 2*c + 2*d, c**4 + 2*c**2*d**2 - d**4 - 2, c**3*d + c*d**3 + d**4 + 1, b*c**2 - c**3 - c**2*d - 2*c*d**2 - d**3, b**2 - c**2, b*d + c**2 + c*d + d**2, a + b + c + d]');
   });
-  it("test_sig_key:375", () => {
-    expect(sympyStr(rational(4).isInteger)).toBe('True');
-  });
-  it("test_sig_key:376", () => {
-    expect(sympyStr(rational(2).isInteger)).toBe('True');
-  });
-  it("test_lbp_key:386", () => {
-    expect(sympyStr(rational(13).isInteger)).toBe('True');
-  });
-  it("test_lbp_key:387", () => {
-    expect(sympyStr(rational(12).isInteger)).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert sig_key(s1, lex) > sig_key(s2, lex)
+  //   => True
+  it.todo("test_sig_key:375");
+  // the replay tests a library result that the generated test does not use
+  //   assert sig_key(s2, lex) < sig_key(s3, lex)
+  //   => True
+  it.todo("test_sig_key:376");
+  // the replay tests a library result that the generated test does not use
+  //   assert lbp_key(p1) > lbp_key(p2)
+  //   => True
+  it.todo("test_lbp_key:386");
+  // the replay tests a library result that the generated test does not use
+  //   assert lbp_key(p2) < lbp_key(p3)
+  //   => True
+  it.todo("test_lbp_key:387");
   it("test_critical_pair:400", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyMatches(criticalPair([[[0, 0, 0, 0], 4], new PolyRing([x, y, z, t], QQ, 'grlex').fromExpr(xreplace(new Add([rational(-1), new Mul([rational(-1), new Pow(t, rational(4))]), new Mul([new Pow(t, rational(2)), new Pow(z, rational(2))]), new Mul([y, z, new Pow(t, rational(2))])]), [])), 4], [[[0, 0, 0, 0], 2], new PolyRing([x, y, z, t], QQ, 'grlex').fromExpr(xreplace(new Add([new Mul([rational(-1), new Pow(t, rational(2))]), new Mul([rational(-1), new Pow(y, rational(2))]), new Mul([rational(-1), t, y]), new Mul([rational(-1), t, z])]), [])), 2], new PolyRing([x, y, z, t], QQ, 'grlex')), '(((0, 0, 1, 2), 2), ((0, 0, 1, 2), MPQ(-1,1)), (((0, 0, 0, 0), 2), -y**2 - y*t - z*t - t**2, 2), ((0, 1, 0, 0), 4), ((0, 1, 0, 0), MPQ(1,1)), (((0, 0, 0, 0), 4), y*z*t**2 + z**2*t**2 - t**4 - 1, 4))')).toBe(true);
@@ -363,12 +367,14 @@ describe("sympy/polys/tests/test_groebnertools.py", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyMatches(criticalPair([[[0, 0, 0, 2], 3], new PolyRing([x, y, z, t], QQ, 'grlex').fromExpr(xreplace(new Add([new Mul([rational(-1), t]), new Mul([rational(-1), z]), new Mul([new Pow(t, rational(2)), new Pow(z, rational(3))]), new Mul([new Pow(t, rational(3)), new Pow(z, rational(2))])]), [])), 5], [[[0, 0, 2, 2], 2], new PolyRing([x, y, z, t], QQ, 'grlex').fromExpr(xreplace(new Add([new Pow(t, rational(6)), new Mul([t, z]), new Mul([y, z]), new Mul([z, new Pow(t, rational(5))])]), [])), 13], new PolyRing([x, y, z, t], QQ, 'grlex')), '(((0, 0, 4, 2), 2), ((0, 0, 2, 0), MPQ(1,1)), (((0, 0, 2, 2), 2), z*t**5 + t**6 + y*z + z*t, 13), ((0, 0, 0, 5), 3), ((0, 0, 0, 3), MPQ(1,1)), (((0, 0, 0, 2), 3), z**3*t**2 + z**2*t**3 - z - t, 5))')).toBe(true);
   });
-  it("test_cp_key:422", () => {
-    expect(sympyStr(rational(5).isInteger)).toBe('True');
-  });
-  it("test_cp_key:427", () => {
-    expect(sympyStr(rational(2).isInteger)).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert cp_key(cp1, R) < cp_key(cp2, R)
+  //   => True
+  it.todo("test_cp_key:422");
+  // the replay tests a library result that the generated test does not use
+  //   assert cp_key(cp1, R) < cp_key(cp2, R)
+  //   => True
+  it.todo("test_cp_key:427");
   it("test_is_rewritable_or_comparable:438", () => {
     const [x, y, z, t] = symbols('x y z t');
     expect(sympyStr(isRewritableOrComparable([[0, 0, 2, 1], 2], 2, [[[[0, 0, 0, 1], 2], asInstance(new PolyRing([x, y, z, t], QQ, 'grlex').fromExpr(asInstance(xreplace(new Add([new Mul([rational(-13, 21), new Pow(t, rational(2))]), new Mul([rational(2, 45), new Pow(y, rational(2))]), new Mul([rational(4, 45), new Pow(z, rational(2))]), new Mul([rational(13, 7), new Pow(t, rational(3))]), new Mul([t, new Pow(z, rational(2))]), new Mul([rational(-32, 105), t, z]), new Mul([rational(1, 5), y, z]), new Mul([rational(5, 63), t, y]), new Mul([rational(76, 35), z, new Pow(t, rational(2))])]), []), Add)), PolyElement), 6]]))).toBe('True');

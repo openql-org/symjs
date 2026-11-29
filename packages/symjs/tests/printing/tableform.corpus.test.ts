@@ -169,7 +169,7 @@ describe("sympy/printing/tests/test_tableform.py", () => {
   //   3 & $\sqrt{x}$ & $\sin{\left(x^{2} \right)}$ \\
   //   \end{tabular}
   it.todo("test_TableForm_latex:139");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert s == (
   //           '\\begin{tabular}{r l l}\n'
   //           ' & 1 & 2 \\\\\n'

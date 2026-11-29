@@ -230,10 +230,10 @@ describe("sympy/categories/tests/test_baseclasses.py", () => {
   it("test_morphisms:58", () => {
     expect(sympyStr(CompositeMorphism(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), NamedMorphism(new SymObject('C'), new SymObject('D'), 'h')))).toBe('CompositeMorphism((NamedMorphism(Object("A"), Object("B"), "f"), NamedMorphism(Object("B"), Object("C"), "g"), NamedMorphism(Object("C"), Object("D"), "h")))');
   });
-  // printed with class:NamedMorphism
-  //   assert isinstance(u2, NamedMorphism)
-  //   => True
-  it.todo("test_morphisms:62");
+  it("test_morphisms:62", () => {
+    const v1 = asInstance(asInstance(CompositeMorphism([asInstance(NamedMorphism(new SymObject('A'), new SymObject('B'), 'f'), NamedMorphism), asInstance(NamedMorphism(new SymObject('B'), new SymObject('C'), 'g'), NamedMorphism), asInstance(NamedMorphism(new SymObject('C'), new SymObject('D'), 'h'), NamedMorphism)]), CompositeMorphism).flatten('u'), NamedMorphism);
+    expect(v1 instanceof NamedMorphism).toBe(true);
+  });
   it("test_morphisms:63", () => {
     const unicode = pprintUseUnicode(false);
     try {

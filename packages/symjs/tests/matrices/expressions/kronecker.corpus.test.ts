@@ -77,10 +77,11 @@ describe("doctests of sympy.matrices.expressions.kronecker", () => {
 });
 
 describe("sympy/matrices/expressions/tests/test_kronecker.py", () => {
-  // printed with class:KroneckerProduct
-  //   assert isinstance(KroneckerProduct(A, B), KroneckerProduct)
-  //   => True
-  it.todo("test_KroneckerProduct:26");
+  it("test_KroneckerProduct:26", () => {
+    const [n, m] = symbols('n m');
+    const v1 = KroneckerProduct(new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, m));
+    expect(v1 instanceof KroneckerProduct).toBe(true);
+  });
   it("test_KroneckerProduct:27", () => {
     const [n, m, k] = symbols('n m k');
     expect(sympyStr(KroneckerProduct(new MatrixSymbol('A', n, m), new MatrixSymbol('B', n, m)).subs(new MatrixSymbol('A', n, m), new MatrixSymbol('C', m, k)))).toBe('KroneckerProduct(C, B)');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Dummy, Float, Mul, Pow, Sym, binomialMod, discreteLog, fn, isNthpowResidue, isPrimitiveRoot, isQuadResidue, nOrder, nthrootMod, polynomialCongruence, primitiveRoot, quadraticCongruence, quadraticResidues, rational, sqrtMod, sqrtModIter } from '../../src';
-import { pyItems, pyLen, sympyStr } from '../sympy-str';
+import { pyContains, pyItems, pyLen, sympyStr } from '../sympy-str';
 
 describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_residue:22", () => {
@@ -1446,7 +1446,7 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
     expect(pyLen(quadraticResidues(rational(19)))).toBe(10);
   });
   it("test_residue:92", () => {
-    expect(sympyStr(pyItems([sqrtModIter(rational(6), rational(2)).next().value]))).toBe('[0]');
+    expect(sympyStr(pyItems(sqrtModIter(rational(6), rational(2))))).toBe('[0]');
   });
   it("test_residue:93", () => {
     expect(sympyStr(sqrtMod(rational(3), rational(13)))).toBe('4');
@@ -1581,76 +1581,76 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
     expect(sympyStr(isNthpowResidue(new Add([rational(3), new Dummy('Dummy_84164195871382', { even: true }, 1000000)]), rational(3), rational(2)))).toBe('True');
   });
   it("test_residue:199", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(9), true))).toBe('[]');
   });
   it("test_residue:199 (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(27), true))).toBe('[]');
   });
   it("test_residue:199 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(81), true))).toBe('[]');
   });
   it("test_residue:199 (4)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(243), true))).toBe('[]');
   });
   it("test_residue:199 (5)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(729), true))).toBe('[]');
   });
   it("test_residue:199 (6)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(2187), true))).toBe('[]');
   });
   it("test_residue:199 (7)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(6561), true))).toBe('[]');
   });
   it("test_residue:199 (8)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(19683), true))).toBe('[]');
   });
   it("test_residue:199 (9)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(25), true))).toBe('[]');
   });
   it("test_residue:199 (10)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(125), true))).toBe('[]');
   });
   it("test_residue:199 (11)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(625), true))).toBe('[]');
   });
   it("test_residue:199 (12)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(3125), true))).toBe('[]');
   });
   it("test_residue:199 (13)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(15625), true))).toBe('[]');
   });
   it("test_residue:199 (14)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(78125), true))).toBe('[]');
   });
   it("test_residue:199 (15)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(390625), true))).toBe('[]');
   });
   it("test_residue:199 (16)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(1953125), true))).toBe('[]');
   });
   it("test_residue:199 (17)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(49), true))).toBe('[]');
   });
   it("test_residue:199 (18)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(343), true))).toBe('[]');
   });
   it("test_residue:199 (19)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(2401), true))).toBe('[]');
   });
   it("test_residue:199 (20)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(16807), true))).toBe('[]');
   });
   it("test_residue:199 (21)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(117649), true))).toBe('[]');
   });
   it("test_residue:199 (22)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(823543), true))).toBe('[]');
   });
   it("test_residue:199 (23)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(5764801), true))).toBe('[]');
   });
   it("test_residue:199 (24)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(40353607), true))).toBe('[]');
   });
   it("test_residue:211", () => {
     expect(sympyStr(nthrootMod(new Dummy('Dummy_84164195871383', { odd: true }, 1000000), rational(3), rational(2)))).toBe('1');
@@ -1689,6722 +1689,5722 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
     expect(sympyStr(nthrootMod(rational(4), rational(4), rational(121), true))).toBe('[19, 102]');
   });
   it("test_residue:228", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (2)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (3)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (4)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (5)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (6)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (7)");
+  it("test_residue:241", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(2), true), nthrootMod(rational(0), rational(1), rational(2), false))).toBe(true);
+  });
+  it("test_residue:241 (2)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(2), true), nthrootMod(rational(1), rational(1), rational(2), false))).toBe(true);
+  });
+  it("test_residue:241 (3)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(3), true), nthrootMod(rational(0), rational(1), rational(3), false))).toBe(true);
+  });
+  it("test_residue:241 (4)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(3), true), nthrootMod(rational(0), rational(2), rational(3), false))).toBe(true);
+  });
+  it("test_residue:241 (5)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(3), true), nthrootMod(rational(1), rational(1), rational(3), false))).toBe(true);
+  });
+  it("test_residue:241 (6)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(3), true), nthrootMod(rational(1), rational(2), rational(3), false))).toBe(true);
+  });
+  it("test_residue:241 (7)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(3), true), nthrootMod(rational(2), rational(1), rational(3), false))).toBe(true);
+  });
   it("test_residue:239", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(3), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (8)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (9)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (10)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (11)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (12)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (13)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (14)");
+  it("test_residue:241 (8)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(4), true), nthrootMod(rational(0), rational(1), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (9)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(4), true), nthrootMod(rational(0), rational(2), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (10)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(4), true), nthrootMod(rational(0), rational(3), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (11)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(4), true), nthrootMod(rational(1), rational(1), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (12)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(4), true), nthrootMod(rational(1), rational(2), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (13)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(4), true), nthrootMod(rational(1), rational(3), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (14)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(4), true), nthrootMod(rational(2), rational(1), rational(4), false))).toBe(true);
+  });
   it("test_residue:239 (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(4), true))).toBe('[]');
   });
   it("test_residue:239 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(4), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (15)");
+  it("test_residue:241 (15)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(4), true), nthrootMod(rational(3), rational(1), rational(4), false))).toBe(true);
+  });
   it("test_residue:239 (4)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(4), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (16)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (17)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (18)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (19)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (20)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (21)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (22)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (23)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (24)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (25)");
+  it("test_residue:241 (16)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(4), true), nthrootMod(rational(3), rational(3), rational(4), false))).toBe(true);
+  });
+  it("test_residue:241 (17)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(5), true), nthrootMod(rational(0), rational(1), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (18)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(5), true), nthrootMod(rational(0), rational(2), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (19)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(5), true), nthrootMod(rational(0), rational(3), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (20)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(5), true), nthrootMod(rational(0), rational(4), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (21)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(5), true), nthrootMod(rational(1), rational(1), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (22)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(5), true), nthrootMod(rational(1), rational(2), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (23)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(5), true), nthrootMod(rational(1), rational(3), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (24)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(5), true), nthrootMod(rational(1), rational(4), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (25)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(5), true), nthrootMod(rational(2), rational(1), rational(5), false))).toBe(true);
+  });
   it("test_residue:239 (5)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(5), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (26)");
+  it("test_residue:241 (26)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(3), rational(5), true), nthrootMod(rational(2), rational(3), rational(5), false))).toBe(true);
+  });
   it("test_residue:239 (6)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(5), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (27)");
+  it("test_residue:241 (27)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(5), true), nthrootMod(rational(3), rational(1), rational(5), false))).toBe(true);
+  });
   it("test_residue:239 (7)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(5), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (28)");
+  it("test_residue:241 (28)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(5), true), nthrootMod(rational(3), rational(3), rational(5), false))).toBe(true);
+  });
   it("test_residue:239 (8)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(5), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (29)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (30)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (31)");
+  it("test_residue:241 (29)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(5), true), nthrootMod(rational(4), rational(1), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (30)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(5), true), nthrootMod(rational(4), rational(2), rational(5), false))).toBe(true);
+  });
+  it("test_residue:241 (31)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(5), true), nthrootMod(rational(4), rational(3), rational(5), false))).toBe(true);
+  });
   it("test_residue:239 (9)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(4), rational(5), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (32)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (33)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (34)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (35)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (36)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (37)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (38)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (39)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (40)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (41)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (42)");
+  it("test_residue:241 (32)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(6), true), nthrootMod(rational(0), rational(1), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (33)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(6), true), nthrootMod(rational(0), rational(2), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (34)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(6), true), nthrootMod(rational(0), rational(3), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (35)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(6), true), nthrootMod(rational(0), rational(4), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (36)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(6), true), nthrootMod(rational(0), rational(5), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (37)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(6), true), nthrootMod(rational(1), rational(1), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (38)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(6), true), nthrootMod(rational(1), rational(2), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (39)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(6), true), nthrootMod(rational(1), rational(3), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (40)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(6), true), nthrootMod(rational(1), rational(4), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (41)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(6), true), nthrootMod(rational(1), rational(5), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (42)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(6), true), nthrootMod(rational(2), rational(1), rational(6), false))).toBe(true);
+  });
   it("test_residue:239 (10)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(6), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (43)");
+  it("test_residue:241 (43)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(3), rational(6), true), nthrootMod(rational(2), rational(3), rational(6), false))).toBe(true);
+  });
   it("test_residue:239 (11)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(6), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (44)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (45)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (46)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (47)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (48)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (49)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (50)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (51)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (52)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (53)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (54)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (55)");
+  it("test_residue:241 (44)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(6), true), nthrootMod(rational(2), rational(5), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (45)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(6), true), nthrootMod(rational(3), rational(1), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (46)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(2), rational(6), true), nthrootMod(rational(3), rational(2), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (47)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(6), true), nthrootMod(rational(3), rational(3), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (48)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(4), rational(6), true), nthrootMod(rational(3), rational(4), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (49)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(6), true), nthrootMod(rational(3), rational(5), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (50)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(6), true), nthrootMod(rational(4), rational(1), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (51)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(6), true), nthrootMod(rational(4), rational(2), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (52)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(6), true), nthrootMod(rational(4), rational(3), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (53)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(6), true), nthrootMod(rational(4), rational(4), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (54)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(6), true), nthrootMod(rational(4), rational(5), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (55)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(6), true), nthrootMod(rational(5), rational(1), rational(6), false))).toBe(true);
+  });
   it("test_residue:239 (12)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(6), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (56)");
+  it("test_residue:241 (56)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(6), true), nthrootMod(rational(5), rational(3), rational(6), false))).toBe(true);
+  });
   it("test_residue:239 (13)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(6), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (57)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (58)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (59)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (60)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (61)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (62)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (63)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (64)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (65)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (66)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (67)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (68)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (69)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (70)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (71)");
+  it("test_residue:241 (57)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(6), true), nthrootMod(rational(5), rational(5), rational(6), false))).toBe(true);
+  });
+  it("test_residue:241 (58)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(7), true), nthrootMod(rational(0), rational(1), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (59)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(7), true), nthrootMod(rational(0), rational(2), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (60)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(7), true), nthrootMod(rational(0), rational(3), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (61)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(7), true), nthrootMod(rational(0), rational(4), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (62)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(7), true), nthrootMod(rational(0), rational(5), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (63)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(7), true), nthrootMod(rational(0), rational(6), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (64)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(7), true), nthrootMod(rational(1), rational(1), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (65)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(7), true), nthrootMod(rational(1), rational(2), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (66)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(7), true), nthrootMod(rational(1), rational(3), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (67)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(7), true), nthrootMod(rational(1), rational(4), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (68)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(7), true), nthrootMod(rational(1), rational(5), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (69)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(7), true), nthrootMod(rational(1), rational(6), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (70)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(7), true), nthrootMod(rational(2), rational(1), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (71)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(2), rational(7), true), nthrootMod(rational(2), rational(2), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (14)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (72)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (73)");
+  it("test_residue:241 (72)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(4), rational(7), true), nthrootMod(rational(2), rational(4), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (73)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(7), true), nthrootMod(rational(2), rational(5), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (15)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (74)");
+  it("test_residue:241 (74)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(7), true), nthrootMod(rational(3), rational(1), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (16)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(7), true))).toBe('[]');
   });
   it("test_residue:239 (17)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(3), rational(7), true))).toBe('[]');
   });
   it("test_residue:239 (18)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (75)");
+  it("test_residue:241 (75)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(7), true), nthrootMod(rational(3), rational(5), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (19)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (76)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (77)");
+  it("test_residue:241 (76)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(7), true), nthrootMod(rational(4), rational(1), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (77)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(7), true), nthrootMod(rational(4), rational(2), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (20)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (78)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (79)");
+  it("test_residue:241 (78)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(7), true), nthrootMod(rational(4), rational(4), rational(7), false))).toBe(true);
+  });
+  it("test_residue:241 (79)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(7), true), nthrootMod(rational(4), rational(5), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (21)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (80)");
+  it("test_residue:241 (80)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(7), true), nthrootMod(rational(5), rational(1), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (22)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(7), true))).toBe('[]');
   });
   it("test_residue:239 (23)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(3), rational(7), true))).toBe('[]');
   });
   it("test_residue:239 (24)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (81)");
+  it("test_residue:241 (81)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(7), true), nthrootMod(rational(5), rational(5), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (25)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (82)");
+  it("test_residue:241 (82)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(7), true), nthrootMod(rational(6), rational(1), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (26)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (83)");
+  it("test_residue:241 (83)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(3), rational(7), true), nthrootMod(rational(6), rational(3), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (27)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (84)");
+  it("test_residue:241 (84)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(5), rational(7), true), nthrootMod(rational(6), rational(5), rational(7), false))).toBe(true);
+  });
   it("test_residue:239 (28)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(7), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (85)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (86)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (87)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (88)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (89)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (90)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (91)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (92)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (93)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (94)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (95)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (96)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (97)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (98)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (99)");
+  it("test_residue:241 (85)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(8), true), nthrootMod(rational(0), rational(1), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (86)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(8), true), nthrootMod(rational(0), rational(2), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (87)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(8), true), nthrootMod(rational(0), rational(3), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (88)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(8), true), nthrootMod(rational(0), rational(4), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (89)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(8), true), nthrootMod(rational(0), rational(5), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (90)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(8), true), nthrootMod(rational(0), rational(6), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (91)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(8), true), nthrootMod(rational(0), rational(7), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (92)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(8), true), nthrootMod(rational(1), rational(1), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (93)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(8), true), nthrootMod(rational(1), rational(2), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (94)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(8), true), nthrootMod(rational(1), rational(3), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (95)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(8), true), nthrootMod(rational(1), rational(4), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (96)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(8), true), nthrootMod(rational(1), rational(5), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (97)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(8), true), nthrootMod(rational(1), rational(6), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (98)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(8), true), nthrootMod(rational(1), rational(7), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (99)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(8), true), nthrootMod(rational(2), rational(1), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (29)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (30)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (31)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (32)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(5), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (33)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (34)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(7), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (100)");
+  it("test_residue:241 (100)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(8), true), nthrootMod(rational(3), rational(1), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (35)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (101)");
+  it("test_residue:241 (101)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(8), true), nthrootMod(rational(3), rational(3), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (36)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (102)");
+  it("test_residue:241 (102)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(8), true), nthrootMod(rational(3), rational(5), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (37)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (103)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (104)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (105)");
+  it("test_residue:241 (103)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(8), true), nthrootMod(rational(3), rational(7), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (104)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(8), true), nthrootMod(rational(4), rational(1), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (105)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(8), true), nthrootMod(rational(4), rational(2), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (38)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (39)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(4), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (40)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(5), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (41)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (42)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(7), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (106)");
+  it("test_residue:241 (106)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(8), true), nthrootMod(rational(5), rational(1), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (43)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (107)");
+  it("test_residue:241 (107)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(8), true), nthrootMod(rational(5), rational(3), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (44)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (108)");
+  it("test_residue:241 (108)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(8), true), nthrootMod(rational(5), rational(5), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (45)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (109)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (110)");
+  it("test_residue:241 (109)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(8), true), nthrootMod(rational(5), rational(7), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (110)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(8), true), nthrootMod(rational(6), rational(1), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (46)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (47)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (48)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (49)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(5), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (50)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(8), true))).toBe('[]');
   });
   it("test_residue:239 (51)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(7), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (111)");
+  it("test_residue:241 (111)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(8), true), nthrootMod(rational(7), rational(1), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (52)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (112)");
+  it("test_residue:241 (112)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(8), true), nthrootMod(rational(7), rational(3), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (53)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (113)");
+  it("test_residue:241 (113)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(8), true), nthrootMod(rational(7), rational(5), rational(8), false))).toBe(true);
+  });
   it("test_residue:239 (54)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(8), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (114)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (115)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (116)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (117)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (118)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (119)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (120)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (121)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (122)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (123)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (124)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (125)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (126)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (127)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (128)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (129)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (130)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (131)");
+  it("test_residue:241 (114)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(8), true), nthrootMod(rational(7), rational(7), rational(8), false))).toBe(true);
+  });
+  it("test_residue:241 (115)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(9), true), nthrootMod(rational(0), rational(1), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (116)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(9), true), nthrootMod(rational(0), rational(2), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (117)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(9), true), nthrootMod(rational(0), rational(3), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (118)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(9), true), nthrootMod(rational(0), rational(4), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (119)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(9), true), nthrootMod(rational(0), rational(5), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (120)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(9), true), nthrootMod(rational(0), rational(6), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (121)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(9), true), nthrootMod(rational(0), rational(7), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (122)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(9), true), nthrootMod(rational(0), rational(8), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (123)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(9), true), nthrootMod(rational(1), rational(1), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (124)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(9), true), nthrootMod(rational(1), rational(2), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (125)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(9), true), nthrootMod(rational(1), rational(3), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (126)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(9), true), nthrootMod(rational(1), rational(4), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (127)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(9), true), nthrootMod(rational(1), rational(5), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (128)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(9), true), nthrootMod(rational(1), rational(6), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (129)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(9), true), nthrootMod(rational(1), rational(7), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (130)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(9), true), nthrootMod(rational(1), rational(8), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (131)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(9), true), nthrootMod(rational(2), rational(1), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (55)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (56)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (57)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (132)");
+  it("test_residue:241 (132)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(9), true), nthrootMod(rational(2), rational(5), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (58)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (133)");
+  it("test_residue:241 (133)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(9), true), nthrootMod(rational(2), rational(7), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (59)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (134)");
+  it("test_residue:241 (134)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(9), true), nthrootMod(rational(3), rational(1), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (60)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (61)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(3), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (62)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (63)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(5), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (64)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (65)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(7), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (66)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (135)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (136)");
+  it("test_residue:241 (135)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(9), true), nthrootMod(rational(4), rational(1), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (136)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(9), true), nthrootMod(rational(4), rational(2), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (67)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (137)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (138)");
+  it("test_residue:241 (137)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(9), true), nthrootMod(rational(4), rational(4), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (138)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(9), true), nthrootMod(rational(4), rational(5), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (68)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (139)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (140)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (141)");
+  it("test_residue:241 (139)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(9), true), nthrootMod(rational(4), rational(7), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (140)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(8), rational(9), true), nthrootMod(rational(4), rational(8), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (141)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(9), true), nthrootMod(rational(5), rational(1), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (69)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (70)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(3), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (71)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (142)");
+  it("test_residue:241 (142)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(9), true), nthrootMod(rational(5), rational(5), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (72)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (143)");
+  it("test_residue:241 (143)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(9), true), nthrootMod(rational(5), rational(7), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (73)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (144)");
+  it("test_residue:241 (144)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(9), true), nthrootMod(rational(6), rational(1), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (74)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (75)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (76)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (77)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(5), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (78)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (79)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(7), rational(9), true))).toBe('[]');
   });
   it("test_residue:239 (80)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (145)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (146)");
+  it("test_residue:241 (145)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(9), true), nthrootMod(rational(7), rational(1), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (146)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(2), rational(9), true), nthrootMod(rational(7), rational(2), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (81)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(3), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (147)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (148)");
+  it("test_residue:241 (147)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(4), rational(9), true), nthrootMod(rational(7), rational(4), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (148)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(9), true), nthrootMod(rational(7), rational(5), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (82)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (149)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (150)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (151)");
+  it("test_residue:241 (149)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(9), true), nthrootMod(rational(7), rational(7), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (150)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(8), rational(9), true), nthrootMod(rational(7), rational(8), rational(9), false))).toBe(true);
+  });
+  it("test_residue:241 (151)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(9), true), nthrootMod(rational(8), rational(1), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (83)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (152)");
+  it("test_residue:241 (152)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(9), true), nthrootMod(rational(8), rational(3), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (84)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (153)");
+  it("test_residue:241 (153)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(9), true), nthrootMod(rational(8), rational(5), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (85)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (154)");
+  it("test_residue:241 (154)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(9), true), nthrootMod(rational(8), rational(7), rational(9), false))).toBe(true);
+  });
   it("test_residue:239 (86)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(9), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (155)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (156)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (157)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (158)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (159)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (160)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (161)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (162)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (163)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (164)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (165)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (166)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (167)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (168)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (169)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (170)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (171)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (172)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (173)");
+  it("test_residue:241 (155)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(10), true), nthrootMod(rational(0), rational(1), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (156)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(10), true), nthrootMod(rational(0), rational(2), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (157)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(10), true), nthrootMod(rational(0), rational(3), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (158)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(10), true), nthrootMod(rational(0), rational(4), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (159)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(10), true), nthrootMod(rational(0), rational(5), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (160)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(10), true), nthrootMod(rational(0), rational(6), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (161)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(10), true), nthrootMod(rational(0), rational(7), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (162)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(10), true), nthrootMod(rational(0), rational(8), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (163)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(10), true), nthrootMod(rational(0), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (164)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(10), true), nthrootMod(rational(1), rational(1), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (165)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(10), true), nthrootMod(rational(1), rational(2), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (166)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(10), true), nthrootMod(rational(1), rational(3), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (167)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(10), true), nthrootMod(rational(1), rational(4), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (168)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(10), true), nthrootMod(rational(1), rational(5), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (169)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(10), true), nthrootMod(rational(1), rational(6), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (170)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(10), true), nthrootMod(rational(1), rational(7), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (171)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(10), true), nthrootMod(rational(1), rational(8), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (172)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(10), true), nthrootMod(rational(1), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (173)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(10), true), nthrootMod(rational(2), rational(1), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (87)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (174)");
+  it("test_residue:241 (174)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(3), rational(10), true), nthrootMod(rational(2), rational(3), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (88)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (175)");
+  it("test_residue:241 (175)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(10), true), nthrootMod(rational(2), rational(5), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (89)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (176)");
+  it("test_residue:241 (176)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(10), true), nthrootMod(rational(2), rational(7), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (90)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (177)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (178)");
+  it("test_residue:241 (177)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(9), rational(10), true), nthrootMod(rational(2), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (178)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(10), true), nthrootMod(rational(3), rational(1), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (91)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (179)");
+  it("test_residue:241 (179)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(10), true), nthrootMod(rational(3), rational(3), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (92)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (180)");
+  it("test_residue:241 (180)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(10), true), nthrootMod(rational(3), rational(5), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (93)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (181)");
+  it("test_residue:241 (181)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(10), true), nthrootMod(rational(3), rational(7), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (94)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (182)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (183)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (184)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (185)");
+  it("test_residue:241 (182)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(9), rational(10), true), nthrootMod(rational(3), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (183)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(10), true), nthrootMod(rational(4), rational(1), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (184)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(10), true), nthrootMod(rational(4), rational(2), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (185)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(10), true), nthrootMod(rational(4), rational(3), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (95)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(4), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (186)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (187)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (188)");
+  it("test_residue:241 (186)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(10), true), nthrootMod(rational(4), rational(5), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (187)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(6), rational(10), true), nthrootMod(rational(4), rational(6), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (188)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(10), true), nthrootMod(rational(4), rational(7), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (96)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(8), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (189)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (190)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (191)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (192)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (193)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (194)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (195)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (196)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (197)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (198)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (199)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (200)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (201)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (202)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (203)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (204)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (205)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (206)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (207)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (208)");
+  it("test_residue:241 (189)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(9), rational(10), true), nthrootMod(rational(4), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (190)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(10), true), nthrootMod(rational(5), rational(1), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (191)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(2), rational(10), true), nthrootMod(rational(5), rational(2), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (192)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(10), true), nthrootMod(rational(5), rational(3), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (193)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(4), rational(10), true), nthrootMod(rational(5), rational(4), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (194)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(10), true), nthrootMod(rational(5), rational(5), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (195)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(6), rational(10), true), nthrootMod(rational(5), rational(6), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (196)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(10), true), nthrootMod(rational(5), rational(7), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (197)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(8), rational(10), true), nthrootMod(rational(5), rational(8), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (198)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(10), true), nthrootMod(rational(5), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (199)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(10), true), nthrootMod(rational(6), rational(1), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (200)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(2), rational(10), true), nthrootMod(rational(6), rational(2), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (201)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(3), rational(10), true), nthrootMod(rational(6), rational(3), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (202)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(4), rational(10), true), nthrootMod(rational(6), rational(4), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (203)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(5), rational(10), true), nthrootMod(rational(6), rational(5), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (204)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(6), rational(10), true), nthrootMod(rational(6), rational(6), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (205)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(7), rational(10), true), nthrootMod(rational(6), rational(7), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (206)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(8), rational(10), true), nthrootMod(rational(6), rational(8), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (207)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(9), rational(10), true), nthrootMod(rational(6), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (208)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(10), true), nthrootMod(rational(7), rational(1), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (97)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (209)");
+  it("test_residue:241 (209)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(10), true), nthrootMod(rational(7), rational(3), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (98)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (210)");
+  it("test_residue:241 (210)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(10), true), nthrootMod(rational(7), rational(5), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (99)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (211)");
+  it("test_residue:241 (211)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(10), true), nthrootMod(rational(7), rational(7), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (100)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (212)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (213)");
+  it("test_residue:241 (212)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(10), true), nthrootMod(rational(7), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (213)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(10), true), nthrootMod(rational(8), rational(1), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (101)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (214)");
+  it("test_residue:241 (214)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(10), true), nthrootMod(rational(8), rational(3), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (102)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (215)");
+  it("test_residue:241 (215)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(10), true), nthrootMod(rational(8), rational(5), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (103)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (216)");
+  it("test_residue:241 (216)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(10), true), nthrootMod(rational(8), rational(7), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (104)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (217)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (218)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (219)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (220)");
+  it("test_residue:241 (217)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(10), true), nthrootMod(rational(8), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (218)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(10), true), nthrootMod(rational(9), rational(1), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (219)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(10), true), nthrootMod(rational(9), rational(2), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (220)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(3), rational(10), true), nthrootMod(rational(9), rational(3), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (105)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(4), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (221)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (222)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (223)");
+  it("test_residue:241 (221)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(10), true), nthrootMod(rational(9), rational(5), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (222)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(6), rational(10), true), nthrootMod(rational(9), rational(6), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (223)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(10), true), nthrootMod(rational(9), rational(7), rational(10), false))).toBe(true);
+  });
   it("test_residue:239 (106)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(8), rational(10), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (224)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (225)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (226)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (227)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (228)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (229)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (230)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (231)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (232)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (233)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (234)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (235)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (236)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (237)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (238)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (239)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (240)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (241)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (242)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (243)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (244)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (245)");
+  it("test_residue:241 (224)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(9), rational(10), true), nthrootMod(rational(9), rational(9), rational(10), false))).toBe(true);
+  });
+  it("test_residue:241 (225)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(11), true), nthrootMod(rational(0), rational(1), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (226)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(11), true), nthrootMod(rational(0), rational(2), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (227)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(11), true), nthrootMod(rational(0), rational(3), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (228)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(11), true), nthrootMod(rational(0), rational(4), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (229)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(11), true), nthrootMod(rational(0), rational(5), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (230)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(11), true), nthrootMod(rational(0), rational(6), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (231)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(11), true), nthrootMod(rational(0), rational(7), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (232)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(11), true), nthrootMod(rational(0), rational(8), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (233)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(11), true), nthrootMod(rational(0), rational(9), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (234)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(11), true), nthrootMod(rational(0), rational(10), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (235)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(11), true), nthrootMod(rational(1), rational(1), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (236)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(11), true), nthrootMod(rational(1), rational(2), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (237)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(11), true), nthrootMod(rational(1), rational(3), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (238)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(11), true), nthrootMod(rational(1), rational(4), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (239)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(11), true), nthrootMod(rational(1), rational(5), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (240)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(11), true), nthrootMod(rational(1), rational(6), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (241)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(11), true), nthrootMod(rational(1), rational(7), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (242)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(11), true), nthrootMod(rational(1), rational(8), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (243)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(11), true), nthrootMod(rational(1), rational(9), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (244)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(11), true), nthrootMod(rational(1), rational(10), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (245)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(11), true), nthrootMod(rational(2), rational(1), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (107)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (246)");
+  it("test_residue:241 (246)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(3), rational(11), true), nthrootMod(rational(2), rational(3), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (108)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (109)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(5), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (110)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (247)");
+  it("test_residue:241 (247)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(11), true), nthrootMod(rational(2), rational(7), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (111)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (248)");
+  it("test_residue:241 (248)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(9), rational(11), true), nthrootMod(rational(2), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (112)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (249)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (250)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (251)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (252)");
+  it("test_residue:241 (249)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(11), true), nthrootMod(rational(3), rational(1), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (250)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(2), rational(11), true), nthrootMod(rational(3), rational(2), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (251)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(11), true), nthrootMod(rational(3), rational(3), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (252)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(4), rational(11), true), nthrootMod(rational(3), rational(4), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (113)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(5), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (253)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (254)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (255)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (256)");
+  it("test_residue:241 (253)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(6), rational(11), true), nthrootMod(rational(3), rational(6), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (254)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(11), true), nthrootMod(rational(3), rational(7), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (255)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(8), rational(11), true), nthrootMod(rational(3), rational(8), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (256)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(9), rational(11), true), nthrootMod(rational(3), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (114)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (257)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (258)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (259)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (260)");
+  it("test_residue:241 (257)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(11), true), nthrootMod(rational(4), rational(1), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (258)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(11), true), nthrootMod(rational(4), rational(2), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (259)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(11), true), nthrootMod(rational(4), rational(3), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (260)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(11), true), nthrootMod(rational(4), rational(4), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (115)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(5), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (261)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (262)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (263)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (264)");
+  it("test_residue:241 (261)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(6), rational(11), true), nthrootMod(rational(4), rational(6), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (262)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(11), true), nthrootMod(rational(4), rational(7), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (263)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(8), rational(11), true), nthrootMod(rational(4), rational(8), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (264)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(9), rational(11), true), nthrootMod(rational(4), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (116)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (265)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (266)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (267)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (268)");
+  it("test_residue:241 (265)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(11), true), nthrootMod(rational(5), rational(1), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (266)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(2), rational(11), true), nthrootMod(rational(5), rational(2), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (267)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(11), true), nthrootMod(rational(5), rational(3), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (268)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(4), rational(11), true), nthrootMod(rational(5), rational(4), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (117)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(5), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (269)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (270)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (271)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (272)");
+  it("test_residue:241 (269)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(6), rational(11), true), nthrootMod(rational(5), rational(6), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (270)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(11), true), nthrootMod(rational(5), rational(7), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (271)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(8), rational(11), true), nthrootMod(rational(5), rational(8), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (272)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(11), true), nthrootMod(rational(5), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (118)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (273)");
+  it("test_residue:241 (273)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(11), true), nthrootMod(rational(6), rational(1), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (119)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (274)");
+  it("test_residue:241 (274)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(3), rational(11), true), nthrootMod(rational(6), rational(3), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (120)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (121)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(5), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (122)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (275)");
+  it("test_residue:241 (275)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(7), rational(11), true), nthrootMod(rational(6), rational(7), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (123)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (276)");
+  it("test_residue:241 (276)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(9), rational(11), true), nthrootMod(rational(6), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (124)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (277)");
+  it("test_residue:241 (277)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(11), true), nthrootMod(rational(7), rational(1), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (125)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (278)");
+  it("test_residue:241 (278)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(11), true), nthrootMod(rational(7), rational(3), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (126)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (127)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(5), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (128)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (279)");
+  it("test_residue:241 (279)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(11), true), nthrootMod(rational(7), rational(7), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (129)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (280)");
+  it("test_residue:241 (280)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(11), true), nthrootMod(rational(7), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (130)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (281)");
+  it("test_residue:241 (281)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(11), true), nthrootMod(rational(8), rational(1), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (131)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (282)");
+  it("test_residue:241 (282)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(11), true), nthrootMod(rational(8), rational(3), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (132)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (133)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(5), rational(11), true))).toBe('[]');
   });
   it("test_residue:239 (134)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (283)");
+  it("test_residue:241 (283)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(11), true), nthrootMod(rational(8), rational(7), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (135)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (284)");
+  it("test_residue:241 (284)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(11), true), nthrootMod(rational(8), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (136)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (285)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (286)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (287)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (288)");
+  it("test_residue:241 (285)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(11), true), nthrootMod(rational(9), rational(1), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (286)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(11), true), nthrootMod(rational(9), rational(2), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (287)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(3), rational(11), true), nthrootMod(rational(9), rational(3), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (288)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(4), rational(11), true), nthrootMod(rational(9), rational(4), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (137)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(5), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (289)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (290)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (291)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (292)");
+  it("test_residue:241 (289)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(6), rational(11), true), nthrootMod(rational(9), rational(6), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (290)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(11), true), nthrootMod(rational(9), rational(7), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (291)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(8), rational(11), true), nthrootMod(rational(9), rational(8), rational(11), false))).toBe(true);
+  });
+  it("test_residue:241 (292)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(9), rational(11), true), nthrootMod(rational(9), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (138)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (293)");
+  it("test_residue:241 (293)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(11), true), nthrootMod(rational(10), rational(1), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (139)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(2), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (294)");
+  it("test_residue:241 (294)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(3), rational(11), true), nthrootMod(rational(10), rational(3), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (140)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (295)");
+  it("test_residue:241 (295)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(5), rational(11), true), nthrootMod(rational(10), rational(5), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (141)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (296)");
+  it("test_residue:241 (296)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(7), rational(11), true), nthrootMod(rational(10), rational(7), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (142)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (297)");
+  it("test_residue:241 (297)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(9), rational(11), true), nthrootMod(rational(10), rational(9), rational(11), false))).toBe(true);
+  });
   it("test_residue:239 (143)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(10), rational(11), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (298)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (299)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (300)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (301)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (302)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (303)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (304)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (305)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (306)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (307)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (308)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (309)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (310)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (311)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (312)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (313)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (314)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (315)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (316)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (317)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (318)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (319)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (320)");
+  it("test_residue:241 (298)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(12), true), nthrootMod(rational(0), rational(1), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (299)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(12), true), nthrootMod(rational(0), rational(2), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (300)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(12), true), nthrootMod(rational(0), rational(3), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (301)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(12), true), nthrootMod(rational(0), rational(4), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (302)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(12), true), nthrootMod(rational(0), rational(5), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (303)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(12), true), nthrootMod(rational(0), rational(6), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (304)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(12), true), nthrootMod(rational(0), rational(7), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (305)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(12), true), nthrootMod(rational(0), rational(8), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (306)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(12), true), nthrootMod(rational(0), rational(9), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (307)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(12), true), nthrootMod(rational(0), rational(10), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (308)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(11), rational(12), true), nthrootMod(rational(0), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (309)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(12), true), nthrootMod(rational(1), rational(1), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (310)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(12), true), nthrootMod(rational(1), rational(2), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (311)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(12), true), nthrootMod(rational(1), rational(3), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (312)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(12), true), nthrootMod(rational(1), rational(4), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (313)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(12), true), nthrootMod(rational(1), rational(5), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (314)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(12), true), nthrootMod(rational(1), rational(6), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (315)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(12), true), nthrootMod(rational(1), rational(7), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (316)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(12), true), nthrootMod(rational(1), rational(8), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (317)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(12), true), nthrootMod(rational(1), rational(9), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (318)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(12), true), nthrootMod(rational(1), rational(10), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (319)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(11), rational(12), true), nthrootMod(rational(1), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (320)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(12), true), nthrootMod(rational(2), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (144)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (145)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (146)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (147)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(5), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (148)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (149)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(7), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (150)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (151)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(9), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (152)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (153)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(11), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (321)");
+  it("test_residue:241 (321)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(12), true), nthrootMod(rational(3), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (154)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (322)");
+  it("test_residue:241 (322)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(12), true), nthrootMod(rational(3), rational(3), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (155)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (323)");
+  it("test_residue:241 (323)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(12), true), nthrootMod(rational(3), rational(5), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (156)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (324)");
+  it("test_residue:241 (324)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(12), true), nthrootMod(rational(3), rational(7), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (157)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (325)");
+  it("test_residue:241 (325)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(9), rational(12), true), nthrootMod(rational(3), rational(9), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (158)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (326)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (327)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (328)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (329)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (330)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (331)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (332)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (333)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (334)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (335)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (336)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (337)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (338)");
+  it("test_residue:241 (326)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(11), rational(12), true), nthrootMod(rational(3), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (327)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(12), true), nthrootMod(rational(4), rational(1), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (328)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(12), true), nthrootMod(rational(4), rational(2), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (329)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(12), true), nthrootMod(rational(4), rational(3), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (330)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(12), true), nthrootMod(rational(4), rational(4), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (331)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(12), true), nthrootMod(rational(4), rational(5), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (332)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(6), rational(12), true), nthrootMod(rational(4), rational(6), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (333)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(12), true), nthrootMod(rational(4), rational(7), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (334)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(8), rational(12), true), nthrootMod(rational(4), rational(8), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (335)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(9), rational(12), true), nthrootMod(rational(4), rational(9), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (336)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(10), rational(12), true), nthrootMod(rational(4), rational(10), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (337)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(11), rational(12), true), nthrootMod(rational(4), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (338)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(12), true), nthrootMod(rational(5), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (159)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (339)");
+  it("test_residue:241 (339)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(12), true), nthrootMod(rational(5), rational(3), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (160)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (340)");
+  it("test_residue:241 (340)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(12), true), nthrootMod(rational(5), rational(5), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (161)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (341)");
+  it("test_residue:241 (341)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(12), true), nthrootMod(rational(5), rational(7), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (162)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (342)");
+  it("test_residue:241 (342)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(12), true), nthrootMod(rational(5), rational(9), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (163)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (343)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (344)");
+  it("test_residue:241 (343)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(11), rational(12), true), nthrootMod(rational(5), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (344)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(12), true), nthrootMod(rational(6), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (164)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (165)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (166)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (167)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(5), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (168)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (169)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(7), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (170)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (171)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(9), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (172)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (173)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(11), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (345)");
+  it("test_residue:241 (345)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(12), true), nthrootMod(rational(7), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (174)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (346)");
+  it("test_residue:241 (346)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(12), true), nthrootMod(rational(7), rational(3), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (175)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (347)");
+  it("test_residue:241 (347)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(12), true), nthrootMod(rational(7), rational(5), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (176)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (348)");
+  it("test_residue:241 (348)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(12), true), nthrootMod(rational(7), rational(7), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (177)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (349)");
+  it("test_residue:241 (349)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(12), true), nthrootMod(rational(7), rational(9), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (178)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(10), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (350)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (351)");
+  it("test_residue:241 (350)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(11), rational(12), true), nthrootMod(rational(7), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (351)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(12), true), nthrootMod(rational(8), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (179)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (352)");
+  it("test_residue:241 (352)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(12), true), nthrootMod(rational(8), rational(3), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (180)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (353)");
+  it("test_residue:241 (353)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(12), true), nthrootMod(rational(8), rational(5), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (181)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (354)");
+  it("test_residue:241 (354)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(12), true), nthrootMod(rational(8), rational(7), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (182)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (355)");
+  it("test_residue:241 (355)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(12), true), nthrootMod(rational(8), rational(9), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (183)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (356)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (357)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (358)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (359)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (360)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (361)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (362)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (363)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (364)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (365)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (366)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (367)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (368)");
+  it("test_residue:241 (356)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(11), rational(12), true), nthrootMod(rational(8), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (357)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(12), true), nthrootMod(rational(9), rational(1), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (358)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(12), true), nthrootMod(rational(9), rational(2), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (359)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(3), rational(12), true), nthrootMod(rational(9), rational(3), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (360)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(4), rational(12), true), nthrootMod(rational(9), rational(4), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (361)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(12), true), nthrootMod(rational(9), rational(5), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (362)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(6), rational(12), true), nthrootMod(rational(9), rational(6), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (363)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(12), true), nthrootMod(rational(9), rational(7), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (364)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(8), rational(12), true), nthrootMod(rational(9), rational(8), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (365)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(9), rational(12), true), nthrootMod(rational(9), rational(9), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (366)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(10), rational(12), true), nthrootMod(rational(9), rational(10), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (367)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(11), rational(12), true), nthrootMod(rational(9), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (368)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(12), true), nthrootMod(rational(10), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (184)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(2), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (185)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(3), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (186)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (187)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(5), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (188)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (189)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(7), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (190)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (191)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(9), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (192)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(10), rational(12), true))).toBe('[]');
   });
   it("test_residue:239 (193)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(11), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (369)");
+  it("test_residue:241 (369)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(1), rational(12), true), nthrootMod(rational(11), rational(1), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (194)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(2), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (370)");
+  it("test_residue:241 (370)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(3), rational(12), true), nthrootMod(rational(11), rational(3), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (195)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(4), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (371)");
+  it("test_residue:241 (371)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(5), rational(12), true), nthrootMod(rational(11), rational(5), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (196)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (372)");
+  it("test_residue:241 (372)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(7), rational(12), true), nthrootMod(rational(11), rational(7), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (197)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(8), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (373)");
+  it("test_residue:241 (373)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(9), rational(12), true), nthrootMod(rational(11), rational(9), rational(12), false))).toBe(true);
+  });
   it("test_residue:239 (198)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(10), rational(12), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (374)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (375)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (376)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (377)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (378)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (379)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (380)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (381)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (382)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (383)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (384)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (385)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (386)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (387)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (388)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (389)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (390)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (391)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (392)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (393)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (394)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (395)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (396)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (397)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (398)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (399)");
+  it("test_residue:241 (374)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(11), rational(12), true), nthrootMod(rational(11), rational(11), rational(12), false))).toBe(true);
+  });
+  it("test_residue:241 (375)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(13), true), nthrootMod(rational(0), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (376)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(13), true), nthrootMod(rational(0), rational(2), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (377)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(13), true), nthrootMod(rational(0), rational(3), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (378)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(13), true), nthrootMod(rational(0), rational(4), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (379)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(13), true), nthrootMod(rational(0), rational(5), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (380)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(13), true), nthrootMod(rational(0), rational(6), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (381)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(13), true), nthrootMod(rational(0), rational(7), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (382)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(13), true), nthrootMod(rational(0), rational(8), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (383)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(13), true), nthrootMod(rational(0), rational(9), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (384)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(13), true), nthrootMod(rational(0), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (385)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(11), rational(13), true), nthrootMod(rational(0), rational(11), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (386)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(12), rational(13), true), nthrootMod(rational(0), rational(12), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (387)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(13), true), nthrootMod(rational(1), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (388)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(13), true), nthrootMod(rational(1), rational(2), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (389)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(13), true), nthrootMod(rational(1), rational(3), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (390)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(13), true), nthrootMod(rational(1), rational(4), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (391)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(13), true), nthrootMod(rational(1), rational(5), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (392)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(13), true), nthrootMod(rational(1), rational(6), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (393)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(13), true), nthrootMod(rational(1), rational(7), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (394)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(13), true), nthrootMod(rational(1), rational(8), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (395)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(13), true), nthrootMod(rational(1), rational(9), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (396)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(13), true), nthrootMod(rational(1), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (397)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(11), rational(13), true), nthrootMod(rational(1), rational(11), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (398)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(12), rational(13), true), nthrootMod(rational(1), rational(12), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (399)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(13), true), nthrootMod(rational(2), rational(1), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (199)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (200)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (201)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (400)");
+  it("test_residue:241 (400)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(13), true), nthrootMod(rational(2), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (202)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (401)");
+  it("test_residue:241 (401)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(13), true), nthrootMod(rational(2), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (203)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (204)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(9), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (205)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (402)");
+  it("test_residue:241 (402)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(11), rational(13), true), nthrootMod(rational(2), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (206)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (403)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (404)");
+  it("test_residue:241 (403)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(13), true), nthrootMod(rational(3), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (404)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(2), rational(13), true), nthrootMod(rational(3), rational(2), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (207)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(3), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (405)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (406)");
+  it("test_residue:241 (405)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(4), rational(13), true), nthrootMod(rational(3), rational(4), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (406)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(13), true), nthrootMod(rational(3), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (208)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (407)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (408)");
+  it("test_residue:241 (407)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(13), true), nthrootMod(rational(3), rational(7), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (408)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(8), rational(13), true), nthrootMod(rational(3), rational(8), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (209)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(9), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (409)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (410)");
+  it("test_residue:241 (409)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(10), rational(13), true), nthrootMod(rational(3), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (410)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(11), rational(13), true), nthrootMod(rational(3), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (210)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (411)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (412)");
+  it("test_residue:241 (411)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(13), true), nthrootMod(rational(4), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (412)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(13), true), nthrootMod(rational(4), rational(2), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (211)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (212)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (413)");
+  it("test_residue:241 (413)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(13), true), nthrootMod(rational(4), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (213)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (414)");
+  it("test_residue:241 (414)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(13), true), nthrootMod(rational(4), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (214)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(8), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (215)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(9), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (415)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (416)");
+  it("test_residue:241 (415)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(10), rational(13), true), nthrootMod(rational(4), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (416)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(11), rational(13), true), nthrootMod(rational(4), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (216)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (417)");
+  it("test_residue:241 (417)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(13), true), nthrootMod(rational(5), rational(1), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (217)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (418)");
+  it("test_residue:241 (418)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(13), true), nthrootMod(rational(5), rational(3), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (218)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (419)");
+  it("test_residue:241 (419)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(13), true), nthrootMod(rational(5), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (219)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (420)");
+  it("test_residue:241 (420)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(13), true), nthrootMod(rational(5), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (220)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (421)");
+  it("test_residue:241 (421)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(13), true), nthrootMod(rational(5), rational(9), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (221)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (422)");
+  it("test_residue:241 (422)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(11), rational(13), true), nthrootMod(rational(5), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (222)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (423)");
+  it("test_residue:241 (423)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(13), true), nthrootMod(rational(6), rational(1), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (223)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (224)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (225)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (424)");
+  it("test_residue:241 (424)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(5), rational(13), true), nthrootMod(rational(6), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (226)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (425)");
+  it("test_residue:241 (425)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(7), rational(13), true), nthrootMod(rational(6), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (227)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (228)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(9), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (229)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (426)");
+  it("test_residue:241 (426)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(11), rational(13), true), nthrootMod(rational(6), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (230)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (427)");
+  it("test_residue:241 (427)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(13), true), nthrootMod(rational(7), rational(1), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (231)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (232)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(3), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (233)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (428)");
+  it("test_residue:241 (428)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(13), true), nthrootMod(rational(7), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (234)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (429)");
+  it("test_residue:241 (429)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(13), true), nthrootMod(rational(7), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (235)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (236)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(9), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (237)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(10), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (430)");
+  it("test_residue:241 (430)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(11), rational(13), true), nthrootMod(rational(7), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (238)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (431)");
+  it("test_residue:241 (431)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(13), true), nthrootMod(rational(8), rational(1), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (239)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (432)");
+  it("test_residue:241 (432)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(13), true), nthrootMod(rational(8), rational(3), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (240)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (433)");
+  it("test_residue:241 (433)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(13), true), nthrootMod(rational(8), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (241)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (434)");
+  it("test_residue:241 (434)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(13), true), nthrootMod(rational(8), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (242)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (435)");
+  it("test_residue:241 (435)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(13), true), nthrootMod(rational(8), rational(9), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (243)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (436)");
+  it("test_residue:241 (436)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(11), rational(13), true), nthrootMod(rational(8), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (244)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (437)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (438)");
+  it("test_residue:241 (437)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(13), true), nthrootMod(rational(9), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (438)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(13), true), nthrootMod(rational(9), rational(2), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (245)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(3), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (439)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (440)");
+  it("test_residue:241 (439)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(4), rational(13), true), nthrootMod(rational(9), rational(4), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (440)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(13), true), nthrootMod(rational(9), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (246)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (441)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (442)");
+  it("test_residue:241 (441)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(13), true), nthrootMod(rational(9), rational(7), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (442)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(8), rational(13), true), nthrootMod(rational(9), rational(8), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (247)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(9), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (443)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (444)");
+  it("test_residue:241 (443)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(10), rational(13), true), nthrootMod(rational(9), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (444)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(11), rational(13), true), nthrootMod(rational(9), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (248)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (445)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (446)");
+  it("test_residue:241 (445)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(13), true), nthrootMod(rational(10), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (446)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(2), rational(13), true), nthrootMod(rational(10), rational(2), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (249)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(3), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (250)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (447)");
+  it("test_residue:241 (447)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(5), rational(13), true), nthrootMod(rational(10), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (251)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (448)");
+  it("test_residue:241 (448)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(7), rational(13), true), nthrootMod(rational(10), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (252)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (253)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(9), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (449)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (450)");
+  it("test_residue:241 (449)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(10), rational(13), true), nthrootMod(rational(10), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (450)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(11), rational(13), true), nthrootMod(rational(10), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (254)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (451)");
+  it("test_residue:241 (451)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(1), rational(13), true), nthrootMod(rational(11), rational(1), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (255)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(2), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (256)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(3), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (257)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (452)");
+  it("test_residue:241 (452)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(5), rational(13), true), nthrootMod(rational(11), rational(5), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (258)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (453)");
+  it("test_residue:241 (453)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(7), rational(13), true), nthrootMod(rational(11), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (259)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(8), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (260)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(9), rational(13), true))).toBe('[]');
   });
   it("test_residue:239 (261)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(10), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (454)");
+  it("test_residue:241 (454)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(11), rational(13), true), nthrootMod(rational(11), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (262)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (455)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (456)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (457)");
+  it("test_residue:241 (455)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(1), rational(13), true), nthrootMod(rational(12), rational(1), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (456)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(2), rational(13), true), nthrootMod(rational(12), rational(2), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (457)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(3), rational(13), true), nthrootMod(rational(12), rational(3), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (263)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (458)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (459)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (460)");
+  it("test_residue:241 (458)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(5), rational(13), true), nthrootMod(rational(12), rational(5), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (459)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(6), rational(13), true), nthrootMod(rational(12), rational(6), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (460)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(7), rational(13), true), nthrootMod(rational(12), rational(7), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (264)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (461)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (462)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (463)");
+  it("test_residue:241 (461)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(9), rational(13), true), nthrootMod(rational(12), rational(9), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (462)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(10), rational(13), true), nthrootMod(rational(12), rational(10), rational(13), false))).toBe(true);
+  });
+  it("test_residue:241 (463)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(11), rational(13), true), nthrootMod(rational(12), rational(11), rational(13), false))).toBe(true);
+  });
   it("test_residue:239 (265)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(13), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (464)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (465)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (466)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (467)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (468)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (469)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (470)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (471)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (472)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (473)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (474)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (475)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (476)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (477)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (478)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (479)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (480)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (481)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (482)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (483)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (484)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (485)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (486)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (487)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (488)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (489)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (490)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (491)");
+  it("test_residue:241 (464)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(14), true), nthrootMod(rational(0), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (465)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(14), true), nthrootMod(rational(0), rational(2), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (466)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(14), true), nthrootMod(rational(0), rational(3), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (467)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(14), true), nthrootMod(rational(0), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (468)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(14), true), nthrootMod(rational(0), rational(5), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (469)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(14), true), nthrootMod(rational(0), rational(6), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (470)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(14), true), nthrootMod(rational(0), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (471)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(14), true), nthrootMod(rational(0), rational(8), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (472)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(14), true), nthrootMod(rational(0), rational(9), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (473)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(14), true), nthrootMod(rational(0), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (474)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(11), rational(14), true), nthrootMod(rational(0), rational(11), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (475)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(12), rational(14), true), nthrootMod(rational(0), rational(12), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (476)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(13), rational(14), true), nthrootMod(rational(0), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (477)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(14), true), nthrootMod(rational(1), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (478)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(14), true), nthrootMod(rational(1), rational(2), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (479)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(14), true), nthrootMod(rational(1), rational(3), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (480)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(14), true), nthrootMod(rational(1), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (481)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(14), true), nthrootMod(rational(1), rational(5), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (482)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(14), true), nthrootMod(rational(1), rational(6), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (483)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(14), true), nthrootMod(rational(1), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (484)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(14), true), nthrootMod(rational(1), rational(8), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (485)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(14), true), nthrootMod(rational(1), rational(9), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (486)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(14), true), nthrootMod(rational(1), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (487)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(11), rational(14), true), nthrootMod(rational(1), rational(11), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (488)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(12), rational(14), true), nthrootMod(rational(1), rational(12), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (489)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(13), rational(14), true), nthrootMod(rational(1), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (490)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(14), true), nthrootMod(rational(2), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (491)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(2), rational(14), true), nthrootMod(rational(2), rational(2), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (266)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (492)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (493)");
+  it("test_residue:241 (492)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(4), rational(14), true), nthrootMod(rational(2), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (493)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(14), true), nthrootMod(rational(2), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (267)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (494)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (495)");
+  it("test_residue:241 (494)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(14), true), nthrootMod(rational(2), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (495)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(8), rational(14), true), nthrootMod(rational(2), rational(8), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (268)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(9), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (496)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (497)");
+  it("test_residue:241 (496)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(10), rational(14), true), nthrootMod(rational(2), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (497)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(11), rational(14), true), nthrootMod(rational(2), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (269)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (498)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (499)");
+  it("test_residue:241 (498)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(13), rational(14), true), nthrootMod(rational(2), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (499)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(14), true), nthrootMod(rational(3), rational(1), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (270)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (271)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(3), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (272)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (500)");
+  it("test_residue:241 (500)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(14), true), nthrootMod(rational(3), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (273)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (501)");
+  it("test_residue:241 (501)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(14), true), nthrootMod(rational(3), rational(7), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (274)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (275)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(9), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (276)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (502)");
+  it("test_residue:241 (502)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(11), rational(14), true), nthrootMod(rational(3), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (277)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (503)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (504)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (505)");
+  it("test_residue:241 (503)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(13), rational(14), true), nthrootMod(rational(3), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (504)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(14), true), nthrootMod(rational(4), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (505)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(14), true), nthrootMod(rational(4), rational(2), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (278)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (506)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (507)");
+  it("test_residue:241 (506)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(14), true), nthrootMod(rational(4), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (507)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(14), true), nthrootMod(rational(4), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (279)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (508)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (509)");
+  it("test_residue:241 (508)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(14), true), nthrootMod(rational(4), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (509)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(8), rational(14), true), nthrootMod(rational(4), rational(8), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (280)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(9), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (510)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (511)");
+  it("test_residue:241 (510)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(10), rational(14), true), nthrootMod(rational(4), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (511)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(11), rational(14), true), nthrootMod(rational(4), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (281)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (512)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (513)");
+  it("test_residue:241 (512)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(13), rational(14), true), nthrootMod(rational(4), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (513)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(14), true), nthrootMod(rational(5), rational(1), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (282)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (283)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(3), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (284)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (514)");
+  it("test_residue:241 (514)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(14), true), nthrootMod(rational(5), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (285)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (515)");
+  it("test_residue:241 (515)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(14), true), nthrootMod(rational(5), rational(7), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (286)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (287)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(9), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (288)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (516)");
+  it("test_residue:241 (516)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(11), rational(14), true), nthrootMod(rational(5), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (289)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (517)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (518)");
+  it("test_residue:241 (517)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(13), rational(14), true), nthrootMod(rational(5), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (518)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(14), true), nthrootMod(rational(6), rational(1), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (290)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (519)");
+  it("test_residue:241 (519)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(3), rational(14), true), nthrootMod(rational(6), rational(3), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (291)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (520)");
+  it("test_residue:241 (520)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(5), rational(14), true), nthrootMod(rational(6), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (292)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (521)");
+  it("test_residue:241 (521)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(7), rational(14), true), nthrootMod(rational(6), rational(7), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (293)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (522)");
+  it("test_residue:241 (522)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(9), rational(14), true), nthrootMod(rational(6), rational(9), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (294)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (523)");
+  it("test_residue:241 (523)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(11), rational(14), true), nthrootMod(rational(6), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (295)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (524)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (525)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (526)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (527)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (528)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (529)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (530)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (531)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (532)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (533)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (534)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (535)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (536)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (537)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (538)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (539)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (540)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (541)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (542)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (543)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (544)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (545)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (546)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (547)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (548)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (549)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (550)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (551)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (552)");
+  it("test_residue:241 (524)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(13), rational(14), true), nthrootMod(rational(6), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (525)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(14), true), nthrootMod(rational(7), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (526)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(2), rational(14), true), nthrootMod(rational(7), rational(2), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (527)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(14), true), nthrootMod(rational(7), rational(3), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (528)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(4), rational(14), true), nthrootMod(rational(7), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (529)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(14), true), nthrootMod(rational(7), rational(5), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (530)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(6), rational(14), true), nthrootMod(rational(7), rational(6), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (531)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(14), true), nthrootMod(rational(7), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (532)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(8), rational(14), true), nthrootMod(rational(7), rational(8), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (533)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(14), true), nthrootMod(rational(7), rational(9), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (534)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(10), rational(14), true), nthrootMod(rational(7), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (535)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(11), rational(14), true), nthrootMod(rational(7), rational(11), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (536)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(12), rational(14), true), nthrootMod(rational(7), rational(12), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (537)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(13), rational(14), true), nthrootMod(rational(7), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (538)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(14), true), nthrootMod(rational(8), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (539)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(2), rational(14), true), nthrootMod(rational(8), rational(2), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (540)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(14), true), nthrootMod(rational(8), rational(3), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (541)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(4), rational(14), true), nthrootMod(rational(8), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (542)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(14), true), nthrootMod(rational(8), rational(5), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (543)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(6), rational(14), true), nthrootMod(rational(8), rational(6), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (544)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(14), true), nthrootMod(rational(8), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (545)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(8), rational(14), true), nthrootMod(rational(8), rational(8), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (546)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(14), true), nthrootMod(rational(8), rational(9), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (547)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(10), rational(14), true), nthrootMod(rational(8), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (548)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(11), rational(14), true), nthrootMod(rational(8), rational(11), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (549)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(12), rational(14), true), nthrootMod(rational(8), rational(12), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (550)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(13), rational(14), true), nthrootMod(rational(8), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (551)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(14), true), nthrootMod(rational(9), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (552)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(14), true), nthrootMod(rational(9), rational(2), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (296)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(3), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (553)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (554)");
+  it("test_residue:241 (553)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(4), rational(14), true), nthrootMod(rational(9), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (554)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(14), true), nthrootMod(rational(9), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (297)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (555)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (556)");
+  it("test_residue:241 (555)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(14), true), nthrootMod(rational(9), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (556)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(8), rational(14), true), nthrootMod(rational(9), rational(8), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (298)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(9), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (557)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (558)");
+  it("test_residue:241 (557)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(10), rational(14), true), nthrootMod(rational(9), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (558)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(11), rational(14), true), nthrootMod(rational(9), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (299)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (559)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (560)");
+  it("test_residue:241 (559)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(13), rational(14), true), nthrootMod(rational(9), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (560)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(14), true), nthrootMod(rational(10), rational(1), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (300)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(2), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (301)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(3), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (302)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (561)");
+  it("test_residue:241 (561)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(5), rational(14), true), nthrootMod(rational(10), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (303)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (562)");
+  it("test_residue:241 (562)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(7), rational(14), true), nthrootMod(rational(10), rational(7), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (304)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (305)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(9), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (306)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(10), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (563)");
+  it("test_residue:241 (563)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(11), rational(14), true), nthrootMod(rational(10), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (307)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (564)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (565)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (566)");
+  it("test_residue:241 (564)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(13), rational(14), true), nthrootMod(rational(10), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (565)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(1), rational(14), true), nthrootMod(rational(11), rational(1), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (566)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(2), rational(14), true), nthrootMod(rational(11), rational(2), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (308)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(3), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (567)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (568)");
+  it("test_residue:241 (567)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(4), rational(14), true), nthrootMod(rational(11), rational(4), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (568)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(5), rational(14), true), nthrootMod(rational(11), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (309)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (569)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (570)");
+  it("test_residue:241 (569)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(7), rational(14), true), nthrootMod(rational(11), rational(7), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (570)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(8), rational(14), true), nthrootMod(rational(11), rational(8), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (310)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(9), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (571)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (572)");
+  it("test_residue:241 (571)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(10), rational(14), true), nthrootMod(rational(11), rational(10), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (572)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(11), rational(14), true), nthrootMod(rational(11), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (311)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (573)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (574)");
+  it("test_residue:241 (573)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(13), rational(14), true), nthrootMod(rational(11), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (574)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(1), rational(14), true), nthrootMod(rational(12), rational(1), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (312)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(2), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (313)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(3), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (314)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (575)");
+  it("test_residue:241 (575)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(5), rational(14), true), nthrootMod(rational(12), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (315)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (576)");
+  it("test_residue:241 (576)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(7), rational(14), true), nthrootMod(rational(12), rational(7), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (316)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (317)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(9), rational(14), true))).toBe('[]');
   });
   it("test_residue:239 (318)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(10), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (577)");
+  it("test_residue:241 (577)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(11), rational(14), true), nthrootMod(rational(12), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (319)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (578)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (579)");
+  it("test_residue:241 (578)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(13), rational(14), true), nthrootMod(rational(12), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (579)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(1), rational(14), true), nthrootMod(rational(13), rational(1), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (320)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(2), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (580)");
+  it("test_residue:241 (580)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(3), rational(14), true), nthrootMod(rational(13), rational(3), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (321)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(4), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (581)");
+  it("test_residue:241 (581)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(5), rational(14), true), nthrootMod(rational(13), rational(5), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (322)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(6), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (582)");
+  it("test_residue:241 (582)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(7), rational(14), true), nthrootMod(rational(13), rational(7), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (323)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(8), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (583)");
+  it("test_residue:241 (583)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(9), rational(14), true), nthrootMod(rational(13), rational(9), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (324)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(10), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (584)");
+  it("test_residue:241 (584)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(11), rational(14), true), nthrootMod(rational(13), rational(11), rational(14), false))).toBe(true);
+  });
   it("test_residue:239 (325)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(12), rational(14), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (585)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (586)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (587)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (588)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (589)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (590)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (591)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (592)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (593)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (594)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (595)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (596)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (597)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (598)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (599)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (600)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (601)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (602)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (603)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (604)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (605)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (606)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (607)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (608)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (609)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (610)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (611)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (612)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (613)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (614)");
+  it("test_residue:241 (585)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(13), rational(14), true), nthrootMod(rational(13), rational(13), rational(14), false))).toBe(true);
+  });
+  it("test_residue:241 (586)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(15), true), nthrootMod(rational(0), rational(1), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (587)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(15), true), nthrootMod(rational(0), rational(2), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (588)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(15), true), nthrootMod(rational(0), rational(3), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (589)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(15), true), nthrootMod(rational(0), rational(4), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (590)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(15), true), nthrootMod(rational(0), rational(5), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (591)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(15), true), nthrootMod(rational(0), rational(6), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (592)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(15), true), nthrootMod(rational(0), rational(7), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (593)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(15), true), nthrootMod(rational(0), rational(8), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (594)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(15), true), nthrootMod(rational(0), rational(9), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (595)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(15), true), nthrootMod(rational(0), rational(10), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (596)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(11), rational(15), true), nthrootMod(rational(0), rational(11), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (597)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(12), rational(15), true), nthrootMod(rational(0), rational(12), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (598)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(13), rational(15), true), nthrootMod(rational(0), rational(13), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (599)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(14), rational(15), true), nthrootMod(rational(0), rational(14), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (600)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(15), true), nthrootMod(rational(1), rational(1), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (601)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(15), true), nthrootMod(rational(1), rational(2), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (602)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(15), true), nthrootMod(rational(1), rational(3), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (603)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(15), true), nthrootMod(rational(1), rational(4), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (604)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(15), true), nthrootMod(rational(1), rational(5), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (605)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(15), true), nthrootMod(rational(1), rational(6), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (606)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(15), true), nthrootMod(rational(1), rational(7), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (607)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(15), true), nthrootMod(rational(1), rational(8), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (608)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(15), true), nthrootMod(rational(1), rational(9), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (609)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(15), true), nthrootMod(rational(1), rational(10), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (610)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(11), rational(15), true), nthrootMod(rational(1), rational(11), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (611)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(12), rational(15), true), nthrootMod(rational(1), rational(12), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (612)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(13), rational(15), true), nthrootMod(rational(1), rational(13), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (613)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(14), rational(15), true), nthrootMod(rational(1), rational(14), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (614)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(15), true), nthrootMod(rational(2), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (326)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (615)");
+  it("test_residue:241 (615)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(3), rational(15), true), nthrootMod(rational(2), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (327)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (616)");
+  it("test_residue:241 (616)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(15), true), nthrootMod(rational(2), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (328)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (617)");
+  it("test_residue:241 (617)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(15), true), nthrootMod(rational(2), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (329)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (618)");
+  it("test_residue:241 (618)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(9), rational(15), true), nthrootMod(rational(2), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (330)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (619)");
+  it("test_residue:241 (619)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(11), rational(15), true), nthrootMod(rational(2), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (331)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (620)");
+  it("test_residue:241 (620)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(13), rational(15), true), nthrootMod(rational(2), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (332)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (621)");
+  it("test_residue:241 (621)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(15), true), nthrootMod(rational(3), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (333)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (622)");
+  it("test_residue:241 (622)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(15), true), nthrootMod(rational(3), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (334)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (623)");
+  it("test_residue:241 (623)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(15), true), nthrootMod(rational(3), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (335)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (624)");
+  it("test_residue:241 (624)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(15), true), nthrootMod(rational(3), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (336)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (625)");
+  it("test_residue:241 (625)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(9), rational(15), true), nthrootMod(rational(3), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (337)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (626)");
+  it("test_residue:241 (626)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(11), rational(15), true), nthrootMod(rational(3), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (338)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (627)");
+  it("test_residue:241 (627)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(13), rational(15), true), nthrootMod(rational(3), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (339)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (628)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (629)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (630)");
+  it("test_residue:241 (628)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(15), true), nthrootMod(rational(4), rational(1), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (629)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(15), true), nthrootMod(rational(4), rational(2), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (630)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(15), true), nthrootMod(rational(4), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (340)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (631)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (632)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (633)");
+  it("test_residue:241 (631)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(15), true), nthrootMod(rational(4), rational(5), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (632)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(6), rational(15), true), nthrootMod(rational(4), rational(6), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (633)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(15), true), nthrootMod(rational(4), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (341)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (634)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (635)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (636)");
+  it("test_residue:241 (634)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(9), rational(15), true), nthrootMod(rational(4), rational(9), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (635)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(10), rational(15), true), nthrootMod(rational(4), rational(10), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (636)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(11), rational(15), true), nthrootMod(rational(4), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (342)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (637)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (638)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (639)");
+  it("test_residue:241 (637)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(13), rational(15), true), nthrootMod(rational(4), rational(13), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (638)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(14), rational(15), true), nthrootMod(rational(4), rational(14), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (639)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(15), true), nthrootMod(rational(5), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (343)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (640)");
+  it("test_residue:241 (640)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(15), true), nthrootMod(rational(5), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (344)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (641)");
+  it("test_residue:241 (641)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(15), true), nthrootMod(rational(5), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (345)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (642)");
+  it("test_residue:241 (642)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(15), true), nthrootMod(rational(5), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (346)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (643)");
+  it("test_residue:241 (643)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(15), true), nthrootMod(rational(5), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (347)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (644)");
+  it("test_residue:241 (644)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(11), rational(15), true), nthrootMod(rational(5), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (348)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (645)");
+  it("test_residue:241 (645)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(13), rational(15), true), nthrootMod(rational(5), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (349)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (646)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (647)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (648)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (649)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (650)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (651)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (652)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (653)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (654)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (655)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (656)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (657)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (658)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (659)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (660)");
+  it("test_residue:241 (646)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(15), true), nthrootMod(rational(6), rational(1), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (647)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(2), rational(15), true), nthrootMod(rational(6), rational(2), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (648)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(3), rational(15), true), nthrootMod(rational(6), rational(3), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (649)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(4), rational(15), true), nthrootMod(rational(6), rational(4), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (650)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(5), rational(15), true), nthrootMod(rational(6), rational(5), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (651)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(6), rational(15), true), nthrootMod(rational(6), rational(6), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (652)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(7), rational(15), true), nthrootMod(rational(6), rational(7), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (653)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(8), rational(15), true), nthrootMod(rational(6), rational(8), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (654)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(9), rational(15), true), nthrootMod(rational(6), rational(9), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (655)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(10), rational(15), true), nthrootMod(rational(6), rational(10), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (656)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(11), rational(15), true), nthrootMod(rational(6), rational(11), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (657)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(12), rational(15), true), nthrootMod(rational(6), rational(12), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (658)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(13), rational(15), true), nthrootMod(rational(6), rational(13), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (659)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(14), rational(15), true), nthrootMod(rational(6), rational(14), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (660)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(15), true), nthrootMod(rational(7), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (350)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (661)");
+  it("test_residue:241 (661)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(15), true), nthrootMod(rational(7), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (351)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (662)");
+  it("test_residue:241 (662)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(15), true), nthrootMod(rational(7), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (352)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (663)");
+  it("test_residue:241 (663)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(15), true), nthrootMod(rational(7), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (353)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (664)");
+  it("test_residue:241 (664)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(15), true), nthrootMod(rational(7), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (354)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (665)");
+  it("test_residue:241 (665)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(11), rational(15), true), nthrootMod(rational(7), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (355)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (666)");
+  it("test_residue:241 (666)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(13), rational(15), true), nthrootMod(rational(7), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (356)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (667)");
+  it("test_residue:241 (667)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(15), true), nthrootMod(rational(8), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (357)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (668)");
+  it("test_residue:241 (668)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(15), true), nthrootMod(rational(8), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (358)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (669)");
+  it("test_residue:241 (669)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(15), true), nthrootMod(rational(8), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (359)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (670)");
+  it("test_residue:241 (670)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(15), true), nthrootMod(rational(8), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (360)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (671)");
+  it("test_residue:241 (671)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(15), true), nthrootMod(rational(8), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (361)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (672)");
+  it("test_residue:241 (672)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(11), rational(15), true), nthrootMod(rational(8), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (362)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (673)");
+  it("test_residue:241 (673)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(13), rational(15), true), nthrootMod(rational(8), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (363)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (674)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (675)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (676)");
+  it("test_residue:241 (674)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(15), true), nthrootMod(rational(9), rational(1), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (675)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(15), true), nthrootMod(rational(9), rational(2), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (676)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(3), rational(15), true), nthrootMod(rational(9), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (364)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (677)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (678)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (679)");
+  it("test_residue:241 (677)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(15), true), nthrootMod(rational(9), rational(5), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (678)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(6), rational(15), true), nthrootMod(rational(9), rational(6), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (679)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(15), true), nthrootMod(rational(9), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (365)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (680)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (681)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (682)");
+  it("test_residue:241 (680)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(9), rational(15), true), nthrootMod(rational(9), rational(9), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (681)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(10), rational(15), true), nthrootMod(rational(9), rational(10), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (682)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(11), rational(15), true), nthrootMod(rational(9), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (366)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (683)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (684)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (685)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (686)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (687)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (688)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (689)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (690)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (691)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (692)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (693)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (694)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (695)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (696)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (697)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (698)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (699)");
+  it("test_residue:241 (683)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(13), rational(15), true), nthrootMod(rational(9), rational(13), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (684)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(14), rational(15), true), nthrootMod(rational(9), rational(14), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (685)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(15), true), nthrootMod(rational(10), rational(1), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (686)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(2), rational(15), true), nthrootMod(rational(10), rational(2), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (687)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(3), rational(15), true), nthrootMod(rational(10), rational(3), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (688)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(4), rational(15), true), nthrootMod(rational(10), rational(4), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (689)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(5), rational(15), true), nthrootMod(rational(10), rational(5), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (690)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(6), rational(15), true), nthrootMod(rational(10), rational(6), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (691)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(7), rational(15), true), nthrootMod(rational(10), rational(7), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (692)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(8), rational(15), true), nthrootMod(rational(10), rational(8), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (693)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(9), rational(15), true), nthrootMod(rational(10), rational(9), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (694)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(10), rational(15), true), nthrootMod(rational(10), rational(10), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (695)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(11), rational(15), true), nthrootMod(rational(10), rational(11), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (696)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(12), rational(15), true), nthrootMod(rational(10), rational(12), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (697)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(13), rational(15), true), nthrootMod(rational(10), rational(13), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (698)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(14), rational(15), true), nthrootMod(rational(10), rational(14), rational(15), false))).toBe(true);
+  });
+  it("test_residue:241 (699)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(1), rational(15), true), nthrootMod(rational(11), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (367)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (700)");
+  it("test_residue:241 (700)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(3), rational(15), true), nthrootMod(rational(11), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (368)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (701)");
+  it("test_residue:241 (701)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(5), rational(15), true), nthrootMod(rational(11), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (369)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (702)");
+  it("test_residue:241 (702)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(7), rational(15), true), nthrootMod(rational(11), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (370)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (703)");
+  it("test_residue:241 (703)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(9), rational(15), true), nthrootMod(rational(11), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (371)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (704)");
+  it("test_residue:241 (704)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(11), rational(15), true), nthrootMod(rational(11), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (372)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (705)");
+  it("test_residue:241 (705)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(13), rational(15), true), nthrootMod(rational(11), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (373)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (706)");
+  it("test_residue:241 (706)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(1), rational(15), true), nthrootMod(rational(12), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (374)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (707)");
+  it("test_residue:241 (707)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(3), rational(15), true), nthrootMod(rational(12), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (375)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (708)");
+  it("test_residue:241 (708)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(5), rational(15), true), nthrootMod(rational(12), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (376)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (709)");
+  it("test_residue:241 (709)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(7), rational(15), true), nthrootMod(rational(12), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (377)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (710)");
+  it("test_residue:241 (710)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(9), rational(15), true), nthrootMod(rational(12), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (378)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (711)");
+  it("test_residue:241 (711)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(11), rational(15), true), nthrootMod(rational(12), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (379)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (712)");
+  it("test_residue:241 (712)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(13), rational(15), true), nthrootMod(rational(12), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (380)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (713)");
+  it("test_residue:241 (713)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(1), rational(15), true), nthrootMod(rational(13), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (381)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (714)");
+  it("test_residue:241 (714)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(3), rational(15), true), nthrootMod(rational(13), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (382)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (715)");
+  it("test_residue:241 (715)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(5), rational(15), true), nthrootMod(rational(13), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (383)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (716)");
+  it("test_residue:241 (716)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(7), rational(15), true), nthrootMod(rational(13), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (384)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (717)");
+  it("test_residue:241 (717)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(9), rational(15), true), nthrootMod(rational(13), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (385)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (718)");
+  it("test_residue:241 (718)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(11), rational(15), true), nthrootMod(rational(13), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (386)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (719)");
+  it("test_residue:241 (719)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(13), rational(15), true), nthrootMod(rational(13), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (387)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (720)");
+  it("test_residue:241 (720)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(1), rational(15), true), nthrootMod(rational(14), rational(1), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (388)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(2), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (721)");
+  it("test_residue:241 (721)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(3), rational(15), true), nthrootMod(rational(14), rational(3), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (389)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(4), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (722)");
+  it("test_residue:241 (722)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(5), rational(15), true), nthrootMod(rational(14), rational(5), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (390)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(6), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (723)");
+  it("test_residue:241 (723)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(7), rational(15), true), nthrootMod(rational(14), rational(7), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (391)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(8), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (724)");
+  it("test_residue:241 (724)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(9), rational(15), true), nthrootMod(rational(14), rational(9), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (392)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(10), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (725)");
+  it("test_residue:241 (725)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(11), rational(15), true), nthrootMod(rational(14), rational(11), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (393)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(12), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (726)");
+  it("test_residue:241 (726)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(13), rational(15), true), nthrootMod(rational(14), rational(13), rational(15), false))).toBe(true);
+  });
   it("test_residue:239 (394)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(14), rational(15), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (727)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (728)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (729)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (730)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (731)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (732)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (733)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (734)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (735)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (736)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (737)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (738)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (739)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (740)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (741)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (742)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (743)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (744)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (745)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (746)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (747)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (748)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (749)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (750)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (751)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (752)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (753)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (754)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (755)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (756)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (757)");
+  it("test_residue:241 (727)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(16), true), nthrootMod(rational(0), rational(1), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (728)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(16), true), nthrootMod(rational(0), rational(2), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (729)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(16), true), nthrootMod(rational(0), rational(3), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (730)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(16), true), nthrootMod(rational(0), rational(4), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (731)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(16), true), nthrootMod(rational(0), rational(5), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (732)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(16), true), nthrootMod(rational(0), rational(6), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (733)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(16), true), nthrootMod(rational(0), rational(7), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (734)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(16), true), nthrootMod(rational(0), rational(8), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (735)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(16), true), nthrootMod(rational(0), rational(9), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (736)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(16), true), nthrootMod(rational(0), rational(10), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (737)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(11), rational(16), true), nthrootMod(rational(0), rational(11), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (738)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(12), rational(16), true), nthrootMod(rational(0), rational(12), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (739)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(13), rational(16), true), nthrootMod(rational(0), rational(13), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (740)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(14), rational(16), true), nthrootMod(rational(0), rational(14), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (741)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(15), rational(16), true), nthrootMod(rational(0), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (742)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(16), true), nthrootMod(rational(1), rational(1), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (743)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(16), true), nthrootMod(rational(1), rational(2), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (744)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(16), true), nthrootMod(rational(1), rational(3), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (745)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(16), true), nthrootMod(rational(1), rational(4), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (746)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(16), true), nthrootMod(rational(1), rational(5), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (747)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(16), true), nthrootMod(rational(1), rational(6), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (748)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(16), true), nthrootMod(rational(1), rational(7), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (749)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(16), true), nthrootMod(rational(1), rational(8), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (750)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(16), true), nthrootMod(rational(1), rational(9), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (751)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(16), true), nthrootMod(rational(1), rational(10), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (752)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(11), rational(16), true), nthrootMod(rational(1), rational(11), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (753)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(12), rational(16), true), nthrootMod(rational(1), rational(12), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (754)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(13), rational(16), true), nthrootMod(rational(1), rational(13), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (755)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(14), rational(16), true), nthrootMod(rational(1), rational(14), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (756)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(15), rational(16), true), nthrootMod(rational(1), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (757)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(16), true), nthrootMod(rational(2), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (395)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (396)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (397)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (398)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (399)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (400)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (401)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (402)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (403)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (404)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (405)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (406)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (407)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (408)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (758)");
+  it("test_residue:241 (758)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(16), true), nthrootMod(rational(3), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (409)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (759)");
+  it("test_residue:241 (759)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(16), true), nthrootMod(rational(3), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (410)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (760)");
+  it("test_residue:241 (760)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(16), true), nthrootMod(rational(3), rational(5), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (411)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (761)");
+  it("test_residue:241 (761)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(16), true), nthrootMod(rational(3), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (412)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (762)");
+  it("test_residue:241 (762)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(9), rational(16), true), nthrootMod(rational(3), rational(9), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (413)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (763)");
+  it("test_residue:241 (763)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(11), rational(16), true), nthrootMod(rational(3), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (414)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (764)");
+  it("test_residue:241 (764)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(13), rational(16), true), nthrootMod(rational(3), rational(13), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (415)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(14), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (765)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (766)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (767)");
+  it("test_residue:241 (765)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(15), rational(16), true), nthrootMod(rational(3), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (766)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(16), true), nthrootMod(rational(4), rational(1), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (767)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(16), true), nthrootMod(rational(4), rational(2), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (416)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (417)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (418)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (419)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (420)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (421)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (422)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (423)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (424)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (425)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (426)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (427)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (428)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (768)");
+  it("test_residue:241 (768)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(16), true), nthrootMod(rational(5), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (429)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (769)");
+  it("test_residue:241 (769)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(16), true), nthrootMod(rational(5), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (430)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (770)");
+  it("test_residue:241 (770)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(16), true), nthrootMod(rational(5), rational(5), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (431)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (771)");
+  it("test_residue:241 (771)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(16), true), nthrootMod(rational(5), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (432)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (772)");
+  it("test_residue:241 (772)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(16), true), nthrootMod(rational(5), rational(9), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (433)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (773)");
+  it("test_residue:241 (773)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(11), rational(16), true), nthrootMod(rational(5), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (434)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (774)");
+  it("test_residue:241 (774)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(13), rational(16), true), nthrootMod(rational(5), rational(13), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (435)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(14), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (775)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (776)");
+  it("test_residue:241 (775)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(15), rational(16), true), nthrootMod(rational(5), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (776)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(16), true), nthrootMod(rational(6), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (436)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (437)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (438)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (439)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (440)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (441)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (442)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (443)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (444)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (445)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (446)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (447)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (448)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (449)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (777)");
+  it("test_residue:241 (777)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(16), true), nthrootMod(rational(7), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (450)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (778)");
+  it("test_residue:241 (778)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(16), true), nthrootMod(rational(7), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (451)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (779)");
+  it("test_residue:241 (779)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(16), true), nthrootMod(rational(7), rational(5), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (452)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (780)");
+  it("test_residue:241 (780)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(16), true), nthrootMod(rational(7), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (453)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (781)");
+  it("test_residue:241 (781)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(16), true), nthrootMod(rational(7), rational(9), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (454)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(10), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (782)");
+  it("test_residue:241 (782)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(11), rational(16), true), nthrootMod(rational(7), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (455)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (783)");
+  it("test_residue:241 (783)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(13), rational(16), true), nthrootMod(rational(7), rational(13), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (456)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(14), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (784)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (785)");
+  it("test_residue:241 (784)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(15), rational(16), true), nthrootMod(rational(7), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (785)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(16), true), nthrootMod(rational(8), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (457)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (786)");
+  it("test_residue:241 (786)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(16), true), nthrootMod(rational(8), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (458)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (459)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (460)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (461)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (462)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (463)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (464)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (465)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (466)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (467)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (468)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (469)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (787)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (788)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (789)");
+  it("test_residue:241 (787)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(16), true), nthrootMod(rational(9), rational(1), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (788)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(16), true), nthrootMod(rational(9), rational(2), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (789)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(3), rational(16), true), nthrootMod(rational(9), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (470)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (790)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (791)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (792)");
+  it("test_residue:241 (790)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(16), true), nthrootMod(rational(9), rational(5), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (791)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(6), rational(16), true), nthrootMod(rational(9), rational(6), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (792)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(16), true), nthrootMod(rational(9), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (471)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (793)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (794)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (795)");
+  it("test_residue:241 (793)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(9), rational(16), true), nthrootMod(rational(9), rational(9), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (794)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(10), rational(16), true), nthrootMod(rational(9), rational(10), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (795)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(11), rational(16), true), nthrootMod(rational(9), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (472)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (796)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (797)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (798)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (799)");
+  it("test_residue:241 (796)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(13), rational(16), true), nthrootMod(rational(9), rational(13), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (797)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(14), rational(16), true), nthrootMod(rational(9), rational(14), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (798)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(15), rational(16), true), nthrootMod(rational(9), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (799)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(16), true), nthrootMod(rational(10), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (473)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(2), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (474)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(3), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (475)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (476)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (477)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (478)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (479)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (480)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (481)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (482)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (483)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (484)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (485)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (486)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (800)");
+  it("test_residue:241 (800)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(1), rational(16), true), nthrootMod(rational(11), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (487)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (801)");
+  it("test_residue:241 (801)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(3), rational(16), true), nthrootMod(rational(11), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (488)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (802)");
+  it("test_residue:241 (802)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(5), rational(16), true), nthrootMod(rational(11), rational(5), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (489)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (803)");
+  it("test_residue:241 (803)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(7), rational(16), true), nthrootMod(rational(11), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (490)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (804)");
+  it("test_residue:241 (804)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(9), rational(16), true), nthrootMod(rational(11), rational(9), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (491)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(10), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (805)");
+  it("test_residue:241 (805)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(11), rational(16), true), nthrootMod(rational(11), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (492)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (806)");
+  it("test_residue:241 (806)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(13), rational(16), true), nthrootMod(rational(11), rational(13), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (493)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(14), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (807)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (808)");
+  it("test_residue:241 (807)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(15), rational(16), true), nthrootMod(rational(11), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (808)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(1), rational(16), true), nthrootMod(rational(12), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (494)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(2), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (495)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(3), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (496)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (497)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (498)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (499)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (500)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (501)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (502)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (503)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (504)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (505)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (506)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (507)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (809)");
+  it("test_residue:241 (809)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(1), rational(16), true), nthrootMod(rational(13), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (508)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (810)");
+  it("test_residue:241 (810)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(3), rational(16), true), nthrootMod(rational(13), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (509)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (811)");
+  it("test_residue:241 (811)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(5), rational(16), true), nthrootMod(rational(13), rational(5), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (510)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(6), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (812)");
+  it("test_residue:241 (812)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(7), rational(16), true), nthrootMod(rational(13), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (511)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (813)");
+  it("test_residue:241 (813)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(9), rational(16), true), nthrootMod(rational(13), rational(9), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (512)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(10), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (814)");
+  it("test_residue:241 (814)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(11), rational(16), true), nthrootMod(rational(13), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (513)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (815)");
+  it("test_residue:241 (815)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(13), rational(16), true), nthrootMod(rational(13), rational(13), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (514)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(14), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (816)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (817)");
+  it("test_residue:241 (816)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(15), rational(16), true), nthrootMod(rational(13), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (817)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(1), rational(16), true), nthrootMod(rational(14), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (515)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(2), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (516)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(3), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (517)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(4), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (518)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(5), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (519)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(6), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (520)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(7), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (521)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(8), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (522)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(9), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (523)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(10), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (524)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(11), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (525)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(12), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (526)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(13), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (527)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(14), rational(16), true))).toBe('[]');
   });
   it("test_residue:239 (528)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(15), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (818)");
+  it("test_residue:241 (818)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(1), rational(16), true), nthrootMod(rational(15), rational(1), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (529)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(2), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (819)");
+  it("test_residue:241 (819)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(3), rational(16), true), nthrootMod(rational(15), rational(3), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (530)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(4), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (820)");
+  it("test_residue:241 (820)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(5), rational(16), true), nthrootMod(rational(15), rational(5), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (531)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(6), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (821)");
+  it("test_residue:241 (821)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(7), rational(16), true), nthrootMod(rational(15), rational(7), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (532)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(8), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (822)");
+  it("test_residue:241 (822)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(9), rational(16), true), nthrootMod(rational(15), rational(9), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (533)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(10), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (823)");
+  it("test_residue:241 (823)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(11), rational(16), true), nthrootMod(rational(15), rational(11), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (534)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(12), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (824)");
+  it("test_residue:241 (824)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(13), rational(16), true), nthrootMod(rational(15), rational(13), rational(16), false))).toBe(true);
+  });
   it("test_residue:239 (535)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(14), rational(16), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (825)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (826)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (827)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (828)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (829)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (830)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (831)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (832)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (833)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (834)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (835)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (836)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (837)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (838)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (839)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (840)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (841)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (842)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (843)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (844)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (845)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (846)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (847)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (848)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (849)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (850)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (851)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (852)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (853)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (854)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (855)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (856)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (857)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (858)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (859)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (860)");
+  it("test_residue:241 (825)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(15), rational(16), true), nthrootMod(rational(15), rational(15), rational(16), false))).toBe(true);
+  });
+  it("test_residue:241 (826)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(1), rational(17), true), nthrootMod(rational(0), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (827)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(2), rational(17), true), nthrootMod(rational(0), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (828)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(3), rational(17), true), nthrootMod(rational(0), rational(3), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (829)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(4), rational(17), true), nthrootMod(rational(0), rational(4), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (830)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(5), rational(17), true), nthrootMod(rational(0), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (831)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(6), rational(17), true), nthrootMod(rational(0), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (832)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(7), rational(17), true), nthrootMod(rational(0), rational(7), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (833)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(8), rational(17), true), nthrootMod(rational(0), rational(8), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (834)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(9), rational(17), true), nthrootMod(rational(0), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (835)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(10), rational(17), true), nthrootMod(rational(0), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (836)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(11), rational(17), true), nthrootMod(rational(0), rational(11), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (837)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(12), rational(17), true), nthrootMod(rational(0), rational(12), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (838)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(13), rational(17), true), nthrootMod(rational(0), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (839)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(14), rational(17), true), nthrootMod(rational(0), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (840)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(15), rational(17), true), nthrootMod(rational(0), rational(15), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (841)", () => {
+    expect(pyContains(nthrootMod(rational(0), rational(16), rational(17), true), nthrootMod(rational(0), rational(16), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (842)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(1), rational(17), true), nthrootMod(rational(1), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (843)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(2), rational(17), true), nthrootMod(rational(1), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (844)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(3), rational(17), true), nthrootMod(rational(1), rational(3), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (845)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(4), rational(17), true), nthrootMod(rational(1), rational(4), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (846)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(5), rational(17), true), nthrootMod(rational(1), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (847)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(6), rational(17), true), nthrootMod(rational(1), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (848)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(7), rational(17), true), nthrootMod(rational(1), rational(7), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (849)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(8), rational(17), true), nthrootMod(rational(1), rational(8), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (850)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(9), rational(17), true), nthrootMod(rational(1), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (851)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(10), rational(17), true), nthrootMod(rational(1), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (852)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(11), rational(17), true), nthrootMod(rational(1), rational(11), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (853)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(12), rational(17), true), nthrootMod(rational(1), rational(12), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (854)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(13), rational(17), true), nthrootMod(rational(1), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (855)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(14), rational(17), true), nthrootMod(rational(1), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (856)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(15), rational(17), true), nthrootMod(rational(1), rational(15), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (857)", () => {
+    expect(pyContains(nthrootMod(rational(1), rational(16), rational(17), true), nthrootMod(rational(1), rational(16), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (858)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(1), rational(17), true), nthrootMod(rational(2), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (859)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(2), rational(17), true), nthrootMod(rational(2), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (860)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(3), rational(17), true), nthrootMod(rational(2), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (536)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (861)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (862)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (863)");
+  it("test_residue:241 (861)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(5), rational(17), true), nthrootMod(rational(2), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (862)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(6), rational(17), true), nthrootMod(rational(2), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (863)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(7), rational(17), true), nthrootMod(rational(2), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (537)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (864)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (865)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (866)");
+  it("test_residue:241 (864)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(9), rational(17), true), nthrootMod(rational(2), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (865)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(10), rational(17), true), nthrootMod(rational(2), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (866)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(11), rational(17), true), nthrootMod(rational(2), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (538)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (867)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (868)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (869)");
+  it("test_residue:241 (867)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(13), rational(17), true), nthrootMod(rational(2), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (868)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(14), rational(17), true), nthrootMod(rational(2), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (869)", () => {
+    expect(pyContains(nthrootMod(rational(2), rational(15), rational(17), true), nthrootMod(rational(2), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (539)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (870)");
+  it("test_residue:241 (870)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(1), rational(17), true), nthrootMod(rational(3), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (540)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (871)");
+  it("test_residue:241 (871)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(3), rational(17), true), nthrootMod(rational(3), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (541)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (872)");
+  it("test_residue:241 (872)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(5), rational(17), true), nthrootMod(rational(3), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (542)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (873)");
+  it("test_residue:241 (873)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(7), rational(17), true), nthrootMod(rational(3), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (543)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (874)");
+  it("test_residue:241 (874)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(9), rational(17), true), nthrootMod(rational(3), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (544)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (875)");
+  it("test_residue:241 (875)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(11), rational(17), true), nthrootMod(rational(3), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (545)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (876)");
+  it("test_residue:241 (876)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(13), rational(17), true), nthrootMod(rational(3), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (546)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (877)");
+  it("test_residue:241 (877)", () => {
+    expect(pyContains(nthrootMod(rational(3), rational(15), rational(17), true), nthrootMod(rational(3), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (547)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (878)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (879)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (880)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (881)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (882)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (883)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (884)");
+  it("test_residue:241 (878)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(1), rational(17), true), nthrootMod(rational(4), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (879)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(2), rational(17), true), nthrootMod(rational(4), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (880)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(3), rational(17), true), nthrootMod(rational(4), rational(3), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (881)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(4), rational(17), true), nthrootMod(rational(4), rational(4), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (882)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(5), rational(17), true), nthrootMod(rational(4), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (883)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(6), rational(17), true), nthrootMod(rational(4), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (884)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(7), rational(17), true), nthrootMod(rational(4), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (548)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (885)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (886)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (887)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (888)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (889)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (890)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (891)");
+  it("test_residue:241 (885)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(9), rational(17), true), nthrootMod(rational(4), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (886)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(10), rational(17), true), nthrootMod(rational(4), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (887)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(11), rational(17), true), nthrootMod(rational(4), rational(11), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (888)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(12), rational(17), true), nthrootMod(rational(4), rational(12), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (889)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(13), rational(17), true), nthrootMod(rational(4), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (890)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(14), rational(17), true), nthrootMod(rational(4), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (891)", () => {
+    expect(pyContains(nthrootMod(rational(4), rational(15), rational(17), true), nthrootMod(rational(4), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (549)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (892)");
+  it("test_residue:241 (892)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(1), rational(17), true), nthrootMod(rational(5), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (550)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (893)");
+  it("test_residue:241 (893)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(3), rational(17), true), nthrootMod(rational(5), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (551)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (894)");
+  it("test_residue:241 (894)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(5), rational(17), true), nthrootMod(rational(5), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (552)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (895)");
+  it("test_residue:241 (895)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(7), rational(17), true), nthrootMod(rational(5), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (553)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (896)");
+  it("test_residue:241 (896)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(9), rational(17), true), nthrootMod(rational(5), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (554)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (897)");
+  it("test_residue:241 (897)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(11), rational(17), true), nthrootMod(rational(5), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (555)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (898)");
+  it("test_residue:241 (898)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(13), rational(17), true), nthrootMod(rational(5), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (556)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (899)");
+  it("test_residue:241 (899)", () => {
+    expect(pyContains(nthrootMod(rational(5), rational(15), rational(17), true), nthrootMod(rational(5), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (557)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (900)");
+  it("test_residue:241 (900)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(1), rational(17), true), nthrootMod(rational(6), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (558)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (901)");
+  it("test_residue:241 (901)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(3), rational(17), true), nthrootMod(rational(6), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (559)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (902)");
+  it("test_residue:241 (902)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(5), rational(17), true), nthrootMod(rational(6), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (560)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (903)");
+  it("test_residue:241 (903)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(7), rational(17), true), nthrootMod(rational(6), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (561)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (904)");
+  it("test_residue:241 (904)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(9), rational(17), true), nthrootMod(rational(6), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (562)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (905)");
+  it("test_residue:241 (905)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(11), rational(17), true), nthrootMod(rational(6), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (563)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (906)");
+  it("test_residue:241 (906)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(13), rational(17), true), nthrootMod(rational(6), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (564)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (907)");
+  it("test_residue:241 (907)", () => {
+    expect(pyContains(nthrootMod(rational(6), rational(15), rational(17), true), nthrootMod(rational(6), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (565)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (908)");
+  it("test_residue:241 (908)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(1), rational(17), true), nthrootMod(rational(7), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (566)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (909)");
+  it("test_residue:241 (909)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(3), rational(17), true), nthrootMod(rational(7), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (567)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (910)");
+  it("test_residue:241 (910)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(5), rational(17), true), nthrootMod(rational(7), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (568)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (911)");
+  it("test_residue:241 (911)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(7), rational(17), true), nthrootMod(rational(7), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (569)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (912)");
+  it("test_residue:241 (912)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(9), rational(17), true), nthrootMod(rational(7), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (570)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (913)");
+  it("test_residue:241 (913)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(11), rational(17), true), nthrootMod(rational(7), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (571)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (914)");
+  it("test_residue:241 (914)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(13), rational(17), true), nthrootMod(rational(7), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (572)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (915)");
+  it("test_residue:241 (915)", () => {
+    expect(pyContains(nthrootMod(rational(7), rational(15), rational(17), true), nthrootMod(rational(7), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (573)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (916)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (917)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (918)");
+  it("test_residue:241 (916)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(1), rational(17), true), nthrootMod(rational(8), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (917)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(2), rational(17), true), nthrootMod(rational(8), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (918)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(3), rational(17), true), nthrootMod(rational(8), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (574)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (919)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (920)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (921)");
+  it("test_residue:241 (919)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(5), rational(17), true), nthrootMod(rational(8), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (920)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(6), rational(17), true), nthrootMod(rational(8), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (921)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(7), rational(17), true), nthrootMod(rational(8), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (575)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (922)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (923)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (924)");
+  it("test_residue:241 (922)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(9), rational(17), true), nthrootMod(rational(8), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (923)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(10), rational(17), true), nthrootMod(rational(8), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (924)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(11), rational(17), true), nthrootMod(rational(8), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (576)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (925)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (926)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (927)");
+  it("test_residue:241 (925)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(13), rational(17), true), nthrootMod(rational(8), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (926)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(14), rational(17), true), nthrootMod(rational(8), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (927)", () => {
+    expect(pyContains(nthrootMod(rational(8), rational(15), rational(17), true), nthrootMod(rational(8), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (577)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (928)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (929)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (930)");
+  it("test_residue:241 (928)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(1), rational(17), true), nthrootMod(rational(9), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (929)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(2), rational(17), true), nthrootMod(rational(9), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (930)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(3), rational(17), true), nthrootMod(rational(9), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (578)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (931)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (932)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (933)");
+  it("test_residue:241 (931)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(5), rational(17), true), nthrootMod(rational(9), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (932)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(6), rational(17), true), nthrootMod(rational(9), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (933)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(7), rational(17), true), nthrootMod(rational(9), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (579)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (934)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (935)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (936)");
+  it("test_residue:241 (934)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(9), rational(17), true), nthrootMod(rational(9), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (935)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(10), rational(17), true), nthrootMod(rational(9), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (936)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(11), rational(17), true), nthrootMod(rational(9), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (580)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (937)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (938)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (939)");
+  it("test_residue:241 (937)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(13), rational(17), true), nthrootMod(rational(9), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (938)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(14), rational(17), true), nthrootMod(rational(9), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (939)", () => {
+    expect(pyContains(nthrootMod(rational(9), rational(15), rational(17), true), nthrootMod(rational(9), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (581)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (940)");
+  it("test_residue:241 (940)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(1), rational(17), true), nthrootMod(rational(10), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (582)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (941)");
+  it("test_residue:241 (941)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(3), rational(17), true), nthrootMod(rational(10), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (583)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (942)");
+  it("test_residue:241 (942)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(5), rational(17), true), nthrootMod(rational(10), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (584)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (943)");
+  it("test_residue:241 (943)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(7), rational(17), true), nthrootMod(rational(10), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (585)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (944)");
+  it("test_residue:241 (944)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(9), rational(17), true), nthrootMod(rational(10), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (586)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (945)");
+  it("test_residue:241 (945)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(11), rational(17), true), nthrootMod(rational(10), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (587)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (946)");
+  it("test_residue:241 (946)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(13), rational(17), true), nthrootMod(rational(10), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (588)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (947)");
+  it("test_residue:241 (947)", () => {
+    expect(pyContains(nthrootMod(rational(10), rational(15), rational(17), true), nthrootMod(rational(10), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (589)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (948)");
+  it("test_residue:241 (948)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(1), rational(17), true), nthrootMod(rational(11), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (590)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (949)");
+  it("test_residue:241 (949)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(3), rational(17), true), nthrootMod(rational(11), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (591)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (950)");
+  it("test_residue:241 (950)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(5), rational(17), true), nthrootMod(rational(11), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (592)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (951)");
+  it("test_residue:241 (951)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(7), rational(17), true), nthrootMod(rational(11), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (593)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (952)");
+  it("test_residue:241 (952)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(9), rational(17), true), nthrootMod(rational(11), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (594)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (953)");
+  it("test_residue:241 (953)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(11), rational(17), true), nthrootMod(rational(11), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (595)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (954)");
+  it("test_residue:241 (954)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(13), rational(17), true), nthrootMod(rational(11), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (596)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (955)");
+  it("test_residue:241 (955)", () => {
+    expect(pyContains(nthrootMod(rational(11), rational(15), rational(17), true), nthrootMod(rational(11), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (597)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (956)");
+  it("test_residue:241 (956)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(1), rational(17), true), nthrootMod(rational(12), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (598)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (957)");
+  it("test_residue:241 (957)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(3), rational(17), true), nthrootMod(rational(12), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (599)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (958)");
+  it("test_residue:241 (958)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(5), rational(17), true), nthrootMod(rational(12), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (600)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (959)");
+  it("test_residue:241 (959)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(7), rational(17), true), nthrootMod(rational(12), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (601)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (960)");
+  it("test_residue:241 (960)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(9), rational(17), true), nthrootMod(rational(12), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (602)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (961)");
+  it("test_residue:241 (961)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(11), rational(17), true), nthrootMod(rational(12), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (603)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (962)");
+  it("test_residue:241 (962)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(13), rational(17), true), nthrootMod(rational(12), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (604)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (963)");
+  it("test_residue:241 (963)", () => {
+    expect(pyContains(nthrootMod(rational(12), rational(15), rational(17), true), nthrootMod(rational(12), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (605)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (964)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (965)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (966)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (967)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (968)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (969)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (970)");
+  it("test_residue:241 (964)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(1), rational(17), true), nthrootMod(rational(13), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (965)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(2), rational(17), true), nthrootMod(rational(13), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (966)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(3), rational(17), true), nthrootMod(rational(13), rational(3), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (967)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(4), rational(17), true), nthrootMod(rational(13), rational(4), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (968)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(5), rational(17), true), nthrootMod(rational(13), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (969)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(6), rational(17), true), nthrootMod(rational(13), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (970)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(7), rational(17), true), nthrootMod(rational(13), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (606)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (971)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (972)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (973)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (974)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (975)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (976)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (977)");
+  it("test_residue:241 (971)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(9), rational(17), true), nthrootMod(rational(13), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (972)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(10), rational(17), true), nthrootMod(rational(13), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (973)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(11), rational(17), true), nthrootMod(rational(13), rational(11), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (974)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(12), rational(17), true), nthrootMod(rational(13), rational(12), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (975)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(13), rational(17), true), nthrootMod(rational(13), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (976)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(14), rational(17), true), nthrootMod(rational(13), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (977)", () => {
+    expect(pyContains(nthrootMod(rational(13), rational(15), rational(17), true), nthrootMod(rational(13), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (607)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (978)");
+  it("test_residue:241 (978)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(1), rational(17), true), nthrootMod(rational(14), rational(1), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (608)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(2), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (979)");
+  it("test_residue:241 (979)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(3), rational(17), true), nthrootMod(rational(14), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (609)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (980)");
+  it("test_residue:241 (980)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(5), rational(17), true), nthrootMod(rational(14), rational(5), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (610)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(6), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (981)");
+  it("test_residue:241 (981)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(7), rational(17), true), nthrootMod(rational(14), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (611)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (982)");
+  it("test_residue:241 (982)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(9), rational(17), true), nthrootMod(rational(14), rational(9), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (612)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(10), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (983)");
+  it("test_residue:241 (983)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(11), rational(17), true), nthrootMod(rational(14), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (613)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (984)");
+  it("test_residue:241 (984)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(13), rational(17), true), nthrootMod(rational(14), rational(13), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (614)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(14), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (985)");
+  it("test_residue:241 (985)", () => {
+    expect(pyContains(nthrootMod(rational(14), rational(15), rational(17), true), nthrootMod(rational(14), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (615)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (986)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (987)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (988)");
+  it("test_residue:241 (986)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(1), rational(17), true), nthrootMod(rational(15), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (987)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(2), rational(17), true), nthrootMod(rational(15), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (988)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(3), rational(17), true), nthrootMod(rational(15), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (616)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(4), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (989)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (990)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (991)");
+  it("test_residue:241 (989)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(5), rational(17), true), nthrootMod(rational(15), rational(5), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (990)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(6), rational(17), true), nthrootMod(rational(15), rational(6), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (991)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(7), rational(17), true), nthrootMod(rational(15), rational(7), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (617)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(8), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (992)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (993)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (994)");
+  it("test_residue:241 (992)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(9), rational(17), true), nthrootMod(rational(15), rational(9), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (993)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(10), rational(17), true), nthrootMod(rational(15), rational(10), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (994)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(11), rational(17), true), nthrootMod(rational(15), rational(11), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (618)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(12), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (995)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (996)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (997)");
+  it("test_residue:241 (995)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(13), rational(17), true), nthrootMod(rational(15), rational(13), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (996)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(14), rational(17), true), nthrootMod(rational(15), rational(14), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (997)", () => {
+    expect(pyContains(nthrootMod(rational(15), rational(15), rational(17), true), nthrootMod(rational(15), rational(15), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (619)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(16), rational(17), true))).toBe('[]');
   });
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (998)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (999)");
-  // the printed result differs (false)
-  //   assert ans2 in ans
-  //   => True
-  it.todo("test_residue:241 (1000)");
+  it("test_residue:241 (998)", () => {
+    expect(pyContains(nthrootMod(rational(16), rational(1), rational(17), true), nthrootMod(rational(16), rational(1), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (999)", () => {
+    expect(pyContains(nthrootMod(rational(16), rational(2), rational(17), true), nthrootMod(rational(16), rational(2), rational(17), false))).toBe(true);
+  });
+  it("test_residue:241 (1000)", () => {
+    expect(pyContains(nthrootMod(rational(16), rational(3), rational(17), true), nthrootMod(rational(16), rational(3), rational(17), false))).toBe(true);
+  });
   it("test_residue:239 (620)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(16), rational(17), true))).toBe('[]');
   });
   it("test_residue:239 (621)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (622)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (623)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (624)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (625)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (626)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (627)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (628)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (629)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (630)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (631)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (632)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (633)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (634)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (635)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(5), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (636)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (637)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(7), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (638)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (639)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (640)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (641)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(11), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (642)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (643)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(13), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (644)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (645)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (646)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (647)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(17), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (648)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (649)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (650)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (651)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (652)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (653)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (654)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (655)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (656)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (657)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (658)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (659)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (660)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (661)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (662)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (663)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (664)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (665)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (666)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (667)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(5), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (668)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (669)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(7), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (670)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (671)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (672)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (673)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(11), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (674)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (675)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(13), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (676)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (677)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (678)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (679)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(17), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (680)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (681)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (682)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (683)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (684)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (685)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (686)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (687)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (688)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (689)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (690)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (691)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (692)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (693)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (694)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (695)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (696)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (697)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (698)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (699)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (700)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (701)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (702)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (703)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (704)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (705)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (706)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (707)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(5), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (708)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (709)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(7), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (710)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (711)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (712)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (713)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(11), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (714)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (715)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(13), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (716)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (717)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (718)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (719)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(17), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (720)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (721)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (722)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (723)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (724)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (725)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (726)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (727)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (728)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (729)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (730)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (731)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (732)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (733)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (734)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (735)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (736)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (737)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (738)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (739)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(5), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (740)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (741)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(7), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (742)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (743)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (744)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (745)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(11), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (746)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (747)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(13), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (748)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (749)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (750)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (751)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(17), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (752)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(3), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (753)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (754)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(9), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (755)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (756)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(15), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (757)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(2), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (758)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(4), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (759)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(6), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (760)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(8), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (761)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(10), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (762)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(12), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (763)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(14), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (764)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(16), rational(18), true))).toBe('[]');
   });
   it("test_residue:239 (765)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (766)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (767)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (768)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (769)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (770)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (771)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (772)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (773)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (774)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (775)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (776)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(2), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (777)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (778)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (779)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (780)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (781)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (782)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (783)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (784)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (785)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (786)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (787)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (788)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(3), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (789)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (790)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (791)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (792)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (793)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (794)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(4), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (795)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (796)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (797)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (798)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (799)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (800)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(5), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (801)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (802)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (803)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (804)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (805)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (806)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(6), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (807)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (808)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(7), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (809)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (810)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (811)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (812)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (813)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (814)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (815)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (816)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (817)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (818)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(8), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (819)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (820)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (821)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (822)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (823)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (824)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(9), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (825)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (826)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (827)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (828)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (829)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (830)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (831)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (832)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (833)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (834)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (835)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (836)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(10), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (837)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (838)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(11), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (839)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (840)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (841)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (842)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (843)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (844)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (845)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (846)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (847)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (848)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(12), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (849)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (850)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (851)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (852)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (853)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (854)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (855)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (856)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (857)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (858)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (859)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (860)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(13), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (861)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (862)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (863)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (864)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (865)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (866)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (867)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (868)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (869)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (870)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (871)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (872)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(14), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (873)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (874)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (875)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (876)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (877)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (878)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (879)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (880)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (881)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (882)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (883)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (884)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(15), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (885)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (886)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (887)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (888)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (889)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (890)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(16), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (891)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(3), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (892)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (893)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(9), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (894)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (895)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(15), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (896)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(17), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (897)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(2), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (898)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(4), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (899)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(6), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (900)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(8), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (901)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(10), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (902)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(12), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (903)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(14), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (904)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(16), rational(19), true))).toBe('[]');
   });
   it("test_residue:239 (905)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(nthrootMod(rational(18), rational(18), rational(19), true))).toBe('[]');
   });
   it("test_residue:245", () => {
     expect(sympyStr(discreteLog(rational(587), rational(128), rational(2)))).toBe('7');
@@ -8445,10 +7445,9 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
   it("test_residue:257", () => {
     expect(() => discreteLog(rational(11), rational(7), rational(31))).toThrow(RangeError);
   });
-  // a function that did not come from the library
-  //   raises(ValueError, lambda: _discrete_log_pollard_rho(227, 3**7, 5, rseed=0))
-  //   => None
-  it.todo("test_residue:258");
+  it.fails("test_residue:258", () => {
+    expect(() => discreteLog(rational(227), rational(2187), rational(5))).toThrow(RangeError);
+  });
   it("test_residue:259", () => {
     expect(sympyStr(discreteLog(rational(983), rational(948), rational(2), rational(491)))).toBe('183');
   });
@@ -8516,7 +7515,7 @@ describe("sympy/ntheory/tests/test_residue.py", () => {
     expect(sympyStr(quadraticCongruence(rational(3), rational(6), rational(5), rational(25)))).toBe('[3, 20]');
   });
   it("test_residue:284", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(quadraticCongruence(rational(120), rational(80), rational(175), rational(500)))).toBe('[]');
   });
   it("test_residue:285", () => {
     expect(sympyStr(quadraticCongruence(rational(15), rational(14), rational(7), rational(2)))).toBe('[1]');

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, BoolAtom, Dummy, E, Float, Hyper, I, Lt, MeijerG, Mul, Pow, Rational, Special, Sum, Sym, add, atoms, comp, cos, diff, doit, evalf, exp, expandFunc, fn, hyper, hyperexpand, limit, log, meijerg, mul, neg, nseries, oo, pi, pow, pprint, pprintUseUnicode, rational, rewrite, series, sqrt, subs, symbols, sympify, testDerivativeNumerically, xreplace } from '../../../src';
-import { asInstance, asItems, at, pyLen, sympyMatches, sympyStr, text } from '../../sympy-str';
+import { asInstance, asItems, at, sympyMatches, sympyStr, text } from '../../sympy-str';
 
 describe("doctests of sympy.functions.special.hyper", () => {
   it("appellf1(2., 1., 6., 4., 5., 6.)", () => {
@@ -274,9 +274,10 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
     const z = new Sym('z');
     expect(sympyStr(expandFunc(meijerg([rational(1), rational(1)], [], [], [], z)))).toBe('meijerg(((1, 1), ()), ((), ()), z)');
   });
-  it("test_hyper_rewrite_sum:96", () => {
-    expect(pyLen(new Set([new Dummy('n', { integer: true }, 1000000)]))).toBe(1);
-  });
+  // a callback whose invocations return different values
+  //   assert len(dum) == 1
+  //   => 1
+  it.todo("test_hyper_rewrite_sum:96");
   it("test_hyper_rewrite_sum:105", () => {
     const x = new Sym('x');
     const v1 = Sum(new Mul([new Pow(x, new Dummy('n', { integer: true }, 1000000)), new Pow(fn('rf', [rational(3), new Dummy('n', { integer: true }, 1000000)]), rational(-1)), new Pow(fn('factorial', [new Dummy('n', { integer: true }, 1000000)]), rational(-1)), fn('rf', [rational(2), new Dummy('n', { integer: true }, 1000000)])]), [new Dummy('n', { integer: true }, 1000000), rational(0), oo]);
@@ -547,15 +548,15 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //   assert t(HyperRep_atanh(z), hyper([S.Half, 1], [Rational(3, 2)], z), z)
   //   => True
   it.todo("test_hyperrep:317");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert t(HyperRep_power1(a, z), hyper([-a], [], z), z)
   //   => True
   it.todo("test_hyperrep:318");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert t(HyperRep_power2(a, z), hyper([a, a - S.Half], [2*a], z), z)
   //   => True
   it.todo("test_hyperrep:319");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert t(HyperRep_log1(z), -z*hyper([1, 1], [2], z), z)
   //   => True
   it.todo("test_hyperrep:320");
@@ -563,7 +564,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //   assert t(HyperRep_asin1(z), hyper([S.Half, S.Half], [Rational(3, 2)], z), z)
   //   => True
   it.todo("test_hyperrep:321");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert t(HyperRep_asin2(z), hyper([1, 1], [Rational(3, 2)], z), z)
   //   => True
   it.todo("test_hyperrep:322");
@@ -576,7 +577,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //                -2*z/(2*a + 1)*hyper([-a - S.Half, -a], [S.Half], z).diff(z), z)
   //   => True
   it.todo("test_hyperrep:324");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert t(HyperRep_log2(z), -z/4*hyper([Rational(3, 2), 1, 1], [2, 2], z), z)
   //   => True
   it.todo("test_hyperrep:326");
@@ -584,7 +585,7 @@ describe("sympy/functions/special/tests/test_hyper.py", () => {
   //   assert t(HyperRep_cosasin(a, z), hyper([-a, a], [S.Half], z), z)
   //   => True
   it.todo("test_hyperrep:327");
-  // a callback parameter outside its callback
+  // a value that depends on itself
   //   assert t(HyperRep_sinasin(a, z), 2*a*z*hyper([1 - a, 1 + a], [Rational(3, 2)], z), z)
   //   => True
   it.todo("test_hyperrep:328");

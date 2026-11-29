@@ -1781,7 +1781,7 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
   });
   it("test_polarify:785", () => {
     const x = new Sym('x');
-    expect(equivalent(sympyStr(polarify(new Pow(E, x), { subs: false })), 'E**x', [x], { fn: 'polarify', input: 'exp(x)' })).toBe(true);
+    expect(sympyStr(polarify(new Pow(E, x), { subs: false }))).toBe('exp(x)');
   });
   it("test_polarify:786", () => {
     const x = new Sym('x');
@@ -1817,15 +1817,6 @@ describe("sympy/functions/elementary/tests/test_complexes.py", () => {
     expect(sympyStr(subs(new Add([new Dummy('z', { polar: true }, 1000000), new AppliedUndef('f', [new Dummy('x', { polar: true }, 1000001)])]), new Map<Dummy, Sym>([[new Dummy('z', { polar: true }, 1000000), z], [new Dummy('x', { polar: true }, 1000001), x]])))).toBe('z + f(x)');
   });
   it("test_polarify:803", () => {
-    const [x, mu] = symbols('x mu');
-    const sigma = new Sym('sigma', { positive: true });
-    expect(equivalent(sympyStr(polarify(integral(new Mul([rational(1, 2), x, new Pow(rational(2), rational(1, 2)), new Pow(E, new Mul([rational(-1, 2), new Pow(sigma, rational(-2)), new Pow(new Add([x, new Mul([rational(-1), mu])]), rational(2))])), new Pow(pi, rational(-1, 2)), new Pow(sigma, rational(-1))]), [x, S.NegativeInfinity, oo]), { lift: true })), 'Integral(sqrt(2)*(sigma*exp_polar(0))**exp_polar(I*pi)*exp_polar(0)*E**((sigma*exp_polar(0))**(2*exp_polar(I*pi))*exp_polar(I*pi)*polar_lift(-mu + x)**(2*exp_polar(0))/2)*polar_lift(x)/(2*sqrt(pi)), (x, -oo, oo))', [x, sigma, mu], { fn: 'polarify', input: 'Integral(sqrt(2)*x*exp(-(-mu + x)**2/(2*sigma**2))/(2*sqrt(pi)*sigma), (x, -oo, oo))' })).toBe(true);
-  });
-  it("test_polarify:785 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(polarify(new Pow(E, x), { subs: false }))).toBe('exp(x)');
-  });
-  it("test_polarify:803 (2)", () => {
     const [x, mu] = symbols('x mu');
     const sigma = new Sym('sigma', { positive: true });
     expect(sympyStr(polarify(integral(new Mul([rational(1, 2), x, new Pow(rational(2), rational(1, 2)), new Pow(pi, rational(-1, 2)), new Pow(sigma, rational(-1)), new Pow(E, new Mul([rational(-1, 2), new Pow(sigma, rational(-2)), new Pow(new Add([x, new Mul([rational(-1), mu])]), rational(2))]))]), [x, S.NegativeInfinity, oo]), { lift: true }))).toBe('Integral(sqrt(2)*(sigma*exp_polar(0))**exp_polar(I*pi)*exp_polar(0)*exp((sigma*exp_polar(0))**(2*exp_polar(I*pi))*exp_polar(I*pi)*polar_lift(-mu + x)**(2*exp_polar(0))/2)*polar_lift(x)/(2*sqrt(pi)), (x, -oo, oo))');

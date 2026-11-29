@@ -27,9 +27,10 @@ describe("doctests of sympy.polys.constructor", () => {
   it("construct_domain([sqrt(2)])", () => {
     expect(sympyStr(constructDomain([pow(2, rational(1, 2))], {}), 't')).toBe('(EX, [EX(sqrt(2))])');
   });
-  it("K", () => {
-    expect(sympyStr(ZZ)).toBe('ZZ');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   K
+  //   => ZZ
+  it.todo("K");
   it("elements", () => {
     expect(sympyStr(at(constructDomain([rational(2), rational(3), rational(4)], {}), 1))).toBe('[2, 3, 4]');
   });
@@ -51,7 +52,7 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   it("test_construct_domain:29", () => {
     expect(sympyStr(constructDomain([rational(1, 2), rational(2)], {}), 't')).toBe('(QQ, [MPQ(1,2), MPQ(2,1)])');
   });
-  // printed with class:RealField
+  // the replay tests a library result that the generated test does not use
   //   assert isinstance(result[0], RealField)
   //   => True
   it.todo("test_construct_domain:31");
@@ -59,7 +60,7 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   //   assert result[1] == [RR(3.14), RR(1.0), RR(0.5)]
   //   => [mpf('3.1400000000000001'), mpf('1.0'), mpf('0.5')]
   it.todo("test_construct_domain:32");
-  // printed with class:ComplexField
+  // the replay tests a library result that the generated test does not use
   //   assert isinstance(result[0], ComplexField)
   //   => True
   it.todo("test_construct_domain:35");
@@ -189,9 +190,10 @@ describe("sympy/polys/tests/test_constructor.py", () => {
   it("test_construct_domain:159", () => {
     expect(sympyStr(constructDomain(rational(2, 3), {}), 't')).toBe('(QQ, MPQ(2,3))');
   });
-  it("test_construct_domain:161", () => {
-    expect(sympyStr([ZZ, new Map()], 't')).toBe('(ZZ, {})');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert construct_domain({}) == (ZZ, {})
+  //   => (ZZ, {})
+  it.todo("test_construct_domain:161");
   it("test_complex_exponential:167", () => {
     expect(sympyStr(constructDomain([new Pow(E, new Mul([rational(2, 3), pi, I])), new Pow(E, new Mul([rational(-2, 3), pi, I])), rational(1)], { extension: true }), 't')).toBe('(QQ<exp(-2*I*pi/3)>, [ANP([MPQ(-1,1), MPQ(-1,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)], QQ), ANP([MPQ(1,1), MPQ(0,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)], QQ), ANP([MPQ(1,1)], [MPQ(1,1), MPQ(1,1), MPQ(1,1)], QQ)])');
   });

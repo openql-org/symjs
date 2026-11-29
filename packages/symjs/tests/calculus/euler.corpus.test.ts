@@ -68,6 +68,7 @@ describe("sympy/calculus/tests/test_euler.py", () => {
     expect(sympyStr(eulerEquations(new Mul([rational(1, 2), new Pow(derivative(new AppliedUndef('x', [t, w]), [[t, 1], [w, 1]]), rational(2))]), [], []))).toBe('[Eq(Derivative(x(t, w), (t, 2), (w, 2)), 0)]');
   });
   it("test_issue_18653:74", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [x, y] = symbols('x y');
+    expect(sympyStr(eulerEquations(rational(0), [new AppliedUndef('f', [x, y])], [x, y]))).toBe('[]');
   });
 });

@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../../src/diffgeom';
-import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
+import { Add, Adjoint, And, AppliedUndef, Array, Basic, BasicNode, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CovarianceNode, Cross, Curl, Cycle, Determinant, Diagram, Dict, DiracDelta, Divergence, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FracField, GF, Gradient, GroebnerBasis, HadamardPower, Heaviside, I, ITE, Identity, IdentityMorphism, ImageSet, ImmutableSparseNDimArray, Implies, Integers, Inverse, KroneckerDelta, KroneckerProduct, Lambda, LambertW, Laplacian, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mod, Mul, MutableDenseMatrix, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Nand, Naturals, Naturals0, Nor, NormalDistribution, NotImplementedError, O, OneMatrix, Or, PartialDerivative, Perm, Point2D, PolarComplexRegion, PolyRing, PolynomialRing, PolynomialRingBase, Pow, PrettyTuple, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, QuotientModule, QuotientRing, RR, RandomSymbol, Range, Rational, Ray2D, Reals, Relational, RootSumNode, S, Segment2D, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, SubModule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Xor, ZZ, ZeroMatrix, bell, center, centerAccent, defineFunction, derivative, finiteSet, fn, fps, homomorphism, hyper, integral, interval, meijerg, mul, not, oo, pi, piecewise, pprintUseUnicode, pretty, rational, rebuild, sstr, str, symbols, sympifyMatrix, xreplace } from '../../../src';
 import { at, text } from '../../sympy-str';
 
 describe("sympy/printing/pretty/tests/test_pretty.py", () => {
@@ -1058,30 +1058,30 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
-  //   => True
-  it.todo("test_pretty_basic:619");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
-  //   => True
-  it.todo("test_pretty_basic:620");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_basic:639");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_basic:640");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_basic:659");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_basic:660");
+  it("test_pretty_basic:619", () => {
+    const x = new Sym('x');
+    expect(['         2\n1 + x + x ', ' 2        \nx  + x + 1', ' 2        \nx  + 1 + x'].includes(pretty(new Add([rational(1), x, new Pow(x, rational(2))]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_basic:620", () => {
+    const x = new Sym('x');
+    expect(['         2\n1 + x + x ', ' 2        \nx  + x + 1', ' 2        \nx  + 1 + x'].includes(pretty(new Add([rational(1), x, new Pow(x, rational(2))]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_basic:639", () => {
+    const x = new Sym('x');
+    expect(['1 - x', '-x + 1'].includes(str(new Add([rational(1), new Mul([rational(-1), x])])))).toBe(true);
+  });
+  it("test_pretty_basic:640", () => {
+    const x = new Sym('x');
+    expect(['1 - x', '-x + 1'].includes(str(new Add([rational(1), new Mul([rational(-1), x])])))).toBe(true);
+  });
+  it("test_pretty_basic:659", () => {
+    const x = new Sym('x');
+    expect(['1 - 2*x', '-2*x + 1'].includes(str(new Add([rational(1), new Mul([rational(-2), x])])))).toBe(true);
+  });
+  it("test_pretty_basic:660", () => {
+    const x = new Sym('x');
+    expect(['1 - 2\u22c5x', '-2\u22c5x + 1'].includes(pretty(new Add([rational(1), new Mul([rational(-2), x])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_basic:675", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -1118,30 +1118,30 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_basic:719");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_basic:720");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
-  //   => True
-  it.todo("test_pretty_basic:747");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
-  //   => True
-  it.todo("test_pretty_basic:748");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_basic:776");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_basic:777");
+  it("test_pretty_basic:719", () => {
+    const [y, x] = symbols('y x');
+    expect(['2 + x\n-----\n  y  ', 'x + 2\n-----\n  y  '].includes(pretty(new Mul([new Pow(y, rational(-1)), new Add([rational(2), x])]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_basic:720", () => {
+    const [y, x] = symbols('y x');
+    expect(['2 + x\n\u2500\u2500\u2500\u2500\u2500\n  y  ', 'x + 2\n\u2500\u2500\u2500\u2500\u2500\n  y  '].includes(pretty(new Mul([new Pow(y, rational(-1)), new Add([rational(2), x])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_basic:747", () => {
+    const [y, x] = symbols('y x');
+    expect(['y*(1 + x)', '(1 + x)*y', 'y*(x + 1)'].includes(str(new Mul([y, new Add([rational(1), x])])))).toBe(true);
+  });
+  it("test_pretty_basic:748", () => {
+    const [y, x] = symbols('y x');
+    expect(['y\u22c5(1 + x)', '(1 + x)\u22c5y', 'y\u22c5(x + 1)'].includes(pretty(new Mul([y, new Add([rational(1), x])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_basic:776", () => {
+    const x = new Sym('x');
+    expect(['-5*x  \n------\n10 + x', '-5*x  \n------\nx + 10'].includes(pretty(new Mul([rational(-5), x, new Pow(new Add([rational(10), x]), rational(-1))]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_basic:777", () => {
+    const x = new Sym('x');
+    expect(['-5\u22c5x  \n\u2500\u2500\u2500\u2500\u2500\u2500\n10 + x', '-5\u22c5x  \n\u2500\u2500\u2500\u2500\u2500\u2500\nx + 10'].includes(pretty(new Mul([rational(-5), x, new Pow(new Add([rational(10), x]), rational(-1))]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_basic:788", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2091,14 +2091,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_relational:1246");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_relational:1247");
+  it("test_pretty_relational:1246", () => {
+    const [x, y] = symbols('x y');
+    expect(['  x       2\n----- != y \n1 + y      ', '  x       2\n----- != y \ny + 1      '].includes(pretty(Relational(new Mul([x, new Pow(new Add([rational(1), y]), rational(-1))]), new Pow(y, rational(2)), '!=', { evaluate: false }), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_relational:1247", () => {
+    const [x, y] = symbols('x y');
+    expect(['  x      2\n\u2500\u2500\u2500\u2500\u2500 \u2260 y \n1 + y     ', '  x      2\n\u2500\u2500\u2500\u2500\u2500 \u2260 y \ny + 1     '].includes(pretty(Relational(new Mul([x, new Pow(new Add([rational(1), y]), rational(-1))]), new Pow(y, rational(2)), '!=', { evaluate: false }), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_rational:1342", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2153,14 +2153,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1415");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
-  //   => True
-  it.todo("test_pretty_functions:1416");
+  it("test_pretty_functions:1415", () => {
+    const x = new Sym('x');
+    expect(['       x\n2*x + e ', ' x      \ne  + 2*x'].includes(pretty(new Add([new Mul([rational(2), x]), new Pow(E, x)]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:1416", () => {
+    const x = new Sym('x');
+    expect(['       x\n2\u22c5x + \u212f ', ' x     \n\u212f + 2\u22c5x', ' x      \n\u212f  + 2\u22c5x'].includes(pretty(new Add([new Mul([rational(2), x]), new Pow(E, x)]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:1427", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2179,14 +2179,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1459");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1460");
+  it("test_pretty_functions:1459", () => {
+    const x = new Sym('x');
+    expect(['|  x   |\n|------|\n|     2|\n|1 + x |', '|  x   |\n|------|\n| 2    |\n|x  + 1|'].includes(pretty(fn('abs', [new Mul([x, new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1))])], { evaluate: false }), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:1460", () => {
+    const x = new Sym('x');
+    expect(['\u2502  x   \u2502\n\u2502\u2500\u2500\u2500\u2500\u2500\u2500\u2502\n\u2502     2\u2502\n\u25021 + x \u2502', '\u2502  x   \u2502\n\u2502\u2500\u2500\u2500\u2500\u2500\u2500\u2502\n\u2502 2    \u2502\n\u2502x  + 1\u2502'].includes(pretty(fn('abs', [new Mul([x, new Pow(new Add([rational(1), new Pow(x, rational(2))]), rational(-1))])], { evaluate: false }), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:1475", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2259,14 +2259,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1533");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1534");
+  it("test_pretty_functions:1533", () => {
+    const n = new Sym('n', { integer: true });
+    expect(['(1 + n)!', '(n + 1)!'].includes(pretty(fn('factorial', [new Add([rational(1), n])]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:1534", () => {
+    const n = new Sym('n', { integer: true });
+    expect(['(1 + n)!', '(n + 1)!'].includes(pretty(fn('factorial', [new Add([rational(1), n])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:1545", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -2357,14 +2357,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1615");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1616");
+  it("test_pretty_functions:1615", () => {
+    const n = new Sym('n', { integer: true });
+    expect(['(1 + n)!!', '(n + 1)!!'].includes(pretty(fn('factorial2', [new Add([rational(1), n])]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:1616", () => {
+    const n = new Sym('n', { integer: true });
+    expect(['(1 + n)!!', '(n + 1)!!'].includes(pretty(fn('factorial2', [new Add([rational(1), n])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:1632", () => {
     const k = new Sym('k');
     const n = new Sym('n', { integer: true });
@@ -2699,14 +2699,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1871");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1872");
+  it("test_pretty_functions:1871", () => {
+    const x = new Sym('x');
+    expect(['________\nf(1 + x)', '________\nf(x + 1)'].includes(pretty(fn('conjugate', [new AppliedUndef('f', [new Add([rational(1), x])])], { evaluate: false }), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:1872", () => {
+    const x = new Sym('x');
+    expect(['________\nf(1 + x)', '________\nf(x + 1)'].includes(pretty(fn('conjugate', [new AppliedUndef('f', [new Add([rational(1), x])])], { evaluate: false }), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:1883", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2743,14 +2743,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1923");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1924");
+  it("test_pretty_functions:1923", () => {
+    const [x, y] = symbols('x y');
+    expect([' /  x     \\\nf|-----, y|\n \\1 + y   /', ' /  x     \\\nf|-----, y|\n \\y + 1   /'].includes(pretty(new AppliedUndef('f', [new Mul([x, new Pow(new Add([rational(1), y]), rational(-1))]), y]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:1924", () => {
+    const [x, y] = symbols('x y');
+    expect([' \u239b  x     \u239e\nf\u239c\u2500\u2500\u2500\u2500\u2500, y\u239f\n \u239d1 + y   \u23a0', ' \u239b  x     \u239e\nf\u239c\u2500\u2500\u2500\u2500\u2500, y\u239f\n \u239dy + 1   \u23a0'].includes(pretty(new AppliedUndef('f', [new Mul([x, new Pow(new Add([rational(1), y]), rational(-1))]), y]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:1945", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -2823,22 +2823,22 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:2017");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:2018");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:2045");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_functions:2046");
+  it("test_pretty_functions:2017", () => {
+    const x = new Sym('x');
+    expect(['___________\n /    ____\\\nf\\1 + f(x)/', '___________\n /____    \\\nf\\f(x) + 1/'].includes(pretty(fn('conjugate', [new AppliedUndef('f', [new Add([rational(1), fn('conjugate', [new AppliedUndef('f', [x])], { evaluate: false })])])], { evaluate: false }), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:2018", () => {
+    const x = new Sym('x');
+    expect(['___________\n \u239b    ____\u239e\nf\u239d1 + f(x)\u23a0', '___________\n \u239b____    \u239e\nf\u239df(x) + 1\u23a0'].includes(pretty(fn('conjugate', [new AppliedUndef('f', [new Add([rational(1), fn('conjugate', [new AppliedUndef('f', [x])], { evaluate: false })])])], { evaluate: false }), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:2045", () => {
+    const [x, y] = symbols('x y');
+    expect([' /  x     \\\nf|-----, y|\n \\1 + y   /', ' /  x     \\\nf|-----, y|\n \\y + 1   /'].includes(pretty(new AppliedUndef('f', [new Mul([x, new Pow(new Add([rational(1), y]), rational(-1))]), y]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_functions:2046", () => {
+    const [x, y] = symbols('x y');
+    expect([' \u239b  x     \u239e\nf\u239c\u2500\u2500\u2500\u2500\u2500, y\u239f\n \u239d1 + y   \u23a0', ' \u239b  x     \u239e\nf\u239c\u2500\u2500\u2500\u2500\u2500, y\u239f\n \u239dy + 1   \u23a0'].includes(pretty(new AppliedUndef('f', [new Mul([x, new Pow(new Add([rational(1), y]), rational(-1))]), y]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_functions:2061", () => {
     const [y, x] = symbols('y x');
     const unicode = pprintUseUnicode(false);
@@ -2947,32 +2947,6 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       expect(text(pretty(fn('euler', [n, new Mul([rational(1, 2), x])]), { useUnicode: true, wrapLine: false }))).toBe('  \u239bx\u239e\nE \u239c\u2500\u239f\n n\u239d2\u23a0');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_functions:1415 (2)");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
-  //   => True
-  it.todo("test_pretty_functions:1416 (2)");
-  it("test_pretty_functions:1989 (2)", () => {
-    const [b, a] = symbols('b a');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(new Pow(E, new Add([new Mul([rational(-1), I, fn('conjugate', [b], { evaluate: false })]), fn('conjugate', [a], { evaluate: false })])), { useUnicode: false, wrapLine: false }))).toBe(' _     _\n a - I*b\ne       ');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_pretty_functions:1990 (2)", () => {
-    const [b, a] = symbols('b a');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(new Pow(E, new Add([new Mul([rational(-1), I, fn('conjugate', [b], { evaluate: false })]), fn('conjugate', [a], { evaluate: false })])), { useUnicode: true, wrapLine: false }))).toBe(' _     _\n a - \u2148\u22c5b\n\u212f       ');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -3368,38 +3342,38 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_derivatives:3025");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_derivatives:3026");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_derivatives:3054");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2], upretty(expr)
-  //   => True
-  it.todo("test_pretty_derivatives:3055");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
-  //   => True
-  it.todo("test_pretty_derivatives:3101");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
-  //   => True
-  it.todo("test_pretty_derivatives:3102");
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2, ascii_str_3]
-  //   => True
-  it.todo("test_pretty_derivatives:3147");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2, ucode_str_3]
-  //   => True
-  it.todo("test_pretty_derivatives:3148");
+  it("test_pretty_derivatives:3025", () => {
+    const x = new Sym('x');
+    expect(['    d         \nx + --(log(x))\n    dx        ', 'd             \n--(log(x)) + x\ndx            '].includes(pretty(new Add([x, derivative(fn('log', [x], { evaluate: false }), [[x, 1]])]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3026", () => {
+    const x = new Sym('x');
+    expect(['    d         \nx + \u2500\u2500(log(x))\n    dx        ', 'd             \n\u2500\u2500(log(x)) + x\ndx            '].includes(pretty(new Add([x, derivative(fn('log', [x], { evaluate: false }), [[x, 1]])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3054", () => {
+    const [x, y] = symbols('x y');
+    expect(['d                 \n--(log(x + y) + x)\ndx                ', 'd                 \n--(x + log(x + y))\ndx                '].includes(pretty(derivative(new Add([x, fn('log', [new Add([x, y])], { evaluate: false })]), [[x, 1]]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3055", () => {
+    const [x, y] = symbols('x y');
+    expect(['\u2202                 \n\u2500\u2500(log(x + y) + x)\n\u2202x                ', '\u2202                 \n\u2500\u2500(x + log(x + y))\n\u2202x                '].includes(pretty(derivative(new Add([x, fn('log', [new Add([x, y])], { evaluate: false })]), [[x, 1]]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3101", () => {
+    const [x, y] = symbols('x y');
+    expect(['   2              \n  d  /          2\\\n-----\\log(x) + x /\ndy dx             ', '   2              \n  d  / 2         \\\n-----\\x  + log(x)/\ndy dx             ', '  2               \n d   / 2         \\\n-----\\x  + log(x)/\ndy dx             '].includes(pretty(derivative(new Add([new Pow(x, rational(2)), fn('log', [x], { evaluate: false })]), [[x, 1], [y, 1]]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3102", () => {
+    const [x, y] = symbols('x y');
+    expect(['   2              \n  d  \u239b          2\u239e\n\u2500\u2500\u2500\u2500\u2500\u239dlog(x) + x \u23a0\ndy dx             ', '   2              \n  d  \u239b 2         \u239e\n\u2500\u2500\u2500\u2500\u2500\u239dx  + log(x)\u23a0\ndy dx             ', '  2               \n d   \u239b 2         \u239e\n\u2500\u2500\u2500\u2500\u2500\u239dx  + log(x)\u23a0\ndy dx             '].includes(pretty(derivative(new Add([new Pow(x, rational(2)), fn('log', [x], { evaluate: false })]), [[x, 1], [y, 1]]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3147", () => {
+    const [x, y] = symbols('x y');
+    expect(['   2             \n  d             2\n-----(2*x*y) + x \ndx dy            ', '        2        \n 2     d         \nx  + -----(2*x*y)\n     dx dy       ', '       2         \n 2    d          \nx  + -----(2*x*y)\n     dx dy       '].includes(pretty(new Add([new Pow(x, rational(2)), derivative(new Mul([rational(2), x, y]), [[y, 1], [x, 1]])]), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_derivatives:3148", () => {
+    const [x, y] = symbols('x y');
+    expect(['   2             \n  \u2202             2\n\u2500\u2500\u2500\u2500\u2500(2\u22c5x\u22c5y) + x \n\u2202x \u2202y            ', '        2        \n 2     \u2202         \nx  + \u2500\u2500\u2500\u2500\u2500(2\u22c5x\u22c5y)\n     \u2202x \u2202y       ', '       2         \n 2    \u2202          \nx  + \u2500\u2500\u2500\u2500\u2500(2\u22c5x\u22c5y)\n     \u2202x \u2202y       '].includes(pretty(new Add([new Pow(x, rational(2)), derivative(new Mul([rational(2), x, y]), [[y, 1], [x, 1]])]), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_derivatives:3167", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
@@ -3682,14 +3656,14 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert pretty(expr) in [ascii_str_1, ascii_str_2]
-  //   => True
-  it.todo("test_pretty_matrix:3479");
-  // printed with one-of-text
-  //   assert upretty(expr) in [ucode_str_1, ucode_str_2]
-  //   => True
-  it.todo("test_pretty_matrix:3480");
+  it("test_pretty_matrix:3479", () => {
+    const [x, y] = symbols('x y');
+    expect(['[     2       ]\n[1 + x     1  ]\n[             ]\n[  y     x + y]', '[ 2           ]\n[x  + 1    1  ]\n[             ]\n[  y     x + y]'].includes(pretty(MutableDenseMatrix.from(Matrix.of([[new Add([rational(1), new Pow(x, rational(2))]), rational(1)], [y, new Add([x, y])]])), { useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_matrix:3480", () => {
+    const [x, y] = symbols('x y');
+    expect(['\u23a1     2       \u23a4\n\u23a21 + x     1  \u23a5\n\u23a2             \u23a5\n\u23a3  y     x + y\u23a6', '\u23a1 2           \u23a4\n\u23a2x  + 1    1  \u23a5\n\u23a2             \u23a5\n\u23a3  y     x + y\u23a6'].includes(pretty(MutableDenseMatrix.from(Matrix.of([[new Add([rational(1), new Pow(x, rational(2))]), rational(1)], [y, new Add([x, y])]])), { useUnicode: true, wrapLine: false }))).toBe(true);
+  });
   it("test_pretty_matrix:3501", () => {
     const [x, y, theta, k, phi] = symbols('x y theta k phi');
     const unicode = pprintUseUnicode(false);
@@ -5768,38 +5742,30 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_print_builtin_set:4450", () => {
+  it("test_print_builtin_set:4450", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(EmptySet, { useUnicode: false, wrapLine: false }))).toBe('set()');
+      expect(text(pretty(new Set(), { useUnicode: false, wrapLine: false }))).toBe('set()');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_print_builtin_set:4451", () => {
+  it("test_print_builtin_set:4451", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(EmptySet, { useUnicode: true, wrapLine: false }))).toBe('set()');
+      expect(text(pretty(new Set(), { useUnicode: true, wrapLine: false }))).toBe('set()');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_print_builtin_set:4453", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(EmptySet, { useUnicode: false, wrapLine: false }))).toBe('frozenset()');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it.fails("test_print_builtin_set:4454", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(EmptySet, { useUnicode: true, wrapLine: false }))).toBe('frozenset()');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // a value without provenance ([object Object] JsFrozenSet)
+  //   assert pretty(frozenset()) == 'frozenset()'
+  //   => frozenset()
+  it.todo("test_print_builtin_set:4453");
+  // a value without provenance ([object Object] JsFrozenSet)
+  //   assert upretty(frozenset()) == 'frozenset()'
+  //   => frozenset()
+  it.todo("test_print_builtin_set:4454");
   it("test_print_builtin_set:4459", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -5886,31 +5852,24 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_sets:4505", () => {
-    const [x, y] = symbols('x y');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(new Set([new Pow(x, rational(2)), new Mul([x, y])]), { useUnicode: false, wrapLine: false }))).toBe('            2       \nfrozenset({x , x*y})');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it.fails("test_pretty_sets:4510", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(new Set([rational(1), rational(2), rational(3), rational(4), rational(5)]), { useUnicode: false, wrapLine: false }))).toBe('frozenset({1, 2, 3, 4, 5})');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it.fails("test_pretty_sets:4511", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(pretty(new Set([rational(1), rational(2), rational(3), rational(4), rational(5), rational(6), rational(7), rational(8), rational(9), rational(10), rational(11), rational(12)]), { useUnicode: false, wrapLine: false }))).toBe('frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // a value without provenance ([object Object] JsFrozenSet)
+  //   assert pretty(frozenset([x*y, x**2])) == \
+  //   """\
+  //               2       \n\
+  //   frozenset({x , x*y})\
+  //   """
+  //   =>             2       
+  //   frozenset({x , x*y})
+  it.todo("test_pretty_sets:4505");
+  // a value without provenance ([object Object] JsFrozenSet)
+  //   assert pretty(frozenset(range(1, 6))) == "frozenset({1, 2, 3, 4, 5})"
+  //   => frozenset({1, 2, 3, 4, 5})
+  it.todo("test_pretty_sets:4510");
+  // a value without provenance ([object Object] JsFrozenSet)
+  //   assert pretty(frozenset(range(1, 13))) == \
+  //           "frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})"
+  //   => frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})
+  it.todo("test_pretty_sets:4511");
   it("test_pretty_sets:4514", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -6578,12 +6537,12 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
     }
   });
   it.fails("test_pretty_sequences:4832", () => {
-    const a = new Sym('a');
-    expect(() => a.name).toThrow(NotImplementedError);
+    const [a, x] = symbols('a x');
+    expect(() => pretty(SeqFormula(new Pow(a, rational(2)), [a, rational(0), x]), { useUnicode: false, wrapLine: false })).toThrow(NotImplementedError);
   });
   it.fails("test_pretty_sequences:4833", () => {
-    const a = new Sym('a');
-    expect(() => a.name).toThrow(NotImplementedError);
+    const [a, x] = symbols('a x');
+    expect(() => pretty(SeqFormula(new Pow(a, rational(2)), [a, rational(0), x]), { useUnicode: true, wrapLine: false })).toThrow(NotImplementedError);
   });
   it("test_pretty_sequences:4839", () => {
     const [b, a] = symbols('b a');
@@ -7317,38 +7276,38 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Domain:5266", () => {
+  it("test_pretty_Domain:5266", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y, order=grlex]');
+      expect(text(pretty(new PolynomialRing(QQ, [x, y], 'grlex'), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y, order=grlex]');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Domain:5267", () => {
+  it("test_pretty_Domain:5267", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y, order=grlex]');
+      expect(text(pretty(new PolynomialRing(QQ, [x, y], 'grlex'), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y, order=grlex]');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Domain:5271", () => {
+  it("test_pretty_Domain:5271", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y, order=ilex]');
+      expect(text(pretty(new PolynomialRing(QQ, [x, y], 'ilex'), { useUnicode: false, wrapLine: false }))).toBe('QQ[x, y, order=ilex]');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_Domain:5272", () => {
+  it("test_pretty_Domain:5272", () => {
     const [x, y] = symbols('x y');
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(pretty(QQ.polyRing(x, y), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y, order=ilex]');
+      expect(text(pretty(new PolynomialRing(QQ, [x, y], 'ilex'), { useUnicode: true, wrapLine: false }))).toBe('\u211a[x, y, order=ilex]');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -7377,27 +7336,18 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert xpretty(S("0.3")*x, full_prec=True, use_unicode=False, wrap_line=False) in [
-  //           "0.300000000000000*x",
-  //           "x*0.300000000000000"
-  //       ]
-  //   => True
-  it.todo("test_pretty_prec:5279");
-  // printed with one-of-text
-  //   assert xpretty(S("0.3")*x, full_prec="auto", use_unicode=False, wrap_line=False) in [
-  //           "0.3*x",
-  //           "x*0.3"
-  //       ]
-  //   => True
-  it.todo("test_pretty_prec:5283");
-  // printed with one-of-text
-  //   assert xpretty(S("0.3")*x, full_prec=False, use_unicode=False, wrap_line=False) in [
-  //           "0.3*x",
-  //           "x*0.3"
-  //       ]
-  //   => True
-  it.todo("test_pretty_prec:5287");
+  it("test_pretty_prec:5279", () => {
+    const x = new Sym('x');
+    expect(['0.300000000000000*x', 'x*0.300000000000000'].includes(pretty(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), x]), { fullPrec: true, useUnicode: false, wrapLine: false }))).toBe(true);
+  });
+  it("test_pretty_prec:5283", () => {
+    const x = new Sym('x');
+    expect(['0.3*x', 'x*0.3'].includes(str(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), x])))).toBe(true);
+  });
+  it("test_pretty_prec:5287", () => {
+    const x = new Sym('x');
+    expect(['0.3*x', 'x*0.3'].includes(str(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), x])))).toBe(true);
+  });
   it("test_pretty_sum:5355", () => {
     const [k, n] = symbols('k n');
     const unicode = pprintUseUnicode(false);
@@ -7803,10 +7753,15 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
   //   assert xpretty(mygamma, use_unicode=True) == r"mygamma"
   //   => mygamma
   it.todo("test_function_subclass_different_name:5973");
-  // a function that did not come from the library
-  //   assert xpretty(mygamma(x), use_unicode=True) == r"mygamma(x)"
-  //   => mygamma(x)
-  it.todo("test_function_subclass_different_name:5974");
+  it("test_function_subclass_different_name:5974", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(pretty((defineFunction('mygamma', { eval: (_p0) => undefined }))(x), { useUnicode: true }))).toBe('mygamma(x)');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_SingularityFunction:5978", () => {
     const [x, n] = symbols('x n');
     const unicode = pprintUseUnicode(false);
@@ -9042,8 +8997,8 @@ describe("sympy/printing/pretty/tests/test_pretty.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_pretty_SymmetricDifference:6921", () => {
-    expect(() => str(new SymmetricDifferenceNode([interval(rational(2), rational(3), false, false), interval(rational(3), rational(5), false, false)]))).toThrow(NotImplementedError);
+  it("test_pretty_SymmetricDifference:6921", () => {
+    expect(() => pretty(new SymmetricDifferenceNode([interval(rational(2), rational(3), false, false), interval(rational(3), rational(5), false, false)]), { useUnicode: false, wrapLine: false })).toThrow(NotImplementedError);
   });
   it("test_pretty_Contains:6926", () => {
     const x = new Sym('x');

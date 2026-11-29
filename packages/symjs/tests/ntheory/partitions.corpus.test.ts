@@ -110,10 +110,9 @@ describe("sympy/ntheory/tests/test_partitions.py", () => {
   it("test__partition:20", () => {
     expect(sympyStr(Mod(fn('partition', [rational(100000)], { evaluate: true }), rational(10000000000)))).toBe('9421098519');
   });
-  // the replay does not finish
-  //   assert _partition(10000000) % 10**10 == 7677288980
-  //   => 7677288980
-  it.todo("test__partition:21");
+  it("test__partition:21", () => {
+    expect(sympyStr(Mod(fn('partition', [rational(10000000)], { evaluate: true }), rational(10000000000)))).toBe('7677288980');
+  });
   it("test_deprecated_ntheory_symbolic_functions:28", () => {
     expect(sympyStr(npartitions(rational(0)))).toBe('1');
   });

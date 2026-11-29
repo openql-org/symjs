@@ -1943,7 +1943,6 @@
       "Poly.one",
       "Poly.rcall",
       "Poly.refine",
-      "Poly.rep",
       "Poly.rewrite",
       "Poly.simplify",
       "Poly.sort_key",
@@ -21429,7 +21428,7 @@
      "testModule": "sympy.calculus.tests.test_util",
      "testFile": "sympy/calculus/tests/test_util.py",
      "inCorpus": true,
-     "caseCount": 234,
+     "caseCount": 221,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -28932,7 +28931,7 @@
      "testModule": "sympy.core.tests.test_function",
      "testFile": "sympy/core/tests/test_function.py",
      "inCorpus": true,
-     "caseCount": 521,
+     "caseCount": 518,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -29220,11 +29219,11 @@
      "testModule": "sympy.core.tests.test_logic",
      "testFile": "sympy/core/tests/test_logic.py",
      "inCorpus": true,
-     "caseCount": 82,
+     "caseCount": 37,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
-      "not-exported-api": 23,
+      "not-exported-api": 68,
       "stateful-iterator-input": 2
      },
      "incompleteTests": {}
@@ -31149,7 +31148,7 @@
      "testModule": "sympy.core.tests.test_numbers",
      "testFile": "sympy/core/tests/test_numbers.py",
      "inCorpus": true,
-     "caseCount": 2762,
+     "caseCount": 2760,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -31688,7 +31687,7 @@
      "testModule": "sympy.core.tests.test_power",
      "testFile": "sympy/core/tests/test_power.py",
      "inCorpus": true,
-     "caseCount": 323,
+     "caseCount": 303,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -39977,7 +39976,7 @@
      "testModule": "sympy.functions.elementary.tests.test_complexes",
      "testFile": "sympy/functions/elementary/tests/test_complexes.py",
      "inCorpus": true,
-     "caseCount": 504,
+     "caseCount": 502,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -40250,12 +40249,12 @@
      "testModule": "sympy.functions.elementary.tests.test_exponential",
      "testFile": "sympy/functions/elementary/tests/test_exponential.py",
      "inCorpus": true,
-     "caseCount": 541,
+     "caseCount": 465,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 1,
-      "not-exported-api": 4
+      "not-exported-api": 3
      },
      "incompleteTests": {}
     },
@@ -73996,7 +73995,6 @@
       "Poly.one",
       "Poly.rcall",
       "Poly.refine",
-      "Poly.rep",
       "Poly.rewrite",
       "Poly.simplify",
       "Poly.sort_key",
@@ -85622,12 +85620,12 @@
      "testModule": "sympy.polys.tests.test_orderings",
      "testFile": "sympy/polys/tests/test_orderings.py",
      "inCorpus": true,
-     "caseCount": 61,
+     "caseCount": 63,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "not-exported-api": 3,
-      "unserializable-input": 4
+      "unserializable-input": 2
      },
      "incompleteTests": {}
     },
@@ -87616,7 +87614,6 @@
       "Poly.one",
       "Poly.rcall",
       "Poly.refine",
-      "Poly.rep",
       "Poly.rewrite",
       "Poly.simplify",
       "Poly.sort_key",
@@ -87899,13 +87896,13 @@
      "testModule": "sympy.polys.tests.test_polytools",
      "testFile": "sympy/polys/tests/test_polytools.py",
      "inCorpus": true,
-     "caseCount": 1797,
+     "caseCount": 1801,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-tooslow": 1,
       "non-call-expression": 3,
-      "not-exported-api": 6,
+      "not-exported-api": 2,
       "reference-exception": 2,
       "unserializable-input": 31,
       "unsupported-assertion": 1
@@ -88831,20 +88828,12 @@
       "ComplexInterval.args",
       "ComplexInterval.func",
       "ComplexInterval.max_denom",
-      "RealInterval",
-      "RealInterval.a",
       "RealInterval.args",
-      "RealInterval.as_tuple",
-      "RealInterval.b",
-      "RealInterval.center",
-      "RealInterval.dx",
       "RealInterval.func",
       "RealInterval.is_disjoint",
       "RealInterval.max_denom",
       "RealInterval.refine",
       "RealInterval.refine_disjoint",
-      "RealInterval.refine_size",
-      "RealInterval.refine_step",
       "dup_count_complex_roots",
       "dup_count_real_roots",
       "dup_inner_isolate_negative_roots",
@@ -90072,7 +90061,7 @@
      "testModule": "sympy.printing.tests.test_latex",
      "testFile": "sympy/printing/tests/test_latex.py",
      "inCorpus": true,
-     "caseCount": 1293,
+     "caseCount": 1291,
      "gapCount": 1,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -90425,7 +90414,7 @@
      "testModule": "sympy.printing.pretty.tests.test_pretty",
      "testFile": "sympy/printing/pretty/tests/test_pretty.py",
      "inCorpus": true,
-     "caseCount": 1256,
+     "caseCount": 1252,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -90948,7 +90937,7 @@
      "testModule": "sympy.printing.tests.test_str",
      "testFile": "sympy/printing/tests/test_str.py",
      "inCorpus": true,
-     "caseCount": 496,
+     "caseCount": 495,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -95157,7 +95146,7 @@
      "testModule": "sympy.sets.tests.test_fancysets",
      "testFile": "sympy/sets/tests/test_fancysets.py",
      "inCorpus": true,
-     "caseCount": 894,
+     "caseCount": 892,
      "gapCount": 16,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -96856,7 +96845,7 @@
      "testModule": "sympy.sets.tests.test_sets",
      "testFile": "sympy/sets/tests/test_sets.py",
      "inCorpus": true,
-     "caseCount": 987,
+     "caseCount": 986,
      "gapCount": 32,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -98045,7 +98034,7 @@
      "testModule": "sympy.simplify.tests.test_simplify",
      "testFile": "sympy/simplify/tests/test_simplify.py",
      "inCorpus": true,
-     "caseCount": 420,
+     "caseCount": 413,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {},
@@ -98611,12 +98600,12 @@
      "testModule": "sympy.solvers.diophantine.tests.test_diophantine",
      "testFile": "sympy/solvers/diophantine/tests/test_diophantine.py",
      "inCorpus": true,
-     "caseCount": 2613,
+     "caseCount": 2623,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "non-call-expression": 36,
-      "not-exported-api": 15,
+      "not-exported-api": 5,
       "reference-exception": 1,
       "stateful-iterator-input": 1080,
       "unsupported-assertion": 12
@@ -98753,7 +98742,7 @@
      "testModule": "sympy.solvers.tests.test_inequalities",
      "testFile": "sympy/solvers/tests/test_inequalities.py",
      "inCorpus": true,
-     "caseCount": 167,
+     "caseCount": 161,
      "gapCount": 0,
      "timeoutCount": 0,
      "disallowedOmissions": {
@@ -100023,8 +100012,8 @@
      "testModule": "sympy.solvers.tests.test_solveset",
      "testFile": "sympy/solvers/tests/test_solveset.py",
      "inCorpus": true,
-     "caseCount": 855,
-     "gapCount": 14,
+     "caseCount": 827,
+     "gapCount": 28,
      "timeoutCount": 0,
      "disallowedOmissions": {
       "marked-skip": 1,
@@ -108073,7 +108062,7 @@
      "testModule": "sympy.tensor.array.expressions.tests.test_array_expressions",
      "testFile": "sympy/tensor/array/expressions/tests/test_array_expressions.py",
      "inCorpus": true,
-     "caseCount": 209,
+     "caseCount": 208,
      "gapCount": 25,
      "timeoutCount": 0,
      "disallowedOmissions": {

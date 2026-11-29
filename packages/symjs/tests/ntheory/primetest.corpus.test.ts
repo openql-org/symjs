@@ -188,111 +188,146 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   it("test_euler_pseudoprimes:42 (19)", () => {
     expect(sympyStr(isEulerPseudoprime(rational(28009), rational(3)))).toBe('True');
   });
-  it("test_euler_pseudoprimes:51", () => {
-    expect(sympyStr(isEulerPseudoprime(1729n, 1728))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (2)", () => {
-    expect(sympyStr(isEulerPseudoprime(2465n, 2464))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (3)", () => {
-    expect(sympyStr(isEulerPseudoprime(15841n, 15840))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (4)", () => {
-    expect(sympyStr(isEulerPseudoprime(41041n, 41040))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (5)", () => {
-    expect(sympyStr(isEulerPseudoprime(46657n, 46656))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (6)", () => {
-    expect(sympyStr(isEulerPseudoprime(75361n, 65532))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (7)", () => {
-    expect(sympyStr(isEulerPseudoprime(75361n, 75360))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (8)", () => {
-    expect(sympyStr(isEulerPseudoprime(162401n, 65534))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (9)", () => {
-    expect(sympyStr(isEulerPseudoprime(162401n, 131071))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (10)", () => {
-    expect(sympyStr(isEulerPseudoprime(162401n, 162400))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (11)", () => {
-    expect(sympyStr(isEulerPseudoprime(172081n, 65535))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (12)", () => {
-    expect(sympyStr(isEulerPseudoprime(172081n, 131071))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (13)", () => {
-    expect(sympyStr(isEulerPseudoprime(172081n, 172080))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (14)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 65535))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (15)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 131071))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (16)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 196607))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (17)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 262143))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (18)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 327679))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (19)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 393215))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (20)", () => {
-    expect(sympyStr(isEulerPseudoprime(399001n, 399000))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (21)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 65534))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (22)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 131071))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (23)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 196607))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (24)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 262142))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (25)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 327679))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (26)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 393214))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (27)", () => {
-    expect(sympyStr(isEulerPseudoprime(449065n, 449064))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (28)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 65535))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (29)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 131071))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (30)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 196607))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (31)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 262142))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (32)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 327679))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (33)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 393215))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (34)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 458751))).toBe('True');
-  });
-  it("test_euler_pseudoprimes:51 (35)", () => {
-    expect(sympyStr(isEulerPseudoprime(488881n, 488880))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (2)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (3)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (4)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (5)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (6)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (7)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (8)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (9)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (10)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (11)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (12)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (13)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (14)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (15)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (16)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (17)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (18)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (19)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (20)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (21)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (22)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (23)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (24)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (25)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (26)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (27)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (28)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (29)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (30)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (31)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (32)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (33)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (34)");
+  // the replay tests a library result that the generated test does not use
+  //   assert is_euler_pseudoprime(p, a)
+  //   => True
+  it.todo("test_euler_pseudoprimes:51 (35)");
   it("test_is_euler_jacobi_pseudoprime:55", () => {
     expect(sympyStr(isEulerJacobiPseudoprime(rational(11), rational(1)))).toBe('True');
   });
@@ -317,48 +352,106 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   it("test_is_extra_strong_lucas_prp:75", () => {
     expect(sympyStr(isExtraStrongLucasPrp(rational(169)))).toBe('False');
   });
-  it("test_prps:83", () => {
-    expect(sympyStr(mr(rational(65535), [2]))).toBe('False');
-  });
-  it("test_prps:83 (2)", () => {
-    expect(sympyStr(mr(rational(65281), [2]))).toBe('True');
-  });
-  it("test_prps:83 (3)", () => {
-    expect(sympyStr(mr(rational(99999), [2]))).toBe('False');
-  });
-  it("test_prps:83 (4)", () => {
-    expect(sympyStr(mr(rational(90751), [2]))).toBe('True');
-  });
-  it("test_prps:86", () => {
-    expect(sympyStr(mr(rational(65535), [3]))).toBe('False');
-  });
-  it("test_prps:86 (2)", () => {
-    expect(sympyStr(mr(rational(63139), [3]))).toBe('True');
-  });
-  it("test_prps:86 (3)", () => {
-    expect(sympyStr(mr(rational(99999), [3]))).toBe('False');
-  });
-  it("test_prps:86 (4)", () => {
-    expect(sympyStr(mr(rational(97567), [3]))).toBe('True');
-  });
-  it("test_prps:90", () => {
-    expect(sympyStr(mr(rational(65535), [325]))).toBe('False');
-  });
-  it("test_prps:90 (2)", () => {
-    expect(sympyStr(mr(rational(65441), [325]))).toBe('True');
-  });
-  it("test_prps:90 (3)", () => {
-    expect(sympyStr(mr(rational(99999), [325]))).toBe('False');
-  });
-  it("test_prps:90 (4)", () => {
-    expect(sympyStr(mr(rational(85879), [325]))).toBe('True');
-  });
-  it("test_prps:97", () => {
-    expect(sympyStr(mr(rational(65535), [9345883071009581737n]))).toBe('False');
-  });
-  it("test_prps:97 (2)", () => {
-    expect(sympyStr(mr(rational(99999), [9345883071009581737n]))).toBe('False');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [2])] == [
+  //           2047, 3277, 4033, 4681, 8321, 15841, 29341, 42799, 49141,
+  //           52633, 65281, 74665, 80581, 85489, 88357, 90751]
+  //   => False
+  it.todo("test_prps:83");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [2])] == [
+  //           2047, 3277, 4033, 4681, 8321, 15841, 29341, 42799, 49141,
+  //           52633, 65281, 74665, 80581, 85489, 88357, 90751]
+  //   => True
+  it.todo("test_prps:83 (2)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [2])] == [
+  //           2047, 3277, 4033, 4681, 8321, 15841, 29341, 42799, 49141,
+  //           52633, 65281, 74665, 80581, 85489, 88357, 90751]
+  //   => False
+  it.todo("test_prps:83 (3)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [2])] == [
+  //           2047, 3277, 4033, 4681, 8321, 15841, 29341, 42799, 49141,
+  //           52633, 65281, 74665, 80581, 85489, 88357, 90751]
+  //   => True
+  it.todo("test_prps:83 (4)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [3])] == [
+  //           121, 703, 1891, 3281, 8401, 8911, 10585, 12403, 16531,
+  //           18721, 19345, 23521, 31621, 44287, 47197, 55969, 63139,
+  //           74593, 79003, 82513, 87913, 88573, 97567]
+  //   => False
+  it.todo("test_prps:86");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [3])] == [
+  //           121, 703, 1891, 3281, 8401, 8911, 10585, 12403, 16531,
+  //           18721, 19345, 23521, 31621, 44287, 47197, 55969, 63139,
+  //           74593, 79003, 82513, 87913, 88573, 97567]
+  //   => True
+  it.todo("test_prps:86 (2)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [3])] == [
+  //           121, 703, 1891, 3281, 8401, 8911, 10585, 12403, 16531,
+  //           18721, 19345, 23521, 31621, 44287, 47197, 55969, 63139,
+  //           74593, 79003, 82513, 87913, 88573, 97567]
+  //   => False
+  it.todo("test_prps:86 (3)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [3])] == [
+  //           121, 703, 1891, 3281, 8401, 8911, 10585, 12403, 16531,
+  //           18721, 19345, 23521, 31621, 44287, 47197, 55969, 63139,
+  //           74593, 79003, 82513, 87913, 88573, 97567]
+  //   => True
+  it.todo("test_prps:86 (4)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [325])] == [
+  //           9, 25, 27, 49, 65, 81, 325, 341, 343, 697, 1141, 2059,
+  //           2149, 3097, 3537, 4033, 4681, 4941, 5833, 6517, 7987, 8911,
+  //           12403, 12913, 15043, 16021, 20017, 22261, 23221, 24649,
+  //           24929, 31841, 35371, 38503, 43213, 44173, 47197, 50041,
+  //           55909, 56033, 58969, 59089, 61337, 65441, 68823, 72641,
+  //           76793, 78409, 85879]
+  //   => False
+  it.todo("test_prps:90");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [325])] == [
+  //           9, 25, 27, 49, 65, 81, 325, 341, 343, 697, 1141, 2059,
+  //           2149, 3097, 3537, 4033, 4681, 4941, 5833, 6517, 7987, 8911,
+  //           12403, 12913, 15043, 16021, 20017, 22261, 23221, 24649,
+  //           24929, 31841, 35371, 38503, 43213, 44173, 47197, 50041,
+  //           55909, 56033, 58969, 59089, 61337, 65441, 68823, 72641,
+  //           76793, 78409, 85879]
+  //   => True
+  it.todo("test_prps:90 (2)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [325])] == [
+  //           9, 25, 27, 49, 65, 81, 325, 341, 343, 697, 1141, 2059,
+  //           2149, 3097, 3537, 4033, 4681, 4941, 5833, 6517, 7987, 8911,
+  //           12403, 12913, 15043, 16021, 20017, 22261, 23221, 24649,
+  //           24929, 31841, 35371, 38503, 43213, 44173, 47197, 50041,
+  //           55909, 56033, 58969, 59089, 61337, 65441, 68823, 72641,
+  //           76793, 78409, 85879]
+  //   => False
+  it.todo("test_prps:90 (3)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if mr(n, [325])] == [
+  //           9, 25, 27, 49, 65, 81, 325, 341, 343, 697, 1141, 2059,
+  //           2149, 3097, 3537, 4033, 4681, 4941, 5833, 6517, 7987, 8911,
+  //           12403, 12913, 15043, 16021, 20017, 22261, 23221, 24649,
+  //           24929, 31841, 35371, 38503, 43213, 44173, 47197, 50041,
+  //           55909, 56033, 58969, 59089, 61337, 65441, 68823, 72641,
+  //           76793, 78409, 85879]
+  //   => True
+  it.todo("test_prps:90 (4)");
+  // the replay tests a library result that the generated test does not use
+  //   assert not any(mr(n, [9345883071009581737]) for n in oddcomposites)
+  //   => False
+  it.todo("test_prps:97");
+  // the replay tests a library result that the generated test does not use
+  //   assert not any(mr(n, [9345883071009581737]) for n in oddcomposites)
+  //   => False
+  it.todo("test_prps:97 (2)");
   // at 1: no adapter for is_lucas_prp
   //   assert [n for n in oddcomposites if is_lucas_prp(n)] == [
   //           323, 377, 1159, 1829, 3827, 5459, 5777, 9071, 9179, 10877,
@@ -427,18 +520,34 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   //           58519, 75077, 97439]
   //   => True
   it.todo("test_prps:106 (4)");
-  it("test_prps:109", () => {
-    expect(sympyStr(isExtraStrongLucasPrp(rational(65535)))).toBe('False');
-  });
-  it("test_prps:109 (2)", () => {
-    expect(sympyStr(isExtraStrongLucasPrp(rational(39059)))).toBe('True');
-  });
-  it("test_prps:109 (3)", () => {
-    expect(sympyStr(isExtraStrongLucasPrp(rational(99999)))).toBe('False');
-  });
-  it("test_prps:109 (4)", () => {
-    expect(sympyStr(isExtraStrongLucasPrp(rational(75077)))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if is_extra_strong_lucas_prp(n)
+  //               ] == [
+  //           989, 3239, 5777, 10877, 27971, 29681, 30739, 31631, 39059,
+  //           72389, 73919, 75077]
+  //   => False
+  it.todo("test_prps:109");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if is_extra_strong_lucas_prp(n)
+  //               ] == [
+  //           989, 3239, 5777, 10877, 27971, 29681, 30739, 31631, 39059,
+  //           72389, 73919, 75077]
+  //   => True
+  it.todo("test_prps:109 (2)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if is_extra_strong_lucas_prp(n)
+  //               ] == [
+  //           989, 3239, 5777, 10877, 27971, 29681, 30739, 31631, 39059,
+  //           72389, 73919, 75077]
+  //   => False
+  it.todo("test_prps:109 (3)");
+  // the replay tests a library result that the generated test does not use
+  //   assert [n for n in oddcomposites if is_extra_strong_lucas_prp(n)
+  //               ] == [
+  //           989, 3239, 5777, 10877, 27971, 29681, 30739, 31631, 39059,
+  //           72389, 73919, 75077]
+  //   => True
+  it.todo("test_prps:109 (4)");
   it("test_proth_test:126", () => {
     expect(() => prothTest(rational(0))).toThrow(RangeError);
   });
@@ -1216,18 +1325,22 @@ describe("sympy/ntheory/tests/test_primetest.py", () => {
   it("test_isprime:213", () => {
     expect(() => isprime(Float.fromPrec({ man: 1n, exp: 1n }, 53))).toThrow(RangeError);
   });
-  it("test_isprime:150", () => {
-    expect(sympyStr(isprime(65535))).toBe('False');
-  });
-  it("test_isprime:150 (2)", () => {
-    expect(sympyStr(isprime(65521))).toBe('True');
-  });
-  it("test_isprime:150 (3)", () => {
-    expect(sympyStr(isprime(100000))).toBe('False');
-  });
-  it("test_isprime:150 (4)", () => {
-    expect(sympyStr(isprime(99991))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert (n in ps) == isprime(n)
+  //   => False
+  it.todo("test_isprime:150");
+  // the replay tests a library result that the generated test does not use
+  //   assert (n in ps) == isprime(n)
+  //   => True
+  it.todo("test_isprime:150 (2)");
+  // the replay tests a library result that the generated test does not use
+  //   assert (n in ps) == isprime(n)
+  //   => False
+  it.todo("test_isprime:150 (3)");
+  // the replay tests a library result that the generated test does not use
+  //   assert (n in ps) == isprime(n)
+  //   => True
+  it.todo("test_isprime:150 (4)");
   it("test_is_square:217", () => {
     expect(sympyStr(isSquare(rational(0)))).toBe('True');
   });

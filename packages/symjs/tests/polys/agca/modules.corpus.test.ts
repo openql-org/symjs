@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, CoercionFailed, DMP, FreeModule, ModuleElement, ModuleOrder, Mul, NotImplementedError, PolynomialRingBase, Pow, PythonMPQ, QQ, QuotientModule, QuotientRing, QuotientRingElement, SubModule, Sym, ZZ, add, buildProductOrder, grlex, identityHom, ilex, inclusionHom, lex, mul, pow, quotientHom, rational, subs, symbols } from '../../../src';
-import { asInstance, at, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, at, pyEquals, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.agca.modules", () => {
   it("QQ.old_poly_ring(x).free_module(3).basis()", () => {
@@ -314,7 +314,7 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   });
   it("test_FreeModuleElement:25", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([1, x, new Pow(x, rational(2))]))).not.toBe('[x, 0, 0]');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([1, x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([x, rational(0), rational(0)]))).toBe(false);
   });
   it("test_FreeModuleElement:27", () => {
     const [x, _x] = symbols('x _x');
@@ -333,12 +333,12 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
     expect(sympyStr(new FreeModule(new PolynomialRingBase(QQ, [x], 'grevlex'), rational(2)))).toBe('QQ[x]**2');
   });
   it("test_FreeModule:35", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new FreeModule(new PolynomialRingBase(QQ, [x], 'grevlex'), rational(2)))).not.toBe('QQ[y]**2');
+    const [x, y] = symbols('x y');
+    expect(pyEquals(new FreeModule(new PolynomialRingBase(QQ, [x], 'grevlex'), rational(2)), new PolynomialRingBase(QQ, [y], 'grevlex').freeModule(2))).toBe(false);
   });
   it("test_FreeModule:36", () => {
     const x = new Sym('x');
-    expect(sympyStr(new FreeModule(new PolynomialRingBase(QQ, [x], 'grevlex'), rational(2)))).not.toBe('QQ[x]**3');
+    expect(pyEquals(new FreeModule(new PolynomialRingBase(QQ, [x], 'grevlex'), rational(2)), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3))).toBe(false);
   });
   it("test_FreeModule:39", () => {
     const x = new Sym('x');
@@ -488,7 +488,7 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
     expect(sympyStr(!new ModuleOrder(lex, grlex, false).equals(new ModuleOrder(lex, grlex, false)))).toBe('False');
   });
   it("test_ModuleOrder:93", () => {
-    expect(sympyStr(new ModuleOrder(lex, grlex, false))).not.toBe('ModuleOrder(ilex, lex)');
+    expect(pyEquals(new ModuleOrder(lex, grlex, false), new ModuleOrder(ilex, lex, false))).toBe(false);
   });
   it("test_ModuleOrder:95", () => {
     expect(sympyStr(new ModuleOrder(lex, grlex, false).key([1, 2, 3]), 'ttt')).toBe('(1, (5, (2, 3)))');
@@ -506,19 +506,19 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   it.todo("test_SubModulePolyRing_global:106");
   it("test_SubModulePolyRing_global:107", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(rational(3)))).not.toBe('<[x**2 + y**2, 1, 0], [x, y, 1]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(rational(3)), new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([add(pow(x, 2), pow(y, 2)), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   it("test_SubModulePolyRing_global:108", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('QQ[x,y]**3');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3))).toBe(false);
   });
   it("test_SubModulePolyRing_global:109", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([1, 0, 0], [1, 2, 0], [1, 2, 3]))).not.toBe('<[x**2 + y**2, 1, 0], [x, y, 1]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([1, 0, 0], [1, 2, 0], [1, 2, 3]), new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([add(pow(x, 2), pow(y, 2)), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   it("test_SubModulePolyRing_global:110", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('<[1, 0, 0], [1, 2, 0], [1, 2, 3]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]), new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([rational(1), rational(0), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([rational(1), rational(2), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([rational(1), rational(2), rational(3)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   // the printed result differs (false)
   //   assert Fd == F.submodule(*F.basis())
@@ -589,9 +589,9 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
     const [x, y] = symbols('x y');
     expect(() => new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false).union(new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(1).convert([x])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(1).ambient, false))).toThrow(RangeError);
   });
-  it.fails("test_SubModulePolyRing_global:136", () => {
+  it("test_SubModulePolyRing_global:136", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([x, x, x]))).not.toBe('<[x, x, x]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).submodule([x, x, x]), new SubModule([new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).convert([x, x, x])], new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3).ambient, false, 'ilex'))).toBe(false);
   });
   // the printed result differs (false)
   //   assert F == Fd
@@ -603,19 +603,19 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   it.todo("test_SubModulePolyRing_local:146");
   it("test_SubModulePolyRing_local:147", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(rational(3)))).not.toBe('<[DMF([[1], [], [1, 0, 0]], [[1]], QQ), DMF([[1]], [[1]], QQ), DMF([[]], [[1]], QQ)], [DMF([[1], []], [[1]], QQ), DMF([[1, 0]], [[1]], QQ), DMF([[1]], [[1]], QQ)]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(rational(3)), new SubModule([new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([add(pow(x, 2), pow(y, 2)), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   it("test_SubModulePolyRing_local:148", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('QQ[x,y order=ilex]**3');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]), new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3))).toBe(false);
   });
   it("test_SubModulePolyRing_local:149", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).submodule([new Add([rational(1), x]), 0, 0], [new Add([rational(1), y]), new Add([rational(2), new Mul([rational(2), y])]), 0], [1, 2, 3]))).not.toBe('<[DMF([[1], [], [1, 0, 0]], [[1]], QQ), DMF([[1]], [[1]], QQ), DMF([[]], [[1]], QQ)], [DMF([[1], []], [[1]], QQ), DMF([[1, 0]], [[1]], QQ), DMF([[1]], [[1]], QQ)]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).submodule([new Add([rational(1), x]), 0, 0], [new Add([rational(1), y]), new Add([rational(2), new Mul([rational(2), y])]), 0], [1, 2, 3]), new SubModule([new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([add(pow(x, 2), pow(y, 2)), rational(1), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([x, y, rational(1)])], new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   it("test_SubModulePolyRing_local:150", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('<[DMF([[1], [1]], [[1]], QQ), DMF([[]], [[1]], QQ), DMF([[]], [[1]], QQ)], [DMF([[1, 1]], [[1]], QQ), DMF([[2, 2]], [[1]], QQ), DMF([[]], [[1]], QQ)], [DMF([[1]], [[1]], QQ), DMF([[2]], [[1]], QQ), DMF([[3]], [[1]], QQ)]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]), new SubModule([new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([add(1, x), rational(0), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([add(1, y), add(2, mul(2, y)), rational(0)]), new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).convert([rational(1), rational(2), rational(3)])], new PolynomialRingBase(QQ, [x, y], 'ilex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   // the printed result differs (false)
   //   assert Fd == F.submodule(*F.basis())
@@ -900,11 +900,11 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   it.todo("test_QuotientModuleElement:287");
   it("test_QuotientModule:296", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).not.toBe('QQ[x]**3');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3))).toBe(false);
   });
   it("test_QuotientModule:297", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).not.toBe('<[1, x, x**2]>');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, pow(x, 2)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false, 'lex'))).toBe(false);
   });
   it("test_QuotientModule:298", () => {
     const x = new Sym('x');
@@ -924,11 +924,11 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   it.todo("test_QuotientModule:303");
   it("test_QuotientModule:304", () => {
     const x = new Sym('x');
-    expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).not.toBe('<[2, 1, 0] + <[1, x, x**2]>>');
+    expect(pyEquals(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)), new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, pow(x, 2)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(2), rational(1), rational(0)])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, pow(x, 2)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).ambient, false))).toBe(false);
   });
   it("test_QuotientModule:305", () => {
     const x = new Sym('x');
-    expect(sympyStr(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).not.toBe('QQ[x]**3/<[1, x, x**2]>');
+    expect(pyEquals(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(2), rational(0), rational(0)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false).quotientModule(new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, new Pow(x, rational(2))])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)), new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), x, pow(x, 2)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)))).toBe(false);
   });
   it("test_QuotientModule:306", () => {
     const x = new Sym('x');
@@ -972,16 +972,12 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
     const v2 = y;
     const v3 = x;
     const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(rational(2)))).not.toBe('QQ[x]**2');
+    expect(pyEquals(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(rational(2)), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2))).toBe(false);
   });
-  it("test_ModulesQuotientRing:324", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(rational(2)))).not.toBe('(QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3');
-  });
+  // the arguments do not type-check against the public API
+  //   assert M1 != R.free_module(3)
+  //   => (QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3
+  it.todo("test_ModulesQuotientRing:324");
   it("test_ModulesQuotientRing:326", () => {
     const [x, y] = symbols('x y');
     const v1 = x;
@@ -1038,38 +1034,22 @@ describe("sympy/polys/agca/tests/test_modules.py", () => {
   //   assert Fd == F
   //   => (QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3
   it.todo("test_ModulesQuotientRing:339");
-  it("test_ModulesQuotientRing:340", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(rational(3)))).not.toBe('<[y**2 - 1 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [x + <x**2 + 1>, y + <x**2 + 1>, 1 + <x**2 + 1>]>');
-  });
-  it("test_ModulesQuotientRing:341", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('(QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3');
-  });
-  it("test_ModulesQuotientRing:342", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).submodule([new Pow(x, rational(2)), 0, 0], [1, 2, 0], [1, 2, 3]))).not.toBe('<[y**2 - 1 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [x + <x**2 + 1>, y + <x**2 + 1>, 1 + <x**2 + 1>]>');
-  });
-  it("test_ModulesQuotientRing:343", () => {
-    const [x, y] = symbols('x y');
-    const v1 = x;
-    const v2 = y;
-    const v3 = x;
-    const v4 = y;
-    expect(sympyStr(new QuotientRing(new PolynomialRingBase(QQ, [v1, v2], buildProductOrder([['lex', v1], ['ilex', v2]], [v1, v2])), new PolynomialRingBase(QQ, [v3, v4], buildProductOrder([['lex', v3], ['ilex', v4]], [v3, v4])).ideal(new Add([rational(1), new Pow(x, rational(2))]))).freeModule(3).submodule([new Add([new Pow(x, rational(2)), new Pow(y, rational(2))]), 1, 0], [x, y, 1]))).not.toBe('<[-1 + <x**2 + 1>, 0 + <x**2 + 1>, 0 + <x**2 + 1>], [1 + <x**2 + 1>, 2 + <x**2 + 1>, 0 + <x**2 + 1>], [1 + <x**2 + 1>, 2 + <x**2 + 1>, 3 + <x**2 + 1>]>');
-  });
+  // the arguments do not type-check against the public API
+  //   assert F != M
+  //   => <[y**2 - 1 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [x + <x**2 + 1>, y + <x**2 + 1>, 1 + <x**2 + 1>]>
+  it.todo("test_ModulesQuotientRing:340");
+  // the arguments do not type-check against the public API
+  //   assert M != F
+  //   => (QQ[x,y order=ProductOrder(lex, ilex)]/<x**2 + 1>)**3
+  it.todo("test_ModulesQuotientRing:341");
+  // the arguments do not type-check against the public API
+  //   assert Fd != M
+  //   => <[y**2 - 1 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [x + <x**2 + 1>, y + <x**2 + 1>, 1 + <x**2 + 1>]>
+  it.todo("test_ModulesQuotientRing:342");
+  // the arguments do not type-check against the public API
+  //   assert M != Fd
+  //   => <[-1 + <x**2 + 1>, 0 + <x**2 + 1>, 0 + <x**2 + 1>], [1 + <x**2 + 1>, 2 + <x**2 + 1>, 0 + <x**2 + 1>], [1 + <x**2 + 1>, 2 + <x**2 + 1>, 3 + <x**2 + 1>]>
+  it.todo("test_ModulesQuotientRing:343");
   // the printed result differs (false)
   //   assert Fd == F.submodule(*F.basis())
   //   => <[1 + <x**2 + 1>, 0 + <x**2 + 1>, 0 + <x**2 + 1>], [0 + <x**2 + 1>, 1 + <x**2 + 1>, 0 + <x**2 + 1>], [0 + <x**2 + 1>, 0 + <x**2 + 1>, 1 + <x**2 + 1>]>

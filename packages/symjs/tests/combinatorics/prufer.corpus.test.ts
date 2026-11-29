@@ -151,10 +151,10 @@ describe("sympy/combinatorics/tests/test_prufer.py", () => {
     expect(sympyStr(new Prufer([0, 1]).rank)).toBe('1');
   });
   it("test_round_trip:51", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new Prufer([[0, 1]]).pruferRepr)).toBe('[]');
   });
   it("test_round_trip:53", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new Prufer([]).pruferRepr)).toBe('[]');
   });
   it("test_round_trip:51 (2)", () => {
     expect(sympyStr(new Prufer([[0, 1], [0, 2]]).pruferRepr)).toBe('[0]');

@@ -879,6 +879,12 @@
    "reason": "^(unsupported-raises|unsupported-assertion)$",
    "detail": "_sorted_args|private representation _rep",
    "why": "The assertion reads a private attribute of SymPy's internal representation"
+  },
+  {
+   "group": "Python builtins and protocols",
+   "reason": "^(not-exported-api|unserializable-input|unstable-result-representation)$",
+   "detail": "whose condition is a Python callable of the test|^Python's `in` of|^dict$",
+   "why": "The assertion depends on a Python callable of the test, Python membership in a Python list, or the repr of a Python dict"
   }
  ]
 }

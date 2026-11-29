@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Circle, Curve, Ellipse, Line, Line2D, Mul, Point, Point2D, Polygon, Pow, Ray, RegularPolygon, Segment, Sym, fn, mul, pi, pow, rational, symbols } from '../../src';
-import { sympyMatches, sympyStr } from '../sympy-str';
+import { pyEquals, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.geometry.curve", () => {
   it("C.functions", () => {
@@ -49,7 +49,8 @@ describe("doctests of sympy.geometry.curve", () => {
     expect(sympyStr(Curve([mul(2, s), pow(s, 2)], [s, rational(0), rational(2)]).arbitraryPoint(a))).toBe('Point2D(2*a, a**2)');
   });
   it("Curve((t, t**2), (t, 0, 2)).free_symbols", () => {
-    expect(sympyStr(new Set())).toBe('set()');
+    const t = new Sym('t');
+    expect(sympyStr(Curve([t, pow(t, 2)], [t, rational(0), rational(2)]).freeSymbols())).toBe('set()');
   });
   it("Curve((t, t**2), (t, a, 2)).free_symbols", () => {
     const [t, a] = symbols('t a');
@@ -118,9 +119,9 @@ describe("sympy/geometry/tests/test_curve.py", () => {
     const s = new Sym('s');
     expect(sympyStr(Curve([new Mul([rational(2), s]), new Pow(s, rational(2))], [s, rational(0), rational(2)]).functions)).toBe('(2*s, s**2)');
   });
-  it.fails("test_curve:31", () => {
-    const s = new Sym('s');
-    expect(sympyStr(Curve([new Mul([rational(2), s]), new Pow(s, rational(2))], [s, rational(0), rational(2)]).arbitraryPoint())).not.toBe('Point2D(2*t, t**2)');
+  it("test_curve:31", () => {
+    const [s, t] = symbols('s t');
+    expect(pyEquals(Curve([new Mul([rational(2), s]), new Pow(s, rational(2))], [s, rational(0), rational(2)]).arbitraryPoint(), Point2D(mul(2, t), pow(t, 2), { evaluate: false }))).toBe(false);
   });
   it("test_curve:34", () => {
     const s = new Sym('s');

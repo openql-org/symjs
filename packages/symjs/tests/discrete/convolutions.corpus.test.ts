@@ -267,17 +267,19 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
   it("test_cyclic_convolution:157", () => {
     expect(() => convolution([1, 2, 3], [4, 5, 6], { cycle: -1 })).toThrow(RangeError);
   });
-  it("test_convolution_fft:161", () => {
-    expect(sympyStr([])).toBe('[]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert all(convolution_fft([], x, dps=y) == [] for x in ([], [1]) for y in (None, 3))
+  //   => []
+  it.todo("test_convolution_fft:161");
   it("test_convolution_fft:161 (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionFft([], [], { dps: 3 }))).toBe('[]');
   });
-  it("test_convolution_fft:161 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
-  });
+  // the arguments do not type-check against the public API
+  //   assert all(convolution_fft([], x, dps=y) == [] for x in ([], [1]) for y in (None, 3))
+  //   => []
+  it.todo("test_convolution_fft:161 (3)");
   it("test_convolution_fft:161 (4)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionFft([], [1], { dps: 3 }))).toBe('[]');
   });
   it("test_convolution_fft:162", () => {
     expect(sympyStr(convolutionFft([1, 2, 3], [4, 5, 6]))).toBe('[4, 13, 28, 27, 18]');
@@ -319,22 +321,22 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolutionFft([x, y], [y, x])).toThrow(RangeError);
   });
   it("test_convolution_ntt:198", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionNtt([], [], 998244353))).toBe('[]');
   });
   it("test_convolution_ntt:198 (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionNtt([], [], 19457))).toBe('[]');
   });
   it("test_convolution_ntt:198 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionNtt([], [], 1000000007))).toBe('[]');
   });
   it("test_convolution_ntt:198 (4)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionNtt([], [1], 998244353))).toBe('[]');
   });
   it("test_convolution_ntt:198 (5)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionNtt([], [1], 19457))).toBe('[]');
   });
   it("test_convolution_ntt:198 (6)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionNtt([], [1], 1000000007))).toBe('[]');
   });
   it("test_convolution_ntt:199", () => {
     expect(sympyStr(convolutionNtt([2], [3], 1000000007))).toBe('[6]');
@@ -367,10 +369,10 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolutionNtt(x, y, 998244353)).toThrow(TypeError);
   });
   it("test_convolution_fwht:218", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionFwht([], []))).toBe('[]');
   });
   it("test_convolution_fwht:219", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionFwht([], [1]))).toBe('[]');
   });
   it("test_convolution_fwht:220", () => {
     expect(sympyStr(convolutionFwht([1, 2, 3], [4, 5, 6]))).toBe('[32, 13, 18, 27]');
@@ -410,10 +412,10 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolutionFwht(new Mul([x, y]), new Add([u, v]))).toThrow(TypeError);
   });
   it("test_convolution_subset:260", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionSubset([], []))).toBe('[]');
   });
   it("test_convolution_subset:261", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(convolutionSubset([], [rational(1, 3)]))).toBe('[]');
   });
   it("test_convolution_subset:262", () => {
     expect(sympyStr(convolutionSubset([new Add([rational(6), new Mul([rational(3, 7), I])])], [rational(2, 3)]))).toBe('[4 + 2*I/7]');
@@ -456,10 +458,10 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => convolutionSubset(rational(7, 3), u)).toThrow(TypeError);
   });
   it("test_covering_product:298", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(coveringProduct([], []))).toBe('[]');
   });
   it("test_covering_product:299", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(coveringProduct([], [rational(1, 3)]))).toBe('[]');
   });
   it("test_covering_product:300", () => {
     expect(sympyStr(coveringProduct([new Add([rational(6), new Mul([rational(3, 7), I])])], [rational(2, 3)]))).toBe('[4 + 2*I/7]');
@@ -502,10 +504,10 @@ describe("sympy/discrete/tests/test_convolutions.py", () => {
     expect(() => coveringProduct(rational(7, 3), u)).toThrow(TypeError);
   });
   it("test_intersecting_product:342", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersectingProduct([], []))).toBe('[]');
   });
   it("test_intersecting_product:343", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intersectingProduct([], [rational(1, 3)]))).toBe('[]');
   });
   it("test_intersecting_product:344", () => {
     expect(sympyStr(intersectingProduct([new Add([rational(6), new Mul([rational(3, 7), I])])], [rational(2, 3)]))).toBe('[4 + 2*I/7]');

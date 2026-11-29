@@ -11,7 +11,7 @@ describe("sympy/liealgebras/tests/test_type_A.py", () => {
   it("test_type_A:7", () => {
     expect(sympyStr(Matrix.row(rational(2), rational(-1), rational(0), rational(-1), rational(2), rational(-1), rational(0), rational(-1), rational(2)).reshape(3, 3))).toBe('Matrix([[2, -1, 0], [-1, 2, -1], [0, -1, 2]])');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert c.basis() == 8
   //   => 8
   it.todo("test_type_A:8");
@@ -61,7 +61,7 @@ describe("sympy/liealgebras/tests/test_type_B.py", () => {
   it("test_type_B:10", () => {
     expect(sympyStr(CartanType('B3').simpleRoot(3))).toBe('[0, 0, 1]');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert c.basis() == 3
   //   => 3
   it.todo("test_type_B:11");
@@ -126,7 +126,7 @@ describe("sympy/liealgebras/tests/test_type_D.py", () => {
   it("test_type_D:9", () => {
     expect(sympyStr(CartanType('D4').cartanMatrix())).toBe('Matrix([[2, -1, 0, 0], [-1, 2, -1, -1], [0, -1, 2, 0], [0, -1, 0, 2]])');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert c.basis() == 6
   //   => 6
   it.todo("test_type_D:10");

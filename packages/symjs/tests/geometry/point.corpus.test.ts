@@ -78,7 +78,7 @@ describe("doctests of sympy.geometry.point", () => {
     expect(sympyStr(Point2D(x, y, { evaluate: false }).distance([0, 0]))).toBe('sqrt(x**2 + y**2)');
   });
   it("p1.intersection(p2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }).intersection(Point2D(rational(1), rational(1), { evaluate: false })))).toBe('[]');
   });
   it("p1.intersection(p3)", () => {
     expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }).intersection(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('[Point2D(0, 0)]');
@@ -190,7 +190,7 @@ describe("doctests of sympy.geometry.point", () => {
     expect(sympyStr(Point3D(rational(1), rational(2), rational(3), { evaluate: false }).directionRatio(Point3D(rational(2), rational(3), rational(5), { evaluate: false })))).toBe('[1, 1, 2]');
   });
   it("p1.intersection(p2) (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Point3D(rational(0), rational(0), rational(0), { evaluate: false }).intersection(Point3D(rational(1), rational(1), rational(1), { evaluate: false })))).toBe('[]');
   });
   it("p1.intersection(p3) (2)", () => {
     expect(sympyStr(Point3D(rational(0), rational(0), rational(0), { evaluate: false }).intersection(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('[Point3D(0, 0, 0)]');
@@ -371,10 +371,10 @@ describe("sympy/geometry/tests/test_point.py", () => {
     expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }).intersection(Point2D(rational(0), rational(0), { evaluate: false })))).toBe('[Point2D(0, 0)]');
   });
   it("test_point:82", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }).intersection(Point2D(rational(1), rational(1), { evaluate: false })))).toBe('[]');
   });
   it("test_point:83", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Point2D(rational(0), rational(0), { evaluate: false }).intersection(Line2D(Point2D(rational(1), rational(0), { evaluate: false }), Point2D(rational(2), rational(1), { evaluate: false }))))).toBe('[]');
   });
   it("test_point:85", () => {
     expect(sympyStr([Point3D(rational(0), rational(0), rational(0), { evaluate: false })])).toBe('[Point3D(0, 0, 0)]');
@@ -748,7 +748,7 @@ describe("sympy/geometry/tests/test_point.py", () => {
     expect(sympyStr(Point3D(rational(0), rational(0), rational(0), { evaluate: false }).intersection(Point3D(rational(0), rational(0), rational(0), { evaluate: false })))).toBe('[Point3D(0, 0, 0)]');
   });
   it("test_point3D:213", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(Point3D(rational(0), rational(0), rational(0), { evaluate: false }).intersection(Point3D(rational(1), rational(1), rational(1), { evaluate: false })))).toBe('[]');
   });
   it("test_point3D:216", () => {
     expect(sympyStr(Point3D(rational(1), rational(1), rational(1), { evaluate: false }).mul(5))).toBe('Point3D(5, 5, 5)');

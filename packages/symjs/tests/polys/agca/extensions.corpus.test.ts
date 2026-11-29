@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, ExtensionElement, FiniteExtension, Mul, NotImplementedError, NotInvertible, Poly, PolyRing, PolynomialRing, Pow, PythonMPQ, QQ, Sym, ZZ, add, fn, mul, parse, pow, pprintUseUnicode, preprocessDomain, rational, symbols, xreplace } from '../../../src';
-import { asInstance, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, pyEquals, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.agca.extensions", () => {
   it("R.rank", () => {
@@ -69,9 +69,9 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(x, [])).pow(2))).toBe('-1');
   });
-  it.fails("test_FiniteExtension:28", () => {
+  it("test_FiniteExtension:28", () => {
     const x = new Sym('x');
-    expect(sympyStr(new FiniteExtension(Poly.from(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(x, [])).pow(2))).not.toBe('-1');
+    expect(pyEquals(new FiniteExtension(Poly.from(xreplace(new Add([rational(1), new Pow(x, rational(2))]), []), [x], { domain: 'ZZ', pure: false })).convert(xreplace(x, [])).pow(2), rational(-1))).toBe(false);
   });
   it("test_FiniteExtension:29", () => {
     const x = new Sym('x');
@@ -181,7 +181,7 @@ describe("sympy/polys/agca/tests/test_extensions.py", () => {
   });
   it("test_FiniteExtension_eq_hash:71", () => {
     const x = new Sym('x');
-    expect(sympyStr(new FiniteExtension(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), [x], { domain: 'QQ', pure: false })))).not.toBe('ZZ[x]/(x**2 - 2)');
+    expect(pyEquals(new FiniteExtension(Poly.from(new Add([rational(-2), new Pow(x, rational(2))]), [x], { domain: 'QQ', pure: false })), new FiniteExtension(Poly.from(xreplace(add(-2, pow(x, 2)), []), [x], { domain: 'ZZ', pure: false })))).toBe(false);
   });
   it("test_FiniteExtension_mod:79", () => {
     const x = new Sym('x');

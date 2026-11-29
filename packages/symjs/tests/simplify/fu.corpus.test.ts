@@ -825,12 +825,12 @@ describe("sympy/simplify/tests/test_fu.py", () => {
     const x = new Sym('x');
     expect(sympyStr(fu(new Mul([new Pow(new Add([rational(4), fn('cos', [new Mul([rational(2), x])], { evaluate: false })]), rational(-1)), new Add([new Mul([rational(-14), new Pow(fn('sin', [x], { evaluate: false }), rational(3))]), new Mul([rational(35), fn('sin', [x], { evaluate: false })]), new Mul([rational(6), new Pow(rational(3), rational(1, 2)), new Pow(fn('cos', [x], { evaluate: false }), rational(3))]), new Mul([rational(9), new Pow(rational(3), rational(1, 2)), fn('cos', [x], { evaluate: false })])])])))).toBe('7*sin(x) + 3*sqrt(3)*cos(x)');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert fu(sin(x)/cos(x), measure=lambda x: x.count_ops()) == \
   //               tan(x)
   //   => tan(x)
   it.todo("test_objective:314");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert fu(sin(x)/cos(x), measure=lambda x: -x.count_ops()) == \
   //               sin(x)/cos(x)
   //   => sin(x)/cos(x)

@@ -48,10 +48,11 @@ describe("sympy/stats/tests/test_matrix_distributions.py", () => {
   it("test_MatrixGamma:24", () => {
     expect(sympyStr(new MatrixGammaDistribution([rational(1), rational(2), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]))]).set)).toBe('MatrixSet(2, 2, Reals)');
   });
-  // printed with class:MatrixGammaDistribution
-  //   assert isinstance(density(M), MatrixGammaDistribution)
-  //   => True
-  it.todo("test_MatrixGamma:25");
+  it("test_MatrixGamma:25", () => {
+    const M = new Sym('M');
+    const v1 = density(new RandomMatrixSymbol(M, rational(2), rational(2), new MatrixPSpace([M, new MatrixGammaDistribution([rational(1), rational(2), ImmutableDenseMatrix(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]]))]), rational(2), rational(2)])), undefined, {});
+    expect(v1 instanceof MatrixGammaDistribution).toBe(true);
+  });
   it("test_MatrixGamma:28", () => {
     expect(sympyMatches(doit(new Mul([rational(1, 4), new Pow(pi, rational(-1)), new Pow(Determinant(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]])), rational(-1)), new Pow(Determinant(new MatrixSymbol('X', rational(2), rational(2))), rational(-1, 2)), new Pow(E, Trace(MatMul(Matrix.of([[rational(-1, 2), rational(0)], [rational(0), rational(-1, 2)]]), new MatrixSymbol('X', rational(2), rational(2)))))])), 'exp(Trace(Matrix([\n[-1/2,    0],\n[   0, -1/2]])*X))/(4*pi*sqrt(Determinant(X)))')).toBe(true);
   });

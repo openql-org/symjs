@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { DiagramGrid } from '../../src/categories';
 import { BaseScalarField, CoordSystem, Differential, Manifold, Patch, R2R, WedgeProduct } from '../../src/diffgeom';
-import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedPermutation, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, derivative, finiteSet, fn, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
+import { AccumBounds, Add, Adjoint, AlgebraicField, AlgebraicNumber, And, AppliedPermutation, AppliedUndef, Array, ArrayElement, ArraySymbol, BlockMatrix, CRootOf, CartesianComplexRegion, Category, Complexes, CompositeMorphism, ConditionSet, ConditionalFiniteDomain, Contains, CoordSys3D, CosineTransform, CovarianceNode, Cross, Curl, Cycle, DFT, Determinant, Diagram, Dict, DiracDelta, Divergence, DomainMatrix, Dot, DotProduct, Dummy, E, ElementwiseApplyFunction, EmptySet, Equivalent, ExpectationNode, Expr, Float, FourierSeries, FourierTransform, FracField, Gradient, HadamardPower, HadamardProduct, Heaviside, I, IDFT, Identity, IdentityMorphism, Idx, ImageSet, ImmutableSparseNDimArray, Implies, IndexedBase, Integers, Inverse, InverseCosineTransform, InverseFourierTransform, InverseLaplaceTransform, InverseMellinTransform, InverseSineTransform, KroneckerDelta, KroneckerProduct, Lambda, LambertW, LaplaceTransform, Laplacian, LatexPrinter, LeviCivita, Limit, MatAdd, MatMul, MatPow, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, MellinTransform, Mod, Mul, MutableDenseNDimArray, MutableSparseNDimArray, NamedMorphism, Naturals, Naturals0, NormalDistribution, O, OmegaPower, OneMatrix, Or, Ordinal, PartialDerivative, Perm, PermutationMatrix, PolarComplexRegion, Poly, PolyRing, PolynomialRingBase, Pow, PowerBasis, PowerBasisElement, PowerSet, PrimeIdeal, ProbabilityNode, Product, ProductContinuousDomain, ProductSet, QQ, Quaternion, QuotientModule, QuotientRing, RandomSymbol, Range, Rational, Rationals, Reals, Relational, RootSumNode, S, SeqAddNode, SeqFormula, SeqMulNode, SeqPer, SetExpression, SetOp, SineTransform, SingleContinuousDomain, SingleContinuousPSpace, SingleFiniteDomain, SingularityFunction, Str, SubModule, Submodule, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifferenceNode, TensAdd, Tensor, TensorElement, TensorHead, TensorIndex, TensorIndexType, TensorProduct, TensorSymmetry, Trace, Transpose, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, VectorAdd, VectorMul, Wild, Xor, ZZ, ZeroMatrix, add, bell, defineFunction, derivative, finiteSet, fn, fps, frac, homomorphism, hyper, integral, interval, jn, latex, makeModElt, meijerg, mul, multilineLatex, not, oo, pi, piecewise, pow, pprintUseUnicode, rational, rebuild, str, symbols, sympifyMatrix, toCol, translate, xreplace, yn } from '../../src';
 import { asInstance, at, pyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.latex", () => {
@@ -4254,31 +4254,19 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_latex_functions:443 (2)", () => {
-    const x = new Sym('x');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(latex(new Pow(E, x), {}))).toBe('e^{x}');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_latex_functions:444 (2)", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(text(latex(new Add([E, new Pow(E, rational(2))]), {}))).toBe('e + e^{2}');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
   // a value without provenance ([object Object] FnClass)
   //   assert latex(mygamma) == r"\operatorname{mygamma}"
   //   => \operatorname{mygamma}
   it.todo("test_function_subclass_different_name:811");
-  // a function that did not come from the library
-  //   assert latex(mygamma(x)) == r"\operatorname{mygamma}{\left(x \right)}"
-  //   => \operatorname{mygamma}{\left(x \right)}
-  it.todo("test_function_subclass_different_name:812");
+  it("test_function_subclass_different_name:812", () => {
+    const x = new Sym('x');
+    const unicode = pprintUseUnicode(false);
+    try {
+      expect(text(latex((defineFunction('mygamma', { eval: (_p0) => undefined }))(x), {}))).toBe('\\operatorname{mygamma}{\\left(x \\right)}');
+    } finally {
+      pprintUseUnicode(unicode);
+    }
+  });
   it("test_hyper_printing:818", () => {
     const [x, z] = symbols('x z');
     const unicode = pprintUseUnicode(false);
@@ -5979,14 +5967,15 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert latex(y) in [r'\beta + x', r'x + \beta']
-  //   => True
-  it.todo("test_issue_3568:1417");
-  // printed with one-of-text
-  //   assert latex(y) in [r'\beta + x', r'x + \beta']
-  //   => True
-  it.todo("test_issue_3568:1421");
+  it("test_issue_3568:1417", () => {
+    const x = new Sym('x');
+    const sym0 = new Sym('\\beta');
+    expect(['\\beta + x', 'x + \\beta'].includes(str(new Add([sym0, x])))).toBe(true);
+  });
+  it("test_issue_3568:1421", () => {
+    const [beta, x] = symbols('beta x');
+    expect(['\\beta + x', 'x + \\beta'].includes(latex(new Add([beta, x]), {}))).toBe(true);
+  });
   it("test_latex:1425", () => {
     const tau = new Sym('tau');
     const unicode = pprintUseUnicode(false);
@@ -7825,22 +7814,18 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert latex(C - 2*B) in [r'- 2 B + C', r'C -2 B']
-  //   => True
-  it.todo("test_matAdd:1852");
-  // printed with one-of-text
-  //   assert latex(C + 2*B) in [r'2 B + C', r'C + 2 B']
-  //   => True
-  it.todo("test_matAdd:1853");
-  // printed with one-of-text
-  //   assert latex(B - 2*C) in [r'B - 2 C', r'- 2 C + B']
-  //   => True
-  it.todo("test_matAdd:1854");
-  // printed with one-of-text
-  //   assert latex(B + 2*C) in [r'B + 2 C', r'2 C + B']
-  //   => True
-  it.todo("test_matAdd:1855");
+  it("test_matAdd:1852", () => {
+    expect(['- 2 B + C', 'C -2 B'].includes(latex(MatAdd(MatMul(rational(-2), new MatrixSymbol('B', rational(5), rational(5))), new MatrixSymbol('C', rational(5), rational(5)))))).toBe(true);
+  });
+  it("test_matAdd:1853", () => {
+    expect(['2 B + C', 'C + 2 B'].includes(latex(MatAdd(MatMul(rational(2), new MatrixSymbol('B', rational(5), rational(5))), new MatrixSymbol('C', rational(5), rational(5)))))).toBe(true);
+  });
+  it("test_matAdd:1854", () => {
+    expect(['B - 2 C', '- 2 C + B'].includes(latex(MatAdd(MatMul(rational(-2), new MatrixSymbol('C', rational(5), rational(5))), new MatrixSymbol('B', rational(5), rational(5)))))).toBe(true);
+  });
+  it("test_matAdd:1855", () => {
+    expect(['B + 2 C', '2 C + B'].includes(latex(MatAdd(MatMul(rational(2), new MatrixSymbol('C', rational(5), rational(5))), new MatrixSymbol('B', rational(5), rational(5)))))).toBe(true);
+  });
   it("test_matAdd:1857", () => {
     const n = new Sym('n');
     const unicode = pprintUseUnicode(false);
@@ -7924,11 +7909,9 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert latex(-2*A*(A + 2*B)) in [r'- 2 A \left(A + 2 B\right)',
-  //                                           r'- 2 A \left(2 B + A\right)']
-  //   => True
-  it.todo("test_matMul:1873");
+  it("test_matMul:1873", () => {
+    expect(['- 2 A \\left(A + 2 B\\right)', '- 2 A \\left(2 B + A\\right)'].includes(latex(MatMul(rational(-2), new MatrixSymbol('A', rational(5), rational(5)), MatAdd(MatMul(rational(2), new MatrixSymbol('B', rational(5), rational(5))), new MatrixSymbol('A', rational(5), rational(5))))))).toBe(true);
+  });
   it("test_latex_MatrixSlice:1884", () => {
     const n = new Sym('n', { integer: true });
     const unicode = pprintUseUnicode(false);
@@ -11507,18 +11490,20 @@ describe("sympy/printing/tests/test_latex.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // the generated test does not reproduce the replay
-  //   assert latex(I) == r'j'
-  //   => j
-  it.todo("test_global_settings:3126");
-  it("test_global_settings:3134", () => {
+  it("test_global_settings:3126", () => {
     const unicode = pprintUseUnicode(false);
     try {
-      expect(text(latex(I, {}))).toBe('i');
+      LatexPrinter.setGlobalSettings({ imaginaryUnit: 'j' });
+      LatexPrinter.setGlobalSettings({});
+      expect(text(latex(I, {}))).toBe('j');
     } finally {
       pprintUseUnicode(unicode);
     }
   });
+  // the generated test does not reproduce the replay
+  //   assert latex(I) == r'i'
+  //   => i
+  it.todo("test_global_settings:3134");
   it("test_printing_latex_array_expressions:3142", () => {
     const unicode = pprintUseUnicode(false);
     try {

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ExactQuotientFailed, Monomial, Sym, itermonomials, monomialCount, monomialDeg, monomialDiv, monomialDivides, monomialGcd, monomialLcm, monomialLdiv, monomialMax, monomialMin, monomialMul, monomialPow, pprintUseUnicode, rational, symbols } from '../../src';
-import { asItems, pyStr, sympyMatches, sympyStr } from '../sympy-str';
+import { asItems, pySet, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.monomials", () => {
   it("monomial_count(2, 2)", () => {
@@ -47,30 +47,24 @@ describe("doctests of sympy.polys.monomials", () => {
 });
 
 describe("sympy/polys/tests/test_monomials.py", () => {
-  // printed with set
-  //   assert set(itermonomials([], 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:21");
-  // printed with set
-  //   assert set(itermonomials([], 1)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:22");
-  // printed with set
-  //   assert set(itermonomials([], 2)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:23");
-  // printed with set
-  //   assert set(itermonomials([], 0, 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:25");
-  // printed with set
-  //   assert set(itermonomials([], 1, 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:26");
-  // printed with set
-  //   assert set(itermonomials([], 2, 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:27");
+  it("test_monomials:21", () => {
+    expect(sympyMatches(pySet(itermonomials([], 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:22", () => {
+    expect(sympyMatches(pySet(itermonomials([], 1)), '{1}')).toBe(true);
+  });
+  it("test_monomials:23", () => {
+    expect(sympyMatches(pySet(itermonomials([], 2)), '{1}')).toBe(true);
+  });
+  it("test_monomials:25", () => {
+    expect(sympyMatches(pySet(itermonomials([], 0, 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:26", () => {
+    expect(sympyMatches(pySet(itermonomials([], 1, 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:27", () => {
+    expect(sympyMatches(pySet(itermonomials([], 2, 0)), '{1}')).toBe(true);
+  });
   // the error comes from the replay, not from the library
   //   raises(StopIteration, lambda: next(itermonomials([], 0, 1)))
   //   => None
@@ -83,18 +77,15 @@ describe("sympy/polys/tests/test_monomials.py", () => {
   //   raises(StopIteration, lambda: next(itermonomials([], 0, 3)))
   //   => None
   it.todo("test_monomials:31");
-  // printed with set
-  //   assert set(itermonomials([], 0, 1)) == set()
-  //   => set()
-  it.todo("test_monomials:33");
-  // printed with set
-  //   assert set(itermonomials([], 0, 2)) == set()
-  //   => set()
-  it.todo("test_monomials:34");
-  // printed with set
-  //   assert set(itermonomials([], 0, 3)) == set()
-  //   => set()
-  it.todo("test_monomials:35");
+  it("test_monomials:33", () => {
+    expect(sympyMatches(pySet(itermonomials([], 0, 1)), 'set()')).toBe(true);
+  });
+  it("test_monomials:34", () => {
+    expect(sympyMatches(pySet(itermonomials([], 0, 2)), 'set()')).toBe(true);
+  });
+  it("test_monomials:35", () => {
+    expect(sympyMatches(pySet(itermonomials([], 0, 3)), 'set()')).toBe(true);
+  });
   it("test_monomials:37", () => {
     expect(() => itermonomials([], -1)).toThrow(RangeError);
   });
@@ -106,91 +97,89 @@ describe("sympy/polys/tests/test_monomials.py", () => {
     const [x, y] = symbols('x y');
     expect(() => itermonomials([x, y], -1)).toThrow(RangeError);
   });
-  // printed with set
-  //   assert set(itermonomials([x], 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:41");
-  // printed with set
-  //   assert set(itermonomials([x], 1)) == {S.One, x}
-  //   => {1, x}
-  it.todo("test_monomials:42");
-  // printed with set
-  //   assert set(itermonomials([x], 2)) == {S.One, x, x**2}
-  //   => {1, x, x**2}
-  it.todo("test_monomials:43");
-  // printed with set
-  //   assert set(itermonomials([x], 3)) == {S.One, x, x**2, x**3}
-  //   => {1, x, x**2, x**3}
-  it.todo("test_monomials:44");
-  // printed with set
-  //   assert set(itermonomials([x, y], 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:46");
-  // printed with set
-  //   assert set(itermonomials([x, y], 1)) == {S.One, x, y}
-  //   => {y, 1, x}
-  it.todo("test_monomials:47");
-  // printed with set
-  //   assert set(itermonomials([x, y], 2)) == {S.One, x, y, x**2, y**2, x*y}
-  //   => {1, x**2, y, y**2, x*y, x}
-  it.todo("test_monomials:48");
-  // printed with set
-  //   assert set(itermonomials([x, y], 3)) == \
-  //               {S.One, x, y, x**2, x**3, y**2, y**3, x*y, x*y**2, y*x**2}
-  //   => {1, x**3, x**2, y**3, y, y**2, x*y**2, x*y, x**2*y, x}
-  it.todo("test_monomials:49");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:53");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], 1)) == {S.One, i, j, k}
-  //   => {1, j, i, k}
-  it.todo("test_monomials:54");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], 2)) == \
-  //              {S.One, i, j, k, i**2, j**2, k**2, i*j, i*k, j*i, j*k, k*i, k*j}
-  //   => {1, j*k, j, j**2, k*j, i**2, i*k, k*i, j*i, k, i*j, i, k**2}
-  it.todo("test_monomials:55");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], 3)) == \
-  //               {S.One, i, j, k, i**2, j**2, k**2, i*j, i*k, j*i, j*k, k*i, k*j,
-  //                       i**3, j**3, k**3,
-  //                       i**2 * j, i**2 * k, j * i**2, k * i**2,
-  //                       j**2 * i, j**2 * k, i * j**2, k * j**2,
-  //                       k**2 * i, k**2 * j, i * k**2, j * k**2,
-  //                       i*j*i, i*k*i, j*i*j, j*k*j, k*i*k, k*j*k,
-  //                       i*j*k, i*k*j, j*i*k, j*k*i, k*i*j, k*j*i,
-  //               }
-  //   => {1, j**2*k, i*k**2, j**2, k*j, i*k, k*j**2, k**2*j, k*i*j, k*i, k**2*i, k**3, i*k*j, i*k*i, i**2*j, k*j*i, k, i*j, i, j**2*i, i*j**2, j*k**2, i**3, k**2, j*k*j, i*j*k, j*k, j*i*k, j*k*i, j*i**2, k*i*k, j**3, j, j*i*j, i**2, k*i**2, j*i, i*j*i, i**2*k, k*j*k}
-  it.todo("test_monomials:58");
-  // printed with set
-  //   assert set(itermonomials([x, i, j], 0)) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:68");
-  // printed with set
-  //   assert set(itermonomials([x, i, j], 1)) == {S.One, x, i, j}
-  //   => {1, x, i, j}
-  it.todo("test_monomials:69");
-  // printed with set
-  //   assert set(itermonomials([x, i, j], 2)) == {S.One, x, i, j, x*i, x*j, i*j, j*i, x**2, i**2, j**2}
-  //   => {i*j, 1, x**2, j, j**2, i**2, x*j, x*i, j*i, x, i}
-  it.todo("test_monomials:70");
-  // printed with set
-  //   assert set(itermonomials([x, i, j], 3)) == \
-  //               {S.One, x, i, j, x*i, x*j, i*j, j*i, x**2, i**2, j**2,
-  //                               x**3, i**3, j**3,
-  //                               x**2 * i, x**2 * j,
-  //                               x * i**2, j * i**2, i**2 * j, i*j*i,
-  //                               x * j**2, i * j**2, j**2 * i, j*i*j,
-  //                               x * i * j, x * j * i
-  //               }
-  //   => {1, j**2, x, i**2*j, x*i**2, i*j, i, j**2*i, i*j**2, i**3, x**3, x*j**2, x*j, x*i*j, x*i, x**2*j, j*i**2, x**2*i, j**3, x**2, j, j*i*j, i**2, j*i, i*j*i, x*j*i}
-  it.todo("test_monomials:71");
-  // printed with set
-  //   assert set(itermonomials([], [])) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:81");
+  it("test_monomials:41", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:42", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], 1)), '{1, x}')).toBe(true);
+  });
+  it("test_monomials:43", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], 2)), '{1, x, x**2}')).toBe(true);
+  });
+  it("test_monomials:44", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], 3)), '{1, x, x**2, x**3}')).toBe(true);
+  });
+  it("test_monomials:46", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:47", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], 1)), '{y, 1, x}')).toBe(true);
+  });
+  it("test_monomials:48", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], 2)), '{1, x**2, y, y**2, x*y, x}')).toBe(true);
+  });
+  it("test_monomials:49", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], 3)), '{1, x**3, x**2, y**3, y, y**2, x*y**2, x*y, x**2*y, x}')).toBe(true);
+  });
+  it("test_monomials:53", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:54", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], 1)), '{1, j, i, k}')).toBe(true);
+  });
+  it("test_monomials:55", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], 2)), '{1, j*k, j, j**2, k*j, i**2, i*k, k*i, j*i, k, i*j, i, k**2}')).toBe(true);
+  });
+  it("test_monomials:58", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], 3)), '{1, j**2*k, i*k**2, j**2, k*j, i*k, k*j**2, k**2*j, k*i*j, k*i, k**2*i, k**3, i*k*j, i*k*i, i**2*j, k*j*i, k, i*j, i, j**2*i, i*j**2, j*k**2, i**3, k**2, j*k*j, i*j*k, j*k, j*i*k, j*k*i, j*i**2, k*i*k, j**3, j, j*i*j, i**2, k*i**2, j*i, i*j*i, i**2*k, k*j*k}')).toBe(true);
+  });
+  it("test_monomials:68", () => {
+    const x = new Sym('x');
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, i, j], 0)), '{1}')).toBe(true);
+  });
+  it("test_monomials:69", () => {
+    const x = new Sym('x');
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, i, j], 1)), '{1, x, i, j}')).toBe(true);
+  });
+  it("test_monomials:70", () => {
+    const x = new Sym('x');
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, i, j], 2)), '{i*j, 1, x**2, j, j**2, i**2, x*j, x*i, j*i, x, i}')).toBe(true);
+  });
+  it("test_monomials:71", () => {
+    const x = new Sym('x');
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, i, j], 3)), '{1, j**2, x, i**2*j, x*i**2, i*j, i, j**2*i, i*j**2, i**3, x**3, x*j**2, x*j, x*i*j, x*i, x**2*j, j*i**2, x**2*i, j**3, x**2, j, j*i*j, i**2, j*i, i*j*i, x*j*i}')).toBe(true);
+  });
+  it("test_monomials:81", () => {
+    expect(sympyMatches(pySet(itermonomials([], [])), '{1}')).toBe(true);
+  });
   it("test_monomials:83", () => {
     expect(() => itermonomials([], [0])).toThrow(RangeError);
   });
@@ -257,188 +246,210 @@ describe("sympy/polys/tests/test_monomials.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(() => itermonomials([x, y, z], [0, 0, 3], [0, 1, 2])).toThrow(RangeError);
   });
-  // printed with set
-  //   assert set(itermonomials([x], [0])) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:108");
-  // printed with set
-  //   assert set(itermonomials([x], [1])) == {S.One, x}
-  //   => {1, x}
-  it.todo("test_monomials:109");
-  // printed with set
-  //   assert set(itermonomials([x], [2])) == {S.One, x, x**2}
-  //   => {1, x, x**2}
-  it.todo("test_monomials:110");
-  // printed with set
-  //   assert set(itermonomials([x], [3])) == {S.One, x, x**2, x**3}
-  //   => {1, x, x**2, x**3}
-  it.todo("test_monomials:111");
-  // printed with set
-  //   assert set(itermonomials([x], [3], [1])) == {x, x**3, x**2}
-  //   => {x**2, x, x**3}
-  it.todo("test_monomials:113");
-  // printed with set
-  //   assert set(itermonomials([x], [3], [2])) == {x**3, x**2}
-  //   => {x**2, x**3}
-  it.todo("test_monomials:114");
-  // printed with set
-  //   assert set(itermonomials([x, y], 3, 3)) == {x**3, x**2*y, x*y**2, y**3}
-  //   => {x**2*y, x*y**2, x**3, y**3}
-  it.todo("test_monomials:116");
-  // printed with set
-  //   assert set(itermonomials([x, y], 3, 2)) == {x**2, x*y, y**2, x**3, x**2*y, x*y**2, y**3}
-  //   => {x**3, x**2, y**3, y**2, x*y**2, x*y, x**2*y}
-  it.todo("test_monomials:117");
-  // printed with set
-  //   assert set(itermonomials([x, y], [0, 0])) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:119");
-  // printed with set
-  //   assert set(itermonomials([x, y], [0, 1])) == {S.One, y}
-  //   => {y, 1}
-  it.todo("test_monomials:120");
-  // printed with set
-  //   assert set(itermonomials([x, y], [0, 2])) == {S.One, y, y**2}
-  //   => {y, 1, y**2}
-  it.todo("test_monomials:121");
-  // printed with set
-  //   assert set(itermonomials([x, y], [0, 2], [0, 1])) == {y, y**2}
-  //   => {y, y**2}
-  it.todo("test_monomials:122");
-  // printed with set
-  //   assert set(itermonomials([x, y], [0, 2], [0, 2])) == {y**2}
-  //   => {y**2}
-  it.todo("test_monomials:123");
-  // printed with set
-  //   assert set(itermonomials([x, y], [1, 0])) == {S.One, x}
-  //   => {1, x}
-  it.todo("test_monomials:125");
-  // printed with set
-  //   assert set(itermonomials([x, y], [1, 1])) == {S.One, x, y, x*y}
-  //   => {y, 1, x, x*y}
-  it.todo("test_monomials:126");
-  // printed with set
-  //   assert set(itermonomials([x, y], [1, 2])) == {S.One, x, y, x*y, y**2, x*y**2}
-  //   => {1, y, y**2, x*y**2, x*y, x}
-  it.todo("test_monomials:127");
-  // printed with set
-  //   assert set(itermonomials([x, y], [1, 2], [1, 1])) == {x*y, x*y**2}
-  //   => {x*y**2, x*y}
-  it.todo("test_monomials:128");
-  // printed with set
-  //   assert set(itermonomials([x, y], [1, 2], [1, 2])) == {x*y**2}
-  //   => {x*y**2}
-  it.todo("test_monomials:129");
-  // printed with set
-  //   assert set(itermonomials([x, y], [2, 0])) == {S.One, x, x**2}
-  //   => {1, x, x**2}
-  it.todo("test_monomials:131");
-  // printed with set
-  //   assert set(itermonomials([x, y], [2, 1])) == {S.One, x, y, x*y, x**2, x**2*y}
-  //   => {1, x**2, y, x*y, x**2*y, x}
-  it.todo("test_monomials:132");
-  // printed with set
-  //   assert set(itermonomials([x, y], [2, 2])) == \
-  //               {S.One, y**2, x*y**2, x, x*y, x**2, x**2*y**2, y, x**2*y}
-  //   => {1, x**2, x**2*y, y, y**2, x*y**2, x*y, x**2*y**2, x}
-  it.todo("test_monomials:133");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], 2, 2)) == \
-  //               {k*i, i**2, i*j, j*k, j*i, k**2, j**2, k*j, i*k}
-  //   => {j*k, j**2, k*j, i**2, i*k, k*i, j*i, i*j, k**2}
-  it.todo("test_monomials:137");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], 3, 2)) == \
-  //               {j*k**2, i*k**2, k*i*j, k*i**2, k**2, j*k*j, k*j**2, i*k*i, i*j,
-  //                       j**2*k, i**2*j, j*i*k, j**3, i**3, k*j*i, j*k*i, j*i,
-  //                       k**2*j, j*i**2, k*j, k*j*k, i*j*i, j*i*j, i*j**2, j**2,
-  //                       k*i*k, i**2, j*k, i*k, i*k*j, k**3, i**2*k, j**2*i, k**2*i,
-  //                       i*j*k, k*i
-  //               }
-  //   => {j**2*k, i*k**2, j**2, k*j, k*i*j, k*j**2, k**2*j, i*k, k*i, k**2*i, k**3, i*k*j, i*k*i, i**2*j, k*j*i, i*j, j**2*i, i*j*k, j*k*j, j*k**2, i**3, j*i*k, k**2, i*j**2, j*k*i, j*k, j*i**2, k*i*k, j**3, j*i*j, i**2, k*i**2, j*i, i*j*i, i**2*k, k*j*k}
-  it.todo("test_monomials:139");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [0, 0, 0])) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:146");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [0, 0, 1])) == {1, k}
-  //   => {1, k}
-  it.todo("test_monomials:147");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [0, 1, 0])) == {1, j}
-  //   => {1, j}
-  it.todo("test_monomials:148");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [1, 0, 0])) == {i, 1}
-  //   => {1, i}
-  it.todo("test_monomials:149");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [0, 0, 2])) == {k**2, 1, k}
-  //   => {1, k, k**2}
-  it.todo("test_monomials:150");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [0, 2, 0])) == {1, j, j**2}
-  //   => {1, j, j**2}
-  it.todo("test_monomials:151");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [2, 0, 0])) == {i, 1, i**2}
-  //   => {1, i, i**2}
-  it.todo("test_monomials:152");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [1, 1, 1])) == {1, k, j, j*k, i*k, i, i*j, i*j*k}
-  //   => {1, j*k, j, i*k, k, i*j, i, i*j*k}
-  it.todo("test_monomials:153");
-  // printed with set
-  //   assert set(itermonomials([i, j, k], [2, 2, 2])) == \
-  //               {1, k, i**2*k**2, j*k, j**2, i, i*k, j*k**2, i*j**2*k**2,
-  //                       i**2*j, i**2*j**2, k**2, j**2*k, i*j**2*k,
-  //                       j**2*k**2, i*j, i**2*k, i**2*j**2*k, j, i**2*j*k,
-  //                       i*j**2, i*k**2, i*j*k, i**2*j**2*k**2, i*j*k**2, i**2, i**2*j*k**2
-  //               }
-  //   => {1, i*j**2*k, j**2*k**2, i**2*j**2*k, j**2*k, i*k**2, j**2, i*k, i**2*j**2, i**2*j, i**2*j*k**2, i**2*j*k, k, i*j*k**2, i*j, i, i*j*k, i*j**2, j*k**2, k**2, j*k, i**2*j**2*k**2, j, i**2, i**2*k**2, i**2*k, i*j**2*k**2}
-  it.todo("test_monomials:154");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [0, 0, 0])) == {S.One}
-  //   => {1}
-  it.todo("test_monomials:161");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [0, 0, 1])) == {1, k}
-  //   => {1, k}
-  it.todo("test_monomials:162");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [0, 1, 0])) == {1, j}
-  //   => {1, j}
-  it.todo("test_monomials:163");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [1, 0, 0])) == {x, 1}
-  //   => {1, x}
-  it.todo("test_monomials:164");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [0, 0, 2])) == {k**2, 1, k}
-  //   => {1, k, k**2}
-  it.todo("test_monomials:165");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [0, 2, 0])) == {1, j, j**2}
-  //   => {1, j, j**2}
-  it.todo("test_monomials:166");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [2, 0, 0])) == {x, 1, x**2}
-  //   => {1, x, x**2}
-  it.todo("test_monomials:167");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [1, 1, 1])) == {1, k, j, j*k, x*k, x, x*j, x*j*k}
-  //   => {1, j*k, x*k, x*j*k, j, x*j, k, x}
-  it.todo("test_monomials:168");
-  // printed with set
-  //   assert set(itermonomials([x, j, k], [2, 2, 2])) == \
-  //               {1, k, x**2*k**2, j*k, j**2, x, x*k, j*k**2, x*j**2*k**2,
-  //                       x**2*j, x**2*j**2, k**2, j**2*k, x*j**2*k,
-  //                       j**2*k**2, x*j, x**2*k, x**2*j**2*k, j, x**2*j*k,
-  //                       x*j**2, x*k**2, x*j*k, x**2*j**2*k**2, x*j*k**2, x**2, x**2*j*k**2
-  //               }
-  //   => {1, j**2*k**2, j**2*k, j**2, x*j**2*k**2, x, x**2*j*k**2, x*j**2*k, x*k**2, x*k, x**2*k**2, x**2*j*k, x**2*k, k, j*k**2, k**2, j*k, x*j*k**2, x*j*k, x*j**2, x*j, x**2*j, x**2*j**2, x**2*j**2*k**2, x**2*j**2*k, x**2, j}
-  it.todo("test_monomials:169");
+  it("test_monomials:108", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], [0])), '{1}')).toBe(true);
+  });
+  it("test_monomials:109", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], [1])), '{1, x}')).toBe(true);
+  });
+  it("test_monomials:110", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], [2])), '{1, x, x**2}')).toBe(true);
+  });
+  it("test_monomials:111", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], [3])), '{1, x, x**2, x**3}')).toBe(true);
+  });
+  it("test_monomials:113", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], [3], [1])), '{x**2, x, x**3}')).toBe(true);
+  });
+  it("test_monomials:114", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(itermonomials([x], [3], [2])), '{x**2, x**3}')).toBe(true);
+  });
+  it("test_monomials:116", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], 3, 3)), '{x**2*y, x*y**2, x**3, y**3}')).toBe(true);
+  });
+  it("test_monomials:117", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], 3, 2)), '{x**3, x**2, y**3, y**2, x*y**2, x*y, x**2*y}')).toBe(true);
+  });
+  it("test_monomials:119", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [0, 0])), '{1}')).toBe(true);
+  });
+  it("test_monomials:120", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [0, 1])), '{y, 1}')).toBe(true);
+  });
+  it("test_monomials:121", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [0, 2])), '{y, 1, y**2}')).toBe(true);
+  });
+  it("test_monomials:122", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [0, 2], [0, 1])), '{y, y**2}')).toBe(true);
+  });
+  it("test_monomials:123", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [0, 2], [0, 2])), '{y**2}')).toBe(true);
+  });
+  it("test_monomials:125", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [1, 0])), '{1, x}')).toBe(true);
+  });
+  it("test_monomials:126", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [1, 1])), '{y, 1, x, x*y}')).toBe(true);
+  });
+  it("test_monomials:127", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [1, 2])), '{1, y, y**2, x*y**2, x*y, x}')).toBe(true);
+  });
+  it("test_monomials:128", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [1, 2], [1, 1])), '{x*y**2, x*y}')).toBe(true);
+  });
+  it("test_monomials:129", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [1, 2], [1, 2])), '{x*y**2}')).toBe(true);
+  });
+  it("test_monomials:131", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [2, 0])), '{1, x, x**2}')).toBe(true);
+  });
+  it("test_monomials:132", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [2, 1])), '{1, x**2, y, x*y, x**2*y, x}')).toBe(true);
+  });
+  it("test_monomials:133", () => {
+    const [x, y] = symbols('x y');
+    expect(sympyMatches(pySet(itermonomials([x, y], [2, 2])), '{1, x**2, x**2*y, y, y**2, x*y**2, x*y, x**2*y**2, x}')).toBe(true);
+  });
+  it("test_monomials:137", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], 2, 2)), '{j*k, j**2, k*j, i**2, i*k, k*i, j*i, i*j, k**2}')).toBe(true);
+  });
+  it("test_monomials:139", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], 3, 2)), '{j**2*k, i*k**2, j**2, k*j, k*i*j, k*j**2, k**2*j, i*k, k*i, k**2*i, k**3, i*k*j, i*k*i, i**2*j, k*j*i, i*j, j**2*i, i*j*k, j*k*j, j*k**2, i**3, j*i*k, k**2, i*j**2, j*k*i, j*k, j*i**2, k*i*k, j**3, j*i*j, i**2, k*i**2, j*i, i*j*i, i**2*k, k*j*k}')).toBe(true);
+  });
+  it("test_monomials:146", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [0, 0, 0])), '{1}')).toBe(true);
+  });
+  it("test_monomials:147", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [0, 0, 1])), '{1, k}')).toBe(true);
+  });
+  it("test_monomials:148", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [0, 1, 0])), '{1, j}')).toBe(true);
+  });
+  it("test_monomials:149", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [1, 0, 0])), '{1, i}')).toBe(true);
+  });
+  it("test_monomials:150", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [0, 0, 2])), '{1, k, k**2}')).toBe(true);
+  });
+  it("test_monomials:151", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [0, 2, 0])), '{1, j, j**2}')).toBe(true);
+  });
+  it("test_monomials:152", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [2, 0, 0])), '{1, i, i**2}')).toBe(true);
+  });
+  it("test_monomials:153", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [1, 1, 1])), '{1, j*k, j, i*k, k, i*j, i, i*j*k}')).toBe(true);
+  });
+  it("test_monomials:154", () => {
+    const i = new Sym('i', { commutative: false });
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([i, j, k], [2, 2, 2])), '{1, i*j**2*k, j**2*k**2, i**2*j**2*k, j**2*k, i*k**2, j**2, i*k, i**2*j**2, i**2*j, i**2*j*k**2, i**2*j*k, k, i*j*k**2, i*j, i, i*j*k, i*j**2, j*k**2, k**2, j*k, i**2*j**2*k**2, j, i**2, i**2*k**2, i**2*k, i*j**2*k**2}')).toBe(true);
+  });
+  it("test_monomials:161", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [0, 0, 0])), '{1}')).toBe(true);
+  });
+  it("test_monomials:162", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [0, 0, 1])), '{1, k}')).toBe(true);
+  });
+  it("test_monomials:163", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [0, 1, 0])), '{1, j}')).toBe(true);
+  });
+  it("test_monomials:164", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [1, 0, 0])), '{1, x}')).toBe(true);
+  });
+  it("test_monomials:165", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [0, 0, 2])), '{1, k, k**2}')).toBe(true);
+  });
+  it("test_monomials:166", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [0, 2, 0])), '{1, j, j**2}')).toBe(true);
+  });
+  it("test_monomials:167", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [2, 0, 0])), '{1, x, x**2}')).toBe(true);
+  });
+  it("test_monomials:168", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [1, 1, 1])), '{1, j*k, x*k, x*j*k, j, x*j, k, x}')).toBe(true);
+  });
+  it("test_monomials:169", () => {
+    const x = new Sym('x');
+    const j = new Sym('j', { commutative: false });
+    const k = new Sym('k', { commutative: false });
+    expect(sympyMatches(pySet(itermonomials([x, j, k], [2, 2, 2])), '{1, j**2*k**2, j**2*k, j**2, x*j**2*k**2, x, x**2*j*k**2, x*j**2*k, x*k**2, x*k, x**2*k**2, x**2*j*k, x**2*k, k, j*k**2, k**2, j*k, x*j*k**2, x*j*k, x*j**2, x*j, x**2*j, x**2*j**2, x**2*j**2*k**2, x**2*j**2*k, x**2, j}')).toBe(true);
+  });
   it("test_monomial_count:177", () => {
     expect(sympyStr(monomialCount(rational(2), rational(2)))).toBe('6');
   });
@@ -508,14 +519,14 @@ describe("sympy/polys/tests/test_monomials.py", () => {
   //   assert m == (3, 4, 1)
   //   => (3, 4, 1)
   it.todo("test_Monomial:221");
-  it("test_Monomial:222", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(new Monomial([1, 2, 0], [x, y, z]))).not.toBe('(3, 4, 1)');
-  });
-  it("test_Monomial:223", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr(new Monomial([3, 4, 1], [x, y, z]))).not.toBe('(1, 2, 0)');
-  });
+  // a value without provenance ([object Object] JsTuple)
+  //   assert n != (3, 4, 1)
+  //   => (3, 4, 1)
+  it.todo("test_Monomial:222");
+  // a value without provenance ([object Object] JsTuple)
+  //   assert m != (1, 2, 0)
+  //   => (1, 2, 0)
+  it.todo("test_Monomial:223");
   // the printed result differs (false)
   //   assert n == (1, 2, 0)
   //   => (1, 2, 0)

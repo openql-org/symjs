@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Matrix, MutablePolyDenseMatrix, Poly, PolyMatrix, PolyMatrixRing, QQ, Sym, ZZ, add, mul, pow, pprintUseUnicode, rational, symbols } from '../../src';
-import { asInstance, pyItems, pyLen, pyRepr, sympyMatches, sympyStr } from '../sympy-str';
+import { asInstance, pyEquals, pyItems, pyLen, pyRepr, sympyMatches, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.polys.polymatrix", () => {
   it("pm1.ring", () => {
@@ -174,7 +174,7 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
   });
   it("test_polymatrix_eq:98", () => {
     const [x, y] = symbols('x y');
-    expect(sympyStr(new PolyMatrix([[x, y]]))).not.toBe('PolyMatrix([\n[x],\n[y]], ring=QQ[x,y])');
+    expect(pyEquals(new PolyMatrix([[x, y]]), PolyMatrix.fromList(2, 1, [x, y], [], new PolyMatrixRing(QQ, [x, y])))).toBe(false);
   });
   it("test_polymatrix_eq:98 (2)", () => {
     const [x, y] = symbols('x y');
@@ -182,11 +182,11 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
   });
   it("test_polymatrix_eq:100", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PolyMatrix([x], { ring: new PolyMatrixRing(QQ, [x]) }))).not.toBe('PolyMatrix([[x]], ring=ZZ[x])');
+    expect(pyEquals(new PolyMatrix([x], { ring: new PolyMatrixRing(QQ, [x]) }), PolyMatrix.fromList(1, 1, [x], [], new PolyMatrixRing(ZZ, [x])))).toBe(false);
   });
   it("test_polymatrix_eq:102", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PolyMatrix([x]))).not.toBe('Matrix([[x]])');
+    expect(pyEquals(new PolyMatrix([x]), Matrix.of([[x]]))).toBe(false);
   });
   it("test_polymatrix_eq:103", () => {
     const x = new Sym('x');
@@ -197,8 +197,8 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     expect(sympyStr(new PolyMatrix([1], x))).toBe('PolyMatrix([[1]], ring=QQ[x])');
   });
   it("test_polymatrix_eq:106", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolyMatrix([1], x))).not.toBe('PolyMatrix([[1]], ring=QQ[y])');
+    const [x, y] = symbols('x y');
+    expect(pyEquals(new PolyMatrix([1], x), PolyMatrix.fromList(1, 1, [1], [], new PolyMatrixRing(QQ, [y])))).toBe(false);
   });
   it("test_polymatrix_from_Matrix:110", () => {
     const x = new Sym('x');
@@ -209,8 +209,8 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     expect(sympyStr(PolyMatrix.fromMatrix(Matrix.of([[rational(1)]]), { ring: new PolyMatrixRing(QQ, [x]) }))).toBe('PolyMatrix([[1]], ring=QQ[x])');
   });
   it("test_polymatrix_from_Matrix:114", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolyMatrix([1, 2], x))).not.toBe('PolyMatrix([\n[1],\n[2]], ring=QQ[y])');
+    const [x, y] = symbols('x y');
+    expect(pyEquals(new PolyMatrix([1, 2], x), PolyMatrix.fromList(2, 1, [1, 2], [], new PolyMatrixRing(QQ, [y])))).toBe(false);
   });
   it("test_polymatrix_from_Matrix:115", () => {
     const [x, y] = symbols('x y');
@@ -234,18 +234,22 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_polymatrix_getitem:125", () => {
-    const x = new Sym('x');
-    expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).extract([0, 1], [0, 1]))).toBe('PolyMatrix([\n[1, 2],\n[3, 4]], ring=QQ[x])');
-  });
-  it("test_polymatrix_getitem:126", () => {
-    const x = new Sym('x');
-    expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).extract([0], [0, 1]))).toBe('PolyMatrix([[1, 2]], ring=QQ[x])');
-  });
-  it("test_polymatrix_getitem:127", () => {
-    const x = new Sym('x');
-    expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).extract([0, 1], [0]))).toBe('PolyMatrix([\n[1],\n[3]], ring=QQ[x])');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert M[:, :] == M
+  //   => PolyMatrix([
+  //   [1, 2],
+  //   [3, 4]], ring=QQ[x])
+  it.todo("test_polymatrix_getitem:125");
+  // the replay tests a library result that the generated test does not use
+  //   assert M[0, :] == PolyMatrix([[1, 2]], x)
+  //   => PolyMatrix([[1, 2]], ring=QQ[x])
+  it.todo("test_polymatrix_getitem:126");
+  // the replay tests a library result that the generated test does not use
+  //   assert M[:, 0] == PolyMatrix([1, 3], x)
+  //   => PolyMatrix([
+  //   [1],
+  //   [3]], ring=QQ[x])
+  it.todo("test_polymatrix_getitem:127");
   it("test_polymatrix_getitem:128", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).get(0, 0))).toBe('Poly(1, x, domain=\'QQ\')');
@@ -254,11 +258,10 @@ describe("sympy/polys/tests/test_polymatrix.py", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).get(0))).toBe('Poly(1, x, domain=\'QQ\')');
   });
-  it("test_polymatrix_getitem:130", () => {
-    const x = new Sym('x');
-    const v1 = PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x]));
-    expect(sympyStr([v1.get(0), v1.get(1)])).toBe('[Poly(1, x, domain=\'QQ\'), Poly(2, x, domain=\'QQ\')]');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert M[:2] == [Poly(1, x, domain=QQ), Poly(2, x, domain=QQ)]
+  //   => [Poly(1, x, domain='QQ'), Poly(2, x, domain='QQ')]
+  it.todo("test_polymatrix_getitem:130");
   it("test_polymatrix_arithmetic:135", () => {
     const x = new Sym('x');
     expect(sympyStr(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x])).add(PolyMatrix.fromList(2, 2, [1, 2, 3, 4], [], new PolyMatrixRing(QQ, [x]))))).toBe('PolyMatrix([\n[2, 4],\n[6, 8]], ring=QQ[x])');

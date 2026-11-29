@@ -192,10 +192,10 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //   assert derivation((t + 1)/(t - 1), DE, basic=True) == -2*t/(1 - 2*t + t**2)
   //   => -2*t/(t**2 - 2*t + 1)
   it.todo("test_derivation:79");
-  it("test_derivation:80", () => {
-    const t = new Sym('t');
-    expect(sympyStr(t)).toBe('t');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert derivation(t + 1, DE, basic=True) == t
+  //   => t
+  it.todo("test_derivation:80");
   // a value without provenance ([object Object] Add)
   //   assert splitfactor(p, DE) == (Poly(4*x**4*t**3 + (-8*x**3 - 4*x**4)*t**2 +
   //           (4*x**2 + 8*x**3)*t - 4*x**2, t, domain='ZZ(x)'),
@@ -453,10 +453,10 @@ describe("sympy/integrals/tests/test_risch.py", () => {
   //   assert (nonelem, b) == (NonElementaryIntegral(exp(x**2)/(exp(x**2) + 1), x), False)
   //   => Integral(exp(x**2)/(exp(x**2) + 1), x)
   it.todo("test_integrate_hyperexponential:314");
-  it("test_integrate_hyperexponential:314 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new Pow(x, rational(-1)).base.isNumber)).toBe('False');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert (nonelem, b) == (NonElementaryIntegral(exp(x**2)/(exp(x**2) + 1), x), False)
+  //   => False
+  it.todo("test_integrate_hyperexponential:314 (2)");
   // a value that depends on itself
   //   assert integrate_hyperexponential_polynomial(p, DE, z) == (
   //           Poly((x - t0)*t1**2 + (-2*t0 + 2*x)*t1, t1), Poly(-2*x*t0 + x**2 +
@@ -868,26 +868,31 @@ describe("sympy/integrals/tests/test_risch.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rischIntegrate(new Mul([new Add([new Mul([rational(-60), new Pow(E, x)]), new Mul([Float.fromPrec({ man: -5404319552844595n, exp: -48n }, 53), new Pow(E, new Mul([rational(4), x]))])]), new Pow(E, new Mul([rational(4), x]))]), x))).toBe('-2.4*exp(8*x) - 12.0*exp(5*x)');
   });
-  // printed with class:NonElementaryIntegral
-  //   assert isinstance(risch_integrate(exp(x**2), x), NonElementaryIntegral)
-  //   => True
-  it.todo("test_NonElementaryIntegral:712");
-  // printed with class:NonElementaryIntegral
-  //   assert isinstance(risch_integrate(x**x*log(x), x), NonElementaryIntegral)
-  //   => True
-  it.todo("test_NonElementaryIntegral:713");
-  // printed with class:NonElementaryIntegral
-  //   assert isinstance(NonElementaryIntegral(x**x*t0, x).subs(t0, log(x)), NonElementaryIntegral)
-  //   => True
-  it.todo("test_NonElementaryIntegral:715");
+  it("test_NonElementaryIntegral:712", () => {
+    const x = new Sym('x');
+    const v1 = rischIntegrate(new Pow(E, new Pow(x, rational(2))), x);
+    expect(v1 instanceof NonElementaryIntegral).toBe(true);
+  });
+  it("test_NonElementaryIntegral:713", () => {
+    const x = new Sym('x');
+    const v1 = rischIntegrate(new Mul([new Pow(x, x), fn('log', [x], { evaluate: false })]), x);
+    expect(v1 instanceof NonElementaryIntegral).toBe(true);
+  });
+  it.fails("test_NonElementaryIntegral:715", () => {
+    const [t0, x] = symbols('t0 x');
+    const v1 = integral(new Mul([t0, new Pow(x, x)]), [x]);
+    const v2 = new NonElementaryIntegral([at(v1.args, 0), at(v1.args, 1)]).subs(t0, fn('log', [x], { evaluate: false }));
+    expect(v2 instanceof NonElementaryIntegral).toBe(true);
+  });
   it("test_xtothex:720", () => {
     const x = new Sym('x');
     expect(sympyStr(rischIntegrate(new Pow(x, x), x))).toBe('Integral(x**x, x)');
   });
-  // printed with class:NonElementaryIntegral
-  //   assert isinstance(a, NonElementaryIntegral)
-  //   => True
-  it.todo("test_xtothex:721");
+  it("test_xtothex:721", () => {
+    const x = new Sym('x');
+    const v1 = rischIntegrate(new Pow(x, x), x);
+    expect(v1 instanceof NonElementaryIntegral).toBe(true);
+  });
   it("test_DifferentialExtension_equality:726", () => {
     const x = new Sym('x');
     expect(sympyStr(new DifferentialExtension(fn('log', [x], { evaluate: false }), x))).toBe('DifferentialExtension({fa=Poly(t0, t0, domain=\'ZZ\'), fd=Poly(1, t0, domain=\'ZZ\'), D=[Poly(1, x, domain=\'ZZ\'), Poly(1/x, t0, domain=\'ZZ(x)\')]})');

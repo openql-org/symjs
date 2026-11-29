@@ -180,7 +180,7 @@ describe("doctests of sympy.polys.galoistools", () => {
     expect(sympyStr(gfPow([3, 2, 4], rational(3), rational(5), ZZ))).toBe('[2, 4, 4, 2, 2, 1, 4]');
   });
   it("gf_pow_mod(ZZ.map([3, 2, 4]), 3, ZZ.map([1, 1]), 5, ZZ)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfPowMod([3, 2, 4], rational(3), [1, 1], rational(5), ZZ))).toBe('[]');
   });
   it("gf_quo(ZZ.map([1, 0, 1, 1]), ZZ.map([1, 1, 0]), 2, ZZ)", () => {
     expect(sympyStr(gfQuo([1, 0, 1, 1], [1, 1, 0], rational(2), ZZ))).toBe('[1, 1]');
@@ -201,7 +201,7 @@ describe("doctests of sympy.polys.galoistools", () => {
     expect(sympyStr(gfShoup([1, 4, 3], rational(5), ZZ))).toBe('[[1, 1], [1, 3]]');
   });
   it("gf_diff(f, 11, ZZ)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfDiff([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ))).toBe('[]');
   });
   it("gf_sqf_list(f, 11, ZZ)", () => {
     expect(sympyMatches(gfSqfList([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ), '(1, [([1, 1], 11)])')).toBe(true);
@@ -300,13 +300,13 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfDegree([1, 0, 0, 0, 1]))).toBe('4');
   });
   it("test_gf_strip:74", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfStrip([]))).toBe('[]');
   });
   it("test_gf_strip:75", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfStrip([0]))).toBe('[]');
   });
   it("test_gf_strip:76", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfStrip([0, 0, 0]))).toBe('[]');
   });
   it("test_gf_strip:78", () => {
     expect(sympyStr(gfStrip([1]))).toBe('[1]');
@@ -327,13 +327,13 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfStrip([0, 0, 0, 1, 2, 0]))).toBe('[1, 2, 0]');
   });
   it("test_gf_trunc:88", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfTrunc([], rational(11)))).toBe('[]');
   });
   it("test_gf_trunc:89", () => {
     expect(sympyStr(gfTrunc([1], rational(11)))).toBe('[1]');
   });
   it("test_gf_trunc:90", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfTrunc([22], rational(11)))).toBe('[]');
   });
   it("test_gf_trunc:91", () => {
     expect(sympyStr(gfTrunc([12], rational(11)))).toBe('[1]');
@@ -411,7 +411,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyMatches(gfMonic([2, 3, 4, 5], rational(11), ZZ), '(2, [1, 7, 2, 8])')).toBe(true);
   });
   it("test_gf_arith:151", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfNeg([], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:152", () => {
     expect(sympyStr(gfNeg([1], rational(11), ZZ))).toBe('[10]');
@@ -420,10 +420,10 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfNeg([1, 2, 3], rational(11), ZZ))).toBe('[10, 9, 8]');
   });
   it("test_gf_arith:155", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfAddGround([], rational(0), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:156", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfSubGround([], rational(0), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:158", () => {
     expect(sympyStr(gfAddGround([], rational(3), rational(11), ZZ))).toBe('[3]');
@@ -438,10 +438,10 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfSubGround([1], rational(3), rational(11), ZZ))).toBe('[9]');
   });
   it("test_gf_arith:164", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfAddGround([8], rational(3), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:165", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfSubGround([3], rational(3), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:167", () => {
     expect(sympyStr(gfAddGround([1, 2, 3], rational(3), rational(11), ZZ))).toBe('[1, 2, 6]');
@@ -450,19 +450,19 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfSubGround([1, 2, 3], rational(3), rational(11), ZZ))).toBe('[1, 2, 0]');
   });
   it("test_gf_arith:170", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMulGround([], rational(0), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:171", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMulGround([], rational(1), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:173", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMulGround([1], rational(0), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:174", () => {
     expect(sympyStr(gfMulGround([1], rational(1), rational(11), ZZ))).toBe('[1]');
   });
   it("test_gf_arith:176", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMulGround([1, 2, 3], rational(0), rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:177", () => {
     expect(sympyStr(gfMulGround([1, 2, 3], rational(1), rational(11), ZZ))).toBe('[1, 2, 3]');
@@ -471,7 +471,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfMulGround([1, 2, 3], rational(7), rational(11), ZZ))).toBe('[7, 3, 10]');
   });
   it("test_gf_arith:180", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfAdd([], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:181", () => {
     expect(sympyStr(gfAdd([1], [], rational(11), ZZ))).toBe('[1]');
@@ -495,7 +495,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfAdd([1, 2, 3], [8, 9, 10], rational(11), ZZ))).toBe('[9, 0, 2]');
   });
   it("test_gf_arith:191", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfSub([], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:192", () => {
     expect(sympyStr(gfSub([1], [], rational(11), ZZ))).toBe('[1]');
@@ -504,7 +504,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfSub([], [1], rational(11), ZZ))).toBe('[10]');
   });
   it("test_gf_arith:194", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfSub([1], [1], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:195", () => {
     expect(sympyStr(gfSub([1], [2], rational(11), ZZ))).toBe('[10]');
@@ -525,13 +525,13 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfSubMul([1, 5, 6], [7, 3], [8, 0, 6, 1], rational(11), ZZ))).toBe('[10, 9, 3, 2, 3]');
   });
   it("test_gf_arith:207", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMul([], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:208", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMul([], [1], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:209", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfMul([1], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:210", () => {
     expect(sympyStr(gfMul([1], [1], rational(11), ZZ))).toBe('[1]');
@@ -549,7 +549,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfMul([2, 0, 0, 1, 7], [2, 0, 0, 1, 7], rational(11), ZZ))).toBe('[4, 0, 0, 4, 6, 0, 1, 3, 5]');
   });
   it("test_gf_arith:221", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfSqr([], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_arith:222", () => {
     expect(sympyStr(gfSqr([2], rational(11), ZZ))).toBe('[4]');
@@ -579,7 +579,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfRem([1], [1, 2, 3], rational(7), ZZ))).toBe('[1]');
   });
   it("test_gf_division:236", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfQuo([1], [1, 2, 3], rational(7), ZZ))).toBe('[]');
   });
   it("test_gf_division:243", () => {
     expect(sympyMatches(gfDiv([5, 4, 3, 2, 1, 0], [1, 2, 3], rational(7), ZZ), '([5, 1, 0, 6], [3, 3])')).toBe(true);
@@ -609,7 +609,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfQuo([1, 2, 1], [1, 1], rational(11), ZZ))).toBe('[1, 1]');
   });
   it("test_gf_shift:266", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfLshift([], rational(5), ZZ))).toBe('[]');
   });
   it("test_gf_shift:267", () => {
     expect(sympyMatches(gfRshift([], rational(5), ZZ), '([], [])')).toBe(true);
@@ -699,7 +699,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyMatches(gfGcdex([1, 8, 7], [1, 7, 1, 7], rational(11), ZZ), '([5, 6], [6], [1, 7])')).toBe(true);
   });
   it("test_gf_gcd:331", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfGcd([], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_gcd:332", () => {
     expect(sympyStr(gfGcd([2], [], rational(11), ZZ))).toBe('[1]');
@@ -723,22 +723,22 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfGcd([1, 8, 7], [1, 7, 1, 7], rational(11), ZZ))).toBe('[1, 7]');
   });
   it("test_gf_lcm:344", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfLcm([], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_lcm:345", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfLcm([2], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_lcm:346", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfLcm([], [2], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_lcm:347", () => {
     expect(sympyStr(gfLcm([2], [2], rational(11), ZZ))).toBe('[1]');
   });
   it("test_gf_lcm:349", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfLcm([], [1, 0], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_lcm:350", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfLcm([1, 0], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_lcm:352", () => {
     expect(sympyStr(gfLcm([3, 0], [3, 0], rational(11), ZZ))).toBe('[1, 0]');
@@ -771,10 +771,10 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyMatches(gfCofactors([1, 8, 7], [1, 7, 1, 7], rational(11), ZZ), '([1, 7], [1, 1], [1, 0, 1])')).toBe(true);
   });
   it("test_gf_diff:372", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfDiff([], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_diff:373", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfDiff([7], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_diff:375", () => {
     expect(sympyStr(gfDiff([7, 3], rational(11), ZZ))).toBe('[7]');
@@ -783,7 +783,7 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfDiff([7, 3, 1], rational(11), ZZ))).toBe('[3, 3]');
   });
   it("test_gf_diff:378", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfDiff([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_eval:382", () => {
     expect(sympyStr(gfEval([], rational(4), rational(11), ZZ))).toBe('0');
@@ -819,16 +819,16 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfMultiEval([3, 2, 1], [0, 1, 2, 3], rational(11), ZZ))).toBe('[1, 6, 6, 1]');
   });
   it("test_gf_compose:399", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfCompose([], [1, 0], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_compose:400", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfComposeMod([], [1, 0], [1, 0], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_compose:402", () => {
     expect(sympyStr(gfCompose([1], [], rational(11), ZZ))).toBe('[1]');
   });
   it("test_gf_compose:403", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfCompose([1, 0], [], rational(11), ZZ))).toBe('[]');
   });
   it("test_gf_compose:404", () => {
     expect(sympyStr(gfCompose([1, 0], [1, 0], rational(11), ZZ))).toBe('[1, 0]');
@@ -1191,10 +1191,10 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(linearCongruence(rational(4), rational(3), rational(5)))).toBe('[2]');
   });
   it("test_gf_csolve:850", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(linearCongruence(rational(0), rational(3), rational(5)))).toBe('[]');
   });
   it("test_gf_csolve:851", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(linearCongruence(rational(6), rational(1), rational(4)))).toBe('[]');
   });
   it("test_gf_csolve:852", () => {
     expect(sympyStr(linearCongruence(rational(0), rational(5), rational(5)))).toBe('[0, 1, 2, 3, 4]');
@@ -1230,6 +1230,6 @@ describe("sympy/polys/tests/test_galoistools.py", () => {
     expect(sympyStr(gfCsolve([1, 3, 4, 1, 30], rational(60)))).toBe('[10, 30]');
   });
   it("test_gf_csolve:875", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(gfCsolve([1, 1, 7], rational(15)))).toBe('[]');
   });
 });

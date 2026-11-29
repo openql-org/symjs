@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DDM, DMBadInputError, DMDomainError, DMShapeError, EXRAW, Matrix, Poly, PythonMPQ, QQ, Rational, S, SDM, Sym, ZZ, oo, pprintUseUnicode, rational, rref, sdmBerk, sdmIrref, sdmRrefDen } from '../../../src';
-import { asInstance, at, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
+import { asInstance, at, pyDict, pyStr, sympyMatches, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.matrices.sdm", () => {
   it("A.add(B)", () => {
@@ -186,10 +186,9 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM:21", () => {
     expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
-  // printed with dict
-  //   assert dict(A) == {0:{0:ZZ(1)}}
-  //   => {0: {0: 1}}
-  it.todo("test_SDM:22");
+  it("test_SDM:22", () => {
+    expect(sympyMatches(pyDict(new SDM(new Map([[0, new Map([[0, 1]])]]), [2, 2], ZZ)), '{0: {0: 1}}')).toBe(true);
+  });
   it("test_SDM:24", () => {
     expect(() => new SDM(new Map([[5, new Map([[1, 0]])]]), [2, 2], ZZ)).toThrow(DMBadInputError);
   });
@@ -224,7 +223,7 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
     expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toList())).toBe('[[0, 1], [0, 0]]');
   });
   it("test_SDM_to_list:64", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(SDM.fromList([], [0, 2], ZZ).toList())).toBe('[]');
   });
   it("test_SDM_to_list:67", () => {
     expect(sympyStr(SDM.fromList([[], []], [2, 0], ZZ).toList())).toBe('[[], []]');
@@ -241,10 +240,9 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_from_ddm:84", () => {
     expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
-  // printed with dict
-  //   assert dict(B) == {0:{0:ZZ(1)}, 1:{0:ZZ(1)}}
-  //   => {0: {0: 1}, 1: {0: 1}}
-  it.todo("test_SDM_from_ddm:85");
+  it("test_SDM_from_ddm:85", () => {
+    expect(sympyMatches(pyDict(SDM.fromDdm(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ))), '{0: {0: 1}, 1: {0: 1}}')).toBe(true);
+  });
   it("test_SDM_to_ddm:91", () => {
     expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).toDdm())).toBe('[[0, 1], [0, 0]]');
   });
@@ -322,9 +320,10 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_setitem:128", () => {
     expect(() => SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).setitem(0, 2, 1)).toThrow(RangeError);
   });
-  it("test_SDM_extract_slice:134", () => {
-    expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1], [1]))).toBe('{0: {0: 4}}');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert B == SDM({0:{0:ZZ(4)}}, (1, 1), ZZ)
+  //   => {0: {0: 4}}
+  it.todo("test_SDM_extract_slice:134");
   it("test_SDM_extract:140", () => {
     expect(sympyStr(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(4))]], [2, 2], ZZ).extract([1], [1]))).toBe('{0: {0: 4}}');
   });
@@ -367,30 +366,27 @@ describe("sympy/polys/matrices/tests/test_sdm.py", () => {
   it("test_SDM_zeros:166", () => {
     expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
-  // printed with dict
-  //   assert dict(A) == {}
-  //   => {}
-  it.todo("test_SDM_zeros:167");
+  it("test_SDM_zeros:167", () => {
+    expect(sympyMatches(pyDict(SDM.zeros([2, 2], ZZ)), '{}')).toBe(true);
+  });
   it("test_SDM_ones:171", () => {
     expect(sympyStr(QQ)).toBe('QQ');
   });
   it("test_SDM_ones:172", () => {
     expect(sympyMatches(SDM.fromList([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(1))]], [1, 2], QQ).shape, '(1, 2)')).toBe(true);
   });
-  // printed with dict
-  //   assert dict(A) == {0:{0:QQ(1), 1:QQ(1)}}
-  //   => {0: {0: MPQ(1,1), 1: MPQ(1,1)}}
-  it.todo("test_SDM_ones:173");
+  it("test_SDM_ones:173", () => {
+    expect(sympyMatches(pyDict(SDM.ones([1, 2], QQ)), '{0: {0: MPQ(1,1), 1: MPQ(1,1)}}')).toBe(true);
+  });
   it("test_SDM_eye:177", () => {
     expect(sympyStr(ZZ)).toBe('ZZ');
   });
   it("test_SDM_eye:178", () => {
     expect(sympyMatches(SDM.fromList([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [2, 2], ZZ).shape, '(2, 2)')).toBe(true);
   });
-  // printed with dict
-  //   assert dict(A) == {0:{0:ZZ(1)}, 1:{1:ZZ(1)}}
-  //   => {0: {0: 1}, 1: {1: 1}}
-  it.todo("test_SDM_eye:179");
+  it("test_SDM_eye:179", () => {
+    expect(sympyMatches(pyDict(SDM.eye([2, 2], ZZ)), '{0: {0: 1}, 1: {1: 1}}')).toBe(true);
+  });
   it("test_SDM_diag:184", () => {
     expect(sympyStr(SDM.diag([1, 2], ZZ, [2, 3]))).toBe('{0: {0: 1}, 1: {1: 2}}');
   });

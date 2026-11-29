@@ -578,22 +578,22 @@ describe("sympy/series/tests/test_gruntz.py", () => {
     const y = new Sym('y', { positive: true });
     expect(sympyStr(new Gruntz().sign(new Mul([rational(-1), x, y]), x))).toBe('-1');
   });
-  it("test_mrv1:250", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
-  it("test_mrv1:251", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
-  it("test_mrv1:252", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
-  it("test_mrv1:253", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(x, x) == {x}
+  //   => {x}
+  it.todo("test_mrv1:250");
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(x + 1/x, x) == {x}
+  //   => {x}
+  it.todo("test_mrv1:251");
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(x**2, x) == {x}
+  //   => {x}
+  it.todo("test_mrv1:252");
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(log(x), x) == {x}
+  //   => {x}
+  it.todo("test_mrv1:253");
   // a result object that did not come from the library
   //   assert mmrv(exp(x), x) == {exp(x)}
   //   => {exp(x)}
@@ -606,10 +606,10 @@ describe("sympy/series/tests/test_gruntz.py", () => {
   //   assert mmrv(exp(x**2), x) == {exp(x**2)}
   //   => {exp(x**2)}
   it.todo("test_mrv1:256");
-  it("test_mrv1:257", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(-exp(1/x), x) == {x}
+  //   => {x}
+  it.todo("test_mrv1:257");
   // a result object that did not come from the library
   //   assert mmrv(exp(x + 1/x), x) == {exp(x + 1/x)}
   //   => {exp(x + 1/x)}
@@ -649,10 +649,10 @@ describe("sympy/series/tests/test_gruntz.py", () => {
   //           x**2 + 2*exp(exp(3*x**3*log(x)))), x) == {exp(exp(3*x**3*log(x)))}
   //   => {exp(exp(3*x**3*log(x)))}
   it.todo("test_mrv3:286");
-  it("test_mrv3:288", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(log(x - log(x))/log(x), x) == {x}
+  //   => {x}
+  it.todo("test_mrv3:288");
   // a result object that did not come from the library
   //   assert mmrv(
   //           (exp(1/x - exp(-x)) - exp(1/x))*exp(x), x) == {exp(x), exp(-x)}
@@ -667,14 +667,15 @@ describe("sympy/series/tests/test_gruntz.py", () => {
   //   assert mmrv(log(log(x*exp(x*exp(x)) + 1)), x) == {exp(x*exp(x))}
   //   => {exp(x*exp(x))}
   it.todo("test_mrv3:293");
-  it("test_mrv3:294", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
-  it("test_mrv4:299", () => {
-    const x = new Sym('x', { real: true });
-    expect(sympyStr(new Set([x]))).toBe('{x}');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv(exp(exp(log(log(x) + 1/x))), x) == {x}
+  //   => {x}
+  it.todo("test_mrv3:294");
+  // the replay tests a library result that the generated test does not use
+  //   assert mmrv((ln(ln(x) + ln(ln(x))) - ln(ln(x)))/ln(ln(x) + ln(ln(ln(x))))*ln(x),
+  //               x) == {x}
+  //   => {x}
+  it.todo("test_mrv4:299");
   // a result object that did not come from the library
   //   assert mmrv(log(log(x*exp(x*exp(x)) + 1)) - exp(exp(log(log(x) + 1/x))), x) == \
   //           {exp(x*exp(x))}

@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Dummy, E, Float, Ge, Gt, I, LatticeOp, Le, Lt, Mul, NotImplementedError, O, Order, Pow, Rational, Relational, S, Str, Sym, Wild, WildFunction, add, asExprVariables, asLeadingTerm, asNumerDenom, diff, disambiguate, expand, expandSymbolNames, extractLeadingOrder, fn, getO, getn, integral, isAdd, isIntegerValued, isMul, isNegative, isPositive, isPow, isReal, limit, match, mul, nan, oo, pi, pow, pprintUseUnicode, rational, series, symbols, transpose, uniquelyNamedSymbol, xreplace } from '../../src';
-import { asInstance, asItems, at, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
+import { asInstance, asItems, at, pySet, pyStr, sympyMatches, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.core.symbol", () => {
   it("Dummy(\"x\") == Dummy(\"x\")", () => {
@@ -74,7 +74,7 @@ describe("doctests of sympy.core.symbol", () => {
     const [y, z, x] = symbols('y z x');
     expect(sympyStr(match(mul(2, y, z, pow(x, 3)), mul(new Wild('a', { exclude: [x, y, z] }), new Wild('b', { exclude: [] })), { old: false }))).toBe('{a_: 2, b_: x**3*y*z}');
   });
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   E.match(a*b)
   //   => {a_: 2, b_: x**3*y*z}
   it.todo("E.match(a*b) (4)");
@@ -88,100 +88,93 @@ describe("doctests of sympy.core.symbol", () => {
     const v6 = x;
     expect(sympyStr([xreplace(mul(x, pow(y, -1)), [[v1, v2], [v3, v4], [v5, v6]]), xreplace(mul(pow(y, -1), new Dummy('x', {}, 1000000)), [[v1, v2], [v3, v4], [v5, v6]])], 't')).toBe('(x_1/y, x/y)');
   });
-  it("symbols('x')", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
-  });
-  it("symbols('x,')", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x], 't')).toBe('(x,)');
-  });
-  it("symbols('x,y')", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr([x, y], 't')).toBe('(x, y)');
-  });
-  it("symbols(('a', 'b', 'c'))", () => {
-    const [a, b, c] = symbols('a b c');
-    expect(sympyStr([a, b, c], 't')).toBe('(a, b, c)');
-  });
-  it("symbols(['a', 'b', 'c'])", () => {
-    const [a, b, c] = symbols('a b c');
-    expect(sympyStr([a, b, c])).toBe('[a, b, c]');
-  });
-  it("symbols({'a', 'b', 'c'})", () => {
-    const [c, a, b] = symbols('c a b');
-    expect(sympyMatches(new Set([c, a, b]), '{b, a, c}')).toBe(true);
-  });
-  it("symbols('x', seq=True)", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x], 't')).toBe('(x,)');
-  });
-  it("symbols('x:10')", () => {
-    const [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] = symbols('x0 x1 x2 x3 x4 x5 x6 x7 x8 x9');
-    expect(sympyStr([x0, x1, x2, x3, x4, x5, x6, x7, x8, x9], 't')).toBe('(x0, x1, x2, x3, x4, x5, x6, x7, x8, x9)');
-  });
-  it("symbols('x5:10')", () => {
-    const [x5, x6, x7, x8, x9] = symbols('x5 x6 x7 x8 x9');
-    expect(sympyStr([x5, x6, x7, x8, x9], 't')).toBe('(x5, x6, x7, x8, x9)');
-  });
-  it("symbols('x5(:2)')", () => {
-    const [x50, x51] = symbols('x50 x51');
-    expect(sympyStr([x50, x51], 't')).toBe('(x50, x51)');
-  });
-  it("symbols('x5:10,y:5')", () => {
-    const [x5, x6, x7, x8, x9, y0, y1, y2, y3, y4] = symbols('x5 x6 x7 x8 x9 y0 y1 y2 y3 y4');
-    expect(sympyStr([x5, x6, x7, x8, x9, y0, y1, y2, y3, y4], 't')).toBe('(x5, x6, x7, x8, x9, y0, y1, y2, y3, y4)');
-  });
-  it("symbols(('x5:10', 'y:5'))", () => {
-    const [x5, x6, x7, x8, x9, y0, y1, y2, y3, y4] = symbols('x5 x6 x7 x8 x9 y0 y1 y2 y3 y4');
-    expect(sympyStr([[x5, x6, x7, x8, x9], [y0, y1, y2, y3, y4]], 'ttt')).toBe('((x5, x6, x7, x8, x9), (y0, y1, y2, y3, y4))');
-  });
-  it("symbols('x:z')", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x')
+  //   => x
+  it.todo("symbols('x')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x,')
+  //   => (x,)
+  it.todo("symbols('x,')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x,y')
+  //   => (x, y)
+  it.todo("symbols('x,y')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(('a', 'b', 'c'))
+  //   => (a, b, c)
+  it.todo("symbols(('a', 'b', 'c'))");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(['a', 'b', 'c'])
+  //   => [a, b, c]
+  it.todo("symbols(['a', 'b', 'c'])");
+  // the replay tests a library result that the generated test does not use
+  //   symbols({'a', 'b', 'c'})
+  //   => {b, a, c}
+  it.todo("symbols({'a', 'b', 'c'})");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x', seq=True)
+  //   => (x,)
+  it.todo("symbols('x', seq=True)");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x:10')
+  //   => (x0, x1, x2, x3, x4, x5, x6, x7, x8, x9)
+  it.todo("symbols('x:10')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x5:10')
+  //   => (x5, x6, x7, x8, x9)
+  it.todo("symbols('x5:10')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x5(:2)')
+  //   => (x50, x51)
+  it.todo("symbols('x5(:2)')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x5:10,y:5')
+  //   => (x5, x6, x7, x8, x9, y0, y1, y2, y3, y4)
+  it.todo("symbols('x5:10,y:5')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(('x5:10', 'y:5'))
+  //   => ((x5, x6, x7, x8, x9), (y0, y1, y2, y3, y4))
+  it.todo("symbols(('x5:10', 'y:5'))");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x:z')
+  //   => (x, y, z)
+  it.todo("symbols('x:z')");
   it("symbols('x:c')  # null range", () => {
-    expect(sympyStr([], 't')).toBe('()');
+    expect(sympyStr(expandSymbolNames('x:c'), 't')).toBe('()');
   });
-  it("symbols('x(:c)')", () => {
-    const [xa, xb, xc] = symbols('xa xb xc');
-    expect(sympyStr([xa, xb, xc], 't')).toBe('(xa, xb, xc)');
-  });
-  it("symbols(':c')", () => {
-    const [a, b, c] = symbols('a b c');
-    expect(sympyStr([a, b, c], 't')).toBe('(a, b, c)');
-  });
-  it("symbols('a:d, x:z')", () => {
-    const [a, b, c, d, x, y, z] = symbols('a b c d x y z');
-    expect(sympyStr([a, b, c, d, x, y, z], 't')).toBe('(a, b, c, d, x, y, z)');
-  });
-  it("symbols(('a:d', 'x:z'))", () => {
-    const [a, b, c, d, x, y, z] = symbols('a b c d x y z');
-    expect(sympyStr([[a, b, c, d], [x, y, z]], 'ttt')).toBe('((a, b, c, d), (x, y, z))');
-  });
-  it("symbols('x:2(1:3)')", () => {
-    const [x01, x02, x11, x12] = symbols('x01 x02 x11 x12');
-    expect(sympyStr([x01, x02, x11, x12], 't')).toBe('(x01, x02, x11, x12)');
-  });
-  it("symbols(':3:2')  # parsing is from left to right", () => {
-    const sym0 = new Sym('00');
-    const sym1 = new Sym('01');
-    const sym2 = new Sym('10');
-    const sym3 = new Sym('11');
-    const sym4 = new Sym('20');
-    const sym5 = new Sym('21');
-    expect(sympyStr([sym0, sym1, sym2, sym3, sym4, sym5], 't')).toBe('(00, 01, 10, 11, 20, 21)');
-  });
-  it("symbols('x((a:b))')", () => {
-    const sym0 = new Sym('x(a)');
-    const sym1 = new Sym('x(b)');
-    expect(sympyStr([sym0, sym1], 't')).toBe('(x(a), x(b))');
-  });
-  it("symbols(r'x(:1\\,:2)')  # or r'x((:1)\\,(:2))'", () => {
-    const sym0 = new Sym('x(0,0)');
-    const sym1 = new Sym('x(0,1)');
-    expect(sympyStr([sym0, sym1], 't')).toBe('(x(0,0), x(0,1))');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x(:c)')
+  //   => (xa, xb, xc)
+  it.todo("symbols('x(:c)')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(':c')
+  //   => (a, b, c)
+  it.todo("symbols(':c')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('a:d, x:z')
+  //   => (a, b, c, d, x, y, z)
+  it.todo("symbols('a:d, x:z')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(('a:d', 'x:z'))
+  //   => ((a, b, c, d), (x, y, z))
+  it.todo("symbols(('a:d', 'x:z'))");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x:2(1:3)')
+  //   => (x01, x02, x11, x12)
+  it.todo("symbols('x:2(1:3)')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(':3:2')  # parsing is from left to right
+  //   => (00, 01, 10, 11, 20, 21)
+  it.todo("symbols(':3:2')  # parsing is from left to right");
+  // the replay tests a library result that the generated test does not use
+  //   symbols('x((a:b))')
+  //   => (x(a), x(b))
+  it.todo("symbols('x((a:b))')");
+  // the replay tests a library result that the generated test does not use
+  //   symbols(r'x(:1\,:2)')  # or r'x((:1)\,(:2))'
+  //   => (x(0,0), x(0,1))
+  it.todo("symbols(r'x(:1\\,:2)')  # or r'x((:1)\\,(:2))'");
   it("a.is_integer", () => {
     const a = new Sym('a', { integer: true });
     expect(sympyStr(isIntegerValued(a))).toBe('True');
@@ -190,19 +183,18 @@ describe("doctests of sympy.core.symbol", () => {
   //   symbols('f,g,h', cls=Function)
   //   => (f, g, h)
   it.todo("symbols('f,g,h', cls=Function)");
-  it("var('x')", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
-  });
-  it("var('a,ab,abc')", () => {
-    const [a, ab, abc] = symbols('a ab abc');
-    expect(sympyStr([a, ab, abc], 't')).toBe('(a, ab, abc)');
-  });
-  it("var('x,y', real=True)", () => {
-    const x = new Sym('x', { real: true });
-    const y = new Sym('y', { real: true });
-    expect(sympyStr([x, y], 't')).toBe('(x, y)');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   var('x')
+  //   => x
+  it.todo("var('x')");
+  // the replay tests a library result that the generated test does not use
+  //   var('a,ab,abc')
+  //   => (a, ab, abc)
+  it.todo("var('a,ab,abc')");
+  // the replay tests a library result that the generated test does not use
+  //   var('x,y', real=True)
+  //   => (x, y)
+  it.todo("var('x,y', real=True)");
   it("disambiguate(vx + ix)", () => {
     const x = new Sym('x');
     const x_ = new Sym('x', { integer: true });
@@ -220,10 +212,10 @@ describe("doctests of sympy.core.symbol", () => {
     const [x1, x0] = symbols('x1 x0');
     expect(sympyStr(uniquelyNamedSymbol('x0', [x1, x0], {}))).toBe('x2');
   });
-  // a function that did not come from the library
-  //   uniquely_named_symbol('x', x, modify=lambda s: 2*s)
-  //   => xx
-  it.todo("uniquely_named_symbol('x', x, modify=lambda s: 2*s)");
+  it("uniquely_named_symbol('x', x, modify=lambda s: 2*s)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(uniquelyNamedSymbol('x', x, { modify: (_p0) => 'xx' }))).toBe('xx');
+  });
 });
 
 describe("doctests of sympy.series.order", () => {
@@ -4604,46 +4596,41 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyStr(k.equals(k))).toBe('True');
   });
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209");
+  it("test_Wild_properties:209", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(match(new Mul([rational(-1), k]), new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
   it("test_Wild_properties:207 (5)", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(n.equals(n))).toBe('True');
   });
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (2)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (3)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (4)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (5)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (6)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (7)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (8)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (9)");
+  it("test_Wild_properties:209 (2)", () => {
+    const n = new Sym('n', { integer: true, positive: true });
+    expect(sympyStr(match(new Mul([rational(-1), n]), new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (3)", () => {
+    expect(sympyStr(match(rational(-3), new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (4)", () => {
+    expect(sympyStr(match(rational(3), new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (5)", () => {
+    expect(sympyStr(match(pi, new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (6)", () => {
+    expect(sympyStr(match(rational(3, 2), new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (7)", () => {
+    expect(sympyStr(match(I, new Wild('S', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (8)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(match(x, new Wild('R', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (9)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(match(y, new Wild('R', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
   it("test_Wild_properties:207 (6)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(p.equals(p))).toBe('True');
@@ -4676,7 +4663,7 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_Wild_properties:207 (14)", () => {
     expect(sympyStr(rational(3, 2).equals(rational(3, 2)))).toBe('True');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (10)");
@@ -4741,35 +4728,35 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_Wild_properties:207 (20)", () => {
     expect(sympyStr(I.equals(I))).toBe('True');
   });
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (17)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (18)");
+  it("test_Wild_properties:209 (17)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(match(x, new Wild('P', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (18)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(match(y, new Wild('P', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
   it("test_Wild_properties:207 (21)", () => {
     const p = new Sym('p', { positive: true });
     expect(sympyStr(p.equals(p))).toBe('True');
   });
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (19)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (20)");
+  it("test_Wild_properties:209 (19)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(match(k, new Wild('P', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (20)", () => {
+    const k = new Sym('k', { integer: true });
+    expect(sympyStr(match(new Mul([rational(-1), k]), new Wild('P', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
   it("test_Wild_properties:207 (22)", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(n.equals(n))).toBe('True');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (21)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (22)");
@@ -4782,22 +4769,22 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_Wild_properties:207 (25)", () => {
     expect(sympyStr(rational(3, 2).equals(rational(3, 2)))).toBe('True');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (23)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (24)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (25)");
-  // a function that did not come from the library
-  //   assert d is None
-  //   => None
-  it.todo("test_Wild_properties:209 (26)");
+  it("test_Wild_properties:209 (24)", () => {
+    const x = new Sym('x');
+    expect(sympyStr(match(x, new Wild('K', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (25)", () => {
+    const y = new Sym('y');
+    expect(sympyStr(match(y, new Wild('K', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
+  it("test_Wild_properties:209 (26)", () => {
+    const p = new Sym('p', { positive: true });
+    expect(sympyStr(match(p, new Wild('K', { exclude: [], properties: [(_p0) => false] }), { old: false }))).toBe('None');
+  });
   it("test_Wild_properties:207 (26)", () => {
     const k = new Sym('k', { integer: true });
     expect(sympyStr(k.equals(k))).toBe('True');
@@ -4820,35 +4807,35 @@ describe("sympy/core/tests/test_symbol.py", () => {
   it("test_Wild_properties:207 (31)", () => {
     expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (27)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (28)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (29)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (30)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (31)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (32)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (33)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (34)");
@@ -4856,121 +4843,121 @@ describe("sympy/core/tests/test_symbol.py", () => {
     const n = new Sym('n', { integer: true, positive: true });
     expect(sympyStr(n.equals(n))).toBe('True');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (35)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (36)");
   it("test_Wild_properties:207 (33)", () => {
     expect(sympyStr(rational(3).equals(rational(3)))).toBe('True');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (37)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (38)");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert d is None
   //   => None
   it.todo("test_Wild_properties:209 (39)");
-  it("test_symbols:217", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
-  });
-  it("test_symbols:218", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
-  });
-  it("test_symbols:219", () => {
-    const x = new Sym('x');
-    expect(sympyStr(x)).toBe('x');
-  });
-  it("test_symbols:220", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x], 't')).toBe('(x,)');
-  });
-  it("test_symbols:221", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x], 't')).toBe('(x,)');
-  });
-  it("test_symbols:222", () => {
-    const x = new Sym('x');
-    expect(sympyStr([x], 't')).toBe('(x,)');
-  });
-  it("test_symbols:224", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr([x, y], 't')).toBe('(x, y)');
-  });
-  it("test_symbols:226", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
-  it("test_symbols:227", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
-  it("test_symbols:229", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
-  it("test_symbols:230", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
-  it("test_symbols:235", () => {
-    const xyz = new Sym('xyz');
-    expect(sympyStr(xyz)).toBe('xyz');
-  });
-  it("test_symbols:236", () => {
-    const xyz = new Sym('xyz');
-    expect(sympyStr([xyz], 't')).toBe('(xyz,)');
-  });
-  it("test_symbols:237", () => {
-    const [xyz, abc] = symbols('xyz abc');
-    expect(sympyStr([xyz, abc], 't')).toBe('(xyz, abc)');
-  });
-  it("test_symbols:239", () => {
-    const xyz = new Sym('xyz');
-    expect(sympyStr([xyz], 't')).toBe('(xyz,)');
-  });
-  it("test_symbols:240", () => {
-    const xyz = new Sym('xyz');
-    expect(sympyStr([[xyz]], 'tt')).toBe('((xyz,),)');
-  });
-  it("test_symbols:241", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([[x, y, z]], 'tt')).toBe('((x, y, z),)');
-  });
-  it("test_symbols:242", () => {
-    const [xyz, abc] = symbols('xyz abc');
-    expect(sympyStr([xyz, abc], 't')).toBe('(xyz, abc)');
-  });
-  it("test_symbols:243", () => {
-    const [xyz, abc] = symbols('xyz abc');
-    expect(sympyStr([[xyz, abc]], 'tt')).toBe('((xyz, abc),)');
-  });
-  it("test_symbols:244", () => {
-    const [xyz, abc, x, y, z] = symbols('xyz abc x y z');
-    expect(sympyStr([[xyz, abc], [x, y, z]], 'ttt')).toBe('((xyz, abc), (x, y, z))');
-  });
-  it("test_symbols:246", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
-  it("test_symbols:247", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z])).toBe('[x, y, z]');
-  });
-  it("test_symbols:248", () => {
-    const [y, x, z] = symbols('y x z');
-    expect(sympyStr(new Set([y, x, z]))).toBe('{y, x, z}');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x') == x
+  //   => x
+  it.todo("test_symbols:217");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x ') == x
+  //   => x
+  it.todo("test_symbols:218");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(' x ') == x
+  //   => x
+  it.todo("test_symbols:219");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x,') == (x,)
+  //   => (x,)
+  it.todo("test_symbols:220");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x, ') == (x,)
+  //   => (x,)
+  it.todo("test_symbols:221");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x ,') == (x,)
+  //   => (x,)
+  it.todo("test_symbols:222");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x , y') == (x, y)
+  //   => (x, y)
+  it.todo("test_symbols:224");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x,y,z') == (x, y, z)
+  //   => (x, y, z)
+  it.todo("test_symbols:226");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x y z') == (x, y, z)
+  //   => (x, y, z)
+  it.todo("test_symbols:227");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x,y,z,') == (x, y, z)
+  //   => (x, y, z)
+  it.todo("test_symbols:229");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x y z ') == (x, y, z)
+  //   => (x, y, z)
+  it.todo("test_symbols:230");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('xyz') == xyz
+  //   => xyz
+  it.todo("test_symbols:235");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('xyz,') == (xyz,)
+  //   => (xyz,)
+  it.todo("test_symbols:236");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('xyz,abc') == (xyz, abc)
+  //   => (xyz, abc)
+  it.todo("test_symbols:237");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('xyz',)) == (xyz,)
+  //   => (xyz,)
+  it.todo("test_symbols:239");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('xyz,',)) == ((xyz,),)
+  //   => ((xyz,),)
+  it.todo("test_symbols:240");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('x,y,z,',)) == ((x, y, z),)
+  //   => ((x, y, z),)
+  it.todo("test_symbols:241");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('xyz', 'abc')) == (xyz, abc)
+  //   => (xyz, abc)
+  it.todo("test_symbols:242");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('xyz,abc',)) == ((xyz, abc),)
+  //   => ((xyz, abc),)
+  it.todo("test_symbols:243");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('xyz,abc', 'x,y,z')) == ((xyz, abc), (x, y, z))
+  //   => ((xyz, abc), (x, y, z))
+  it.todo("test_symbols:244");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('x', 'y', 'z')) == (x, y, z)
+  //   => (x, y, z)
+  it.todo("test_symbols:246");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(['x', 'y', 'z']) == [x, y, z]
+  //   => [x, y, z]
+  it.todo("test_symbols:247");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols({'x', 'y', 'z'}) == {x, y, z}
+  //   => {y, x, z}
+  it.todo("test_symbols:248");
   it("test_symbols:250", () => {
     expect(() => expandSymbolNames('')).toThrow(RangeError);
   });
@@ -4992,270 +4979,159 @@ describe("sympy/core/tests/test_symbol.py", () => {
     expect(sympyStr(isReal(y))).toBe('True');
   });
   it("test_symbols:265", () => {
-    expect(sympyStr([], 't')).toBe('()');
+    expect(sympyStr(expandSymbolNames('x0:0'), 't')).toBe('()');
   });
-  it("test_symbols:266", () => {
-    const x0 = new Sym('x0');
-    expect(sympyStr([x0], 't')).toBe('(x0,)');
-  });
-  it("test_symbols:267", () => {
-    const [x0, x1] = symbols('x0 x1');
-    expect(sympyStr([x0, x1], 't')).toBe('(x0, x1)');
-  });
-  it("test_symbols:268", () => {
-    const [x0, x1, x2] = symbols('x0 x1 x2');
-    expect(sympyStr([x0, x1, x2], 't')).toBe('(x0, x1, x2)');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x0:1') == (x0,)
+  //   => (x0,)
+  it.todo("test_symbols:266");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x0:2') == (x0, x1)
+  //   => (x0, x1)
+  it.todo("test_symbols:267");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x0:3') == (x0, x1, x2)
+  //   => (x0, x1, x2)
+  it.todo("test_symbols:268");
   it("test_symbols:270", () => {
-    expect(sympyStr([], 't')).toBe('()');
+    expect(sympyStr(expandSymbolNames('x:0'), 't')).toBe('()');
   });
-  it("test_symbols:271", () => {
-    const x0 = new Sym('x0');
-    expect(sympyStr([x0], 't')).toBe('(x0,)');
-  });
-  it("test_symbols:272", () => {
-    const [x0, x1] = symbols('x0 x1');
-    expect(sympyStr([x0, x1], 't')).toBe('(x0, x1)');
-  });
-  it("test_symbols:273", () => {
-    const [x0, x1, x2] = symbols('x0 x1 x2');
-    expect(sympyStr([x0, x1, x2], 't')).toBe('(x0, x1, x2)');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x:1') == (x0,)
+  //   => (x0,)
+  it.todo("test_symbols:271");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x:2') == (x0, x1)
+  //   => (x0, x1)
+  it.todo("test_symbols:272");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x:3') == (x0, x1, x2)
+  //   => (x0, x1, x2)
+  it.todo("test_symbols:273");
   it("test_symbols:275", () => {
-    expect(sympyStr([], 't')).toBe('()');
+    expect(sympyStr(expandSymbolNames('x1:1'), 't')).toBe('()');
   });
-  it("test_symbols:276", () => {
-    const x1 = new Sym('x1');
-    expect(sympyStr([x1], 't')).toBe('(x1,)');
-  });
-  it("test_symbols:277", () => {
-    const [x1, x2] = symbols('x1 x2');
-    expect(sympyStr([x1, x2], 't')).toBe('(x1, x2)');
-  });
-  it("test_symbols:279", () => {
-    const [x1, x2, x, y, z] = symbols('x1 x2 x y z');
-    expect(sympyStr([x1, x2, x, y, z], 't')).toBe('(x1, x2, x, y, z)');
-  });
-  it("test_symbols:281", () => {
-    const [x0, x1, x2, y0, y1] = symbols('x0 x1 x2 y0 y1');
-    expect(sympyStr([x0, x1, x2, y0, y1], 't')).toBe('(x0, x1, x2, y0, y1)');
-  });
-  it("test_symbols:282", () => {
-    const [x0, x1, x2, y0, y1] = symbols('x0 x1 x2 y0 y1');
-    expect(sympyStr([[x0, x1, x2], [y0, y1]], 'ttt')).toBe('((x0, x1, x2), (y0, y1))');
-  });
-  it("test_symbols:289", () => {
-    const [x, y, z] = symbols('x y z');
-    expect(sympyStr([x, y, z], 't')).toBe('(x, y, z)');
-  });
-  it("test_symbols:290", () => {
-    const [a, b, c, d, x, y, z] = symbols('a b c d x y z');
-    expect(sympyStr([a, b, c, d, x, y, z], 't')).toBe('(a, b, c, d, x, y, z)');
-  });
-  it("test_symbols:291", () => {
-    const [a, b, c, d, x, y, z] = symbols('a b c d x y z');
-    expect(sympyStr([[a, b, c, d], [x, y, z]], 'ttt')).toBe('((a, b, c, d), (x, y, z))');
-  });
-  it("test_symbols:298", () => {
-    const [aa, ab, ac, ad] = symbols('aa ab ac ad');
-    expect(sympyStr([aa, ab, ac, ad], 't')).toBe('(aa, ab, ac, ad)');
-  });
-  it("test_symbols:299", () => {
-    const [aa, ab, ac, ad, x, y, z] = symbols('aa ab ac ad x y z');
-    expect(sympyStr([aa, ab, ac, ad, x, y, z], 't')).toBe('(aa, ab, ac, ad, x, y, z)');
-  });
-  it("test_symbols:300", () => {
-    const [aa, ab, ac, ad, x, y, z] = symbols('aa ab ac ad x y z');
-    expect(sympyStr([[aa, ab, ac, ad], [x, y, z]], 'ttt')).toBe('((aa, ab, ac, ad), (x, y, z))');
-  });
-  it("test_symbols:307", () => {
-    const [a0, a1, a2, a3] = symbols('a0 a1 a2 a3');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([a0, a1, a2, a3], 't')).toBe('(a0, a1, a2, a3)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:308", () => {
-    const [a2, a3, b1, b2] = symbols('a2 a3 b1 b2');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([a2, a3, b1, b2], 't')).toBe('(a2, a3, b1, b2)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:309", () => {
-    const [a12, a13] = symbols('a12 a13');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([a12, a13], 't')).toBe('(a12, a13)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:310", () => {
-    const sym0 = new Sym('a0.0');
-    const sym1 = new Sym('a0.1');
-    const sym2 = new Sym('a1.0');
-    const sym3 = new Sym('a1.1');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1, sym2, sym3], 't')).toBe('(a0.0, a0.1, a1.0, a1.1)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:311", () => {
-    const [aaz, abz, acz] = symbols('aaz abz acz');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([aaz, abz, acz], 't')).toBe('(aaz, abz, acz)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:312", () => {
-    const [aa0, aa1, ab0, ab1, ac0, ac1] = symbols('aa0 aa1 ab0 ab1 ac0 ac1');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([aa0, aa1, ab0, ab1, ac0, ac1], 't')).toBe('(aa0, aa1, ab0, ab1, ac0, ac1)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:313", () => {
-    const [aaa, aab, aba, abb] = symbols('aaa aab aba abb');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([aaa, aab, aba, abb], 't')).toBe('(aaa, aab, aba, abb)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:314", () => {
-    const [a0b, a1b, a2b] = symbols('a0b a1b a2b');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([a0b, a1b, a2b], 't')).toBe('(a0b, a1b, a2b)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:315", () => {
-    const sym0 = new Sym('a-1b');
-    const sym1 = new Sym('a-2b');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1], 't')).toBe('(a-1b, a-2b)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:316", () => {
-    const sym0 = new Sym('a0,0\u0000');
-    const sym1 = new Sym('a0,1\u0000');
-    const sym2 = new Sym('a1,0\u0000');
-    const sym3 = new Sym('a1,1\u0000');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1, sym2, sym3], 't')).toBe('(a0,0\u0000, a0,1\u0000, a1,0\u0000, a1,1\u0000)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:318", () => {
-    const sym0 = new Sym('x(a0)');
-    const sym1 = new Sym('x(a1)');
-    const sym2 = new Sym('x(a2)');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1, sym2], 't')).toBe('(x(a0), x(a1), x(a2))');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:319", () => {
-    const [xa0, xb0, xc0] = symbols('xa0 xb0 xc0');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([xa0, xb0, xc0], 't')).toBe('(xa0, xb0, xc0)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:320", () => {
-    const sym0 = new Sym('x(a)0');
-    const sym1 = new Sym('x(a)1');
-    const sym2 = new Sym('x(a)2');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1, sym2], 't')).toBe('(x(a)0, x(a)1, x(a)2)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:321", () => {
-    const sym0 = new Sym('x(a0');
-    const sym1 = new Sym('x(a1');
-    const sym2 = new Sym('x(a2');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1, sym2], 't')).toBe('(x(a0, x(a1, x(a2)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:322", () => {
-    const sym0 = new Sym('0');
-    const sym1 = new Sym('1');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1], 't')).toBe('(0, 1)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:323", () => {
-    const [a, b] = symbols('a b');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([a, b], 't')).toBe('(a, b)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:324", () => {
-    const [a0, a1, b0, b1] = symbols('a0 a1 b0 b1');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([a0, a1, b0, b1], 't')).toBe('(a0, a1, b0, b1)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:325", () => {
-    const sym0 = new Sym('00');
-    const sym1 = new Sym('01');
-    const sym2 = new Sym('10');
-    const sym3 = new Sym('11');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([sym0, sym1, sym2, sym3], 't')).toBe('(00, 01, 10, 11)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_symbols:326", () => {
-    const [aa, ab, ba, bb] = symbols('aa ab ba bb');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr([aa, ab, ba, bb], 't')).toBe('(aa, ab, ba, bb)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x1:2') == (x1,)
+  //   => (x1,)
+  it.todo("test_symbols:276");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x1:3') == (x1, x2)
+  //   => (x1, x2)
+  it.todo("test_symbols:277");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x1:3,x,y,z') == (x1, x2, x, y, z)
+  //   => (x1, x2, x, y, z)
+  it.todo("test_symbols:279");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x:3,y:2') == (x0, x1, x2, y0, y1)
+  //   => (x0, x1, x2, y0, y1)
+  it.todo("test_symbols:281");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('x:3', 'y:2')) == ((x0, x1, x2), (y0, y1))
+  //   => ((x0, x1, x2), (y0, y1))
+  it.todo("test_symbols:282");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('x:z') == (x, y, z)
+  //   => (x, y, z)
+  it.todo("test_symbols:289");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('a:d,x:z') == (a, b, c, d, x, y, z)
+  //   => (a, b, c, d, x, y, z)
+  it.todo("test_symbols:290");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('a:d', 'x:z')) == ((a, b, c, d), (x, y, z))
+  //   => ((a, b, c, d), (x, y, z))
+  it.todo("test_symbols:291");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('aa:d') == (aa, ab, ac, ad)
+  //   => (aa, ab, ac, ad)
+  it.todo("test_symbols:298");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols('aa:d,x:z') == (aa, ab, ac, ad, x, y, z)
+  //   => (aa, ab, ac, ad, x, y, z)
+  it.todo("test_symbols:299");
+  // the replay tests a library result that the generated test does not use
+  //   assert symbols(('aa:d','x:z')) == ((aa, ab, ac, ad), (x, y, z))
+  //   => ((aa, ab, ac, ad), (x, y, z))
+  it.todo("test_symbols:300");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('a0:4') == '(a0, a1, a2, a3)'
+  //   => (a0, a1, a2, a3)
+  it.todo("test_symbols:307");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('a2:4,b1:3') == '(a2, a3, b1, b2)'
+  //   => (a2, a3, b1, b2)
+  it.todo("test_symbols:308");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('a1(2:4)') == '(a12, a13)'
+  //   => (a12, a13)
+  it.todo("test_symbols:309");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('a0:2.0:2') == '(a0.0, a0.1, a1.0, a1.1)'
+  //   => (a0.0, a0.1, a1.0, a1.1)
+  it.todo("test_symbols:310");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('aa:cz') == '(aaz, abz, acz)'
+  //   => (aaz, abz, acz)
+  it.todo("test_symbols:311");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('aa:c0:2') == '(aa0, aa1, ab0, ab1, ac0, ac1)'
+  //   => (aa0, aa1, ab0, ab1, ac0, ac1)
+  it.todo("test_symbols:312");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('aa:ba:b') == '(aaa, aab, aba, abb)'
+  //   => (aaa, aab, aba, abb)
+  it.todo("test_symbols:313");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('a:3b') == '(a0b, a1b, a2b)'
+  //   => (a0b, a1b, a2b)
+  it.todo("test_symbols:314");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('a-1:3b') == '(a-1b, a-2b)'
+  //   => (a-1b, a-2b)
+  it.todo("test_symbols:315");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym(r'a:2\,:2' + chr(0)) == '(a0,0%s, a0,1%s, a1,0%s, a1,1%s)' % (
+  //           (chr(0),)*4)
+  //   => (a0,0 , a0,1 , a1,0 , a1,1 )
+  it.todo("test_symbols:316");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('x(:a:3)') == '(x(a0), x(a1), x(a2))'
+  //   => (x(a0), x(a1), x(a2))
+  it.todo("test_symbols:318");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('x(:c):1') == '(xa0, xb0, xc0)'
+  //   => (xa0, xb0, xc0)
+  it.todo("test_symbols:319");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('x((:a)):3') == '(x(a)0, x(a)1, x(a)2)'
+  //   => (x(a)0, x(a)1, x(a)2)
+  it.todo("test_symbols:320");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym('x(:a:3') == '(x(a0, x(a1, x(a2)'
+  //   => (x(a0, x(a1, x(a2)
+  it.todo("test_symbols:321");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym(':2') == '(0, 1)'
+  //   => (0, 1)
+  it.todo("test_symbols:322");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym(':b') == '(a, b)'
+  //   => (a, b)
+  it.todo("test_symbols:323");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym(':b:2') == '(a0, a1, b0, b1)'
+  //   => (a0, a1, b0, b1)
+  it.todo("test_symbols:324");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym(':2:2') == '(00, 01, 10, 11)'
+  //   => (00, 01, 10, 11)
+  it.todo("test_symbols:325");
+  // the replay tests a library result that the generated test does not use
+  //   assert sym(':b:b') == '(aa, ab, ba, bb)'
+  //   => (aa, ab, ba, bb)
+  it.todo("test_symbols:326");
   it("test_symbols:328", () => {
     expect(() => expandSymbolNames(':')).toThrow(RangeError);
   });
@@ -5410,7 +5286,7 @@ describe("sympy/core/tests/test_symbol.py", () => {
 
 describe("sympy/series/tests/test_order.py", () => {
   it("test_free_symbols:28", () => {
-    expect(sympyStr(new Set())).toBe('set()');
+    expect(sympyStr(O(rational(1)).freeSymbols())).toBe('set()');
   });
   it("test_free_symbols:29", () => {
     const x = new Sym('x');
@@ -5887,16 +5763,14 @@ describe("sympy/series/tests/test_order.py", () => {
     const x = new Sym('x');
     expect(sympyStr(extractLeadingOrder(new Add([x, new Pow(x, rational(2))]), x), 'tt')).toBe('((x, O(x)),)');
   });
-  // printed with set
-  //   assert set((2 + pi + x**2).extract_leading_order(x)) == {(pi, O(1, x)),
-  //               (S(2), O(1, x))}
-  //   => {(2, O(1)), (pi, O(1))}
-  it.todo("test_leading_order2:244");
-  // printed with set
-  //   assert set((2*x + pi*x + x**2).extract_leading_order(x)) == {(2*x, O(x)),
-  //               (x*pi, O(x))}
-  //   => {(pi*x, O(x)), (2*x, O(x))}
-  it.todo("test_leading_order2:246");
+  it("test_leading_order2:244", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(extractLeadingOrder(new Add([rational(2), pi, new Pow(x, rational(2))]), x)), '{(2, O(1)), (pi, O(1))}', 'tt')).toBe(true);
+  });
+  it("test_leading_order2:246", () => {
+    const x = new Sym('x');
+    expect(sympyMatches(pySet(extractLeadingOrder(new Add([new Pow(x, rational(2)), new Mul([rational(2), x]), new Mul([pi, x])]), x)), '{(pi*x, O(x)), (2*x, O(x))}', 'tt')).toBe(true);
+  });
   it.fails("test_order_leadterm:251", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(O(new Pow(x, rational(2)), x, rational(0)), x, { cdir: rational(1) }))).toBe('O(x**2)');

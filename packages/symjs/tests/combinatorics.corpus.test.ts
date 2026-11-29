@@ -32,16 +32,19 @@ describe("sympy/combinatorics/tests/test_rewriting.py", () => {
   it("test_rewriting:17", () => {
     const [a, b] = symbols('a b');
     const v1 = new FreeGroup([a, b]);
+    new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.setMax(32767);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.reduceUsingAutomaton(new FreeGroup([a, b]).dtype([[b, 1], [a, 3], [b, -1]])))).toBe('a**3');
   });
   it("test_rewriting:18", () => {
     const [a, b] = symbols('a b');
     const v1 = new FreeGroup([a, b]);
+    new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.setMax(32767);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.reduceUsingAutomaton(new FreeGroup([a, b]).dtype([[b, 3], [a, 4], [b, -2], [a, 1]])))).toBe('a**5*b');
   });
   it("test_rewriting:19", () => {
     const [a, b] = symbols('a b');
     const v1 = new FreeGroup([a, b]);
+    new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.setMax(32767);
     expect(sympyStr(new FpGroup(v1, [v1.dtype([[a, 1], [b, 1], [a, -1], [b, -1]])]).rewritingSystem.reduceUsingAutomaton(new FreeGroup([a, b]).dtype([[b, -1], [a, 1]])))).toBe('a*b**-1');
   });
   // the generated test does not reproduce the replay
@@ -96,7 +99,11 @@ describe("sympy/combinatorics/tests/test_rewriting.py", () => {
   //   => None
   it.todo("test_rewriting:45");
   it("test_rewriting:49", () => {
-    expect(sympyStr(new Set())).toBe('set()');
+    const [a, b] = symbols('a b');
+    const v1 = new FreeGroup([a, b]);
+    new FpGroup(v1, [new FreeGroup([a, b]).dtype([[a, 2]]), new FreeGroup([a, b]).dtype([[b, 3]]), v1.dtype([[a, 1], [b, 1], [a, 1], [b, 1], [a, 1], [b, 1], [a, 1], [b, 1]])]).rewritingSystem.setMax(15);
+    new FpGroup(v1, [new FreeGroup([a, b]).dtype([[a, 2]]), new FreeGroup([a, b]).dtype([[b, 3]]), v1.dtype([[a, 1], [b, 1], [a, 1], [b, 1], [a, 1], [b, 1], [a, 1], [b, 1]])]).rewritingSystem.setMax(20);
+    expect(sympyStr(new FpGroup(v1, [new FreeGroup([a, b]).dtype([[a, 2]]), new FreeGroup([a, b]).dtype([[b, 3]]), v1.dtype([[a, 1], [b, 1], [a, 1], [b, 1], [a, 1], [b, 1], [a, 1], [b, 1]])]).rewritingSystem.addRule(new FreeGroup([a, b]).dtype([[a, 1]]), new FreeGroup([a, b]).dtype([[a, 1]])))).toBe('set()');
   });
 });
 

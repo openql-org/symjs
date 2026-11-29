@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DomainScalar, Float, PythonMPQ, QQ, Rational, ZZ, rational } from '../../../src';
-import { asInstance, sympyStr } from '../../sympy-str';
+import { asInstance, pyEquals, sympyStr } from '../../sympy-str';
 
 describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
   // the error comes from the replay, not from the library
@@ -117,14 +117,15 @@ describe("sympy/polys/matrices/tests/test_domainscalar.py", () => {
     expect(sympyStr(new DomainScalar(QQ.fromSympy(QQ.toSympy(new PythonMPQ(2n, 1n))), QQ))).toBe('MPQ(2,1)');
   });
   it("test_DomainScalar_eq:135", () => {
-    expect(sympyStr(new DomainScalar(QQ.fromSympy(QQ.toSympy(new PythonMPQ(2n, 1n))), QQ))).not.toBe('-5');
+    expect(pyEquals(new DomainScalar(QQ.fromSympy(QQ.toSympy(new PythonMPQ(2n, 1n))), QQ), new DomainScalar(ZZ.fromSympy(rational(-5)), ZZ))).toBe(false);
   });
   it("test_DomainScalar_eq:137", () => {
-    expect(sympyStr(new DomainScalar(QQ.fromSympy(QQ.toSympy(new PythonMPQ(2n, 1n))), QQ))).not.toBe('2');
+    expect(pyEquals(new DomainScalar(QQ.fromSympy(QQ.toSympy(new PythonMPQ(2n, 1n))), QQ), new DomainScalar(ZZ.fromSympy(rational(2)), ZZ))).toBe(false);
   });
-  it("test_DomainScalar_eq:139", () => {
-    expect(sympyStr(new DomainScalar(QQ.fromSympy(QQ.toSympy(new PythonMPQ(2n, 1n))), QQ))).not.toBe('[1]');
-  });
+  // a value without provenance ([object Object] JsTuple)
+  //   assert A != D
+  //   => [1]
+  it.todo("test_DomainScalar_eq:139");
   it("test_DomainScalar_isZero:144", () => {
     expect(sympyStr(new DomainScalar(ZZ.fromSympy(rational(0)), ZZ).isZero())).toBe('True');
   });

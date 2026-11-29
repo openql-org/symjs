@@ -363,7 +363,7 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     expect(sympyStr(new FreeGroup([]).order())).toBe('1');
   });
   it("test_free_group:41", () => {
-    expect(sympyMatches([], '()')).toBe(true);
+    expect(sympyMatches(new FreeGroup([]).generators, '()')).toBe(true);
   });
   // a result object that did not come from the library
   //   assert e.elements == {e.identity}
@@ -376,9 +376,10 @@ describe("sympy/combinatorics/tests/test_free_groups.py", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]))).toBe('<free group on the generators (x, y, z)>');
   });
-  it("test_FreeGroup__eq__:52", () => {
-    expect(sympyStr(at(freeGroup('x, y, z'), 0))).toBe('<free group on the generators (x, y, z)>');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert free_group("x, y, z")[0] is free_group("x, y, z")[0]
+  //   => <free group on the generators (x, y, z)>
+  it.todo("test_FreeGroup__eq__:52");
   it("test_FreeGroup__eq__:54", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new FreeGroup([x, y, z]))).not.toBe('<free group on the generators (a, x, y)>');

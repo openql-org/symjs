@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { BaseScalarField, CoordSystem, Manifold, Patch } from '../../src/diffgeom';
-import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, exp, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, symbols, sympify, where, xreplace, zoo } from '../../src';
+import { AccumBounds, Add, And, AppliedUndef, Array, ArrayElement, ArraySymbol, Category, Circle, Complement, Concrete, CovarianceNode, Cycle, Dict, DieDistribution, Dummy, E, ElementwiseApplyFunction, Ellipse, Equivalent, ExpectationNode, ExponentialDistribution, Expr, Float, Fn, FracField, Heaviside, I, Identity, IdentityMorphism, IndependentProductPSpace, Lambda, Limit, MatAdd, MatMul, Matrix, MatrixElement, MatrixSlice, MatrixSymbol, Mul, MutableSparseMatrix, NamedMorphism, Naturals, NormalDistribution, O, OneMatrix, Or, PSpace, Partition, Perm, Point2D, Poly, PolyRing, Polygon, Pow, ProbabilityNode, Product, PythonMPQ, Q, QQ, QQ_I, Quaternion, RandomSymbol, Rational, Reals, Relational, RootSum, RootSumNode, S, SingleContinuousPSpace, SingleFinitePSpace, Str, StrPrinter, Subs, Sum, Sym, SymFunction, SymObject, SymmetricDifference, Transpose, Triangle, Tuple, UnevaluatedExpr, UniversalSet, VarianceNode, Wild, WildFunction, Xor, ZZ, ZZ_I, ZeroMatrix, abs, add, derivative, doitConcrete, factor, finiteSet, float, fn, groebner, integral, interval, nan, not, oo, pi, pprintUseUnicode, precedence, rational, rationalFromString, rootof, round, series, sin, sqrt, sstr, sstrrepr, str, symbols, sympify, where, xreplace, zoo } from '../../src';
 import { asInstance, pyStr, sympyStr, text } from '../sympy-str';
 
 describe("doctests of sympy.printing.str", () => {
@@ -497,15 +497,6 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it.fails("test_Exp:138", () => {
-    const x = new Sym('x');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(exp(x))).toBe('E**x');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
   it("test_factorial:143", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -803,55 +794,55 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.open(-oo, 1)
   it.todo("test_Interval:222");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval(-oo, 1)
   it.todo("test_Interval:222 (2)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.open(-oo, 2)
   it.todo("test_Interval:222 (3)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval(-oo, 2)
   it.todo("test_Interval:222 (4)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval(-oo, oo)
   it.todo("test_Interval:222 (5)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.open(1, 2)
   it.todo("test_Interval:222 (6)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.Lopen(1, 2)
   it.todo("test_Interval:222 (7)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.Ropen(1, 2)
   it.todo("test_Interval:222 (8)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval(1, 2)
   it.todo("test_Interval:222 (9)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.open(1, oo)
   it.todo("test_Interval:222 (10)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval(1, oo)
   it.todo("test_Interval:222 (11)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval.open(2, oo)
   it.todo("test_Interval:222 (12)");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert S(str(ival)) == ival
   //   => Interval(2, oo)
   it.todo("test_Interval:222 (13)");
@@ -1910,10 +1901,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.sub(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(x), v4.ring.fromExpr(rational(1))))))).toBe('0');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1))).sub(v2['new'](v2.ring.fromExpr(x), v2.ring.fromExpr(rational(1)))))).toBe('0');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1924,8 +1913,7 @@ describe("sympy/printing/tests/test_str.py", () => {
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
       const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      expect(pyStr(v3.sub(v3.field.fieldNew(rational(1))))).toBe('x - 1');
+      expect(pyStr(v2.sub(v2.field.fieldNew(rational(1))))).toBe('x - 1');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1936,8 +1924,7 @@ describe("sympy/printing/tests/test_str.py", () => {
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
       const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      expect(pyStr(v3.add(v3.field.fieldNew(rational(1))))).toBe('x + 1');
+      expect(pyStr(v2.add(v2.field.fieldNew(rational(1))))).toBe('x + 1');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1948,8 +1935,7 @@ describe("sympy/printing/tests/test_str.py", () => {
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
       const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      expect(pyStr(v3.div(v3.field.fieldNew(rational(3))))).toBe('x/3');
+      expect(pyStr(v2.div(v2.field.fieldNew(rational(3))))).toBe('x/3');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1959,10 +1945,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(z), v4.ring.fromExpr(rational(1))))))).toBe('x/z');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(z), v2.ring.fromExpr(rational(1)))))).toBe('x/z');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1972,10 +1956,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Mul([x, y])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(z), v4.ring.fromExpr(rational(1))))))).toBe('x*y/z');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Mul([x, y])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(z), v2.ring.fromExpr(rational(1)))))).toBe('x*y/z');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1985,10 +1967,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Mul([t, z])), v4.ring.fromExpr(rational(1))))))).toBe('x/(z*t)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Mul([t, z])), v2.ring.fromExpr(rational(1)))))).toBe('x/(z*t)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -1998,10 +1978,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Mul([x, y])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Mul([t, z])), v4.ring.fromExpr(rational(1))))))).toBe('x*y/(z*t)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Mul([x, y])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Mul([t, z])), v2.ring.fromExpr(rational(1)))))).toBe('x*y/(z*t)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2011,10 +1989,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([rational(-1), x])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(y), v4.ring.fromExpr(rational(1))))))).toBe('(x - 1)/y');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([rational(-1), x])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(rational(1)))))).toBe('(x - 1)/y');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2024,10 +2000,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([rational(1), x])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(y), v4.ring.fromExpr(rational(1))))))).toBe('(x + 1)/y');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([rational(1), x])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(rational(1)))))).toBe('(x + 1)/y');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2037,10 +2011,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([rational(-1), new Mul([rational(-1), x])])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(y), v4.ring.fromExpr(rational(1))))))).toBe('(-x - 1)/y');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([rational(-1), new Mul([rational(-1), x])])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(y), v2.ring.fromExpr(rational(1)))))).toBe('(-x - 1)/y');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2050,10 +2022,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([rational(1), x])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Mul([y, z])), v4.ring.fromExpr(rational(1))))))).toBe('(x + 1)/(y*z)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([rational(1), x])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Mul([y, z])), v2.ring.fromExpr(rational(1)))))).toBe('(x + 1)/(y*z)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2063,10 +2033,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Mul([rational(-1), y])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Add([rational(1), x])), v4.ring.fromExpr(rational(1))))))).toBe('-y/(x + 1)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Mul([rational(-1), y])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Add([rational(1), x])), v2.ring.fromExpr(rational(1)))))).toBe('-y/(x + 1)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2076,10 +2044,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Mul([y, z])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Add([rational(1), x])), v4.ring.fromExpr(rational(1))))))).toBe('y*z/(x + 1)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Mul([y, z])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Add([rational(1), x])), v2.ring.fromExpr(rational(1)))))).toBe('y*z/(x + 1)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2089,10 +2055,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([rational(1), new Mul([x, y, new Add([rational(1), u])])])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Add([rational(-1), new Mul([z, new Add([rational(-1), v])])])), v4.ring.fromExpr(rational(1))))))).toBe('((u + 1)*x*y + 1)/((v - 1)*z - 1)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([rational(1), new Mul([x, y, new Add([rational(1), u])])])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Add([rational(-1), new Mul([z, new Add([rational(-1), v])])])), v2.ring.fromExpr(rational(1)))))).toBe('((u + 1)*x*y + 1)/((v - 1)*z - 1)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2102,10 +2066,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([rational(1), new Mul([x, y, new Add([rational(1), u])])])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(new Add([rational(-1), new Mul([z, new Add([rational(-1), v])]), new Mul([rational(-1), t, u, v])])), v4.ring.fromExpr(rational(1))))))).toBe('((u + 1)*x*y + 1)/((v - 1)*z - u*v*t - 1)');
+      const v2 = new FracField([x, y, z, t], ZZ.fracField(u, v), 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([rational(1), new Mul([x, y, new Add([rational(1), u])])])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(new Add([rational(-1), new Mul([z, new Add([rational(-1), v])]), new Mul([rational(-1), t, u, v])])), v2.ring.fromExpr(rational(1)))))).toBe('((u + 1)*x*y + 1)/((v - 1)*z - u*v*t - 1)');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2116,7 +2078,7 @@ describe("sympy/printing/tests/test_str.py", () => {
     try {
       const v1 = new FracField([x], QQ_I, 'lex');
       const v2 = v1['new'](v1.ring.fromExpr(x), v1.ring.fromExpr(rational(1)));
-      expect(pyStr(v2.field.groundNew(QQ_I.toSympy(QQ_I['new'](new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n)))).div(v2.field.fieldNew(v2)))).toBe('(1 + 1*I)/x');
+      expect(pyStr(v2.field.groundNew(QQ_I.toSympy(QQ_I['new'](new PythonMPQ(1n, 1n), new PythonMPQ(1n, 1n)))).div(v2))).toBe('(1 + 1*I)/x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2126,10 +2088,8 @@ describe("sympy/printing/tests/test_str.py", () => {
     const unicode = pprintUseUnicode(false);
     try {
       const v1 = new FracField([x], QQ_I, 'lex');
-      const v2 = v1['new'](v1.ring.fromExpr(new Add([new Mul([rational(-1), I]), new Mul([x, new Add([rational(1), I])])])), v1.ring.fromExpr(rational(1)));
-      const v3 = v2.field.fieldNew(v2);
-      const v4 = new FracField([x], QQ_I, 'lex');
-      expect(pyStr(v3.div(v3.field.fieldNew(v4['new'](v4.ring.fromExpr(x), v4.ring.fromExpr(rational(1))))))).toBe('((1 + 1*I)*x + (0 + -1*I))/x');
+      const v2 = new FracField([x], QQ_I, 'lex');
+      expect(pyStr(v1['new'](v1.ring.fromExpr(new Add([new Mul([rational(-1), I]), new Mul([x, new Add([rational(1), I])])])), v1.ring.fromExpr(rational(1))).div(v2['new'](v2.ring.fromExpr(x), v2.ring.fromExpr(rational(1)))))).toBe('((1 + 1*I)*x + (0 + -1*I))/x');
     } finally {
       pprintUseUnicode(unicode);
     }
@@ -2560,31 +2520,31 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("25/7")) == "25/7"
   //   => 25/7
   it.todo("test_Rational:581");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("-123/569")) == "-123/569"
   //   => -123/569
   it.todo("test_Rational:582");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("0.1[23]", rational=1)) == "61/495"
   //   => 61/495
   it.todo("test_Rational:583");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("5.1[666]", rational=1)) == "31/6"
   //   => 31/6
   it.todo("test_Rational:584");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("-5.1[666]", rational=1)) == "-31/6"
   //   => -31/6
   it.todo("test_Rational:585");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("0.[9]", rational=1)) == "1"
   //   => 1
   it.todo("test_Rational:586");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert str(S("-0.[9]", rational=1)) == "-1"
   //   => -1
   it.todo("test_Rational:587");
@@ -3251,27 +3211,18 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert sstr(S("0.3")*x, full_prec=True) in [
-  //           "0.300000000000000*x",
-  //           "x*0.300000000000000"
-  //       ]
-  //   => True
-  it.todo("test_full_prec:889");
-  // printed with one-of-text
-  //   assert sstr(S("0.3")*x, full_prec="auto") in [
-  //           "0.3*x",
-  //           "x*0.3"
-  //       ]
-  //   => True
-  it.todo("test_full_prec:893");
-  // printed with one-of-text
-  //   assert sstr(S("0.3")*x, full_prec=False) in [
-  //           "0.3*x",
-  //           "x*0.3"
-  //       ]
-  //   => True
-  it.todo("test_full_prec:897");
+  it("test_full_prec:889", () => {
+    const x = new Sym('x');
+    expect(['0.300000000000000*x', 'x*0.300000000000000'].includes(sstr(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), x]), { fullPrec: true }))).toBe(true);
+  });
+  it("test_full_prec:893", () => {
+    const x = new Sym('x');
+    expect(['0.3*x', 'x*0.3'].includes(str(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), x])))).toBe(true);
+  });
+  it("test_full_prec:897", () => {
+    const x = new Sym('x');
+    expect(['0.3*x', 'x*0.3'].includes(str(new Mul([Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), x])))).toBe(true);
+  });
   it("test_noncommutative:906", () => {
     const A = new Sym('A', { commutative: false });
     const B = new Sym('B', { commutative: false });
@@ -3986,43 +3937,43 @@ describe("sympy/printing/tests/test_str.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('4/2') == '4/2'
   //   => 4/2
   it.todo("test_issue_21119_21460:1134");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('4/-2') == '4/(-2)'
   //   => 4/(-2)
   it.todo("test_issue_21119_21460:1135");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('-4/2') == '-4/2'
   //   => -4/2
   it.todo("test_issue_21119_21460:1136");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('-4/-2') == '-4/(-2)'
   //   => -4/(-2)
   it.todo("test_issue_21119_21460:1137");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('-2*3/-1') == '-2*3/(-1)'
   //   => -2*3/(-1)
   it.todo("test_issue_21119_21460:1138");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('-2*3/-1/2') == '-2*3/(-1*2)'
   //   => -2*3/(-1*2)
   it.todo("test_issue_21119_21460:1139");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('4/2/1') == '4/(2*1)'
   //   => 4/(2*1)
   it.todo("test_issue_21119_21460:1140");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('-2/-1/2') == '-2/(-1*2)'
   //   => -2/(-1*2)
   it.todo("test_issue_21119_21460:1141");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('2*3*4**(-2*3)') == '2*3/4**(2*3)'
   //   => 2*3/4**(2*3)
   it.todo("test_issue_21119_21460:1142");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ss('2*3*1*4**(-2*3)') == '2*3*1/4**(2*3)'
   //   => 2*3*1/4**(2*3)
   it.todo("test_issue_21119_21460:1143");

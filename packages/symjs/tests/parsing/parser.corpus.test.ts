@@ -108,26 +108,18 @@ describe("sympy/parsing/tests/test_implicit_multiplication_application.py", () =
   it("test_implicit_multiplication:40 (14)", () => {
     expect(sympyStr(parse('pi sin(x)', { transformations: ['splitSymbols', 'implicitMultiplication'] }))).toBe('pi*sin(x)');
   });
-  // a function that did not come from the library
-  //   raises(SyntaxError,
-  //                  lambda: parse_expr(case, transformations=transformations2))
-  //   => None
-  it.todo("test_implicit_multiplication:44");
-  // a function that did not come from the library
-  //   raises(SyntaxError,
-  //                  lambda: parse_expr(case, transformations=transformations2))
-  //   => None
-  it.todo("test_implicit_multiplication:44 (2)");
-  // a function that did not come from the library
-  //   raises(SyntaxError,
-  //                  lambda: parse_expr(case, transformations=transformations2))
-  //   => None
-  it.todo("test_implicit_multiplication:44 (3)");
-  // a function that did not come from the library
-  //   raises(TypeError,
-  //              lambda: parse_expr('sin**2(x)', transformations=transformations2))
-  //   => None
-  it.todo("test_implicit_multiplication:46");
+  it.fails("test_implicit_multiplication:44", () => {
+    expect(() => parse('sin x', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(SyntaxError);
+  });
+  it.fails("test_implicit_multiplication:44 (2)", () => {
+    expect(() => parse('cos 2*x', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(SyntaxError);
+  });
+  it.fails("test_implicit_multiplication:44 (3)", () => {
+    expect(() => parse('sin cos x', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(SyntaxError);
+  });
+  it.fails("test_implicit_multiplication:46", () => {
+    expect(() => parse('sin**2(x)', { transformations: ['splitSymbols', 'implicitMultiplication'] })).toThrow(TypeError);
+  });
   it("test_implicit_application:64", () => {
     expect(sympyStr(parse('factorial', { transformations: ['implicitApplication'] }))).toBe('factorial');
   });
@@ -373,489 +365,369 @@ describe("sympy/parsing/tests/test_implicit_multiplication_application.py", () =
 });
 
 describe("sympy/parsing/tests/test_latex_lark.py", () => {
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x_{0}
-  it.todo("test_symbol_expressions:697");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x_{1}
-  it.todo("test_symbol_expressions:697 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x_{a}
-  it.todo("test_symbol_expressions:697 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x_{b}
-  it.todo("test_symbol_expressions:697 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => h_{theta}
-  it.todo("test_symbol_expressions:697 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => h_{theta}
-  it.todo("test_symbol_expressions:697 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x
-  it.todo("test_symbol_expressions:697 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => test
-  it.todo("test_symbol_expressions:697 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => TEST
-  it.todo("test_symbol_expressions:697 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => HELLO world
-  it.todo("test_symbol_expressions:697 (10)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'
-  it.todo("test_symbol_expressions:697 (11)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''
-  it.todo("test_symbol_expressions:697 (12)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'
-  it.todo("test_symbol_expressions:697 (13)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''
-  it.todo("test_symbol_expressions:697 (14)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b}
-  it.todo("test_symbol_expressions:697 (15)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b}'
-  it.todo("test_symbol_expressions:697 (16)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{b}
-  it.todo("test_symbol_expressions:697 (17)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{b}'
-  it.todo("test_symbol_expressions:697 (18)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b'}
-  it.todo("test_symbol_expressions:697 (19)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b'}'
-  it.todo("test_symbol_expressions:697 (20)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{b'}
-  it.todo("test_symbol_expressions:697 (21)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{b'}'
-  it.todo("test_symbol_expressions:697 (22)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => foo'
-  it.todo("test_symbol_expressions:697 (23)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => foo'
-  it.todo("test_symbol_expressions:697 (24)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => foo''
-  it.todo("test_symbol_expressions:697 (25)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b}''
-  it.todo("test_symbol_expressions:697 (26)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{b}
-  it.todo("test_symbol_expressions:697 (27)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{b}'''
-  it.todo("test_symbol_expressions:697 (28)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b''}
-  it.todo("test_symbol_expressions:697 (29)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{b''}''
-  it.todo("test_symbol_expressions:697 (30)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{b''}
-  it.todo("test_symbol_expressions:697 (31)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{b''}'''
-  it.todo("test_symbol_expressions:697 (32)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => foo''
-  it.todo("test_symbol_expressions:697 (33)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => foo''
-  it.todo("test_symbol_expressions:697 (34)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => foo'''''
-  it.todo("test_symbol_expressions:697 (35)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha}
-  it.todo("test_symbol_expressions:697 (36)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha}'
-  it.todo("test_symbol_expressions:697 (37)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{alpha}
-  it.todo("test_symbol_expressions:697 (38)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{alpha}'
-  it.todo("test_symbol_expressions:697 (39)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha'}
-  it.todo("test_symbol_expressions:697 (40)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha'}'
-  it.todo("test_symbol_expressions:697 (41)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{alpha'}
-  it.todo("test_symbol_expressions:697 (42)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a'_{alpha'}'
-  it.todo("test_symbol_expressions:697 (43)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha}''
-  it.todo("test_symbol_expressions:697 (44)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{alpha}
-  it.todo("test_symbol_expressions:697 (45)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{alpha}'''
-  it.todo("test_symbol_expressions:697 (46)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha''}
-  it.todo("test_symbol_expressions:697 (47)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a_{alpha''}''
-  it.todo("test_symbol_expressions:697 (48)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{alpha''}
-  it.todo("test_symbol_expressions:697 (49)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a''_{alpha''}'''
-  it.todo("test_symbol_expressions:697 (50)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b}
-  it.todo("test_symbol_expressions:697 (51)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b}'
-  it.todo("test_symbol_expressions:697 (52)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{b}
-  it.todo("test_symbol_expressions:697 (53)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{b}'
-  it.todo("test_symbol_expressions:697 (54)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b'}
-  it.todo("test_symbol_expressions:697 (55)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b'}'
-  it.todo("test_symbol_expressions:697 (56)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{b'}
-  it.todo("test_symbol_expressions:697 (57)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{b'}'
-  it.todo("test_symbol_expressions:697 (58)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b}''
-  it.todo("test_symbol_expressions:697 (59)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{b}
-  it.todo("test_symbol_expressions:697 (60)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{b}'''
-  it.todo("test_symbol_expressions:697 (61)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b''}
-  it.todo("test_symbol_expressions:697 (62)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{b''}''
-  it.todo("test_symbol_expressions:697 (63)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{b''}
-  it.todo("test_symbol_expressions:697 (64)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{b''}'''
-  it.todo("test_symbol_expressions:697 (65)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta}
-  it.todo("test_symbol_expressions:697 (66)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta}
-  it.todo("test_symbol_expressions:697 (67)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta'}
-  it.todo("test_symbol_expressions:697 (68)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta''}
-  it.todo("test_symbol_expressions:697 (69)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta}
-  it.todo("test_symbol_expressions:697 (70)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta}
-  it.todo("test_symbol_expressions:697 (71)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta'}
-  it.todo("test_symbol_expressions:697 (72)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta''}
-  it.todo("test_symbol_expressions:697 (73)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta}
-  it.todo("test_symbol_expressions:697 (74)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta}
-  it.todo("test_symbol_expressions:697 (75)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta'}
-  it.todo("test_symbol_expressions:697 (76)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta''}
-  it.todo("test_symbol_expressions:697 (77)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta}'
-  it.todo("test_symbol_expressions:697 (78)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta}'
-  it.todo("test_symbol_expressions:697 (79)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta'}'
-  it.todo("test_symbol_expressions:697 (80)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta''}'
-  it.todo("test_symbol_expressions:697 (81)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta}'
-  it.todo("test_symbol_expressions:697 (82)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta}'
-  it.todo("test_symbol_expressions:697 (83)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta'}'
-  it.todo("test_symbol_expressions:697 (84)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta''}'
-  it.todo("test_symbol_expressions:697 (85)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta}'
-  it.todo("test_symbol_expressions:697 (86)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta}'
-  it.todo("test_symbol_expressions:697 (87)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta'}'
-  it.todo("test_symbol_expressions:697 (88)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta''}'
-  it.todo("test_symbol_expressions:697 (89)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta}''
-  it.todo("test_symbol_expressions:697 (90)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta}''
-  it.todo("test_symbol_expressions:697 (91)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta'}''
-  it.todo("test_symbol_expressions:697 (92)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha_{beta''}''
-  it.todo("test_symbol_expressions:697 (93)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta}''
-  it.todo("test_symbol_expressions:697 (94)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta}''
-  it.todo("test_symbol_expressions:697 (95)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta'}''
-  it.todo("test_symbol_expressions:697 (96)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha'_{beta''}''
-  it.todo("test_symbol_expressions:697 (97)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta}''
-  it.todo("test_symbol_expressions:697 (98)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta}''
-  it.todo("test_symbol_expressions:697 (99)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta'}''
-  it.todo("test_symbol_expressions:697 (100)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => alpha''_{beta''}''
-  it.todo("test_symbol_expressions:697 (101)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 0
-  it.todo("test_simple_expressions:706");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 1
-  it.todo("test_simple_expressions:706 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -3.14
-  it.todo("test_simple_expressions:706 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -7.13*1.5
-  it.todo("test_simple_expressions:706 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 1 + 1
-  it.todo("test_simple_expressions:706 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 0 + 1
-  it.todo("test_simple_expressions:706 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 1*2
-  it.todo("test_simple_expressions:706 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 0*1
-  it.todo("test_simple_expressions:706 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x
-  it.todo("test_simple_expressions:706 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 2*x
-  it.todo("test_simple_expressions:706 (10)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 3*x - 1
-  it.todo("test_simple_expressions:706 (11)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -c
-  it.todo("test_simple_expressions:706 (12)");
+  it("test_symbol_expressions:697", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x_0')))).toBe('x_{0}');
+  });
+  it("test_symbol_expressions:697 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x_{1}')))).toBe('x_{1}');
+  });
+  it("test_symbol_expressions:697 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x_a')))).toBe('x_{a}');
+  });
+  it("test_symbol_expressions:697 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x_{b}')))).toBe('x_{b}');
+  });
+  it("test_symbol_expressions:697 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('h_\\theta')))).toBe('h_{theta}');
+  });
+  it("test_symbol_expressions:697 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('h_{\\theta}')))).toBe('h_{theta}');
+  });
+  it("test_symbol_expressions:697 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{x}')))).toBe('x');
+  });
+  it("test_symbol_expressions:697 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{test}')))).toBe('test');
+  });
+  it("test_symbol_expressions:697 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{TEST}')))).toBe('TEST');
+  });
+  it("test_symbol_expressions:697 (10)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{HELLO world}')))).toBe('HELLO world');
+  });
+  it("test_symbol_expressions:697 (11)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'')))).toBe('a\'');
+  });
+  it("test_symbol_expressions:697 (12)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'')))).toBe('a\'\'');
+  });
+  it("test_symbol_expressions:697 (13)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'')))).toBe('alpha\'');
+  });
+  it("test_symbol_expressions:697 (14)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'')))).toBe('alpha\'\'');
+  });
+  it("test_symbol_expressions:697 (15)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_b')))).toBe('a_{b}');
+  });
+  it("test_symbol_expressions:697 (16)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_b\'')))).toBe('a_{b}\'');
+  });
+  it("test_symbol_expressions:697 (17)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_b')))).toBe('a\'_{b}');
+  });
+  it("test_symbol_expressions:697 (18)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_b\'')))).toBe('a\'_{b}\'');
+  });
+  it("test_symbol_expressions:697 (19)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{b\'}')))).toBe('a_{b\'}');
+  });
+  it("test_symbol_expressions:697 (20)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{b\'}\'')))).toBe('a_{b\'}\'');
+  });
+  it("test_symbol_expressions:697 (21)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_{b\'}')))).toBe('a\'_{b\'}');
+  });
+  it("test_symbol_expressions:697 (22)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_{b\'}\'')))).toBe('a\'_{b\'}\'');
+  });
+  it("test_symbol_expressions:697 (23)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{foo}\'')))).toBe('foo\'');
+  });
+  it("test_symbol_expressions:697 (24)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{foo\'}')))).toBe('foo\'');
+  });
+  it("test_symbol_expressions:697 (25)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{foo\'}\'')))).toBe('foo\'\'');
+  });
+  it("test_symbol_expressions:697 (26)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_b\'\'')))).toBe('a_{b}\'\'');
+  });
+  it("test_symbol_expressions:697 (27)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_b')))).toBe('a\'\'_{b}');
+  });
+  it("test_symbol_expressions:697 (28)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_b\'\'\'')))).toBe('a\'\'_{b}\'\'\'');
+  });
+  it("test_symbol_expressions:697 (29)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{b\'\'}')))).toBe('a_{b\'\'}');
+  });
+  it("test_symbol_expressions:697 (30)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{b\'\'}\'\'')))).toBe('a_{b\'\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (31)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_{b\'\'}')))).toBe('a\'\'_{b\'\'}');
+  });
+  it("test_symbol_expressions:697 (32)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_{b\'\'}\'\'\'')))).toBe('a\'\'_{b\'\'}\'\'\'');
+  });
+  it("test_symbol_expressions:697 (33)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{foo}\'\'')))).toBe('foo\'\'');
+  });
+  it("test_symbol_expressions:697 (34)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{foo\'\'}')))).toBe('foo\'\'');
+  });
+  it("test_symbol_expressions:697 (35)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\mathit{foo\'\'}\'\'\'')))).toBe('foo\'\'\'\'\'');
+  });
+  it("test_symbol_expressions:697 (36)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_\\alpha')))).toBe('a_{alpha}');
+  });
+  it("test_symbol_expressions:697 (37)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_\\alpha\'')))).toBe('a_{alpha}\'');
+  });
+  it("test_symbol_expressions:697 (38)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_\\alpha')))).toBe('a\'_{alpha}');
+  });
+  it("test_symbol_expressions:697 (39)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_\\alpha\'')))).toBe('a\'_{alpha}\'');
+  });
+  it("test_symbol_expressions:697 (40)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{\\alpha\'}')))).toBe('a_{alpha\'}');
+  });
+  it("test_symbol_expressions:697 (41)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{\\alpha\'}\'')))).toBe('a_{alpha\'}\'');
+  });
+  it("test_symbol_expressions:697 (42)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_{\\alpha\'}')))).toBe('a\'_{alpha\'}');
+  });
+  it("test_symbol_expressions:697 (43)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'_{\\alpha\'}\'')))).toBe('a\'_{alpha\'}\'');
+  });
+  it("test_symbol_expressions:697 (44)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_\\alpha\'\'')))).toBe('a_{alpha}\'\'');
+  });
+  it("test_symbol_expressions:697 (45)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_\\alpha')))).toBe('a\'\'_{alpha}');
+  });
+  it("test_symbol_expressions:697 (46)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_\\alpha\'\'\'')))).toBe('a\'\'_{alpha}\'\'\'');
+  });
+  it("test_symbol_expressions:697 (47)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{\\alpha\'\'}')))).toBe('a_{alpha\'\'}');
+  });
+  it("test_symbol_expressions:697 (48)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a_{\\alpha\'\'}\'\'')))).toBe('a_{alpha\'\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (49)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_{\\alpha\'\'}')))).toBe('a\'\'_{alpha\'\'}');
+  });
+  it("test_symbol_expressions:697 (50)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a\'\'_{\\alpha\'\'}\'\'\'')))).toBe('a\'\'_{alpha\'\'}\'\'\'');
+  });
+  it("test_symbol_expressions:697 (51)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_b')))).toBe('alpha_{b}');
+  });
+  it("test_symbol_expressions:697 (52)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_b\'')))).toBe('alpha_{b}\'');
+  });
+  it("test_symbol_expressions:697 (53)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_b')))).toBe('alpha\'_{b}');
+  });
+  it("test_symbol_expressions:697 (54)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_b\'')))).toBe('alpha\'_{b}\'');
+  });
+  it("test_symbol_expressions:697 (55)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{b\'}')))).toBe('alpha_{b\'}');
+  });
+  it("test_symbol_expressions:697 (56)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{b\'}\'')))).toBe('alpha_{b\'}\'');
+  });
+  it("test_symbol_expressions:697 (57)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{b\'}')))).toBe('alpha\'_{b\'}');
+  });
+  it("test_symbol_expressions:697 (58)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{b\'}\'')))).toBe('alpha\'_{b\'}\'');
+  });
+  it("test_symbol_expressions:697 (59)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_b\'\'')))).toBe('alpha_{b}\'\'');
+  });
+  it("test_symbol_expressions:697 (60)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_b')))).toBe('alpha\'\'_{b}');
+  });
+  it("test_symbol_expressions:697 (61)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_b\'\'\'')))).toBe('alpha\'\'_{b}\'\'\'');
+  });
+  it("test_symbol_expressions:697 (62)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{b\'\'}')))).toBe('alpha_{b\'\'}');
+  });
+  it("test_symbol_expressions:697 (63)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{b\'\'}\'\'')))).toBe('alpha_{b\'\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (64)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{b\'\'}')))).toBe('alpha\'\'_{b\'\'}');
+  });
+  it("test_symbol_expressions:697 (65)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{b\'\'}\'\'\'')))).toBe('alpha\'\'_{b\'\'}\'\'\'');
+  });
+  it("test_symbol_expressions:697 (66)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_\\beta')))).toBe('alpha_{beta}');
+  });
+  it("test_symbol_expressions:697 (67)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta}')))).toBe('alpha_{beta}');
+  });
+  it("test_symbol_expressions:697 (68)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta\'}')))).toBe('alpha_{beta\'}');
+  });
+  it("test_symbol_expressions:697 (69)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta\'\'}')))).toBe('alpha_{beta\'\'}');
+  });
+  it("test_symbol_expressions:697 (70)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_\\beta')))).toBe('alpha\'_{beta}');
+  });
+  it("test_symbol_expressions:697 (71)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta}')))).toBe('alpha\'_{beta}');
+  });
+  it("test_symbol_expressions:697 (72)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta\'}')))).toBe('alpha\'_{beta\'}');
+  });
+  it("test_symbol_expressions:697 (73)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta\'\'}')))).toBe('alpha\'_{beta\'\'}');
+  });
+  it("test_symbol_expressions:697 (74)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_\\beta')))).toBe('alpha\'\'_{beta}');
+  });
+  it("test_symbol_expressions:697 (75)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta}')))).toBe('alpha\'\'_{beta}');
+  });
+  it("test_symbol_expressions:697 (76)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta\'}')))).toBe('alpha\'\'_{beta\'}');
+  });
+  it("test_symbol_expressions:697 (77)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta\'\'}')))).toBe('alpha\'\'_{beta\'\'}');
+  });
+  it("test_symbol_expressions:697 (78)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_\\beta\'')))).toBe('alpha_{beta}\'');
+  });
+  it("test_symbol_expressions:697 (79)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta}\'')))).toBe('alpha_{beta}\'');
+  });
+  it("test_symbol_expressions:697 (80)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta\'}\'')))).toBe('alpha_{beta\'}\'');
+  });
+  it("test_symbol_expressions:697 (81)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta\'\'}\'')))).toBe('alpha_{beta\'\'}\'');
+  });
+  it("test_symbol_expressions:697 (82)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_\\beta\'')))).toBe('alpha\'_{beta}\'');
+  });
+  it("test_symbol_expressions:697 (83)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta}\'')))).toBe('alpha\'_{beta}\'');
+  });
+  it("test_symbol_expressions:697 (84)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta\'}\'')))).toBe('alpha\'_{beta\'}\'');
+  });
+  it("test_symbol_expressions:697 (85)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta\'\'}\'')))).toBe('alpha\'_{beta\'\'}\'');
+  });
+  it("test_symbol_expressions:697 (86)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_\\beta\'')))).toBe('alpha\'\'_{beta}\'');
+  });
+  it("test_symbol_expressions:697 (87)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta}\'')))).toBe('alpha\'\'_{beta}\'');
+  });
+  it("test_symbol_expressions:697 (88)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta\'}\'')))).toBe('alpha\'\'_{beta\'}\'');
+  });
+  it("test_symbol_expressions:697 (89)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta\'\'}\'')))).toBe('alpha\'\'_{beta\'\'}\'');
+  });
+  it("test_symbol_expressions:697 (90)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_\\beta\'\'')))).toBe('alpha_{beta}\'\'');
+  });
+  it("test_symbol_expressions:697 (91)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta}\'\'')))).toBe('alpha_{beta}\'\'');
+  });
+  it("test_symbol_expressions:697 (92)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta\'}\'\'')))).toBe('alpha_{beta\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (93)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha_{\\beta\'\'}\'\'')))).toBe('alpha_{beta\'\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (94)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_\\beta\'\'')))).toBe('alpha\'_{beta}\'\'');
+  });
+  it("test_symbol_expressions:697 (95)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta}\'\'')))).toBe('alpha\'_{beta}\'\'');
+  });
+  it("test_symbol_expressions:697 (96)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta\'}\'\'')))).toBe('alpha\'_{beta\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (97)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'_{\\beta\'\'}\'\'')))).toBe('alpha\'_{beta\'\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (98)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_\\beta\'\'')))).toBe('alpha\'\'_{beta}\'\'');
+  });
+  it("test_symbol_expressions:697 (99)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta}\'\'')))).toBe('alpha\'\'_{beta}\'\'');
+  });
+  it("test_symbol_expressions:697 (100)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta\'}\'\'')))).toBe('alpha\'\'_{beta\'}\'\'');
+  });
+  it("test_symbol_expressions:697 (101)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\alpha\'\'_{\\beta\'\'}\'\'')))).toBe('alpha\'\'_{beta\'\'}\'\'');
+  });
+  it("test_simple_expressions:706", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('0')))).toBe('0');
+  });
+  it("test_simple_expressions:706 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('1')))).toBe('1');
+  });
+  it("test_simple_expressions:706 (3)", () => {
+    expect(equivalent(sympyStr(evaluate(false, () => parseLatexLark('-3.14'))), '-3.14', [], { fn: 'parse_latex_lark', input: '\'-3.14\'' })).toBe(true);
+  });
+  it("test_simple_expressions:706 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('(-7.13)(1.5)')))).toBe('-7.13*1.5');
+  });
+  it("test_simple_expressions:706 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('1+1')))).toBe('1 + 1');
+  });
+  it("test_simple_expressions:706 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('0+1')))).toBe('0 + 1');
+  });
+  it("test_simple_expressions:706 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('1*2')))).toBe('1*2');
+  });
+  it("test_simple_expressions:706 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('0*1')))).toBe('0*1');
+  });
+  it("test_simple_expressions:706 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x')))).toBe('x');
+  });
+  it("test_simple_expressions:706 (10)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('2x')))).toBe('2*x');
+  });
+  it("test_simple_expressions:706 (11)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('3x - 1')))).toBe('3*x - 1');
+  });
+  it("test_simple_expressions:706 (12)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('-c')))).toBe('-c');
+  });
   it("test_simple_expressions:706 (13)", () => {
     expect(sympyStr(evaluate(false, () => oo))).toBe('oo');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_simple_expressions:706 (14)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 1*2
-  it.todo("test_simple_expressions:706 (15)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a/b
-  it.todo("test_simple_expressions:706 (16)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a/b
-  it.todo("test_simple_expressions:706 (17)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a + b
-  it.todo("test_simple_expressions:706 (18)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -a + (a + b)
-  it.todo("test_simple_expressions:706 (19)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => z*(x + y)
-  it.todo("test_simple_expressions:706 (20)");
+  it("test_simple_expressions:706 (14)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\cdot b')))).toBe('a*b');
+  });
+  it("test_simple_expressions:706 (15)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('1 \\times 2 ')))).toBe('1*2');
+  });
+  it("test_simple_expressions:706 (16)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a / b')))).toBe('a/b');
+  });
+  it("test_simple_expressions:706 (17)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\div b')))).toBe('a/b');
+  });
+  it("test_simple_expressions:706 (18)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a + b')))).toBe('a + b');
+  });
+  it("test_simple_expressions:706 (19)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a + b - a')))).toBe('-a + (a + b)');
+  });
+  it("test_simple_expressions:706 (20)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('(x + y) z')))).toBe('z*(x + y)');
+  });
   it("test_simple_expressions:711", () => {
     expect(equivalent(sympyStr(parseLatexLark('(-7.13)(1.5)')), '-10.695', [], { fn: 'parse_latex_lark', input: '\'(-7.13)(1.5)\'' })).toBe(true);
   });
@@ -901,42 +773,33 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_simple_expressions:711 (15)", () => {
     expect(sympyStr(parseLatexLark('(x + y) z'))).toBe('z*(x + y)');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a/b
-  it.todo("test_fraction_expressions:717");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a/b
-  it.todo("test_fraction_expressions:717 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a/b
-  it.todo("test_fraction_expressions:717 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 1/2
-  it.todo("test_fraction_expressions:717 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (1/2)*y
-  it.todo("test_fraction_expressions:717 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (1/2)*34
-  it.todo("test_fraction_expressions:717 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 2/3
-  it.todo("test_fraction_expressions:717 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (a + b)/c
-  it.todo("test_fraction_expressions:717 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => 7/3
-  it.todo("test_fraction_expressions:717 (9)");
+  it("test_fraction_expressions:717", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{a}{b}')))).toBe('a/b');
+  });
+  it("test_fraction_expressions:717 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\dfrac{a}{b}')))).toBe('a/b');
+  });
+  it("test_fraction_expressions:717 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\tfrac{a}{b}')))).toBe('a/b');
+  });
+  it("test_fraction_expressions:717 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac12')))).toBe('1/2');
+  });
+  it("test_fraction_expressions:717 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac12y')))).toBe('(1/2)*y');
+  });
+  it("test_fraction_expressions:717 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac1234')))).toBe('(1/2)*34');
+  });
+  it("test_fraction_expressions:717 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac2{3}')))).toBe('2/3');
+  });
+  it("test_fraction_expressions:717 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{a + b}{c}')))).toBe('(a + b)/c');
+  });
+  it("test_fraction_expressions:717 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{7}{3}')))).toBe('7/3');
+  });
   it("test_fraction_expressions:720", () => {
     expect(sympyStr(parseLatexLark('\\frac{a}{b}'))).toBe('a/b');
   });
@@ -964,58 +827,45 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_fraction_expressions:720 (9)", () => {
     expect(sympyStr(parseLatexLark('\\frac{7}{3}'))).toBe('7/3');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Eq(x, y)
-  it.todo("test_relation_expressions:726");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Ne(x, y)
-  it.todo("test_relation_expressions:726 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x < y
-  it.todo("test_relation_expressions:726 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x > y
-  it.todo("test_relation_expressions:726 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x <= y
-  it.todo("test_relation_expressions:726 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x >= y
-  it.todo("test_relation_expressions:726 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x <= y
-  it.todo("test_relation_expressions:726 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x >= y
-  it.todo("test_relation_expressions:726 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Eq(a**2 + b**2, c**2)
-  it.todo("test_relation_expressions:726 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x**2
-  it.todo("test_power_expressions:734");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x**(1/2)
-  it.todo("test_power_expressions:734 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x**(1 + 3)
-  it.todo("test_power_expressions:734 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -1*4**0 + 5**0
-  it.todo("test_power_expressions:734 (4)");
+  it("test_relation_expressions:726", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x = y')))).toBe('Eq(x, y)');
+  });
+  it("test_relation_expressions:726 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x \\neq y')))).toBe('Ne(x, y)');
+  });
+  it("test_relation_expressions:726 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x < y')))).toBe('x < y');
+  });
+  it("test_relation_expressions:726 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x > y')))).toBe('x > y');
+  });
+  it("test_relation_expressions:726 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x \\leq y')))).toBe('x <= y');
+  });
+  it("test_relation_expressions:726 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x \\geq y')))).toBe('x >= y');
+  });
+  it("test_relation_expressions:726 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x \\le y')))).toBe('x <= y');
+  });
+  it("test_relation_expressions:726 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x \\ge y')))).toBe('x >= y');
+  });
+  it("test_relation_expressions:726 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a^2 + b^2 = c^2')))).toBe('Eq(a**2 + b**2, c**2)');
+  });
+  it("test_power_expressions:734", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x^2')))).toBe('x**2');
+  });
+  it("test_power_expressions:734 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x^\\frac{1}{2}')))).toBe('x**(1/2)');
+  });
+  it("test_power_expressions:734 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x^{3 + 1}')))).toBe('x**(1 + 3)');
+  });
+  it("test_power_expressions:734 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('5^0 - 4^0')))).toBe('-1*4**0 + 5**0');
+  });
   it("test_power_expressions:739", () => {
     expect(sympyStr(parseLatexLark('x^2'))).toBe('x**2');
   });
@@ -1028,86 +878,66 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_power_expressions:739 (4)", () => {
     expect(sympyStr(parseLatexLark('5^0 - 4^0'))).toBe('0');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, x)
-  it.todo("test_integral_expressions:748");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, x)
-  it.todo("test_integral_expressions:748 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, theta)
-  it.todo("test_integral_expressions:748 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(x**2 - y), x)
-  it.todo("test_integral_expressions:748 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(a + x), x)
-  it.todo("test_integral_expressions:748 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*1, a)
-  it.todo("test_integral_expressions:748 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*1, (x, 0, 7))
-  it.todo("test_integral_expressions:748 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, 0, 1))
-  it.todo("test_integral_expressions:748 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, a, b))
-  it.todo("test_integral_expressions:748 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, a, b))
-  it.todo("test_integral_expressions:748 (10)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, a, b))
-  it.todo("test_integral_expressions:748 (11)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, a, b))
-  it.todo("test_integral_expressions:748 (12)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, a, b))
-  it.todo("test_integral_expressions:748 (13)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*x, (x, a, b))
-  it.todo("test_integral_expressions:748 (14)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(c + (a + b)), x)
-  it.todo("test_integral_expressions:748 (15)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(1/z), z)
-  it.todo("test_integral_expressions:748 (16)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(3/z), z)
-  it.todo("test_integral_expressions:748 (17)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(1/x), x)
-  it.todo("test_integral_expressions:748 (18)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(1/b + 1/a), x)
-  it.todo("test_integral_expressions:748 (19)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, i
-  //   => Integral(1*(1 + 1/x), x)
-  it.todo("test_integral_expressions:748 (20)");
+  it("test_integral_expressions:748", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int x dx')))).toBe('Integral(1*x, x)');
+  });
+  it("test_integral_expressions:748 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int x \\, dx')))).toBe('Integral(1*x, x)');
+  });
+  it("test_integral_expressions:748 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int x d\\theta')))).toBe('Integral(1*x, theta)');
+  });
+  it("test_integral_expressions:748 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int (x^2 - y)dx')))).toBe('Integral(1*(x**2 - y), x)');
+  });
+  it("test_integral_expressions:748 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int x + a dx')))).toBe('Integral(1*(a + x), x)');
+  });
+  it("test_integral_expressions:748 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int da')))).toBe('Integral(1*1, a)');
+  });
+  it("test_integral_expressions:748 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int_0^7 dx')))).toBe('Integral(1*1, (x, 0, 7))');
+  });
+  it("test_integral_expressions:748 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int\\limits_{0}^{1} x dx')))).toBe('Integral(1*x, (x, 0, 1))');
+  });
+  it("test_integral_expressions:748 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int_a^b x dx')))).toBe('Integral(1*x, (x, a, b))');
+  });
+  it("test_integral_expressions:748 (10)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int^b_a x dx')))).toBe('Integral(1*x, (x, a, b))');
+  });
+  it("test_integral_expressions:748 (11)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int_{a}^b x dx')))).toBe('Integral(1*x, (x, a, b))');
+  });
+  it("test_integral_expressions:748 (12)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int^{b}_a x dx')))).toBe('Integral(1*x, (x, a, b))');
+  });
+  it("test_integral_expressions:748 (13)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int_{a}^{b} x dx')))).toBe('Integral(1*x, (x, a, b))');
+  });
+  it("test_integral_expressions:748 (14)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int^{b}_{a} x dx')))).toBe('Integral(1*x, (x, a, b))');
+  });
+  it("test_integral_expressions:748 (15)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int a + b + c dx')))).toBe('Integral(1*(c + (a + b)), x)');
+  });
+  it("test_integral_expressions:748 (16)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int \\frac{dz}{z}')))).toBe('Integral(1*(1/z), z)');
+  });
+  it("test_integral_expressions:748 (17)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int \\frac{3 dz}{z}')))).toBe('Integral(1*(3/z), z)');
+  });
+  it("test_integral_expressions:748 (18)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int \\frac{1}{x} dx')))).toBe('Integral(1*(1/x), x)');
+  });
+  it("test_integral_expressions:748 (19)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int \\frac{1}{a} + \\frac{1}{b} dx')))).toBe('Integral(1*(1/b + 1/a), x)');
+  });
+  it("test_integral_expressions:748 (20)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\int \\frac{1}{x} + 1 dx')))).toBe('Integral(1*(1 + 1/x), x)');
+  });
   it("test_integral_expressions:753", () => {
     expect(sympyStr(parseLatexLark('\\int x dx'))).toBe('Integral(x, x)');
   });
@@ -1171,18 +1001,15 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_integral_expressions:753 (21)", () => {
     expect(sympyStr(parseLatexLark('\\int \\frac{1}{x} + 1 dx'))).toBe('Integral(1 + 1/x, x)');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Derivative(x, x)
-  it.todo("test_derivative_expressions:762");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Derivative(x, t)
-  it.todo("test_derivative_expressions:762 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Derivative(tan(x), x)
-  it.todo("test_derivative_expressions:762 (3)");
+  it("test_derivative_expressions:762", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{d}{dx} x')))).toBe('Derivative(x, x)');
+  });
+  it("test_derivative_expressions:762 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{d}{dt} x')))).toBe('Derivative(x, t)');
+  });
+  it("test_derivative_expressions:762 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{d}{dx} ( \\tan x )')))).toBe('Derivative(tan(x), x)');
+  });
   it("test_derivative_expressions:767", () => {
     expect(sympyStr(parseLatexLark('\\frac{d}{dx} x'))).toBe('Derivative(x, x)');
   });
@@ -1192,98 +1019,75 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_derivative_expressions:767 (3)", () => {
     expect(sympyStr(parseLatexLark('\\frac{d}{dx} ( \\tan x )'))).toBe('Derivative(tan(x), x)');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(theta)
-  it.todo("test_trigonometric_expressions:776");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(theta)
-  it.todo("test_trigonometric_expressions:776 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => asin(a)
-  it.todo("test_trigonometric_expressions:776 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(cos(theta))
-  it.todo("test_trigonometric_expressions:776 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(cos(theta))
-  it.todo("test_trigonometric_expressions:776 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => csc(x)*sec(y)
-  it.todo("test_trigonometric_expressions:776 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(x)/2
-  it.todo("test_trigonometric_expressions:776 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+-')
-  it.todo("test_limit_expressions:782");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+-')
-  it.todo("test_limit_expressions:782 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+-')
-  it.todo("test_limit_expressions:782 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+-')
-  it.todo("test_limit_expressions:782 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+-')
-  it.todo("test_limit_expressions:782 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+')
-  it.todo("test_limit_expressions:782 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='-')
-  it.todo("test_limit_expressions:782 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='+')
-  it.todo("test_limit_expressions:782 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(a, x, 3, dir='-')
-  it.todo("test_limit_expressions:782 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Limit(1/x, x, oo, dir='-')
-  it.todo("test_limit_expressions:782 (10)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sqrt(x)
-  it.todo("test_square_root_expressions:788");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sqrt(b + x)
-  it.todo("test_square_root_expressions:788 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(x)**(1/3)
-  it.todo("test_square_root_expressions:788 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(x)**(1/y)
-  it.todo("test_square_root_expressions:788 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sin(x)**(1/theta)
-  it.todo("test_square_root_expressions:788 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => sqrt(12/6)
-  it.todo("test_square_root_expressions:788 (6)");
+  it("test_trigonometric_expressions:776", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sin \\theta')))).toBe('sin(theta)');
+  });
+  it("test_trigonometric_expressions:776 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sin(\\theta)')))).toBe('sin(theta)');
+  });
+  it("test_trigonometric_expressions:776 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sin^{-1} a')))).toBe('asin(a)');
+  });
+  it("test_trigonometric_expressions:776 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sin \\cos \\theta')))).toBe('sin(cos(theta))');
+  });
+  it("test_trigonometric_expressions:776 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sin(\\cos \\theta)')))).toBe('sin(cos(theta))');
+  });
+  it("test_trigonometric_expressions:776 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('(\\csc x)(\\sec y)')))).toBe('csc(x)*sec(y)');
+  });
+  it("test_trigonometric_expressions:776 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\frac{\\sin{x}}2')))).toBe('sin(x)/2');
+  });
+  it("test_limit_expressions:782", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\to 3} a')))).toBe('Limit(a, x, 3, dir=\'+-\')');
+  });
+  it("test_limit_expressions:782 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\rightarrow 3} a')))).toBe('Limit(a, x, 3, dir=\'+-\')');
+  });
+  it("test_limit_expressions:782 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\Rightarrow 3} a')))).toBe('Limit(a, x, 3, dir=\'+-\')');
+  });
+  it("test_limit_expressions:782 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\longrightarrow 3} a')))).toBe('Limit(a, x, 3, dir=\'+-\')');
+  });
+  it("test_limit_expressions:782 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\Longrightarrow 3} a')))).toBe('Limit(a, x, 3, dir=\'+-\')');
+  });
+  it("test_limit_expressions:782 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\to 3^{+}} a')))).toBe('Limit(a, x, 3, dir=\'+\')');
+  });
+  it("test_limit_expressions:782 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\to 3^{-}} a')))).toBe('Limit(a, x, 3, dir=\'-\')');
+  });
+  it("test_limit_expressions:782 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\to 3^+} a')))).toBe('Limit(a, x, 3, dir=\'+\')');
+  });
+  it("test_limit_expressions:782 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\to 3^-} a')))).toBe('Limit(a, x, 3, dir=\'-\')');
+  });
+  it("test_limit_expressions:782 (10)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lim_{x \\to \\infty} \\frac{1}{x}')))).toBe('Limit(1/x, x, oo, dir=\'-\')');
+  });
+  it("test_square_root_expressions:788", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sqrt{x}')))).toBe('sqrt(x)');
+  });
+  it("test_square_root_expressions:788 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sqrt{x + b}')))).toBe('sqrt(b + x)');
+  });
+  it("test_square_root_expressions:788 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sqrt[3]{\\sin x}')))).toBe('sin(x)**(1/3)');
+  });
+  it("test_square_root_expressions:788 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sqrt[y]{\\sin x}')))).toBe('sin(x)**(1/y)');
+  });
+  it("test_square_root_expressions:788 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sqrt[\\theta]{\\sin x}')))).toBe('sin(x)**(1/theta)');
+  });
+  it("test_square_root_expressions:788 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sqrt{\\frac{12}{6}}')))).toBe('sqrt(12/6)');
+  });
   it("test_square_root_expressions:791", () => {
     expect(sympyStr(parseLatexLark('\\sqrt{x}'))).toBe('sqrt(x)');
   });
@@ -1302,34 +1106,27 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_square_root_expressions:791 (6)", () => {
     expect(sympyStr(parseLatexLark('\\sqrt{\\frac{12}{6}}'))).toBe('sqrt(2)');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(x)
-  it.todo("test_factorial_expressions:797");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(100)
-  it.todo("test_factorial_expressions:797 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(theta)
-  it.todo("test_factorial_expressions:797 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(x + 1)
-  it.todo("test_factorial_expressions:797 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(factorial(x))
-  it.todo("test_factorial_expressions:797 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(factorial(factorial(x)))
-  it.todo("test_factorial_expressions:797 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => factorial(5)*factorial(7)
-  it.todo("test_factorial_expressions:797 (7)");
+  it("test_factorial_expressions:797", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x!')))).toBe('factorial(x)');
+  });
+  it("test_factorial_expressions:797 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('100!')))).toBe('factorial(100)');
+  });
+  it("test_factorial_expressions:797 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\theta!')))).toBe('factorial(theta)');
+  });
+  it("test_factorial_expressions:797 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('(x + 1)!')))).toBe('factorial(x + 1)');
+  });
+  it("test_factorial_expressions:797 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('(x!)!')))).toBe('factorial(factorial(x))');
+  });
+  it("test_factorial_expressions:797 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x!!!')))).toBe('factorial(factorial(factorial(x)))');
+  });
+  it("test_factorial_expressions:797 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('5!7!')))).toBe('factorial(5)*factorial(7)');
+  });
   it("test_factorial_expressions:800", () => {
     expect(sympyStr(parseLatexLark('x!'))).toBe('factorial(x)');
   });
@@ -1354,30 +1151,24 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_factorial_expressions:800 (8)", () => {
     expect(sympyStr(parseLatexLark('24! \\times 24!'))).toBe('384956219213331276939737002152967117209600000000');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Sum(1*c, (k, 1, 3))
-  it.todo("test_sum_expressions:806");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Sum(1*c, (k, 1, 3))
-  it.todo("test_sum_expressions:806 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Sum(1*c, (k, 1, 3))
-  it.todo("test_sum_expressions:806 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Sum(1*c, (k, 1, 3))
-  it.todo("test_sum_expressions:806 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Sum(1*k**2, (k, 1, 10))
-  it.todo("test_sum_expressions:806 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Sum(1*(1/factorial(n)), (n, 0, oo))
-  it.todo("test_sum_expressions:806 (6)");
+  it("test_sum_expressions:806", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sum_{k = 1}^{3} c')))).toBe('Sum(1*c, (k, 1, 3))');
+  });
+  it("test_sum_expressions:806 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sum_{k = 1}^3 c')))).toBe('Sum(1*c, (k, 1, 3))');
+  });
+  it("test_sum_expressions:806 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sum^{3}_{k = 1} c')))).toBe('Sum(1*c, (k, 1, 3))');
+  });
+  it("test_sum_expressions:806 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sum^3_{k = 1} c')))).toBe('Sum(1*c, (k, 1, 3))');
+  });
+  it("test_sum_expressions:806 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sum_{k = 1}^{10} k^2')))).toBe('Sum(1*k**2, (k, 1, 10))');
+  });
+  it("test_sum_expressions:806 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\sum_{n = 0}^{\\infty} \\frac{1}{n!}')))).toBe('Sum(1*(1/factorial(n)), (n, 0, oo))');
+  });
   it("test_sum_expressions:809", () => {
     expect(sympyStr(parseLatexLark('\\sum_{k = 1}^{3} c'))).toBe('Sum(c, (k, 1, 3))');
   });
@@ -1396,154 +1187,117 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_sum_expressions:809 (6)", () => {
     expect(sympyStr(parseLatexLark('\\sum_{n = 0}^{\\infty} \\frac{1}{n!}'))).toBe('Sum(1/factorial(n), (n, 0, oo))');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Product(x, (a, b, c))
-  it.todo("test_product_expressions:815");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Product(x, (a, b, c))
-  it.todo("test_product_expressions:815 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Product(x, (a, b, c))
-  it.todo("test_product_expressions:815 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Product(x, (a, b, c))
-  it.todo("test_product_expressions:815 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => f(x, y)
-  it.todo("test_applied_function_expressions:825");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => f(x, y, z)
-  it.todo("test_applied_function_expressions:825 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => h_{theta}(x_{0}, x_{1})
-  it.todo("test_applied_function_expressions:825 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Abs(x)
-  it.todo("test_common_function_expressions:831");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Abs(Abs(x))
-  it.todo("test_common_function_expressions:831 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Abs(x)*Abs(y)
-  it.todo("test_common_function_expressions:831 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Abs(Abs(x)*Abs(y))
-  it.todo("test_common_function_expressions:831 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => floor(x)
-  it.todo("test_common_function_expressions:831 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => ceiling(x)
-  it.todo("test_common_function_expressions:831 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => exp(x)
-  it.todo("test_common_function_expressions:831 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => exp(x)
-  it.todo("test_common_function_expressions:831 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, 10)
-  it.todo("test_common_function_expressions:831 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x)
-  it.todo("test_common_function_expressions:831 (10)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x*y)
-  it.todo("test_common_function_expressions:831 (11)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x)
-  it.todo("test_common_function_expressions:831 (12)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x*y)
-  it.todo("test_common_function_expressions:831 (13)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, 2)
-  it.todo("test_common_function_expressions:831 (14)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, a)
-  it.todo("test_common_function_expressions:831 (15)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, 11)
-  it.todo("test_common_function_expressions:831 (16)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, a**2)
-  it.todo("test_common_function_expressions:831 (17)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, 2)
-  it.todo("test_common_function_expressions:831 (18)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => log(x, a)
-  it.todo("test_common_function_expressions:831 (19)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => conjugate(z)
-  it.todo("test_common_function_expressions:831 (20)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => conjugate(conjugate(z))
-  it.todo("test_common_function_expressions:831 (21)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => conjugate(x + y)
-  it.todo("test_common_function_expressions:831 (22)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => conjugate(x) + conjugate(y)
-  it.todo("test_common_function_expressions:831 (23)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Min(a, b)
-  it.todo("test_common_function_expressions:831 (24)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Min(a, b, x*y, c - d)
-  it.todo("test_common_function_expressions:831 (25)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Max(a, b)
-  it.todo("test_common_function_expressions:831 (26)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Max(a, b, x*y, c - d)
-  it.todo("test_common_function_expressions:831 (27)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => <x|
-  it.todo("test_common_function_expressions:831 (28)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => |x>
-  it.todo("test_common_function_expressions:831 (29)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => <x|y>
-  it.todo("test_common_function_expressions:831 (30)");
+  it("test_product_expressions:815", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\prod_{a = b}^{c} x')))).toBe('Product(x, (a, b, c))');
+  });
+  it("test_product_expressions:815 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\prod_{a = b}^c x')))).toBe('Product(x, (a, b, c))');
+  });
+  it("test_product_expressions:815 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\prod^{c}_{a = b} x')))).toBe('Product(x, (a, b, c))');
+  });
+  it("test_product_expressions:815 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\prod^c_{a = b} x')))).toBe('Product(x, (a, b, c))');
+  });
+  it("test_applied_function_expressions:825", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('f(x, y)')))).toBe('f(x, y)');
+  });
+  it("test_applied_function_expressions:825 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('f(x, y, z)')))).toBe('f(x, y, z)');
+  });
+  it("test_applied_function_expressions:825 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('h_{\\theta}(x_0, x_1)')))).toBe('h_{theta}(x_{0}, x_{1})');
+  });
+  it("test_common_function_expressions:831", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('|x|')))).toBe('Abs(x)');
+  });
+  it("test_common_function_expressions:831 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('||x||')))).toBe('Abs(Abs(x))');
+  });
+  it("test_common_function_expressions:831 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('|x||y|')))).toBe('Abs(x)*Abs(y)');
+  });
+  it("test_common_function_expressions:831 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('||x||y||')))).toBe('Abs(Abs(x)*Abs(y))');
+  });
+  it("test_common_function_expressions:831 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lfloor x \\rfloor')))).toBe('floor(x)');
+  });
+  it("test_common_function_expressions:831 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lceil x \\rceil')))).toBe('ceiling(x)');
+  });
+  it("test_common_function_expressions:831 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\exp x')))).toBe('exp(x)');
+  });
+  it("test_common_function_expressions:831 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\exp(x)')))).toBe('exp(x)');
+  });
+  it("test_common_function_expressions:831 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\lg x')))).toBe('log(x, 10)');
+  });
+  it("test_common_function_expressions:831 (10)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\ln x')))).toBe('log(x)');
+  });
+  it("test_common_function_expressions:831 (11)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\ln xy')))).toBe('log(x*y)');
+  });
+  it("test_common_function_expressions:831 (12)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log x')))).toBe('log(x)');
+  });
+  it("test_common_function_expressions:831 (13)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log xy')))).toBe('log(x*y)');
+  });
+  it("test_common_function_expressions:831 (14)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log_{2} x')))).toBe('log(x, 2)');
+  });
+  it("test_common_function_expressions:831 (15)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log_{a} x')))).toBe('log(x, a)');
+  });
+  it("test_common_function_expressions:831 (16)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log_{11} x')))).toBe('log(x, 11)');
+  });
+  it("test_common_function_expressions:831 (17)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log_{a^2} x')))).toBe('log(x, a**2)');
+  });
+  it("test_common_function_expressions:831 (18)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log_2 x')))).toBe('log(x, 2)');
+  });
+  it("test_common_function_expressions:831 (19)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\log_a x')))).toBe('log(x, a)');
+  });
+  it("test_common_function_expressions:831 (20)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\overline{z}')))).toBe('conjugate(z)');
+  });
+  it("test_common_function_expressions:831 (21)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\overline{\\overline{z}}')))).toBe('conjugate(conjugate(z))');
+  });
+  it("test_common_function_expressions:831 (22)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\overline{x + y}')))).toBe('conjugate(x + y)');
+  });
+  it("test_common_function_expressions:831 (23)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\overline{x} + \\overline{y}')))).toBe('conjugate(x) + conjugate(y)');
+  });
+  it("test_common_function_expressions:831 (24)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\min(a, b)')))).toBe('Min(a, b)');
+  });
+  it("test_common_function_expressions:831 (25)", () => {
+    expect(equivalent(sympyStr(evaluate(false, () => parseLatexLark('\\min(a, b, c - d, xy)'))), 'Min(a, b, x*y, c - d)', [], { fn: 'parse_latex_lark', input: '\'\\min(a, b, c - d, xy)\'' })).toBe(true);
+  });
+  it("test_common_function_expressions:831 (26)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\max(a, b)')))).toBe('Max(a, b)');
+  });
+  it("test_common_function_expressions:831 (27)", () => {
+    expect(equivalent(sympyStr(evaluate(false, () => parseLatexLark('\\max(a, b, c - d, xy)'))), 'Max(a, b, x*y, c - d)', [], { fn: 'parse_latex_lark', input: '\'\\max(a, b, c - d, xy)\'' })).toBe(true);
+  });
+  it("test_common_function_expressions:831 (28)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\langle x |')))).toBe('<x|');
+  });
+  it("test_common_function_expressions:831 (29)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('| x \\rangle')))).toBe('|x>');
+  });
+  it("test_common_function_expressions:831 (30)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\langle x | y \\rangle')))).toBe('<x|y>');
+  });
   it("test_common_function_expressions:834", () => {
     expect(sympyStr(parseLatexLark('|x|'))).toBe('Abs(x)');
   });
@@ -1634,62 +1388,48 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_common_function_expressions:834 (30)", () => {
     expect(sympyStr(parseLatexLark('\\langle x | y \\rangle'))).toBe('<x|y>');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => a*b
-  it.todo("test_spacing:842 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => binomial(n, k)
-  it.todo("test_binomial_expressions:848");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => binomial(n, k)
-  it.todo("test_binomial_expressions:848 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => binomial(n, k)
-  it.todo("test_binomial_expressions:848 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => binomial(n, 0)
-  it.todo("test_binomial_expressions:848 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => x**binomial(n, k)
-  it.todo("test_binomial_expressions:848 (5)");
+  it("test_spacing:842", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\, b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\thinspace b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\: b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\medspace b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\; b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\thickspace b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\quad b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\qquad b')))).toBe('a*b');
+  });
+  it("test_spacing:842 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('a \\! b')))).toBe('a*b');
+  });
+  it("test_binomial_expressions:848", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\binom{n}{k}')))).toBe('binomial(n, k)');
+  });
+  it("test_binomial_expressions:848 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\tbinom{n}{k}')))).toBe('binomial(n, k)');
+  });
+  it("test_binomial_expressions:848 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\dbinom{n}{k}')))).toBe('binomial(n, k)');
+  });
+  it("test_binomial_expressions:848 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\binom{n}{0}')))).toBe('binomial(n, 0)');
+  });
+  it("test_binomial_expressions:848 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('x^\\binom{n}{k}')))).toBe('x**binomial(n, k)');
+  });
   it("test_binomial_expressions:851", () => {
     expect(sympyStr(parseLatexLark('\\binom{n}{k}'))).toBe('binomial(n, k)');
   });
@@ -1705,197 +1445,111 @@ describe("sympy/parsing/tests/test_latex_lark.py", () => {
   it("test_binomial_expressions:851 (5)", () => {
     expect(sympyStr(parseLatexLark('x^\\binom{n}{k}'))).toBe('x**binomial(n, k)');
   });
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => z*(x + y)
-  it.todo("test_miscellaneous_expressions:857");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => z*(x + y)
-  it.todo("test_miscellaneous_expressions:857 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => z*(x + y)
-  it.todo("test_miscellaneous_expressions:857 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => I**2
-  it.todo("test_literal_complex_number_expressions:863");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Abs(I)
-  it.todo("test_literal_complex_number_expressions:863 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => conjugate(I)
-  it.todo("test_literal_complex_number_expressions:863 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => I + I
-  it.todo("test_literal_complex_number_expressions:863 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -I + I
-  it.todo("test_literal_complex_number_expressions:863 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => I*I
-  it.todo("test_literal_complex_number_expressions:863 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => I/I
-  it.todo("test_literal_complex_number_expressions:863 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (1 + I)/Abs(1 + I)
-  it.todo("test_literal_complex_number_expressions:863 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (2)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (3)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (4)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (5)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (6)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (7)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (8)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([[a, b], [x, y]])
-  it.todo("test_matrix_expressions:869 (9)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]]) + Matrix([
-  //   [x, y],
-  //   [a, b]])
-  it.todo("test_matrix_expressions:869 (10)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -Matrix([
-  //   [a, b],
-  //   [x, y]])
-  it.todo("test_matrix_expressions:869 (11)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => -Matrix([
-  //   [a, b],
-  //   [x, y]]) + Matrix([
-  //   [x, y],
-  //   [a, b]])
-  it.todo("test_matrix_expressions:869 (12)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (Matrix([
-  //   [a, b, c],
-  //   [x, y, z],
-  //   [a, b, c]])*Matrix([
-  //   [x, y, z],
-  //   [a, b, c],
-  //   [a, b, c]]))*Matrix([
-  //   [a, b, c],
-  //   [x, y, z],
-  //   [x, y, z]])
-  it.todo("test_matrix_expressions:869 (13)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]])*1/2
-  it.todo("test_matrix_expressions:869 (14)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]])**2
-  it.todo("test_matrix_expressions:869 (15)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]])**(-1)
-  it.todo("test_matrix_expressions:869 (16)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]]).T
-  it.todo("test_matrix_expressions:869 (17)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]]).T
-  it.todo("test_matrix_expressions:869 (18)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [a, b],
-  //   [x, y]]).T
-  it.todo("test_matrix_expressions:869 (19)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => Matrix([
-  //   [1, 2],
-  //   [3, 4]]).T
-  it.todo("test_matrix_expressions:869 (20)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (Matrix([
-  //   [1, 2],
-  //   [3, 4]]) + Matrix([
-  //   [1, 2],
-  //   [3, 4]]).T)*Matrix([
-  //   [1],
-  //   [0]])
-  it.todo("test_matrix_expressions:869 (21)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (Matrix([
-  //   [a, b],
-  //   [x, y]]) + Matrix([
-  //   [x, y],
-  //   [a, b]]))**2
-  it.todo("test_matrix_expressions:869 (22)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => (Matrix([
-  //   [a, b],
-  //   [x, y]]) + Matrix([
-  //   [x, y],
-  //   [a, b]])).T
-  it.todo("test_matrix_expressions:869 (23)");
-  // a value that depends on itself
-  //   assert parse_latex_lark(latex_str) == sympy_expr, latex_str
-  //   => conjugate(Matrix([
-  //   [I, 2],
-  //   [3, 4]]) + Matrix([
-  //   [I, 2],
-  //   [3, 4]]))
-  it.todo("test_matrix_expressions:869 (24)");
+  it("test_miscellaneous_expressions:857", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left(x + y\\right) z')))).toBe('z*(x + y)');
+  });
+  it("test_miscellaneous_expressions:857 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left( x + y\\right ) z')))).toBe('z*(x + y)');
+  });
+  it("test_miscellaneous_expressions:857 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left(  x + y\\right ) z')))).toBe('z*(x + y)');
+  });
+  it("test_literal_complex_number_expressions:863", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\imaginaryunit^2')))).toBe('I**2');
+  });
+  it("test_literal_complex_number_expressions:863 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('|\\imaginaryunit|')))).toBe('Abs(I)');
+  });
+  it("test_literal_complex_number_expressions:863 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\overline{\\imaginaryunit}')))).toBe('conjugate(I)');
+  });
+  it("test_literal_complex_number_expressions:863 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\imaginaryunit+\\imaginaryunit')))).toBe('I + I');
+  });
+  it("test_literal_complex_number_expressions:863 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\imaginaryunit-\\imaginaryunit')))).toBe('-I + I');
+  });
+  it("test_literal_complex_number_expressions:863 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\imaginaryunit*\\imaginaryunit')))).toBe('I*I');
+  });
+  it("test_literal_complex_number_expressions:863 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\imaginaryunit/\\imaginaryunit')))).toBe('I/I');
+  });
+  it("test_literal_complex_number_expressions:863 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('(1+\\imaginaryunit)/|1+\\imaginaryunit|')))).toBe('(1 + I)/Abs(1 + I)');
+  });
+  it("test_matrix_expressions:869", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (2)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\\\\\end{pmatrix}')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (3)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\begin{bmatrix}a & b \\\\x & y\\end{bmatrix}')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (4)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left(\\begin{matrix}a & b \\\\x & y\\end{matrix}\\right)')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (5)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left[\\begin{matrix}a & b \\\\x & y\\end{matrix}\\right]')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (6)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left[\\begin{array}{cc}a & b \\\\x & y\\end{array}\\right]')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (7)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left(\\begin{array}{cc}a & b \\\\x & y\\end{array}\\right)')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (8)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('\\left( { \\begin{array}{cc}a & b \\\\x & y\\end{array} } \\right)')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (9)", () => {
+    expect(sympyStr(evaluate(false, () => parseLatexLark('+\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}')))).toBe('Matrix([[a, b], [x, y]])');
+  });
+  it("test_matrix_expressions:869 (10)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}x & y \\\\a & b\\end{pmatrix}+\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}')), 'Matrix([\n[a, b],\n[x, y]]) + Matrix([\n[x, y],\n[a, b]])')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (11)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('-\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}')), '-Matrix([\n[a, b],\n[x, y]])')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (12)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}x & y \\\\a & b\\end{pmatrix}-\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}')), '-Matrix([\n[a, b],\n[x, y]]) + Matrix([\n[x, y],\n[a, b]])')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (13)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b & c \\\\x & y & z \\\\a & b & c \\end{pmatrix}*\\begin{pmatrix}x & y & z \\\\a & b & c \\\\a & b & c \\end{pmatrix}*\\begin{pmatrix}a & b & c \\\\x & y & z \\\\x & y & z \\end{pmatrix}')), '(Matrix([\n[a, b, c],\n[x, y, z],\n[a, b, c]])*Matrix([\n[x, y, z],\n[a, b, c],\n[a, b, c]]))*Matrix([\n[a, b, c],\n[x, y, z],\n[x, y, z]])')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (14)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}/2')), 'Matrix([\n[a, b],\n[x, y]])*1/2')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (15)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}^2')), 'Matrix([\n[a, b],\n[x, y]])**2')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (16)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}^{-1}')), 'Matrix([\n[a, b],\n[x, y]])**(-1)')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (17)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}^T')), 'Matrix([\n[a, b],\n[x, y]]).T')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (18)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}^{T}')), 'Matrix([\n[a, b],\n[x, y]]).T')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (19)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}^\\mathit{T}')), 'Matrix([\n[a, b],\n[x, y]]).T')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (20)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\begin{pmatrix}1 & 2 \\\\3 & 4\\end{pmatrix}^T')), 'Matrix([\n[1, 2],\n[3, 4]]).T')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (21)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('(\\begin{pmatrix}1 & 2 \\\\3 & 4\\end{pmatrix}+\\begin{pmatrix}1 & 2 \\\\3 & 4\\end{pmatrix}^T)*\\begin{bmatrix}1\\\\0\\end{bmatrix}')), '(Matrix([\n[1, 2],\n[3, 4]]) + Matrix([\n[1, 2],\n[3, 4]]).T)*Matrix([\n[1],\n[0]])')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (22)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('(\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}+\\begin{pmatrix}x & y \\\\a & b\\end{pmatrix})^2')), '(Matrix([\n[a, b],\n[x, y]]) + Matrix([\n[x, y],\n[a, b]]))**2')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (23)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('(\\begin{pmatrix}a & b \\\\x & y\\end{pmatrix}+\\begin{pmatrix}x & y \\\\a & b\\end{pmatrix})^T')), '(Matrix([\n[a, b],\n[x, y]]) + Matrix([\n[x, y],\n[a, b]])).T')).toBe(true);
+  });
+  it("test_matrix_expressions:869 (24)", () => {
+    expect(sympyMatches(evaluate(false, () => parseLatexLark('\\overline{\\begin{pmatrix}\\imaginaryunit&2\\\\3&4\\end{pmatrix}+\\begin{pmatrix}\\imaginaryunit&2\\\\3&4\\end{pmatrix}}')), 'conjugate(Matrix([\n[I, 2],\n[3, 4]]) + Matrix([\n[I, 2],\n[3, 4]]))')).toBe(true);
+  });
   it("test_matrix_expressions:872", () => {
     expect(sympyStr(parseLatexLark('\\det\\left(\\left[   { \\begin{array}{cc}a&b\\\\x&y\\end{array} } \\right]\\right)'))).toBe('a*y - b*x');
   });
@@ -2150,7 +1804,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
   it("test_repeated_dot_only:112", () => {
     expect(sympyStr(parse('1 + .[1]', {}))).toBe('10/9');
   });
-  // a function that did not come from the library
+  // the generated test does not reproduce the replay
   //   assert parse_expr(text, local_dict=local_dict) == result
   //   => 4
   it.todo("test_local_dict:123");
@@ -2220,7 +1874,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => im(0)
   it.todo("test_function_evaluate_false:206 (4)");
@@ -2248,7 +1902,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => sign(0)
   it.todo("test_function_evaluate_false:206 (8)");
@@ -2260,7 +1914,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => arg(0)
   it.todo("test_function_evaluate_false:206 (10)");
@@ -2320,7 +1974,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => acsc(0)
   it.todo("test_function_evaluate_false:206 (18)");
@@ -2332,7 +1986,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => asec(0)
   it.todo("test_function_evaluate_false:206 (20)");
@@ -2344,7 +1998,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => asin(0)
   it.todo("test_function_evaluate_false:206 (22)");
@@ -2356,7 +2010,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => atan(0)
   it.todo("test_function_evaluate_false:206 (24)");
@@ -2400,7 +2054,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => acsch(0)
   it.todo("test_function_evaluate_false:206 (30)");
@@ -2412,7 +2066,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => asech(0)
   it.todo("test_function_evaluate_false:206 (32)");
@@ -2424,7 +2078,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => asinh(0)
   it.todo("test_function_evaluate_false:206 (34)");
@@ -2436,7 +2090,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => atanh(0)
   it.todo("test_function_evaluate_false:206 (36)");
@@ -2448,7 +2102,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => cos(0)
   it.todo("test_function_evaluate_false:206 (38)");
@@ -2460,7 +2114,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => cot(0)
   it.todo("test_function_evaluate_false:206 (40)");
@@ -2472,7 +2126,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => csc(0)
   it.todo("test_function_evaluate_false:206 (42)");
@@ -2484,7 +2138,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => sec(0)
   it.todo("test_function_evaluate_false:206 (44)");
@@ -2496,7 +2150,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => sin(0)
   it.todo("test_function_evaluate_false:206 (46)");
@@ -2508,7 +2162,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => tan(0)
   it.todo("test_function_evaluate_false:206 (48)");
@@ -2520,7 +2174,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => cosh(0)
   it.todo("test_function_evaluate_false:206 (50)");
@@ -2532,7 +2186,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => coth(0)
   it.todo("test_function_evaluate_false:206 (52)");
@@ -2544,7 +2198,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => csch(0)
   it.todo("test_function_evaluate_false:206 (54)");
@@ -2556,7 +2210,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => sech(0)
   it.todo("test_function_evaluate_false:206 (56)");
@@ -2568,7 +2222,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => sinh(0)
   it.todo("test_function_evaluate_false:206 (58)");
@@ -2580,7 +2234,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => tanh(0)
   it.todo("test_function_evaluate_false:206 (60)");
@@ -2592,7 +2246,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => exp(0)
   it.todo("test_function_evaluate_false:206 (62)");
@@ -2604,7 +2258,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => log(0)
   it.todo("test_function_evaluate_false:206 (64)");
@@ -2616,7 +2270,7 @@ describe("sympy/parsing/tests/test_sympy_parser.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert case == str(expr) != str(expr.doit())
   //   => sqrt(0)
   it.todo("test_function_evaluate_false:206 (66)");

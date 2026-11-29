@@ -149,10 +149,11 @@ describe("sympy/stats/tests/test_compound_rv.py", () => {
     const z = new Sym('z', { positive: true, real: true });
     expect(sympyStr(simplify(new Mul([new Pow(t, new Mul([rational(-1), k])), new Pow(new Add([rational(1), new Pow(t, rational(-1))]), new Add([new Mul([rational(-1), k]), new Mul([rational(-1), z])])), new Pow(fn('factorial', [z]), rational(-1)), new Pow(fn('gamma', [k]), rational(-1)), fn('gamma', [new Add([k, z])])])))).toBe('t**z*(t + 1)**(-k - z)*gamma(k + z)/(gamma(k)*gamma(z + 1))');
   });
-  // printed with class:CompoundPSpace
-  //   assert not isinstance(Y.pspace, CompoundPSpace)
-  //   => False
-  it.todo("test_compound_pspace:144");
+  it("test_compound_pspace:144", () => {
+    const Y = new Sym('Y');
+    const v1 = new SingleContinuousPSpace([Y, new NormalDistribution([rational(3), rational(6)])]);
+    expect(v1 instanceof CompoundPSpace).toBe(false);
+  });
   // the arguments do not type-check against the public API
   //   assert not isinstance(pspace1, CompoundPSpace)
   //   => False
@@ -169,10 +170,11 @@ describe("sympy/stats/tests/test_compound_rv.py", () => {
   //   raises(ValueError, lambda: CompoundPSpace('M', M))
   //   => None
   it.todo("test_compound_pspace:155");
-  // printed with class:CompoundPSpace
-  //   assert isinstance(Y.pspace, CompoundPSpace)
-  //   => True
-  it.todo("test_compound_pspace:157");
+  it("test_compound_pspace:157", () => {
+    const [Y, X] = symbols('Y X');
+    const v1 = new CompoundPSpace([Y, new CompoundDistribution([new NormalDistribution([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(2), rational(4)])])), rational(6)])])]);
+    expect(v1 instanceof CompoundPSpace).toBe(true);
+  });
   it("test_compound_pspace:158", () => {
     const X = new Sym('X');
     expect(sympyStr(new CompoundDistribution([new NormalDistribution([new RandomSymbol(X, new SingleContinuousPSpace([X, new NormalDistribution([rational(2), rational(4)])])), rational(6)])]))).toBe('CompoundDistribution(NormalDistribution(X, 6))');

@@ -32,10 +32,10 @@ describe("sympy/tensor/tests/test_functions.py", () => {
   it("test_TensorProduct_construction:15", () => {
     expect(sympyStr(TensorProduct(3, 4))).toBe('12');
   });
-  // printed with class:TensorProduct
-  //   assert isinstance(TensorProduct(A, A), TensorProduct)
-  //   => True
-  it.todo("test_TensorProduct_construction:16");
+  it("test_TensorProduct_construction:16", () => {
+    const v1 = TensorProduct(new MatrixSymbol('A', rational(3), rational(3)), new MatrixSymbol('A', rational(3), rational(3)));
+    expect(v1 instanceof TensorProduct).toBe(true);
+  });
   it("test_TensorProduct_construction:19", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(TensorProduct(new Mul([x, y]), z))).toBe('x*y*z');
@@ -47,7 +47,7 @@ describe("sympy/tensor/tests/test_functions.py", () => {
     expect(sympyStr(TensorProduct(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(0)], [rational(0), rational(1)]])), Array([rational(0), rational(-1), rational(1), rational(0)], [2, 2])))).toBe('[[[[0, -1], [1, 0]], [[0, 0], [0, 0]]], [[[0, 0], [0, 0]], [[0, -1], [1, 0]]]]');
   });
   it("test_TensorProduct_shape:40", () => {
-    expect(sympyMatches([], '()')).toBe(true);
+    expect(sympyMatches(asItems(asInstance(TensorProduct(3, 4, { evaluate: false }), TensorProductNode).shape), '()')).toBe(true);
   });
   it("test_TensorProduct_shape:41", () => {
     expect(sympyStr(asInstance(TensorProduct(3, 4, { evaluate: false }), TensorProductNode).rank())).toBe('0');

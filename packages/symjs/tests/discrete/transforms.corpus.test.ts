@@ -82,13 +82,13 @@ describe("doctests of sympy.discrete.transforms", () => {
 
 describe("sympy/discrete/tests/test_transforms.py", () => {
   it("test_fft_ifft:9", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(fft([]))).toBe('[]');
   });
   it("test_fft_ifft:9 (2)", () => {
     expect(sympyStr(fft([rational(5, 3)]))).toBe('[5/3]');
   });
   it("test_fft_ifft:9 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(ifft([]))).toBe('[]');
   });
   it("test_fft_ifft:9 (4)", () => {
     expect(sympyStr(ifft([rational(5, 3)]))).toBe('[5/3]');
@@ -115,13 +115,13 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
     expect(() => ifft([x, new Mul([rational(2), x]), new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(4), new Pow(x, rational(3))])])).toThrow(RangeError);
   });
   it("test_ntt_intt:39", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(ntt([], 998244353))).toBe('[]');
   });
   it("test_ntt_intt:39 (2)", () => {
     expect(sympyStr(ntt([5], 998244353))).toBe('[5]');
   });
   it("test_ntt_intt:39 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(intt([], 998244353))).toBe('[]');
   });
   it("test_ntt_intt:39 (4)", () => {
     expect(sympyStr(intt([5], 998244353))).toBe('[5]');
@@ -157,13 +157,13 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
     expect(() => ntt([new Float(1), new Float(2), new Float(3)], 998244353)).toThrow(RangeError);
   });
   it("test_fwht_ifwht:62", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(fwht([]))).toBe('[]');
   });
   it("test_fwht_ifwht:62 (2)", () => {
     expect(sympyStr(fwht([rational(7, 4)]))).toBe('[7/4]');
   });
   it("test_fwht_ifwht:62 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(ifwht([]))).toBe('[]');
   });
   it("test_fwht_ifwht:62 (4)", () => {
     expect(sympyStr(ifwht([rational(7, 4)]))).toBe('[7/4]');
@@ -205,16 +205,16 @@ describe("sympy/discrete/tests/test_transforms.py", () => {
     expect(sympyStr(fwht([0, 1, 2, 3, 4, 5]))).toBe('[15, -3, 5, -1, -3, -1, -13, 1]');
   });
   it("test_mobius_transform:110", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(mobiusTransform([], { subset: true }))).toBe('[]');
   });
   it("test_mobius_transform:110 (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(inverseMobiusTransform([], { subset: true }))).toBe('[]');
   });
   it("test_mobius_transform:110 (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(mobiusTransform([], { subset: false }))).toBe('[]');
   });
   it("test_mobius_transform:110 (4)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(inverseMobiusTransform([], { subset: false }))).toBe('[]');
   });
   it("test_mobius_transform:110 (5)", () => {
     expect(sympyStr(mobiusTransform([rational(7, 4)], { subset: true }))).toBe('[7/4]');

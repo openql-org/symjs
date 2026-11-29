@@ -336,7 +336,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-6), new Pow(x, rational(3)), new Mul([rational(-6), new Pow(x, rational(2))]), new Mul([rational(11), x])]), []))), 0))).toBe('1');
   });
-  // printed with set
+  // an equivalent form that the declared symbols do not confirm
   //   assert set(factors) == {(x - 3, 1), (x - 2, 1), (x - 1, 1)}
   //   => {(x - 3, 1), (x - 2, 1), (x - 1, 1)}
   it.todo("test_dup_zz_factor:186");
@@ -356,9 +356,9 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([new Pow(x, rational(2)), new Mul([rational(-1), new Pow(x, rational(6))])]), []))), 0))).toBe('-1');
   });
-  // printed with set
+  // an equivalent form that the declared symbols do not confirm
   //   assert set(factors) == {(x, 2), (x - 1, 1), (x + 1, 1), (x**2 + 1, 1)}
-  //   => {(x + 1, 1), (x, 2), (x**2 + 1, 1), (x - 1, 1)}
+  //   => {(x + 1, 1), (x**2 + 1, 1), (x - 1, 1), (x, 2)}
   it.todo("test_dup_zz_factor:203");
   it("test_dup_zz_factor:207", () => {
     const x = new Sym('x');
@@ -368,7 +368,7 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(95367431640625), new Mul([rational(-29802322387695312500000000000000000000n), new Pow(x, rational(25))]), new Mul([rational(-210106372833251953125n), new Pow(x, rational(5))]), new Mul([rational(114142894744873046875000000n), new Pow(x, rational(10))]), new Mul([rational(1743435859680175781250000000000n), new Pow(x, rational(15))]), new Mul([rational(2980232238769531250000000000000000n), new Pow(x, rational(20))])]), []))), 0))).toBe('-95367431640625');
   });
-  // printed with set
+  // an equivalent form that the declared symbols do not confirm
   //   assert set(factors) == {
   //           (5*x - 1, 1),
   //           (100*x**2 + 10*x - 1, 2),
@@ -376,20 +376,20 @@ describe("sympy/polys/tests/test_factortools.py", () => {
   //           (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2),
   //           (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2),
   //       }
-  //   => {(5*x - 1, 1), (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1), (100*x**2 + 10*x - 1, 2), (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2)}
+  //   => {(625*x**4 + 125*x**3 + 25*x**2 + 5*x + 1, 1), (100*x**2 + 10*x - 1, 2), (10000*x**4 - 3000*x**3 + 400*x**2 - 20*x + 1, 2), (10000*x**4 + 2000*x**3 + 400*x**2 + 30*x + 1, 2), (5*x - 1, 1)}
   it.todo("test_dup_zz_factor:220");
   it("test_dup_zz_factor:236", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupZzFactor(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-1), new Pow(x, rational(10))]), []))), 0))).toBe('1');
   });
-  // printed with set
+  // an equivalent form that the declared symbols do not confirm
   //   assert set(F_0) == set(F_1) == {
   //           (x - 1, 1),
   //           (x + 1, 1),
   //           (x**4 - x**3 + x**2 - x + 1, 1),
   //           (x**4 + x**3 + x**2 + x + 1, 1),
   //       }
-  //   => {(x + 1, 1), (x**4 + x**3 + x**2 + x + 1, 1), (x**4 - x**3 + x**2 - x + 1, 1), (x - 1, 1)}
+  //   => {(x**4 + x**3 + x**2 + x + 1, 1), (x + 1, 1), (x**4 - x**3 + x**2 - x + 1, 1), (x - 1, 1)}
   it.todo("test_dup_zz_factor:237");
   it("test_dup_zz_factor:254", () => {
     const x = new Sym('x');
@@ -402,10 +402,11 @@ describe("sympy/polys/tests/test_factortools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(at(new PolyRing([x], ZZ, 'lex').dupPrimitive(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-644), new Mul([rational(-26841), x]), new Mul([rational(-17304), new Pow(x, rational(2))]), new Mul([rational(55748), new Pow(x, rational(4))]), new Mul([rational(105621), new Pow(x, rational(3))]), new Mul([rational(915552), new Pow(x, rational(5))]), new Mul([rational(1036728), new Pow(x, rational(6))])]), []))), 0))).toBe('1');
   });
-  it("test_dmp_zz_wang:283 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolyRing([x], ZZ, 'lex').fromExpr(xreplace(new Add([rational(-644), new Mul([rational(-26841), x]), new Mul([rational(-17304), new Pow(x, rational(2))]), new Mul([rational(55748), new Pow(x, rational(4))]), new Mul([rational(105621), new Pow(x, rational(3))]), new Mul([rational(915552), new Pow(x, rational(5))]), new Mul([rational(1036728), new Pow(x, rational(6))])]), [])))).toBe('1036728*x**6 + 915552*x**5 + 55748*x**4 + 105621*x**3 - 17304*x**2 - 26841*x - 644');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert cs == 1 and s == S == \
+  //           1036728*_x**6 + 915552*_x**5 + 55748*_x**4 + 105621*_x**3 - 17304*_x**2 - 26841*_x - 644
+  //   => 1036728*x**6 + 915552*x**5 + 55748*x**4 + 105621*x**3 - 17304*x**2 - 26841*x - 644
+  it.todo("test_dmp_zz_wang:283 (2)");
   it("test_dmp_zz_wang:283 (3)", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(new PolyRing([x, y, z], ZZ, 'lex').dmpEvalTail(new PolyRing([x, y, z], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([rational(-2), new Pow(y, rational(2))]), new Mul([rational(-12), new Pow(x, rational(3)), new Pow(z, rational(4))]), new Mul([rational(-12), new Pow(x, rational(5)), new Pow(z, rational(4))]), new Mul([rational(2), y, new Pow(z, rational(2))]), new Mul([rational(3), x, new Pow(z, rational(3))]), new Mul([rational(3), new Pow(x, rational(3)), new Pow(z, rational(3))]), new Mul([rational(6), new Pow(x, rational(2)), new Pow(y, rational(3))]), new Mul([rational(8), new Pow(x, rational(4)), new Pow(y, rational(4))]), new Mul([new Pow(x, rational(3)), new Pow(y, rational(3)), new Pow(z, rational(3))]), new Mul([new Pow(x, rational(5)), new Pow(y, rational(4)), new Pow(z, rational(3))]), new Mul([rational(-1), new Pow(x, rational(3)), new Pow(y, rational(2)), new Pow(z, rational(5))]), new Mul([rational(-1), new Pow(x, rational(5)), new Pow(y, rational(2)), new Pow(z, rational(5))]), new Mul([rational(-12), y, new Pow(x, rational(3)), new Pow(z, rational(3))]), new Mul([rational(-12), y, new Pow(x, rational(5)), new Pow(z, rational(3))]), new Mul([rational(-8), y, new Pow(x, rational(2)), new Pow(z, rational(3))]), new Mul([rational(-8), y, new Pow(x, rational(4)), new Pow(z, rational(3))]), new Mul([rational(-8), new Pow(x, rational(4)), new Pow(y, rational(2)), new Pow(z, rational(2))]), new Mul([rational(-6), new Pow(x, rational(2)), new Pow(y, rational(2)), new Pow(z, rational(2))]), new Mul([rational(-4), y, new Pow(x, rational(4)), new Pow(z, rational(5))]), new Mul([rational(-4), y, new Pow(x, rational(6)), new Pow(z, rational(5))]), new Mul([rational(-4), new Pow(x, rational(4)), new Pow(y, rational(2)), new Pow(z, rational(4))]), new Mul([rational(-4), new Pow(x, rational(6)), new Pow(y, rational(2)), new Pow(z, rational(4))]), new Mul([rational(-3), x, y, z]), new Mul([rational(-2), x, new Pow(y, rational(2)), new Pow(z, rational(3))]), new Mul([rational(-2), y, new Pow(x, rational(2)), new Pow(z, rational(4))]), new Mul([rational(-2), y, new Pow(x, rational(4)), new Pow(z, rational(4))]), new Mul([rational(-2), new Pow(x, rational(3)), new Pow(y, rational(2)), new Pow(z, rational(3))]), new Mul([rational(2), x, z, new Pow(y, rational(3))]), new Mul([rational(2), y, new Pow(x, rational(2)), new Pow(z, rational(2))]), new Mul([rational(2), z, new Pow(x, rational(3)), new Pow(y, rational(4))]), new Mul([rational(4), new Pow(x, rational(4)), new Pow(y, rational(2)), new Pow(z, rational(3))]), new Mul([rational(4), new Pow(x, rational(6)), new Pow(y, rational(3)), new Pow(z, rational(3))]), new Mul([rational(4), new Pow(x, rational(6)), new Pow(y, rational(4)), new Pow(z, rational(2))]), new Mul([rational(6), new Pow(x, rational(4)), new Pow(y, rational(3)), new Pow(z, rational(2))]), new Mul([rational(8), z, new Pow(x, rational(2)), new Pow(y, rational(2))]), new Mul([rational(8), z, new Pow(x, rational(4)), new Pow(y, rational(3))]), new Mul([rational(9), z, new Pow(x, rational(3)), new Pow(y, rational(2))]), new Mul([rational(12), y, new Pow(x, rational(3)), new Pow(z, rational(2))]), new Mul([rational(12), z, new Pow(x, rational(5)), new Pow(y, rational(3))]), new Mul([rational(12), new Pow(x, rational(5)), new Pow(y, rational(2)), new Pow(z, rational(2))])]), [])), [-14, 3]))).toBe('1036728*x**6 + 915552*x**5 + 55748*x**4 + 105621*x**3 - 17304*x**2 - 26841*x - 644');

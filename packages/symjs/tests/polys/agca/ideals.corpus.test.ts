@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, Mul, PolynomialRingBase, Pow, QQ, Sym, add, mul, pow, rational, symbols } from '../../../src';
-import { sympyStr } from '../../sympy-str';
+import { pyEquals, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.agca.ideals", () => {
   it("QQ.old_poly_ring(x).ideal(x+1)", () => {
@@ -192,8 +192,8 @@ describe("sympy/polys/agca/tests/test_ideals.py", () => {
     expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(x).equals(new PolynomialRingBase(QQ, [y], 'grevlex').ideal(rational(1))))).toBe('False');
   });
   it("test_exceptions:58", () => {
-    const x = new Sym('x');
-    expect(sympyStr(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(x))).not.toBe('<1>');
+    const [x, y] = symbols('x y');
+    expect(pyEquals(new PolynomialRingBase(QQ, [x], 'grevlex').ideal(x), new PolynomialRingBase(QQ, [y], 'grevlex').ideal(rational(1)))).toBe(false);
   });
   it("test_nontriv_global:67", () => {
     const [x, y, z] = symbols('x y z');

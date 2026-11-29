@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ANP, Add, AlgebraicField, AlgebraicNumber, CRootOf, ClosureFailure, DomainMatrix, Dummy, EndomorphismRing, Float, InnerEndomorphism, MissingUnityError, NotImplementedError, Poly, Pow, PowerBasis, PowerBasisElement, PythonMPQ, QQ, Rational, StructureError, Submodule, Sym, UnificationFailed, ZZ, add, findMinPoly, isInt, isSqMaxrankHNF, makeModElt, mul, pow, pprintUseUnicode, rational, symbols, toCol } from '../../../src';
-import { asInstance, pyRepr, sympyMatches, sympyStr, text } from '../../sympy-str';
+import { asInstance, pyEquals, pyRepr, sympyMatches, sympyStr, text } from '../../sympy-str';
 
 describe("doctests of sympy.polys.numberfields.modules", () => {
   it("print(A)", () => {
@@ -553,14 +553,16 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   it("test_is_HNF:453", () => {
     expect(sympyStr(isSqMaxrankHNF(new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ, { fmt: 'dense' })))).toBe('False');
   });
-  // printed with class:PowerBasisElement
-  //   assert isinstance(eA, PowerBasisElement)
-  //   => True
-  it.todo("test_make_mod_elt:463");
-  // printed with class:PowerBasisElement
-  //   assert not isinstance(eB, PowerBasisElement)
-  //   => False
-  it.todo("test_make_mod_elt:464");
+  it("test_make_mod_elt:463", () => {
+    const x = new Sym('x');
+    const v1 = makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4))]], [4, 1], ZZ, { fmt: 'dense' }));
+    expect(v1 instanceof PowerBasisElement).toBe(true);
+  });
+  it("test_make_mod_elt:464", () => {
+    const x = new Sym('x');
+    const v1 = makeModElt(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4))]], [4, 1], ZZ, { fmt: 'dense' }));
+    expect(v1 instanceof PowerBasisElement).toBe(false);
+  });
   it("test_ModuleElement_repr:471", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -634,11 +636,11 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(sympyStr(makeModElt(new Submodule(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([1n, 0n, 0n, 0n]), 1n).isCompat(makeModElt(new Submodule(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(5))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([1n, 0n, 0n, 0n]), 1n)))).toBe('False');
   });
-  // the generated test does not reproduce the replay
+  // the replay tests a library result that the generated test does not use
   //   assert u.module is B and v.module is B
   //   => Submodule[[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]
   it.todo("test_ModuleElement_compatibility:549");
-  // the generated test does not reproduce the replay
+  // the replay tests a library result that the generated test does not use
   //   assert u.module is B and v.module is B
   //   => Submodule[[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]
   it.todo("test_ModuleElement_compatibility:549 (2)");
@@ -654,10 +656,10 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
     const x = new Sym('x');
     expect(sympyStr(makeModElt(new Submodule(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([1n, 0n, 0n, 0n]), 1n))).toBe('[1, 0, 0, 0]');
   });
-  it("test_ModuleElement_compatibility:553 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(makeModElt(new Submodule(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([0n, 1n, 0n, 0n]), 1n))).toBe('[0, 1, 0, 0]');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert u == C(0) and v == C(1)
+  //   => [0, 1, 0, 0]
+  it.todo("test_ModuleElement_compatibility:553 (2)");
   it("test_ModuleElement_compatibility:557", () => {
     const x = new Sym('x');
     expect(() => makeModElt(new Submodule(new Submodule(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })), new DomainMatrix([[ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(2))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), new DomainMatrix([[ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(3))]], [4, 4], ZZ, { fmt: 'sparse' }), 1n), toCol([1n, 0n, 0n, 0n]), 1n).unify(makeModElt(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4)), new Pow(x, rational(5)), new Pow(x, rational(6))]), [x], { domain: 'ZZ', pure: false })), toCol([0n, 1n, 0n, 0n, 0n, 0n]), 1n))).toThrow(UnificationFailed);
@@ -668,11 +670,11 @@ describe("sympy/polys/numberfields/tests/test_modules.py", () => {
   it.todo("test_ModuleElement_eq:565");
   it("test_ModuleElement_eq:569", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })).call(new DomainMatrix([[ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4))]], [4, 1], ZZ, { fmt: 'dense' }), 1n))).not.toBe('[1, 0, 0, 0, 0, 0]');
+    expect(pyEquals(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })).call(new DomainMatrix([[ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4))]], [4, 1], ZZ, { fmt: 'dense' }), 1n), makeModElt(new PowerBasis(Poly.from(add(1, x, pow(x, 2), pow(x, 3), pow(x, 4), pow(x, 5), pow(x, 6)), [x], { domain: 'ZZ', pure: false })), toCol([1n, 0n, 0n, 0n, 0n, 0n]), 1n))).toBe(false);
   });
   it("test_ModuleElement_eq:570", () => {
     const x = new Sym('x');
-    expect(sympyStr(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })).call(new DomainMatrix([[ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4))]], [4, 1], ZZ, { fmt: 'dense' }), 1n))).not.toBe('3.14');
+    expect(pyEquals(new PowerBasis(Poly.from(new Add([rational(1), x, new Pow(x, rational(2)), new Pow(x, rational(3)), new Pow(x, rational(4))]), [x], { domain: 'ZZ', pure: false })).call(new DomainMatrix([[ZZ.fromSympy(rational(1))], [ZZ.fromSympy(rational(2))], [ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4))]], [4, 1], ZZ, { fmt: 'dense' }), 1n), new Float(3.14))).toBe(false);
   });
   it("test_ModuleElement_equiv:578", () => {
     const x = new Sym('x');

@@ -35,7 +35,7 @@ describe("doctests of sympy.logic.inference", () => {
     expect(sympyStr(v1.ask(y))).toBe('False');
   });
   it("l.clauses", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new PropKB().clauses)).toBe('[]');
   });
   it("l.tell(x | y)", () => {
     const [x, y] = symbols('x y');
@@ -63,10 +63,10 @@ describe("doctests of sympy.logic.inference", () => {
     expect(sympyStr(v1.retract(v4))).toBe('None');
   });
   it("l.clauses (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new PropKB().clauses)).toBe('[]');
   });
   it("l.clauses (4)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new PropKB().clauses)).toBe('[]');
   });
   it("l.tell(x | y) (2)", () => {
     const [x, y] = symbols('x y');
@@ -303,14 +303,15 @@ describe("sympy/logic/tests/test_inference.py", () => {
     expect(sympyMatches(findUnitClause([Or(A, B, C), Or(B, not(C)), A], new Map()), '(A, True)')).toBe(true);
   });
   it("test_unit_propagate:85", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [A, B] = symbols('A B');
+    expect(sympyStr(unitPropagate([Or(A, B)], A))).toBe('[]');
   });
   it("test_unit_propagate:86", () => {
     const [A, B, C] = symbols('A B C');
     expect(sympyStr(unitPropagate([Or(A, B), Or(C, not(A)), Or(B, not(C)), A], A))).toBe('[C, B | ~C, A]');
   });
   it("test_unit_propagate_int_repr:90", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(unitPropagateIntRepr([new Set([1, 2])], 1))).toBe('[]');
   });
   it("test_unit_propagate_int_repr:91", () => {
     expect(sympyStr(unitPropagateIntRepr([new Set([1, 2]), new Set([3, -1]), new Set([2, -3]), new Set([1])], 1))).toBe('[{3}, {2, -3}]');
@@ -707,21 +708,19 @@ describe("sympy/logic/tests/test_inference.py", () => {
   });
   it("test_satisfiable_all_models:296", () => {
     const A = new Sym('A');
-    expect(sympyStr(pyItems([satisfiable(And(A, Implies(A, not(A))), { allModels: true }).next().value]))).toBe('[False]');
+    expect(sympyStr(pyItems(satisfiable(And(A, Implies(A, not(A))), { allModels: true })))).toBe('[False]');
   });
-  // the generated test does not reproduce the replay
-  //   assert list(satisfiable(True, all_models=True)) == [{true: true}]
-  //   => [{True: True}]
-  it.todo("test_satisfiable_all_models:297");
+  it("test_satisfiable_all_models:297", () => {
+    expect(sympyStr(pyItems(satisfiable(true, { allModels: true })))).toBe('[{True: True}]');
+  });
   // the error comes from the replay, not from the library
   //   raises(StopIteration, lambda: next(result))
   //   => None
   it.todo("test_satisfiable_all_models:303");
-  // the arguments do not type-check against the public API
-  //   assert list(satisfiable(Equivalent(A, B), all_models=True)) == \
-  //       [{A: False, B: False}, {A: True, B: True}]
-  //   => [{A: False, B: False}, {A: True, B: True}]
-  it.todo("test_satisfiable_all_models:306");
+  it("test_satisfiable_all_models:306", () => {
+    const [A, B] = symbols('A B');
+    expect(sympyStr(pyItems(satisfiable(Equivalent(A, B), { allModels: true })))).toBe('[{A: False, B: False}, {A: True, B: True}]');
+  });
   // a primitive result that no library call returned
   //   assert next(result)
   //   => True

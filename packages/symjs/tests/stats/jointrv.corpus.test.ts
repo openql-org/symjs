@@ -330,10 +330,11 @@ describe("sympy/stats/tests/test_joint_rv.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new JointDistributionHandmade([Lambda([new IndexedBase(x, {}).at(rational(1)), new IndexedBase(x, {}).at(rational(2))], new Mul([rational(1, 2), new Pow(pi, rational(-1)), new Pow(E, new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(new IndexedBase(x, {}).at(rational(1)), rational(2))]), new Mul([rational(-1, 2), new Pow(new IndexedBase(x, {}).at(rational(2)), rational(2))]), new IndexedBase(x, {}).at(rational(1))]))])), ProductSet(Reals, Reals)]).call(rational(1), rational(2)))).toBe('exp(-2)/(2*pi)');
   });
-  // printed with class:JointDistributionHandmade
-  //   assert isinstance(X.pspace.distribution, JointDistributionHandmade)
-  //   => True
-  it.todo("test_JointRV:293");
+  it("test_JointRV:293", () => {
+    const x = new Sym('x');
+    const v1 = new JointDistributionHandmade([Lambda([new IndexedBase(x, {}).at(rational(1)), new IndexedBase(x, {}).at(rational(2))], new Mul([rational(1, 2), new Pow(pi, rational(-1)), new Pow(E, new Add([rational(-1, 2), new Mul([rational(-1, 2), new Pow(new IndexedBase(x, {}).at(rational(1)), rational(2))]), new Mul([rational(-1, 2), new Pow(new IndexedBase(x, {}).at(rational(2)), rational(2))]), new IndexedBase(x, {}).at(rational(1))]))])), ProductSet(Reals, Reals)]);
+    expect(v1 instanceof JointDistributionHandmade).toBe(true);
+  });
   it("test_JointRV:294", () => {
     const x = new Sym('x');
     expect(sympyStr(Lambda([new IndexedBase(x, {}).at(rational(0))], new Mul([rational(1, 2), new Pow(rational(2), rational(1, 2)), new Pow(pi, rational(-1, 2)), new Pow(E, rational(-1, 2)), new Pow(E, new Mul([rational(-1, 2), new Pow(new IndexedBase(x, {}).at(rational(0)), rational(2))])), new Pow(E, new IndexedBase(x, {}).at(rational(0)))])).call(rational(2)))).toBe('sqrt(2)*exp(-1/2)/(2*sqrt(pi))');

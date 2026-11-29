@@ -461,7 +461,9 @@ describe("sympy/combinatorics/tests/test_fp_groups.py", () => {
     expect(sympyStr(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 4]]), new FreeGroup([x, y]).dtype([[y, 2]]), v1.dtype([[x, 1], [y, 1], [x, -1], [y, 1]])]).isCyclic)).toBe('False');
   });
   it("test_abelian_invariants:253", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [x, y] = symbols('x y');
+    const v1 = new FreeGroup([x, y]);
+    expect(sympyStr(new FpGroup(v1, [new FreeGroup([x, y]).dtype([[x, 1], [y, 1]]), v1.dtype([[x, -1], [y, -1], [x, 1], [y, 1], [x, 1]])]).abelianInvariants())).toBe('[]');
   });
   it("test_abelian_invariants:255", () => {
     const [x, y] = symbols('x y');

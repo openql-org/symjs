@@ -446,10 +446,10 @@ describe("sympy/printing/tests/test_repr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert srepr(x) in (s1, s2)
-  //   => True
-  it.todo("test_Symbol_two_assumptions:183");
+  it.fails("test_Symbol_two_assumptions:183", () => {
+    const x = new Sym('x', { negative: false, integer: true });
+    expect(['Symbol(\'x\', integer=True, negative=False)', 'Symbol(\'x\', negative=False, integer=True)'].includes(srepr(x, {}))).toBe(true);
+  });
   it("test_Symbol_no_special_commutative_treatment:49", () => {
     const x = new Sym('x');
     const unicode = pprintUseUnicode(false);
@@ -496,10 +496,9 @@ describe("sympy/printing/tests/test_repr.py", () => {
   it("test_Dummy_assumption:206", () => {
     expect(sympyStr(Dummy('d', { nonzero: true }))).toBe('_d');
   });
-  // printed with one-of-text
-  //   assert srepr(d) in (s1, s2)
-  //   => True
-  it.todo("test_Dummy_assumption:209");
+  it.fails("test_Dummy_assumption:209", () => {
+    expect(['Dummy(\'d\', dummy_index=1277269269627896, nonzero=True)', 'Dummy(\'d\', nonzero=True, dummy_index=1277269269627896)'].includes(srepr(new Dummy('d', { nonzero: true }, 1277269269627896), {}))).toBe(true);
+  });
   it("test_Dummy_from_Symbol:216", () => {
     const unicode = pprintUseUnicode(false);
     try {
@@ -829,13 +828,10 @@ describe("sympy/printing/tests/test_repr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert srepr(d) in (
-  //           "{Symbol('x'): Symbol('y'), Symbol('y'): Symbol('z')}",
-  //           "{Symbol('y'): Symbol('z'), Symbol('x'): Symbol('y')}",
-  //       )
-  //   => True
-  it.todo("test_dict:364");
+  it("test_dict:364", () => {
+    const [x, y, z] = symbols('x y z');
+    expect(['{Symbol(\'x\'): Symbol(\'y\'), Symbol(\'y\'): Symbol(\'z\')}', '{Symbol(\'y\'): Symbol(\'z\'), Symbol(\'x\'): Symbol(\'y\')}'].includes(srepr(new Map<Sym, Sym>([[x, y], [y, z]]), {}))).toBe(true);
+  });
   it("test_dict:369", () => {
     const [x, y, z] = symbols('x y z');
     const unicode = pprintUseUnicode(false);
@@ -853,10 +849,10 @@ describe("sympy/printing/tests/test_repr.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  // printed with one-of-text
-  //   assert srepr(s) in ("{Symbol('x'), Symbol('y')}", "{Symbol('y'), Symbol('x')}")
-  //   => True
-  it.todo("test_set:376");
+  it("test_set:376", () => {
+    const [y, x] = symbols('y x');
+    expect(['{Symbol(\'x\'), Symbol(\'y\')}', '{Symbol(\'y\'), Symbol(\'x\')}'].includes(srepr(new Set([y, x]), {}))).toBe(true);
+  });
   // the arguments do not type-check against the public API
   //   assert srepr(expr, **kwargs) == string
   //   => Q.even

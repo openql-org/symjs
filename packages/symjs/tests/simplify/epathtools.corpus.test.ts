@@ -28,7 +28,7 @@ describe("doctests of sympy.simplify.epathtools", () => {
     const [x, y, z] = symbols('x y z');
     expect(sympyStr(epath('/*/[0]/Symbol', [[[x, 1], 2], [[3, y], z]]))).toBe('[x, y]');
   });
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   epath(path, expr, lambda expr: expr**2)
   //   => [((x**2, 1), 2), ((3, y**2), z)]
   it.todo("epath(path, expr, lambda expr: expr**2)");
@@ -56,7 +56,8 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     expect(sympyStr(epath('/*/*/*', [[[x, 1, t], 2], [[3, y, 4], z]]))).toBe('[x, 1, t, 3, y, 4]');
   });
   it("test_epath_select:17", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [x, t, y, z] = symbols('x t y z');
+    expect(sympyStr(epath('/*/*/*/*', [[[x, 1, t], 2], [[3, y, 4], z]]))).toBe('[]');
   });
   it("test_epath_select:19", () => {
     const [x, t, y, z] = symbols('x t y z');
@@ -71,7 +72,8 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     expect(sympyStr(epath('/[:]/[:]/[:]', [[[x, 1, t], 2], [[3, y, 4], z]]))).toBe('[x, 1, t, 3, y, 4]');
   });
   it("test_epath_select:22", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [x, t, y, z] = symbols('x t y z');
+    expect(sympyStr(epath('/[:]/[:]/[:]/[:]', [[[x, 1, t], 2], [[3, y, 4], z]]))).toBe('[]');
   });
   it("test_epath_select:24", () => {
     const [x, t, y, z] = symbols('x t y z');
@@ -86,7 +88,8 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     expect(sympyStr(epath('/*/[1]', [[[x, 1, t], 2], [[3, y, 4], z]]))).toBe('[2, z]');
   });
   it("test_epath_select:28", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [x, t, y, z] = symbols('x t y z');
+    expect(sympyStr(epath('/*/[2]', [[[x, 1, t], 2], [[3, y, 4], z]]))).toBe('[]');
   });
   it("test_epath_select:30", () => {
     const [x, t, y, z] = symbols('x t y z');
@@ -156,11 +159,11 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
   //   assert epath("/*", expr, list) == [[(x, 1, t), 2], [(3, y, 4), z]]
   //   => [[(x, 1, t), 2], [(3, y, 4), z]]
   it.todo("test_epath_apply:58");
-  // a value that depends on itself
+  // the arguments do not type-check against the public API
   //   assert epath("/*/[0]", expr, list) == [([x, 1, t], 2), ([3, y, 4], z)]
   //   => [([x, 1, t], 2), ([3, y, 4], z)]
   it.todo("test_epath_apply:60");
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[1]", expr, func) == [((x, 1, t), 4), ((3, y, 4), z**2)]
   //   => [((x, 1, t), 4), ((3, y, 4), z**2)]
   it.todo("test_epath_apply:61");
@@ -168,21 +171,21 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
     const [x, t, y, z] = symbols('x t y z');
     expect(sympyMatches(epath('/*/[2]', [[[x, 1, t], 2], [[3, y, 4], z]], (_p0) => undefined), '[((x, 1, t), 2), ((3, y, 4), z)]')).toBe(true);
   });
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[0]/int", expr, func) == [((x, 1, t), 2), ((9, y, 16), z)]
   //   => [((x, 1, t), 2), ((9, y, 16), z)]
   it.todo("test_epath_apply:64");
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[0]/Symbol", expr, func) == [((x**2, 1, t**2), 2),
   //                    ((3, y**2, 4), z)]
   //   => [((x**2, 1, t**2), 2), ((3, y**2, 4), z)]
   it.todo("test_epath_apply:65");
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert epath(
   //           "/*/[0]/int[1:]", expr, func) == [((x, 1, t), 2), ((3, y, 16), z)]
   //   => [((x, 1, t), 2), ((3, y, 16), z)]
   it.todo("test_epath_apply:67");
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert epath("/*/[0]/Symbol[1:]", expr, func) == [((x, 1, t**2),
   //                    2), ((3, y**2, 4), z)]
   //   => [((x, 1, t**2), 2), ((3, y**2, 4), z)]
@@ -196,10 +199,10 @@ describe("sympy/simplify/tests/test_epathtools.py", () => {
   //           t + sin(x**2 + 1) + cos(x**2 + y**2 + E)
   //   => t + sin(x**2 + 1) + cos(x**2 + y**2 + E)
   it.todo("test_epath_apply:73");
-  // printed with class:EPath
-  //   assert isinstance(epath("/*/[0]"), EPath) is True
-  //   => True
-  it.todo("test_EPath:80");
+  it("test_EPath:80", () => {
+    const v1 = epath('/*/[0]');
+    expect(v1 instanceof EPath).toBe(true);
+  });
   it("test_EPath:82", () => {
     const unicode = pprintUseUnicode(false);
     try {

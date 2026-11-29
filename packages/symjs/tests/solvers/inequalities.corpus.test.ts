@@ -1065,36 +1065,10 @@ describe("sympy/solvers/tests/test_inequalities.py", () => {
     const x = new Sym('x');
     expect(sympyStr(solveUnivariateInequality(Relational(new Add([rational(-1), new Mul([rational(2), x])]), x, '==', { evaluate: false }), x, { relational: true }))).toBe('Eq(x, 1)');
   });
-  it.fails("test__solve_inequality:456", () => {
-    const [y, x] = symbols('y x');
-    expect(sympyStr(solveUnivariateInequality(Relational(rational(1), y, '==', { evaluate: false }), x, { relational: true }))).toBe('Eq(1, y)');
-  });
-  it.fails("test__solve_inequality:464", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(solveUnivariateInequality(Relational(new Mul([x, y]), rational(1), '==', { evaluate: false }), x, { relational: true }))).toBe('Eq(x*y, 1)');
-  });
-  it.fails("test__solve_inequality:466", () => {
-    const x = new Sym('x');
-    const nz = new Sym('nz', { nonzero: true });
-    expect(sympyStr(solveUnivariateInequality(Relational(new Mul([x, nz]), rational(1), '==', { evaluate: false }), x, { relational: true }))).toBe('Eq(x, 1/nz)');
-  });
-  it.fails("test__solve_inequality:467", () => {
-    const x = new Sym('x');
-    const nz = new Sym('nz', { nonzero: true });
-    expect(sympyStr(solveUnivariateInequality(Relational(new Mul([x, nz]), rational(1), '<', { evaluate: false }), x, { relational: true }))).toBe('nz*x < 1');
-  });
   it.fails("test__solve_inequality:469", () => {
     const x = new Sym('x');
     const a = new Sym('a', { positive: true });
     expect(sympyStr(solveUnivariateInequality(Relational(new Mul([a, new Pow(x, rational(-1))]), rational(1), '>', { evaluate: false }), x, { relational: true }))).toBe('(0 < x) & (x < a)');
-  });
-  it.fails("test__solve_inequality:473", () => {
-    const x = new Sym('x');
-    expect(sympyStr(solveUnivariateInequality(Relational(new Add([rational(1), new Mul([rational(-1), x])]), new Mul([x, new Add([rational(-1), new Pow(x, rational(-1))])]), '==', { evaluate: false }), x, { relational: true }))).toBe('Ne(x, 0)');
-  });
-  it.fails("test__solve_inequality:474", () => {
-    const x = new Sym('x');
-    expect(sympyStr(solveUnivariateInequality(Relational(x, new Mul([x, new Add([rational(-1), new Pow(x, rational(-1))])]), '<', { evaluate: false }), x, { relational: true }))).toBe('(x < 1/2) & Ne(x, 0)');
   });
   it("test_issue_25697:491", () => {
     const x = new Sym('x');

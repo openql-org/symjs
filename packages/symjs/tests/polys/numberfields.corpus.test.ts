@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AlgebraicNumber, CRootOf, Circle, Dummy, E, Float, GeneratorsError, I, Mul, NotAlgebraic, NotImplementedError, Point2D, Poly, Pow, QQ, S, Sym, add, apart, coeff, degree, dummyEq, fn, intersection, isPow, isZero, minimalPolynomial, nonlinsolve, oo, pi, pow, pprintUseUnicode, rational, subs, symbols } from '../../src';
-import { at, sympyStr, text } from '../sympy-str';
+import { at, pyEquals, sympyStr, text } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.polys.numberfields.minpoly", () => {
@@ -873,10 +873,10 @@ describe("sympy/polys/numberfields/tests/test_numbers.py", () => {
     expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), undefined, {}))).toBe('sqrt(2)');
   });
   it("test_AlgebraicNumber:114", () => {
-    expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}))).not.toBe('sqrt(2) + 3');
+    expect(pyEquals(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}), new AlgebraicNumber(pow(2, rational(1, 2)), [rational(1), rational(3)], {}))).toBe(false);
   });
   it("test_AlgebraicNumber:114 (2)", () => {
-    expect(sympyStr(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}))).not.toBe('sqrt(2) + 3');
+    expect(pyEquals(new AlgebraicNumber(new Pow(rational(2), rational(1, 2)), [rational(1), rational(2)], {}), add(3, pow(2, rational(1, 2))))).toBe(false);
   });
   it("test_AlgebraicNumber:116", () => {
     const x = new Sym('x');

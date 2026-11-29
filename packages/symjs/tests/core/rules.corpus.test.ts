@@ -8,11 +8,11 @@ import { Transform, rational } from '../../src';
 import { sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.core.rules", () => {
-  // a value that depends on itself
+  // the arguments do not type-check against the public API
   //   add1[1]
   //   => 2
   it.todo("add1[1]");
-  // a value that depends on itself
+  // the arguments do not type-check against the public API
   //   add1[x]
   //   => x + 1
   it.todo("add1[x]");
@@ -26,7 +26,7 @@ describe("doctests of sympy.core.rules", () => {
   it("3 in add1_odd", () => {
     expect(sympyStr(new Transform((_p0) => undefined, (_p0) => true).has(rational(3)))).toBe('True');
   });
-  // a value that depends on itself
+  // the arguments do not type-check against the public API
   //   add1_odd[3]
   //   => 4
   it.todo("add1_odd[3]");
@@ -37,14 +37,14 @@ describe("doctests of sympy.core.rules", () => {
 });
 
 describe("sympy/core/tests/test_rules.py", () => {
-  // a value that depends on itself
+  // the arguments do not type-check against the public API
   //   assert add1[1] == 2
   //   => 2
   it.todo("test_Transform:8");
   it("test_Transform:9", () => {
     expect(sympyStr(new Transform((_p0) => undefined, (_p0) => true).has(rational(1)))).toBe('True');
   });
-  // a value that depends on itself
+  // the arguments do not type-check against the public API
   //   assert add1.get(1) == 2
   //   => 2
   it.todo("test_Transform:10");

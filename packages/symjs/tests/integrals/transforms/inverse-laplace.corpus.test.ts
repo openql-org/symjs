@@ -559,20 +559,24 @@ describe("sympy/integrals/tests/test_laplace.py", () => {
     const a = new Sym('a', { positive: true });
     expect(sympyStr(at(laplaceTransform(new Mul([new Pow(fn('sin', [new Add([b, new Mul([t, a])])], { evaluate: false }), rational(2)), new AppliedUndef('f', [t])]), t, s, { noconds: false, simplify: false }), 1))).toBe('-oo');
   });
-  it("test_laplace_transform:302", () => {
-    const [t, s] = symbols('t s');
-    expect(sympyStr(at(laplaceTransform(new Mul([Heaviside(new Add([rational(-1), t]), rational(1, 2)), fn('cos', [new Add([rational(-1), t])], { evaluate: false })]), t, s, { noconds: false, simplify: false }), 1))).toBe('0');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert (
+  //           -L + (
+  //               LaplaceTransform(f(t), t, s)/2 -
+  //               LaplaceTransform(f(t), t, -2*I*a + s)*exp(2*I*b)/4 -
+  //               LaplaceTransform(f(t), t, 2*I*a + s)*exp(-2*I*b)/4)) == 0
+  //   => 0
+  it.todo("test_laplace_transform:302");
   it("test_laplace_transform:308", () => {
     const [t, s] = symbols('t s');
     const a = new Sym('a', { positive: true });
     const b = new Sym('b', { positive: true });
     expect(sympyStr(laplaceCorrespondence(new Add([new Mul([rational(1, 2), new LaplaceTransform(new AppliedUndef('f', [t]), t, s)]), new Mul([rational(-1, 4), new LaplaceTransform(new AppliedUndef('f', [t]), t, new Add([s, new Mul([rational(-2), I, a])])), new Pow(E, new Mul([rational(2), I, b]))]), new Mul([rational(-1, 4), new LaplaceTransform(new AppliedUndef('f', [t]), t, new Add([s, new Mul([rational(2), I, a])])), new Pow(E, new Mul([rational(-2), I, b]))])]), new Map([[SymFunction('f', {}), SymFunction('F', {})]])))).toBe('F(s)/2 - F(-2*I*a + s)*exp(2*I*b)/4 - F(2*I*a + s)*exp(-2*I*b)/4');
   });
-  it("test_laplace_transform:313", () => {
-    const b = new Sym('b', { positive: true });
-    expect(sympyStr(b)).toBe('b');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert plane == b
+  //   => b
+  it.todo("test_laplace_transform:313");
   // a value without provenance ([object Object] Add)
   //   assert (
   //           -L - 3*a/(8*(9*a**2 + b**2 + 2*b*s + s**2)) -

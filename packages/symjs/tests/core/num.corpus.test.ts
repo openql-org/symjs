@@ -275,11 +275,11 @@ describe("doctests of sympy.core.numbers", () => {
   it("Rational('1e-2/3.2')", () => {
     expect(sympyStr(rationalFromString('1e-2/3.2'))).toBe('1/320');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   S('.[3]')  # repeating digits in brackets
   //   => 1/3
   it.todo("S('.[3]')  # repeating digits in brackets");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   S('3**2/10')  # general expressions
   //   => 9/10
   it.todo("S('3**2/10')  # general expressions");
@@ -442,10 +442,9 @@ describe("sympy/core/tests/test_numbers.py", () => {
   //   assert (a % 0.5).round(15) == 0.1
   //   => 0.1
   it.todo("test_mod:78");
-  // a function that did not come from the library
-  //   assert oo % oo is nan
-  //   => nan
-  it.todo("test_mod:82");
+  it("test_mod:82", () => {
+    expect(sympyStr(Mod(oo, oo))).toBe('nan');
+  });
   it("test_mod:83", () => {
     expect(sympyStr(Mod(zoo, oo))).toBe('nan');
   });
@@ -785,10 +784,12 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr([floor(mul(-3, pow(2, -1))), Mod(v1, v2)], 't')).toBe('(-2, 1)');
   });
   it("test_divmod:196", () => {
-    expect(sympyStr([simplify(nan), Mod(nan, rational(1))], 't')).toBe('(nan, nan)');
+    const v1 = Mod(nan, rational(1));
+    expect(sympyStr([v1, v1], 't')).toBe('(nan, nan)');
   });
   it("test_divmod:197", () => {
-    expect(sympyStr([simplify(nan), Mod(rational(1), nan)], 't')).toBe('(nan, nan)');
+    const v1 = Mod(rational(1), nan);
+    expect(sympyStr([v1, v1], 't')).toBe('(nan, nan)');
   });
   it("test_divmod:211", () => {
     const v1 = rational(4);
@@ -2709,12 +2710,6 @@ describe("sympy/core/tests/test_numbers.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Ge(S.NegativeInfinity, x))).toBe('-oo >= x');
   });
-  it("test_Infinity_inequations:923 (2)", () => {
-    expect(sympyStr(Lt(new Pow(E, rational(-3)), oo))).toBe('True');
-  });
-  it("test_Infinity_inequations:927 (2)", () => {
-    expect(sympyStr(Lt(new Pow(E, rational(-3)), oo))).toBe('True');
-  });
   it("test_NaN:975", () => {
     expect(sympyStr(!nan.equals(rational(1)))).toBe('True');
   });
@@ -2869,15 +2864,15 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_NaN:1004 (5)", () => {
     expect(sympyStr(nan.div(Float.fromPrec({ man: 1n, exp: 0n }, 53)))).toBe('nan');
   });
-  // printed with isinstance:Number
+  // the arguments do not type-check against the public API
   //   assert isinstance(S.NaN, Number) is True
   //   => True
   it.todo("test_special_numbers:1008");
-  // printed with isinstance:Number
+  // the arguments do not type-check against the public API
   //   assert isinstance(S.Infinity, Number) is True
   //   => True
   it.todo("test_special_numbers:1009");
-  // printed with isinstance:Number
+  // the arguments do not type-check against the public API
   //   assert isinstance(S.NegativeInfinity, Number) is True
   //   => True
   it.todo("test_special_numbers:1010");
@@ -2893,15 +2888,15 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_special_numbers:1015", () => {
     expect(sympyStr(zoo.isNumber)).toBe('True');
   });
-  // printed with isinstance:Rational
+  // the arguments do not type-check against the public API
   //   assert isinstance(S.NaN, Rational) is False
   //   => False
   it.todo("test_special_numbers:1017");
-  // printed with isinstance:Rational
+  // the arguments do not type-check against the public API
   //   assert isinstance(S.Infinity, Rational) is False
   //   => False
   it.todo("test_special_numbers:1018");
-  // printed with isinstance:Rational
+  // the arguments do not type-check against the public API
   //   assert isinstance(S.NegativeInfinity, Rational) is False
   //   => False
   it.todo("test_special_numbers:1019");
@@ -2992,9 +2987,10 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it("test_powers:1055", () => {
     expect(sympyStr(integerNthroot(2n, 10000000000n), 't')).toBe('(1, False)');
   });
-  it("test_powers:1058", () => {
-    expect(sympyStr(Mod(393135937202826098768754820325125177690942390451375347653412861679998227804192829493924379940930328758995185468019864415884754397788344926708550003998781725878314136186073125799219505207866792047510146874677836926049695887758571840492008985615514886956536562579163081382373712877791510317662192523338595892530706308642662495262080231722850855132705322420655n, rational(10000000000)))).toBe('5322420655');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert p % (10**10) == 5322420655
+  //   => 5322420655
+  it.todo("test_powers:1058");
   // a primitive result that no library call returned
   //   assert not r
   //   => False
@@ -3738,7 +3734,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
     expect(sympyStr(Lt(0, new Float(1e-15)))).toBe('True');
   });
   it("test_Integer_factors:1510", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(factorrat(Rational.of(1n), { useTrial: true, useRho: false, usePm1: false }))).toBe('{}');
   });
   it("test_Integer_factors:1511", () => {
     expect(sympyStr(factorrat(Rational.of(2n), { useTrial: true, useRho: false, usePm1: false }))).toBe('{2: 1}');
@@ -5766,7 +5762,7 @@ describe("sympy/core/tests/test_numbers.py", () => {
   it.fails("test_negation:2252", () => {
     expect(sympyStr(Float.fromPrec({ man: 0n, exp: 0n }, 53).neg())).not.toBe('0');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert -Float(0) is not S.Zero and -Float(0) == 0.0
   //   => 0.0
   it.todo("test_negation:2252 (2)");

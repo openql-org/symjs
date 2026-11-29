@@ -219,7 +219,7 @@ describe("sympy/series/tests/test_series.py", () => {
     const x = new Sym('x');
     expect(sympyStr(asLeadingTerm(derivative(fn('cos', [x], { evaluate: false }), [[x, 1]]), x, {}))).toBe('-x');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert Derivative(1, x).as_leading_term(x) == Derivative(1, x)
   //   => Derivative(1, x)
   it.todo("test_issue_11313:112");

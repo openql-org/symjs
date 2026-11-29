@@ -31,10 +31,11 @@ describe("doctests of sympy.vector.coordsysrect", () => {
 });
 
 describe("sympy/vector/tests/test_coordsysrect.py", () => {
-  it("test_func_args:27", () => {
-    expect(sympyStr(BaseScalar(0, CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) })))).toBe('A.x');
-  });
-  // a result object that did not come from the library
+  // the replay tests a library result that the generated test does not use
+  //   assert A.x.func(*A.x.args) == A.x
+  //   => A.x
+  it.todo("test_func_args:27");
+  // the replay tests a library result that the generated test does not use
   //   assert expr.func(*expr.args) == expr
   //   => 3*A.x + 4*A.y
   it.todo("test_func_args:29");
@@ -78,24 +79,18 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   it("test_coordinate_vars:85", () => {
     expect(sympyStr(BaseScalar(2, CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }), 'A_z', '\\mathbf{{z}_{A}}'))).toBe('A.z');
   });
-  // printed with class:BaseScalar
-  //   assert isinstance(A.x, BaseScalar) and \
-  //              isinstance(A.y, BaseScalar) and \
-  //              isinstance(A.z, BaseScalar)
-  //   => True
-  it.todo("test_coordinate_vars:87");
-  // printed with class:BaseScalar
-  //   assert isinstance(A.x, BaseScalar) and \
-  //              isinstance(A.y, BaseScalar) and \
-  //              isinstance(A.z, BaseScalar)
-  //   => True
-  it.todo("test_coordinate_vars:87 (2)");
-  // printed with class:BaseScalar
-  //   assert isinstance(A.x, BaseScalar) and \
-  //              isinstance(A.y, BaseScalar) and \
-  //              isinstance(A.z, BaseScalar)
-  //   => True
-  it.todo("test_coordinate_vars:87 (3)");
+  it("test_coordinate_vars:87", () => {
+    const v1 = CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).x;
+    expect(v1 instanceof BaseScalar).toBe(true);
+  });
+  it("test_coordinate_vars:87 (2)", () => {
+    const v1 = CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).y;
+    expect(v1 instanceof BaseScalar).toBe(true);
+  });
+  it("test_coordinate_vars:87 (3)", () => {
+    const v1 = CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).z;
+    expect(v1 instanceof BaseScalar).toBe(true);
+  });
   // a result object that did not come from the library
   //   assert A.x*A.y == A.y*A.x
   //   => A.x*A.y
@@ -213,7 +208,7 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   //   assert N.i.dot(A.j) == -sin(q1)
   //   => -sin(q1)
   it.todo("test_vector_with_orientation:211");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert N.i.dot(A.k) == 0
   //   => 0
   it.todo("test_vector_with_orientation:212");
@@ -225,7 +220,7 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   //   assert N.j.dot(A.j) == cos(q1)
   //   => cos(q1)
   it.todo("test_vector_with_orientation:214");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert N.j.dot(A.k) == 0
   //   => 0
   it.todo("test_vector_with_orientation:215");
@@ -237,9 +232,10 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   //   assert N.k.dot(A.j) == 0
   //   => 0
   it.todo("test_vector_with_orientation:217");
-  it("test_vector_with_orientation:218", () => {
-    expect(sympyStr(diff(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseScalars(), 0), 1))).toBe('1');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert N.k.dot(A.k) == 1
+  //   => 1
+  it.todo("test_vector_with_orientation:218");
   // a result object that did not come from the library
   //   assert N.i.dot(A.i + A.j) == -sin(q1) + cos(q1) == \
   //              (A.i + A.j).dot(N.i)
@@ -309,17 +305,18 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
   //   assert N.j.cross(A.k) == cos(q1)*A.i - sin(q1)*A.j
   //   => (cos(q1))*A.i + (-sin(q1))*A.j
   it.todo("test_vector_with_orientation:239");
-  it("test_vector_with_orientation:240", () => {
-    const q1 = new Sym('q1');
-    expect(sympyStr(at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], parent: CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }), rotationMatrix: Matrix.of([[fn('cos', [q1], { evaluate: false }), fn('sin', [q1], { evaluate: false }), rational(0)], [new Mul([rational(-1), fn('sin', [q1], { evaluate: false })]), fn('cos', [q1], { evaluate: false }), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)), location: Vector.zero }).baseVectors(), 1))).toBe('A.j');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert N.k.cross(A.i) == A.j
+  //   => A.j
+  it.todo("test_vector_with_orientation:240");
   // a result object that did not come from the library
   //   assert N.k.cross(A.j) == -A.i
   //   => (-1)*A.i
   it.todo("test_vector_with_orientation:241");
-  it("test_vector_with_orientation:242", () => {
-    expect(sympyStr(Vector.zero)).toBe('0');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert N.k.cross(A.k) == Vector.zero
+  //   => 0
+  it.todo("test_vector_with_orientation:242");
   // a result object that did not come from the library
   //   assert N.i.cross(A.i) == sin(q1)*A.k
   //   => (sin(q1))*A.k
@@ -377,10 +374,10 @@ describe("sympy/vector/tests/test_coordsysrect.py", () => {
     const [q1, q2, q3] = symbols('q1 q2 q3');
     expect(sympyStr(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).orientNew('G', [BodyOrienter(q1, q2, q3, '123')]))).toBe('G');
   });
-  // printed with class:VectorPoint
-  //   assert isinstance(A.origin, Point)
-  //   => True
-  it.todo("test_locatenew_point:279");
+  it("test_locatenew_point:279", () => {
+    const v1 = CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).origin;
+    expect(v1 instanceof VectorPoint).toBe(true);
+  });
   it("test_locatenew_point:282", () => {
     const [a, b, c] = symbols('a b c');
     expect(sympyStr(VectorPoint('C.origin', VectorAdd(VectorMul(a, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)), VectorMul(b, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)), VectorMul(c, at(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2))), VectorPoint('A.origin', Vector.zero)).positionWrt(CoordSys3D('A', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) })))).toBe('a*A.i + b*A.j + c*A.k');

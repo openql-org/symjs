@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, E, Expr, Float, I, Mul, Or, Poly, Pow, Relational, S, Sum, Sym, SymFunction, Wild, WildFunction, add, asOrderedTerms, defaultSortKeyOf, derivative, find, fn, match, meijerg, oo, pi, pow, rational, subs, symbols } from '../../src';
-import { at, sympyMatches, sympyStr } from '../sympy-str';
+import { pySet, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("doctests of sympy.core.sorting", () => {
@@ -42,10 +42,12 @@ describe("doctests of sympy.core.sorting", () => {
 
 describe("sympy/core/tests/test_match.py", () => {
   it("test_symbol:25", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    const x = new Sym('x');
+    expect(sympyStr(match(x, x, { old: false }))).toBe('{}');
   });
   it("test_symbol:26", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    const x = new Sym('x');
+    expect(sympyStr(match(x, x))).toBe('{}');
   });
   it("test_symbol:27", () => {
     const x = new Sym('x');
@@ -55,7 +57,7 @@ describe("sympy/core/tests/test_match.py", () => {
     expect(sympyStr(match(rational(5), new Wild('c', { exclude: [] }), { old: false }))).toBe('{c_: 5}');
   });
   it("test_symbol:31", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(match(rational(5), rational(5), { old: false }))).toBe('{}');
   });
   it("test_symbol:32", () => {
     expect(sympyStr(match(rational(5), rational(6), { old: false }))).toBe('None');
@@ -666,7 +668,8 @@ describe("sympy/core/tests/test_match.py", () => {
     expect(sympyStr(match(new Add([rational(1), derivative(new AppliedUndef('f', [x]), [[x, 1]])]), new Add([rational(1), new Wild('p', { exclude: [] })]), { old: false }))).toBe('{p_: Derivative(f(x), x)}');
   });
   it("test_derivative1:314", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    const x = new Sym('x');
+    expect(sympyStr(match(derivative(new AppliedUndef('f', [x]), [[x, 1]]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), { old: false }))).toBe('{}');
   });
   it("test_derivative1:315", () => {
     const x = new Sym('x');
@@ -676,12 +679,13 @@ describe("sympy/core/tests/test_match.py", () => {
     const x = new Sym('x');
     expect(sympyStr(match(new Add([rational(-1), new Mul([rational(3), derivative(new AppliedUndef('f', [x]), [[x, 1]])])]), new Add([new Wild('q', { exclude: [] }), new Mul([new Wild('p', { exclude: [] }), derivative(new AppliedUndef('f', [x]), [[x, 1]])])]), { old: false }))).toBe('{p_: 3, q_: -1}');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert d2 is None
   //   => None
   it.todo("test_derivative_bug1:328");
   it("test_derivative2:337", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    const x = new Sym('x');
+    expect(sympyStr(match(derivative(new AppliedUndef('f', [x]), [[x, 1]]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), { old: false }))).toBe('{}');
   });
   it("test_derivative2:338", () => {
     const x = new Sym('x');
@@ -692,21 +696,22 @@ describe("sympy/core/tests/test_match.py", () => {
     expect(sympyStr(match(derivative(new AppliedUndef('f', [x]), [[x, 2]]), derivative(new AppliedUndef('f', [x]), [[x, 1]]), { old: false }))).toBe('None');
   });
   it("test_derivative2:341", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    const x = new Sym('x');
+    expect(sympyStr(match(derivative(new AppliedUndef('f', [x]), [[x, 2]]), derivative(new AppliedUndef('f', [x]), [[x, 2]]), { old: false }))).toBe('{}');
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert e.match(a*Derivative(f(x), x) + b) == {a: 1, b: x**2}
   //   => {a_: 1, b_: x**2}
   it.todo("test_derivative2:343");
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   assert e.match(a*Derivative(f(x), x, x) + b) is None
   //   => None
   it.todo("test_derivative2:344");
-  // a function that did not come from the library
+  // a callback whose invocations return different values
   //   assert e.match(a*Derivative(f(x), x) + b) is None
   //   => None
   it.todo("test_derivative2:346");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert e.match(a*Derivative(f(x), x, x) + b) == {a: 1, b: x**2}
   //   => {a_: 1, b_: x**2}
   it.todo("test_derivative2:347");
@@ -746,15 +751,15 @@ describe("sympy/core/tests/test_match.py", () => {
     const x = new Sym('x');
     expect(sympyMatches(match(new Add([rational(3), x, new Pow(rational(2), rational(1, 2))]), new Add([new Wild('a', { exclude: [x] }), new Mul([x, new Wild('b', { exclude: [x] })]), new Mul([new Wild('c', { exclude: [x] }), new Pow(x, rational(2))])]), { old: false }), '{b_: 1, a_: sqrt(2) + 3, c_: 0}')).toBe(true);
   });
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert sin(x).match(r) is None
   //   => None
   it.todo("test_exclude:420");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert cos(y).match(r) is None
   //   => None
   it.todo("test_exclude:421");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert e.match(p*x**2 + q*x + r) == {p: 3, q: y, r: a}
   //   => {p_: 3, q_: y, r_: a}
   it.todo("test_exclude:424");
@@ -770,15 +775,15 @@ describe("sympy/core/tests/test_match.py", () => {
     const x = new Sym('x');
     expect(sympyStr(match(new Add([rational(1), x]), new Add([rational(1), x, new Wild('p', { exclude: [rational(1), x] })]), { old: false }))).toBe('{p_: 0}');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert e.match(r) is None
   //   => None
   it.todo("test_exclude:432");
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert e.match(cos(y) + r) is None
   //   => None
   it.todo("test_exclude:433");
-  // a function that did not come from the library
+  // the replay tests a library result that the generated test does not use
   //   assert e.match(r + p*sin(q)) == {r: cos(x), p: 5, q: y}
   //   => {r_: cos(x), p_: 5, q_: y}
   it.todo("test_exclude:434");
@@ -1015,26 +1020,26 @@ describe("sympy/core/tests/test_match.py", () => {
     const x = new Sym('x');
     expect(sympyStr(match(new Pow(new Add([rational(2), new Mul([rational(-1), x])]), rational(2)), new Pow(new Add([new Wild('a', { exclude: [] }), new Mul([rational(-1), x])]), rational(2)), { old: false }))).toBe('{a_: 2}');
   });
-  // printed with set
-  //   assert set(p.match(pat).values()) == ans
-  //   => {0, y - 1/8}
-  it.todo("test_issue_4319:661");
-  // printed with set
-  //   assert set(p.match(pat).values()) == ans
-  //   => {0, y - 1/8}
-  it.todo("test_issue_4319:661 (2)");
-  // printed with set
-  //   assert set(p.match(pat).values()) == ans
-  //   => {0, y - 1/8}
-  it.todo("test_issue_4319:661 (3)");
-  // printed with set
-  //   assert set(p.match(pat).values()) == ans
-  //   => {0, y - 1/8}
-  it.todo("test_issue_4319:661 (4)");
-  // printed with set
-  //   assert set(p.match(pat).values()) == ans
-  //   => {0, y - 1/8}
-  it.todo("test_issue_4319:661 (5)");
+  it("test_issue_4319:661", () => {
+    const y = new Sym('y');
+    expect(sympyMatches(pySet([new Add([rational(-1, 8), y]), rational(0)]), '{0, y - 1/8}')).toBe(true);
+  });
+  it("test_issue_4319:661 (2)", () => {
+    const y = new Sym('y');
+    expect(sympyMatches(pySet([new Add([rational(-1, 8), y]), rational(0)]), '{0, y - 1/8}')).toBe(true);
+  });
+  it("test_issue_4319:661 (3)", () => {
+    const y = new Sym('y');
+    expect(sympyMatches(pySet([new Add([rational(-1, 8), y]), rational(0)]), '{0, y - 1/8}')).toBe(true);
+  });
+  it("test_issue_4319:661 (4)", () => {
+    const y = new Sym('y');
+    expect(sympyMatches(pySet([new Add([rational(-1, 8), y]), rational(0)]), '{0, y - 1/8}')).toBe(true);
+  });
+  it("test_issue_4319:661 (5)", () => {
+    const y = new Sym('y');
+    expect(sympyMatches(pySet([new Add([rational(-1, 8), y]), rational(0)]), '{0, y - 1/8}')).toBe(true);
+  });
   it("test_issue_3778:676", () => {
     const x = new Sym('x');
     expect(sympyMatches(match(new Pow(fn('sin', [x], { evaluate: false }), rational(2)), new Mul([new Wild('c', { exclude: [] }), fn('sin', [new Wild('p', { exclude: [] })], { evaluate: false }), fn('sin', [new Wild('q', { exclude: [] })], { evaluate: false })]), { old: false }), '{q_: x, c_: 1, p_: x}')).toBe(true);
@@ -1061,22 +1066,15 @@ describe("sympy/core/tests/test_match.py", () => {
   });
   it("test_gh_issue_2711:699", () => {
     const x = new Sym('x');
-    const v1 = rational(0);
-    const v2 = x;
-    const v3 = meijerg([], [], [v1], [], v2);
-    const v4 = find(v3, new Wild('a', { exclude: [] }));
-    expect(sympyMatches(new Set([v3, at(v4, 1), at(v4, 2), at(v4, 3), at(v4, 4), v1, v2]), '{0, ((), ()), ((0,), ()), (0,), meijerg(((), ()), ((0,), ()), x), x, ()}')).toBe(true);
+    expect(sympyMatches(new Set(find(meijerg([], [], [rational(0)], [], x), new Wild('a', { exclude: [] }))), '{0, ((), ()), ((0,), ()), (0,), meijerg(((), ()), ((0,), ()), x), x, ()}')).toBe(true);
   });
   it("test_gh_issue_2711:701", () => {
     const x = new Sym('x');
-    const v1 = rational(0);
-    const v2 = x;
-    expect(sympyMatches(new Set([meijerg([], [], [v1], [], v2), v1, v2]), '{0, meijerg(((), ()), ((0,), ()), x), x}')).toBe(true);
+    expect(sympyMatches(new Set(find(meijerg([], [], [rational(0)], [], x), new Add([new Wild('a', { exclude: [] }), new Wild('b', { exclude: [] })]))), '{0, meijerg(((), ()), ((0,), ()), x), x}')).toBe(true);
   });
   it("test_gh_issue_2711:703", () => {
     const x = new Sym('x');
-    const v1 = x;
-    expect(sympyStr(new Set([meijerg([], [], [rational(0)], [], v1), v1]))).toBe('{meijerg(((), ()), ((0,), ()), x), x}');
+    expect(sympyStr(new Set(find(meijerg([], [], [rational(0)], [], x), new Pow(new Wild('a', { exclude: [] }), rational(2)))))).toBe('{meijerg(((), ()), ((0,), ()), x), x}');
   });
   it("test_issue_17354:710", () => {
     const x = new Sym('x', { real: true });

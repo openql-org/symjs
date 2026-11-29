@@ -266,7 +266,8 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
     expect(pyLen(new MutableDenseNDimArray(x))).toBe(1);
   });
   it("test_ndim_array_initiation:85", () => {
-    expect(sympyMatches([], '()')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(MutableDenseNDimArray([x], []).shape, '()')).toBe(true);
   });
   it("test_ndim_array_initiation:86", () => {
     const x = new Sym('x');
@@ -285,7 +286,8 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
     expect(pyLen(new MutableSparseNDimArray(x))).toBe(1);
   });
   it("test_ndim_array_initiation:85 (2)", () => {
-    expect(sympyMatches([], '()')).toBe(true);
+    const x = new Sym('x');
+    expect(sympyMatches(MutableSparseNDimArray([x], []).shape, '()')).toBe(true);
   });
   it("test_ndim_array_initiation:86 (2)", () => {
     const x = new Sym('x');
@@ -590,7 +592,7 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
   it("test_ndim_array_converting:209", () => {
     expect(sympyStr(MutableDenseNDimArray([rational(1), rational(2), rational(3), rational(4)], [2, 2]).tolist())).toBe('[[1, 2], [3, 4]]');
   });
-  // printed with class:MutableDenseMatrix
+  // the generated test does not reproduce the replay
   //   assert (isinstance(matrix, Matrix))
   //   => True
   it.todo("test_ndim_array_converting:212");
@@ -621,10 +623,10 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
   it("test_ndim_array_converting:225", () => {
     expect(sympyStr(MutableSparseNDimArray([rational(1), rational(2), rational(3), rational(4)], [2, 2]).tolist())).toBe('[[1, 2], [3, 4]]');
   });
-  // printed with class:MutableSparseMatrix
-  //   assert(isinstance(matrix, SparseMatrix))
-  //   => True
-  it.todo("test_ndim_array_converting:228");
+  it.fails("test_ndim_array_converting:228", () => {
+    const v1 = MutableSparseNDimArray([rational(1), rational(2), rational(3), rational(4)], [2, 2]).tomatrix();
+    expect(v1 instanceof MutableSparseMatrix).toBe(true);
+  });
   it("test_ndim_array_converting:231", () => {
     expect(sympyStr(MutableSparseNDimArray([rational(1), rational(2), rational(3), rational(4)], [2, 2]).get(0, 0))).toBe('1');
   });
@@ -649,17 +651,17 @@ describe("sympy/tensor/array/tests/test_mutable_ndim_array.py", () => {
   it("test_ndim_array_converting:236", () => {
     expect(sympyStr(new MutableSparseNDimArray(new MutableSparseMatrix(2, 2, [[rational(1), rational(2)], [rational(3), rational(4)]])))).toBe('[[1, 2], [3, 4]]');
   });
-  // printed with class:MutableDenseNDimArray
-  //   assert (isinstance(arr_ndim_array, MutableDenseNDimArray))
-  //   => True
-  it.todo("test_converting_functions:245");
+  it("test_converting_functions:245", () => {
+    const v1 = new MutableDenseNDimArray([1, 2, 3, 4], [2, 2]);
+    expect(v1 instanceof MutableDenseNDimArray).toBe(true);
+  });
   it("test_converting_functions:246", () => {
     expect(sympyStr(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).toArray())).toBe('[[1, 2], [3, 4]]');
   });
-  // printed with class:MutableDenseNDimArray
-  //   assert (isinstance(arr_ndim_array, MutableDenseNDimArray))
-  //   => True
-  it.todo("test_converting_functions:250");
+  it("test_converting_functions:250", () => {
+    const v1 = new MutableDenseNDimArray(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])));
+    expect(v1 instanceof MutableDenseNDimArray).toBe(true);
+  });
   it("test_converting_functions:251", () => {
     expect(sympyStr(MutableDenseMatrix.from(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]])).toArray())).toBe('[[1, 2], [3, 4]]');
   });
@@ -992,40 +994,40 @@ describe("sympy/tensor/array/tests/test_ndim_array.py", () => {
     // @ts-expect-error -- the public types reject the call as well
     expect(() => asInstance(Array([rational(1), rational(2), rational(3), rational(4)], [2, 2]), ImmutableDenseNDimArray).sub(asInstance(Matrix.of([[rational(1), rational(2)], [rational(3), rational(4)]]), Matrix))).toThrow(TypeError);
   });
-  // printed with class:ImmutableDenseNDimArray
-  //   assert isinstance(A, array_type)
-  //   => True
-  it.todo("test_issue_17851:64");
+  it("test_issue_17851:64", () => {
+    const v1 = new Array([]);
+    expect(v1 instanceof ImmutableDenseNDimArray).toBe(true);
+  });
   it("test_issue_17851:65", () => {
     expect(sympyMatches(Array([], [0]).shape, '(0,)')).toBe(true);
   });
   it("test_issue_17851:66", () => {
     expect(sympyStr(pyItems(new Array([])))).toBe('[]');
   });
-  // printed with class:ImmutableSparseNDimArray
-  //   assert isinstance(A, array_type)
-  //   => True
-  it.todo("test_issue_17851:64 (2)");
+  it("test_issue_17851:64 (2)", () => {
+    const v1 = new ImmutableSparseNDimArray([]);
+    expect(v1 instanceof ImmutableSparseNDimArray).toBe(true);
+  });
   it("test_issue_17851:65 (2)", () => {
     expect(sympyMatches(ImmutableSparseNDimArray([], [0]).shape, '(0,)')).toBe(true);
   });
   it("test_issue_17851:66 (2)", () => {
     expect(sympyStr(pyItems(new ImmutableSparseNDimArray([])))).toBe('[]');
   });
-  // printed with class:MutableDenseNDimArray
-  //   assert isinstance(A, array_type)
-  //   => True
-  it.todo("test_issue_17851:64 (3)");
+  it("test_issue_17851:64 (3)", () => {
+    const v1 = new MutableDenseNDimArray([]);
+    expect(v1 instanceof MutableDenseNDimArray).toBe(true);
+  });
   it("test_issue_17851:65 (3)", () => {
     expect(sympyMatches(MutableDenseNDimArray([], [0]).shape, '(0,)')).toBe(true);
   });
   it("test_issue_17851:66 (3)", () => {
     expect(sympyStr(pyItems(new MutableDenseNDimArray([])))).toBe('[]');
   });
-  // printed with class:MutableSparseNDimArray
-  //   assert isinstance(A, array_type)
-  //   => True
-  it.todo("test_issue_17851:64 (4)");
+  it("test_issue_17851:64 (4)", () => {
+    const v1 = new MutableSparseNDimArray([]);
+    expect(v1 instanceof MutableSparseNDimArray).toBe(true);
+  });
   it("test_issue_17851:65 (4)", () => {
     expect(sympyMatches(MutableSparseNDimArray([], [0]).shape, '(0,)')).toBe(true);
   });

@@ -691,54 +691,6 @@ describe("sympy/calculus/tests/test_util.py", () => {
   //   raises(NotImplementedError, lambda: periodicity(sin(m[0, 0]), m[0, 0]))
   //   => None
   it.todo("test_periodicity:254");
-  it("test_periodicity:199 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(new Pow(E, fn('sin', [x], { evaluate: false })), x))).toBe('2*pi');
-  });
-  it("test_periodicity:201 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(new Mul([new Pow(E, new Add([new Mul([rational(-1), fn('csc', [new Mul([rational(2), x])], { evaluate: false })]), fn('tan', [x], { evaluate: false })])), fn('sin', [new Mul([rational(2), x])], { evaluate: false })]), x))).toBe('pi');
-  });
-  it("test_periodicity:216 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(new Pow(E, x), x))).toBe('None');
-  });
-  it("test_periodicity:217 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(new Pow(E, new Mul([I, x])), x))).toBe('2*pi');
-  });
-  it("test_periodicity:218 (2)", () => {
-    const a = new Sym('a', { real: true });
-    expect(sympyStr(periodicity(new Pow(E, new Mul([I, a])), a))).toBe('2*pi');
-  });
-  it("test_periodicity:219 (2)", () => {
-    const a = new Sym('a', { real: true });
-    expect(sympyStr(periodicity(new Pow(E, a), a))).toBe('None');
-  });
-  it("test_periodicity:222 (2)", () => {
-    const a = new Sym('a', { real: true });
-    expect(sympyStr(periodicity(new Pow(E, fn('sin', [a], { evaluate: false })), a))).toBe('2*pi');
-  });
-  it("test_periodicity:223 (2)", () => {
-    const a = new Sym('a', { real: true });
-    expect(sympyStr(periodicity(new Pow(E, new Mul([rational(2), I, a])), a))).toBe('pi');
-  });
-  it("test_periodicity:224 (2)", () => {
-    const a = new Sym('a', { real: true });
-    expect(sympyStr(periodicity(new Pow(E, new Add([a, new Mul([I, fn('sin', [a], { evaluate: false })])])), a))).toBe('None');
-  });
-  it("test_periodicity:225 (2)", () => {
-    const a = new Sym('a', { real: true });
-    expect(sympyStr(periodicity(new Pow(E, new Add([fn('cos', [new Mul([rational(1, 2), a])], { evaluate: false }), fn('sin', [a], { evaluate: false })])), a))).toBe('4*pi');
-  });
-  it("test_periodicity:227 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(new Pow(new Pow(E, x), fn('sin', [x], { evaluate: false })), x))).toBe('None');
-  });
-  it("test_periodicity:243 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(Mod(new Pow(E, x), rational(3)), x))).toBe('None');
-  });
   it("test_periodicity_check:258", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(fn('tan', [x], { evaluate: false }), x, { check: true }))).toBe('pi');
@@ -878,7 +830,7 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(maximum(fn('sin', [x], { evaluate: false }), x, interval(rational(0), rational(1), false, false)))).toBe('sin(1)');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert maximum(tan(x), x) is oo
   //   => oo
   it.todo("test_maximum:320");
@@ -975,7 +927,7 @@ describe("sympy/calculus/tests/test_util.py", () => {
     const x = new Sym('x');
     expect(sympyStr(minimum(fn('sin', [x], { evaluate: false }), x, interval(rational(1), rational(4), false, false)))).toBe('sin(4)');
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert minimum(tan(x), x) is -oo
   //   => -oo
   it.todo("test_minimum:352");
@@ -1059,10 +1011,6 @@ describe("sympy/calculus/tests/test_util.py", () => {
     expect(sympyStr(functionRange(fn('abs', [a], { evaluate: false }), a, Reals))).toBe('Interval(0, oo)');
   });
   it("test_issue_18747:388", () => {
-    const x = new Sym('x');
-    expect(sympyStr(periodicity(new Pow(E, new Mul([pi, I, new Add([rational(1, 4), new Mul([rational(1, 4), x])])])), x))).toBe('8');
-  });
-  it("test_issue_18747:388 (2)", () => {
     const x = new Sym('x');
     expect(sympyStr(periodicity(new Pow(E, new Mul([pi, I, new Add([rational(1, 4), new Mul([rational(1, 4), x])])])), x))).toBe('8');
   });

@@ -60,10 +60,10 @@ describe("doctests of sympy.assumptions.assume", () => {
     v1.add(v3);
     expect(sympyStr(v1.add(v3))).toBe('None');
   });
-  it("ask(Q.real(x))", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.real(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   ask(Q.real(x))
+  //   => True
+  it.todo("ask(Q.real(x))");
   it("global_assumptions.remove(Q.real(x))", () => {
     const x = new Sym('x');
     expect(sympyStr(assuming([Q.real(x)], () => null))).toBe('None');
@@ -596,24 +596,24 @@ describe("sympy/assumptions/tests/test_assumptions_2.py", () => {
   //           {Q.positive, Q.integer}) == "{Q.integer, Q.positive}"
   //   => {Q.integer, Q.positive}
   it.todo("test_pretty:19");
-  it("test_global:26", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Relational(x, rational(0), '>', { evaluate: false })], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert (x > 0) in global_assumptions
+  //   => True
+  it.todo("test_global:26");
   it("test_global:28", () => {
     const x = new Sym('x');
     const v1 = new AssumptionsContext();
     v1.add();
     expect(sympyStr(v1.has(Relational(x, rational(0), '>', { evaluate: false })))).toBe('False');
   });
-  it("test_global:31", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(assuming([Relational(x, rational(0), '>', { evaluate: false }), Relational(y, rational(0), '>', { evaluate: false })], () => true))).toBe('True');
-  });
-  it("test_global:32", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(assuming([Relational(x, rational(0), '>', { evaluate: false }), Relational(y, rational(0), '>', { evaluate: false })], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert (x > 0) in global_assumptions
+  //   => True
+  it.todo("test_global:31");
+  // the replay tests a library result that the generated test does not use
+  //   assert (y > 0) in global_assumptions
+  //   => True
+  it.todo("test_global:32");
   it("test_global:34", () => {
     const x = new Sym('x');
     const v1 = new AssumptionsContext();
@@ -629,10 +629,10 @@ describe("sympy/assumptions/tests/test_assumptions_2.py", () => {
 });
 
 describe("sympy/assumptions/tests/test_context.py", () => {
-  it("test_assuming:7", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.integer(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x))
+  //   => True
+  it.todo("test_assuming:7");
   it("test_assuming:8", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.integer(x), true))).toBe('None');
@@ -645,26 +645,26 @@ describe("sympy/assumptions/tests/test_context.py", () => {
     const y = new Sym('y');
     expect(sympyStr(ask(Q.integer(y), true))).toBe('None');
   });
-  it("test_assuming_nested:14", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.integer(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x))
+  //   => True
+  it.todo("test_assuming_nested:14");
   it("test_assuming_nested:15", () => {
     const x = new Sym('x');
     expect(sympyStr(assuming([Q.integer(x)], () => null))).toBe('None');
   });
-  it("test_assuming_nested:17", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(assuming([Q.integer(x), Q.integer(y)], () => true))).toBe('True');
-  });
-  it("test_assuming_nested:18", () => {
-    const [x, y] = symbols('x y');
-    expect(sympyStr(assuming([Q.integer(x), Q.integer(y)], () => true))).toBe('True');
-  });
-  it("test_assuming_nested:19", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.integer(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x))
+  //   => True
+  it.todo("test_assuming_nested:17");
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(y))
+  //   => True
+  it.todo("test_assuming_nested:18");
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x))
+  //   => True
+  it.todo("test_assuming_nested:19");
   it("test_assuming_nested:20", () => {
     const x = new Sym('x');
     expect(sympyStr(assuming([Q.integer(x)], () => null))).toBe('None');
@@ -681,18 +681,18 @@ describe("sympy/assumptions/tests/test_context.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.integer(x), true))).toBe('None');
   });
-  it("test_remove_safe:35", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.integer(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x))
+  //   => True
+  it.todo("test_remove_safe:35");
   it("test_remove_safe:37", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.integer(x), true))).toBe('None');
   });
-  it("test_remove_safe:38", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.integer(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x))
+  //   => True
+  it.todo("test_remove_safe:38");
 });
 
 describe("sympy/assumptions/tests/test_matrices.py", () => {
@@ -4135,14 +4135,6 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.complex(fn('im', [x], { evaluate: false })), true))).toBe('True');
   });
-  it("test_complex:1262 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.complex(new Pow(E, x)), true))).toBe('True');
-  });
-  it("test_complex:1263 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.complex(new Pow(E, x)), true))).toBe('True');
-  });
   it("test_even_query:1272", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.even(x), true))).toBe('None');
@@ -4747,17 +4739,6 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ask(Q.rational(new Pow(x, y)), And(Q.complex(x), Q.integer(y), not(Q.algebraic(x)))))).toBe('None');
   });
-  it("test_rational:1414 (7)", () => {
-    expect(sympyStr(ask(Q.rational(new Pow(E, rational(7))), true))).toBe('False');
-  });
-  it("test_rational:1417 (7)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.rational(new Pow(E, x)), Q.rational(x)))).toBe('None');
-  });
-  it("test_rational:1418 (7)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.rational(new Pow(E, x)), And(Q.nonzero(x), Q.rational(x))))).toBe('False');
-  });
   it("test_hermitian:1449", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.hermitian(x), true))).toBe('None');
@@ -5299,22 +5280,6 @@ describe("sympy/assumptions/tests/test_query.py", () => {
   it("test_imaginary:1630", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.imaginary(new Pow(x, rational(1, 4))), And(Q.negative(x), Q.real(x))))).toBe('False');
-  });
-  it("test_imaginary:1615 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.imaginary(fn('log', [new Pow(E, x)], { evaluate: false })), Q.complex(x)))).toBe('None');
-  });
-  it("test_imaginary:1616 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.imaginary(fn('log', [new Pow(E, x)], { evaluate: false })), Q.imaginary(x)))).toBe('None');
-  });
-  it("test_imaginary:1620 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.imaginary(new Pow(new Pow(E, x), x)), Q.imaginary(x)))).toBe('False');
-  });
-  it("test_imaginary:1625 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.imaginary(new Pow(new Pow(E, new Mul([rational(3), pi, I, x])), x)), Q.integer(x)))).toBe('False');
   });
   it("test_integer:1634", () => {
     const x = new Sym('x');
@@ -6197,34 +6162,6 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.positive(fn('abs', [x], { evaluate: false })), Q.positive(x)))).toBe('True');
   });
-  it("test_positive:1930 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.positive(new Pow(E, x)), Q.real(x)))).toBe('True');
-  });
-  it("test_positive:1931 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(not(Q.negative(new Pow(E, x))), Q.real(x)))).toBe('True');
-  });
-  it("test_positive:1932 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.positive(new Add([x, new Pow(E, x)])), Q.real(x)))).toBe('None');
-  });
-  it("test_positive:1933 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.positive(new Pow(E, x)), Q.imaginary(x)))).toBe('None');
-  });
-  it("test_positive:1936 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.positive(new Pow(E, new Mul([pi, I, x]))), Q.even(x)))).toBe('True');
-  });
-  it("test_positive:1937 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.positive(new Pow(E, new Mul([pi, I, x]))), Q.odd(x)))).toBe('False');
-  });
-  it("test_positive:1938 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.positive(new Pow(E, new Mul([pi, I, x]))), Q.real(x)))).toBe('None');
-  });
   it("test_nonpositive:1956", () => {
     expect(sympyStr(ask(Q.nonpositive(rational(-1)), true))).toBe('True');
   });
@@ -6535,34 +6472,6 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.real(fn('im', [x], { evaluate: false })), true))).toBe('True');
   });
-  it("test_real_functions:2041 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(new Pow(E, x)), true))).toBe('None');
-  });
-  it("test_real_functions:2042 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(new Pow(E, x)), Q.real(x)))).toBe('True');
-  });
-  it("test_real_functions:2043 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(new Add([x, new Pow(E, x)])), Q.real(x)))).toBe('True');
-  });
-  it("test_real_functions:2054 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(fn('log', [new Pow(E, x)], { evaluate: false })), Q.imaginary(x)))).toBe('None');
-  });
-  it("test_real_functions:2055 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(fn('log', [new Pow(E, x)], { evaluate: false })), Q.complex(x)))).toBe('None');
-  });
-  it("test_real_functions:2058 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(new Pow(new Pow(E, x), x)), Q.imaginary(x)))).toBe('True');
-  });
-  it("test_real_functions:2059 (2)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.real(new Pow(new Pow(E, x), x)), Q.complex(x)))).toBe('None');
-  });
   it("test_matrix:2069", () => {
     expect(sympyStr(ask(Q.hermitian(sympifyMatrix(Matrix.of([[rational(2), new Add([rational(2), I]), rational(4)], [new Add([rational(2), new Mul([rational(-1), I])]), rational(3), I], [rational(4), new Mul([rational(-1), I]), rational(1)]]))), true))).toBe('True');
   });
@@ -6831,25 +6740,14 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const [x, y] = symbols('x y');
     expect(sympyStr(ask(Q.algebraic(new Pow(x, y)), And(Q.algebraic(x), Q.rational(y))))).toBe('True');
   });
-  it("test_algebraic:2109 (7)", () => {
-    expect(sympyStr(ask(Q.algebraic(new Pow(E, rational(7))), true))).toBe('False');
-  });
-  it("test_algebraic:2112 (7)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.algebraic(new Pow(E, x)), Q.algebraic(x)))).toBe('None');
-  });
-  it("test_algebraic:2113 (7)", () => {
-    const x = new Sym('x');
-    expect(sympyStr(ask(Q.algebraic(new Pow(E, x)), And(Q.algebraic(x), Q.nonzero(x))))).toBe('False');
-  });
   it("test_global:2146", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.integer(x), true))).toBe('None');
   });
-  it("test_global:2148", () => {
-    const x = new Sym('x');
-    expect(sympyStr(assuming([Q.integer(x)], () => true))).toBe('True');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert ask(Q.integer(x)) is True
+  //   => True
+  it.todo("test_global:2148");
   it("test_global:2150", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.integer(x), true))).toBe('None');
@@ -6858,7 +6756,7 @@ describe("sympy/assumptions/tests/test_query.py", () => {
     const x = new Sym('x');
     expect(sympyStr(ask(Q.integer(x), true))).toBe('None');
   });
-  // the arguments do not type-check against the public API
+  // the replay tests a library result that the generated test does not use
   //   assert ask(Q.integer(x), context=local_context) is True
   //   => True
   it.todo("test_custom_context:2158");

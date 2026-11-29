@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, FreeModule, ModuleElement, ModuleHomomorphism, Mul, PolynomialRingBase, Pow, QQ, QuotientModule, QuotientRing, SubModule, Sym, buildProductOrder, homomorphism, identityHom, inclusionHom, mul, pow, pprintUseUnicode, quotientHom, rational, symbols } from '../../../src';
-import { asInstance, pyStr, sympyStr } from '../../sympy-str';
+import { asInstance, pyEquals, pyStr, sympyStr } from '../../sympy-str';
 
 describe("doctests of sympy.polys.agca.homomorphisms", () => {
   it("homomorphism(F, F, [[1, 0], [x, 0]]).image() == F.submodule([1, 0])", () => {
@@ -161,11 +161,11 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
   });
   it("test_operations:30", () => {
     const x = new Sym('x');
-    expect(sympyStr(identityHom(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2)))).not.toBe('Matrix([                       \n[0, 1], : QQ[x]**2 -> QQ[x]**2\n[0, x]])                       ');
+    expect(pyEquals(identityHom(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2)), homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(0), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2).convert([rational(1), x])]))).toBe(false);
   });
   it("test_operations:31", () => {
     const x = new Sym('x');
-    expect(sympyStr(identityHom(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2)))).not.toBe('Matrix([                       \n[1, 0],                       \n[0, 1], : QQ[x]**2 -> QQ[x]**3\n[0, 0]])                       ');
+    expect(pyEquals(identityHom(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2)), homomorphism(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), [new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), rational(0), rational(0)]), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(0), rational(1), rational(0)])]))).toBe(false);
   });
   it("test_operations:32", () => {
     const x = new Sym('x');
@@ -308,14 +308,16 @@ describe("sympy/polys/agca/tests/test_homomorphisms.py", () => {
     const x = new Sym('x');
     expect(sympyStr(quotientHom(new SubModule([new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).convert([rational(1), rational(0), rational(0)])], new QuotientModule(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), new SubModule([new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).convert([rational(1), rational(1), rational(1)])], new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3).ambient, false)).ambient, false)))).toBe('Matrix([                                                                               \n[1, 0, 0],                                                                               \n[0, 1, 0], : <[1, 0, 0], [1, 1, 1]> -> <[1, 0, 0] + <[1, 1, 1]>, [1, 1, 1] + <[1, 1, 1]>>\n[0, 0, 1]])                                                                               ');
   });
-  // a function that did not come from the library
-  //   raises(TypeError, lambda: homomorphism(dummy(), G, matrix))
-  //   => None
-  it.todo("test_creation:90");
-  // a function that did not come from the library
-  //   raises(TypeError, lambda: homomorphism(F, dummy(), matrix))
-  //   => None
-  it.todo("test_creation:91");
+  it("test_creation:90", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => homomorphism({ container: { convert: (_p0) => undefined }, submodule: () => undefined }, asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), FreeModule), [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
+  });
+  it.fails("test_creation:91", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => homomorphism(asInstance(new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(3), FreeModule), { container: { convert: (_p0) => undefined }, submodule: () => undefined }, [[1, 0], [0, 1], [-1, -1]])).toThrow(TypeError);
+  });
   it("test_creation:92", () => {
     const [x, y] = symbols('x y');
     expect(() => homomorphism(new PolynomialRingBase(QQ, [x, y], 'grevlex').freeModule(3), new PolynomialRingBase(QQ, [x], 'grevlex').freeModule(2), [[1, 0], [0, 1], [-1, -1]])).toThrow(RangeError);

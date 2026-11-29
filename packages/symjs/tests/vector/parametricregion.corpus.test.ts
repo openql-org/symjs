@@ -32,7 +32,7 @@ describe("doctests of sympy.vector.parametricregion", () => {
     const [r, theta] = symbols('r theta');
     expect(sympyMatches(ParametricRegion([mul(r, fn('cos', [theta], { evaluate: false })), mul(r, fn('sin', [theta], { evaluate: false }))], r, [theta, rational(0), pi]).definition, '(r*cos(theta), r*sin(theta))')).toBe(true);
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   circle.limits
   //   => {theta: (0, pi)}
   it.todo("circle.limits");
@@ -63,7 +63,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
     expect(sympyMatches(ParametricRegion([rational(3), rational(4)]).definition, '(3, 4)')).toBe(true);
   });
   it("test_ParametricRegion:16", () => {
-    expect(sympyMatches([], '()')).toBe(true);
+    expect(sympyMatches(ParametricRegion([rational(3), rational(4)]).parameters, '()')).toBe(true);
   });
   it("test_ParametricRegion:17", () => {
     expect(sympyStr(new Map())).toBe('{}');
@@ -91,7 +91,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
     const [x, t] = symbols('x t');
     expect(sympyMatches(ParametricRegion([x, t, t], x, [t, rational(1), rational(2)]).parameters, '(x, t)')).toBe(true);
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert line_yz.limits == {t: (1, 2)}
   //   => {t: (1, 2)}
   it.todo("test_ParametricRegion:30");
@@ -107,7 +107,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
     const [a, b] = symbols('a b');
     expect(sympyMatches(ParametricRegion([new Mul([rational(9), a]), new Mul([rational(-16), b])], [a, rational(0), rational(2)], [b, rational(-1), rational(5)]).parameters, '(a, b)')).toBe(true);
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert p1.limits == {a: (0, 2), b: (-1, 5)}
   //   => {a: (0, 2), b: (-1, 5)}
   it.todo("test_ParametricRegion:36");
@@ -142,7 +142,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
     const [r, theta] = symbols('r theta');
     expect(sympyMatches(ParametricRegion([new Mul([r, fn('cos', [theta], { evaluate: false })]), new Mul([r, fn('sin', [theta], { evaluate: false })])], [r, rational(-2), rational(2)], [theta, rational(0), pi]).parameters, '(r, theta)')).toBe(true);
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert halfdisc.limits == {r: (-2, 2), theta: (0, pi)}
   //   => {r: (-2, 2), theta: (0, pi)}
   it.todo("test_ParametricRegion:51");
@@ -154,7 +154,7 @@ describe("sympy/vector/tests/test_parametricregion.py", () => {
     const [a, t, b] = symbols('a t b');
     expect(sympyMatches(ParametricRegion([new Mul([a, fn('cos', [t], { evaluate: false })]), new Mul([b, fn('sin', [t], { evaluate: false })])], [t, rational(0), rational(8)]).parameters, '(t,)')).toBe(true);
   });
-  // a function that did not come from the library
+  // the arguments do not type-check against the public API
   //   assert ellipse.limits == {t: (0, 8)}
   //   => {t: (0, 8)}
   it.todo("test_ParametricRegion:56");

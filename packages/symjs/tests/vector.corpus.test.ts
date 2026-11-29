@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, BaseDyadic, CoordSys3D, Cross, Del, Dyadic, DyadicAdd, DyadicMul, Matrix, Mul, Pow, PrettyTuple, S, Sym, UnevaluatedExpr, Vector, VectorAdd, VectorMul, VectorPoint, curl, derivative, directionalDerivative, divergence, doit, fn, gradient, integral, isConservative, isSolenoidal, laplacian, latex, pi, pprintUseUnicode, pretty, rational, rebuild, scalarPotential, scalarPotentialDifference, simplify, sstr, symbols } from '../src';
-import { at, pyStr, sympyStr, text } from './sympy-str';
+import { at, sympyStr, text } from './sympy-str';
 
 describe("sympy/vector/tests/test_field_functions.py", () => {
   it("test_del_operator:26", () => {
@@ -442,56 +442,30 @@ describe("sympy/vector/tests/test_field_functions.py", () => {
 });
 
 describe("sympy/vector/tests/test_printing.py", () => {
-  it("test_str_printing:92", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(Vector.zero)).toBe('0');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:93", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0))).toBe('N.i');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:94", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(VectorMul(rational(-1), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0)))).toBe('(-1)*N.i');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:95", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(VectorAdd(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1)))).toBe('N.i + N.j');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:96", () => {
-    const [a, b] = symbols('a b');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(VectorAdd(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), VectorMul(new Add([new Pow(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], parent: CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }), rotationMatrix: Matrix.of([[fn('cos', [a], { evaluate: false }), fn('sin', [a], { evaluate: false }), rational(0)], [new Mul([rational(-1), fn('sin', [a], { evaluate: false })]), fn('cos', [a], { evaluate: false }), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)), location: Vector.zero }).baseScalars(), 0), rational(2)), new Mul([rational(-1), integral(new AppliedUndef('f', [b]), [b])])]), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2))))).toBe('N.j + (C.x**2 - Integral(f(b), b))*N.k');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:97", () => {
-    const a = new Sym('a');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(VectorAdd(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], parent: CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }), rotationMatrix: Matrix.of([[fn('cos', [a], { evaluate: false }), fn('sin', [a], { evaluate: false }), rational(0)], [new Mul([rational(-1), fn('sin', [a], { evaluate: false })]), fn('cos', [a], { evaluate: false }), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)), location: Vector.zero }).baseVectors(), 2)))).toBe('C.k + N.i');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert str(v[0]) == '0'
+  //   => 0
+  it.todo("test_str_printing:92");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(v[1]) == 'N.i'
+  //   => N.i
+  it.todo("test_str_printing:93");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(v[2]) == '(-1)*N.i'
+  //   => (-1)*N.i
+  it.todo("test_str_printing:94");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(v[3]) == 'N.i + N.j'
+  //   => N.i + N.j
+  it.todo("test_str_printing:95");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(v[8]) == 'N.j + (C.x**2 - Integral(f(b), b))*N.k'
+  //   => N.j + (C.x**2 - Integral(f(b), b))*N.k
+  it.todo("test_str_printing:96");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(v[9]) == 'C.k + N.i'
+  //   => C.k + N.i
+  it.todo("test_str_printing:97");
   it("test_str_printing:98", () => {
     const a = new Sym('a');
     const unicode = pprintUseUnicode(false);
@@ -501,49 +475,27 @@ describe("sympy/vector/tests/test_printing.py", () => {
       pprintUseUnicode(unicode);
     }
   });
-  it("test_str_printing:99", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(Dyadic.zero)).toBe('0');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:100", () => {
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(BaseDyadic(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2)))).toBe('(N.i|N.k)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:101", () => {
-    const a = new Sym('a');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(DyadicMul(a, BaseDyadic(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2))))).toBe('a*(N.i|N.k)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:102", () => {
-    const [a, b] = symbols('a b');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(DyadicAdd(DyadicMul(a, BaseDyadic(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 0), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2))), DyadicMul(rational(-1), b, BaseDyadic(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2)))))).toBe('a*(N.i|N.k) + (-b)*(N.j|N.k)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
-  it("test_str_printing:103", () => {
-    const [a, b] = symbols('a b');
-    const unicode = pprintUseUnicode(false);
-    try {
-      expect(pyStr(DyadicAdd(BaseDyadic(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 1), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2)), DyadicMul(new Add([new Pow(at(CoordSys3D('C', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], parent: CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }), rotationMatrix: Matrix.of([[fn('cos', [a], { evaluate: false }), fn('sin', [a], { evaluate: false }), rational(0)], [new Mul([rational(-1), fn('sin', [a], { evaluate: false })]), fn('cos', [a], { evaluate: false }), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)), location: Vector.zero }).baseScalars(), 0), rational(2)), new Mul([rational(-1), integral(new AppliedUndef('f', [b]), [b])])]), BaseDyadic(at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2), at(CoordSys3D('N', { vectorNames: ['i', 'j', 'k'], variableNames: ['x', 'y', 'z'], rotationMatrix: Matrix.of([[rational(1), rational(0), rational(0)], [rational(0), rational(1), rational(0)], [rational(0), rational(0), rational(1)]]).map((p0) => rebuild(p0)) }).baseVectors(), 2)))))).toBe('(N.j|N.k) + (C.x**2 - Integral(f(b), b))*(N.k|N.k)');
-    } finally {
-      pprintUseUnicode(unicode);
-    }
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert str(d[0]) == '0'
+  //   => 0
+  it.todo("test_str_printing:99");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(d[1]) == '(N.i|N.k)'
+  //   => (N.i|N.k)
+  it.todo("test_str_printing:100");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(d[4]) == 'a*(N.i|N.k)'
+  //   => a*(N.i|N.k)
+  it.todo("test_str_printing:101");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(d[5]) == 'a*(N.i|N.k) + (-b)*(N.j|N.k)'
+  //   => a*(N.i|N.k) + (-b)*(N.j|N.k)
+  it.todo("test_str_printing:102");
+  // the replay tests a library result that the generated test does not use
+  //   assert str(d[8]) == ('(N.j|N.k) + (C.x**2 - ' +
+  //                            'Integral(f(b), b))*(N.k|N.k)')
+  //   => (N.j|N.k) + (C.x**2 - Integral(f(b), b))*(N.k|N.k)
+  it.todo("test_str_printing:103");
   it("test_pretty_printing_ascii:115", () => {
     const a = new Sym('a');
     const unicode = pprintUseUnicode(false);

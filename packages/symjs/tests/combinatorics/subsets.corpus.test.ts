@@ -38,7 +38,7 @@ describe("doctests of sympy.combinatorics.subsets", () => {
     expect(sympyStr(new Subset(['d'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'d\']');
   });
   it("a.iterate_binary(2).subset", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new Subset([], ['a', 'b', 'c', 'd']).subset)).toBe('[]');
   });
   it("a.iterate_graycode(3).subset", () => {
     expect(sympyStr(new Subset([1, 4], [1, 2, 3, 4]).subset)).toBe('[1, 4]');
@@ -50,7 +50,7 @@ describe("doctests of sympy.combinatorics.subsets", () => {
     expect(sympyStr(new Subset(['b'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'b\']');
   });
   it("a.next_binary().subset (3)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new Subset([], ['a', 'b', 'c', 'd']).subset)).toBe('[]');
   });
   it("a.next_gray().subset", () => {
     expect(sympyStr(new Subset([1, 3], [1, 2, 3, 4]).subset)).toBe('[1, 3]');
@@ -59,7 +59,7 @@ describe("doctests of sympy.combinatorics.subsets", () => {
     expect(sympyStr(new Subset(['d'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'d\']');
   });
   it("a.next_lexicographic().subset (2)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new Subset([], ['a', 'b', 'c', 'd']).subset)).toBe('[]');
   });
   it("a.prev_binary().subset (2)", () => {
     expect(sympyStr(new Subset(['a', 'b', 'c', 'd'], ['a', 'b', 'c', 'd']).subset)).toBe('[\'a\', \'b\', \'c\', \'d\']');
@@ -128,7 +128,7 @@ describe("doctests of sympy.combinatorics.subsets", () => {
     expect(sympyStr(new Subset(['a', 'b'], ['a', 'b', 'c']).subset)).toBe('[\'a\', \'b\']');
   });
   it("Subset.unrank_gray(0, ['a', 'b', 'c']).subset", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(new Subset([], ['a', 'b', 'c']).subset)).toBe('[]');
   });
 });
 

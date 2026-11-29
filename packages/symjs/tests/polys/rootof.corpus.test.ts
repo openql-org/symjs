@@ -126,22 +126,26 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(rootof(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(2), x])]), rational(-2), { radicals: true }))).toBe('-1 - sqrt(2)*I');
   });
-  // printed with class:RootOf
-  //   assert isinstance(r, RootOf) is True
-  //   => True
-  it.todo("test_CRootOf___new__:50");
-  // printed with class:RootOf
-  //   assert isinstance(r, RootOf) is True
-  //   => True
-  it.todo("test_CRootOf___new__:53");
-  // printed with class:RootOf
-  //   assert isinstance(r, RootOf) is True
-  //   => True
-  it.todo("test_CRootOf___new__:56");
-  // printed with class:RootOf
-  //   assert isinstance(r, RootOf) is True
-  //   => True
-  it.todo("test_CRootOf___new__:59");
+  it("test_CRootOf___new__:50", () => {
+    const x = new Sym('x');
+    const v1 = rootof(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(2), x])]), rational(0), { radicals: false });
+    expect(v1 instanceof RootOf).toBe(true);
+  });
+  it("test_CRootOf___new__:53", () => {
+    const x = new Sym('x');
+    const v1 = rootof(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(2), x])]), rational(1), { radicals: false });
+    expect(v1 instanceof RootOf).toBe(true);
+  });
+  it("test_CRootOf___new__:56", () => {
+    const x = new Sym('x');
+    const v1 = rootof(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(2), x])]), rational(-1), { radicals: false });
+    expect(v1 instanceof RootOf).toBe(true);
+  });
+  it("test_CRootOf___new__:59", () => {
+    const x = new Sym('x');
+    const v1 = rootof(new Add([rational(3), new Pow(x, rational(2)), new Mul([rational(2), x])]), rational(-2), { radicals: false });
+    expect(v1 instanceof RootOf).toBe(true);
+  });
   it("test_CRootOf___new__:61", () => {
     const x = new Sym('x');
     expect(sympyStr(rootof(new Mul([new Add([rational(1), x]), new Add([rational(-1), x])]), rational(0), { radicals: false }))).toBe('-1');
@@ -305,7 +309,8 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     expect(sympyStr(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 0).isNumber)).toBe('True');
   });
   it("test_CRootOf_attributes:119", () => {
-    expect(sympyStr(new Set())).toBe('set()');
+    const x = new Sym('x');
+    expect(sympyStr(new CRootOf(new Add([rational(3), x, new Pow(x, rational(3))]), 0).freeSymbols())).toBe('set()');
   });
   it("test_CRootOf_attributes:124", () => {
     const [x, y] = symbols('x y');
@@ -693,10 +698,12 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(Poly.from(new Add([rational(1), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: true }).equals(Poly.from(new Add([rational(1), new Pow(x, rational(2))]), [x], { domain: 'ZZ', pure: true })))).toBe('True');
   });
-  // printed with class:RootSum
-  //   assert isinstance(s, RootSum) is True
-  //   => True
-  it.todo("test_RootSum___new__:437");
+  it("test_RootSum___new__:437", () => {
+    const [x, r] = symbols('x r');
+    const v1 = asInstance(Poly.from(new Add([rational(3), x, new Pow(x, rational(3))])), Poly);
+    const v2 = asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda([r], asInstance(fn('log', [new Mul([r, x])], { evaluate: false }), Fn)), Lambda), { auto: true, quadratic: false }), RootSumNode);
+    expect(v2 instanceof RootSumNode).toBe(true);
+  });
   it("test_RootSum___new__:439", () => {
     const [x, r] = symbols('x r');
     const v1 = asInstance(Poly.from(new Pow(new Add([rational(3), x, new Pow(x, rational(3))]), rational(2))), Poly);
@@ -725,10 +732,12 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const v1 = asInstance(Poly.from(new Add([rational(3), x, new Pow(x, rational(3))])), Poly);
     expect(sympyStr(asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda(asInstance(v1.gen, Sym), asInstance(log(asInstance(v1.gen, Sym)), Fn)), Lambda), { auto: true, quadratic: false }), RootSumNode))).toBe('RootSum(x**3 + x + 3, Lambda(x, log(x)))');
   });
-  // printed with class:RootSum
-  //   assert isinstance(RootSum(f, auto=False), RootSum) is True
-  //   => True
-  it.todo("test_RootSum___new__:451");
+  it("test_RootSum___new__:451", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(Poly.from(new Add([rational(3), x, new Pow(x, rational(3))])), Poly);
+    const v2 = asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda(asInstance(v1.gen, Sym), asInstance(v1.gen, Sym)), Lambda), { auto: false, quadratic: false }), RootSumNode);
+    expect(v2 instanceof RootSumNode).toBe(true);
+  });
   it("test_RootSum___new__:453", () => {
     const x = new Sym('x');
     const v1 = asInstance(Poly.from(new Add([rational(3), x, new Pow(x, rational(3))])), Poly);
@@ -806,7 +815,8 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     expect(sympyStr(asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda(asInstance(v1.gen, Sym), asInstance(tan(asInstance(v1.gen, Sym)), Fn)), Lambda), { auto: true, quadratic: false }), RootSumNode))).toBe('RootSum(x**3 + x + 1, Lambda(x, tan(x/a)))');
   });
   it("test_RootSum_free_symbols:481", () => {
-    expect(sympyStr(new Set())).toBe('set()');
+    const [x, r] = symbols('x r');
+    expect(sympyStr(new RootSumNode([new Add([rational(3), x, new Pow(x, rational(3))]), Lambda([r], new Pow(E, r)), x], true).freeSymbols())).toBe('set()');
   });
   it("test_RootSum_free_symbols:482", () => {
     const [x, r, a] = symbols('x r a');
@@ -832,18 +842,22 @@ describe("sympy/polys/tests/test_rootoftools.py", () => {
     const x = new Sym('x');
     expect(sympyStr(new RootSumNode([new Add([rational(1), x, new Pow(x, rational(3))]), Lambda([x], new Pow(E, x)), x], true).equals(new Add([new RootSumNode([new Add([rational(2), new Pow(x, rational(2)), new Mul([rational(-1), x])]), Lambda([x], new Pow(E, x)), x], true), new Pow(E, rational(-1))])))).toBe('False');
   });
-  // printed with class:RootSum
-  //   assert isinstance(rs, RootSum) is True
-  //   => True
-  it.todo("test_RootSum_doit:500");
+  it("test_RootSum_doit:500", () => {
+    const x = new Sym('x');
+    const v1 = asInstance(Poly.from(new Add([rational(1), new Pow(x, rational(2))])), Poly);
+    const v2 = asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda(asInstance(v1.gen, Sym), asInstance(exp(asInstance(v1.gen, Sym)), Pow)), Lambda), { auto: true, quadratic: false }), RootSumNode);
+    expect(v2 instanceof RootSumNode).toBe(true);
+  });
   it("test_RootSum_doit:501", () => {
     const x = new Sym('x');
     expect(sympyStr(doit(new RootSumNode([new Add([rational(1), new Pow(x, rational(2))]), Lambda([x], new Pow(E, x)), x], true)))).toBe('exp(-I) + exp(I)');
   });
-  // printed with class:RootSum
-  //   assert isinstance(rs, RootSum) is True
-  //   => True
-  it.todo("test_RootSum_doit:505");
+  it("test_RootSum_doit:505", () => {
+    const [a, x] = symbols('a x');
+    const v1 = asInstance(Poly.from(new Add([a, new Pow(x, rational(2))]), [x]), Poly);
+    const v2 = asInstance(RootSum(asInstance(v1.asExpr(), Add), asInstance(v1.gen, Sym), asInstance(Lambda(asInstance(v1.gen, Sym), asInstance(exp(asInstance(v1.gen, Sym)), Pow)), Lambda), { auto: true, quadratic: false }), RootSumNode);
+    expect(v2 instanceof RootSumNode).toBe(true);
+  });
   it("test_RootSum_doit:506", () => {
     const [a, x] = symbols('a x');
     expect(sympyStr(doit(new RootSumNode([new Add([a, new Pow(x, rational(2))]), Lambda([x], new Pow(E, x)), x], true)))).toBe('exp(sqrt(-a)) + exp(-sqrt(-a))');

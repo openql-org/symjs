@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Add, AppliedUndef, Float, Idx, IndexedBase, Mul, Pow, Sym, add, applyFiniteDiff, derivative, differentiateFinite, finiteDiffWeights, fn, mul, rational, simplify, symbols } from '../../src';
-import { sympyStr } from '../sympy-str';
+import { asInstance, sympyStr } from '../sympy-str';
 
 describe("doctests of sympy.calculus.finite_diff", () => {
   it("apply_finite_diff(1, x_list, y_list, x[i])", () => {
@@ -219,11 +219,11 @@ describe("sympy/calculus/tests/test_finite_diff.py", () => {
   it("test_differentiate_finite:146", () => {
     expect(sympyStr(simplify(rational(0)))).toBe('0');
   });
-  // a function that did not come from the library
-  //   raises(TypeError, lambda: differentiate_finite(f(x)*g(x), x,
-  //                                                      pints=[x-1, x+1]))
-  //   => None
-  it.todo("test_differentiate_finite:147");
+  it.fails("test_differentiate_finite:147", () => {
+    const x = new Sym('x');
+    // @ts-expect-error -- the public types reject the call as well
+    expect(() => asInstance(differentiateFinite(new Mul([new AppliedUndef('f', [x]), new AppliedUndef('g', [x])]), x, { pints: [new Add([rational(-1), x]), new Add([rational(1), x])] }), Add)).toThrow(TypeError);
+  });
   it("test_differentiate_finite:152", () => {
     const x = new Sym('x');
     expect(sympyStr(differentiateFinite(new Mul([derivative(new AppliedUndef('g', [x]), [[x, 1]]), new AppliedUndef('f', [x])]), [x], {}))).toBe('(-g(x) + g(x + 1))*f(x + 1/2) - (g(x) - g(x - 1))*f(x - 1/2)');

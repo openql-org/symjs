@@ -9,21 +9,23 @@ import { at, pyStr, sympyMatches, sympyStr } from '../sympy-str';
 import { equivalent } from '../sympy-equivalent';
 
 describe("sympy/stats/tests/test_stochastic_process.py", () => {
-  // printed with class:Range
-  //   assert isinstance(X.state_space, Range)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:43");
+  it("test_DiscreteMarkovChain:43", () => {
+    const v1 = Range.of(rational(0), new Dummy('n', { integer: true, nonnegative: true }, 1000000), rational(1));
+    expect(v1 instanceof Range).toBe(true);
+  });
   it("test_DiscreteMarkovChain:44", () => {
     expect(sympyStr(Naturals0)).toBe('Naturals0');
   });
-  // printed with class:MatrixSymbol
-  //   assert isinstance(X.transition_probabilities, MatrixSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:45");
-  // printed with class:RandomIndexedSymbol
-  //   assert isinstance(X[t], RandomIndexedSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:47");
+  it("test_DiscreteMarkovChain:45", () => {
+    const v1 = new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000));
+    expect(v1 instanceof MatrixSymbol).toBe(true);
+  });
+  it("test_DiscreteMarkovChain:47", () => {
+    const X = new Sym('X');
+    const t = new Sym('t', { positive: true, integer: true });
+    const v1 = new DiscreteMarkovChainNode([X, Range.of(rational(0), new Dummy('n', { integer: true, nonnegative: true }, 1000000), rational(1)), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]).at(t);
+    expect(v1 instanceof RandomIndexedSymbol).toBe(true);
+  });
   it("test_DiscreteMarkovChain:48", () => {
     const X = new Sym('X');
     expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(X, {}).at(rational(0)), new StochasticPSpace([X, new DiscreteMarkovChainNode([X, Range.of(rational(0), new Dummy('n', { integer: true, nonnegative: true }, 1000000), rational(1)), new MatrixSymbol('_T', new Dummy('n', { integer: true, nonnegative: true }, 1000000), new Dummy('n', { integer: true, nonnegative: true }, 1000000))]), new UnspecifiedDistribution()]))))).toBe('Expectation(X[0])');
@@ -54,10 +56,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const n = new Sym('n', { integer: true });
     expect(sympyStr(P(Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(rational(2)), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, Range.of(rational(0), n, rational(1)), new MatrixSymbol('M', n, n)]), new UnspecifiedDistribution()])), rational(1), '==', { evaluate: false }), Relational(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(rational(1)), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, Range.of(rational(0), n, rational(1)), new MatrixSymbol('M', n, n)]), new UnspecifiedDistribution()])), rational(0), '==', { evaluate: false })))).toBe('M[0, 1]');
   });
-  // printed with class:MatrixSymbol
-  //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:73");
+  it("test_DiscreteMarkovChain:73", () => {
+    const v1 = new MatrixSymbol('_T', rational(3), rational(3));
+    expect(v1 instanceof MatrixSymbol).toBe(true);
+  });
   it("test_DiscreteMarkovChain:75", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
@@ -69,10 +71,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const Y = new Sym('Y');
     expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(rational(0)), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([rational(1), rational(2), rational(3)]), new MatrixSymbol('_T', rational(3), rational(3))]), new UnspecifiedDistribution()]))))).toBe('Expectation(Y[0])');
   });
-  // printed with class:MatrixSymbol
-  //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:73 (2)");
+  it("test_DiscreteMarkovChain:73 (2)", () => {
+    const v1 = new MatrixSymbol('_T', rational(3), rational(3));
+    expect(v1 instanceof MatrixSymbol).toBe(true);
+  });
   it("test_DiscreteMarkovChain:75 (2)", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
@@ -84,10 +86,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   //   assert E(Y[0]) == Expectation(Y[0])
   //   => Expectation(Y[0])
   it.todo("test_DiscreteMarkovChain:79 (2)");
-  // printed with class:MatrixSymbol
-  //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:73 (3)");
+  it("test_DiscreteMarkovChain:73 (3)", () => {
+    const v1 = new MatrixSymbol('_T', rational(3), rational(3));
+    expect(v1 instanceof MatrixSymbol).toBe(true);
+  });
   // an error outside the library
   //   assert Y.state_space == state_spaces[i] or Y.state_space == FiniteSet(*state_spaces[i])
   //   => True
@@ -103,10 +105,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   //   assert E(Y[0]) == Expectation(Y[0])
   //   => Expectation(Y[0])
   it.todo("test_DiscreteMarkovChain:79 (3)");
-  // printed with class:MatrixSymbol
-  //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:73 (4)");
+  it("test_DiscreteMarkovChain:73 (4)", () => {
+    const v1 = new MatrixSymbol('_T', rational(3), rational(3));
+    expect(v1 instanceof MatrixSymbol).toBe(true);
+  });
   // the printed result differs (false)
   //   assert Y.state_space == state_spaces[i] or Y.state_space == FiniteSet(*state_spaces[i])
   //   => True
@@ -122,10 +124,10 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const Y = new Sym('Y');
     expect(sympyStr(expectation(new RandomIndexedSymbol(new IndexedBase(Y, {}).at(rational(0)), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([rational(-1), rational(1), rational(3)]), new MatrixSymbol('_T', rational(3), rational(3))]), new UnspecifiedDistribution()]))))).toBe('Expectation(Y[0])');
   });
-  // printed with class:MatrixSymbol
-  //   assert isinstance(Y.transition_probabilities, MatrixSymbol)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:73 (5)");
+  it("test_DiscreteMarkovChain:73 (5)", () => {
+    const v1 = new MatrixSymbol('_T', rational(3), rational(3));
+    expect(v1 instanceof MatrixSymbol).toBe(true);
+  });
   it("test_DiscreteMarkovChain:75 (5)", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
@@ -155,27 +157,28 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const Y = new Sym('Y');
     expect(sympyStr(new DiscreteMarkovChainNode([Y, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).numberOfStates)).toBe('0');
   });
-  // printed with class:ImmutableDenseMatrix
-  //   assert isinstance(Z.transition_probabilities, ImmutableMatrix)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:93");
+  it("test_DiscreteMarkovChain:93", () => {
+    const v1 = ImmutableDenseMatrix(Matrix.zeros(0, 0));
+    expect(v1 instanceof ImmutableDenseMatrix).toBe(true);
+  });
   it("test_DiscreteMarkovChain:92 (2)", () => {
     const Y = new Sym('Y');
     expect(sympyStr(new DiscreteMarkovChainNode([Y, new TupleNode([rational(0), rational(1)]), ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1)], [rational(1), rational(0)]]))]).numberOfStates)).toBe('2');
   });
-  // printed with class:ImmutableDenseMatrix
-  //   assert isinstance(Z.transition_probabilities, ImmutableMatrix)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:93 (2)");
+  it("test_DiscreteMarkovChain:93 (2)", () => {
+    const v1 = ImmutableDenseMatrix(Matrix.of([[rational(0), rational(1)], [rational(1), rational(0)]]));
+    expect(v1 instanceof ImmutableDenseMatrix).toBe(true);
+  });
   it("test_DiscreteMarkovChain:92 (3)", () => {
     const Y = new Sym('Y');
     const a = new Sym('a', { real: true });
     expect(sympyStr(new DiscreteMarkovChainNode([Y, new TupleNode([rational(0), rational(1)]), ImmutableDenseMatrix(Matrix.of([[pi, new Add([rational(1), new Mul([rational(-1), pi])])], [a, new Add([rational(1), new Mul([rational(-1), a])])]]))]).numberOfStates)).toBe('2');
   });
-  // printed with class:ImmutableDenseMatrix
-  //   assert isinstance(Z.transition_probabilities, ImmutableMatrix)
-  //   => True
-  it.todo("test_DiscreteMarkovChain:93 (3)");
+  it("test_DiscreteMarkovChain:93 (3)", () => {
+    const a = new Sym('a', { real: true });
+    const v1 = ImmutableDenseMatrix(Matrix.of([[pi, new Add([rational(1), new Mul([rational(-1), pi])])], [a, new Add([rational(1), new Mul([rational(-1), a])])]]));
+    expect(v1 instanceof ImmutableDenseMatrix).toBe(true);
+  });
   it("test_DiscreteMarkovChain:100", () => {
     const Y = new Sym('Y');
     expect(sympyStr(new DiscreteMarkovChainNode([Y, new TupleNode([rational(0), rational(1), rational(2)]), ImmutableDenseMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)]]))]).jointDistribution(rational(1), new RandomIndexedSymbol(new IndexedBase(Y, {}).at(rational(2)), new StochasticPSpace([Y, new DiscreteMarkovChainNode([Y, new TupleNode([rational(0), rational(1), rational(2)]), ImmutableDenseMatrix(Matrix.of([[Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53)], [Float.fromPrec({ man: 3602879701896397n, exp: -54n }, 53), Float.fromPrec({ man: 5404319552844595n, exp: -54n }, 53), Float.fromPrec({ man: 1n, exp: -1n }, 53)]]))]), new UnspecifiedDistribution()])), rational(3)))).toBe('JointDistribution(Y[1], Y[2], Y[3])');
@@ -340,7 +343,8 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     expect(sympyStr(new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).stationaryDistribution())).toBe('Matrix(1, 0, [])');
   });
   it("test_DiscreteMarkovChain:175", () => {
-    expect(sympyStr([])).toBe('[]');
+    const X = new Sym('X');
+    expect(sympyStr(new DiscreteMarkovChainNode([X, new TupleNode([]), ImmutableDenseMatrix(Matrix.zeros(0, 0))]).communicationClasses())).toBe('[]');
   });
   it("test_DiscreteMarkovChain:176", () => {
     const X = new Sym('X');
@@ -702,10 +706,12 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const [X, H, T] = symbols('X H T');
     expect(sympyStr(expectation(new Add([new Mul([new RandomIndexedSymbol(new IndexedBase(X, {}).at(rational(2)), new StochasticPSpace([X, new BernoulliProcessNode([X, rational(1, 3), H, T]), new BernoulliDistribution([rational(1, 3), H, T])])), new RandomIndexedSymbol(new IndexedBase(X, {}).at(rational(3)), new StochasticPSpace([X, new BernoulliProcessNode([X, rational(1, 3), H, T]), new BernoulliDistribution([rational(1, 3), H, T])]))]), new RandomIndexedSymbol(new IndexedBase(X, {}).at(rational(1)), new StochasticPSpace([X, new BernoulliProcessNode([X, rational(1, 3), H, T]), new BernoulliDistribution([rational(1, 3), H, T])]))])))).toBe('H**2/9 + 4*H*T/9 + H/3 + 4*T**2/9 + 2*T/3');
   });
-  // printed with class:RandomIndexedSymbol
-  //   assert isinstance(B[t], RandomIndexedSymbol)
-  //   => True
-  it.todo("test_BernoulliProcess:475");
+  it("test_BernoulliProcess:475", () => {
+    const B = new Sym('B');
+    const t = new Sym('t', { positive: true, integer: true });
+    const v1 = new BernoulliProcessNode([B, Float.fromPrec({ man: 5404319552844595n, exp: -53n }, 53), rational(1), rational(0)]).at(t);
+    expect(v1 instanceof RandomIndexedSymbol).toBe(true);
+  });
   it("test_BernoulliProcess:477", () => {
     expect(() => BernoulliProcess('X', { p: new Float(1.1), success: rational(1), failure: rational(0) })).toThrow(RangeError);
   });
@@ -872,10 +878,12 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
   it("test_PoissonProcess:540", () => {
     expect(sympyStr(rational(3))).toBe('3');
   });
-  // printed with class:RandomIndexedSymbol
-  //   assert isinstance(X(t), RandomIndexedSymbol)
-  //   => True
-  it.todo("test_PoissonProcess:543");
+  it("test_PoissonProcess:543", () => {
+    const X = new Sym('X');
+    const t = new Sym('t', { positive: true });
+    const v1 = new PoissonProcessNode([X, rational(3)]).call(t);
+    expect(v1 instanceof RandomIndexedSymbol).toBe(true);
+  });
   it("test_PoissonProcess:544", () => {
     const X = new Sym('X');
     const t = new Sym('t', { positive: true });
@@ -1130,10 +1138,12 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const X = new Sym('X');
     expect(sympyStr(new WienerProcessNode([X]).indexSet)).toBe('Interval(0, oo)');
   });
-  // printed with class:RandomIndexedSymbol
-  //   assert isinstance(X(t), RandomIndexedSymbol)
-  //   => True
-  it.todo("test_WienerProcess:659");
+  it("test_WienerProcess:659", () => {
+    const X = new Sym('X');
+    const t = new Sym('t', { positive: true });
+    const v1 = new WienerProcessNode([X]).call(t);
+    expect(v1 instanceof RandomIndexedSymbol).toBe(true);
+  });
   it("test_WienerProcess:660", () => {
     const X = new Sym('X');
     const t = new Sym('t', { positive: true });
@@ -1238,10 +1248,14 @@ describe("sympy/stats/tests/test_stochastic_process.py", () => {
     const g = new Sym('g', { positive: true });
     expect(() => new GammaProcessNode([X, l, g]).call(rational(-1))).toThrow(RangeError);
   });
-  // printed with class:RandomIndexedSymbol
-  //   assert isinstance(X(t), RandomIndexedSymbol)
-  //   => True
-  it.todo("test_GammaProcess_symbolic:711");
+  it("test_GammaProcess_symbolic:711", () => {
+    const X = new Sym('X');
+    const l = new Sym('l', { positive: true });
+    const g = new Sym('g', { positive: true });
+    const t = new Sym('t', { positive: true });
+    const v1 = new GammaProcessNode([X, l, g]).call(t);
+    expect(v1 instanceof RandomIndexedSymbol).toBe(true);
+  });
   it("test_GammaProcess_symbolic:712", () => {
     const X = new Sym('X');
     const l = new Sym('l', { positive: true });

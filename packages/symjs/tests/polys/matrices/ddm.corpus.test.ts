@@ -470,18 +470,20 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_lu:351", () => {
     expect(sympyStr(at(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).lu(), 1))).toBe('[[1, 2], [0, -2]]');
   });
-  it("test_DDM_lu:352", () => {
-    expect(sympyStr([])).toBe('[]');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert swaps == []
+  //   => []
+  it.todo("test_DDM_lu:352");
   it("test_DDM_lu:362", () => {
     expect(sympyStr(at(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(1)), QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))]], [4, 4], QQ).lu(), 0))).toBe('[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]]');
   });
   it("test_DDM_lu:363", () => {
     expect(sympyStr(at(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(1)), QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(0)), QQ.fromSympy(rational(0)), QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))]], [4, 4], QQ).lu(), 1))).toBe('[[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]]');
   });
-  it("test_DDM_lu:364", () => {
-    expect(sympyStr([])).toBe('[]');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert swaps == []
+  //   => []
+  it.todo("test_DDM_lu:364");
   it("test_DDM_lu_solve:372", () => {
     expect(sympyStr(new DDM([[QQ.fromSympy(rational(1)), QQ.fromSympy(rational(2))], [QQ.fromSympy(rational(3)), QQ.fromSympy(rational(4))]], [2, 2], QQ).luSolve(new DDM([[QQ.fromSympy(rational(1))], [QQ.fromSympy(rational(2))]], [2, 1], QQ)))).toBe('[[0], [1/2]]');
   });
@@ -537,33 +539,42 @@ describe("sympy/polys/matrices/tests/test_ddm.py", () => {
   it("test_DDM_setitem:441", () => {
     expect(() => new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(0))], [ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(0)), ZZ.fromSympy(rational(1))]], [3, 3], ZZ).setitem(3, 3, 0)).toThrow(RangeError);
   });
-  it("test_DDM_extract_slice:450", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([0, 1, 2], [0, 1, 2]))).toBe('[[1, 2, 3], [4, 5, 6], [7, 8, 9]]');
-  });
-  it("test_DDM_extract_slice:451", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([1, 2], [0]))).toBe('[[4], [7]]');
-  });
-  it("test_DDM_extract_slice:452", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([1, 2], [0]))).toBe('[[4], [7]]');
-  });
-  it("test_DDM_extract_slice:453", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([2], [0]))).toBe('[[7]]');
-  });
-  it("test_DDM_extract_slice:454", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([0, 1], [0]))).toBe('[[1], [4]]');
-  });
-  it("test_DDM_extract_slice:455", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([0, 1], [0, 1]))).toBe('[[1, 2], [4, 5]]');
-  });
-  it("test_DDM_extract_slice:457", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([0, 1], []))).toBe('[[], []]');
-  });
-  it("test_DDM_extract_slice:458", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([], [0, 1]))).toBe('[]');
-  });
-  it("test_DDM_extract_slice:459", () => {
-    expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([], []))).toBe('[]');
-  });
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(0, 3), slice(0, 3)) == dm
+  //   => [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+  it.todo("test_DDM_extract_slice:450");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(1, 3), slice(-2)) == DDM([[4], [7]], (2, 1), ZZ)
+  //   => [[4], [7]]
+  it.todo("test_DDM_extract_slice:451");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(1, 3), slice(-2)) == DDM([[4], [7]], (2, 1), ZZ)
+  //   => [[4], [7]]
+  it.todo("test_DDM_extract_slice:452");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(2, 3), slice(-2)) == DDM([[ZZ(7)]], (1, 1), ZZ)
+  //   => [[7]]
+  it.todo("test_DDM_extract_slice:453");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(0, 2), slice(-2)) == DDM([[1], [4]], (2, 1), ZZ)
+  //   => [[1], [4]]
+  it.todo("test_DDM_extract_slice:454");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(-1), slice(-1)) == DDM([[1, 2], [4, 5]], (2, 2), ZZ)
+  //   => [[1, 2], [4, 5]]
+  it.todo("test_DDM_extract_slice:455");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(2), slice(3, 4)) == DDM([[], []], (2, 0), ZZ)
+  //   => [[], []]
+  it.todo("test_DDM_extract_slice:457");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(3, 4), slice(2)) == DDM([], (0, 2), ZZ)
+  //   => []
+  it.todo("test_DDM_extract_slice:458");
+  // the replay tests a library result that the generated test does not use
+  //   assert dm.extract_slice(slice(3, 4), slice(3, 4)) == DDM([], (0, 0), ZZ)
+  //   => []
+  it.todo("test_DDM_extract_slice:459");
   it("test_DDM_extract:470", () => {
     expect(sympyStr(new DDM([[ZZ.fromSympy(rational(1)), ZZ.fromSympy(rational(2)), ZZ.fromSympy(rational(3))], [ZZ.fromSympy(rational(4)), ZZ.fromSympy(rational(5)), ZZ.fromSympy(rational(6))], [ZZ.fromSympy(rational(7)), ZZ.fromSympy(rational(8)), ZZ.fromSympy(rational(9))]], [3, 3], ZZ).extract([1, 0], [2, 0]))).toBe('[[6, 4], [3, 1]]');
   });

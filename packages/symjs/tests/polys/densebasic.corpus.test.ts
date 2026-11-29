@@ -52,7 +52,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyStr(dmpFromDict(new Map<[number, number], number>([[[0, 0], 3], [[0, 1], 2], [[2, 1], 1]]), 1, ZZ))).toBe('[[1, 0], [], [2, 3]]');
   });
   it("dmp_from_dict({}, 0, ZZ)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dmpFromDict(new Map(), 0, ZZ))).toBe('[]');
   });
   it("dmp_ground(3, 5)", () => {
     expect(sympyStr(dmpGround(3, 5))).toBe('[[[[[[3]]]]]]');
@@ -120,7 +120,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyStr(dmpNth([[1], [2], [3]], 0, 1, ZZ))).toBe('[3]');
   });
   it("dmp_nth(f, 4, 1, ZZ)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dmpNth([[1], [2], [3]], 4, 1, ZZ))).toBe('[]');
   });
   it("dmp_one(2, ZZ)", () => {
     expect(sympyStr(dmpOne(2, ZZ))).toBe('[[[1]]]');
@@ -162,7 +162,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyStr(dmpToDict([[1, 0], [], [2, 3]], 1), 'ttt')).toBe('{(0, 0): 3, (0, 1): 2, (2, 1): 1}');
   });
   it("dmp_to_dict([], 0)", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(dmpToDict([], 0))).toBe('{}');
   });
   it("dmp_to_tuple(f, 1)", () => {
     expect(sympyMatches(dmpToTuple([[1], [1, 2]], 1), '((1,), (1, 2))')).toBe(true);
@@ -213,7 +213,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyStr(dupFromDict(new Map<[number], number>([[[0], 7], [[2], 5], [[4], 1]]), ZZ))).toBe('[1, 0, 5, 0, 7]');
   });
   it("dup_from_dict({}, ZZ)", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupFromDict(new Map(), ZZ))).toBe('[]');
   });
   it("dup_from_raw_dict({0: ZZ(7), 2: ZZ(5), 4: ZZ(1)}, ZZ)", () => {
     expect(sympyStr(dupFromRawDict(new Map<number, number>([[0, 7], [2, 5], [4, 1]]), ZZ))).toBe('[1, 0, 5, 0, 7]');
@@ -246,7 +246,7 @@ describe("doctests of sympy.polys.densebasic", () => {
     expect(sympyStr(dupToDict([1, 0, 5, 0, 7]), 'ttt')).toBe('{(0,): 7, (2,): 5, (4,): 1}');
   });
   it("dup_to_dict([])", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(dupToDict([]))).toBe('{}');
   });
   it("dup_to_raw_dict([1, 0, 5, 0, 7])", () => {
     expect(sympyStr(dupToRawDict([1, 0, 5, 0, 7]))).toBe('{0: 7, 2: 5, 4: 1}');
@@ -282,7 +282,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(polyTC([2, 3, 4, 5], ZZ))).toBe('5');
   });
   it("test_dmp_LC:62", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(polyLC([[]], ZZ))).toBe('[]');
   });
   it("test_dmp_LC:63", () => {
     expect(sympyStr(polyLC([[2, 3, 4], [5]], ZZ))).toBe('[2, 3, 4]');
@@ -294,7 +294,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(polyLC([[[2], [3, 4]], [[5]]], ZZ))).toBe('[[2], [3, 4]]');
   });
   it("test_dmp_TC:69", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(polyTC([[]], ZZ))).toBe('[]');
   });
   it("test_dmp_TC:70", () => {
     expect(sympyStr(polyTC([[2, 3, 4], [5]], ZZ))).toBe('[5]');
@@ -438,13 +438,13 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyMatches(dmpDegreeList([[[[2115]], [[]]], [[[45, 0, 0], [], [], [-45, 0, 0]]], [[[]]], [[[-423]], [[-47]], [[]], [[141], [], [94, 0], []], [[]]], [[[-9, 0, 0], [], [], [9, 0, 0]], [[-1, 0, 0], [], [], [1, 0, 0]], [[]], [[3, 0, 0], [], [2, 0, 0, 0], [-3, 0, 0], [], [-2, 0, 0, 0], []]]], 3), '(4, 4, 6, 3)')).toBe(true);
   });
   it("test_dup_strip:149", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupStrip([]))).toBe('[]');
   });
   it("test_dup_strip:150", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupStrip([0]))).toBe('[]');
   });
   it("test_dup_strip:151", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupStrip([0, 0, 0]))).toBe('[]');
   });
   it("test_dup_strip:153", () => {
     expect(sympyStr(dupStrip([1]))).toBe('[1]');
@@ -566,7 +566,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpNth([[1], [2], [3]], 2, 1, ZZ))).toBe('[1]');
   });
   it("test_dmp_nth:268", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dmpNth([[1], [2], [3]], 9, 1, ZZ))).toBe('[]');
   });
   it("test_dmp_nth:270", () => {
     expect(() => dmpNth([[3], [4], [5]], -1, 1, ZZ)).toThrow(RangeError);
@@ -605,7 +605,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpZeroP([[[1]]], 2))).toBe('False');
   });
   it("test_dmp_zero:294", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dmpZero(0))).toBe('[]');
   });
   it("test_dmp_zero:295", () => {
     expect(sympyStr(dmpZero(2))).toBe('[[[]]]');
@@ -680,7 +680,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpZeros(4, 0, ZZ))).toBe('[[], [], [], []]');
   });
   it("test_dmp_zeros:341", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dmpZeros(0, 2, ZZ))).toBe('[]');
   });
   it("test_dmp_zeros:342", () => {
     expect(sympyStr(dmpZeros(1, 2, ZZ))).toBe('[[[[]]]]');
@@ -695,7 +695,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpZeros(3, -1, ZZ))).toBe('[0, 0, 0]');
   });
   it("test_dmp_grounds:350", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dmpGrounds(7, 0, 2))).toBe('[]');
   });
   it("test_dmp_grounds:352", () => {
     expect(sympyStr(dmpGrounds(7, 1, 2))).toBe('[[[[7]]]]');
@@ -728,16 +728,16 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpPositiveP([[[-1], [2]]], 2, ZZ))).toBe('False');
   });
   it("test_dup_from_to_dict:372", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupFromRawDict(new Map(), ZZ))).toBe('[]');
   });
   it("test_dup_from_to_dict:373", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupFromDict(new Map(), ZZ))).toBe('[]');
   });
   it("test_dup_from_to_dict:375", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(dupToRawDict([]))).toBe('{}');
   });
   it("test_dup_from_to_dict:376", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(dupToDict([]))).toBe('{}');
   });
   it("test_dup_from_to_dict:378", () => {
     expect(sympyStr(dupToRawDict([], ZZ, true))).toBe('{0: 0}');
@@ -777,7 +777,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dmpFromDict(new Map(), 1, ZZ))).toBe('[[]]');
   });
   it("test_dmp_from_to_dict:407", () => {
-    expect(sympyStr(new Map())).toBe('{}');
+    expect(sympyStr(dmpToDict([[]], 1))).toBe('{}');
   });
   it("test_dmp_from_to_dict:409", () => {
     expect(sympyStr(dmpToDict([], 0, ZZ, true), 't')).toBe('{(0,): 0}');
@@ -933,7 +933,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyMatches(dmpMultiDeflate([[[1, 0, 0], [], [1, 0], [], [1]], [[1, 0, 1, 0], [], [1]]], 1, ZZ), '((2, 1), ([[1, 0, 0], [1, 0], [1]], [[1, 0, 1, 0], [1]]))')).toBe(true);
   });
   it("test_dup_inflate:542", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupInflate([], 17, ZZ))).toBe('[]');
   });
   it("test_dup_inflate:544", () => {
     expect(sympyStr(dupInflate([1, 2, 3], 1, ZZ))).toBe('[1, 2, 3]');
@@ -1038,7 +1038,8 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyMatches(dmpInject([new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([new Mul([rational(3), new Pow(x, rational(2))]), new Mul([rational(5), new Pow(y, rational(2))]), new Mul([rational(7), x, y])]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Mul([rational(2), x]), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(rational(0), [])), new PolyRing([x, y], ZZ, 'lex').fromExpr(xreplace(new Add([rational(11), new Mul([x, new Pow(y, rational(2))])]), []))], 0, ZZ.polyRing(x, y)), '([[[3], [7, 0], [5, 0, 0]], [[2], []], [[]], [[1, 0, 0], [11]]], 2)')).toBe(true);
   });
   it("test_dmp_eject:614", () => {
-    expect(sympyStr([])).toBe('[]');
+    const [x, y] = symbols('x y');
+    expect(sympyStr(dmpEject([[[]]], 2, ZZ.polyRing(x, y)))).toBe('[]');
   });
   it("test_dmp_eject:615", () => {
     const [x, y] = symbols('x y');
@@ -1108,7 +1109,7 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   it("test_dmp_list_terms:665", () => {
     expect(sympyMatches(dmpListTerms([[2, 0, 0, 0], [1, 0, 0, 0, 0, 0], []], 1, ZZ, 'grlex'), '[((1, 5), 1), ((2, 3), 2)]')).toBe(true);
   });
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert dmp_apply_pairs([1, 2, 3], [4, 5, 6], h, [], 0, ZZ) == [4, 10, 18]
   //   => [4, 10, 18]
   it.todo("test_dmp_apply_pairs:672");
@@ -1120,23 +1121,23 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
   //   assert dmp_apply_pairs([1, 2, 3], [5, 6], h, [], 0, ZZ) == [10, 18]
   //   => [10, 18]
   it.todo("test_dmp_apply_pairs:675");
-  // a value that depends on itself
+  // the generated test does not reproduce the replay
   //   assert dmp_apply_pairs(
   //           [[1, 2], [3]], [[4, 5], [6]], h, [], 1, ZZ) == [[4, 10], [18]]
   //   => [[4, 10], [18]]
   it.todo("test_dmp_apply_pairs:677");
-  // the arguments do not type-check against the public API
+  // the generated test does not reproduce the replay
   //   assert dmp_apply_pairs(
   //           [[1, 2], [3]], [[4], [5, 6]], h, [], 1, ZZ) == [[8], [18]]
   //   => [[8], [18]]
   it.todo("test_dmp_apply_pairs:680");
-  // the generated test does not reproduce the replay
+  // the arguments do not type-check against the public API
   //   assert dmp_apply_pairs(
   //           [[1], [2, 3]], [[4, 5], [6]], h, [], 1, ZZ) == [[5], [18]]
   //   => [[5], [18]]
   it.todo("test_dmp_apply_pairs:682");
   it("test_dup_slice:689", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSlice([1, 2, 3, 4], 0, 0, ZZ))).toBe('[]');
   });
   it("test_dup_slice:690", () => {
     expect(sympyStr(dupSlice([1, 2, 3, 4], 0, 1, ZZ))).toBe('[4]');
@@ -1157,10 +1158,10 @@ describe("sympy/polys/tests/test_densebasic.py", () => {
     expect(sympyStr(dupSlice([1, 2, 3, 4], 0, 9, ZZ))).toBe('[1, 2, 3, 4]');
   });
   it("test_dup_slice:698", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSlice([1, 2, 3, 4], 1, 0, ZZ))).toBe('[]');
   });
   it("test_dup_slice:699", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSlice([1, 2, 3, 4], 1, 1, ZZ))).toBe('[]');
   });
   it("test_dup_slice:700", () => {
     expect(sympyStr(dupSlice([1, 2, 3, 4], 1, 2, ZZ))).toBe('[3, 0]');

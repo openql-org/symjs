@@ -312,7 +312,7 @@ describe("doctests of sympy.polys.densearith", () => {
 
 describe("sympy/polys/tests/test_densearith.py", () => {
   it("test_dup_add_term:57", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupAddTerm([], 0, 0, ZZ))).toBe('[]');
   });
   it("test_dup_add_term:59", () => {
     expect(sympyStr(dupAddTerm([], 1, 0, ZZ))).toBe('[1]');
@@ -357,7 +357,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpAddTerm([[[new PythonMPQ(1n, 7n), new PythonMPQ(2n, 7n), new PythonMPQ(3n, 7n)], [new PythonMPQ(2n, 7n)]], [[new PythonMPQ(3n, 7n)]], [[new PythonMPQ(4n, 7n), new PythonMPQ(5n, 7n), new PythonMPQ(6n, 7n)], [new PythonMPQ(1n, 7n), new PythonMPQ(2n, 7n), new PythonMPQ(1n, 7n)], [new PythonMPQ(1n, 7n)]]], [[]], 3, 2, QQ))).toBe('[[[MPQ(1,7), MPQ(2,7), MPQ(3,7)], [MPQ(2,7)]], [[MPQ(3,7)]], [[MPQ(4,7), MPQ(5,7), MPQ(6,7)], [MPQ(1,7), MPQ(2,7), MPQ(1,7)], [MPQ(1,7)]]]');
   });
   it("test_dup_sub_term:88", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSubTerm([], 0, 0, ZZ))).toBe('[]');
   });
   it("test_dup_sub_term:90", () => {
     expect(sympyStr(dupSubTerm([], 1, 0, ZZ))).toBe('[-1]');
@@ -402,10 +402,10 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpSubTerm([[[new PythonMPQ(1n, 7n), new PythonMPQ(2n, 7n), new PythonMPQ(3n, 7n)], [new PythonMPQ(2n, 7n)]], [[new PythonMPQ(3n, 7n)]], [[new PythonMPQ(4n, 7n), new PythonMPQ(5n, 7n), new PythonMPQ(6n, 7n)], [new PythonMPQ(1n, 7n), new PythonMPQ(2n, 7n), new PythonMPQ(1n, 7n)], [new PythonMPQ(1n, 7n)]]], [[]], 3, 2, QQ))).toBe('[[[MPQ(1,7), MPQ(2,7), MPQ(3,7)], [MPQ(2,7)]], [[MPQ(3,7)]], [[MPQ(4,7), MPQ(5,7), MPQ(6,7)], [MPQ(1,7), MPQ(2,7), MPQ(1,7)], [MPQ(1,7)]]]');
   });
   it("test_dup_mul_term:119", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMulTerm([], 2, 3, ZZ))).toBe('[]');
   });
   it("test_dup_mul_term:123", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMulTerm([1, 1], 0, 3, ZZ))).toBe('[]');
   });
   it("test_dup_mul_term:127", () => {
     expect(sympyStr(dupMulTerm([1, 2, 3], 2, 0, ZZ))).toBe('[2, 4, 6]');
@@ -453,10 +453,10 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpSubGround([[1], [2], [3], [4]], 4, 1, ZZ))).toBe('[[1], [2], [3], []]');
   });
   it("test_dup_mul_ground:181", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMulGround([], 2, ZZ))).toBe('[]');
   });
   it("test_dup_mul_ground:185", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMulGround([1, 2, 3], 0, ZZ))).toBe('[]');
   });
   it("test_dup_mul_ground:186", () => {
     expect(sympyStr(dupMulGround([1, 2, 3], 2, ZZ))).toBe('[2, 4, 6]');
@@ -471,7 +471,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(() => dupQuoGround([1, 2, 3], 0, ZZ)).toThrow(RangeError);
   });
   it("test_dup_quo_ground:210", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupQuoGround([], 3, ZZ))).toBe('[]');
   });
   it("test_dup_quo_ground:214", () => {
     expect(sympyStr(dupQuoGround([6, 2, 8], 1, ZZ))).toBe('[6, 2, 8]');
@@ -498,7 +498,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(() => dupExquoGround([1, 2, 3], 3, ZZ)).toThrow(ExactQuotientFailed);
   });
   it("test_dup_exquo_ground:234", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupExquoGround([], 3, ZZ))).toBe('[]');
   });
   it("test_dup_exquo_ground:238", () => {
     expect(sympyStr(dupExquoGround([6, 2, 8], 1, ZZ))).toBe('[6, 2, 8]');
@@ -531,19 +531,19 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpExquoGround([[6], [2], [8]], 2, 1, ZZ))).toBe('[[3], [1], [4]]');
   });
   it("test_dup_lshift:268", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupLshift([], 3, ZZ))).toBe('[]');
   });
   it("test_dup_lshift:269", () => {
     expect(sympyStr(dupLshift([1], 3, ZZ))).toBe('[1, 0, 0, 0]');
   });
   it("test_dup_rshift:273", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupRshift([], 3, ZZ))).toBe('[]');
   });
   it("test_dup_rshift:274", () => {
     expect(sympyStr(dupRshift([1, 0, 0, 0], 3, ZZ))).toBe('[1]');
   });
   it("test_dup_abs:278", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupAbs([], ZZ))).toBe('[]');
   });
   it("test_dup_abs:279", () => {
     expect(sympyStr(dupAbs([1], ZZ))).toBe('[1]');
@@ -555,7 +555,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupAbs([-1, 2, 3], ZZ))).toBe('[1, 2, 3]');
   });
   it("test_dup_abs:283", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupAbs([], QQ))).toBe('[]');
   });
   it("test_dup_abs:284", () => {
     expect(sympyStr(dupAbs([new PythonMPQ(1n, 2n)], QQ))).toBe('[MPQ(1,2)]');
@@ -591,7 +591,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpAbs([[[new PythonMPQ(-7n, 9n)]]], 2, QQ))).toBe('[[[MPQ(7,9)]]]');
   });
   it("test_dup_neg:304", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupNeg([], ZZ))).toBe('[]');
   });
   it("test_dup_neg:305", () => {
     expect(sympyStr(dupNeg([1], ZZ))).toBe('[-1]');
@@ -603,7 +603,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupNeg([-1, 2, 3], ZZ))).toBe('[1, -2, -3]');
   });
   it("test_dup_neg:309", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupNeg([], QQ))).toBe('[]');
   });
   it("test_dup_neg:310", () => {
     expect(sympyStr(dupNeg([new PythonMPQ(1n, 2n)], QQ))).toBe('[MPQ(-1,2)]');
@@ -639,7 +639,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpNeg([[[new PythonMPQ(-7n, 9n)]]], 2, QQ))).toBe('[[[MPQ(7,9)]]]');
   });
   it("test_dup_add:330", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupAdd([], [], ZZ))).toBe('[]');
   });
   it("test_dup_add:331", () => {
     expect(sympyStr(dupAdd([1], [], ZZ))).toBe('[1]');
@@ -663,7 +663,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupAdd([1, 2, 3], [8, 9, 10], ZZ))).toBe('[9, 11, 13]');
   });
   it("test_dup_add:342", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupAdd([], [], QQ))).toBe('[]');
   });
   it("test_dup_add:343", () => {
     expect(sympyStr(dupAdd([new PythonMPQ(1n, 2n)], [], QQ))).toBe('[MPQ(1,2)]');
@@ -723,7 +723,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpAdd([[[new PythonMPQ(1n, 7n)]]], [[[new PythonMPQ(2n, 7n)]]], 2, QQ))).toBe('[[[MPQ(3,7)]]]');
   });
   it("test_dup_sub:375", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSub([], [], ZZ))).toBe('[]');
   });
   it("test_dup_sub:376", () => {
     expect(sympyStr(dupSub([1], [], ZZ))).toBe('[1]');
@@ -732,7 +732,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupSub([], [1], ZZ))).toBe('[-1]');
   });
   it("test_dup_sub:378", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSub([1], [1], ZZ))).toBe('[]');
   });
   it("test_dup_sub:379", () => {
     expect(sympyStr(dupSub([1], [2], ZZ))).toBe('[-1]');
@@ -747,7 +747,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupSub([3, 2, 1], [8, 9, 10], ZZ))).toBe('[-5, -7, -9]');
   });
   it("test_dup_sub:387", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSub([], [], QQ))).toBe('[]');
   });
   it("test_dup_sub:388", () => {
     expect(sympyStr(dupSub([new PythonMPQ(1n, 2n)], [], QQ))).toBe('[MPQ(1,2)]');
@@ -756,7 +756,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupSub([], [new PythonMPQ(1n, 2n)], QQ))).toBe('[MPQ(-1,2)]');
   });
   it("test_dup_sub:390", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSub([new PythonMPQ(1n, 3n)], [new PythonMPQ(1n, 3n)], QQ))).toBe('[]');
   });
   it("test_dup_sub:391", () => {
     expect(sympyStr(dupSub([new PythonMPQ(1n, 3n)], [new PythonMPQ(2n, 3n)], QQ))).toBe('[MPQ(-1,3)]');
@@ -819,13 +819,13 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpSubMul([[1, 2], [3]], [[3], [2, 1]], [[1], [2]], 1, ZZ))).toBe('[[-3], [-1, -5], [-4, 1]]');
   });
   it("test_dup_mul:434", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMul([], [], ZZ))).toBe('[]');
   });
   it("test_dup_mul:435", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMul([], [1], ZZ))).toBe('[]');
   });
   it("test_dup_mul:436", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMul([1], [], ZZ))).toBe('[]');
   });
   it("test_dup_mul:437", () => {
     expect(sympyStr(dupMul([1], [1], ZZ))).toBe('[1]');
@@ -834,13 +834,13 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupMul([5], [7], ZZ))).toBe('[35]');
   });
   it("test_dup_mul:440", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMul([], [], QQ))).toBe('[]');
   });
   it("test_dup_mul:441", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMul([], [new PythonMPQ(1n, 2n)], QQ))).toBe('[]');
   });
   it("test_dup_mul:442", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupMul([new PythonMPQ(1n, 2n)], [], QQ))).toBe('[]');
   });
   it("test_dup_mul:443", () => {
     expect(sympyStr(dupMul([new PythonMPQ(1n, 2n)], [new PythonMPQ(4n, 7n)], QQ))).toBe('[MPQ(2,7)]');
@@ -906,7 +906,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dmpMul([[2], [1]], [[3], [4]], 1, GF(6, true)))).toBe('[[SymmetricModularIntegerMod6(5)], [SymmetricModularIntegerMod6(4)]]');
   });
   it("test_dup_sqr:685", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSqr([], ZZ))).toBe('[]');
   });
   it("test_dup_sqr:686", () => {
     expect(sympyStr(dupSqr([2], ZZ))).toBe('[4]');
@@ -915,7 +915,7 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyStr(dupSqr([1, 2], ZZ))).toBe('[1, 4, 4]');
   });
   it("test_dup_sqr:689", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupSqr([], QQ))).toBe('[]');
   });
   it("test_dup_sqr:690", () => {
     expect(sympyStr(dupSqr([new PythonMPQ(2n, 3n)], QQ))).toBe('[MPQ(4,9)]');
@@ -954,10 +954,10 @@ describe("sympy/polys/tests/test_densearith.py", () => {
     expect(sympyMatches(dupPow([], 0, QQ), '[MPQ(1,1)]')).toBe(true);
   });
   it("test_dup_pow:721", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupPow([], 1, ZZ))).toBe('[]');
   });
   it("test_dup_pow:722", () => {
-    expect(sympyStr([])).toBe('[]');
+    expect(sympyStr(dupPow([], 7, ZZ))).toBe('[]');
   });
   it("test_dup_pow:724", () => {
     expect(sympyStr(dupPow([1], 0, ZZ))).toBe('[1]');
