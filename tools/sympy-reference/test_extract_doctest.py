@@ -177,6 +177,19 @@ class ExtractTests(unittest.TestCase):
         system.add_rule(a**2, b)
         with self.assertRaisesRegex(extract.Unsupported, "add_rule"):
             extract.ser(system)
+        from sympy.polys.agca.modules import ModuleOrder
+        from sympy.polys.orderings import build_product_order, lex, grlex, ProductOrder
+        self.assertEqual(extract.ser(ModuleOrder(lex, grlex, True)), {
+            "t": "ModuleOrder", "o1": {"t": "MonomialOrder", "name": "lex"},
+            "o2": {"t": "MonomialOrder", "name": "grlex"}, "TOP": True})
+        y, z = sympy.symbols("y z")
+        self.assertEqual(extract.ser(build_product_order((("grlex", x, y), ("lex", z)), [x, y, z]))["parts"],
+                         [[{"t": "MonomialOrder", "name": "grlex"}, [0, 1]], [{"t": "MonomialOrder", "name": "lex"}, [2]]])
+        with self.assertRaisesRegex(extract.Unsupported, "ProductOrder"):
+            extract.ser(ProductOrder((grlex, lambda m: m[:1]), (lex, lambda m: m[1:])))
+        for abstract in (sympy.Atom(), sympy.Expr(), sympy.Set(), sympy.NumberSymbol()):
+            with self.assertRaisesRegex(extract.Unsupported, "abstract base class has no instances"):
+                extract.ser(abstract)
         table = extract.ser(TableForm([[0, x], ["c", 1]], headings=("automatic", None), formats=["(%s)", None]))
         self.assertEqual((table["headings"], table["alignments"], table["formats"]), ([["1", "2"], None], "rll", [extract.ser("(%s)"), None]))
         with self.assertRaisesRegex(extract.Unsupported, "callback"):

@@ -189,7 +189,7 @@
     "reason": "private-api",
     "extract": true,
     "modules": {
-      "sympy.ntheory.tests.test_partitions": "8,14-18"
+      "sympy.ntheory.tests.test_partitions": "8,14-21"
     }
   },
   "Matrix values and normal forms": {

@@ -795,7 +795,7 @@ FIXTURE_ENCODER = ContextVar("fixture_encoder", default=None)
 def ser(o):
     """Keep an explicit marker when legacy serialization erases custom behavior."""
     if type(o) is sympy.NumberSymbol:
-        raise Unsupported("abstract NumberSymbol")
+        raise Unsupported("NumberSymbol (sympy.core.numbers): the abstract base class has no instances in symjs")
     encoder = FIXTURE_ENCODER.get()
     if encoder is not None and (tree := encoder(o, ser)) is not None:
         return tree
@@ -874,6 +874,11 @@ UNPORTED_CLASSES = {
     ("sympy.ntheory.qs", "SievePolynomial"): "internal to the quadratic sieve and not exported by symjs",
     ("sympy.polys.rootisolation", "RealInterval"): "an isolating interval held by the private root cache",
     ("sympy.polys.numberfields.modules", "Module"): "the abstract base class has no instances in symjs",
+    ("sympy.core.basic", "Atom"): "the abstract base class has no instances in symjs",
+    ("sympy.core.expr", "Expr"): "the abstract base class has no instances in symjs",
+    ("sympy.core.expr", "AtomicExpr"): "the abstract base class has no instances in symjs",
+    ("sympy.logic.boolalg", "Boolean"): "the abstract base class has no instances in symjs",
+    ("sympy.sets.sets", "Set"): "the abstract base class has no instances in symjs",
     ("sympy.tensor.array.expressions.array_expressions", "_EditArrayContraction"): "a private editing helper with no public counterpart",
     ("sympy.tensor.tensor", "_TensorManager"): "the global registry, mutated by earlier set_comm calls",
 }
@@ -1639,6 +1644,16 @@ def _ser(o):
             d.update(prec=int(o.precision))
         return d
     if isinstance(o, _MO):
+        from sympy.polys.agca.modules import ModuleOrder as _ModuleOrder, _subs0
+        from sympy.polys.orderings import ProductOrder as _ProductOrder, _ItemGetter
+        if type(o) is _ModuleOrder and len(o.args) == 2:
+            # ModuleOrder(o1, o2, TOP): SymPy's own projections onto the module index and the exponents
+            top = o.args[0][1] is not _subs0
+            o1, o2 = (o.args[1][0], o.args[0][0]) if top else (o.args[0][0], o.args[1][0])
+            return {"t": "ModuleOrder", "o1": ser(o1), "o2": ser(o2), "TOP": top}
+        if type(o) is _ProductOrder and all(isinstance(key, _ItemGetter) for _, key in o.args):
+            # build_product_order: each component order applies to fixed generator positions
+            return {"t": "ProductOrder", "parts": [[ser(order), list(key.seq)] for order, key in o.args]}
         if str(o) not in ("lex", "grlex", "grevlex", "ilex", "igrlex", "igrevlex"):
             raise Unsupported("ProductOrder")
         return {"t": "MonomialOrder", "name": str(o)}

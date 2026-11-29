@@ -48,7 +48,7 @@ from sympy.ntheory.primetest import is_euler_pseudoprime
 from sympy.tensor.array import SparseNDimArray
 from corpus_shards import MAX_SHARD_BYTES, json_line, read_cases, write_shards
 import extract_doctest as extract
-from marked_assertions import EXCLUDED, QUALIFIED, UNRUN
+from marked_assertions import DETAILS, EXCLUDED, QUALIFIED, UNRUN
 import runtime_observations as runtime
 from unittest_witnesses import fixture_tree, hypothesis_examples, matrix_operand, plot_observation, property_call, public_call, reviewed_sites
 
@@ -306,6 +306,8 @@ OUT_OF_SCOPE = {
     "Host scalar/container classes", "Lazy imports and tracing", "Worker-thread isolation", "Default object truth",
     "Comparator self-tests", "Internal Meijer rewrite oracle",
 }
+# Runtime groups whose Python operation on a measured result is replayed as a step on the port's result.
+RESULT_CHAIN_GROUPS = {"Computed scalar or symbolic relation", "Collections observing a mathematical result"}
 TEST_UTILITY_GROUPS = {
     "Comparator self-tests", "Internal Meijer rewrite oracle", "Numerical identities",
     "Hypergeometric operators and plans", "Approximate geometry, integrals and solutions",
@@ -385,7 +387,14 @@ class Instrument(ast.NodeTransformer):
         self.owner, self.asserted, self.marked, self.numeric_names = before, asserted, marked, before_names
         return node
 
+    def chained(self, site):
+        """Whether a Python operation on a measured result is recorded as a step of the measured call."""
+        index = getattr(site, "value", None)
+        return self.marked or (index is not None and runtime_groups().get(
+            (self.module, self.sites[index]["line"])) in RESULT_CHAIN_GROUPS)
+
     def measured(self, node, site):
+        chained = self.chained(site)
         if self.marked and isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
             receiver = node.func.value
             if isinstance(receiver, (ast.Call, ast.Name, ast.Subscript, ast.BinOp, ast.UnaryOp)) and node.func.attr in RESULT_METHODS:
@@ -407,15 +416,27 @@ class Instrument(ast.NodeTransformer):
             producer = self.measured(node.value, site)
             if producer is not None:
                 return ast.copy_location(call_hook("result_attribute", site, producer, ast.Constant(node.attr)), node)
-        if self.marked and isinstance(node, (ast.BinOp, ast.UnaryOp, ast.Compare)):
+        if (chained and not self.marked and isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                and not node.attr.startswith("_")):
+            # b.p of a name bound to a measured call: the attribute of the call's result
+            producer = self.observed(node.value, site)
+            return ast.copy_location(call_hook("result_attribute", site, producer, ast.Constant(node.attr)), node)
+        if chained and isinstance(node, (ast.BinOp, ast.UnaryOp, ast.Compare)):
             operation = self.synthetic(node)
             if operation and operation[0] != "__contains__":
                 name, receiver, args = operation
-                if any(isinstance(part, ast.Name) for part in ast.walk(receiver)):
-                    producer = self.observed(receiver, site)
+                # An operand computed by another call would enter the case as SymPy's literal value.
+                computed = not self.marked and any(isinstance(part, ast.Call) for arg in args for part in ast.walk(arg))
+                if any(isinstance(part, ast.Name) for part in ast.walk(receiver)) and not computed:
+                    counted = projection(receiver) if not self.marked else None
+                    if counted and counted[0] == "len" and (inner := self.observed(counted[1], site)) is not None:
+                        # len(result) < 1: the length of the measured result, then the comparison
+                        producer = call_hook("project_result", site, ast.Constant("len"), receiver.func, inner)
+                    else:
+                        producer = self.observed(receiver, site)
                     if producer is not None:
                         return ast.copy_location(call_hook("result_operator", site, producer, ast.Constant(name), *args), node)
-        if self.marked and isinstance(node, ast.Subscript) and not isinstance(node.slice, ast.Slice):
+        if chained and isinstance(node, ast.Subscript) and not isinstance(node.slice, ast.Slice) and not self.ddm_indices(node):
             producer = self.observed(node.value, site)
             if producer is not None:
                 return ast.copy_location(call_hook("item_result", site, producer, node.slice), node)
@@ -446,6 +467,11 @@ class Instrument(ast.NodeTransformer):
             else:
                 prepared = call_hook("function", site, in_place_function(node, inline_lambdify(node.func)))
             return ast.copy_location(ast.Call(prepared, node.args, node.keywords), node)
+        if (isinstance(node, ast.Subscript) and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Attribute)
+                and isinstance(node.slice, ast.Constant) and type(node.slice.value) is int):
+            producer = self.measured(node.value, site)
+            if producer is not None:
+                return ast.copy_location(call_hook("call_item", site, producer, node.slice), node)
         syn = self.synthetic(node)
         if syn is not None:
             name, receiver, args = syn
@@ -599,7 +625,7 @@ class Instrument(ast.NodeTransformer):
                 return call_hook("check", site, ast.Constant(op), positive, rhs)
         if isinstance(lhs, ast.Compare) and len(lhs.ops) == 1 and isinstance(lhs.ops[0], ast.In):
             value, container = lhs.left, lhs.comparators[0]
-            if self.marked and isinstance(container, ast.Call):
+            if self.chained(site) and isinstance(container, ast.Call):
                 if (producer := self.measured(container, site)) is not None:
                     tested = call_hook("contains_result", site, value, producer)
                     return call_hook("check", site, ast.Constant(op), tested, rhs)
@@ -2164,9 +2190,13 @@ class Capture:
         if reason == "not-exported-api" and detail:
             detail = not_exported_detail(detail)
         group = runtime_groups().get((self.module, self.sites[site]["line"]))
+        prefix = ""
         if group and group not in OUT_OF_SCOPE and reason != "duplicate":
             detail = group + (": " + (detail or reason) if detail != group else "")
             reason = "test-utility" if group in TEST_UTILITY_GROUPS else "python-runtime-api"
+            prefix = group + ": "
+        if (precise := DETAILS.get((self.module, self.sites[site]["line"]))) and precise[0] == reason:
+            detail = prefix + precise[1]
         if len(self.events) > self.transaction_start and self.events[-1][0] == site:
             last = self.events[-1][1]
             if last.get("reason") == reason and last.get("detail") == detail and last["test"] == self.test:
@@ -2187,6 +2217,8 @@ class Capture:
                         "(a Python type error that the port's types rule out)"}
         if self.marked and (issue := marked_callback_issue((args, kwargs))):
             return {"reason": "unserializable-input", "detail": issue}
+        if isinstance(function, sympy.core.function.UndefinedFunction) and getattr(function, "_imp_", None):
+            return {"reason": "python-runtime-api", "detail": "implemented function requires its Python callback"}
         if (name == ".__contains__" and type(receiver) in (list, tuple, set)
                 and len(args) == 1 and type(args[0]) is int and all(type(i) is int for i in receiver)):
             return {"reason": "python-runtime-api", "detail": "receiver:" + type(receiver).__name__ + name}
@@ -3222,6 +3254,18 @@ class Capture:
             path = existing if isinstance(existing, list) else [existing]
             self.pending[site] = {**record, "pick": [*path, index]}
             return collection[index]
+        if type(collection) is dict and type(index) is str and "reason" not in record and not record.get("post"):
+            # assumptions(1)['positive']: the entry of a measured dictionary result
+            return self.item_result(site, collection, index)
+        return self.synthetic(site, "__getitem__", collection, index)
+
+    def call_item(self, site, collection, index):
+        """result[i] of a method call: the item of a serializable result, else the call with the item's index."""
+        try:
+            extract.ser(collection)
+        except (extract.Unsupported, extract.PythonRuntime):
+            # A result tuple that holds a Python callable (ANP.unify's per) is replayed by the call itself.
+            return self.project_item(site, collection, index)
         return self.synthetic(site, "__getitem__", collection, index)
 
     def member_result(self, site, value, choices):
@@ -3433,6 +3477,12 @@ class Capture:
             self.omit(site, record["reason"], record.get("detail"))
         elif line in QUALIFIED.get(self.module, ()):
             self.finish(site, record, op, expected, referenceFailed=True)
+        elif (self.module == "sympy.simplify.tests.test_hyperexpand"
+              and re.match(r"assert can_do(_meijer)?\(", self.sites[site]["src"])):
+            self.omit(site, "reference-assertion-failed",
+                      "XFAIL closed-form expectation: SymPy's hyperexpand keeps the function, so can_do returns before it"
+                      " draws the parameter values and the point of its numerical check, and the written True names no"
+                      " closed form to compare with")
         else:
             self.omit(site, "reference-assertion-failed", "XFAIL expectation needs mathematical qualification")
         return True

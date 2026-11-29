@@ -95,3 +95,67 @@ class RuntimeObservationTests(unittest.TestCase):
                 assert isinstance([1], list)
         """, "Host scalar/container classes")
         self.assertEqual(rows[0]["detail"], "Host scalar/container classes")
+
+    def test_python_operation_on_a_bound_result_is_a_step_of_the_call(self):
+        rows = self.capture("""
+            from sympy import bernoulli, cse, Symbol
+            def test_f():
+                b = bernoulli(20)
+                assert b.p % 10**3 == 389
+                x = Symbol("x")
+                substitutions, reduced = cse([x + 1])
+                assert len(substitutions) < 1
+        """, "Computed scalar or symbolic relation")
+        first, second = rows
+        self.assertEqual(first["fn"], "bernoulli")
+        self.assertEqual([s["fn"] for s in first["resultOperations"]], [".p", ".__mod__"])
+        self.assertEqual(second["fn"], "cse")
+        step, = second["resultOperations"]
+        self.assertEqual((step["fn"], step["post"]), (".__lt__", "len"))
+
+    def test_operand_computed_by_another_call_is_not_a_literal(self):
+        rows = self.capture("""
+            from sympy import Matrix
+            def test_f():
+                M = Matrix([[1, 2], [2, 4]])
+                assert len(M.nullspace()) + len(M.columnspace()) == M.cols
+        """, "Computed scalar or symbolic relation")
+        self.assertNotIn("resultOperations", rows[0])
+        self.assertEqual(rows[0]["reason"], "python-runtime-api")
+
+    def test_membership_in_a_measured_result_and_entry_of_a_measured_dict(self):
+        rows = self.capture("""
+            from sympy import Function, Symbol
+            from sympy.solvers.ode import classify_ode
+            from sympy.core.assumptions import assumptions
+            def test_f():
+                x = Symbol("x")
+                f = Function("f")
+                assert 'separable' in classify_ode(f(x).diff(x) - f(x), f(x))
+                assert assumptions(1)['positive']
+        """, "Collections observing a mathematical result")
+        first, second = rows
+        self.assertEqual(first["fn"], "classify_ode")
+        self.assertEqual(first["resultOperations"][0]["fn"], ".__contains__")
+        self.assertEqual(second["fn"], "assumptions")
+        self.assertEqual(second["resultOperations"][0]["args"], [{"t": "Str", "v": "positive"}])
+
+    def test_item_of_a_result_holding_a_callable_is_a_pick_of_the_call(self):
+        rows = self.capture("""
+            from sympy import QQ, ZZ
+            from sympy.polys.polyclasses import ANP
+            def test_f():
+                a = ANP([QQ(1)], [QQ(1), QQ(0), QQ(1)], QQ)
+                assert a.unify(a)[0] == QQ
+        """, "Arithmetic fixture", "sympy.polys.tests.test_fixture")
+        self.assertEqual((rows[0]["fn"], rows[0]["pick"]), (".unify", [0]))
+
+    def test_precise_detail_replaces_the_generic_one(self):
+        with patch.dict(extract.DETAILS, {("sympy.core.tests.test_runtime_fixture", 4): (
+                "python-runtime-api", "a precise reason")}):
+            rows = self.capture("""
+                def test_f():
+                    a = 1
+                    assert (a + 1) % 2 == 0
+            """, "Computed scalar or symbolic relation")
+        self.assertEqual(rows[0]["detail"], "Computed scalar or symbolic relation: a precise reason")
